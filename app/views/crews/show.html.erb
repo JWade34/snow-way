@@ -15,10 +15,25 @@
         <li class="rounded-full bg-slate-800 border border-slate-700 px-3 py-1.5 text-sm"><span class="text-white font-semibold"><%= m.display_name %></span> <span class="text-slate-400"><%= m.pass_label %></span><%= " (you)" if m == @me %></li>
       <% end %>
     </ul>
+    <% if @me %>
+      <%= button_to "Not in this crew? Leave", crew_leave_path(@crew.token), class: "-mt-4 mb-6 text-xs text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer py-2", form: { data: { turbo_confirm: "Leave the #{@crew.name} crew on this device?" } } %>
+    <% end %>
 
     <% unless @me %>
       <%= form_with url: crew_join_path(@crew.token), class: "bg-cyan-400/10 border border-cyan-400/40 rounded-xl p-5 mb-8 space-y-4" do %>
         <h2 class="text-xl font-bold">Join the crew</h2>
+        <% if @crew.members.any? %>
+          <div>
+            <p class="text-sm font-semibold text-slate-300 mb-2">Already in? Tap your name</p>
+            <div class="flex flex-wrap gap-2">
+              <% @crew.members.order(:created_at).each do |m| %>
+                <button type="submit" name="member_id" value="<%= m.id %>" formnovalidate data-haptic="success"
+                        class="rounded-full border border-slate-600 hover:border-cyan-400 px-4 py-2 text-sm font-semibold text-white cursor-pointer transition"><%= m.display_name %></button>
+              <% end %>
+            </div>
+            <p class="text-slate-400 text-sm mt-4">New here? Add your name and pass.</p>
+          </div>
+        <% end %>
         <div>
           <label for="member_name" class="block text-sm font-semibold text-slate-300 mb-2">Your first name</label>
           <input id="member_name" name="member_name" maxlength="30" autocomplete="given-name" class="w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-3 text-white">
@@ -32,10 +47,10 @@
              class="<%= params[:created] ? "bg-cyan-400/10 border-cyan-400/40" : "bg-slate-800/40 border-slate-700" %> border rounded-xl p-5 mb-8">
       <h2 class="text-xl font-bold mb-1"><%= params[:created] ? "Your crew link is ready. Send it to the group chat." : "Invite your crew" %></h2>
       <p class="text-slate-400 text-sm mb-3">Anyone with the link can join. They don't need the app or an account.</p>
-      <div class="flex flex-wrap gap-2">
-        <a href="sms:&body=<%= ERB::Util.url_encode(invite) %>" data-action="crew-invite#track" data-method="sms" class="inline-flex items-center gap-2 bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-2.5 no-underline transition">Text the group</a>
-        <button type="button" data-action="crew-invite#share" data-crew-invite-target="share" class="hidden bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg px-4 py-2.5 cursor-pointer transition">Share…</button>
-        <button type="button" data-action="crew-invite#copy" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg px-4 py-2.5 cursor-pointer transition"><span data-crew-invite-target="copyLabel">Copy link</span></button>
+      <a href="sms:&body=<%= ERB::Util.url_encode(invite) %>" data-action="crew-invite#track" data-method="sms" class="flex w-full items-center justify-center bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-3 no-underline transition">Text the group</a>
+      <div class="flex gap-2 mt-2">
+        <button type="button" data-action="crew-invite#share" data-crew-invite-target="share" class="hidden flex-1 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg px-4 py-3 cursor-pointer transition">Share…</button>
+        <button type="button" data-action="crew-invite#copy" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg px-4 py-3 cursor-pointer transition"><span data-crew-invite-target="copyLabel">Copy link</span></button>
       </div>
     </section>
 

@@ -139,4 +139,25 @@ class AppGrowthFeaturesTest < ActionDispatch::IntegrationTest
     get "/crew/new"
     assert_response :success
   end
+
+  test "joining again from another browser reuses your spot, and you can leave" do
+    post "/crew", params: { name: "Red shred", member_name: "Justin", pass: "epic" }
+    crew = Crew.last
+    other = open_session
+    other.get "/crew/#{crew.token}"
+    other.assert_select "button[name=member_id]", text: "Justin"
+    # Tapping your name links this browser to your spot.
+    other.post "/crew/#{crew.token}/join", params: { member_id: crew.members.first.id }
+    assert_equal 1, crew.members.count
+    other.get "/crew/#{crew.token}"
+    other.assert_select "li", text: /Justin.*\(you\)/
+    # Typing a name already in the crew does the same.
+    third = open_session
+    third.post "/crew/#{crew.token}/join", params: { member_name: "justin", pass: "ikon" }
+    assert_equal 1, crew.members.count
+    assert_equal "ikon", crew.members.first.reload.pass
+    # Leaving removes your spot.
+    third.post "/crew/#{crew.token}/leave"
+    assert_equal 0, crew.members.count
+  end
 end

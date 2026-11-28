@@ -66,6 +66,7 @@ Rails.application.routes.draw do
   resources :crews, only: [ :new, :create ], path: "crew"
   get "crew/:token" => "crews#show", as: :crew_page, constraints: { token: /[a-z0-9]{8}/ }
   post "crew/:token/join" => "crews#join", as: :crew_join, constraints: { token: /[a-z0-9]{8}/ }
+  post "crew/:token/leave" => "crews#leave", as: :crew_leave, constraints: { token: /[a-z0-9]{8}/ }
   get "black-friday-ski-deals" => "pages#black_friday", as: :black_friday_deals
   match "unsubscribe/:token" => "subscribers#unsubscribe", via: [ :get, :post ], as: :unsubscribe
   match "weekly/:token" => "subscribers#weekly", via: [ :get, :post ], as: :weekly_report

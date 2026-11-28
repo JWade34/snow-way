@@ -2,7 +2,7 @@
 # No accounts. Each member is remembered by a signed cookie on their own device.
 class CrewsController < ApplicationController
   rate_limit to: 20, within: 1.hour, only: [ :create, :join ], with: -> { head :too_many_requests }
-  before_action :find_crew, only: [ :show, :join ]
+  before_action :find_crew, only: [ :show, :join, :leave ]
 
   # The app's Crew tab opens your latest crew if you have one.
   def new
@@ -28,14 +28,28 @@ class CrewsController < ApplicationController
     @top = @ranking.first&.first
   end
 
+  # Joining from a second device or browser (the app and Safari keep separate cookies) shouldn't add you twice:
+  # tapping your name, or typing a name already in the crew, links this device to that spot instead.
   def join
     @me = @crew.members.find_by(member_token: cookies.signed[cookie_key])
+    existing = @crew.members.find_by(id: params[:member_id]) ||
+               (clean_name && @crew.members.where("LOWER(name) = ?", clean_name.downcase).first)
     if @me
       @me.update(name: clean_name || @me.name, pass: clean_pass || @me.pass)
+    elsif existing
+      existing.update(pass: clean_pass) if clean_pass
+      remember(@crew, existing)
     elsif @crew.members.count < Crew::MAX_MEMBERS
       @me = @crew.members.create(member_token: SecureRandom.hex(16), name: clean_name, pass: clean_pass)
       remember(@crew, @me)
     end
+    redirect_to crew_page_path(@crew.token)
+  end
+
+  # Removes you from the crew on this device (for a duplicate spot, or to drop out).
+  def leave
+    @crew.members.find_by(member_token: cookies.signed[cookie_key])&.destroy
+    cookies.delete(cookie_key)
     redirect_to crew_page_path(@crew.token)
   end
 
