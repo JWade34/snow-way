@@ -15,27 +15,34 @@ export default class extends Controller {
     } catch (e) {}
   }
 
-  locate() {
+  // First tap: may use a recent location. "Update location": always asks the phone for a fresh one.
+  locate(event) {
+    const refresh = !!event?.currentTarget?.dataset?.refresh
     if (!navigator.geolocation) { this.statusTarget.textContent = "Your browser doesn't support location. Pick a city below."; return }
-    this.statusTarget.textContent = "Finding resorts near you…"
+    this.statusTarget.textContent = refresh ? "Getting your current location…" : "Finding resorts near you…"
+    if (this.hasAgainTarget) this.againTarget.classList.add("hidden")
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const lat = Math.round(pos.coords.latitude * 100) / 100, lon = Math.round(pos.coords.longitude * 100) / 100
         try { localStorage.setItem(KEY, JSON.stringify({ lat, lon, at: Date.now() })) } catch (e) {}
-        this.render(lat, lon)
-        this.statusTarget.scrollIntoView({ behavior: "smooth", block: "start" })
+        this.render(lat, lon, refresh ? "Updated just now. " : "")
+        if (!refresh) this.statusTarget.scrollIntoView({ behavior: "smooth", block: "start" })
+        window.snowwayApp?.haptic?.("success")
       },
-      () => { this.statusTarget.textContent = "Location wasn't shared. Pick a city below instead." },
-      { timeout: 10000, maximumAge: 600000 }
+      () => {
+        this.statusTarget.textContent = "Location wasn't shared. Pick a city below instead."
+        if (this.hasAgainTarget) this.againTarget.classList.remove("hidden")
+      },
+      { timeout: 15000, maximumAge: refresh ? 0 : 600000, enableHighAccuracy: refresh }
     )
   }
 
-  render(lat, lon) {
+  render(lat, lon, note = "") {
     const nearest = this.resortsValue
       .map((r) => ({ ...r, mi: this.miles(lat, lon, r.la, r.lo) }))
       .sort((a, b) => a.mi - b.mi)
       .slice(0, 12)
-    this.statusTarget.textContent = `The ${nearest.length} closest resorts Snow Way tracks (straight-line miles).`
+    this.statusTarget.textContent = `${note}The ${nearest.length} closest resorts Snow Way tracks (straight-line miles).`
     if (this.hasPromptTarget) this.promptTarget.classList.add("hidden")
     if (this.hasAgainTarget) this.againTarget.classList.remove("hidden")
     this.resultsTarget.innerHTML = nearest.map((r) => `
