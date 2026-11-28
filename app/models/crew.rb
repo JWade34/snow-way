@@ -13,6 +13,9 @@ class Crew < ApplicationRecord
 
   def to_param = token
 
+  # Whoever made the crew (its first member) can rename it.
+  def creator = members.min_by(&:created_at)
+
   def passes = members.filter_map(&:pass).uniq.select { |p| Resort::PICKABLE_PASSES.key?(p) }
 
   # Resorts every member can ski on their own pass. With no passes picked yet, every resort.

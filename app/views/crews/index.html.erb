@@ -1,0 +1,26 @@
+<% content_for(:title, "Your ski crews | Snow Way") %>
+<% content_for(:head) do %><meta name="robots" content="noindex, follow"><% end %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-2xl mx-auto px-4 sm:px-6 py-8">
+    <h1 class="text-3xl font-extrabold mb-2">Your ski crews</h1>
+    <p class="text-slate-400 mb-6">Each crew shows where everyone can ski on their own pass. Make one for each group you ski with.</p>
+    <ul class="space-y-3 mb-6">
+      <% @crews.each do |crew| %>
+        <% top = crew.ranking(limit: 1).first %>
+        <li>
+          <%= link_to crew_page_path(crew.token), class: "block rounded-2xl bg-slate-800/60 border border-slate-700 hover:border-cyan-400 p-4 no-underline text-white" do %>
+            <span class="flex items-center justify-between gap-3">
+              <span class="min-w-0">
+                <span class="block text-lg font-bold truncate"><%= crew.name %></span>
+                <span class="block text-sm text-slate-400 truncate"><%= pluralize(crew.members.size, "skier") %> · <%= crew.members.sort_by(&:created_at).map(&:display_name).first(4).join(", ") %></span>
+              </span>
+              <% if top %><span class="shrink-0 text-right"><span class="block text-cyan-300 text-2xl font-extrabold"><%= top[1] %>"</span><span class="block text-xs text-slate-400 max-w-28 truncate"><%= top[0].name %></span></span><% end %>
+            </span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+    <%= link_to "+ Start another crew", new_crew_path, class: "flex w-full items-center justify-center bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-xl px-4 py-3 no-underline" %>
+  </main>
+</div>

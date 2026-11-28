@@ -10,6 +10,16 @@
   <main id="main" class="max-w-2xl mx-auto px-4 sm:px-6 py-8">
     <p class="text-cyan-300 text-sm font-semibold uppercase tracking-wider mb-1">Ski crew</p>
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= @crew.name %></h1>
+    <% if @me && @me == @crew.creator %>
+      <details class="-mt-2 mb-4">
+        <summary class="inline-block text-xs text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer py-2 list-none [&::-webkit-details-marker]:hidden">Rename crew</summary>
+        <%= form_with url: crew_rename_path(@crew.token), class: "flex gap-2 mt-1" do %>
+          <label for="crew_rename" class="sr-only">Crew name</label>
+          <input id="crew_rename" name="name" value="<%= @crew.name %>" maxlength="40" required class="flex-1 min-w-0 rounded-lg bg-slate-900 border border-slate-600 px-3 py-2.5 text-white">
+          <button type="submit" class="shrink-0 bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 cursor-pointer">Save</button>
+        <% end %>
+      </details>
+    <% end %>
     <ul class="flex flex-wrap gap-2 mb-6" aria-label="Crew members">
       <% @crew.members.order(:created_at).each do |m| %>
         <li class="rounded-full bg-slate-800 border border-slate-700 px-3 py-1.5 text-sm"><span class="text-white font-semibold"><%= m.display_name %></span> <span class="text-slate-400"><%= m.pass_label %></span><%= " (you)" if m == @me %></li>

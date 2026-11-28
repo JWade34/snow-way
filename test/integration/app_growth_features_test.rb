@@ -132,15 +132,28 @@ class AppGrowthFeaturesTest < ActionDispatch::IntegrationTest
     assert_select "[data-controller=welcome] button[data-pass=epic]"
   end
 
-  test "the Crew tab opens your latest crew, or the start page" do
-    get "/crew/new?tab=1"
-    assert_response :success
+  test "the Crew tab lists every crew you're in, and the creator can rename one" do
+    get "/crew"
+    assert_redirected_to "/crew/new"
     post "/crew", params: { name: "Powder Hounds", member_name: "Sam", pass: "ikon" }
-    token = Crew.last.token
-    get "/crew/new?tab=1"
-    assert_redirected_to "/crew/#{token}"
-    get "/crew/new"
-    assert_response :success
+    post "/crew", params: { name: "Work friends", member_name: "Sam", pass: "ikon" }
+    first, second = Crew.order(:id).last(2)
+    get "/crew"
+    assert_select "a[href='/crew/#{first.token}']", text: /Powder Hounds/
+    assert_select "a[href='/crew/#{second.token}']", text: /Work friends/
+    get "/crew/#{first.token}"
+    assert_select "form[action='/crew/#{first.token}/rename']"
+    post "/crew/#{first.token}/rename", params: { name: "Pow Hounds" }
+    assert_equal "Pow Hounds", first.reload.name
+    friend = open_session
+    friend.post "/crew/#{first.token}/join", params: { member_name: "Maya", pass: "epic" }
+    friend.get "/crew/#{first.token}"
+    friend.assert_select "form[action='/crew/#{first.token}/rename']", count: 0 # only the creator
+    friend.post "/crew/#{first.token}/rename", params: { name: "Hijacked" }
+    assert_equal "Pow Hounds", first.reload.name
+    post "/crew/#{second.token}/leave"
+    get "/crew"
+    assert_select "a[href='/crew/#{second.token}']", count: 0
   end
 
   test "joining again from another browser reuses your spot, and you can leave" do

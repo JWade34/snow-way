@@ -2,14 +2,15 @@
 # No accounts. Each member is remembered by a signed cookie on their own device.
 class CrewsController < ApplicationController
   rate_limit to: 20, within: 1.hour, only: [ :create, :join ], with: -> { head :too_many_requests }
-  before_action :find_crew, only: [ :show, :join, :leave ]
+  before_action :find_crew, only: [ :show, :join, :leave, :rename ]
 
-  # The app's Crew tab opens your latest crew if you have one.
-  def new
-    return unless params[:tab]
-    token = cookies.signed[:crews].to_s.split(",").last
-    redirect_to crew_page_path(token) if token && Crew.exists?(token: token)
+  # The app's Crew tab: every crew you're in on this device, newest first. None yet: start one.
+  def index
+    @crews = my_crews
+    redirect_to new_crew_path if @crews.empty?
   end
+
+  def new; end
 
   def create
     crew = Crew.new(name: params[:name].to_s.strip.truncate(40, omission: "").presence || "Ski")
@@ -53,7 +54,21 @@ class CrewsController < ApplicationController
     redirect_to crew_page_path(@crew.token)
   end
 
+  def rename
+    me = @crew.members.find_by(member_token: cookies.signed[cookie_key])
+    name = params[:name].to_s.strip.gsub(/[<>]/, "").truncate(40, omission: "")
+    @crew.update(name: name) if me && me == @crew.creator && name.present?
+    redirect_to crew_page_path(@crew.token)
+  end
+
   private
+
+  # Crews this device still belongs to (the :crews cookie also remembers crews you've left).
+  def my_crews
+    tokens = cookies.signed[:crews].to_s.split(",")
+    Crew.where(token: tokens).includes(:members).select { |c| c.members.any? { |m| m.member_token == cookies.signed["crew_#{c.token}"] } }
+        .sort_by { |c| -tokens.index(c.token).to_i }
+  end
 
   def find_crew
     @crew = Crew.find_by!(token: params[:token])
