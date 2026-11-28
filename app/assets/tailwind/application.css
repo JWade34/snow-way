@@ -58,6 +58,28 @@ a[href$="/affiliate-disclosure"]:hover { opacity: 0.8; }
 /* iPhone app: tips show only on the US App Store (pwa.js adds .tips-ok). */
 .native-app:not(.tips-ok) [data-tip-jar] { display: none; }
 .native-app .native-only.hidden { display: flex; }
+/* iPhone app: room for the bottom tab bar (shared/_app_tabs), clear of the home indicator. */
+.native-app body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
+.app-tabs { padding-bottom: env(safe-area-inset-bottom); }
+.native-app { -webkit-tap-highlight-color: transparent; }
+/* "Book your trip" is one compact row in the app instead of three tall cards. */
+.native-app .trip-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.native-app .trip-card { padding: 0.75rem 0.25rem; }
+.native-app .trip-icon { width: 2.25rem; height: 2.25rem; margin-bottom: 0.375rem; }
+/* App only: notifications first. While one-tap notifications are on offer, the email form waits; once they're on,
+   the email form comes back as the Thursday report. push_controller.js sets data-push-state on #alert-form. */
+.app-only { display: none; }
+.native-app .app-only { display: inline; }
+.native-app #alert-form[data-push-state="offer"] form,
+.native-app #alert-form[data-push-state="offer"] .alert-blurb,
+.native-app #alert-form[data-push-state="on"] .alert-blurb { display: none; }
+.native-app #alert-form[data-push-state="offer"] [data-controller="push"] { margin-top: 0; padding-top: 0; border-top: 0; }
+.native-app #alert-form[data-push-state="offer"] button[data-push-target="button"] {
+  width: 100%; justify-content: center; margin: 0.25rem 0 0; padding: 0.75rem 1.25rem; border-radius: 0.5rem;
+  background: #22d3ee; color: #0f172a; font-weight: 700; text-decoration: none;
+}
+#alert-form .alert-on-blurb { display: none; }
+.native-app #alert-form[data-push-state="on"] .alert-on-blurb { display: block; }
 /* The iPhone app shows the forecast, not the site map: SEO-only sections carry .web-only. */
 .native-app .web-only { display: none !important; }
 /* A sideways scroller must contain its absolutely positioned children (sr-only labels), or the page scrolls sideways. */

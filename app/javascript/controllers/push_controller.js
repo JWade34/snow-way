@@ -75,6 +75,7 @@ export default class extends Controller {
     const map = { offer: this.offerTargets, on: this.onTargets, blocked: this.blockedTargets, ios: this.iosTargets }
     Object.entries(map).forEach(([name, els]) => els.forEach((el) => el.classList.toggle("hidden", name !== state)))
     this.element.classList.toggle("hidden", state === "none")
+    this.element.closest("#alert-form")?.setAttribute("data-push-state", state) // app CSS: notifications before email
   }
 
   busy(on) { this.buttonTargets.forEach((b) => { b.disabled = on; b.classList.toggle("opacity-60", on) }) }

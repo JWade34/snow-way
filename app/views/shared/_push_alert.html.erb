@@ -8,7 +8,7 @@
   <div data-push-target="offer" class="hidden"><div class="flex flex-wrap items-center gap-x-3 gap-y-2">
     <span class="text-slate-300"><%= if crew then "Get a notification when a resort your whole crew can ski has #{Crew::ALERT_INCHES}\"+ coming in the next 3 days."
           elsif card then "Get a notification when #{resort ? resort.name : "a resort"} has a big storm in the forecast. No email needed."
-          else "Rather get a phone notification?" end %></span>
+          else %(<span class="web-only">Rather get a phone notification?</span><span class="app-only">Get a notification when #{ERB::Util.html_escape(resort ? resort.name : "a resort")} has a big storm coming. One tap, no email.</span>).html_safe end %></span>
     <button type="button" data-push-target="button" data-action="push#enable" class="inline-flex items-center gap-1.5 <%= card ? "bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-2" : "text-cyan-300 hover:text-cyan-200 font-semibold underline underline-offset-2 py-2.5 -my-2.5" %> cursor-pointer transition">
       <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
       Turn on notifications

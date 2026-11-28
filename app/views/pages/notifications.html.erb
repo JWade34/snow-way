@@ -45,6 +45,12 @@
       <%= link_to "Start a ski crew", new_crew_path, class: "inline-block bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg px-4 py-2.5 no-underline" %>
     </section>
 
+    <section class="mb-8">
+      <h2 class="text-lg font-bold mb-1">Your home airport</h2>
+      <p class="text-slate-400 text-sm mb-3">Flight links on resort pages start from here.</p>
+      <%= render "shared/home_airport" %>
+    </section>
+
     <%= render "shared/tip_jar", placement: "settings", card: true %>
   </main>
 </div>

@@ -71,6 +71,8 @@ if (nativeApp() && !window.snowwayApp.listening) {
 document.addEventListener("click", (e) => {
   const tip = e.target.closest?.("a[data-tip]")
   if (tip) capture("tip_click", { option: tip.dataset.tip, placement: tip.dataset.placement })
+  const tab = e.target.closest?.("a[data-tab]") // iPhone app tab bar
+  if (tab) capture("tab_tap", { tab: tab.dataset.tab, from: window.location.pathname })
 })
 if (nativeApp()) {
   document.documentElement.classList.add("native-app") // CSS hides [data-tip-jar] until .tips-ok

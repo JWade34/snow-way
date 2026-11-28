@@ -4,7 +4,12 @@ class CrewsController < ApplicationController
   rate_limit to: 20, within: 1.hour, only: [ :create, :join ], with: -> { head :too_many_requests }
   before_action :find_crew, only: [ :show, :join ]
 
-  def new; end
+  # The app's Crew tab opens your latest crew if you have one.
+  def new
+    return unless params[:tab]
+    token = cookies.signed[:crews].to_s.split(",").last
+    redirect_to crew_page_path(token) if token && Crew.exists?(token: token)
+  end
 
   def create
     crew = Crew.new(name: params[:name].to_s.strip.truncate(40, omission: "").presence || "Ski")

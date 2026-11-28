@@ -1,7 +1,13 @@
 class ApplicationController < ActionController::Base
   before_action :redirect_www
   after_action :track_ai_referral
+  helper_method :ios_app?
 
+  # The Snow Way iPhone app adds "SnowWayApp" to its user agent (mobile/capacitor.config.json). Pages are never
+  # publicly cached (Cache-Control: private), so app-only markup can't leak to the website.
+  def ios_app?
+    request.user_agent.to_s.include?("SnowWayApp")
+  end
 
   private
 

@@ -8,7 +8,7 @@
 <% sets << [ "Storm coming: gear for a powder week", [ [ "powder skis", "powder skis" ], [ "low-light goggle lenses", "low light ski goggles" ], [ "waterproof ski jackets", "waterproof ski jacket" ] ], [ "How to ski powder", guide_path("how-to-ski-powder") ] ] if storm %>
 <% sets << [ "Cold week: stay warm", [ [ "heated gloves", "heated ski gloves" ], [ "hand warmers", "hand warmers" ], [ "balaclavas", "ski balaclava" ], [ "merino base layers", "merino base layer" ] ], [ "What to wear skiing", guide_path("what-to-wear-skiing") ] ] if cold %>
 <% sets << [ "Dry, bright week: dial in your kit", [ [ "goggles for bright days", "ski goggles" ], [ "lightweight shell jackets", "ski shell jacket" ], [ "ski socks", "ski socks" ] ], [ "How to choose ski goggles", guide_path("best-ski-goggles") ] ] if sets.empty? %>
-<section class="mb-10 bg-slate-800/40 border border-slate-700 rounded-xl p-5" aria-labelledby="gear-heading">
+<section class="mb-10 bg-slate-800/40 border border-slate-700 rounded-xl p-5" aria-labelledby="gear-heading" data-placement="gear">
   <h2 id="gear-heading" class="text-xl font-bold mb-1">Gear for this week at <%= resort.name %></h2>
   <p class="text-slate-400 text-sm mb-4">Matched to the <%= storm ? "#{inches(summary.total)} of snow" : "weather" %> in the forecast<%= cold ? " and lows near #{lows.min}°F" : "" %>.</p>
   <% sets.each do |title, links, (guide_label, guide_url)| %>

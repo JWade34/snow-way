@@ -113,4 +113,30 @@ class AppGrowthFeaturesTest < ActionDispatch::IntegrationTest
       assert_select "a[data-deal]", count: 0
     end
   end
+
+  test "the iPhone app gets the tab bar and no promo bar; the website is unchanged" do
+    app = { "User-Agent" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS)" }
+    get "/", headers: app
+    assert_select "html.native-app"
+    assert_select "meta[name=viewport][content*='viewport-fit=cover']"
+    assert_select "nav.app-tabs a[data-tab]", 4
+    assert_select "nav.app-tabs a[aria-current=page][data-tab=powder]"
+    assert_select "aside[data-controller=promo]", count: 0
+
+    get "/"
+    assert_select "html.native-app", count: 0
+    assert_select "nav.app-tabs", count: 0
+    assert_select "aside[data-controller=promo]"
+  end
+
+  test "the Crew tab opens your latest crew, or the start page" do
+    get "/crew/new?tab=1"
+    assert_response :success
+    post "/crew", params: { name: "Powder Hounds", member_name: "Sam", pass: "ikon" }
+    token = Crew.last.token
+    get "/crew/new?tab=1"
+    assert_redirected_to "/crew/#{token}"
+    get "/crew/new"
+    assert_response :success
+  end
 end
