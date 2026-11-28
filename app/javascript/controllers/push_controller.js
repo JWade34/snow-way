@@ -94,13 +94,29 @@ export default class extends Controller {
     const { receive } = await this.native.requestPermissions()
     this.capture("push_permission", { outcome: receive })
     if (receive !== "granted") return null
+    // The token arrives as a "registration" event. The app also keeps it natively (SnowWay.apnsToken), which we
+    // poll as a backup in case the event is missed. Settle first, then clean up, so cleanup can never hang the button.
     return new Promise((resolve, reject) => {
+      let settled = false
       const handles = []
-      const done = (fn, value) => { handles.forEach((h) => h.then((x) => x.remove())); fn(value) }
-      handles.push(this.native.addListener("registration", (t) => done(resolve, t.value)))
+      const timers = []
+      const done = (fn, value) => {
+        if (settled) return
+        settled = true
+        timers.forEach(clearTimeout)
+        fn(value)
+        handles.forEach((h) => Promise.resolve(h).then((x) => x?.remove?.()).catch(() => {}))
+      }
+      handles.push(this.native.addListener("registration", (t) => done(resolve, t?.value)))
       handles.push(this.native.addListener("registrationError", (e) => done(reject, new Error(e?.error || "registration failed"))))
-      this.native.register()
-      setTimeout(() => done(reject, new Error("registration timed out")), 15000)
+      Promise.resolve(this.native.register()).catch((e) => done(reject, e))
+      const poll = async (n) => {
+        const token = (await window.snowwayApp?.native?.("apnsToken"))?.token
+        if (token) return done(resolve, token)
+        if (n > 0) timers.push(setTimeout(() => poll(n - 1), 1000))
+      }
+      timers.push(setTimeout(() => poll(12), 1500))
+      timers.push(setTimeout(() => done(reject, new Error("registration timed out")), 15000))
     })
   }
 

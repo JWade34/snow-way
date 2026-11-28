@@ -15,7 +15,8 @@ public class SnowWayPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "requestReview", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "viewedResort", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "storefront", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "setPass", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "setPass", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "apnsToken", returnType: CAPPluginReturnPromise)
     ]
 
     static let resortActivity = "app.snowway.resort"
@@ -36,6 +37,11 @@ public class SnowWayPlugin: CAPPlugin, CAPBridgedPlugin {
         UserDefaults(suiteName: SnowWayAPI.phoneGroup)?.set(pass, forKey: SnowWayAPI.passKey)
         WidgetCenter.shared.reloadAllTimelines() // widgets switch to the new pass right away
         call.resolve()
+    }
+
+    // The APNs device token AppDelegate saved (hex). Backup for the web page if Capacitor's "registration" event is missed.
+    @objc func apnsToken(_ call: CAPPluginCall) {
+        call.resolve(["token": UserDefaults.standard.string(forKey: StormActivityManager.deviceTokenKey) ?? ""])
     }
 
     @objc func clearBadge(_ call: CAPPluginCall) {
