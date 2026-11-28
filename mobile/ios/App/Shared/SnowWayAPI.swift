@@ -4,6 +4,8 @@ import Foundation
 enum SnowWayAPI {
     static let base = URL(string: "https://snowway.app")!
     static let passKey = "snowway.pass"
+    // Shared by the Watch app and its complications, so the watch face follows the pass picked in the app.
+    static let watchGroup = "group.app.snowway.watch"
     static let passNames = ["epic": "Epic", "ikon": "Ikon", "indy": "Indy", "mountain_collective": "Mountain Collective"]
 
     struct Resort: Codable, Hashable {

@@ -28,6 +28,7 @@
 		6B69E33CFC3F08CABDB6D871 /* SnowWayWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22F1389093B2AE1D97E175E6 /* SnowWayWidget.swift */; };
 		77845F5C4874AA1E95ACBB61 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 52895D426A2006D2AC88A35E /* PrivacyInfo.xcprivacy */; };
 		7837504F202FCF2696AEA830 /* ResortEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 891BF34D7493FE278542C22B /* ResortEntity.swift */; };
+		8BEF95DF46B8719A6FDFB536 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F3148276DD617DCE87BEB7D0 /* PrivacyInfo.xcprivacy */; };
 		93F1D19684C907A63F76BB40 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 69ED3AA584F5B632C923E3AA /* WidgetKit.framework */; };
 		94E6DA9558BFBAD0BB00EADC /* SnowWayWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = F1DE4429B5F484661EA15CEC /* SnowWayWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		9A8F9AFC2865406E1B015228 /* SnowWayAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1813814153E34539DC25CDC3 /* SnowWayAPI.swift */; };
@@ -123,6 +124,7 @@
 		22F1389093B2AE1D97E175E6 /* SnowWayWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SnowWayWidget.swift; sourceTree = "<group>"; };
 		25640ED8E3BD0A64367AA4DB /* SnowWayWatchWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SnowWayWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
+		31D20899DE5D816506299E7D /* SnowWayWatch.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = SnowWayWatch.entitlements; sourceTree = "<group>"; };
 		31FF16D36B6A26AE1B3E7E65 /* StormLiveActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StormLiveActivity.swift; sourceTree = "<group>"; };
 		3E491DC90BAEAF3BD76C9952 /* SnowWayWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SnowWayWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		458F530CA2F45627D61B7EF9 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -142,6 +144,7 @@
 		63C1CB22AF5154F903C965A3 /* NotificationService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		69ED3AA584F5B632C923E3AA /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/WidgetKit.framework; sourceTree = DEVELOPER_DIR; };
 		6C8E45782D567F46A3D60D34 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		6F80FA1F72A066A644B31B37 /* SnowWayWatchWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = SnowWayWatchWidget.entitlements; sourceTree = "<group>"; };
 		891BF34D7493FE278542C22B /* ResortEntity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ResortEntity.swift; sourceTree = "<group>"; };
 		894FADBB70BA2B8E47135F34 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		8D8AFDDE45B70B766659B8BB /* AppIntents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppIntents.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/AppIntents.framework; sourceTree = DEVELOPER_DIR; };
@@ -157,6 +160,7 @@
 		CF51333F29D6D363E72E03DC /* SnowWayWatchWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SnowWayWatchWidget.swift; sourceTree = "<group>"; };
 		CF7E4B98119F79DC571ED760 /* StormAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StormAttributes.swift; sourceTree = "<group>"; };
 		F1DE4429B5F484661EA15CEC /* SnowWayWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SnowWayWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F3148276DD617DCE87BEB7D0 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -222,6 +226,7 @@
 				8F16F8C6CFE3A01E7FB59B4F /* SnowWayWatchApp.swift */,
 				458F530CA2F45627D61B7EF9 /* Assets.xcassets */,
 				52895D426A2006D2AC88A35E /* PrivacyInfo.xcprivacy */,
+				31D20899DE5D816506299E7D /* SnowWayWatch.entitlements */,
 			);
 			name = SnowWayWatch;
 			path = SnowWayWatch;
@@ -308,6 +313,8 @@
 			children = (
 				6C8E45782D567F46A3D60D34 /* Info.plist */,
 				CF51333F29D6D363E72E03DC /* SnowWayWatchWidget.swift */,
+				6F80FA1F72A066A644B31B37 /* SnowWayWatchWidget.entitlements */,
+				F3148276DD617DCE87BEB7D0 /* PrivacyInfo.xcprivacy */,
 			);
 			name = SnowWayWatchWidget;
 			path = SnowWayWatchWidget;
@@ -500,6 +507,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8BEF95DF46B8719A6FDFB536 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -656,6 +664,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = SnowWayWatchWidget/SnowWayWatchWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = K36P898K34;
@@ -734,6 +743,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SnowWayWatch/SnowWayWatch.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = K36P898K34;
@@ -939,6 +949,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = SnowWayWatchWidget/SnowWayWatchWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = K36P898K34;
@@ -967,6 +978,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = SnowWayWatch/SnowWayWatch.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = K36P898K34;

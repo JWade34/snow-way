@@ -4,6 +4,14 @@ import WidgetKit
 // Apple Watch app: the snowiest resorts this week, optionally only on your pass. Reads snowway.app's app feed.
 @main
 struct SnowWayWatchApp: App {
+    init() {
+        // Builds before the App Group kept the pass in the app's own defaults: carry it over once.
+        let group = UserDefaults(suiteName: SnowWayAPI.watchGroup)
+        if group?.string(forKey: SnowWayAPI.passKey) == nil, let old = UserDefaults.standard.string(forKey: SnowWayAPI.passKey) {
+            group?.set(old, forKey: SnowWayAPI.passKey)
+        }
+    }
+
     var body: some Scene {
         WindowGroup { PowderList() }
     }
@@ -12,7 +20,7 @@ struct SnowWayWatchApp: App {
 let snowCyan = Color(red: 103 / 255, green: 232 / 255, blue: 249 / 255)
 
 struct PowderList: View {
-    @AppStorage(SnowWayAPI.passKey) private var pass = ""
+    @AppStorage(SnowWayAPI.passKey, store: UserDefaults(suiteName: SnowWayAPI.watchGroup)) private var pass = ""
     @AppStorage("snowway.watch.lastList") private var cached = Data() // last good list, shown while offline
     @State private var resorts: [SnowWayAPI.Resort] = []
     @State private var failure: String?

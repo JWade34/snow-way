@@ -6,6 +6,13 @@ import WidgetKit
 struct TopEntry: TimelineEntry {
     let date: Date
     let resort: SnowWayAPI.Resort?
+    var passName: String? = nil // "Epic" when the watch app is set to a pass
+}
+
+// The pass picked in the Watch app (shared through the App Group).
+private func pickedPass() -> String? {
+    let pass = UserDefaults(suiteName: SnowWayAPI.watchGroup)?.string(forKey: SnowWayAPI.passKey) ?? ""
+    return SnowWayAPI.passNames[pass] == nil ? nil : pass
 }
 
 struct TopProvider: TimelineProvider {
@@ -15,8 +22,10 @@ struct TopProvider: TimelineProvider {
     func getSnapshot(in context: Context, completion: @escaping (TopEntry) -> Void) { completion(placeholder(in: context)) }
     func getTimeline(in context: Context, completion: @escaping (Timeline<TopEntry>) -> Void) {
         Task {
-            let top = try? await SnowWayAPI.powder(limit: 1).first
-            completion(Timeline(entries: [TopEntry(date: Date(), resort: top)], policy: .after(Date().addingTimeInterval(60 * 60))))
+            let pass = pickedPass()
+            let top = try? await SnowWayAPI.powder(limit: 1, pass: pass).first
+            let entry = TopEntry(date: Date(), resort: top, passName: pass.flatMap { SnowWayAPI.passNames[$0] })
+            completion(Timeline(entries: [entry], policy: .after(Date().addingTimeInterval(60 * 60))))
         }
     }
 }
@@ -42,7 +51,7 @@ struct TopView: View {
                 .widgetLabel { Text("\(name) \(inches)\"") }
         default:
             VStack(alignment: .leading, spacing: 1) {
-                Label("Most snow this week", systemImage: "snowflake").font(.caption2).foregroundStyle(.secondary)
+                Label(entry.passName.map { "Most snow on \($0)" } ?? "Most snow this week", systemImage: "snowflake").font(.caption2).foregroundStyle(.secondary)
                 Text(name).font(.headline).lineLimit(1)
                 Text("\(inches)\" next 7 days").font(.body.bold()).foregroundStyle(Color(red: 103 / 255, green: 232 / 255, blue: 249 / 255))
             }
@@ -58,7 +67,7 @@ struct SnowWayWatchWidget: Widget {
             TopView(entry: entry).containerBackground(.clear, for: .widget)
         }
         .configurationDisplayName("Powder Now")
-        .description("The ski resort getting the most snow this week.")
+        .description("The ski resort getting the most snow this week, on the pass you picked in the app.")
         .supportedFamilies([.accessoryCircular, .accessoryRectangular, .accessoryInline, .accessoryCorner])
     }
 }
