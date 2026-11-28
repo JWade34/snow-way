@@ -127,6 +127,9 @@ class AppGrowthFeaturesTest < ActionDispatch::IntegrationTest
     assert_select "html.native-app", count: 0
     assert_select "nav.app-tabs", count: 0
     assert_select "aside[data-controller=promo]"
+    assert_select "[data-controller=welcome]", count: 0 # first-launch welcome is app-only
+    get "/", headers: { "User-Agent" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS)" }
+    assert_select "[data-controller=welcome] button[data-pass=epic]"
   end
 
   test "the Crew tab opens your latest crew, or the start page" do

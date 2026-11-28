@@ -143,6 +143,7 @@
     <%= yield :trip_bar unless ios_app? %>
     <% if ios_app? %>
       <%= render "shared/app_tabs" %>
+      <%= render "shared/welcome" %>
     <% else %>
       <%= render "shared/promo_bar", compact: content_for?(:trip_bar) unless content_for?(:hide_promo) %>
     <% end %>

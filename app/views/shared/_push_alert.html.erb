@@ -1,4 +1,4 @@
-<%# locals: (resort: nil, placement:, card: false, crew: nil, hero: false) -%>
+<%# locals: (resort: nil, placement:, card: false, crew: nil, hero: false, label: nil) -%>
 <%# Phone notification option for powder alerts. Hidden until push_controller.js knows what this browser supports. -%>
 <% return unless PushSubscription.enabled? %>
 <% what = crew ? "#{crew.name} crew powder alerts" : (resort ? "#{resort.name} powder alerts" : "powder alerts") %>
@@ -11,7 +11,7 @@
           else %(<span class="web-only">Rather get a phone notification?</span><span class="app-only">Get a notification when #{ERB::Util.html_escape(resort ? resort.name : "a resort")} has a big storm coming. One tap, no email.</span>).html_safe end %></span>
     <button type="button" data-push-target="button" data-action="push#enable" class="inline-flex items-center gap-1.5 <%= if hero then "bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-full px-5 py-2.5" elsif card then "bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-2" else "text-cyan-300 hover:text-cyan-200 font-semibold underline underline-offset-2 py-2.5 -my-2.5" end %> cursor-pointer transition">
       <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-      <%= hero && resort ? "Get #{resort.name} powder alerts" : "Turn on notifications" %>
+      <%= label || (hero && resort ? "Get #{resort.name} powder alerts" : "Turn on notifications") %>
     </button>
   </div></div>
   <div data-push-target="on" class="hidden text-slate-300">

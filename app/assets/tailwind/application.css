@@ -84,6 +84,8 @@ a[href$="/affiliate-disclosure"]:hover { opacity: 0.8; }
 .native-app #alert-form[data-push-state="on"] form,
 .native-app #alert-form[data-push-state="on"] [data-push-target="on"] > :not(span):not(button) { display: none; }
 .native-app #alert-form[data-push-state="on"] [data-controller="push"] { margin-top: 0; padding-top: 0; border-top: 0; }
+/* Welcome screens: the alerts yes is the big, obvious button. */
+[data-step="alerts"] [data-controller="push"] button[data-push-target="button"] { width: 100%; justify-content: center; font-size: 1.125rem; padding: 1rem; border-radius: 1rem; }
 /* App home: the intro paragraph is hidden, so give the headline room above the search box. */
 .native-app .home-h1 { margin-bottom: 1.5rem; }
 /* App home: the #1 card fits on one screen even with a long, two-line resort name. */

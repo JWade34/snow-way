@@ -10,7 +10,11 @@ export default class extends Controller {
     if (!window.Capacitor?.isNativePlatform?.()) return
     this.element.classList.remove("hidden")
     this.render(localStorage.getItem("snowway_pass"))
+    this.onPass = (e) => this.render(e.detail) // picked in the welcome screens
+    window.addEventListener("snowway:pass-changed", this.onPass)
   }
+
+  disconnect() { window.removeEventListener("snowway:pass-changed", this.onPass) }
 
   pick(event) {
     const pass = event.currentTarget.dataset.pass
