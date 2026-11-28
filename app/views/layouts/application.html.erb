@@ -18,6 +18,8 @@
     <%= csrf_meta_tags %>
     <% if PushSubscription.web_enabled? %><meta name="vapid-public-key" content="<%= PushSubscription.vapid_public_key %>"><% end %>
     <% if Apns.enabled? %><meta name="apns-enabled" content="1"><% end %>
+    <%# Safari's Smart App Banner ("Snow Way: Open / Get") once the iPhone app is in the App Store. Not inside the app itself. %>
+    <% if AppLinks.app_store_id && !ios_app? %><meta name="apple-itunes-app" content="app-id=<%= AppLinks.app_store_id %>"><% end %>
     <%= csp_meta_tag %>
 
     <link rel="canonical" href="<%= request.original_url.split('?').first %>" />

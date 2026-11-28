@@ -176,4 +176,18 @@ class AppGrowthFeaturesTest < ActionDispatch::IntegrationTest
     third.post "/crew/#{crew.token}/leave"
     assert_equal 0, crew.members.count
   end
+
+  test "setting APP_STORE_ID turns on the Smart App Banner and the App Store button" do
+    get "/app"
+    assert_select "meta[name=apple-itunes-app]", count: 0
+    assert_select "a[href^='https://apps.apple.com']", count: 0
+    ENV["APP_STORE_ID"] = "6740000000"
+    get "/app"
+    assert_select "meta[name=apple-itunes-app][content='app-id=6740000000']"
+    assert_select "a[href='https://apps.apple.com/app/id6740000000']", text: /App Store/
+    get "/", headers: { "User-Agent" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS)" }
+    assert_select "meta[name=apple-itunes-app]", count: 0 # not inside the app itself
+  ensure
+    ENV.delete("APP_STORE_ID")
+  end
 end

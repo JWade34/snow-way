@@ -1,10 +1,11 @@
 import { Controller } from "@hotwired/stimulus"
 
-// "Get the app" buttons. Chrome and Android show the browser's own install dialog. iPhone and iPad (where
-// Safari has no install dialog) go to /app for the two-tap Add to Home Screen steps. Hidden once installed.
+// "Get the app" buttons. Chrome and Android show the browser's own install dialog. iPhone and iPad go to the
+// App Store once the app is listed (app-store value, from APP_STORE_ID), otherwise to /app for the two-tap
+// Add to Home Screen steps. Hidden once installed, and inside the iPhone app.
 export default class extends Controller {
   static targets = ["button", "ios"]
-  static values = { placement: String }
+  static values = { placement: String, appStore: String }
 
   connect() {
     this.refresh = this.refresh.bind(this)
@@ -27,13 +28,17 @@ export default class extends Controller {
 
   refresh() {
     const show = !this.app.standalone() && (this.app.prompt || this.ios)
-    this.buttonTargets.forEach((b) => b.classList.toggle("hidden", !show))
+    this.buttonTargets.forEach((b) => {
+      b.classList.toggle("hidden", !show)
+      if (this.ios && this.appStoreValue) b.setAttribute("href", this.appStoreValue)
+    })
     this.iosTargets.forEach((el) => el.classList.toggle("hidden", !(this.ios && !this.app.standalone())))
   }
 
   async install(event) {
     const prompt = this.app.prompt
-    window.posthog?.capture?.("app_install_click", { page: window.location.pathname, placement: this.placementValue, prompt: !!prompt })
+    window.posthog?.capture?.("app_install_click", { page: window.location.pathname, placement: this.placementValue, prompt: !!prompt, app_store: this.ios && !!this.appStoreValue })
+    if (this.ios && this.appStoreValue) return // the link goes to the App Store
     if (!prompt) return // falls through to the link's href (/app) on iPhone
     event.preventDefault()
     prompt.prompt()
