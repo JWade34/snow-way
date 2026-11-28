@@ -52,11 +52,25 @@ enum SnowWayAPI {
         return parts.url!
     }
 
+    // The Watch reaches the internet through the iPhone over Bluetooth, which can take a while,
+    // so it waits for a connection and allows more time than the phone does.
+    private static let session: URLSession = {
+        let config = URLSessionConfiguration.default
+        config.waitsForConnectivity = true
+        #if os(watchOS)
+        config.timeoutIntervalForRequest = 30
+        config.timeoutIntervalForResource = 45
+        #else
+        config.timeoutIntervalForRequest = 10
+        config.timeoutIntervalForResource = 20
+        #endif
+        return URLSession(configuration: config)
+    }()
+
     private static func get<T: Decodable>(_ path: String, as type: T.Type) async throws -> T {
         var request = URLRequest(url: URL(string: path, relativeTo: base)!)
-        request.timeoutInterval = 10
         request.setValue("application/json", forHTTPHeaderField: "Accept")
-        let (data, response) = try await URLSession.shared.data(for: request)
+        let (data, response) = try await session.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
         return try JSONDecoder().decode(T.self, from: data)
     }

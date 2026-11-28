@@ -13,8 +13,9 @@ let snowCyan = Color(red: 103 / 255, green: 232 / 255, blue: 249 / 255)
 
 struct PowderList: View {
     @AppStorage(SnowWayAPI.passKey) private var pass = ""
+    @AppStorage("snowway.watch.lastList") private var cached = Data() // last good list, shown while offline
     @State private var resorts: [SnowWayAPI.Resort] = []
-    @State private var failed = false
+    @State private var failure: String?
     @State private var loading = true
 
     var body: some View {
@@ -28,8 +29,12 @@ struct PowderList: View {
                 }
                 if loading && resorts.isEmpty {
                     ProgressView().frame(maxWidth: .infinity)
-                } else if failed && resorts.isEmpty {
-                    Text("Can't reach Snow Way. Check your connection.").font(.footnote).foregroundStyle(.secondary)
+                } else if let failure, resorts.isEmpty {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Can't reach Snow Way right now.").font(.footnote)
+                        Text(failure).font(.caption2).foregroundStyle(.secondary)
+                        Button("Try again") { Task { await load() } }
+                    }
                 } else {
                     ForEach(Array(resorts.enumerated()), id: \.element.slug) { index, resort in
                         NavigationLink(value: resort) { ResortRow(rank: index + 1, resort: resort) }
@@ -39,7 +44,10 @@ struct PowderList: View {
             .navigationTitle("Powder")
             .navigationDestination(for: SnowWayAPI.Resort.self) { ResortDetail(resort: $0) }
             .refreshable { await load() }
-            .task(id: pass) { await load() }
+            .task(id: pass) {
+                if resorts.isEmpty, let saved = try? JSONDecoder().decode([SnowWayAPI.Resort].self, from: cached) { resorts = saved }
+                await load()
+            }
         }
     }
 
@@ -48,10 +56,11 @@ struct PowderList: View {
         defer { loading = false }
         do {
             resorts = try await SnowWayAPI.powder(limit: 10, pass: pass.isEmpty ? nil : pass)
-            failed = false
+            failure = nil
+            cached = (try? JSONEncoder().encode(resorts)) ?? Data()
             WidgetCenter.shared.reloadAllTimelines()
         } catch {
-            failed = true
+            failure = error.localizedDescription
         }
     }
 }
