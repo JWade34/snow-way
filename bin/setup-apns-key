@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Turns on iPhone app notifications: saves an Apple Push Notifications key (.p8) to Railway.
+#   bin/setup-apns-key ~/Downloads/AuthKey_ABC123DEFG.p8
+# Sets APNS_KEY_P8 (the file's text), APNS_KEY_ID (from the file name) and APNS_ENV=development, which Xcode
+# builds need. Before TestFlight or the App Store, remove APNS_ENV (production is the default). Prints no key text.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+file="${1:-}"
+[ -f "$file" ] || { echo "usage: bin/setup-apns-key ~/Downloads/AuthKey_XXXXXXXXXX.p8"; exit 2; }
+key_id=$(basename "$file" | sed -n 's/^AuthKey_\([A-Z0-9]\{10\}\)\.p8$/\1/p')
+[ -n "$key_id" ] || { echo "The file name should look like AuthKey_ABC123DEFG.p8 (that's where the Key ID comes from)."; exit 2; }
+grep -q "BEGIN PRIVATE KEY" "$file" || { echo "That file doesn't look like an Apple .p8 key."; exit 2; }
+
+railway variables --service snow-way --skip-deploys --set-from-stdin APNS_KEY_P8 < "$file" >/dev/null
+printf '%s' "$key_id" | railway variables --service snow-way --skip-deploys --set-from-stdin APNS_KEY_ID >/dev/null
+printf '%s' "development" | railway variables --service snow-way --set-from-stdin APNS_ENV >/dev/null
+echo "Done. Key $key_id saved. Railway is redeploying; iPhone notifications go live in about 2 minutes."
+echo "Keep the .p8 file somewhere safe (a password manager). Apple only lets you download it once."
