@@ -82,13 +82,74 @@ All functionality is available without login.
 ### News app / COVID / government / financial features
 No to all.
 
-## Apple App Store (later, after the native build)
+## Apple App Store
 
-**Subtitle** (30 max): Powder rankings and alerts
-**Promotional text** (170 max): Big storm coming? Snow Way ranks 214 ski resorts by the next 7 days of snow and sends a powder alert when your resort is about to get hit.
-**Keywords** (100 max, commas, no spaces): ski,snow,forecast,powder,snow report,resort,snowboard,epic,ikon,weather,alerts,opensnow
-  (Drop "opensnow" if Apple rejects competitor names.)
-**Description:** same as the Play full description.
+Updated 2026-11-28. Apple searches the app name, subtitle and keyword field together, so no word repeats across them
+("ski", "snow" and "forecasts" are already in the name).
+
+**App name** (30 max): Snow Way: Ski Snow Forecasts
+**Subtitle** (30 max): Powder alerts & resort reports (30)
+**Promotional text** (170 max, can change anytime without review):
+> Big storm coming? Snow Way ranks 214 ski resorts by the snow in the next 7 days and pings you before your mountain gets hit. Free, no account.
+
+**Keywords** (100 max, commas, no spaces; check the count in App Store Connect):
+`powder,resort,report,snowboard,epic,ikon,indy,alerts,weather,mountain,conditions,widget,crew,trip`
+(Leave out competitor names such as OpenSnow; Apple can reject them.)
+
+**Description:**
+> Find the ski resort getting the most snow. Snow Way ranks 214 ski resorts in North America, Japan, Europe and the Southern Hemisphere by the next 7 days of forecast snow, so you know where the powder is before you book.
+>
+> POWDER ALERTS
+> • A notification when a big storm lines up at your resort, with a forecast picture and a Places to stay button
+> • Big storms (18"+) break through Focus so you don't miss them
+>
+> YOUR PASS, YOUR CREW
+> • Pick Epic, Ikon, Indy or Mountain Collective and see the powder you can ski first
+> • Ski crews: one link for the group chat. Everyone adds their pass and sees where you can all ski
+>
+> AT A GLANCE
+> • Home Screen and Lock Screen widgets, and a Control Center button
+> • Siri: "Where's the powder in Snow Way?"
+> • Apple Watch app and watch face complication
+>
+> PLAN THE TRIP
+> • 7 and 14-day snow forecasts, summit totals and hourly weather for every resort
+> • Resorts near you, or near any ski town you're heading to
+> • Places to stay and flights for powder weeks
+>
+> FREE, NO ACCOUNT
+> Every forecast is free. No sign-up, no paywall.
+>
+> Forecasts come from weather models and change, especially beyond a few days. Always check the resort's own snow report before you drive.
+
+**Category:** Weather (primary), Sports (secondary).
+**Age rating:** 4+ (answer No to everything).
+**Price:** Free. In-App Purchases: none.
+**Copyright:** 2026 Fast City LLC.
+**Support URL:** https://snowway.app/about  **Marketing URL:** https://snowway.app/app  **Privacy:** https://snowway.app/privacy
+
+### Screenshots (docs/store-assets/app, 1320x2868, upload in this order)
+The first three carry most of the decision (few people scroll past them), so they lead with the biggest reasons to download.
+1. `ios-6.9-1-powder`: Where's the powder this week? (home, real data)
+2. `ios-6.9-2-alerts`: Powder alerts before the storm (lock screen notification)
+3. `ios-6.9-3-widgets`: Snow on your Home Screen (widgets, Control Center)
+4. `ios-6.9-4-crew`: Find where your crew can all ski
+5. `ios-6.9-5-resort`: Every resort, every inch
+6. `ios-6.9-6-siri-watch`: Ask Siri. Glance at your Watch.
+7. `ios-6.9-7-trip`: Plan the trip anywhere
+8. `ios-6.9-8-free`: Free. No account. No paywall.
+
+Rebuild them with fresh numbers: `node script/store_shots/capture.cjs https://snowway.app tmp/store_shots/raw` (with
+`CREW_PATH=/crew/vuhjpk62`), then `node script/store_shots/frames.cjs tmp/store_shots/raw docs/store-assets/app`.
+After launch, test screenshot 1 with App Store Connect's Product Page Optimization (A/B test on real traffic).
+
+### App Review notes (paste into "Notes" in App Store Connect)
+> Snow Way is free and needs no account. Everything works without signing in.
+> Notifications: open any resort and tap "Get <resort> powder alerts". A welcome notification arrives right away.
+> Widgets: Powder Now and My Resort. Siri: "Where's the powder in Snow Way?". Apple Watch app included.
+> Ski crews: tap the Crew tab, make a crew, and share the link.
+> Tip jar: on the US storefront only, an optional "Buy me a hot chocolate" link opens Stripe in Safari, as allowed for US apps under guideline 3.1.1(a). It's hidden on other storefronts. It unlocks nothing in the app.
+> The app shows snowway.app's own pages plus native features (notifications, widgets, Siri, Live Activities, Watch).
 
 ### App Privacy ("nutrition label")
 - Contact Info > Email Address: collected, linked to the user (it is their email), not used for tracking. Purpose: App Functionality.
@@ -102,5 +163,5 @@ No to all.
 In `docs/store-assets/`:
 - `play-icon-512.png`: 512x512 icon
 - `play-feature-graphic.png`: 1024x500 feature graphic
-- `play-phone-*.png`: 1080x1920 phone screenshots (Play needs 2 to 8, ratio no more than 2:1)
-- `ios-6.9-*.png`: 1320x2868 iPhone screenshots for the App Store (6.9" display size)
+- `app/ios-6.9-*.png`: 8 framed iPhone screenshots for the App Store (1320x2868, 6.9" display size)
+- `app/play-phone-*.png`: 5 framed phone screenshots for Google Play (1080x1920; no Siri, Watch or iPhone widgets)
