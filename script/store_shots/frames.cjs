@@ -164,6 +164,8 @@ const slides = [
 ]
 
 const formats = [
+  // App Store Connect's main iPhone slot (6.1"/6.3", Dynamic Island) takes 1206x2622; it scales down for older phones.
+  { key: "ios-6.3", w: 402, h: 874, scale: 3, vars: "--h1:37px;--sub:16px;--phone-top:242px;--phone-w:320px" },
   { key: "ios-6.9", w: 440, h: 956, scale: 3, vars: "--h1:40px;--sub:17px;--phone-top:262px;--phone-w:350px" },
   { key: "play-phone", w: 360, h: 640, scale: 3, vars: "--h1:31px;--sub:14px;--phone-top:196px;--phone-w:268px" },
 ]
@@ -177,7 +179,7 @@ const formats = [
     const set = f.key === "play-phone" ? slides.filter((s) => !s.iosOnly) : slides
     for (const [i, s] of set.entries()) {
       // Play phones are shorter: the Watch shrinks and moves up.
-      const extra = f.key === "play-phone" ? ".ios{display:none!important}" : ".play{display:none!important}"
+      const extra = (f.key === "play-phone" ? ".ios{display:none!important}" : ".play{display:none!important}") + (f.key === "ios-6.3" ? ".watch{transform:scale(.9);transform-origin:top right}" : "")
       await pg.setContent(`<!doctype html><html><head><style>${css}${extra}</style></head>
         <body style="--w:${f.w}px;--h:${f.h}px;${f.vars}">${flakes(70, i + 7)}${ridge}
         <div class="copy"><h1>${s.h}</h1><p class="sub">${s.s}</p></div>${s.body}</body></html>`, { waitUntil: "load" })

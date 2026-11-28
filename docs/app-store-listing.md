@@ -123,12 +123,13 @@ Updated 2026-11-28. Apple searches the app name, subtitle and keyword field toge
 > Forecasts come from weather models and change, especially beyond a few days. Always check the resort's own snow report before you drive.
 
 **Category:** Weather (primary), Sports (secondary).
-**Age rating:** 4+ (answer No to everything).
+**Age rating:** 13+ (No or None everywhere except "Infrequent" alcohol references, for the "Buy the après round" tip).
 **Price:** Free. In-App Purchases: none.
 **Copyright:** 2026 Fast City LLC.
 **Support URL:** https://snowway.app/about  **Marketing URL:** https://snowway.app/app  **Privacy:** https://snowway.app/privacy
 
-### Screenshots (docs/store-assets/app, 1320x2868, upload in this order)
+### Screenshots (docs/store-assets/app)
+Upload `ios-6.3-*` (1206x2622, App Store Connect's main iPhone slot) in this order. `ios-6.9-*` are spares. Apple Watch: `watch/watch-1-powder.png`.
 The first three carry most of the decision (few people scroll past them), so they lead with the biggest reasons to download.
 1. `ios-6.9-1-powder`: Where's the powder this week? (home, real data)
 2. `ios-6.9-2-alerts`: Powder alerts before the storm (lock screen notification)
