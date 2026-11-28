@@ -5,13 +5,13 @@ import { Controller } from "@hotwired/stimulus"
 const KEY = "snowway_near_me"
 
 export default class extends Controller {
-  static targets = ["status", "results", "prompt", "again"]
-  static values = { resorts: Array }
+  static targets = ["status", "results", "prompt", "again", "place"]
+  static values = { resorts: Array, hubs: Array }
 
   connect() {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) || "null")
-      if (saved && Date.now() - saved.at < 7 * 864e5) this.render(saved.lat, saved.lon)
+      if (saved && Date.now() - saved.at < 7 * 864e5) this.render(saved.lat, saved.lon, saved.label ? `Near ${saved.label}: ` : "")
     } catch (e) {}
   }
 
@@ -37,12 +37,34 @@ export default class extends Controller {
     )
   }
 
+  // "Planning a trip somewhere else?": a resort or city name instead of the phone's location (e.g. Vail from Texas).
+  search(event) {
+    event.preventDefault()
+    const q = this.placeTarget.value.trim().toLowerCase()
+    if (!q) return
+    const places = [
+      ...this.hubsValue.map((h) => ({ name: h.n, la: h.la, lo: h.lo })),
+      ...this.resortsValue.map((r) => ({ name: r.n, la: r.la, lo: r.lo }))
+    ]
+    const hit = places.find((p) => p.name.toLowerCase() === q) ||
+                places.find((p) => p.name.toLowerCase().startsWith(q)) ||
+                places.find((p) => p.name.toLowerCase().includes(q))
+    if (!hit) { this.statusTarget.textContent = `Couldn't find "${this.placeTarget.value.trim()}". Try a resort like Vail or a city like Denver.`; return }
+    try { localStorage.setItem(KEY, JSON.stringify({ lat: hit.la, lon: hit.lo, at: Date.now(), label: hit.name })) } catch (e) {}
+    this.placeTarget.blur()
+    this.render(hit.la, hit.lo, `Near ${hit.name}: `)
+    window.snowwayApp?.haptic?.("success")
+    window.posthog?.capture?.("near_me_search", { place: hit.name })
+  }
+
   render(lat, lon, note = "") {
     const nearest = this.resortsValue
       .map((r) => ({ ...r, mi: this.miles(lat, lon, r.la, r.lo) }))
       .sort((a, b) => a.mi - b.mi)
       .slice(0, 12)
-    this.statusTarget.textContent = `${note}The ${nearest.length} closest resorts Snow Way tracks (straight-line miles).`
+    const line = `the ${nearest.length} closest resorts Snow Way tracks (straight-line miles).`
+    const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1)
+    this.statusTarget.textContent = note.endsWith(": ") ? note + line : note + cap(line)
     if (this.hasPromptTarget) this.promptTarget.classList.add("hidden")
     if (this.hasAgainTarget) this.againTarget.classList.remove("hidden")
     this.resultsTarget.innerHTML = nearest.map((r) => `

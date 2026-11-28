@@ -14,7 +14,7 @@
 <% end %>
 <div class="min-h-screen">
   <%= render "shared/header" %>
-  <main id="main" class="max-w-3xl mx-auto px-4 sm:px-6 py-8" data-controller="nearby" data-nearby-resorts-value="<%= @resorts.to_json %>">
+  <main id="main" class="max-w-3xl mx-auto px-4 sm:px-6 py-8" data-controller="nearby" data-nearby-resorts-value="<%= @resorts.to_json %>" data-nearby-hubs-value="<%= @hubs.map { |h| { n: h.city, la: h.lat, lo: h.lon } }.to_json %>">
     <%= render "shared/breadcrumbs", crumbs: [ [ "Ski Resorts by State", regions_path ], [ "Near Me", nil ] ] %>
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Ski resorts near me</h1>
     <section class="mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5" data-nearby-target="prompt">
@@ -22,7 +22,19 @@
       <button type="button" data-action="nearby#locate" class="mt-4 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-5 py-3 transition">📍 Use my location</button>
     </section>
     <p class="text-slate-300 text-sm mb-3" aria-live="polite"><span data-nearby-target="status"></span>
-      <button type="button" data-action="nearby#locate" data-refresh="1" data-nearby-target="again" class="hidden ml-1 text-cyan-300 underline underline-offset-2 cursor-pointer py-2">Update location</button></p>
+      <button type="button" data-action="nearby#locate" data-refresh="1" data-nearby-target="again" class="hidden ml-1 text-cyan-300 underline underline-offset-2 cursor-pointer py-2">Use my location</button></p>
+    <form data-action="submit->nearby#search" class="mb-4" role="search">
+      <label for="near-place" class="block text-sm font-semibold text-slate-300 mb-2">Planning a trip somewhere else?</label>
+      <div class="flex gap-2">
+        <input id="near-place" list="near-places" data-nearby-target="place" autocomplete="off" placeholder="Type a resort or city, like Vail or Denver"
+               class="flex-1 min-w-0 bg-slate-800 border border-slate-600 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+        <button type="submit" class="shrink-0 bg-slate-700 hover:bg-slate-600 rounded-xl px-4 font-semibold transition">Go</button>
+      </div>
+      <datalist id="near-places">
+        <% @hubs.each do |h| %><option value="<%= h.city %>"><% end %>
+        <% @resorts.each do |r| %><option value="<%= r[:n] %>"><% end %>
+      </datalist>
+    </form>
     <ul class="space-y-2 mb-10" data-nearby-target="results"></ul>
 
     <h2 class="text-xl font-bold mb-3">Or pick a city</h2>
