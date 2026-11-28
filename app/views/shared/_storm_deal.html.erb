@@ -6,9 +6,9 @@
       <span class="block font-bold text-white text-base">❄️ Big storm: <%= inches(storm[:total]) %> forecast for <%= resort.name %></span>
       <span class="text-slate-300">Heaviest snow <%= storm[:peak] == Date.current ? "today" : storm[:peak].strftime("%A") %>. Rooms for <%= storm[:checkin].strftime("%b %-d") %> to <%= storm[:checkout].strftime("%b %-d") %> go fast on powder weeks.</span>
     </p>
-    <div class="flex gap-2 shrink-0">
-      <a href="<%= Affiliate.hotels_url(resort, checkin: storm[:checkin], checkout: storm[:checkout]) %>" target="_blank" rel="sponsored nofollow noopener" class="bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-4 py-2 text-sm text-center transition">Find a room</a>
-      <a href="<%= Affiliate.flights_url(resort.nearest_airport_code, checkin: storm[:checkin], checkout: storm[:checkout]) %>" target="_blank" rel="sponsored nofollow noopener" class="border border-slate-600 hover:border-cyan-400 rounded-lg px-4 py-2 text-sm text-center transition">Flights to <%= resort.nearest_airport_code %></a>
+    <div class="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
+      <a href="<%= Affiliate.hotels_url(resort, checkin: storm[:checkin], checkout: storm[:checkout]) %>" target="_blank" rel="sponsored nofollow noopener" class="bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-4 py-2.5 text-sm text-center transition">Find a room</a>
+      <a href="<%= Affiliate.flights_url(resort.nearest_airport_code, checkin: storm[:checkin], checkout: storm[:checkout]) %>" target="_blank" rel="sponsored nofollow noopener" class="border border-slate-600 hover:border-cyan-400 rounded-lg px-4 py-2.5 text-sm text-center font-semibold transition">Flights to <%= resort.nearest_airport_code %></a>
     </div>
   </aside>
 <% end %>

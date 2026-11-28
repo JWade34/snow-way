@@ -8,7 +8,13 @@ export default class extends Controller {
   static targets = ["offer", "on", "blocked", "ios", "error", "button", "deals"]
   static values = { resortId: String, placement: String, crewToken: String }
 
-  connect() { this.refresh() }
+  connect() {
+    this.refresh()
+    this.onChange = () => this.refresh() // another push button on this page turned alerts on or off
+    window.addEventListener("snowway:push-changed", this.onChange)
+  }
+
+  disconnect() { window.removeEventListener("snowway:push-changed", this.onChange) }
 
   get key() { return this.crewTokenValue ? `snowway_push:crew:${this.crewTokenValue}` : `snowway_push:${this.resortIdValue || "all"}` }
   get vapid() { return document.querySelector('meta[name="vapid-public-key"]')?.content }
@@ -159,6 +165,7 @@ export default class extends Controller {
     } finally {
       this.busy(false)
       this.refresh()
+      window.dispatchEvent(new CustomEvent("snowway:push-changed"))
     }
   }
 
@@ -179,6 +186,7 @@ export default class extends Controller {
     } finally {
       this.busy(false)
       this.refresh()
+      window.dispatchEvent(new CustomEvent("snowway:push-changed"))
     }
   }
 

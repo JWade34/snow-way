@@ -1,28 +1,30 @@
-<%# locals: (resort: nil, placement:, card: false, crew: nil) -%>
+<%# locals: (resort: nil, placement:, card: false, crew: nil, hero: false) -%>
 <%# Phone notification option for powder alerts. Hidden until push_controller.js knows what this browser supports. -%>
 <% return unless PushSubscription.enabled? %>
 <% what = crew ? "#{crew.name} crew powder alerts" : (resort ? "#{resort.name} powder alerts" : "powder alerts") %>
 <div data-controller="push" data-push-resort-id-value="<%= resort&.id %>" data-push-placement-value="<%= placement %>"<% if crew %> data-push-crew-token-value="<%= crew.token %>"<% end %>
-     class="hidden <%= card ? "bg-slate-800/40 border border-slate-700 rounded-xl p-5 mb-10" : "mt-3 pt-3 border-t border-slate-700/60 text-sm" %>">
+     class="hidden <%= if hero then "hero-push mt-4 text-sm" elsif card then "bg-slate-800/40 border border-slate-700 rounded-xl p-5 mb-10" else "mt-3 pt-3 border-t border-slate-700/60 text-sm" end %>">
   <% if card %><h2 class="text-xl font-bold mb-2"><%= crew ? "Get a crew powder alert" : "Powder alerts on your phone" %></h2><% end %>
-  <div data-push-target="offer" class="hidden"><div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-    <span class="text-slate-300"><%= if crew then "Get a notification when a resort your whole crew can ski has #{Crew::ALERT_INCHES}\"+ coming in the next 3 days."
+  <div data-push-target="offer" class="hidden"><div class="flex flex-wrap items-center <%= hero ? "justify-center" : "" %> gap-x-3 gap-y-2">
+    <span class="text-slate-300<%= " hidden" if hero %>"><%= if crew then "Get a notification when a resort your whole crew can ski has #{Crew::ALERT_INCHES}\"+ coming in the next 3 days."
           elsif card then "Get a notification when #{resort ? resort.name : "a resort"} has a big storm in the forecast. No email needed."
           else %(<span class="web-only">Rather get a phone notification?</span><span class="app-only">Get a notification when #{ERB::Util.html_escape(resort ? resort.name : "a resort")} has a big storm coming. One tap, no email.</span>).html_safe end %></span>
-    <button type="button" data-push-target="button" data-action="push#enable" class="inline-flex items-center gap-1.5 <%= card ? "bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-2" : "text-cyan-300 hover:text-cyan-200 font-semibold underline underline-offset-2 py-2.5 -my-2.5" %> cursor-pointer transition">
+    <button type="button" data-push-target="button" data-action="push#enable" class="inline-flex items-center gap-1.5 <%= if hero then "bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-full px-5 py-2.5" elsif card then "bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-2" else "text-cyan-300 hover:text-cyan-200 font-semibold underline underline-offset-2 py-2.5 -my-2.5" end %> cursor-pointer transition">
       <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-      Turn on notifications
+      <%= hero && resort ? "Get #{resort.name} powder alerts" : "Turn on notifications" %>
     </button>
   </div></div>
   <div data-push-target="on" class="hidden text-slate-300">
     <span class="text-emerald-300 font-semibold">Notifications are on</span> for <%= what %> on this device.
     <button type="button" data-push-target="button" data-action="push#disable" class="text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer py-2.5 -my-2.5">Turn off</button>
+    <% unless hero %>
     <label class="flex items-center gap-2 mt-2 text-slate-400 cursor-pointer py-1.5">
       <input type="checkbox" data-push-target="deals" data-action="push#toggleDeals" class="w-4 h-4 accent-cyan-400">
       Also tell me about big gear sales (a few a season)
     </label>
     <% unless crew %><p class="mt-2 text-slate-400">Skiing with friends? <%= link_to "Start a ski crew", new_crew_path, class: "text-cyan-300 underline underline-offset-2" %> and see where you can all ski.</p><% end %>
     <%= render "shared/tip_jar", placement: "push_on" %>
+    <% end %>
   </div>
   <p data-push-target="blocked" class="hidden text-slate-400">Notifications are blocked for snowway.app. To get alerts here, allow them in your browser's site settings.</p>
   <p data-push-target="ios" class="hidden text-slate-300">On iPhone? <%= link_to "Add Snow Way to your Home Screen", "/app#install-steps", class: "text-cyan-300 underline underline-offset-2" %> to get <%= what %> as notifications.</p>

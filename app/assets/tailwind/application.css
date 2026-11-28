@@ -84,6 +84,14 @@ a[href$="/affiliate-disclosure"]:hover { opacity: 0.8; }
 .native-app #alert-form[data-push-state="on"] form,
 .native-app #alert-form[data-push-state="on"] [data-push-target="on"] > :not(span):not(button) { display: none; }
 .native-app #alert-form[data-push-state="on"] [data-controller="push"] { margin-top: 0; padding-top: 0; border-top: 0; }
+/* App home: the #1 card fits on one screen even with a long, two-line resort name. */
+.native-app .top-card { padding: 1rem; }
+.native-app .top-card h2 { font-size: 1.625rem; }
+.native-app .top-card .top-total { font-size: 3.75rem; }
+.native-app .top-card .top-total .absolute { font-size: 1.875rem; }
+.native-app .top-card dl { margin-bottom: 0.75rem; }
+/* Resort header in the app: one-tap alerts; the email link shows only if notifications aren't available. */
+.native-app .hero-push:not(.hidden) ~ .hero-email { display: none; }
 /* The iPhone app shows the forecast, not the site map: SEO-only sections carry .web-only. */
 .native-app .web-only { display: none !important; }
 /* A sideways scroller must contain its absolutely positioned children (sr-only labels), or the page scrolls sideways. */

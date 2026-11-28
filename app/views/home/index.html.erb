@@ -60,7 +60,7 @@
   <!-- Hero: answer, a resort search for people who already picked a mountain, then this week's #1 -->
   <main id="main" class="relative z-10 w-full max-w-xl mx-auto px-4 pt-6 pb-10">
     <h1 class="text-2xl md:text-3xl font-extrabold text-center leading-tight mb-2">Which ski resort is getting the most snow this week?</h1>
-    <p class="text-slate-400 text-sm text-center mb-5">Snow Way ranks <%= @resort_count %> North American ski resorts by 7-day forecast snow, updated every 6 hours, plus <%= link_to "#{Resort.international.count} international resorts", regions_path, class: "underline underline-offset-2" %>.</p>
+    <p class="web-only text-slate-400 text-sm text-center mb-5">Snow Way ranks <%= @resort_count %> North American ski resorts by 7-day forecast snow, updated every 6 hours, plus <%= link_to "#{Resort.international.count} international resorts", regions_path, class: "underline underline-offset-2" %>.</p>
 
     <form action="<%= resorts_path %>" class="mb-6" data-controller="resort-search" data-action="submit->resort-search#go" role="search">
       <label for="resort-search" class="block text-sm font-semibold text-slate-200 mb-2">Already know where you're going?</label>
@@ -76,11 +76,11 @@
 
     <% if @top_resort %>
       <% total = @top_resort.projected_snowfall_7_day %>
-      <section class="bg-slate-800/60 border border-slate-700 rounded-2xl p-5 text-center mb-6" aria-labelledby="top-resort">
+      <section class="top-card bg-slate-800/60 border border-slate-700 rounded-2xl p-5 text-center mb-6" aria-labelledby="top-resort">
         <p class="text-cyan-300 text-xs font-semibold uppercase tracking-widest mb-1">#1 for powder this week</p>
         <h2 id="top-resort" class="text-3xl md:text-4xl font-extrabold leading-tight"><%= @top_resort.name %></h2>
         <p class="text-slate-400 text-sm mb-3"><%= @top_resort.state_province %>, <%= @top_resort.country %></p>
-        <p class="text-7xl md:text-8xl font-extrabold text-cyan-300 leading-none">
+        <p class="top-total text-7xl md:text-8xl font-extrabold text-cyan-300 leading-none">
           <span class="relative inline-block"><%= total %><span class="absolute left-full top-1 ml-1 text-4xl md:text-5xl" aria-hidden="true">"</span></span><span class="sr-only"> inches</span>
         </p>
         <p class="text-slate-400 text-sm mt-2 mb-4">forecast over the next 7 days (mid-mountain)</p>
