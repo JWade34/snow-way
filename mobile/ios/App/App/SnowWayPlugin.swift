@@ -31,7 +31,10 @@ public class SnowWayPlugin: CAPPlugin, CAPBridgedPlugin {
 
     // The visitor's ski pass (epic, ikon, indy, mountain_collective, none). Siri's answers filter to it.
     @objc func setPass(_ call: CAPPluginCall) {
-        UserDefaults.standard.set(call.getString("pass"), forKey: SnowWayAPI.passKey)
+        let pass = call.getString("pass")
+        UserDefaults.standard.set(pass, forKey: SnowWayAPI.passKey)
+        UserDefaults(suiteName: SnowWayAPI.phoneGroup)?.set(pass, forKey: SnowWayAPI.passKey)
+        WidgetCenter.shared.reloadAllTimelines() // widgets switch to the new pass right away
         call.resolve()
     }
 

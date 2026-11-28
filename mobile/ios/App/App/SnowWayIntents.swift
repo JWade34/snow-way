@@ -11,7 +11,7 @@ struct WheresThePowderIntent: AppIntent {
     static var description = IntentDescription("The ski resorts getting the most snow in the next 7 days.")
 
     func perform() async throws -> some IntentResult & ProvidesDialog & ShowsSnippetView {
-        let pass = UserDefaults.standard.string(forKey: SnowWayAPI.passKey)
+        let pass = SnowWayAPI.savedPass
         let top = try await SnowWayAPI.powder(limit: 3, pass: pass)
         guard let first = top.first else {
             return .result(dialog: "I couldn't get the forecast right now.", view: PowderSnippet(resorts: []))

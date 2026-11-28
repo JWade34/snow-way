@@ -19,6 +19,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         ])
         let defaults = UserDefaults.standard
         defaults.set(defaults.integer(forKey: "snowway.sessions") + 1, forKey: "snowway.sessions")
+        // Older builds kept the pass only in the app's own defaults: share it with the widgets once.
+        let group = UserDefaults(suiteName: SnowWayAPI.phoneGroup)
+        if group?.string(forKey: SnowWayAPI.passKey) == nil, let pass = defaults.string(forKey: SnowWayAPI.passKey) {
+            group?.set(pass, forKey: SnowWayAPI.passKey)
+        }
         if #available(iOS 16.0, *) { SnowWayShortcuts.updateAppShortcutParameters() }
         StormActivityManager.start()
         return true

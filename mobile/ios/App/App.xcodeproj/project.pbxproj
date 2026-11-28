@@ -159,6 +159,7 @@
 		A97D28DA8D0951FF4E820BC3 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/SwiftUI.framework; sourceTree = DEVELOPER_DIR; };
 		CF51333F29D6D363E72E03DC /* SnowWayWatchWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SnowWayWatchWidget.swift; sourceTree = "<group>"; };
 		CF7E4B98119F79DC571ED760 /* StormAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StormAttributes.swift; sourceTree = "<group>"; };
+		F16D62B614992419EF33CBCE /* SnowWayWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = SnowWayWidget.entitlements; sourceTree = "<group>"; };
 		F1DE4429B5F484661EA15CEC /* SnowWayWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SnowWayWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F3148276DD617DCE87BEB7D0 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -215,6 +216,7 @@
 				894FADBB70BA2B8E47135F34 /* Info.plist */,
 				31FF16D36B6A26AE1B3E7E65 /* StormLiveActivity.swift */,
 				92D3D763914482227935B1C4 /* PrivacyInfo.xcprivacy */,
+				F16D62B614992419EF33CBCE /* SnowWayWidget.entitlements */,
 			);
 			name = SnowWayWidget;
 			path = SnowWayWidget;
@@ -638,6 +640,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = SnowWayWidget/SnowWayWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = K36P898K34;
@@ -717,6 +720,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = SnowWayWidget/SnowWayWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = K36P898K34;

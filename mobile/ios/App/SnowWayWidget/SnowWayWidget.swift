@@ -9,7 +9,10 @@ struct PowderEntry: TimelineEntry {
     let date: Date
     let resorts: [SnowWayAPI.Resort]
     var threeDay = false // tappable toggle: next 3 days instead of next 7
+    var passName: String? = nil // "Epic" when the app is set to a pass
 }
+
+private func passName() -> String? { SnowWayAPI.savedPass.flatMap { SnowWayAPI.passNames[$0] } }
 
 // Tapping "7 days / 3 days" on a widget flips the window. Runs in the widget, no app launch.
 struct ToggleWindowIntent: AppIntent {
@@ -36,9 +39,9 @@ struct PowderProvider: TimelineProvider {
     func getSnapshot(in context: Context, completion: @escaping (PowderEntry) -> Void) { completion(placeholder(in: context)) }
     func getTimeline(in context: Context, completion: @escaping (Timeline<PowderEntry>) -> Void) {
         Task {
-            var resorts = (try? await SnowWayAPI.powder(limit: 4)) ?? []
+            var resorts = (try? await SnowWayAPI.powder(limit: 4, pass: SnowWayAPI.savedPass)) ?? []
             if threeDay() { resorts.sort { ($0.next3DaysIn ?? 0) > ($1.next3DaysIn ?? 0) } }
-            completion(Timeline(entries: [PowderEntry(date: Date(), resorts: resorts, threeDay: threeDay())], policy: .after(nextRefresh())))
+            completion(Timeline(entries: [PowderEntry(date: Date(), resorts: resorts, threeDay: threeDay(), passName: passName())], policy: .after(nextRefresh())))
         }
     }
 }
@@ -50,7 +53,7 @@ struct ResortProvider: AppIntentTimelineProvider {
         var resorts: [SnowWayAPI.Resort] = []
         if let slug = configuration.resort?.id, let r = try? await SnowWayAPI.resort(slug) {
             resorts = [r]
-        } else if let top = try? await SnowWayAPI.powder(limit: 1) {
+        } else if let top = try? await SnowWayAPI.powder(limit: 1, pass: SnowWayAPI.savedPass) {
             resorts = top
         }
         return Timeline(entries: [PowderEntry(date: Date(), resorts: resorts, threeDay: threeDay())], policy: .after(nextRefresh()))
@@ -144,7 +147,7 @@ struct PowderView: View {
 struct PowderNowWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "PowderNow", provider: PowderProvider()) { entry in
-            PowderView(entry: entry, title: "Powder now")
+            PowderView(entry: entry, title: entry.passName.map { "Powder on \($0)" } ?? "Powder now")
         }
         .configurationDisplayName("Powder Now")
         .description("The ski resorts getting the most snow in the next 7 days.")
