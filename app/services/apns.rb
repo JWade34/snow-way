@@ -1,6 +1,8 @@
 # Sends powder alerts to the Snow Way iPhone app through Apple Push Notification service (token auth).
 # Off until these Railway variables exist: APNS_KEY_P8 (the .p8 key's text), APNS_KEY_ID.
-# APNS_ENV=development for Xcode builds; App Store and TestFlight builds use production (the default).
+# Xcode builds get tokens for Apple's sandbox servers; App Store and TestFlight builds get production tokens.
+# Each push goes to production first (sandbox first if APNS_ENV=development) and retries the other one when Apple
+# answers BadDeviceToken, so both kinds of build get notifications with the same settings.
 module Apns
   TEAM_ID = "K36P898K34" # Fast City LLC
   TOPIC = "app.snowway"  # bundle ID
@@ -31,7 +33,7 @@ module Apns
     notification.mutable_content = 1 if image
     notification.custom_payload = { url: url, image: image, stay_url: stay_url }.compact
     notification.expiration = 12.hours.from_now.to_i
-    response = connection.push(notification, timeout: 10)
+    response = push(notification)
     return Result.new(ok: false, gone: false) unless response
     gone = response.status == "410" || (response.status == "400" && response.body["reason"].in?(%w[BadDeviceToken DeviceTokenNotForTopic]))
     Result.new(ok: response.ok?, gone: gone)
@@ -67,15 +69,26 @@ module Apns
       n.attributes_type = "StormAttributes"
       n.attributes = attributes
     end
-    response = connection.push(n, timeout: 10)
+    response = push(n)
     return Result.new(ok: false, gone: false) unless response
     Result.new(ok: response.ok?, gone: response.status == "410" || (response.status == "400" && response.body["reason"] == "BadDeviceToken"))
   end
 
-  def connection
-    @connection ||= begin
-      options = { auth_method: :token, cert_path: StringIO.new(ENV.fetch("APNS_KEY_P8").gsub("\\n", "\n")), key_id: ENV.fetch("APNS_KEY_ID"), team_id: TEAM_ID }
-      ENV["APNS_ENV"] == "development" ? Apnotic::Connection.development(options) : Apnotic::Connection.new(options)
+  # Sends to the main server; a BadDeviceToken there usually means the token belongs to the other one.
+  def push(notification)
+    response = connection(primary_env).push(notification, timeout: 10)
+    return response unless response && response.status == "400" && response.body["reason"] == "BadDeviceToken"
+    connection(primary_env == :production ? :development : :production).push(notification, timeout: 10) || response
+  end
+
+  def primary_env = ENV["APNS_ENV"] == "development" ? :development : :production
+
+  def connection(env = primary_env)
+    @connections ||= {}
+    @connections[env] ||= begin
+      key = ENV.fetch("APNS_KEY_P8").gsub("\\n", "\n")
+      options = { auth_method: :token, cert_path: StringIO.new(key), key_id: ENV.fetch("APNS_KEY_ID"), team_id: TEAM_ID }
+      env == :development ? Apnotic::Connection.development(options) : Apnotic::Connection.new(options)
     end
   end
 end
