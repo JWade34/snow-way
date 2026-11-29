@@ -1,17 +1,39 @@
 import { Controller } from "@hotwired/stimulus"
 
 // "Share this storm": one tap opens the phone's share sheet with a ready-made message and the link (its preview
-// uses the page's forecast card). Without a share sheet (desktops, Android's in-app browser): text a friend on
-// phones, copy the link everywhere. Nothing is sent automatically.
+// uses the page's forecast card). With an image value (a ShareCard), phones that can share files send the picture
+// itself with the message. Without a share sheet (desktops, Android's in-app browser): text a friend on phones,
+// copy the link everywhere. Nothing is sent automatically.
 export default class extends Controller {
   static targets = ["native", "sms", "copyLabel"]
-  static values = { url: String, text: String, placement: String }
+  static values = { url: String, text: String, placement: String, image: String }
 
   connect() {
     const sheet = !!navigator.share
     const phone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
     this.nativeTargets.forEach((el) => { el.hidden = !sheet })
     this.smsTargets.forEach((el) => { el.hidden = sheet || !phone })
+    // Fetch the picture before the tap: Safari opens the share sheet only right after a tap, so it can't wait for a download.
+    if (this.imageValue && navigator.canShare && "IntersectionObserver" in window) {
+      this.observer = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { this.prefetch(); this.observer.disconnect() }
+      })
+      this.observer.observe(this.element)
+    }
+  }
+
+  disconnect() { this.observer?.disconnect() }
+
+  prefetch() {
+    this.file ||= fetch(this.imageValue)
+      .then((r) => (r.ok ? r.blob() : null))
+      .then((blob) => {
+        if (!blob) return null
+        const file = new File([blob], this.imageValue.split("/").pop().split("?")[0], { type: "image/png" })
+        return navigator.canShare({ files: [file] }) ? file : null
+      })
+      .catch(() => null)
+    return this.file
   }
 
   capture(method) {
@@ -21,9 +43,17 @@ export default class extends Controller {
   track(event) { this.capture(event.currentTarget.dataset.method) }
 
   async share() {
-    this.capture("share_sheet")
     window.snowwayApp?.haptic?.("light")
-    try { await navigator.share({ title: document.title, text: this.textValue, url: this.urlValue }) } catch (_) {}
+    const file = this.file ? await this.file : null
+    try {
+      if (file) {
+        this.capture("image")
+        await navigator.share({ files: [file], text: `${this.textValue} ${this.urlValue}` })
+      } else {
+        this.capture("share_sheet")
+        await navigator.share({ title: document.title, text: this.textValue, url: this.urlValue })
+      }
+    } catch (_) {}
   }
 
   async copy() {

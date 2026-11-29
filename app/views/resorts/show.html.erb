@@ -75,7 +75,8 @@
       <% week = @resort.projected_snowfall_7_day.to_f.round %>
       <%= render "shared/share_storm", placement: "resort", url: resort_url(@resort, host: "snowway.app", protocol: "https"), css: "mt-4",
                  label: week >= 3 ? "Share this storm" : "Share forecast",
-                 text: week >= 3 ? "#{@resort.name} is getting #{week}\" of snow in the next 7 days. Who's in?" : "Here's the #{@resort.name} snow forecast for this week." %>
+                 text: week >= 3 ? "#{@resort.name} is getting #{week}\" of snow in the next 7 days. Who's in?" : "Here's the #{@resort.name} snow forecast for this week.",
+                 image: (resort_share_image_path(@resort.slug, size: "story", d: Date.current.strftime("%Y%m%d")) if week >= 3) %>
     </div>
 
     <%= render "shared/storm_deal", resort: @resort, summary: @summary %>

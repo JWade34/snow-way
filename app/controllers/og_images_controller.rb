@@ -19,4 +19,32 @@ class OgImagesController < ApplicationController
     send_data SocialCard.new(params[:kind], format: format, tip: params[:slug]).to_png, type: "image/png", disposition: "inline",
       filename: "snowway-#{[params[:kind], params[:slug]].compact.join("-")}-#{format}.png"
   end
+
+  # Fun images to send friends. /share/resorts/vail.png?size=story|square&d=20261129 (d keys the day's forecast, so
+  # shared links show that day's number and caches turn over daily). Rendered once per resort, size and day.
+  def share_resort
+    resort = Resort.find_by!(slug: params[:id])
+    size = share_size
+    png = Rails.cache.fetch([ "share_card", "resort", resort.id, size, Date.current ], expires_in: 1.day) { ShareCard.storm(resort, format: size).to_png }
+    send_share(png, "snowway-#{resort.slug}-#{size}.png")
+  end
+
+  # The crew's powder pick this week. Anyone with the crew link can see the crew page, so the card is no more private.
+  def share_crew
+    crew = Crew.find_by!(token: params[:token])
+    size = share_size
+    png = Rails.cache.fetch([ "share_card", "crew", crew.id, crew.updated_at.to_i, crew.members.maximum(:updated_at).to_i, size, Date.current ], expires_in: 1.day) do
+      ShareCard.crew(crew, crew.ranking.first, format: size).to_png
+    end
+    send_share(png, "snowway-crew-#{size}.png")
+  end
+
+  private
+
+  def share_size = ShareCard::FORMATS.key?(params[:size]&.to_sym) ? params[:size].to_sym : :story
+
+  def send_share(png, filename)
+    expires_in 6.hours, public: true
+    send_data png, type: "image/png", disposition: "inline", filename: filename
+  end
 end
