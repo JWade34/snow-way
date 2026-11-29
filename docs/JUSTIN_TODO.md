@@ -53,7 +53,7 @@ Last updated: 2026-11-28
 
 - [ ] Google Search Console → Performance: note top queries and pages; tell Claude about any surprises.
 - [ ] Ask Claude to "run the ChatGPT citation check" (same five questions each month; baseline in `docs/geo-checks/2026-11-06.md`: not cited yet, as expected for a new site).
-- [ ] Bing Webmaster Tools → IndexNow report: confirm submissions are succeeding (Claude submitted all 270 URLs manually on 11/5, HTTP 200; new URLs now submit automatically on every deploy).
+- [x] Bing checked 11/29: IndexNow working (10.5K URLs submitted), sitemap read 11/27 (1.0K URLs). Fixed Bing's "limited crawl capacity" warning: crawl rate set to fastest all day, and IndexNow now resubmits only resorts with snow coming (all resorts Mondays). Bing AI Performance: Copilot cited Snow Way 167 times since early November. Remaining Bing warning: too few inbound links from quality sites (see docs/outreach/2026-11-29-ai-citation-mentions-plan.md).
 
 ## Done
 - [x] Growth system upgraded (2026-11-25): UX check on every page change (phone + desktop screenshots), weekly conversion and AI-citation steps in the Monday loop, earlier signup boxes on long pages, 9 new "best time to ski in <state>" pages, resort pages say whether they're open
