@@ -1,8 +1,8 @@
 # Ski crews: one link for the group chat. Friends add their pass and see where they can all ski, ranked by snow.
 # No accounts. Each member is remembered by a signed cookie on their own device.
 class CrewsController < ApplicationController
-  rate_limit to: 20, within: 1.hour, only: [ :create, :join ], with: -> { head :too_many_requests }
-  before_action :find_crew, only: [ :show, :join, :leave, :rename ]
+  rate_limit to: 20, within: 1.hour, only: [ :create, :join, :rsvp ], with: -> { head :too_many_requests }
+  before_action :find_crew, only: [ :show, :join, :leave, :rename, :rsvp ]
 
   # The app's Crew tab: every crew you're in on this device, newest first. None yet: start one.
   def index
@@ -27,6 +27,7 @@ class CrewsController < ApplicationController
     @me = @crew.members.find_by(member_token: cookies.signed[cookie_key])
     @ranking = @crew.ranking
     @top = @ranking.first&.first
+    @inviter = @crew.members.find_by(id: params[:from]) unless @me # invite links carry ?from=<member id>
   end
 
   # Joining from a second device or browser (the app and Safari keep separate cookies) shouldn't add you twice:
@@ -41,7 +42,8 @@ class CrewsController < ApplicationController
       existing.update(pass: clean_pass) if clean_pass
       remember(@crew, existing)
     elsif @crew.members.count < Crew::MAX_MEMBERS
-      @me = @crew.members.create(member_token: SecureRandom.hex(16), name: clean_name, pass: clean_pass)
+      @me = @crew.members.create(member_token: SecureRandom.hex(16), name: clean_name, pass: clean_pass,
+                                 invited_by: @crew.members.find_by(id: params[:from]))
       remember(@crew, @me)
     end
     redirect_to crew_page_path(@crew.token)
@@ -52,6 +54,15 @@ class CrewsController < ApplicationController
     @crew.members.find_by(member_token: cookies.signed[cookie_key])&.destroy
     cookies.delete(cookie_key)
     redirect_to crew_page_path(@crew.token)
+  end
+
+  # "Who's in?" for the crew's snowiest resort this week. Members answer only for themselves.
+  def rsvp
+    me = @crew.members.find_by(member_token: cookies.signed[cookie_key])
+    resort = Resort.find_by(id: params[:resort_id])
+    answer = params[:rsvp].presence_in(CrewMember::RSVPS.keys)
+    me.update(rsvp: answer, rsvp_resort_id: resort.id, rsvp_at: Time.current) if me && resort && answer
+    redirect_to crew_page_path(@crew.token, anchor: "whos-in")
   end
 
   def rename

@@ -27,6 +27,10 @@ end %>
     <%= render "shared/byline", date: (@archived ? as_of : Date.current) %>
     <section class="mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5"><p class="text-slate-200 leading-relaxed"><%= summary %></p>
       <p class="text-slate-400 text-xs mt-3"><%= @archived ? "Archived snapshot from #{label}." : "Live rankings, updated every 6 hours. A snapshot is archived every Thursday." %> Mid-mountain forecasts from Open-Meteo.</p></section>
+    <% if lead && lead["inches"].to_f > 0 && !@archived %>
+      <%= render "shared/share_storm", placement: "powder_report", url: "https://snowway.app/powder-report", label: "Share this week's powder", css: "-mt-4 mb-8",
+                 text: "Where the powder is this week: #{top.first(3).select { |r| r["inches"].to_f > 0 }.map { |r| "#{r["name"]} #{inches(r["inches"])}" }.join(", ")}. Who's in?" %>
+    <% end %>
 
     <%= image_tag "photos/night-storm-800.webp", alt: "Justin McKelvey with arms out in the middle of a nighttime snowstorm on a snowy street", width: 800, height: 534, loading: "lazy", class: "w-full h-auto rounded-xl mb-8" %>
 

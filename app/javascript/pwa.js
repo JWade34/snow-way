@@ -80,6 +80,8 @@ document.addEventListener("click", (e) => {
   if (tip) capture("tip_click", { option: tip.dataset.tip, placement: tip.dataset.placement })
   const tab = e.target.closest?.("a[data-tab]") // iPhone app tab bar
   if (tab) capture("tab_tap", { tab: tab.dataset.tab, from: window.location.pathname })
+  const tracked = e.target.closest?.("[data-capture]") // simple one-off events, e.g. a crew's "Who's in?" answer
+  if (tracked) capture(tracked.dataset.capture, { value: tracked.value || tracked.dataset.value || null })
 })
 if (nativeApp()) {
   document.documentElement.classList.add("native-app") // CSS hides [data-tip-jar] until .tips-ok

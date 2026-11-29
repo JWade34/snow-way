@@ -1,9 +1,21 @@
 class CrewMember < ApplicationRecord
   belongs_to :crew
+  belongs_to :invited_by, class_name: "CrewMember", optional: true
+  has_many :invitees, class_name: "CrewMember", foreign_key: :invited_by_id, inverse_of: :invited_by, dependent: :nullify
+
+  RSVPS = { "in" => "I'm in", "maybe" => "Maybe", "out" => "Can't make it" }.freeze
+  RSVP_DAYS = 7 # an answer counts for the resort it was given for, for a week
+
   validates :member_token, presence: true, uniqueness: { scope: :crew_id }
   validates :name, length: { maximum: 30 }
   validates :pass, inclusion: { in: Resort::PICKABLE_PASSES.keys + [ "none" ] }, allow_nil: true
+  validates :rsvp, inclusion: { in: RSVPS.keys }, allow_nil: true
 
   def pass_label = Resort::PICKABLE_PASSES[pass] || "No pass"
   def display_name = name.presence || "A skier"
+
+  # This member's answer to "Who's in?" for that resort, if it's from the last week.
+  def rsvp_for(resort)
+    rsvp if resort && rsvp_resort_id == resort.id && rsvp_at && rsvp_at > RSVP_DAYS.days.ago
+  end
 end
