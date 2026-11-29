@@ -1,0 +1,116 @@
+<% m = MtbSize.general(MtbSize.cm(5, 9)) %>
+<% faqs = [
+  { question: "What size mountain bike do I need?", answer: "Most riders pick by height. In a general chart, riders 5'6\" to 5'10\" (168 to 178 cm) ride a medium, about a 17 to 18 inch frame. Riders 5'10\" to 6'1\" (178 to 185 cm) ride a large, and 5'2\" to 5'6\" (158 to 168 cm) a small. Each brand's chart is a little different, so check the chart for the exact bike." },
+  { question: "What size mountain bike for a 5'9\" rider?", answer: "Usually a #{m[:size] == "M" ? "medium" : m[:size]} (about a #{m[:frame]} frame). At 5'9\" (175 cm) you also fit a Trek Fuel EX in M/L, a Giant Trance in M, and you sit right on the line between M and L on a Santa Cruz Hightower." },
+  { question: "What if I'm between two mountain bike sizes?", answer: "Trek says it comes down to riding style and body shape. The bigger size has a longer reach, which is more stable on fast descents and roomier if you have a long torso or arms. The smaller size is more nimble and easier to throw around, and suits a shorter torso. Academy says to go smaller if you're unsure." },
+  { question: "Do mountain bike sizes vary by brand?", answer: "Yes. A medium Trek, Giant and Santa Cruz each cover a different height range, and Specialized uses S1 to S6 instead of S, M and L. Always check the chart for the exact bike and model year." },
+  { question: "How much standover clearance does a mountain bike need?", answer: "Santa Cruz recommends 2 to 3 inches of clearance between you and the top tube when you stand over the bike with both feet flat on the ground." },
+  { question: "Does inseam matter for mountain bike size?", answer: "Yes, especially when you're between sizes. Longer legs need more seat height and clearance, which points to the bigger frame. A shorter inseam can limit how long a dropper post you can fit on a big frame." },
+  { question: "What is Specialized S-Sizing?", answer: "Specialized sizes its newer trail and enduro bikes S1 to S6. Seat tube, head tube and standover stay similar across sizes, and mostly the length (reach) changes. The Pro's Closet says S-sizes line up in reach with regular XS to XXL, so start with the S-size that matches the size you usually ride." }
+] %>
+<% content_for(:title, "Mountain Bike Size Chart & Calculator: Frame Size by Height | Snow Way") %>
+<% content_for(:description, "What size mountain bike do I need? Enter your height to get your frame size, compare Trek, Giant and Santa Cruz size charts, and learn what to do between sizes.") %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "WebApplication", "author" => author_schema, "name" => "Mountain Bike Size Calculator", "url" => absolute_url("/mountain-bike-size-chart"), "applicationCategory" => "SportsApplication", "operatingSystem" => "Web", "dateModified" => MtbSize::READ_ON.iso8601, "offers" => { "@type" => "Offer", "price" => "0", "priceCurrency" => "USD" } },
+        breadcrumb_schema([ [ "Guides", "/guides" ], [ "Mountain Bike Size Chart", nil ] ]), faq_schema(faqs) ] }) %>
+<% end %>
+<% select_class = "w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400" %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Guides", guides_path ], [ "Mountain Bike Size Chart", nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Mountain bike size chart &amp; calculator</h1>
+    <%= render "shared/byline", date: MtbSize::READ_ON %>
+    <section class="mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5"><p class="text-slate-200 leading-relaxed"><%= faqs.first[:answer] %> Between sizes? Go bigger for stability, smaller for a playful bike.</p></section>
+
+    <section class="mb-10 bg-slate-800/30 border border-slate-700 rounded-xl p-5" data-controller="mtb-size" data-mtb-size-data-value="<%= MtbSize.to_json_data %>" aria-labelledby="calc-heading">
+      <h2 id="calc-heading" class="text-xl font-bold mb-4">Mountain bike size calculator</h2>
+      <form class="grid grid-cols-2 sm:grid-cols-4 gap-3" data-action="input->mtb-size#calculate change->mtb-size#calculate" onsubmit="return false">
+        <label class="text-sm text-slate-300">Units
+          <select data-mtb-size-target="unit" data-action="mtb-size#toggleUnit" class="<%= select_class %> mt-1"><option value="ft" selected>ft / in</option><option value="cm">cm</option></select>
+        </label>
+        <label class="text-sm text-slate-300" data-mtb-size-target="imperial">Height (ft)
+          <input type="number" min="4" max="7" value="5" data-mtb-size-target="feet" class="<%= select_class %> mt-1" inputmode="numeric">
+        </label>
+        <label class="text-sm text-slate-300" data-mtb-size-target="imperial">Height (in)
+          <input type="number" min="0" max="11" value="9" data-mtb-size-target="inches" class="<%= select_class %> mt-1" inputmode="numeric">
+        </label>
+        <label class="text-sm text-slate-300 hidden" data-mtb-size-target="metric">Height (cm)
+          <input type="number" min="120" max="215" value="175" data-mtb-size-target="cm" class="<%= select_class %> mt-1" inputmode="numeric">
+        </label>
+        <label class="text-sm text-slate-300">Inseam (optional)
+          <input type="number" min="20" max="100" placeholder="in or cm" data-mtb-size-target="inseam" class="<%= select_class %> mt-1" inputmode="decimal">
+        </label>
+      </form>
+      <div class="mt-5 bg-cyan-500/10 border border-cyan-500/30 rounded-xl p-5 text-center" aria-live="polite">
+        <p class="text-slate-300 text-sm mb-1">Your size</p>
+        <p class="text-2xl md:text-3xl font-extrabold text-cyan-300" data-mtb-size-target="result">Calculating…</p>
+        <p class="text-slate-300 text-sm mt-2" data-mtb-size-target="detail"></p>
+      </div>
+      <h3 class="font-bold mt-5 mb-1">By brand</h3>
+      <ul class="text-sm" data-mtb-size-target="brands" aria-live="polite"></ul>
+      <p class="text-slate-400 text-xs mt-2">Brand charts change between model years. Check the chart for the exact bike you're buying.</p>
+    </section>
+
+    <h2 class="text-xl font-bold mb-3">Mountain bike size chart by height</h2>
+    <p class="text-slate-300 text-sm mb-4">A general chart from Academy Sports + Outdoors. Frame size in inches is the old seat tube measure. Many brands now list only S, M and L.</p>
+    <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
+      <table class="w-full text-sm">
+        <caption class="sr-only">Mountain bike frame size by rider height</caption>
+        <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2">Rider height</th><th scope="col" class="px-3 py-2">Size</th><th scope="col" class="px-3 py-2">Frame</th></tr></thead>
+        <tbody class="divide-y divide-slate-800">
+          <% MtbSize::GENERAL.each do |size, lo, hi, frame| %>
+            <tr><th scope="row" class="px-3 py-2 text-left font-semibold"><%= MtbSize.ft_in(lo) %> to <%= MtbSize.ft_in(hi) %> <span class="text-slate-400 font-normal">(<%= lo %> to <%= hi %> cm)</span></th><td class="px-3 py-2 font-bold text-cyan-300"><%= size %></td><td class="px-3 py-2"><%= frame %></td></tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="text-xl font-bold mb-3">Trek, Giant and Santa Cruz size charts</h2>
+    <p class="text-slate-300 text-sm mb-4">Rider height by size for three popular trail bikes. The ranges overlap: in an overlap, either size can fit.</p>
+    <% MtbSize::BRANDS.each do |brand| %>
+      <% inseam = brand[:sizes].first.size > 3 %>
+      <h3 class="font-bold mb-2"><%= brand[:name] %> <span class="text-slate-400 font-normal text-sm">(chart published by <%= brand[:via] %>)</span></h3>
+      <div class="overflow-x-auto border border-slate-700 rounded-xl mb-6">
+        <table class="w-full text-sm">
+          <caption class="sr-only"><%= brand[:name] %> size chart by rider height</caption>
+          <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2">Size</th><th scope="col" class="px-3 py-2">Rider height</th><% if inseam %><th scope="col" class="px-3 py-2">Inseam</th><% end %></tr></thead>
+          <tbody class="divide-y divide-slate-800">
+            <% brand[:sizes].each do |size, lo, hi, leg_lo, leg_hi| %>
+              <tr><th scope="row" class="px-3 py-2 text-left font-bold text-cyan-300"><%= size %></th><td class="px-3 py-2"><%= MtbSize.ft_in(lo) %> to <%= MtbSize.ft_in(hi) %> <span class="text-slate-400">(<%= lo %> to <%= hi %> cm)</span></td><% if inseam %><td class="px-3 py-2"><%= leg_lo %> to <%= leg_hi %> cm</td><% end %></tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+
+    <div class="guide">
+      <h2>How to choose your mountain bike size</h2>
+      <h3>1. Start with your height</h3>
+      <p>Trek says height is the easiest way to find your frame size. Use the chart for the exact bike, since sizes vary by brand.</p>
+      <h3>2. Between sizes? Think about how you ride</h3>
+      <ul>
+        <li><strong>Size up</strong> if you like fast, rough descents and plowing through rocks, or you have a long torso or arms. A longer reach is more stable and roomier (Trek).</li>
+        <li><strong>Size down</strong> if you ride tight, technical trails, like to jump and whip, or have a shorter torso. A shorter reach is more nimble (Trek).</li>
+        <li><strong>Not sure?</strong> Academy says the smaller size is usually the safer pick.</li>
+      </ul>
+      <h3>3. Check your inseam and standover</h3>
+      <p>Two riders the same height can need different sizes. Longer legs point to the bigger frame, and a shorter inseam can limit your dropper post length on a big one (Edinburgh Bicycle Co-op). Santa Cruz recommends 2 to 3 inches of clearance over the top tube with both feet flat.</p>
+      <h3>4. Compare reach, not just the letter</h3>
+      <p>Reach is the distance from the bottom bracket to the top of the head tube. Trek says it's the most useful number for comparing sizes across brands. If you have a bike that fits, compare its reach with the new one.</p>
+      <h3>Specialized S-sizing</h3>
+      <p>Newer Specialized trail and enduro bikes come in S1 to S6. Mostly the length changes between sizes. Start with the S-size that matches the regular size you ride now.</p>
+      <h2>More tools</h2>
+      <p>Got the bike? Set your <%= link_to "mountain bike tire pressure", mtb_tire_pressure_path %>. In winter, use the <%= link_to "ski size chart", ski_size_chart_path %> or <%= link_to "snowboard size calculator", snowboard_size_chart_path %>.</p>
+      <h2>Sources</h2>
+      <p class="text-slate-400 text-sm">Read <%= MtbSize::READ_ON.strftime("%B %-d, %Y") %>.</p>
+      <ul>
+        <% MtbSize::SOURCES.each do |label, url| %><li><a href="<%= url %>" rel="nofollow noopener"><%= label %></a></li><% end %>
+      </ul>
+    </div>
+
+    <%= render "shared/calendar_cta" %>
+    <%= render "shared/faq", faqs: faqs, heading: "Mountain bike sizing FAQ" %>
+  </main>
+</div>

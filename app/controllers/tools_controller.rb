@@ -7,4 +7,10 @@ class ToolsController < ApplicationController
 
   def ski_boot_size
   end
+
+  def mtb_tire_pressure
+  end
+
+  def mtb_size
+  end
 end

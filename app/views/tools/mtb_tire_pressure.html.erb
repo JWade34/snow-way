@@ -1,0 +1,118 @@
+<% ex = TirePressure.starting_point(weight_lb: 180, style: "trail") %>
+<% ex_tubes = TirePressure.starting_point(weight_lb: 180, style: "trail", tubes: true) %>
+<% faqs = [
+  { question: "What tire pressure should I run on my mountain bike?", answer: "For a 180 lb rider on tubeless 2.4 to 2.5 inch trail tires, a good starting point is about #{ex[:front]} psi front and #{ex[:rear]} psi rear. With inner tubes, start nearer #{ex_tubes[:front]} psi front and #{ex_tubes[:rear]} psi rear. Then change the pressure 2 psi at a time until the tires grip without squirming or letting the rim hit rocks." },
+  { question: "Why run less pressure in the front tire?", answer: "More of your weight sits on the rear wheel. ENDURO notes a typical split of about 40% front and 60% rear, so many riders run the front about 3 psi lower than the rear." },
+  { question: "How much more pressure do I need with inner tubes?", answer: "About 3 to 5 psi more than tubeless, according to ENDURO's guide. Canyon suggests about 5 psi more. The extra pressure helps stop the tube getting pinched between a rock and the rim, which causes a snakebite flat." },
+  { question: "Should I lower my tire pressure when the trail is wet?", answer: "A little. Canyon suggests running 2 to 3 psi lower on wet or loose trails for more grip in corners." },
+  { question: "What happens if my mountain bike tire pressure is too low?", answer: "The tire can squirm or roll in corners, burp air out of a tubeless seal, and let the rim hit rocks. If you feel the rim hit, add pressure. ENDURO's rule: once you feel bumps reaching the rim, you've gone too low." },
+  { question: "Do tire inserts change my tire pressure?", answer: "They can. Inserts protect the rim and support the tire's sidewalls, so ENDURO says they let you run lower pressures without losing rim protection or stability. Start at the chart number and lower it in small steps." },
+  { question: "What's the maximum pressure for my mountain bike tire?", answer: "It's printed on the tire's sidewall, and rims have their own limit. Schwalbe says never go above the maximum or below the minimum printed on the tire, and some tubeless tires have a lower maximum on hookless rims." }
+] %>
+<% content_for(:title, "Mountain Bike Tire Pressure Calculator: PSI by Weight | Snow Way") %>
+<% content_for(:description, "Free MTB tire pressure calculator: front and rear psi by rider weight, riding style, tubeless or tubes, and trail conditions. With a full chart and sources.") %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "WebApplication", "author" => author_schema, "name" => "Mountain Bike Tire Pressure Calculator", "url" => absolute_url("/mountain-bike-tire-pressure"), "applicationCategory" => "SportsApplication", "operatingSystem" => "Web", "dateModified" => TirePressure::READ_ON.iso8601, "offers" => { "@type" => "Offer", "price" => "0", "priceCurrency" => "USD" } },
+        breadcrumb_schema([ [ "Guides", "/guides" ], [ "Mountain Bike Tire Pressure", nil ] ]), faq_schema(faqs) ] }) %>
+<% end %>
+<% select_class = "w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400" %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Guides", guides_path ], [ "Mountain Bike Tire Pressure", nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Mountain bike tire pressure calculator</h1>
+    <%= render "shared/byline", date: TirePressure::READ_ON %>
+    <section class="mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5"><p class="text-slate-200 leading-relaxed"><%= faqs.first[:answer] %> Heavier riders, rougher trails and lighter tire casings need more. It's a starting point, not a final answer.</p></section>
+
+    <section class="mb-10 bg-slate-800/30 border border-slate-700 rounded-xl p-5" data-controller="tire-pressure" data-tire-pressure-data-value="<%= TirePressure.to_json_data %>" aria-labelledby="calc-heading">
+      <h2 id="calc-heading" class="text-xl font-bold mb-4">Tire pressure calculator</h2>
+      <form class="grid grid-cols-2 sm:grid-cols-4 gap-3" data-action="input->tire-pressure#calculate change->tire-pressure#calculate" onsubmit="return false">
+        <label class="text-sm text-slate-300">Your weight with gear
+          <input type="number" min="40" max="400" value="180" data-tire-pressure-target="weight" class="<%= select_class %> mt-1" inputmode="decimal">
+        </label>
+        <label class="text-sm text-slate-300">Unit
+          <select data-tire-pressure-target="unit" class="<%= select_class %> mt-1"><option value="lb" selected>lb</option><option value="kg">kg</option></select>
+        </label>
+        <label class="text-sm text-slate-300 col-span-2">Riding and tires
+          <select data-tire-pressure-target="style" class="<%= select_class %> mt-1">
+            <option value="xc">Cross-country (2.1 to 2.35 in tires)</option>
+            <option value="trail" selected>Trail (2.4 to 2.5 in, light casing)</option>
+            <option value="enduro">Enduro or bike park (heavy casing)</option>
+            <option value="dh">Downhill (DH casing)</option>
+          </select>
+        </label>
+        <label class="text-sm text-slate-300 col-span-2">Setup
+          <select data-tire-pressure-target="tubes" class="<%= select_class %> mt-1"><option value="tubeless" selected>Tubeless</option><option value="tubes">Inner tubes</option></select>
+        </label>
+        <label class="col-span-2 flex items-center gap-2 text-sm text-slate-300 cursor-pointer sm:mt-6">
+          <input type="checkbox" data-tire-pressure-target="wet" class="w-6 h-6 accent-cyan-400"> Wet or loose trails
+        </label>
+      </form>
+      <div class="mt-5 bg-cyan-500/10 border border-cyan-500/30 rounded-xl p-5 text-center" aria-live="polite">
+        <p class="text-slate-300 text-sm mb-1">Your starting point</p>
+        <p class="text-2xl md:text-3xl font-extrabold text-cyan-300" data-tire-pressure-target="result">Calculating…</p>
+        <p class="text-slate-300 text-sm mt-2" data-tire-pressure-target="detail"></p>
+      </div>
+    </section>
+
+    <h2 class="text-xl font-bold mb-3">Mountain bike tire pressure chart</h2>
+    <p class="text-slate-300 text-sm mb-4">Tubeless, front / rear psi, by rider weight with gear. Trail, enduro and downhill numbers are for 2.4 to 2.5 inch tires on a 30 mm inner rim, from ENDURO's chart based on Schwalbe's Pressure Prof. Cross-country numbers are Michelin's for its 2.1 to 2.35 inch XC race tires (one number for the tire). With inner tubes, add 3 to 5 psi.</p>
+    <div class="overflow-x-auto border border-slate-700 rounded-xl mb-4">
+      <table class="w-full text-sm">
+        <caption class="sr-only">Mountain bike tire pressure in psi by rider weight and riding style, tubeless</caption>
+        <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2">Rider weight</th><% TirePressure::STYLES.each_value do |s| %><th scope="col" class="px-3 py-2"><%= s[:label] %></th><% end %></tr></thead>
+        <tbody class="divide-y divide-slate-800">
+          <% TirePressure::KG_BANDS.each_with_index do |(lo, hi), i| %>
+            <tr><th scope="row" class="px-3 py-2 text-left font-semibold"><%= TirePressure.lb_label(lo, hi) %> <span class="text-slate-400 font-normal">(<%= TirePressure.kg_label(lo, hi) %>)</span></th>
+              <% TirePressure::STYLES.each_value do |s| %><td class="px-3 py-2 whitespace-nowrap<%= " font-bold text-cyan-300" if s.equal?(TirePressure::STYLES["trail"]) %>"><%= s[:psi][i].join(" / ") %></td><% end %></tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
+      <table class="w-full text-sm">
+        <caption class="sr-only">Cross-country tire pressure by rider weight, Michelin XC race tires</caption>
+        <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2">Rider weight</th><th scope="col" class="px-3 py-2">Cross-country, 2.1 to 2.35 in</th></tr></thead>
+        <tbody class="divide-y divide-slate-800">
+          <% TirePressure::XC_KG_BANDS.each_with_index do |(lo, hi), i| %>
+            <tr><th scope="row" class="px-3 py-2 text-left font-semibold"><%= TirePressure.lb_label(lo, hi) %> <span class="text-slate-400 font-normal">(<%= TirePressure.kg_label(lo, hi) %>)</span></th><td class="px-3 py-2"><%= TirePressure::XC_PSI[i].round %> psi</td></tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="guide">
+      <h2>How to dial in your tire pressure</h2>
+      <ol>
+        <li><strong>Start with the chart.</strong> Use your weight with your pack, water and gear on.</li>
+        <li><strong>Use the same gauge every time.</strong> ENDURO found gauges vary a lot from one to the next.</li>
+        <li><strong>Ride a trail you know.</strong> Notice the grip in corners and how the bike feels over roots and rocks.</li>
+        <li><strong>Drop 2 psi front and rear, and ride it again.</strong> Keep going while the grip gets better.</li>
+        <li><strong>Stop when the tire feels vague or the rim hits.</strong> Go back up 2 psi. That's your number. Write it down.</li>
+      </ol>
+      <h2>What changes the right pressure</h2>
+      <ul>
+        <li><strong>Rider weight:</strong> the biggest factor. Schwalbe says the right pressure depends mostly on the load on the tire.</li>
+        <li><strong>Tire width:</strong> narrower tires need more pressure, wider tires less (Schwalbe).</li>
+        <li><strong>Rim width:</strong> a wider rim supports the tire better, so you can run a bit less (BikeRadar, ENDURO).</li>
+        <li><strong>Casing:</strong> heavy casings like DoubleDown or Super Gravity hold their shape at lower pressure than light ones like EXO or SnakeSkin.</li>
+        <li><strong>Terrain and style:</strong> sharp rocks, big drops and hard landings need more pressure to protect the rim.</li>
+        <li><strong>Tubes or tubeless:</strong> tubes need 3 to 5 psi more to avoid pinch flats.</li>
+      </ul>
+      <h2>Other brands run higher numbers</h2>
+      <p>Canyon's guide starts beginners on tubeless tires at 27 psi front and 30 psi rear, and 32 to 33 psi front and 35 psi rear with tubes. That's higher than the chart above, which assumes wide tires on a 30 mm rim. If your tires are narrower or your rims are skinny, start closer to Canyon's numbers.</p>
+      <p class="text-slate-400 text-xs">Never go above the maximum or below the minimum printed on your tire and rim. Hookless rims often have a lower maximum.</p>
+      <h2>More size and fit tools</h2>
+      <p>Picking a new bike? Use the <%= link_to "mountain bike size chart", mtb_size_chart_path %>. In winter, find your fit with the <%= link_to "ski size chart", ski_size_chart_path %> or <%= link_to "snowboard size calculator", snowboard_size_chart_path %>.</p>
+      <h2>Sources</h2>
+      <p class="text-slate-400 text-sm">Read <%= TirePressure::READ_ON.strftime("%B %-d, %Y") %>.</p>
+      <ul>
+        <% TirePressure::SOURCES.each do |label, url| %><li><a href="<%= url %>" rel="nofollow noopener"><%= label %></a></li><% end %>
+      </ul>
+    </div>
+
+    <%= render "shared/calendar_cta" %>
+    <%= render "shared/faq", faqs: faqs, heading: "Mountain bike tire pressure FAQ" %>
+  </main>
+</div>
