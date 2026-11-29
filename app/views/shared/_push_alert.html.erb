@@ -17,9 +17,15 @@
   <div data-push-target="on" class="hidden text-slate-300">
     <span class="text-emerald-300 font-semibold">Notifications are on</span> for <%= what %> on this device.
     <button type="button" data-push-target="button" data-action="push#disable" class="text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer py-2.5 -my-2.5">Turn off</button>
-    <% unless hero %>
+    <% if hero %>
+    <p data-push-target="weeklyNote" class="hidden mt-1 text-slate-400">Plus the Thursday Powder Report. <%= link_to "Change", notification_settings_path, class: "text-slate-300 underline underline-offset-2" %></p>
+    <% else %>
     <label class="flex items-center gap-2 mt-2 text-slate-400 cursor-pointer py-1.5">
-      <input type="checkbox" data-push-target="deals" data-action="push#toggleDeals" class="w-4 h-4 accent-cyan-400">
+      <input type="checkbox" data-push-target="weekly" data-setting="weekly" data-action="push#toggle" class="w-4 h-4 accent-cyan-400">
+      Thursday Powder Report (the week's 3 snowiest resorts)
+    </label>
+    <label class="flex items-center gap-2 text-slate-400 cursor-pointer py-1.5">
+      <input type="checkbox" data-push-target="deals" data-setting="deals" data-action="push#toggle" class="w-4 h-4 accent-cyan-400">
       Also tell me about big gear sales (a few a season)
     </label>
     <% unless crew %><p class="mt-2 text-slate-400">Skiing with friends? <%= link_to "Start a ski crew", new_crew_path, class: "text-cyan-300 underline underline-offset-2" %> and see where you can all ski.</p><% end %>

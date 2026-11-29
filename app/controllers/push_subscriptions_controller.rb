@@ -16,9 +16,16 @@ class PushSubscriptionsController < ApplicationController
                           page_path: params[:page_path].to_s.truncate(255, omission: "").presence,
                           standalone: params[:standalone].to_s == "true", failures: 0)
     new_record = sub.new_record?
+    if new_record
+      # A device's first alert gets the Thursday Powder Report too (it can be unticked right away).
+      # Later alerts copy what the device already chose. Gear sales are always a separate opt-in.
+      others = PushSubscription.where(endpoint: sub.endpoint)
+      sub.weekly = others.none? || others.any?(&:weekly)
+      sub.deals = others.any?(&:deals)
+    end
     if sub.save
       send_welcome(sub) if new_record
-      head :created
+      render json: show_json(sub.endpoint).slice(:weekly, :deals), status: :created
     else
       head :unprocessable_entity
     end
@@ -82,7 +89,8 @@ class PushSubscriptionsController < ApplicationController
             elsif sub.resort then "#{sub.resort.name} gets #{sub.threshold_inches}\"+ in the forecast"
             else "a big storm lines up"
             end
-    PushDeliveryJob.perform_later(sub.id, title: "Powder alerts are on", body: "We'll let you know when #{where}.",
+    extra = sub.weekly? && PushSubscription.where(endpoint: sub.endpoint).one? ? " Plus the Thursday Powder Report. Change either in Alerts settings." : ""
+    PushDeliveryJob.perform_later(sub.id, title: "Powder alerts are on", body: "We'll let you know when #{where}.#{extra}",
                                   url: "/?utm_source=push&utm_medium=notification&utm_campaign=welcome", tag: "welcome")
   end
 end

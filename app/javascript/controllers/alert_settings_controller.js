@@ -40,6 +40,8 @@ export default class extends Controller {
     if (!on) return
     this.weeklyTarget.checked = data.weekly
     this.dealsTarget.checked = data.deals
+    this.remember("weekly", data.weekly)
+    this.remember("deals", data.deals)
     this.listTarget.replaceChildren(...data.alerts.map((a) => this.row(a)))
   }
 
@@ -66,11 +68,14 @@ export default class extends Controller {
     this.load()
   }
 
+  // The resort pages' notification boxes read these, so they match this page.
+  remember(setting, on) { on ? localStorage.setItem(`snowway_push_${setting}`, "1") : localStorage.removeItem(`snowway_push_${setting}`) }
+
   async toggle(event) {
     const box = event.currentTarget
     const res = await fetch("/push_subscriptions/settings", { method: "PATCH", headers: this.headers(), body: JSON.stringify({ endpoint: this.ep, [box.dataset.setting]: box.checked }) }).catch(() => null)
     if (!res?.ok) { box.checked = !box.checked; return }
-    if (box.dataset.setting === "deals") box.checked ? localStorage.setItem("snowway_push_deals", "1") : localStorage.removeItem("snowway_push_deals")
+    this.remember(box.dataset.setting, box.checked)
     window.posthog?.capture?.(`push_${box.dataset.setting}_${box.checked ? "on" : "off"}`, { placement: "settings" })
   }
 }

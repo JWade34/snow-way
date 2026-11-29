@@ -91,6 +91,22 @@ if (nativeApp()) {
   })
 }
 
+// Inside the apps (a personal phone), remember the email someone signed up with, so the next resort's email alert
+// is one tap. It stays on the phone; they still choose each signup by tapping the button.
+if (standalone()) {
+  const KEY = "snowway_email"
+  document.addEventListener("turbo:submit-end", (e) => {
+    const email = e.target?.querySelector?.("input[name='subscriber[email]']")?.value?.trim()
+    if (e.detail?.success && email) localStorage.setItem(KEY, email)
+  })
+  const fill = () => {
+    const email = localStorage.getItem(KEY)
+    if (email) document.querySelectorAll("input[name='subscriber[email]']").forEach((i) => { if (!i.value) i.value = email })
+  }
+  document.addEventListener("turbo:load", fill)
+  document.addEventListener("turbo:frame-load", fill)
+}
+
 if (standalone()) {
   window.posthog?.register?.({ app_mode: nativeApp() ? `${window.Capacitor.getPlatform?.() || "ios"}_app` : "standalone" })
   if (!sessionStorage.getItem("snowway_app_open")) {

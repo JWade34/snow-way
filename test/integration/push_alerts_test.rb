@@ -134,6 +134,23 @@ class PushAlertsTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
+  test "a device's first alert includes the Thursday Powder Report; later alerts keep the device's choices" do
+    post "/push_subscriptions", params: subscription_params.merge(resort_id: resorts(:vail).id), as: :json
+    assert_response :created
+    assert_equal({ "weekly" => true, "deals" => false }, response.parsed_body)
+    patch "/push_subscriptions/settings", params: { endpoint: "https://fcm.googleapis.com/fcm/send/abc123", weekly: false, deals: true }, as: :json
+    post "/push_subscriptions", params: subscription_params, as: :json # a second alert on the same phone
+    assert_equal({ "weekly" => false, "deals" => true }, response.parsed_body)
+    assert_equal [ false ], PushSubscription.distinct.pluck(:weekly)
+  end
+
+  test "resort pages offer the Thursday report and gear sales as separate boxes once notifications are on" do
+    get "/resorts/#{resorts(:vail).slug}"
+    assert_select "#alert-form input[data-push-target=weekly][data-setting=weekly]"
+    assert_select "#alert-form input[data-push-target=deals][data-setting=deals]"
+    assert_select "#alert-form input[data-push-target=deals][checked]", count: 0
+  end
+
   test "app feed answers Siri and widgets with public forecast numbers" do
     get "/api/app/powder?limit=2"
     assert_response :success

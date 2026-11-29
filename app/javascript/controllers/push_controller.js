@@ -6,7 +6,7 @@ import { Controller } from "@hotwired/stimulus"
 // iPhone, Firebase Cloud Messaging on Android. The layout's native-push meta says the server can send to this app.
 // One device can follow several resorts; each alert is remembered in localStorage so the button shows "on".
 export default class extends Controller {
-  static targets = ["offer", "on", "blocked", "ios", "error", "button", "deals"]
+  static targets = ["offer", "on", "blocked", "ios", "error", "button", "deals", "weekly", "weeklyNote"]
   static values = { resortId: String, placement: String, crewToken: String }
 
   connect() {
@@ -59,6 +59,8 @@ export default class extends Controller {
     }
     this.show(state)
     this.dealsTargets.forEach((box) => { box.checked = localStorage.getItem("snowway_push_deals") === "1" })
+    this.weeklyTargets.forEach((box) => { box.checked = localStorage.getItem("snowway_push_weekly") === "1" })
+    this.weeklyNoteTargets.forEach((p) => p.classList.toggle("hidden", localStorage.getItem("snowway_push_weekly") !== "1"))
   }
 
   // The push address this device registered with (APNs or Firebase token in the apps, Web Push endpoint elsewhere).
@@ -68,16 +70,26 @@ export default class extends Controller {
     return (await this.subscription().catch(() => null))?.endpoint
   }
 
-  // Gear deal notifications are their own opt-in, separate from powder alerts.
-  async toggleDeals(event) {
-    const on = event.target.checked
+  // What this device gets besides powder alerts (data-setting "weekly" or "deals"). The Thursday Powder Report starts
+  // on with a device's first alert. Gear sales are their own opt-in and start off.
+  async toggle(event) {
+    const box = event.target
+    const setting = box.dataset.setting
+    const on = box.checked
     const endpoint = await this.endpoint()
-    if (!endpoint) { event.target.checked = false; return }
+    if (!endpoint) { box.checked = !on; return }
     window.snowwayApp?.haptic?.("selection")
-    const res = await fetch("/push_subscriptions/settings", { method: "PATCH", headers: this.headers(), body: JSON.stringify({ endpoint, deals: on }) }).catch(() => null)
-    if (!res?.ok) { event.target.checked = !on; return }
-    on ? localStorage.setItem("snowway_push_deals", "1") : localStorage.removeItem("snowway_push_deals")
-    this.capture(on ? "push_deals_on" : "push_deals_off")
+    const res = await fetch("/push_subscriptions/settings", { method: "PATCH", headers: this.headers(), body: JSON.stringify({ endpoint, [setting]: on }) }).catch(() => null)
+    if (!res?.ok) { box.checked = !on; return }
+    this.remember(setting, on)
+    this.capture(`push_${setting}_${on ? "on" : "off"}`)
+  }
+
+  remember(setting, on) { on ? localStorage.setItem(`snowway_push_${setting}`, "1") : localStorage.removeItem(`snowway_push_${setting}`) }
+
+  // The server answers a save with what the device now gets.
+  remembered(res) {
+    return res.json().then((d) => { this.remember("weekly", !!d?.weekly); this.remember("deals", !!d?.deals) }).catch(() => {})
   }
 
   show(state) {
@@ -134,7 +146,7 @@ export default class extends Controller {
     return fetch("/push_subscriptions", {
       method: "POST", headers: this.headers(),
       body: JSON.stringify({ resort_id: this.resortIdValue, crew_token: this.crewTokenValue || undefined, threshold_inches: this.threshold, page_path: window.location.pathname, standalone: this.standalone, ...body })
-    }).then((res) => { if (!res.ok) throw new Error(`save failed ${res.status}`) })
+    }).then((res) => { if (!res.ok) throw new Error(`save failed ${res.status}`); return this.remembered(res) })
   }
 
   async enable() {
