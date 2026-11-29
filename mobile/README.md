@@ -1,4 +1,4 @@
-# Snow Way iPhone app
+# Snow Way phone apps (iPhone and Android)
 
 A native shell (Capacitor 7) around https://snowway.app, with native push powder alerts. The site does all the
 work: inside the app, `pwa.js` and `push_controller.js` detect `window.Capacitor` and use Apple's notifications.
@@ -38,3 +38,23 @@ and the Time Sensitive Notifications capability itself.
 4. App Store Connect > Apps > + : new iOS app, name "Snow Way: Ski Snow Forecasts", bundle ID `app.snowway`.
 5. In Xcode: Product > Archive > Distribute App > App Store Connect. (Export switches push to production.)
 6. Listing text, privacy answers and screenshots: `docs/app-store-listing.md`, `docs/store-assets/ios-6.9-*.png`.
+
+## Android (Google Play)
+Same Capacitor shell, package `app.snowway`, targets Android 16 (API 36, which Play requires for new apps since
+Aug 31, 2026). The app adds `SnowWayApp/1.0 (Android)` to its user agent, so the site serves the app layout
+(`native_app?`) minus iPhone-only parts (`android_app?`: no Siri text, no Apple push). The tip jar stays hidden
+(Play billing rules). The service worker is skipped inside the apps (Android dropped the app's user agent on
+service-worker page loads).
+
+- Tools (once): `brew install openjdk@21 && brew install --cask android-commandlinetools`, then
+  `sdkmanager --sdk_root=$HOME/Library/Android/sdk "platform-tools" "platforms;android-36" "build-tools;36.0.0"`.
+- Build: `export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home ANDROID_HOME=$HOME/Library/Android/sdk`
+  then `cd mobile && npm run build:android`. The Play upload file is
+  `mobile/android/app/build/outputs/bundle/release/app-release.aab`. Raise `versionCode` in
+  `android/app/build.gradle` for every upload.
+- Upload key: `~/.snowway-android/snowway-upload.jks` and `keystore.properties` (password inside). Not in git.
+  Keep a copy of both in 1Password. With Play App Signing, a lost upload key can be reset through Play support.
+- App Links: after Play creates the app, copy Play Console > App signing > SHA-256 into Railway
+  `ANDROID_CERT_SHA256` (add the upload key's SHA-256 too, comma separated). Then snowway.app links open the app.
+- Not yet: push notifications. They need a Firebase project (`google-services.json` in `android/app/`) and
+  server-side FCM sending. Until then Android hides the notification offers and shows email alerts.
