@@ -82,8 +82,15 @@ module SitePages
   end
 
   # Pages whose content changes with each forecast refresh.
-  def forecast_urls
+  SNOWY_INCHES = 3 # resorts with this much snow in the next 7 days get resubmitted every day
+
+  # Daily IndexNow list: the hub pages, plus resort pages with real snow coming (their forecast is news). Every resort
+  # page goes on Mondays. Resubmitting ~1,000 barely changed pages every night wasted Bing's crawl on them
+  # (Bing flagged "limited crawl capacity" on 11/29), so new pages and storms got crawled later.
+  def forecast_urls(date = Date.current)
+    resorts = Resort.order(:name)
+    resorts = resorts.where(id: Resort.projected_totals(date).select { |_, v| v >= SNOWY_INCHES }.keys) unless date.monday?
     (%w[/ /resorts /where-is-it-snowing /new-england /powder-report /ski-resorts /ikon-vs-epic /epic-pass-resorts /ikon-pass-resorts /indy-pass-resorts] +
-      Resort.order(:name).flat_map { |r| [ "/resorts/#{r.slug}", "/resorts/#{r.slug}/weather" ] } + region_paths + hub_paths).map { |p| url(p) }
+      resorts.flat_map { |r| [ "/resorts/#{r.slug}", "/resorts/#{r.slug}/weather" ] } + region_paths + hub_paths).map { |p| url(p) }
   end
 end
