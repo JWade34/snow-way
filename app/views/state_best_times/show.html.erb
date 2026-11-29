@@ -29,6 +29,10 @@
 
     <section class="tldr mb-3 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed"><%= st.answer %></p>
+      <% if (amounts = SnowTiming.for_state(st.name)) %>
+        <% sm = amounts.snowiest_month %>
+        <p class="text-slate-200 leading-relaxed mt-2">By amount, <%= amounts.month_name(sm) %> brings the most new snow: <%= amounts.share[sm] %>% of the November to May total at <%= amounts.stations.size %> <%= st.name %> ski areas (<%= link_to "snow by month", snow_timing_path(amounts), class: "text-cyan-300 underline underline-offset-2" %>).</p>
+      <% end %>
     </section>
     <p class="text-slate-400 text-sm mb-8">"Snow days" = days with about an inch or more of new snow, averaged over 10 seasons. A measure of how often it snows, not how deep. <a href="#how-we-count" class="underline underline-offset-2">How we count</a></p>
 

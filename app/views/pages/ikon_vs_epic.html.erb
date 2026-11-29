@@ -6,12 +6,18 @@
 <% price = ->(key) { (p = prices[key]) && p["adult_price_usd"] ? "#{"from " if p["from"]}#{number_to_currency(p["adult_price_usd"], precision: 0)}" : nil } %>
 <% leader = epic_avg >= ikon_avg ? "Epic" : "Ikon" %>
 <% faqs = [] %>
+<%# "Which is better?" verdict and side-by-side table: prices from db/resort_facts.yml, days/blackouts/counts/perks from
+    db/pass_guide.yml (both sourced from epicpass.com, ikonpass.com and Vail Resorts' newsroom). %>
+<% guide = PassGuide.passes %>
+<% ge, gi = guide["epic"] || {}, guide["ikon"] || {} %>
+<% verdict = "Neither pass is better for everyone: buy the one that covers the mountains you'll ski most. The Epic Pass#{price.("epic") ? " (#{price.("epic")} adult)" : ""} is the better value if you ski Vail Resorts mountains like Vail, Breckenridge, Park City, Heavenly, Stowe or Whistler Blackcomb, with unlimited days and no blackout dates. The Ikon Pass#{price.("ikon") ? " (#{price.("ikon")} adult)" : ""} is the pick if your mountains are Ikon ones like Steamboat, Winter Park, Mammoth, Palisades Tahoe, Aspen Snowmass, Jackson Hole or Alta, but many Ikon destinations cap you at 7 days." %>
 <% if has_data %>
   <% faqs << { question: "Which pass is getting more snow this week, Ikon or Epic?", answer: "As of #{Date.current.strftime("%B %-d, %Y")}, #{leader} Pass resorts average more snow in the 7-day forecast: #{inches([ epic_avg, ikon_avg ].max)} vs #{inches([ epic_avg, ikon_avg ].min)} across the #{@epic.size} Epic and #{@ikon.size} Ikon resorts Snow Way tracks. The snowiest Epic resort is #{@epic.first.name} (#{inches(@totals.fetch(@epic.first.id, 0.0))}); the snowiest Ikon resort is #{@ikon.first.name} (#{inches(@totals.fetch(@ikon.first.id, 0.0))})." } %>
 <% end %>
 <% if price.("epic") && price.("ikon") %>
   <% faqs << { question: "How much do the Ikon Pass and Epic Pass cost for #{Date.current.month >= 7 ? Date.current.year : Date.current.year - 1}-#{((Date.current.month >= 7 ? Date.current.year : Date.current.year - 1) + 1).to_s.last(2)}?", answer: squish_text("Adult prices as of #{@prices[:checked_on]&.strftime("%B %-d, %Y")}: Epic Pass #{price.("epic")}#{price.("epic_local") ? ", Epic Local Pass #{price.("epic_local")}" : ""}, Ikon Pass #{price.("ikon")}#{price.("ikon_base") ? ", Ikon Base Pass #{price.("ikon_base")}" : ""}. #{prices.dig("epic", "price_note").to_s.include?("November 15") && Date.current <= Date.new(Date.current.year, 11, 15) ? " Epic prices go up after November 15." : ""} Prices change by sale deadline; check the official sites before buying.") } %>
 <% end %>
+<% faqs << { question: "Ikon vs Epic: which pass is better?", answer: verdict } %>
 <% faqs << { question: "What is the main difference between the Ikon Pass and the Epic Pass?", answer: "The Epic Pass is sold by Vail Resorts and covers mostly resorts it owns, usually with unlimited days. The Ikon Pass is sold by Alterra Mountain Company and covers a mix of owned and partner resorts, many with a set number of days. The better pass is the one with more resorts you'll actually ski." } %>
 <% faqs << { question: "Which Snow Way resorts are on each pass?", answer: "Epic Pass: #{@epic.map(&:name).to_sentence}. Ikon Pass: #{@ikon.map(&:name).to_sentence}." } if has_data %>
 
@@ -29,8 +35,27 @@
   <%= render "shared/header" %>
   <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
     <%= render "shared/breadcrumbs", crumbs: [ [ "Ikon vs Epic", nil ] ] %>
-    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Ikon vs Epic: which pass is getting more snow?</h1>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Ikon vs Epic: which pass is better, and which is getting more snow?</h1>
     <%= render "shared/byline", date: Date.current %>
+    <section class="mb-6 bg-slate-800/40 border border-cyan-400/40 rounded-xl p-5">
+      <h2 class="text-lg font-bold mb-2">Which pass is better?</h2>
+      <p class="text-slate-200 leading-relaxed"><%= verdict %></p>
+    </section>
+    <div class="overflow-x-auto mb-3">
+      <table class="w-full text-sm border-collapse">
+        <caption class="sr-only">Epic Pass vs Ikon Pass, 2026-27</caption>
+        <thead><tr class="text-left text-slate-300 border-b border-slate-700"><th scope="col" class="py-2 pr-3">2026-27</th><th scope="col" class="py-2 pr-3">Epic Pass</th><th scope="col" class="py-2">Ikon Pass</th></tr></thead>
+        <tbody class="text-slate-200">
+          <tr class="border-b border-slate-800"><th scope="row" class="py-2 pr-3 text-left text-slate-300">Adult price</th><td class="py-2 pr-3"><%= price.("epic") || "Check epicpass.com" %></td><td class="py-2"><%= price.("ikon") || "Check ikonpass.com" %></td></tr>
+          <tr class="border-b border-slate-800"><th scope="row" class="py-2 pr-3 text-left text-slate-300">Resorts</th><td class="py-2 pr-3"><%= ge["resort_count"] %></td><td class="py-2"><%= gi["resort_count"] %></td></tr>
+          <tr class="border-b border-slate-800"><th scope="row" class="py-2 pr-3 text-left text-slate-300">Days</th><td class="py-2 pr-3"><%= ge["days"] %></td><td class="py-2"><%= gi["days"] %></td></tr>
+          <tr class="border-b border-slate-800"><th scope="row" class="py-2 pr-3 text-left text-slate-300">Blackout dates</th><td class="py-2 pr-3"><%= ge["blackout_note"] %></td><td class="py-2"><%= gi["blackout_note"] %></td></tr>
+          <tr class="border-b border-slate-800"><th scope="row" class="py-2 pr-3 text-left text-slate-300">Sold by</th><td class="py-2 pr-3">Vail Resorts</td><td class="py-2">Alterra Mountain Company</td></tr>
+          <tr><th scope="row" class="py-2 pr-3 text-left text-slate-300">Friends discount</th><td class="py-2 pr-3"><%= Array(ge["perks"]).first %></td><td class="py-2"><%= Array(gi["perks"]).first %></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-slate-400 text-xs mb-8">Sources: <%= link_to "epicpass.com", ge["source"] || "https://www.epicpass.com/", class: "underline", rel: "nofollow noopener" %>, <%= link_to "ikonpass.com", gi["source"] || "https://www.ikonpass.com/", class: "underline", rel: "nofollow noopener" %><% if @prices[:checked_on] %>, prices checked <%= @prices[:checked_on].strftime("%B %-d, %Y") %><% end %>. Price history: <%= link_to "when ski pass prices go up", "/when-do-ski-pass-prices-go-up", class: "text-cyan-300 underline" %>.</p>
     <section class="mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed"><%= faqs.first[:answer] %></p>
       <% if @prices[:checked_on] %><p class="text-slate-400 text-xs mt-3">Pass membership and prices checked <%= @prices[:checked_on].strftime("%B %-d, %Y") %> from epicpass.com and ikonpass.com. Snow updates every 6 hours.</p><% end %>

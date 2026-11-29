@@ -3,7 +3,7 @@
 class Comparison
   FILE = Rails.root.join("db/comparisons.yml")
 
-  attr_reader :slug, :verdict, :a_if, :b_if, :a_slug, :b_slug
+  attr_reader :slug, :verdict, :a_if, :b_if, :a_slug, :b_slug, :best_for
 
   def self.data
     @data = nil if Rails.env.development?
@@ -27,6 +27,7 @@ class Comparison
   def initialize(row)
     @slug, @verdict, @a_if, @b_if = row.values_at("slug", "verdict", "a_if", "b_if")
     @a_slug, @b_slug = row.values_at("a", "b")
+    @best_for = row["best_for"] || [] # optional [[trip type, better pick], ...]: opinions only, no numbers
   end
 
   def resorts

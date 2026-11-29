@@ -28,3 +28,23 @@
   kind: content
   value: "Added Club Med's ski resorts worldwide (table, inclusions, Tremblant 2028), European catered chalets (Inghams, Mark Warner, Skiworld), Tordrillo heli-ski, meals-only lodges, 2 FAQs; Snowbasin corrected to cancelled; description now covers the Alps and Japan."
   reason: "2.5k impressions, position 14.6, 0.3% CTR across ~10 'all inclusive ski resorts/vacations/trips/packages/holidays/usa' queries. Page covered only 4 North American places; 'holidays' queries expect Club Med Alps/Japan and catered chalets. All facts from fetched official pages (sources listed)."
+- path: /ikon-vs-epic
+  kind: content
+  value: "Added a 'Which pass is better?' verdict box and a sourced side-by-side table (price, resorts, days, blackouts, seller, friends discount) above the snow comparison; FAQ 'Ikon vs Epic: which pass is better?'; h1 now covers 'better'."
+  reason: "AI citation gap 'ikon vs epic pass which is better' (ski.com, freeskier, zrankings cited instead). Position 13, 174 impressions. Prices from db/resort_facts.yml, days/blackouts/counts/perks from db/pass_guide.yml (epicpass.com, ikonpass.com, Vail Resorts newsroom); memberships from each resort's pass_source."
+- path: /compare/aspen-vs-vail
+  kind: content
+  value: "Added a 'Best for' table (beginners, mixed groups, bowls, ski-in village, town, driving) and a drive-from-Denver row plus FAQ (OSRM drive times, db/drive_times.yml). Drive row and FAQ also appear on other compare pages whose resorts share a hub."
+  reason: "AI citation gap 'aspen vs vail which is better'. Guard is blocked for too little data (88 impressions/14 days), so measurement may not run; change made because Justin asked for all gap pages now (2026-11-29)."
+- path: /guides/best-time-to-book-a-ski-trip
+  kind: content
+  value: "Short answer now opens with 'the best time to book a ski vacation is in stages, starting in spring'; first FAQ is 'When is the best time to book a ski vacation?' and ends with the cheapest weeks."
+  reason: "AI citation gap 'best time to book a ski vacation' (undercovertourist, weski, vacasa cited). Page wording said 'trip' only. Same sourced facts as before."
+- path: /best-time-to-ski-in-colorado
+  kind: content
+  value: "Answer box adds the snow-amount finding: March brings the most new snow (share of the Nov-May total) with a link to /when-does-it-snow-in-colorado."
+  reason: "AI citation gap 'best time to ski in Colorado for powder' (snow.com, vail.com, powder.com cited). Combines how often it snows with how much, from db/station_monthly_snow.yml (SNOTEL)."
+- path: /guides/winter-driving-to-ski-resorts
+  kind: content
+  value: "Colorado section adds a drive-times-from-Denver table (12 resorts) and FAQ 'How long is the drive from Denver to Colorado ski resorts?'."
+  reason: "AI citation gap 'driving to colorado ski resorts in winter tips' (codot.gov, cpr.org, denver7 cited). Drive times from db/drive_times.yml (OSRM on OpenStreetMap, fetched 2026-11-08)."
