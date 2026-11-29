@@ -73,6 +73,8 @@
       </table>
     </div>
 
+    <% if WhiteChristmas.rows.any? %><p class="text-slate-400 text-sm -mt-5 mb-8">How often is Christmas Day snowy on the mountain? See the <%= link_to "white Christmas odds at ski resorts", white_christmas_path, class: "text-cyan-300 underline underline-offset-2" %>, measured every Christmas since <%= WhiteChristmas.first_year %>.</p><% end %>
+
     <% if t.resort_notes.any? %>
       <h2 class="text-xl font-bold mb-3">Know before you go</h2>
       <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-8">

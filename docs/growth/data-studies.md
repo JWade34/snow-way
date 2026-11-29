@@ -42,14 +42,25 @@ AI engines and journalists cite, so these pages are our best route to citations 
   "how much", including May, and ranks resorts by measured snow amount.
 - Adding a state: put it in `SnowTiming::PUBLISHED` after running the rake task for it and reading its page. Utah's data is already in the yml.
 
-## Backlog (US monthly search volume from DataForSEO, 2026-11-29)
+## Week 2 (2026-11-29): White Christmas odds at ski resorts
+- Page: `/white-christmas-odds` (`WhiteChristmas`, `app/views/pages/white_christmas.html.erb`, `pages#white_christmas`).
+- Target: "white christmas odds" and "chance of white christmas" (320 a month each, 2,900 in December, KD 20, competition LOW).
+  Also "white christmas colorado" (260 in Dec), "white christmas utah" (140 in Dec), "will it snow on christmas in colorado/utah" (110/90 in Dec).
+  Broad "will it snow on christmas" (14,800 in Dec, KD 23) is mostly about towns; the page answers it for the mountains.
+- New data: `db/christmas_snow.yml` (`bin/rails resorts:christmas_snow`): snow depth on December 25 and new snow on December 24-25 at the
+  59 resorts with approved SNOTEL stations, every Christmas 2010-2025. Result: 48 of 54 stations had snow on the ground every Christmas;
+  24+ inches in 65% of years at the average station; Grand Targhee, Schweitzer, Crystal Mountain, White Pass and Stevens Pass had 24+ every year.
+- Linked from `/best-ski-resorts-for-christmas` and the five `/christmas-in-*` pages. Not from `/powder-day-odds` (guard `blocked` on 11/29).
+- Refresh each January: change `last` in the rake task to the new year, rerun, and the page updates itself.
+
+ (US monthly search volume from DataForSEO, 2026-11-29)
 | # | Study | Main keyword (volume, difficulty) | Data we have | Notes |
 |---|-------|-----------------------------------|--------------|-------|
 | 1 | When does it snow at Lake Tahoe? | when does it snow in lake tahoe (880; 2,400 in Oct; KD 7) | SNOTEL for Tahoe resorts | Tahoe spans California and Nevada: group by resort list, not state. Publish by early January (1,600 in Dec). |
 | 2 | When does it snow in Utah? | when does it snow in utah (320; 720 in Oct/Nov; KD 22) | Monthly water already fetched | Add "Utah" to `SnowTiming::PUBLISHED`, review the copy. |
 | 3 | When does it snow in Oregon / Washington? | oregon (260), washington (170) | SNOTEL | Two pages from the same template. |
 | 4 | When does it snow in Montana / Idaho / Wyoming? | montana (210), idaho (70, KD 3), wyoming (90) | SNOTEL | Check each state has 5+ measured resorts; group the Northern Rockies if not. |
-| 5 | White Christmas odds at ski resorts | white christmas odds (320; 2,900 in Dec; KD 20) | Needs daily SNOTEL snow depth on Dec 25 (new fetch) | Must ship by about Dec 10 to catch the December spike. |
+| 5 | ~~White Christmas odds at ski resorts~~ (shipped week 2) | white christmas odds (320; 2,900 in Dec; KD 20) | Needs daily SNOTEL snow depth on Dec 25 (new fetch) | Must ship by about Dec 10 to catch the December spike. |
 | 6 | Ski resorts with the most snow (measured) | ski resorts with the most snow (260; 880 in Dec; KD 5), most snow ski resorts (260) | Season new-snow water per station + sourced averages | Improve `/snowiest-ski-resorts` with the measured ranking rather than a new page. |
 | 7 | When does it snow in New Mexico / California? | new mexico (110), california (90) | SNOTEL (few resorts) | May need a region page instead of a state page. |
 | 8 | When does it snow in Vermont? | when does it snow in vermont (110; 320 in Oct) | NOAA weather stations only | Different station network: label it clearly and never mix with SNOTEL. |
