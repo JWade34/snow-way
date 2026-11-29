@@ -139,6 +139,11 @@
       <%= link_to "Opening dates", opening_dates_path, class: "bg-slate-800 hover:bg-slate-700 rounded-lg px-3 py-2 transition" %>
       <%= link_to "Best resorts for Christmas", christmas_skiing_path, class: "bg-slate-800 hover:bg-slate-700 rounded-lg px-3 py-2 transition" %>
       <%= link_to "Gifts for skiers", guide_path("gifts-for-skiers"), class: "bg-slate-800 hover:bg-slate-700 rounded-lg px-3 py-2 transition" %>
+      <%= link_to "This week's Powder Report", powder_report_path, class: "bg-slate-800 hover:bg-slate-700 rounded-lg px-3 py-2 transition" %>
+      <%= link_to "New England snow", new_england_path, class: "bg-slate-800 hover:bg-slate-700 rounded-lg px-3 py-2 transition" %>
+      <%= link_to "When pass prices go up", pass_price_dates_path, class: "bg-slate-800 hover:bg-slate-700 rounded-lg px-3 py-2 transition" %>
+      <%= link_to "Pass blackout dates", blackouts_path, class: "bg-slate-800 hover:bg-slate-700 rounded-lg px-3 py-2 transition" %>
+      <% if (timing = SnowTiming.all.first) %><%= link_to "When it snows in #{timing.name}", snow_timing_path(timing), class: "bg-slate-800 hover:bg-slate-700 rounded-lg px-3 py-2 transition" %><% end %>
     </div>
     <%= render "shared/alert_form" %>
     <div class="web-only">
