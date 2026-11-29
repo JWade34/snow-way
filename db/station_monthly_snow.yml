@@ -1,0 +1,206 @@
+---
+resorts:
+  alta:
+    water_in:
+      11: 3.75
+      12: 6.31
+      1: 8.51
+      2: 9.13
+      3: 9.48
+      4: 4.13
+      5: 1.24
+  arapahoe-basin:
+    water_in:
+      11: 2.6
+      12: 2.98
+      1: 2.71
+      2: 2.44
+      3: 3.2
+      4: 2.95
+      5: 1.71
+  beaver-creek:
+    water_in:
+      11: 2.06
+      12: 2.79
+      1: 2.31
+      2: 2.61
+      3: 3.37
+      4: 1.99
+      5: 0.64
+  beaver-mountain:
+    water_in:
+      11: 2.85
+      12: 4.78
+      1: 4.43
+      2: 4.95
+      3: 4.19
+      4: 1.73
+      5: 0.2
+  brian-head:
+    water_in:
+      11: 2.73
+      12: 2.93
+      1: 3.08
+      2: 3.22
+      3: 5.13
+      4: 2.59
+      5: 0.96
+  brighton:
+    water_in:
+      11: 3.18
+      12: 4.52
+      1: 5.49
+      2: 4.91
+      3: 5.58
+      4: 2.58
+      5: 0.77
+  copper-mountain:
+    water_in:
+      11: 2.04
+      12: 2.51
+      1: 2.37
+      2: 2.2
+      3: 2.4
+      4: 2.19
+      5: 1.3
+  crested-butte:
+    water_in:
+      11: 1.81
+      12: 3.22
+      1: 2.7
+      2: 2.23
+      3: 2.79
+      4: 1.33
+      5: 0.6
+  deer-valley:
+    water_in:
+      11: 3.04
+      12: 3.98
+      1: 5.02
+      2: 5.08
+      3: 5.29
+      4: 2.55
+      5: 0.71
+  eldora:
+    water_in:
+      11: 1.78
+      12: 2.1
+      1: 2.24
+      2: 2.16
+      3: 2.72
+      4: 2.8
+      5: 1.52
+  loveland:
+    water_in:
+      11: 2.49
+      12: 2.56
+      1: 2.67
+      2: 2.33
+      3: 3.29
+      4: 3.4
+      5: 2.02
+  monarch-mountain:
+    water_in:
+      11: 2.44
+      12: 3.3
+      1: 3.15
+      2: 2.68
+      3: 3.37
+      4: 2.15
+      5: 1.54
+  park-city:
+    water_in:
+      11: 3.04
+      12: 3.98
+      1: 5.02
+      2: 5.08
+      3: 5.29
+      4: 2.55
+      5: 0.71
+  powderhorn:
+    water_in:
+      11: 2.01
+      12: 2.71
+      1: 2.63
+      2: 2.45
+      3: 3.76
+      4: 1.96
+      5: 1.06
+  purgatory:
+    water_in:
+      11: 1.37
+      12: 3.07
+      1: 2.54
+      2: 2.75
+      3: 2.24
+      4: 0.1
+      5: 0.15
+  ski-cooper:
+    water_in:
+      11: 2.29
+      12: 2.58
+      1: 2.46
+      2: 2.19
+      3: 3.14
+      4: 2.78
+      5: 1.89
+  snowbird:
+    water_in:
+      11: 3.75
+      12: 6.31
+      1: 8.51
+      2: 9.13
+      3: 9.48
+      4: 4.13
+      5: 1.24
+  solitude:
+    water_in:
+      11: 3.18
+      12: 4.52
+      1: 5.49
+      2: 4.91
+      3: 5.58
+      4: 2.58
+      5: 0.77
+  steamboat:
+    water_in:
+      11: 2.88
+      12: 4.6
+      1: 4.95
+      2: 4.25
+      3: 3.93
+      4: 2.52
+      5: 0.77
+  sundance:
+    water_in:
+      11: 2.29
+      12: 4.2
+      1: 5.72
+      2: 4.85
+      3: 4.72
+      4: 1.17
+      5: 0.3
+  vail:
+    water_in:
+      11: 2.34
+      12: 3.23
+      1: 3.34
+      2: 3.23
+      3: 3.18
+      4: 2.28
+      5: 1.27
+  wolf-creek:
+    water_in:
+      11: 4.23
+      12: 6.18
+      1: 5.5
+      2: 6.3
+      3: 7.06
+      4: 2.09
+      5: 1.65
+source: USDA NRCS SNOTEL station measurements, July 2015 to June 2025. New-snow water
+  is the daily rise in the snow pillow's water reading on days it rose 0.1 inch or
+  more and averaged 34°F or colder (the same rule as the powder day odds), summed
+  by month and averaged over the seasons with readings on 20 or more days of that
+  month.
+generated_on: '2026-11-29'

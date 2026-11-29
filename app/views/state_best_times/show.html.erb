@@ -73,6 +73,7 @@
       <li><strong class="text-white">Early season (November):</strong> new snow on <%= st.month_avgs[11] %>% of days, but many resorts are still opening with limited terrain. Check <%= link_to "ski resort opening dates", opening_dates_path, class: "text-cyan-300 underline underline-offset-2" %> before you book.</li>
       <li><strong class="text-white">Holidays:</strong> Christmas to New Year's and Presidents' Day weekend are the busiest times on the mountain, with the highest lodging prices.</li>
       <li><strong class="text-white">Spring (April):</strong> new snow on <%= st.month_avgs[4] %>% of days. Many smaller resorts close in early April, so confirm closing dates.</li>
+      <% if (timing = SnowTiming.for_state(st.name)) %><li><strong class="text-white">How much snow each month:</strong> <%= link_to "when does it snow in #{st.name}", snow_timing_path(timing), class: "text-cyan-300 underline underline-offset-2" %> adds measured snow amounts, May included.</li><% end %>
       <li><strong class="text-white">Chasing a storm instead:</strong> the <%= link_to "#{st.name} ski report", region_path(hub), class: "text-cyan-300 underline underline-offset-2" %> ranks every resort by the next 7 days of snow.</li>
     </ul>
 

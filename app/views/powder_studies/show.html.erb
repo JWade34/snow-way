@@ -105,6 +105,9 @@
         <li class="bg-slate-800/40 border border-slate-700 rounded-lg px-4 py-2 flex justify-between gap-2"><span><span class="text-slate-400"><%= state %>:</span> <%= link_to r.name, resort_path(r), class: "font-semibold hover:text-cyan-300" %></span><span class="text-cyan-300 font-bold whitespace-nowrap"><%= d %> days</span></li>
       <% end %>
     </ul>
+    <% if SnowTiming.all.any? %>
+      <p class="text-sm text-slate-300 -mt-6 mb-10">Month by month, with how much snow falls too: <%= safe_join(SnowTiming.all.map { |x| link_to("when does it snow in #{x.name}", snow_timing_path(x), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200") }, " · ") %>.</p>
+    <% end %>
 
     <% weather = PowderStudy.season(:weather) %>
     <% if weather.any? %>
