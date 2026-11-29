@@ -194,7 +194,7 @@ class Guide
       description: "Planning a ski trip over Christmas, Presidents' Day, or spring break: when to book, snow odds, crowds, blackout dates, and how families can make it work.",
       keyword: "christmas ski trip" },
     { slug: "all-inclusive-ski-resorts", title: "All-Inclusive Ski Resorts and Trips: What's Included, Where to Go",
-      description: "All-inclusive ski resorts and packages in North America: what lodging, lift tickets, lessons and meals are covered, where to go, and when a package beats booking separately.",
+      description: "All-inclusive ski resorts and packages in the US, Canada, the Alps and Japan: what lift tickets, lessons and meals cover, and when a package wins.",
       keyword: "all inclusive ski resorts" },
     { slug: "best-heated-jacket", title: "Heated Jackets: Are They Worth It and How to Choose",
       description: "How to choose a heated jacket for skiing and winter: battery life, heat zones, warmth when off, washing, airline rules for batteries, and who they're for.",

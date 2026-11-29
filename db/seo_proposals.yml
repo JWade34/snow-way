@@ -24,3 +24,7 @@
   kind: title
   value: "Best Snowboards 2026-27 and Alternatives to Burton | Snow Way"
   reason: "Position 8.2, 0.6% CTR on 4.4k impressions; 'alternatives to burton' (481 impressions, position 3.0, 0 clicks) is a top query. Current title is 72 chars with no suffix."
+- path: /guides/all-inclusive-ski-resorts
+  kind: content
+  value: "Added Club Med's ski resorts worldwide (table, inclusions, Tremblant 2028), European catered chalets (Inghams, Mark Warner, Skiworld), Tordrillo heli-ski, meals-only lodges, 2 FAQs; Snowbasin corrected to cancelled; description now covers the Alps and Japan."
+  reason: "2.5k impressions, position 14.6, 0.3% CTR across ~10 'all inclusive ski resorts/vacations/trips/packages/holidays/usa' queries. Page covered only 4 North American places; 'holidays' queries expect Club Med Alps/Japan and catered chalets. All facts from fetched official pages (sources listed)."
