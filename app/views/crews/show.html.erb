@@ -67,6 +67,12 @@
         <button type="button" data-action="crew-invite#share" data-crew-invite-target="share" class="hidden flex-1 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg px-4 py-3 cursor-pointer transition">Share…</button>
         <button type="button" data-action="crew-invite#copy" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg px-4 py-3 cursor-pointer transition"><span data-crew-invite-target="copyLabel">Copy link</span></button>
       </div>
+      <% if lead && lead[1].to_i.positive? %>
+        <p class="text-slate-400 text-sm mt-4 mb-1 text-center">Or send the crew's powder pick as a picture:</p>
+        <%= render "shared/share_storm", placement: "crew_card", url: url, label: "Share powder pick", crew: false, copy: false,
+                   text: "#{@crew.name} powder pick this week: #{lead[0].name}, #{lead[1]}\" in the next 7 days. Who's in?",
+                   image: crew_share_image_path(@crew.token, size: "square", d: Date.current.strftime("%Y%m%d")) %>
+      <% end %>
     </section>
 
     <section class="mb-8">

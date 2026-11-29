@@ -3,6 +3,7 @@ Allow: /
 Disallow: /admin
 # Low-value for search (crawl budget, Bing 11/24): embeddable widget copies of resort pages, per-subscriber links, beacons
 Disallow: /embed/
+Disallow: /share/
 Disallow: /unsubscribe/
 Disallow: /weekly/
 Disallow: /downloads/
@@ -33,6 +34,7 @@ Allow: /
 Disallow: /admin
 # Low-value for search (crawl budget, Bing 11/24): embeddable widget copies of resort pages, per-subscriber links, beacons
 Disallow: /embed/
+Disallow: /share/
 Disallow: /unsubscribe/
 Disallow: /weekly/
 Disallow: /downloads/
