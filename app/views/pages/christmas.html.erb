@@ -43,6 +43,7 @@
       <li><strong>Book lodging now.</strong> It's the busiest week of the season, and slopeside rooms go first.</li>
       <li><strong>Check your pass for blackouts</strong> (above), or buy lift tickets online ahead; window prices are highest over the holidays.</li>
       <li><strong>Reserve lessons and rentals.</strong> Kids' ski school fills up early over the holidays.</li>
+      <% if WhiteChristmas.rows.any? %><li><strong>Pick a mountain that's usually white.</strong> Our <%= link_to "white Christmas odds", white_christmas_path, class: "text-cyan-300 underline" %> show how often each resort had deep snow on Christmas Day, from <%= WhiteChristmas.last_year.to_i - WhiteChristmas.first_year.to_i + 1 %> years of measurements.</li><% end %>
       <li><strong>Watch the forecast</strong> the week before. <%= link_to "Where is it snowing", where_is_it_snowing_path, class: "text-cyan-300 underline" %> ranks every resort by the next 7 days of snow.</li>
       <li><strong>Beat the crowds:</strong> first chair, ski through lunch, and pick weekdays.</li>
     </ol>

@@ -78,6 +78,11 @@ class PagesController < ApplicationController
     @month = SkiMonth.find("december")
   end
 
+  # White Christmas odds data study (WhiteChristmas, db/christmas_snow.yml).
+  def white_christmas
+    raise ActiveRecord::RecordNotFound if WhiteChristmas.rows.empty?
+  end
+
   def open_now
     @totals = Resort.projected_totals
     @resorts = Resort.north_america.where.not(opening_date: nil).to_a

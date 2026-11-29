@@ -45,6 +45,7 @@ Rails.application.routes.draw do
   get ":id" => "pass_guides#show", as: :pass_guide, constraints: { id: Regexp.union(PassGuide::PAGES.keys) }
   get "ski-resort-opening-dates" => "pages#opening_dates", as: :opening_dates
   get "best-ski-resorts-for-christmas" => "pages#christmas", as: :christmas_skiing
+  get "white-christmas-odds" => "pages#white_christmas", as: :white_christmas
   get "ski-resorts-open-now" => "pages#open_now", as: :open_now
   get "ski-pass-blackout-dates" => "pages#blackouts", as: :blackouts
   get "when-do-ski-pass-prices-go-up" => "pages#pass_price_dates", as: :pass_price_dates

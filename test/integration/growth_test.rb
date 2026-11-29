@@ -133,6 +133,27 @@ class GrowthTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
+  test "white Christmas odds page answers from measured Christmas snow" do
+    rows = WhiteChristmas.rows
+    assert rows.any?
+    assert rows.all? { |r| PowderOdds.measured(r.resort) } # measured stations only, never model estimates
+    assert rows.each_cons(2).all? { |a, b| a.deep >= b.deep }
+    get "/white-christmas-odds"
+    assert_response :success
+    assert_select "h1", "White Christmas odds at ski resorts"
+    assert_select ".tldr", /had snow on the ground every Christmas/
+    assert_includes response.body, "FAQPage"
+    assert_includes response.body, "Dataset"
+    assert_select "table tbody tr", minimum: rows.size
+    assert_select "[data-controller~=inline-signup], form[action='/subscribers']", minimum: 1
+    get "/best-ski-resorts-for-christmas"
+    assert_select "a[href='/white-christmas-odds']"
+    get "/llms.txt"
+    assert_includes response.body, "/white-christmas-odds"
+    get "/sitemap.xml"
+    assert_includes response.body, "/white-christmas-odds"
+  end
+
   test "pass price dates page and booking guide render with sourced prices" do
     get "/when-do-ski-pass-prices-go-up"
     assert_response :success

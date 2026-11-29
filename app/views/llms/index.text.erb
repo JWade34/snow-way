@@ -37,6 +37,9 @@ As of <%= Date.current.strftime("%B %-d, %Y") %>. Full data with per-resort answ
 ## Data study
 - [Powder day odds: which ski resorts get new snow most often](https://snowway.app/powder-day-odds): <%= (s = PowderStudy.season.first) ? "#{s[0].name} leads with about #{s[1]} days of 1\"+ new snow per Nov-Apr season; " : "" %>10 seasons measured at USDA SNOTEL stations, <%= PowderStudy.season.size %> western US resorts, free CSV at https://snowway.app/powder-day-odds.csv
 
+<% if WhiteChristmas.rows.any? %>
+- [White Christmas odds at ski resorts](https://snowway.app/white-christmas-odds): <%= WhiteChristmas.every_year_deep.size %> western resorts had <%= WhiteChristmas::DEEP %>+ inches on the ground every Christmas <%= WhiteChristmas.first_year %>-<%= WhiteChristmas.last_year %>; Christmas Day snow depth and Christmas Eve/Day new snow at <%= WhiteChristmas.rows.size %> resorts, measured at USDA SNOTEL stations
+<% end %>
 <% SnowTiming.all.each do |t| %>
 - [When does it snow in <%= t.name %>?](https://snowway.app<%= t.path %>): <%= t.month_name(t.snowiest_month) %> is snowiest, with <%= t.share[t.snowiest_month] %>% of the November-May new snow; new snow on <%= t.odds[t.snowiest_month] %>% of its days, measured at <%= t.stations.size %> ski-area USDA SNOTEL stations over 10 seasons
 <% end %>
