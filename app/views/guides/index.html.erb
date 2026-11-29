@@ -27,6 +27,18 @@
       <li><%= link_to ski_trip_planner_path, class: "block bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 rounded-xl p-5 transition" do %><span class="font-bold text-lg block">Free Ski Trip Planner (PDF)</span><span class="text-slate-300 text-sm">Timeline, hub cities, pass guide, budget, and packing list.</span><% end %></li>
       <li><%= link_to powder_calendar_path, class: "block bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 rounded-xl p-5 transition" do %><span class="font-bold text-lg block">Free Powder Calendar (PDF)</span><span class="text-slate-300 text-sm">When the snow really falls at every resort Snow Way tracks.</span><% end %></li>
     </ul>
+    <%# Data studies and pass deadlines: pages that live outside /guides, linked here so readers (and crawlers) find them. %>
+    <h2 class="text-xl font-bold mb-3">Snow data and pass deadlines</h2>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 mb-10 text-sm">
+      <% links = [ [ "Powder day odds at every resort", powder_study_path ], [ "Snowiest ski resorts", snowiest_resorts_path ], [ "This week's Powder Report", powder_report_path ] ] +
+           SnowTiming.all.map { |t| [ "When does it snow in #{t.name}?", snow_timing_path(t) ] } +
+           StateBestTime.all.map { |s| [ "Best time to ski in #{s.name}", state_best_time_path(s) ] } +
+           [ [ "When ski pass prices go up", pass_price_dates_path ], [ "Ski pass blackout dates", blackouts_path ], [ "Epic Day Pass explained", epic_day_pass_path ],
+             [ "Ski resort opening dates", opening_dates_path ], [ "Ski resorts open now", open_now_path ], [ "Best ski resorts for Christmas", christmas_skiing_path ] ] %>
+      <% links.each do |label, path| %>
+        <li><%= link_to label, path, class: "inline-block py-1.5 text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %></li>
+      <% end %>
+    </ul>
     <% @guides.group_by(&:category).sort_by { |cat, _| Guide::CATEGORIES.keys.index(cat) }.each do |cat, guides| %>
       <h2 class="text-xl font-bold mb-3"><%= Guide::CATEGORIES[cat] %></h2>
       <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-10">

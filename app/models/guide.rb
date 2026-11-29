@@ -278,10 +278,15 @@ class Guide
     Date.parse(self.class.dates.dig(slug, "updated") || published_on.iso8601)
   end
 
-  # Guides that share a topic with this one, closest topic first.
+  # Guides that share a topic with this one: its nearest neighbors in each topic's list (next, previous, next+1, ...,
+  # wrapping around), closest topic first. Every guide in a topic gets linked from the guides around it; taking each
+  # topic's first 8 left the later guides with almost no internal links.
   def related(limit: 8)
-    GuideTopic.all.select { |t| t.guide_slugs.include?(slug) }.flat_map(&:guide_slugs).uniq
-      .reject { |s| s == slug }.first(limit).filter_map { |s| Guide.all.find { |g| g.slug == s } }
+    GuideTopic.all.select { |t| t.guide_slugs.include?(slug) }.flat_map do |t|
+      list = t.guide_slugs
+      i = list.index(slug)
+      (1..(list.size / 2)).flat_map { |k| [ list[(i + k) % list.size], list[(i - k) % list.size] ] }
+    end.uniq.reject { |s| s == slug }.first(limit).filter_map { |s| Guide.all.find { |g| g.slug == s } }
   end
 
   CATEGORIES = { "how-to" => "How-to guides", "comparison" => "Comparisons", "gear" => "Gear: how to choose" }.freeze

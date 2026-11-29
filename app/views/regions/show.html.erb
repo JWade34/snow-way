@@ -110,7 +110,7 @@
           <% @resorts.each do |r| %>
             <tr class="hover:bg-slate-800/40">
               <th scope="row" class="px-3 py-2 text-left font-semibold"><%= link_to r.name, resort_path(r), class: "hover:text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %></th>
-              <td class="px-3 py-2 text-right font-bold text-cyan-300"><%= inches(@totals.fetch(r.id, 0.0)) %></td>
+              <td class="px-3 py-2 text-right font-bold"><%= link_to inches(@totals.fetch(r.id, 0.0)), weather_resort_path(r), class: "text-cyan-300 underline underline-offset-2 decoration-cyan-300/40 hover:text-cyan-200", title: "#{r.name} 7-day weather" %></td>
               <td class="px-3 py-2 text-right text-slate-200"><%= inches(@totals_14.fetch(r.id, 0.0)) %></td>
               <td class="px-3 py-2 text-right text-amber-300"><%= inches(@recent.fetch(r.id, 0.0)) %></td>
               <td class="px-3 py-2 text-right text-slate-300 hidden sm:table-cell"><%= number_with_delimiter(r.elevation_summit) %> ft</td>
@@ -137,6 +137,18 @@
     <% end %>
     <% if (state_time = StateBestTime.for_state(@region.name)) %>
       <p class="mb-8 text-sm text-slate-300">When to go: the <%= link_to "best time to ski in #{@region.name} for powder", state_best_time_path(state_time), class: "text-cyan-300 underline underline-offset-2" %> (<%= state_time.month_name(state_time.best_month) %>, from 10 seasons of measured snow)<% if (timing = SnowTiming.for_state(@region.name)) %>, and <%= link_to "when it snows in #{@region.name}", snow_timing_path(timing), class: "text-cyan-300 underline underline-offset-2" %> month by month<% end %>.</p>
+    <% end %>
+    <%# Trip pages for this region's resorts: head-to-heads, drives from nearby cities, Christmas towns. %>
+    <% ids = @resorts.map(&:id).to_set %>
+    <% pairs = Comparison.all.select { |c| c.resorts.compact.any? { |r| ids.include?(r.id) } } %>
+    <% drives = RoutePage.all.select { |rp| rp.resorts.any? { |r| ids.include?(r.id) } } %>
+    <% towns = ChristmasTown.all.select { |t| t.resorts.any? { |r| ids.include?(r.id) } } %>
+    <% if pairs.any? || drives.any? || towns.any? %>
+      <section class="mb-8 text-sm text-slate-300 space-y-2" aria-label="<%= name %> trip planning">
+        <% if pairs.any? %><p><span class="font-semibold text-white">Compare:</span> <%= safe_join(pairs.first(8).map { |c| link_to("#{c.a.name} vs #{c.b.name}", comparison_path(c), class: "text-cyan-300 underline underline-offset-2") }, " · ") %></p><% end %>
+        <% if drives.any? %><p><span class="font-semibold text-white">Getting there:</span> <%= safe_join(drives.first(8).map { |rp| link_to("#{rp.origin_name} to #{rp.destination}", trip_route_path(rp), class: "text-cyan-300 underline underline-offset-2") }, " · ") %></p><% end %>
+        <% if towns.any? %><p><span class="font-semibold text-white">Christmas trips:</span> <%= safe_join(towns.map { |t| link_to("Christmas in #{t.name}", christmas_town_path(t.slug), class: "text-cyan-300 underline underline-offset-2") }, " · ") %></p><% end %>
+      </section>
     <% end %>
     <%= render "shared/faq", faqs: faqs, heading: "#{name} skiing FAQ" %>
 
