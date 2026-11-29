@@ -1,4 +1,5 @@
 require "test_helper"
+require "minitest/mock"
 
 class ResortSummaryTest < ActiveSupport::TestCase
   setup do
@@ -34,6 +35,31 @@ class ResortSummaryTest < ActiveSupport::TestCase
     assert_includes ResortSummary.new(resort).opening_answer, "hasn't announced a new date"
     resort.update!(opening_date: Date.current - 4, opening_status: nil)
     assert_not_includes ResortSummary.new(resort).answer, "open"
+  end
+
+  test "snow report today is one dated line with only the parts we have" do
+    line = @vail.snow_report_today
+    assert line.start_with?("Snow report for Vail, #{Date.current.strftime("%B %-d, %Y")}: ")
+    assert_includes line, "6.5\" forecast over the next 7 days, most"
+    assert_not_includes line, "open" # no opening date on file
+    assert_not_includes line, "on the ground" # no measured depth
+    resort = resorts(:vail)
+    resort.update!(opening_date: Date.current - 5, opening_status: "opened")
+    assert_includes ResortSummary.new(resort).snow_report_today, "open (opened #{(Date.current - 5).strftime("%b %-d")})"
+    resort.update!(opening_date: Date.current + 3, opening_status: nil)
+    assert_includes ResortSummary.new(resort).snow_report_today, "scheduled to open"
+    assert_includes ResortSummary.new(resort).faqs.first[:answer], "Snow report for Vail"
+    assert_includes ResortSummary.new(resorts(:alyeska)).snow_report_today, "no snow in the 7-day forecast"
+  end
+
+  test "snow on the ground shows only with a recent station reading" do
+    resort = resorts(:vail)
+    PowderOdds.stub(:any_station, { "name" => "Vail Mountain", "miles" => 1.2, "elev" => 10300 }) do
+      resort.update!(snow_depth_in: 18, snow_depth_on: Date.current - 1)
+      assert_includes ResortSummary.new(resort).snow_report_today, "18\" of snow on the ground at the Vail Mountain station"
+      resort.update!(snow_depth_on: Date.current - 20)
+      assert_not_includes ResortSummary.new(resort).snow_report_today, "on the ground"
+    end
   end
 
   test "next snow day uses the 1 inch threshold" do

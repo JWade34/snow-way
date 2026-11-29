@@ -1,0 +1,6 @@
+<%# locals: (summary:) -%>
+<%# One dated, quotable snow report line (status, snow on the ground, new snow, 7-day total). AI answers and Google
+    quote it for "[resort] snow report" and "is [resort] open". Parts we don't have are left out. %>
+<% if (line = summary.snow_report_today) %>
+  <p class="snow-report-today -mt-4 mb-8 mx-auto max-w-2xl text-center text-sm text-slate-300 leading-relaxed"><%= line %></p>
+<% end %>

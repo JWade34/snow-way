@@ -25,7 +25,7 @@
         "about" => { "@id" => "#{page_url}#resort" },
         "dateModified" => @summary.updated_at&.iso8601,
         "isPartOf" => { "@id" => "https://snowway.app/#website" },
-        "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".snow-outlook" ] }
+        "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".snow-report-today", ".snow-outlook" ] }
       }.compact,
       {
         "@type" => "BreadcrumbList",
@@ -78,6 +78,7 @@
                  text: week >= 3 ? "#{@resort.name} is getting #{week}\" of snow in the next 7 days. Who's in?" : "Here's the #{@resort.name} snow forecast for this week." %>
     </div>
 
+    <%= render "resorts/snow_report_today", summary: @summary %>
     <%= render "shared/storm_deal", resort: @resort, summary: @summary %>
     <%= render "shared/trip_bar", resort: @resort %>
     <%= render "shared/christmas_line", resort: @resort, css: "web-only mb-8 -mt-4 px-1" %>

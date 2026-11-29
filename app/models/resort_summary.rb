@@ -175,6 +175,24 @@ class ResortSummary
     end
   end
 
+  # One dated, quotable line for "[resort] snow report" and "is [resort] open": season status, measured snow on the
+  # ground, new snow, the 7-day total and the biggest day. Each part shows only when we have it; nil without a forecast.
+  def snow_report_today
+    return unless has_forecast?
+
+    parts = []
+    parts << status_phrase if status_phrase
+    parts << depth_phrase if depth_phrase
+    parts << (last_24h > 0 ? "#{inches(last_24h)} of new snow in the last 24 hours" : "no new snow in the last 24 hours") if past_days(1).any?
+    if total > 0
+      peak = biggest_day
+      parts << "#{inches(total)} forecast over the next 7 days#{peak ? ", most #{day_label(peak.forecast_date)} (#{inches(peak.snowfall_inches)})" : ""}"
+    else
+      parts << "no snow in the 7-day forecast"
+    end
+    "Snow report for #{resort.name}, #{short_date_with_year(as_of)}: #{parts.join("; ")}."
+  end
+
   def faqs
     return [] unless has_forecast?
 
@@ -207,6 +225,7 @@ class ResortSummary
   end
 
   def snow_report_answer
+    return [ snow_report_today, conditions_sentence, "For lifts and trails open, check the official #{resort.name} snow report." ].compact.join(" ") if snow_report_today
     new_snow = last_24h > 0 ? "#{resort.name} got about #{inches(last_24h)} of new snow in the last 24 hours and #{inches(recent)} over 48 hours." : "#{resort.name} has had no measurable new snow in the last 24 hours#{recent > 0 ? " (#{inches(recent)} over 48 hours)" : ""}."
     today_part = today && today.snowfall_inches.to_f > 0 ? " #{inches(today.snowfall_inches)} is forecast today." : ""
     [ new_snow + today_part, conditions_sentence, "For base depth and lifts open, check the official #{resort.name} snow report." ].compact.join(" ")
@@ -321,6 +340,27 @@ class ResortSummary
   def elevation_answer
     "#{resort.name}'s summit sits at #{feet(resort.elevation_summit)} and its base at #{feet(resort.elevation_base)}, " \
       "a vertical drop of #{feet(resort.vertical_drop)}."
+  end
+
+  def status_phrase
+    date = resort.opening_date or return
+    case resort.opening_status
+    when "opened" then "open (opened #{short_date(date)})"
+    when "delayed" then date > as_of ? "opening delayed to #{short_date(date)}" : "opening delayed, no new date yet"
+    else date >= as_of ? "scheduled to open #{short_date(date)}" : nil
+    end
+  end
+
+  # Measured natural snow depth at the nearest station, only if the reading is from the last week.
+  def depth_phrase
+    station = resort.snow_depth_station or return
+    on = resort.snow_depth_on
+    return unless on && on >= as_of - 7
+    "#{resort.snow_depth_in}\" of snow on the ground at the #{station["name"]} station (#{short_date(on)})"
+  end
+
+  def short_date_with_year(date)
+    date.strftime("%B %-d, %Y")
   end
 
   def inches(value)

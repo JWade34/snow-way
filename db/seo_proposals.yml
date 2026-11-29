@@ -28,3 +28,7 @@
   kind: content
   value: "Added Club Med's ski resorts worldwide (table, inclusions, Tremblant 2028), European catered chalets (Inghams, Mark Warner, Skiworld), Tordrillo heli-ski, meals-only lodges, 2 FAQs; Snowbasin corrected to cancelled; description now covers the Alps and Japan."
   reason: "2.5k impressions, position 14.6, 0.3% CTR across ~10 'all inclusive ski resorts/vacations/trips/packages/holidays/usa' queries. Page covered only 4 North American places; 'holidays' queries expect Club Med Alps/Japan and catered chalets. All facts from fetched official pages (sources listed)."
+- path: /resorts/breckenridge
+  kind: content
+  value: "Resort template (all resort pages; logged on Breckenridge, the 'breckenridge snow report' gap): one dated 'Snow report for <Resort>, <date>: <open/scheduled>; <snow on the ground at station (date)>; <new snow 24h>; <7-day total, biggest day>' line under the hero (partial resorts/_snow_report_today), added to speakable, the 'snow report today' FAQ answer and /llms-full.txt."
+  reason: "AI citation gaps 'breckenridge snow report', 'colorado ski conditions today', 'is killington open' cite onthesnow/snowpak/opensnow, which show today's numbers in one quotable line. Only values we have are shown."
