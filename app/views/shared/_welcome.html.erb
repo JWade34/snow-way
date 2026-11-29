@@ -14,7 +14,7 @@
     </section>
 
     <section data-welcome-target="step" data-step="pass" class="hidden">
-      <p class="text-cyan-300 text-sm font-bold uppercase tracking-widest mb-2">Step 1 of 2</p>
+      <% unless android_app? %><p class="text-cyan-300 text-sm font-bold uppercase tracking-widest mb-2">Step 1 of 2</p><% end %><%# Android skips the alerts step until Firebase push is set up %>
       <h2 class="text-3xl font-extrabold leading-tight mb-2">Which pass do you ski on?</h2>
       <p class="text-slate-300 mb-6">We'll put your mountains first<%= ", on your widgets and Siri too" unless android_app? %>.</p>
       <div class="grid grid-cols-2 gap-3">

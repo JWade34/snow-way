@@ -7,8 +7,14 @@ const capture = (event, props = {}) => window.posthog?.capture?.(event, { page: 
 
 window.snowwayApp = { prompt: null, standalone, nativeApp }
 
+// The phone apps skip the service worker: Android's WebView sends service-worker page loads without the app's
+// user agent, so the server would serve the website layout. The apps have their own offline screen.
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("/service-worker.js", { scope: "/" }).catch(() => {}))
+  if (nativeApp()) {
+    navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister())).catch(() => {})
+  } else {
+    window.addEventListener("load", () => navigator.serviceWorker.register("/service-worker.js", { scope: "/" }).catch(() => {}))
+  }
 }
 
 window.addEventListener("beforeinstallprompt", (event) => {

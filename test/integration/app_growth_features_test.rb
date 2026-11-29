@@ -140,7 +140,7 @@ class AppGrowthFeaturesTest < ActionDispatch::IntegrationTest
       assert_select "html.native-app"
       assert_select "nav.app-tabs a[data-tab]", 4
       assert_select "[data-controller=welcome] button[data-pass=epic]"
-      assert_select "[data-controller=welcome]", text: /Siri/, count: 0
+      assert_select "[data-controller=welcome]", text: /Siri|Step 1 of 2/, count: 0
       assert_select "meta[name=apns-enabled]", count: 0 # no Apple push on Android (Firebase comes later)
       get "/", headers: { "User-Agent" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS)" }
       assert_select "meta[name=apns-enabled]"
