@@ -67,7 +67,8 @@ if (nativeApp() && !window.snowwayApp.listening) {
 }
 
 // Tips: count taps. In the iPhone app, Apple allows outside payment links only on the US App Store,
-// so the tip jar stays hidden unless the app's storefront is the US.
+// so the tip jar stays hidden unless the app's storefront is the US. The Android app has no storefront check, so
+// the tip jar stays hidden there (Google Play requires its own billing for in-app tips).
 document.addEventListener("click", (e) => {
   const tip = e.target.closest?.("a[data-tip]")
   if (tip) capture("tip_click", { option: tip.dataset.tip, placement: tip.dataset.placement })
@@ -83,7 +84,7 @@ if (nativeApp()) {
 }
 
 if (standalone()) {
-  window.posthog?.register?.({ app_mode: nativeApp() ? "ios_app" : "standalone" })
+  window.posthog?.register?.({ app_mode: nativeApp() ? `${window.Capacitor.getPlatform?.() || "ios"}_app` : "standalone" })
   if (!sessionStorage.getItem("snowway_app_open")) {
     sessionStorage.setItem("snowway_app_open", "1")
     capture("app_open")

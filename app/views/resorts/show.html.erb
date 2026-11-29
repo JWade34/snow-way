@@ -70,7 +70,7 @@
       <% if @summary.total.to_f.zero? && @summary.last_7_days.to_f >= 1 %>
         <p class="text-amber-300 mt-2 font-semibold"><%= inches(@summary.last_7_days) %> fell in the past 7 days</p>
       <% end %>
-      <%= render "shared/push_alert", resort: @resort, placement: "hero", hero: true if ios_app? %>
+      <%= render "shared/push_alert", resort: @resort, placement: "hero", hero: true if native_app? %>
       <p class="hero-email mt-4 text-sm"><a href="#alert-form" class="text-cyan-300 hover:text-cyan-200 underline underline-offset-4">🔔 Email me when <%= @resort.name %> gets a big storm</a></p>
     </div>
 

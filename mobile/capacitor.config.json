@@ -4,7 +4,10 @@
   "webDir": "www",
   "server": {
     "url": "https://snowway.app/?utm_source=ios_app&utm_medium=app",
-    "allowNavigation": ["snowway.app", "*.snowway.app"],
+    "allowNavigation": [
+      "snowway.app",
+      "*.snowway.app"
+    ],
     "errorPath": "index.html"
   },
   "ios": {
@@ -14,8 +17,29 @@
     "limitsNavigationsToAppBoundDomains": false
   },
   "plugins": {
-    "PushNotifications": { "presentationOptions": ["banner", "sound", "list"] },
-    "SplashScreen": { "launchShowDuration": 600, "backgroundColor": "#0f172a", "showSpinner": false },
-    "StatusBar": { "style": "DARK", "backgroundColor": "#0f172a", "overlaysWebView": false }
+    "PushNotifications": {
+      "presentationOptions": [
+        "banner",
+        "sound",
+        "list"
+      ]
+    },
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#0f172a",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0f172a",
+      "overlaysWebView": false
+    }
+  },
+  "android": {
+    "appendUserAgent": "SnowWayApp/1.0 (Android)",
+    "backgroundColor": "#0f172a",
+    "adjustMarginsForEdgeToEdge": "force",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
   }
 }

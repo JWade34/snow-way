@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en"<%= raw(%( class="native-app")) if ios_app? %>>
+<html lang="en"<%= raw(%( class="native-app")) if native_app? %>>
   <head>
     <% seo = SeoOverride.for_path(request.path) %>
     <% page_title = seo&.title.presence || content_for(:title) || "Snow Way - Chase the Powder" %>
     <%# content_for returns HTML-escaped text; unescape once so ERB escapes it exactly once (was showing "it&amp;#39;s" in Google). %>
     <% meta_description = CGI.unescapeHTML((seo&.description.presence || content_for(:description).presence || "Find the ski resort getting the most snow in the next 7 days. Chase the powder with one tap.").to_s).squish.truncate(158, separator: " ") %>
     <title><%= page_title %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1<%= ",viewport-fit=cover" if ios_app? %>">
+    <meta name="viewport" content="width=device-width,initial-scale=1<%= ",viewport-fit=cover" if native_app? %>">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#0f172a">
@@ -17,9 +17,9 @@
     <meta name="description" content="<%= meta_description %>">
     <%= csrf_meta_tags %>
     <% if PushSubscription.web_enabled? %><meta name="vapid-public-key" content="<%= PushSubscription.vapid_public_key %>"><% end %>
-    <% if Apns.enabled? %><meta name="apns-enabled" content="1"><% end %>
+    <% if Apns.enabled? && !android_app? %><meta name="apns-enabled" content="1"><% end %>
     <%# Safari's Smart App Banner ("Snow Way: Open / Get") once the iPhone app is in the App Store. Not inside the app itself. %>
-    <% if AppLinks.app_store_id && !ios_app? %><meta name="apple-itunes-app" content="app-id=<%= AppLinks.app_store_id %>"><% end %>
+    <% if AppLinks.app_store_id && !native_app? %><meta name="apple-itunes-app" content="app-id=<%= AppLinks.app_store_id %>"><% end %>
     <%= csp_meta_tag %>
 
     <link rel="canonical" href="<%= request.original_url.split('?').first %>" />
@@ -142,8 +142,8 @@
   <body class="bg-slate-900 text-white min-h-screen font-sans" style="font-family: 'Plus Jakarta Sans', sans-serif;">
     <%= yield %>
     <%= render "shared/footer" %>
-    <%= yield :trip_bar unless ios_app? %>
-    <% if ios_app? %>
+    <%= yield :trip_bar unless native_app? %>
+    <% if native_app? %>
       <%= render "shared/app_tabs" %>
       <%= render "shared/welcome" %>
     <% else %>

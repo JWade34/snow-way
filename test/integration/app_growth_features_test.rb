@@ -130,6 +130,21 @@ class AppGrowthFeaturesTest < ActionDispatch::IntegrationTest
     assert_select "[data-controller=welcome]", count: 0 # first-launch welcome is app-only
     get "/", headers: { "User-Agent" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS)" }
     assert_select "[data-controller=welcome] button[data-pass=epic]"
+    assert_select "[data-controller=welcome]", text: /Siri/
+  end
+
+  test "the Android app gets the app layout without iPhone-only features" do
+    android = { "User-Agent" => "Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 Chrome/142.0 Mobile Safari/537.36 SnowWayApp/1.0 (Android)" }
+    Apns.stub(:enabled?, true) do
+      get "/", headers: android
+      assert_select "html.native-app"
+      assert_select "nav.app-tabs a[data-tab]", 4
+      assert_select "[data-controller=welcome] button[data-pass=epic]"
+      assert_select "[data-controller=welcome]", text: /Siri/, count: 0
+      assert_select "meta[name=apns-enabled]", count: 0 # no Apple push on Android (Firebase comes later)
+      get "/", headers: { "User-Agent" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS)" }
+      assert_select "meta[name=apns-enabled]"
+    end
   end
 
   test "the Crew tab lists every crew you're in, and the creator can rename one" do

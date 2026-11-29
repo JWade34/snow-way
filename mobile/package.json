@@ -1,12 +1,15 @@
 {
   "name": "snow-way-mobile",
   "private": true,
-  "description": "Snow Way iPhone app: a native shell around snowway.app with native push powder alerts.",
+  "description": "Snow Way phone apps (iPhone and Android): a native shell around snowway.app with native push powder alerts.",
   "scripts": {
     "sync": "cap sync ios",
-    "open": "cap open ios"
+    "open": "cap open ios",
+    "sync:android": "node scripts/android-sync.cjs",
+    "build:android": "node scripts/android-sync.cjs && cd android && ./gradlew bundleRelease"
   },
   "dependencies": {
+    "@capacitor/android": "^7.6.11",
     "@capacitor/core": "7.6.11",
     "@capacitor/haptics": "^7.0.5",
     "@capacitor/ios": "7.6.11",

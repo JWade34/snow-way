@@ -9,7 +9,7 @@
 
     <section class="mb-8">
       <h2 class="text-lg font-bold mb-1">Your ski pass</h2>
-      <p class="text-slate-400 text-sm mb-3">Siri and the app use it to show the powder you can ski.</p>
+      <p class="text-slate-400 text-sm mb-3"><%= android_app? ? "The app uses it" : "Siri and the app use it" %> to show the powder you can ski.</p>
       <div class="flex flex-wrap gap-2">
         <% Resort::PICKABLE_PASSES.merge("none" => "No pass").each do |key, label| %>
           <button type="button" data-action="alert-settings#pickPass" data-pass="<%= key %>" data-alert-settings-target="pass"
