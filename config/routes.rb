@@ -90,6 +90,8 @@ Rails.application.routes.draw do
   get "snowboard-size-chart" => "tools#snowboard_size", as: :snowboard_size_chart
   get "ski-size-chart" => "tools#ski_size", as: :ski_size_chart
   get "ski-boot-size-chart" => "tools#ski_boot_size", as: :ski_boot_size_chart
+  get "mountain-bike-tire-pressure" => "tools#mtb_tire_pressure", as: :mtb_tire_pressure
+  get "mountain-bike-size-chart" => "tools#mtb_size", as: :mtb_size_chart
 
   get "widget" => "embeds#widget", as: :widget
   get "embed/powder-rankings" => "embeds#powder_rankings", as: :embed_powder_rankings
