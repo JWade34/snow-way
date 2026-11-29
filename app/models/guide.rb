@@ -91,6 +91,9 @@ class Guide
     { slug: "what-is-apres-ski", title: "What Is Après-Ski? Meaning, Best Spots and What to Wear",
       description: "Après-ski means after ski in French: drinks, food and hot tubs once the lifts close. Where to go in top ski towns, what to wear, and etiquette.",
       keyword: "apres ski", affiliate: true },
+    { slug: "apres-ski-outfit", title: "Après-Ski Outfits: What to Wear for Women and Men",
+      description: "Après-ski outfit ideas for women and men: the 5-piece formula, boots, sweaters and hats, four looks from classic to retro, what not to wear, and a packing list.",
+      keyword: "apres ski outfit", affiliate: true },
     { slug: "ski-trail-ratings", title: "Ski Trail Ratings: Green, Blue, Black Diamond Explained",
       description: "Green circle is easiest, blue square is intermediate, black diamond is advanced, double black is experts only. What each ski trail rating means and how it varies by resort.",
       keyword: "black diamond ski" },
@@ -303,7 +306,7 @@ class Guide
 
   def category
     return "comparison" if slug.include?("-vs-")
-    return "gear" if slug.start_with?("best-", "gifts-") || slug.start_with?("snowboard-jacket", "snowboard-pants")
+    return "gear" if slug.start_with?("best-", "gifts-", "apres-ski-outfit") || slug.start_with?("snowboard-jacket", "snowboard-pants")
     "how-to"
   end
 end

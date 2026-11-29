@@ -84,7 +84,7 @@
                  "skiing-vs-snowboarding" => %w[beginner], "best-family-ski-resorts" => %w[beginner vacations], "family-ski-trip" => %w[beginner vacations],
                  "skiing-with-kids" => %w[beginner], "how-to-plan-a-ski-trip" => %w[vacations towns routes month], "holiday-ski-trips" => %w[vacations month],
                  "cheap-ski-trip" => %w[month routes], "ski-trip-cost" => %w[routes towns], "ski-trip-drive-or-fly" => %w[routes], "winter-driving-to-ski-resorts" => %w[routes],
-                 "what-is-apres-ski" => %w[towns winter springs], "all-inclusive-ski-resorts" => %w[vacations towns], "snowmobiling" => %w[winter springs],
+                 "what-is-apres-ski" => %w[towns winter springs], "apres-ski-outfit" => %w[towns winter], "all-inclusive-ski-resorts" => %w[vacations towns], "snowmobiling" => %w[winter springs],
                  "snow-tubing" => %w[winter], "snowshoeing" => %w[winter], "cross-country-skiing" => %w[winter], "how-to-chase-powder" => %w[month routes] }.fetch(@guide.slug, [])
                .filter_map { |k| travel[k] if travel[k]&.last && (k != "beginner" && k != "vacations" && k != "towns" && k != "springs" || TravelList.paths.include?(travel[k].last)) } %>
     <% if picks.any? %>

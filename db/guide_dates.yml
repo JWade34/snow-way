@@ -41,7 +41,7 @@ best-all-mountain-skis:
   updated: '2026-11-05'
 best-ski-boots:
   published: '2026-11-05'
-  updated: '2026-11-07'
+  updated: '2026-11-24'
 best-base-layer-for-skiing:
   published: '2026-11-05'
   updated: '2026-11-05'
@@ -89,7 +89,10 @@ best-ski-brands:
   updated: '2026-11-24'
 what-is-apres-ski:
   published: '2026-11-05'
-  updated: '2026-11-08'
+  updated: '2026-11-29'
+apres-ski-outfit:
+  published: '2026-11-29'
+  updated: '2026-11-29'
 ski-trail-ratings:
   published: '2026-11-05'
   updated: '2026-11-05'
@@ -125,7 +128,7 @@ best-hand-warmers:
   updated: '2026-11-08'
 gifts-for-skiers:
   published: '2026-11-24'
-  updated: '2026-11-24'
+  updated: '2026-11-29'
 gifts-for-snowboarders:
   published: '2026-11-24'
   updated: '2026-11-24'
@@ -173,7 +176,7 @@ ski-trip-drive-or-fly:
   updated: '2026-11-07'
 ski-trip-cost:
   published: '2026-11-07'
-  updated: '2026-11-07'
+  updated: '2026-11-24'
 kids-ski-packing-list:
   published: '2026-11-07'
   updated: '2026-11-08'
@@ -183,6 +186,9 @@ winter-driving-to-ski-resorts:
 kids-ski-gear:
   published: '2026-11-05'
   updated: '2026-11-07'
+best-time-to-book-a-ski-trip:
+  published: '2026-11-25'
+  updated: '2026-11-29'
 cheap-ski-trip:
   published: '2026-11-05'
   updated: '2026-11-05'
@@ -197,7 +203,7 @@ best-heated-jacket:
   updated: '2026-11-05'
 best-snow-boots:
   published: '2026-11-05'
-  updated: '2026-11-05'
+  updated: '2026-11-29'
 ski-rack-roof-box:
   published: '2026-11-05'
   updated: '2026-11-05'
@@ -231,6 +237,3 @@ skiing-in-the-alps:
 skiing-in-south-america:
   published: '2026-11-05'
   updated: '2026-11-05'
-best-time-to-book-a-ski-trip:
-  published: '2026-11-25'
-  updated: '2026-11-29'
