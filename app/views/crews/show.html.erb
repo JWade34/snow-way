@@ -1,6 +1,9 @@
-<% url = "https://snowway.app/crew/#{@crew.token}" %>
 <% lead = @ranking.first %>
-<% invite = "Join our #{@crew.name} ski crew on Snow Way. Add your pass and we'll see where the powder is for all of us: #{url}" %>
+<%# Members' invite links carry ?from=<their id>, so the crew page can say who brought whom. %>
+<% url = "https://snowway.app/crew/#{@crew.token}#{"?from=#{@me.id}" if @me}" %>
+<% invite = @crew.invite_text(url, lead) %>
+<% invited = @crew.members.where.not(invited_by_id: nil).group(:invited_by_id).count %>
+<% brought = @me ? invited[@me.id].to_i : 0 %>
 <% content_for(:title, "Join the #{@crew.name} crew on Snow Way") %>
 <% content_for(:description, lead ? "Where can we all ski this week? #{lead[0].name} leads with #{lead[1]}\" in the next 7 days. Add your pass." : "Add your pass and see where the powder is for everyone in the crew.") %>
 <% content_for(:og_image, "https://snowway.app/og/resorts/#{lead[0].slug}.png?v=#{Date.current.strftime("%Y%m%d")}") if lead %>
@@ -22,7 +25,7 @@
     <% end %>
     <ul class="flex flex-wrap gap-2 mb-6" aria-label="Crew members">
       <% @crew.members.order(:created_at).each do |m| %>
-        <li class="rounded-full bg-slate-800 border border-slate-700 px-3 py-1.5 text-sm"><span class="text-white font-semibold"><%= m.display_name %></span> <span class="text-slate-400"><%= m.pass_label %></span><%= " (you)" if m == @me %></li>
+        <li class="rounded-full bg-slate-800 border border-slate-700 px-3 py-1.5 text-sm"><span class="text-white font-semibold"><%= m.display_name %></span> <span class="text-slate-400"><%= m.pass_label %></span><%= " (you)" if m == @me %><% if (n = invited[m.id].to_i).positive? %> <span class="text-cyan-300" title="Friends who joined from <%= m.display_name %>'s link">+<%= n %></span><% end %></li>
       <% end %>
     </ul>
     <% if @me %>
@@ -31,7 +34,8 @@
 
     <% unless @me %>
       <%= form_with url: crew_join_path(@crew.token), class: "bg-cyan-400/10 border border-cyan-400/40 rounded-xl p-5 mb-8 space-y-4" do %>
-        <h2 class="text-xl font-bold">Join the crew</h2>
+        <h2 class="text-xl font-bold"><%= @inviter ? "#{@inviter.display_name} invited you. Join the crew" : "Join the crew" %></h2>
+        <% if @inviter %><input type="hidden" name="from" value="<%= @inviter.id %>"><% end %>
         <% if @crew.members.any? %>
           <div>
             <p class="text-sm font-semibold text-slate-300 mb-2">Already in? Tap your name</p>
@@ -56,7 +60,8 @@
     <section data-controller="crew-invite" data-crew-invite-url-value="<%= url %>" data-crew-invite-text-value="<%= invite %>"
              class="<%= params[:created] ? "bg-cyan-400/10 border-cyan-400/40" : "bg-slate-800/40 border-slate-700" %> border rounded-xl p-5 mb-8">
       <h2 class="text-xl font-bold mb-1"><%= params[:created] ? "Your crew link is ready. Send it to the group chat." : "Invite your crew" %></h2>
-      <p class="text-slate-400 text-sm mb-3">Anyone with the link can join. They don't need the app or an account.</p>
+      <p class="text-slate-400 text-sm mb-3">Anyone with the link can join. They don't need the app or an account. Each friend adds their pass, so the list below shows where you can all ski.</p>
+      <% if brought.positive? %><p class="text-cyan-300 text-sm font-semibold mb-3"><%= brought == 1 ? "1 friend has" : "#{brought} friends have" %> joined from your link.</p><% end %>
       <a href="sms:&body=<%= ERB::Util.url_encode(invite) %>" data-action="crew-invite#track" data-method="sms" class="flex w-full items-center justify-center bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-3 no-underline transition">Text the group</a>
       <div class="flex gap-2 mt-2">
         <button type="button" data-action="crew-invite#share" data-crew-invite-target="share" class="hidden flex-1 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg px-4 py-3 cursor-pointer transition">Share…</button>
@@ -88,6 +93,36 @@
         <p class="text-slate-400">No forecast snow at the crew's resorts right now.</p>
       <% end %>
     </section>
+
+    <% if lead && lead[1].positive? %>
+      <% answers = @crew.rsvps(lead[0]) %>
+      <% mine = @me&.rsvp_for(lead[0]) %>
+      <section id="whos-in" class="scroll-mt-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5 mb-8">
+        <h2 class="text-xl font-bold mb-1">Who's in for <%= lead[0].name %>?</h2>
+        <p class="text-slate-400 text-sm mb-3"><%= lead[1] %>" forecast in the next 7 days. Answers reset after a week.</p>
+        <% if @me %>
+          <%= form_with url: crew_rsvp_path(@crew.token), class: "flex flex-wrap gap-2 mb-3" do %>
+            <input type="hidden" name="resort_id" value="<%= lead[0].id %>">
+            <% CrewMember::RSVPS.each do |key, label| %>
+              <button type="submit" name="rsvp" value="<%= key %>" aria-pressed="<%= mine == key %>" data-haptic="selection" data-capture="crew_rsvp"
+                      class="rounded-full border border-slate-600 px-4 py-2.5 text-sm font-semibold text-slate-200 cursor-pointer transition aria-pressed:bg-cyan-400 aria-pressed:text-slate-900 aria-pressed:border-cyan-400"><%= label %></button>
+            <% end %>
+          <% end %>
+        <% else %>
+          <p class="text-slate-400 text-sm mb-3">Join the crew to answer.</p>
+        <% end %>
+        <% if answers.any? %>
+          <ul class="space-y-1 text-sm">
+            <% CrewMember::RSVPS.each do |key, label| %>
+              <% next unless answers[key] %>
+              <li><span class="font-semibold text-white"><%= label %>:</span> <span class="text-slate-300"><%= answers[key].map(&:display_name).to_sentence %></span></li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="text-slate-500 text-sm">No answers yet.</p>
+        <% end %>
+      </section>
+    <% end %>
 
     <%= render "shared/push_alert", placement: "crew", card: true, crew: @crew %>
     <% if lead %><p class="text-sm text-slate-400">Heading to <%= lead[0].name %>? <%= link_to "See places to stay", where_to_stay_resort_path(lead[0]), class: "text-cyan-300 underline underline-offset-2" if Lodging.for(lead[0]) %></p><% end %>
