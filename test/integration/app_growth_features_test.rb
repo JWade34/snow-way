@@ -140,7 +140,9 @@ class AppGrowthFeaturesTest < ActionDispatch::IntegrationTest
       assert_select "html.native-app"
       assert_select "nav.app-tabs a[data-tab]", 4
       assert_select "[data-controller=welcome] button[data-pass=epic]"
-      assert_select "[data-controller=welcome]", text: /Siri|Step 1 of 2/, count: 0
+      assert_select "[data-controller=welcome]", text: /Siri|Step 2 of 3/, count: 0
+      assert_select "[data-controller=welcome]", text: /Step 1 of 2/ # pass, then location (no notifications without Firebase keys)
+      assert_select "[data-controller=welcome] [data-step=location] button[data-action='welcome#locate']"
       assert_select "meta[name=native-push]", count: 0 # Apple keys alone don't turn on Android notifications
       get "/notifications", headers: android
       assert_select "section.hidden h2", text: "Notifications on this device"
@@ -156,7 +158,7 @@ class AppGrowthFeaturesTest < ActionDispatch::IntegrationTest
     Fcm.stub(:enabled?, true) do
       get "/", headers: android
       assert_select "meta[name=native-push][content=android]"
-      assert_select "[data-controller=welcome]", text: /Step 1 of 2/
+      assert_select "[data-controller=welcome]", text: /Step 1 of 3/ # pass, notifications, location
       get "/notifications", headers: android
       assert_select "section.hidden h2", text: "Notifications on this device", count: 0
 
