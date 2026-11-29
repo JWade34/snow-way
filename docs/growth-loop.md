@@ -30,6 +30,10 @@ what already works, and every change must look solid on a phone and a desktop (`
    to see where the email box and affiliate links sit. Typical fixes: an email box (existing partial) right after the short answer
    when the only one is at the bottom of a long page; an affiliate link next to the sentence that recommends the product; a clearer
    button label. One move per page, never a pop-up, never weaken an existing call to action. Log as `kind: content`.
+4b. **Data study (one a week):** follow `docs/growth/data-studies.md`. Pick the next study from its backlog (or a
+   better one from DataForSEO volume plus loop.json `query_gaps` / `citation_gaps`), build it answer-first from data in the
+   repo or fetched sources only, link it from 2-3 related pages, and mark it shipped in the backlog. Seasonal studies
+   go first when their search peak is close (white Christmas odds must ship by about Dec 10).
 5. **Who decides:** content and conversion edits go live on deploy, so check the page's `guard` first.
    - `auto`: commit to main.
    - `approval` (winner or high traffic): don't touch main. Push a branch `claude/proposal-YYYY-MM-DD-<slug>` with the change and the
