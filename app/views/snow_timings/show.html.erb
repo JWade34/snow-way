@@ -1,0 +1,91 @@
+<% t = @timing %>
+<% s = t.snowiest_month %>
+<% faqs = t.faqs %>
+<% hub = t.resorts.first.region_slug %>
+<% best = t.state_best_time %>
+<% lo, hi = t.elevations.minmax %>
+<% content_for(:title, fit_title("When Does It Snow in #{t.name}? Month-by-Month Snow Data | Snow Way", "When Does It Snow in #{t.name}? Snow by Month | Snow Way", "When Does It Snow in #{t.name}? | Snow Way")) %>
+<% content_for(:description, "#{t.name}'s ski mountains get snow from November through May. #{t.month_name(s)} is snowiest, with #{t.share[s]}% of the season's new snow. 10 years of USDA data by month.".truncate(160, separator: " ")) %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "Article", "headline" => "When does it snow in #{t.name}? Month-by-month snow data", "description" => t.answer, "url" => absolute_url(t.path),
+          "author" => author_schema, "publisher" => { "@id" => "https://snowway.app/#organization" }, "isPartOf" => { "@id" => "https://snowway.app/#website" },
+          "dateModified" => t.updated_on.iso8601, "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
+        breadcrumb_schema([ [ "Ski Resorts", "/ski-resorts" ], [ t.name, "/ski-resorts/#{hub}" ], [ "When does it snow in #{t.name}", nil ] ]),
+        faq_schema(faqs),
+        { "@type" => "Dataset", "name" => "When it snows at #{t.name} ski resorts, by month",
+          "description" => "Share of days with about an inch or more of new snow, and average new-snow water, for each month from November to May at #{t.stations.size} #{t.name} ski resorts' USDA SNOTEL snow stations, 10 winters (2015-16 to 2024-25).",
+          "url" => absolute_url(t.path), "creator" => { "@id" => "https://snowway.app/#organization" }, "license" => "https://creativecommons.org/licenses/by/4.0/",
+          "temporalCoverage" => "2015-07-01/2025-06-30", "spatialCoverage" => t.name,
+          "variableMeasured" => [ "Percent of days with 1 inch or more of new snow", "Average new-snow water (inches) per month" ], "isBasedOn" => [ "https://wcc.sc.egov.usda.gov" ] }
+      ] }) %>
+<% end %>
+
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Ski Resorts", regions_path ], [ t.name, region_path(hub) ], [ "When does it snow", nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">When does it snow in <%= t.name %>?</h1>
+    <%= render "shared/byline", date: t.updated_on %>
+
+    <section class="tldr mb-3 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
+      <p class="text-slate-200 leading-relaxed"><%= t.answer %></p>
+    </section>
+    <p class="text-slate-400 text-sm mb-8">Measured in the mountains, at snow stations from <%= number_with_delimiter(lo) %> to <%= number_with_delimiter(hi) %> feet near each ski area, not in the towns and cities lower down. <a href="#how-we-count" class="underline underline-offset-2">How we count</a></p>
+
+    <h2 class="text-xl font-bold mb-3"><%= t.name %> snow by month</h2>
+    <div class="overflow-x-auto border border-slate-700 rounded-xl mb-3">
+      <table class="w-full text-sm">
+        <caption class="sr-only">How often and how much it snows at <%= t.name %> ski resorts, by month</caption>
+        <thead class="bg-slate-800/70 text-slate-300 text-left">
+          <tr>
+            <th scope="col" class="px-3 py-2">Month</th>
+            <th scope="col" class="px-3 py-2 text-right">Days with new snow</th>
+            <th scope="col" class="px-3 py-2 text-right">Share of season's snow</th>
+            <th scope="col" class="px-3 py-2 text-right hidden sm:table-cell">New-snow water</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800">
+          <% SnowTiming::MONTHS.each do |m| %>
+            <tr class="<%= m == s ? "bg-cyan-500/10" : "" %>">
+              <th scope="row" class="px-3 py-2 text-left font-semibold"><%= t.month_name(m) %><% if m == s %> <span class="text-xs text-cyan-300 font-bold">snowiest</span><% end %></th>
+              <td class="px-3 py-2 text-right whitespace-nowrap"><span class="font-bold <%= m == s ? "text-cyan-300" : "" %>"><%= t.odds[m] %>%</span> <span class="text-slate-400 text-xs">(<%= t.snow_days(m) %> of <%= SnowTiming::DAYS[m] %>)</span></td>
+              <td class="px-3 py-2 text-right font-bold <%= m == s ? "text-cyan-300" : "" %>"><%= t.share[m] %>%</td>
+              <td class="px-3 py-2 text-right text-slate-300 hidden sm:table-cell"><%= t.water[m] %> in</td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-slate-400 text-sm mb-10">Averages across <%= t.stations.size %> resorts, 2015-16 to 2024-25. "Days with new snow" counts days with about an inch or more. "Share of season's snow" is each month's part of the November-May new-snow water.</p>
+
+    <%= render "shared/inline_signup", magnet: "powder-calendar", id: "snow-timing" %>
+
+    <h2 class="text-xl font-bold mb-2">Snowiest month at each <%= t.name %> resort</h2>
+    <p class="text-slate-400 text-sm mb-4">Resorts with the most measured new snow first. The snowiest month differs from resort to resort.</p>
+    <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
+      <table class="w-full text-sm">
+        <caption class="sr-only">Snowiest month and November-May new-snow water at each <%= t.name %> ski resort with a snow station</caption>
+        <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2">Resort</th><th scope="col" class="px-3 py-2">Snowiest month</th><th scope="col" class="px-3 py-2 text-right">Days with new snow then</th><th scope="col" class="px-3 py-2 text-right hidden sm:table-cell">Season water</th></tr></thead>
+        <tbody class="divide-y divide-slate-800">
+          <% t.resort_rows.each do |r, m, _w, total, o| %>
+            <tr><th scope="row" class="px-3 py-2 text-left font-semibold"><%= link_to r.name, best_time_resort_path(r), class: "hover:text-cyan-300" %></th><td class="px-3 py-2 text-slate-300"><%= t.month_name(m) %></td><td class="px-3 py-2 text-right font-bold text-cyan-300"><%= o %>%</td><td class="px-3 py-2 text-right text-slate-300 hidden sm:table-cell"><%= total %> in</td></tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="text-xl font-bold mb-3">What this means for a trip</h2>
+    <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-10">
+      <li><strong class="text-white">Most snow:</strong> <%= t.month_name(s) %>. <% if best %>For the month with the best odds of a powder day, see the <%= link_to "best time to ski in #{t.name}", state_best_time_path(best), class: "text-cyan-300 underline underline-offset-2" %>.<% end %></li>
+      <li><strong class="text-white">Steadiest stretch:</strong> <%= t.months_range(t.core_months) %>, when new snow falls on <%= t.core_months.map { |m| t.odds[m] }.min %>-<%= t.core_months.map { |m| t.odds[m] }.max %>% of days.</li>
+      <li><strong class="text-white">Early season:</strong> November gets <%= t.share[11] %>% of the season's snow. Check <%= link_to "ski resort opening dates", opening_dates_path, class: "text-cyan-300 underline underline-offset-2" %> before you book.</li>
+      <li><strong class="text-white">Spring:</strong> April still brings <%= t.share[4] %>% of the season's snow and May <%= t.share[5] %>%.</li>
+      <li><strong class="text-white">This week:</strong> the <%= link_to "#{t.name} ski report", region_path(hub), class: "text-cyan-300 underline underline-offset-2" %> ranks every resort by the next 7 days of snow.</li>
+    </ul>
+
+    <%= render "shared/faq", faqs: faqs, heading: "When does it snow in #{t.name}: quick answers" %>
+
+    <p id="how-we-count" class="text-slate-400 text-sm mb-6 scroll-mt-20">How we count: <%= SnowTiming.data["source"] %> Each resort is matched by hand to one USDA SNOTEL station on the mountain or in the same drainage. The state averages use <%= t.stations.size %> stations, one per resort: <%= t.stations.map(&:name).to_sentence %>. "Days with new snow" uses the same rule as the <%= link_to "powder day odds study", powder_study_path, class: "underline underline-offset-2" %>. Data: <a href="https://wcc.sc.egov.usda.gov" rel="nofollow noopener" class="underline underline-offset-2">USDA NRCS Snow Survey</a>.</p>
+  </main>
+</div>

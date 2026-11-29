@@ -1,0 +1,107 @@
+# "When does it snow in <state>?" data study: when snow falls at a state's ski areas, month by month, from 10 seasons
+# of USDA SNOTEL measurements. Two measures per month: how often it snows (share of days with about an inch or more of
+# new snow, db/station_odds.yml) and how much (new-snow water, db/station_monthly_snow.yml from
+# bin/rails resorts:station_monthly_snow). Uses the same resorts and stations as StateBestTime. Stations shared by two
+# resorts count once in the state averages.
+class SnowTiming
+  FILE = Rails.root.join("db/station_monthly_snow.yml")
+  MONTHS = [ 11, 12, 1, 2, 3, 4, 5 ].freeze
+  DAYS = { 11 => 30, 12 => 31, 1 => 31, 2 => 28, 3 => 31, 4 => 30, 5 => 31 }.freeze
+  PUBLISHED = %w[Colorado].freeze # add a state once its page has been reviewed (docs/growth/data-studies.md)
+  MIN_RESORTS = 5
+
+  attr_reader :name, :resorts
+
+  def self.data
+    @data = nil if Rails.env.development?
+    @data ||= File.exist?(FILE) ? YAML.load_file(FILE) : { "resorts" => {} }
+  end
+
+  def self.water(resort) = data.dig("resorts", resort.slug, "water_in")
+
+  def self.all
+    @all = nil if Rails.env.development?
+    @all ||= PUBLISHED.filter_map do |state|
+      st = StateBestTime.for_state(state) or next
+      rs = st.resorts.select { |r| water(r) && MONTHS.all? { |m| water(r)[m] && PowderOdds.measured(r)&.dig(m) } }
+      new(state, rs) if rs.size >= MIN_RESORTS
+    end
+  end
+
+  def self.slugs = all.map(&:slug)
+  def self.find(slug) = all.find { |s| s.slug == slug } || raise(ActiveRecord::RecordNotFound)
+  def self.for_state(name) = all.find { |s| s.name == name }
+
+  def initialize(name, resorts)
+    @name = name
+    @resorts = resorts.sort_by(&:name)
+  end
+
+  def slug = name.parameterize
+  def to_param = slug
+  def path = "/when-does-it-snow-in-#{slug}"
+  def month_name(m) = Date::MONTHNAMES[m]
+  def state_best_time = StateBestTime.for_state(name)
+
+  # One resort per SNOTEL station, so a shared station isn't counted twice.
+  def stations = @stations ||= resorts.uniq { |r| PowderOdds.station(r)&.dig("triplet") || r.slug }
+
+  # Average share of days with new snow, per month (percent).
+  def odds = @odds ||= MONTHS.to_h { |m| [ m, (stations.sum { |r| PowderOdds.measured(r)[m].to_i } / stations.size.to_f).round ] }
+
+  # Average new-snow water per month (inches of water).
+  def water = @water ||= MONTHS.to_h { |m| [ m, (stations.sum { |r| self.class.water(r)[m].to_f } / stations.size).round(1) ] }
+
+  def season_water = water.values.sum.round(1)
+
+  # Share of the November-May new snow that falls in each month (percent).
+  def share = @share ||= MONTHS.to_h { |m| [ m, (water[m] * 100 / season_water).round ] }
+
+  def snow_days(m, pct = odds[m]) = (pct / 100.0 * DAYS[m]).round
+
+  def snowiest_month = MONTHS.max_by { |m| [ water[m], odds[m] ] }
+  def most_often_month = MONTHS.max_by { |m| [ odds[m], water[m] ] }
+  def least_snowy_month = MONTHS.min_by { |m| water[m] }
+
+  # Midwinter months whose snow frequency is within 5 points of the top: "December through March".
+  def core_months = MONTHS.select { |m| odds[m] >= odds[most_often_month] - 5 }
+
+  def elevations = stations.filter_map { |r| PowderOdds.station(r)&.dig("elev") }
+
+  # [[resort, snowiest month, water that month, season water, odds that month], ...] most season water first.
+  def resort_rows
+    resorts.map do |r|
+      w = self.class.water(r).slice(*MONTHS)
+      m = MONTHS.max_by { |mm| [ w[mm].to_f, PowderOdds.measured(r)[mm].to_i ] }
+      [ r, m, w[m].to_f, w.values.sum.round(1), PowderOdds.measured(r)[m].to_i ]
+    end.sort_by { |r, _, _, total, _| [ -total, r.name ] }
+  end
+
+  def months_range(list) = list.size > 1 ? "#{month_name(list.first)} through #{month_name(list.last)}" : month_name(list.first)
+
+  def answer
+    s, core = snowiest_month, core_months
+    "At #{name} ski areas, snow falls in every month from November through May, and #{month_name(s)} is the snowiest month. " \
+      "Across #{stations.size} #{name} ski resorts with USDA snow stations, #{month_name(s)} brings #{share[s]}% of the season's new snow " \
+      "and new snow on #{odds[s]}% of days. #{months_range(core)} #{core.size > 1 ? "each get" : "gets"} new snow on about " \
+      "#{core.map { |m| odds[m] }.min}-#{core.map { |m| odds[m] }.max}% of days; November starts at #{odds[11]}% and May still sees new snow on #{odds[5]}% of days."
+  end
+
+  def faqs
+    s, often = snowiest_month, most_often_month
+    top, top_m, top_w, top_total, _ = resort_rows.first
+    [
+      { question: "When does it snow in #{name}?", answer: answer },
+      { question: "What is the snowiest month in #{name}?",
+        answer: "#{month_name(s)}, in the mountains. At #{stations.size} #{name} ski resorts with USDA snow stations, #{month_name(s)} averages #{water[s]} inches of new-snow water, #{share[s]}% of the November-May total#{often == s ? ", and it also has the most days with new snow (#{odds[s]}%)" : ". #{month_name(often)} has slightly more days with new snow (#{odds[often]}% vs #{odds[s]}%)"}." },
+      { question: "Does it snow in #{name} in April and May?",
+        answer: "Yes, at high elevation. #{name} ski-area stations get new snow on #{odds[4]}% of April days and #{odds[5]}% of May days on average. April brings #{share[4]}% of the season's new snow and May #{share[5]}%." },
+      { question: "When does it start snowing in #{name}'s mountains?",
+        answer: "By November, snow is regular: #{name} ski-area stations get new snow on #{odds[11]}% of November days, about #{snow_days(11)} days, compared with #{odds[often]}% in #{month_name(often)}. Early-season terrain can be limited, so check opening dates before a November trip." },
+      { question: "Which #{name} ski resort gets the most snow?",
+        answer: "#{top.name}, by measured snow. Its USDA snow station averages #{top_total} inches of new-snow water from November to May, the most of the #{resorts.size} #{name} resorts measured. Its snowiest month is #{month_name(top_m)}, with #{top_w.round(1)} inches of water." }
+    ]
+  end
+
+  def updated_on = Date.parse(self.class.data["generated_on"].to_s) rescue Date.current
+end

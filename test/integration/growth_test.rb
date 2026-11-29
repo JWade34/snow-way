@@ -1,4 +1,5 @@
 require "test_helper"
+require "minitest/mock"
 
 class GrowthTest < ActionDispatch::IntegrationTest
   setup do
@@ -109,6 +110,26 @@ class GrowthTest < ActionDispatch::IntegrationTest
 
   test "state best-time pages 404 for states without enough measured resorts" do
     get "/best-time-to-ski-in-nowhere"
+    assert_response :not_found
+  end
+
+  test "when-does-it-snow study page answers from measured monthly snow" do
+    timing = SnowTiming.new("Colorado", [ resorts(:vail) ])
+    assert_equal 1, timing.snowiest_month # Vail's station: most new-snow water in January
+    assert_in_delta 100, timing.share.values.sum, 2
+    SnowTiming.stub(:all, [ timing ]) do
+      get "/when-does-it-snow-in-colorado"
+      assert_response :success
+      assert_select "h1", "When does it snow in Colorado?"
+      assert_select ".tldr", /January is the snowiest month/
+      assert_includes response.body, "FAQPage"
+      assert_includes response.body, "Dataset"
+      assert_select "table tbody tr", minimum: 7
+      assert_select "[data-controller~=inline-signup], form[action='/subscribers']", minimum: 1
+      get "/llms.txt"
+      assert_includes response.body, "/when-does-it-snow-in-colorado"
+    end
+    get "/when-does-it-snow-in-nowhere"
     assert_response :not_found
   end
 
