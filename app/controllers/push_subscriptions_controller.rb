@@ -6,7 +6,7 @@ class PushSubscriptionsController < ApplicationController
 
   def create
     platform = params[:platform].presence_in(PushSubscription::PLATFORMS) || "web"
-    return head(:service_unavailable) unless platform == "ios" ? Apns.enabled? : PushSubscription.web_enabled?
+    return head(:service_unavailable) unless PushSubscription.platform_enabled?(platform)
     keys = params.dig(:subscription, :keys) || {}
     resort_id = Resort.where(id: params[:resort_id]).pick(:id) if params[:resort_id].present?
     crew_id = Crew.where(token: params[:crew_token]).pick(:id) if params[:crew_token].present?

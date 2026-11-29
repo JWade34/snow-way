@@ -42,7 +42,7 @@ and the Time Sensitive Notifications capability itself.
 ## Android (Google Play)
 Same Capacitor shell, package `app.snowway`, targets Android 16 (API 36, which Play requires for new apps since
 Aug 31, 2026). The app adds `SnowWayApp/1.0 (Android)` to its user agent, so the site serves the app layout
-(`native_app?`) minus iPhone-only parts (`android_app?`: no Siri text, no Apple push). The tip jar stays hidden
+(`native_app?`) minus iPhone-only parts (`android_app?`: no Siri text, widgets or Live Activities). The tip jar stays hidden
 (Play billing rules). The service worker is skipped inside the apps (Android dropped the app's user agent on
 service-worker page loads).
 
@@ -56,5 +56,10 @@ service-worker page loads).
   Keep a copy of both in 1Password. With Play App Signing, a lost upload key can be reset through Play support.
 - App Links: after Play creates the app, copy Play Console > App signing > SHA-256 into Railway
   `ANDROID_CERT_SHA256` (add the upload key's SHA-256 too, comma separated). Then snowway.app links open the app.
-- Not yet: push notifications. They need a Firebase project (`google-services.json` in `android/app/`) and
-  server-side FCM sending. Until then Android hides the notification offers and shows email alerts.
+- Push: Firebase project `snow-way-38c67`. `android/app/google-services.json` (from Firebase > Project settings >
+  Your apps, not secret but kept out of git) turns on Firebase in the build. The app sends its FCM token to
+  `/push_subscriptions` (platform `android`) and `app/services/fcm.rb` sends with the HTTP v1 API once Railway has
+  `FCM_SERVICE_ACCOUNT_JSON` (the service account key file's text). Channels (made in `MainActivity`): Powder
+  alerts (high), Thursday Powder Report, Gear sales (low). Big storms send at high priority; the forecast picture
+  shows when expanded. No action buttons on Android (FCM notification payloads can't carry them); a tap opens
+  the page. Without both pieces the app hides the notification offers (`native_push?`) and shows email alerts.

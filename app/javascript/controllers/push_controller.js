@@ -2,7 +2,8 @@ import { Controller } from "@hotwired/stimulus"
 
 // Powder alerts as phone notifications (Web Push). Works in Chrome, Edge, Firefox and Android, in Safari on a Mac,
 // and on iPhone once Snow Way is on the Home Screen (iOS 16.4+). iPhone visitors in Safari get the install steps instead.
-// Inside the Snow Way iPhone app it uses Apple's native notifications (Capacitor PushNotifications) instead.
+// Inside the Snow Way phone apps it uses native notifications instead (Capacitor PushNotifications): Apple push on
+// iPhone, Firebase Cloud Messaging on Android. The layout's native-push meta says the server can send to this app.
 // One device can follow several resorts; each alert is remembered in localStorage so the button shows "on".
 export default class extends Controller {
   static targets = ["offer", "on", "blocked", "ios", "error", "button", "deals"]
@@ -19,9 +20,10 @@ export default class extends Controller {
   get key() { return this.crewTokenValue ? `snowway_push:crew:${this.crewTokenValue}` : `snowway_push:${this.resortIdValue || "all"}` }
   get vapid() { return document.querySelector('meta[name="vapid-public-key"]')?.content }
   get native() { return window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins.PushNotifications : null }
-  get apns() { return !!document.querySelector('meta[name="apns-enabled"]') }
+  get nativePush() { return !!document.querySelector('meta[name="native-push"]') }
+  get platform() { return window.Capacitor?.getPlatform?.() === "android" ? "android" : "ios" }
   get supported() {
-    if (this.native) return this.apns
+    if (this.native) return this.nativePush
     return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window && !!this.vapid
   }
   get standalone() { return !!window.snowwayApp?.standalone?.() }
@@ -59,7 +61,8 @@ export default class extends Controller {
     this.dealsTargets.forEach((box) => { box.checked = localStorage.getItem("snowway_push_deals") === "1" })
   }
 
-  // The push address this device registered with (APNs token in the iPhone app, Web Push endpoint elsewhere).
+  // The push address this device registered with (APNs or Firebase token in the apps, Web Push endpoint elsewhere).
+  // The apps keep it under snowway_apns_token on both platforms (the name predates Android).
   async endpoint() {
     if (this.native) return localStorage.getItem("snowway_apns_token")
     return (await this.subscription().catch(() => null))?.endpoint
@@ -95,13 +98,14 @@ export default class extends Controller {
     return { "Content-Type": "application/json", Accept: "application/json", "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]')?.content || "" }
   }
 
-  // Asks iOS for permission, registers with APNs, and returns the device token.
+  // Asks the phone for permission (Android 13+ shows its own prompt too), registers with APNs or Firebase,
+  // and returns the device token.
   async nativeToken() {
     const { receive } = await this.native.requestPermissions()
     this.capture("push_permission", { outcome: receive })
     if (receive !== "granted") return null
-    // The token arrives as a "registration" event. The app also keeps it natively (SnowWay.apnsToken), which we
-    // poll as a backup in case the event is missed. Settle first, then clean up, so cleanup can never hang the button.
+    // The token arrives as a "registration" event. The iPhone app also keeps it natively (SnowWay.apnsToken), which
+    // we poll as a backup in case the event is missed (Android has no SnowWay plugin, so the poll finds nothing). Settle first, then clean up, so cleanup can never hang the button.
     return new Promise((resolve, reject) => {
       let settled = false
       const handles = []
@@ -141,12 +145,12 @@ export default class extends Controller {
       if (this.native) {
         const token = await this.nativeToken()
         if (!token) return
-        await this.save({ platform: "ios", subscription: { endpoint: token } })
+        await this.save({ platform: this.platform, subscription: { endpoint: token } })
         localStorage.setItem("snowway_apns_token", token)
         localStorage.setItem(this.key, "1")
         window.snowwayApp?.haptic?.("success")
         window.snowwayApp?.native?.("requestReview")
-        this.capture("push_subscribed", { threshold_inches: this.threshold, platform: "ios" })
+        this.capture("push_subscribed", { threshold_inches: this.threshold, platform: this.platform })
         return
       }
       const permission = await Notification.requestPermission() // first, so Safari sees the tap

@@ -18,8 +18,8 @@
       </div>
     </section>
 
-    <%# Android: hidden until Firebase push is set up (the controller still needs these targets). %>
-    <section class="mb-8<%= " hidden" if android_app? %>">
+    <%# Phone app without push keys for its platform: hidden (the controller still needs these targets). %>
+    <section class="mb-8<%= " hidden" if native_app? && !native_push? %>">
       <h2 class="text-lg font-bold mb-3">Notifications on this device</h2>
       <p data-alert-settings-target="off" class="hidden text-slate-400 text-sm">Notifications aren't on for this device yet. Turn them on below, or from any resort page.</p>
       <div data-alert-settings-target="on" class="hidden space-y-4">

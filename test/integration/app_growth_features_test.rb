@@ -141,13 +141,68 @@ class AppGrowthFeaturesTest < ActionDispatch::IntegrationTest
       assert_select "nav.app-tabs a[data-tab]", 4
       assert_select "[data-controller=welcome] button[data-pass=epic]"
       assert_select "[data-controller=welcome]", text: /Siri|Step 1 of 2/, count: 0
-      assert_select "meta[name=apns-enabled]", count: 0 # no Apple push on Android (Firebase comes later)
+      assert_select "meta[name=native-push]", count: 0 # Apple keys alone don't turn on Android notifications
       get "/notifications", headers: android
       assert_select "section.hidden h2", text: "Notifications on this device"
       assert_select "p", text: /Siri/, count: 0
       get "/", headers: { "User-Agent" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS)" }
-      assert_select "meta[name=apns-enabled]"
+      assert_select "meta[name=native-push][content=ios]"
     end
+  end
+
+  test "with Firebase keys the Android app offers notifications and gets them through FCM" do
+    android = { "User-Agent" => "Mozilla/5.0 (Linux; Android 16) Chrome/142.0 Mobile Safari/537.36 SnowWayApp/1.0 (Android)" }
+    token = "dQw4w9WgXcQ:APA91b" + "x" * 140
+    Fcm.stub(:enabled?, true) do
+      get "/", headers: android
+      assert_select "meta[name=native-push][content=android]"
+      assert_select "[data-controller=welcome]", text: /Step 1 of 2/
+      get "/notifications", headers: android
+      assert_select "section.hidden h2", text: "Notifications on this device", count: 0
+
+      post "/push_subscriptions", params: { platform: "android", resort_id: resorts(:vail).id, subscription: { endpoint: token } }, as: :json
+      assert_response :created
+      sub = PushSubscription.find_by!(endpoint: token)
+      assert sub.android?
+
+      sent = []
+      Fcm.stub(:deliver, ->(**kw) { sent << kw; Fcm::Result.new(ok: true, gone: false) }) do
+        assert sub.deliver(title: "Vail: 14\" in the next 3 days", body: "Tap for the forecast.", url: "/resorts/vail", tag: "powder-vail",
+                           subtitle: "Powder alert · Colorado", level: "time-sensitive", image: "https://snowway.app/og/resorts/vail.png")
+      end
+      assert_equal token, sent.last[:token]
+      assert_equal "time-sensitive", sent.last[:level]
+
+      Fcm.stub(:deliver, ->(**) { Fcm::Result.new(ok: false, gone: true) }) { assert_not sub.deliver(title: "x", body: "y", url: "/", tag: "deal") }
+      assert_not PushSubscription.exists?(endpoint: token) # uninstalled apps are forgotten
+    end
+  end
+
+  test "FCM messages use Android channels, high priority for big storms, and the subtitle in the body" do
+    request = nil
+    response = Net::HTTPOK.new("1.1", "200", "OK")
+    Fcm.stub(:post, ->(message) { request = message; response }) do
+      result = Fcm.deliver(token: "t", title: "Vail: 20\"", body: "Also: Beaver Creek 18\"", url: "/resorts/vail", tag: "powder-vail",
+                           subtitle: "Powder alert · Colorado", level: "time-sensitive", image: "https://snowway.app/og/resorts/vail.png", stay_url: "/resorts/vail/lodging",
+                           category: "POWDER_ALERT", relevance: 0.8)
+      assert result.ok
+    end
+    assert_equal "Powder alert · Colorado · Also: Beaver Creek 18\"", request[:notification][:body]
+    assert_equal "HIGH", request[:android][:priority]
+    assert_equal "powder", request[:android][:notification][:channel_id]
+    assert_equal "https://snowway.app/og/resorts/vail.png", request[:android][:notification][:image]
+    assert_equal({ url: "/resorts/vail", stay_url: "/resorts/vail/lodging" }, request[:data])
+
+    Fcm.stub(:post, ->(message) { request = message; response }) { Fcm.deliver(token: "t", title: "Sale", body: "40% off", url: "/", tag: "deal", level: "passive") }
+    assert_equal "deals", request[:android][:notification][:channel_id]
+    assert_equal "NORMAL", request[:android][:priority]
+
+    gone = Net::HTTPNotFound.new("1.1", "404", "Not Found")
+    assert Fcm.gone?(gone)
+    bad = Net::HTTPBadRequest.new("1.1", "400", "Bad Request")
+    bad.instance_variable_set(:@body, { error: { details: [ { errorCode: "INVALID_ARGUMENT" } ] } }.to_json)
+    bad.instance_variable_set(:@read, true)
+    assert_not Fcm.gone?(bad) # a bad message must not wipe out good devices
   end
 
   test "the Crew tab lists every crew you're in, and the creator can rename one" do

@@ -33,6 +33,18 @@
 
         </activity>
 
+        <!-- Firebase notifications: the snowflake icon, accent color, and the channel for pushes that name none.
+             MainActivity creates the channels. -->
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_icon"
+            android:resource="@drawable/ic_stat_snowway" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/notification_accent" />
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="powder" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -50,4 +62,6 @@
     <!-- "Near me" sorts resorts by distance. The location stays on the phone (nearby_controller.js). -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Powder alerts (Android 13+ asks the first time someone taps "Turn on notifications"). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 </manifest>
