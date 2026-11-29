@@ -24,6 +24,20 @@
 <p>The chain law is the step before a closure in severe storms: every vehicle needs chains or an approved alternative device. CDOT lists fines for not complying, and higher fines if your vehicle blocks a travel lane. Active traction and chain laws are posted on highway signs and on <a href="https://www.cotrip.org" rel="nofollow noopener" target="_blank">COtrip.org</a>.</p>
 <p>AWD or 4WD alone does not satisfy the rule on CDOT's current page; it is the tires that count, though CDOT strongly recommends AWD or 4WD in the mountains.</p>
 <p>A common tread check is the quarter test. Put a quarter upside down in the tread; if you can see the top of Washington's head, your tread is likely under 3/16 inch.</p>
+<% denver = SkiHub.drive_times.dig("hubs", "denver") || {} %>
+<% co_drives = Resort.where(slug: denver.keys).to_a.map { |r| [ r, denver[r.slug] ] }.sort_by { |_, d| d["minutes"].to_i }.first(12) %>
+<% if co_drives.any? %>
+<h3>Drive times from Denver to Colorado ski resorts</h3>
+<p>These are typical times with no traffic or snow. Weekend I-70 traffic and storms add time, so check COtrip before you leave.</p>
+<table>
+  <caption>Typical drive from Denver to Colorado ski resorts, without traffic or snow</caption>
+  <thead><tr><th scope="col">Resort</th><th scope="col">Drive</th><th scope="col">Miles</th></tr></thead>
+  <tbody>
+    <% co_drives.each do |r, d| %><tr><th scope="row"><%= link_to r.name, resort_path(r) %></th><td><%= d["minutes"].to_i / 60 %>h <%= d["minutes"].to_i % 60 %>m</td><td><%= d["miles"] %></td></tr><% end %>
+  </tbody>
+</table>
+<p class="text-sm text-slate-400">Times from OpenStreetMap routing (OSRM), calibrated against known routes. More cities: <%= link_to "ski resorts near Denver", "/ski-resorts-near/denver" %>.</p>
+<% end %>
 <p>Heading to <%= link_to "Colorado ski resorts", region_path("colorado") %>? Flying into Eagle (EGE) or Hayden (HDN) skips most of I-70. See <%= link_to "drive or fly to a ski resort", guide_path("ski-trip-drive-or-fly") %>.</p>
 
 <h2>California: R1, R2 and R3 chain controls</h2>
@@ -95,6 +109,11 @@
 </ul>
 <p>Planning the whole trip? Use the free <%= link_to "Ski Trip Planner", ski_trip_planner_path %> and see <%= link_to "how to plan a family ski trip", guide_path("family-ski-trip") %>.</p>
 <% faqs << { question: "Do I need chains to drive to Colorado ski resorts?", answer: "Usually not, if your tires qualify. Under Colorado's traction law on I-70, winter or M+S tires with at least 3/16 inch of tread meet the rule. During a chain law in severe storms, every vehicle needs chains or an approved alternative device." } %>
+<% if co_drives.any? %>
+  <% hm = ->(slug) { (d = denver[slug]) ? "#{d["minutes"].to_i / 60}h #{d["minutes"].to_i % 60}m" : nil } %>
+  <% near = co_drives.first %>
+  <% faqs << { question: "How long is the drive from Denver to Colorado ski resorts?", answer: squish_text("Without traffic or snow, #{near[0].name} is the closest at about #{hm.(near[0].slug)} (#{near[1]["miles"]} miles). #{[ [ "Keystone", "keystone" ], [ "Breckenridge", "breckenridge" ], [ "Vail", "vail" ], [ "Steamboat", "steamboat" ], [ "Aspen Snowmass", "aspen-snowmass" ] ].filter_map { |n, s| hm.(s) && "#{n} #{hm.(s)}" }.join(", ")}. Weekend I-70 traffic and storms add time, so check COtrip.org before you leave.") } %>
+<% end %>
 <% faqs << { question: "Is AWD enough for driving to a ski resort?", answer: "Not by itself. AWD helps you get going but doesn't help you stop on ice. In Utah's Cottonwood Canyons AWD vehicles still need M+S tires, and in California AWD is exempt from R2 chain controls only with snow-tread tires on all four wheels. Under R3, everyone needs chains." } %>
 <% faqs << { question: "What do R1, R2 and R3 mean in California?", answer: "They are Caltrans chain control levels. R1 lets passenger cars use snow tires on the drive wheels instead of chains. R2 requires chains except on 4WD or AWD vehicles with snow-tread tires on all four wheels. R3 requires chains on every vehicle." } %>
 <% faqs << { question: "Can I put chains on a rental car?", answer: "Often not. Many rental companies restrict or prohibit chains, and Enterprise says chains can't be put on its cars unless state law requires them. Check your rental agreement and reserve an AWD or 4WD car with M+S or snowflake-rated tires." } %>

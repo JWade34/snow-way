@@ -14,13 +14,18 @@
    else
      "Snowfall varies by season. #{a.name}'s snowiest months are typically #{month_list.(a)}; #{b.name}'s are #{month_list.(b)}."
    end %>
-<% week_answer = "As of #{today}, #{a.name} has #{inches(sa.total)} of snow forecast over the next 7 days and #{b.name} has #{inches(sb.total)}." %>
+<%# Drive times from the nearest big city both resorts share (db/drive_times.yml, OSRM routing). %>
+<% hub = SkiHub::HUBS.find { |h| SkiHub.drive_times.dig("hubs", h[:slug], a.slug) && SkiHub.drive_times.dig("hubs", h[:slug], b.slug) } %>
+<% drive = ->(r) { d = SkiHub.drive_times.dig("hubs", hub[:slug], r.slug); { min: d["minutes"].to_i, text: "about #{d["minutes"].to_i / 60}h #{d["minutes"].to_i % 60}m (#{d["miles"]} mi)" } } %>
+<% closer = hub && [ a, b ].min_by { |r| drive.(r)[:min] } %>
+<% week_answer ="As of #{today}, #{a.name} has #{inches(sa.total)} of snow forecast over the next 7 days and #{b.name} has #{inches(sb.total)}." %>
 <% faqs = [
   { question: "Which is better, #{a.name} or #{b.name}?", answer: c.verdict },
   { question: "Which gets more snow, #{a.name} or #{b.name}?", answer: "#{snow_answer} #{week_answer}" },
   { question: "Which is higher, #{a.name} or #{b.name}?", answer: "#{higher.name} has the higher summit at #{number_with_delimiter(higher.elevation_summit)} ft. #{a.name} tops out at #{number_with_delimiter(a.elevation_summit)} ft and #{b.name} at #{number_with_delimiter(b.elevation_summit)} ft." },
   ({ question: "Which has more vertical, #{a.name} or #{b.name}?", answer: "#{bigger.name} has more vertical: #{number_with_delimiter(bigger.vertical_drop)} ft from base to summit, versus #{number_with_delimiter((verticals - [ bigger ]).first.vertical_drop)} ft at #{(verticals - [ bigger ]).first.name}." } if bigger),
   { question: "Are #{a.name} and #{b.name} on the Epic or Ikon Pass?", answer: "#{a.name}: #{a.pass_label || "check the resort"}. #{b.name}: #{b.pass_label || "check the resort"}. Pass coverage is for the 2026-27 season; see Ikon vs Epic for blackout dates." },
+  ({ question: "Which is closer to #{hub[:city]}, #{a.name} or #{b.name}?", answer: "#{closer.name} is closer. Without traffic or snow, #{a.name} is #{drive.(a)[:text]} from #{hub[:city]} and #{b.name} is #{drive.(b)[:text]}. Winter storms and weekend traffic can add hours." } if hub),
   { question: "What airports serve #{a.name} and #{b.name}?", answer: "#{a.name}: #{a.airport_name} (#{a.nearest_airport_code}). #{b.name}: #{b.airport_name} (#{b.nearest_airport_code})." }
 ].compact %>
 <% content_for(:title, fit_title("#{c.title}: Snow, Terrain & Which to Pick | Snow Way", "#{c.title}: Which Is Better? | Snow Way", "#{c.title} | Snow Way")) %>
@@ -46,6 +51,19 @@
     <section class="tldr mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed"><%= c.verdict %> <%= week_answer %></p>
     </section>
+
+    <% if c.best_for.present? %>
+      <h2 class="text-xl font-bold mb-3">Best for</h2>
+      <div class="overflow-x-auto border border-slate-700 rounded-xl mb-8">
+        <table class="w-full text-sm">
+          <caption class="sr-only"><%= c.title %>: which is better for each kind of trip</caption>
+          <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2">Trip</th><th scope="col" class="px-3 py-2">Better pick</th></tr></thead>
+          <tbody class="divide-y divide-slate-800">
+            <% c.best_for.each do |trip, pick| %><tr><th scope="row" class="px-3 py-2 text-left font-semibold text-slate-300"><%= trip %></th><td class="px-3 py-2"><%= pick %></td></tr><% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
 
     <div class="grid sm:grid-cols-2 gap-4 mb-10">
       <% [ [ a, c.a_if ], [ b, c.b_if ] ].each do |r, reasons| %>
@@ -78,6 +96,7 @@
                [ "Base elevation", "#{number_with_delimiter(a.elevation_base)} ft", "#{number_with_delimiter(b.elevation_base)} ft" ],
                [ "Vertical drop", a.vertical_drop ? "#{number_with_delimiter(a.vertical_drop)} ft" : "–", b.vertical_drop ? "#{number_with_delimiter(b.vertical_drop)} ft" : "–" ],
                [ "Nearest airport", "#{a.airport_name} (#{a.nearest_airport_code})", "#{b.airport_name} (#{b.nearest_airport_code})" ],
+               ([ "Drive from #{hub[:city]}†", drive.(a)[:text].delete_prefix("about "), drive.(b)[:text].delete_prefix("about ") ] if hub),
                [ "Opening day", opening.(a), opening.(b) ],
                [ "Location", [ a.state_province, a.country == "USA" ? nil : a.country ].compact.join(", "), [ b.state_province, b.country == "USA" ? nil : b.country ].compact.join(", ") ]
              ].compact %>
@@ -87,7 +106,7 @@
         </tbody>
       </table>
     </div>
-    <p class="text-slate-400 text-xs mb-10">Forecasts are mid-mountain from Open-Meteo, updated every 6 hours. Snowiest months come from 10 seasons of modeled weather data.<% if avg_a || avg_b %> *Average annual snowfall is resort-reported (sources: <%= safe_join([ [ a, avg_a ], [ b, avg_b ] ].select { |_, d| d }.map { |r, d| link_to("#{r.name}, #{d["publisher"]}", d["source"], rel: "nofollow noopener", target: "_blank", class: "underline") }, ", ") %>).<% end %></p>
+    <p class="text-slate-400 text-sm mb-10">Forecasts are mid-mountain from Open-Meteo, updated every 6 hours. Snowiest months come from 10 seasons of modeled weather data.<% if avg_a || avg_b %> *Average annual snowfall is resort-reported (sources: <%= safe_join([ [ a, avg_a ], [ b, avg_b ] ].select { |_, d| d }.map { |r, d| link_to("#{r.name}, #{d["publisher"]}", d["source"], rel: "nofollow noopener", target: "_blank", class: "underline") }, ", ") %>).<% end %><% if hub %> †Typical drive without traffic or snow, from OpenStreetMap routing.<% end %></p>
 
     <div class="grid sm:grid-cols-2 gap-4 mb-10">
       <% [ [ a, sa ], [ b, sb ] ].each do |r, s| %>

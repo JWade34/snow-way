@@ -8,6 +8,13 @@
   verdict: Pick Vail for one enormous connected mountain and its Back Bowls. Pick Aspen Snowmass for four very different mountains on one ticket and a real historic town.
   a_if: ["You want variety: Snowmass for long cruisers, Aspen Highlands for steeps, Buttermilk for beginners and park, Aspen Mountain for classic runs", "A walkable downtown with top restaurants and nightlife matters to you", "You're happy to ride free buses between mountains"]
   b_if: ["You want the most terrain on a single mountain, including the Back Bowls and Blue Sky Basin", "You like a European-style pedestrian village at the lifts", "You'd rather drive in from Denver or fly into Eagle (EGE)"]
+  best_for:
+    - ["Beginners", "Aspen Snowmass: Buttermilk is a whole mountain built for learning and park"]
+    - ["Mixed-ability groups", "Aspen Snowmass: four mountains, so everyone finds their terrain"]
+    - ["Bowl skiing", "Vail: the Back Bowls and Blue Sky Basin"]
+    - ["Ski-in, ski-out village stay", "Vail: pedestrian villages at the lifts"]
+    - ["Town, food and nightlife", "Aspen: a real historic downtown"]
+    - ["Driving from Denver", "Vail: about half the drive"]
 
 - slug: vail-vs-breckenridge
   a: vail

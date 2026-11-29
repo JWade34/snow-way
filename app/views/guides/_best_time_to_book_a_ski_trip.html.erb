@@ -2,7 +2,7 @@
 <% epic = PassPriceHistory.find("epic") %>
 <% ikon = PassPriceHistory.find("ikon") %>
 <% money = ->(v) { number_to_currency(v, precision: 0) } %>
-<div class="tldr"><p><strong>Short answer:</strong> book in this order. Buy a season pass in the spring, when passes go on sale at their lowest price (the <%= PassPriceHistory.season %> Epic Pass rose <%= money.(epic.rise[:dollars]) %> from March to its final price). Book lodging at least two months ahead, and earlier for Christmas, New Year's or Presidents' Day. Book domestic flights one to three months out. Buy lift tickets online at least 30 days ahead at resorts that discount early tickets. For the lowest prices, go in the second or third week of January.</p></div>
+<div class="tldr"><p><strong>Short answer:</strong> the best time to book a ski vacation is in stages, starting in spring. Buy a season pass in the spring, when passes go on sale at their lowest price (the <%= PassPriceHistory.season %> Epic Pass rose <%= money.(epic.rise[:dollars]) %> from March to its final price). Book lodging at least two months ahead, and earlier for Christmas, New Year's or Presidents' Day. Book domestic flights one to three months out. Buy lift tickets online at least 30 days ahead at resorts that discount early tickets. For the lowest prices, go in the second or third week of January.</p></div>
 
 <h2>Ski trip booking timeline</h2>
 <table>
@@ -78,8 +78,8 @@
   <li><a href="https://corp.inntopia.com/adr-vs-lead-time/" rel="nofollow noopener" target="_blank">Inntopia, August 20, 2013</a>: lodging price vs booking lead time</li>
 </ul>
 
-<% faqs << { question: "When is the best time to book a ski trip?",
-             answer: "Book the season pass in the spring, when passes go on sale at their lowest price. Book lodging at least two months ahead (earlier for Christmas, New Year's and Presidents' Day). Book domestic flights one to three months ahead, and lift tickets online at least 30 days ahead at resorts that discount early tickets." } %>
+<% faqs << { question: "When is the best time to book a ski vacation?",
+             answer: "Book it in stages, starting in spring. Buy the season pass in the spring, when passes go on sale at their lowest price. Book lodging at least two months ahead, and earlier for Christmas, New Year's and Presidents' Day. Book domestic flights one to three months ahead, and lift tickets online at least 30 days ahead at resorts that discount early tickets. For the lowest prices, go in the second or third week of January." } %>
 <% faqs << { question: "What is the cheapest week to go skiing?",
              answer: "The second and third weeks of January and the second week of February are the cheapest lodging weeks of the season, per SmarterTravel. The week between Christmas and New Year's is the most expensive, followed by Presidents' Day week." } %>
 <% faqs << { question: "How far in advance should I book a ski vacation?",
