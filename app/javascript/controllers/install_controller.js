@@ -28,9 +28,19 @@ export default class extends Controller {
 
   // Safari on iPhone shows Apple's own Smart App Banner (one-tap Get) once the app is listed, so a header button would
   // just repeat it. Chrome, Firefox and in-app browsers (Instagram, Facebook, Google) on iPhone get no banner and keep it.
+  // Safari doesn't tell the page when someone closes its banner, so the button comes back on a later day's visit:
+  // by then the visitor has ignored or closed Apple's banner.
   get safariBanner() {
-    return this.ios && !!this.appStoreValue &&
+    return this.ios && !!this.appStoreValue && this.firstDay &&
       !/CriOS|FxiOS|EdgiOS|OPiOS|GSA|FBAN|FBAV|Instagram|Line\/|Twitter|TikTok|Snapchat|Pinterest/.test(navigator.userAgent)
+  }
+
+  get firstDay() {
+    try {
+      const today = new Date().toISOString().slice(0, 10)
+      const first = localStorage.getItem("snowway_first_day") || (localStorage.setItem("snowway_first_day", today), today)
+      return first === today
+    } catch { return true }
   }
 
   refresh() {
