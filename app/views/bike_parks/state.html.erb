@@ -1,0 +1,45 @@
+<% parks = @parks.sort_by { |p| [ -(p.trail_count || 0), p.name ] } %>
+<% st = @state %>
+<% priced = parks.select(&:day_price).sort_by(&:day_price) %>
+<% greens = parks.select { |p| p.level_counts["green"].to_i.positive? }.sort_by { |p| -p.level_counts["green"] } %>
+<% answer = "#{st} has #{parks.size} lift-served bike parks on Snow Way: #{parks.map(&:short_name).to_sentence}." %>
+<% answer += " #{parks.first.name} lists the most trails (#{parks.first.trail_count})." if parks.first.trail_count %>
+<% answer += " Adult day tickets ran #{priced.first.day_price_text} to #{priced.last.day_price_text} last season." if priced.size > 1 %>
+<% faqs = [] %>
+<% faqs << { question: "What is the best bike park in #{st}?", answer: "It depends on your level. By size, #{parks.select(&:trail_count).first(3).map { |p| "#{p.name} (#{p.trail_count} trails)" }.to_sentence} are the biggest. Every park below links to its trails by level, prices and season dates." } if parks.count(&:trail_count) > 1 %>
+<% faqs << { question: "What is the cheapest bike park in #{st}?", answer: "Of the parks with a published #{priced.first.season_year} price, #{priced.first.name} had the lowest adult day ticket at #{priced.first.day_price_text}." } if priced.size > 1 %>
+<% faqs << { question: "Which #{st} bike park is best for beginners?", answer: "#{greens.first(3).map { |p| "#{p.name} (#{p.level_counts["green"]} green trails)" }.to_sentence} have the most beginner terrain." } if greens.any? %>
+<% faqs << { question: "When do #{st} bike parks open?", answer: parks.select { |p| p.opens }.sort_by(&:opens).map { |p| "#{p.short_name}: #{p.opens.strftime("%B %-d")}" }.join(". ") + " (#{parks.filter_map(&:season_year).max} dates)." } if parks.any?(&:opens) %>
+<% content_for(:title, fit_title("Bike Parks in #{st} (#{parks.size}): Lift Tickets, Trails and Dates | Snow Way", "Bike Parks in #{st}: Tickets and Trails | Snow Way")) %>
+<% content_for(:description, answer.truncate(300)) %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "CollectionPage", "name" => "Bike parks in #{st}", "url" => absolute_url(bike_parks_state_path(state: BikePark.state_slug(st))), "author" => author_schema,
+          "dateModified" => (parks.filter_map(&:checked_on).max || Date.current).iso8601, "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
+        breadcrumb_schema([ [ "Bike Parks", bike_parks_path ], [ st, nil ] ]),
+        { "@type" => "ItemList", "name" => "Bike parks in #{st}", "itemListElement" => parks.each_with_index.map { |p, i| { "@type" => "ListItem", "position" => i + 1, "name" => p.name, "url" => absolute_url(p.path) } } },
+        faq_schema(faqs) ] }) %>
+<% end %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Bike Parks", bike_parks_path ], [ st, nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Bike parks in <%= st %></h1>
+    <%= render "shared/byline", date: parks.filter_map(&:checked_on).max %>
+    <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5"><p class="text-slate-200 leading-relaxed"><%= answer %></p></section>
+    <%= render "bike_parks/table", parks: parks, show_state: false %>
+    <div class="space-y-3 mb-8">
+      <% parks.each do |p| %>
+        <article class="bg-slate-800/40 border border-slate-700 rounded-xl p-4">
+          <h2 class="font-bold text-lg"><%= link_to p.name, p.path, class: "hover:text-cyan-300" %></h2>
+          <p class="text-slate-300 text-sm mb-2"><%= p.summary %></p>
+          <%= render "bike_parks/levels", park: p %>
+        </article>
+      <% end %>
+    </div>
+    <%= render "bike_parks/signup" %>
+    <%= render "shared/faq", faqs: faqs, heading: "#{st} bike parks: questions" %>
+    <p class="text-sm mb-8"><%= link_to "All bike parks", bike_parks_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "Bike parks near me", bike_parks_near_me_path, class: "text-cyan-300 underline underline-offset-2" %> ·
+      <%= safe_join(BikePark.states.keys.reject { |s| s == st }.first(8).map { |s| link_to("#{s}", bike_parks_state_path(state: BikePark.state_slug(s)), class: "text-cyan-300 underline underline-offset-2") }, " · ") %></p>
+  </main>
+</div>

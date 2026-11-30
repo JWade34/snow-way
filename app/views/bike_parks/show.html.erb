@@ -1,0 +1,141 @@
+<% p = @park %>
+<% r = p.resort %>
+<% yr = p.season_year %>
+<% checked = p.checked_on || Date.current %>
+<% faqs = [] %>
+<% faqs << { question: "How much is a lift ticket at #{p.name}?", answer: "An adult full-day bike lift ticket at #{p.name} was #{p.day_price_text} for the #{yr} season.#{" #{p.lift_ticket["note"]}" if p.lift_ticket["note"].present?}#{" A season pass was #{p.pass_price_text}." if p.pass_price_text} Check the official site for #{yr.to_i + 1} prices, which most parks post in spring.".squish } if p.day_price %>
+<% faqs << { question: "When does #{p.name} open?", answer: "The #{yr} season ran #{p.season_text}.#{" #{p.season["note"]}" if p.season["note"].present? && p.opens}#{" Hours: #{p.hours}." if p.hours} Dates depend on snowmelt, so check the official site before you go.".squish } if p.season_text %>
+<% faqs << { question: "How many trails does #{p.name} have?", answer: "#{p.name} lists #{p.trail_count} trails#{" covering about #{p.trail_miles.round} miles" if p.trail_miles}#{": " + p.level_counts.map { |k, v| "#{v} #{k.tr("_", " ")}" }.to_sentence if p.level_counts.any?}.#{" Bikes ride #{p.lifts} #{p.lifts.to_i == 1 ? "lift" : "lifts"}" if p.lifts}#{" with #{p.vertical_ft.to_i.to_fs(:delimited)} feet of vertical" if p.vertical_ft}#{"." if p.lifts}".squish } if p.trail_count %>
+<% faqs << { question: "Is #{p.name} good for beginners?", answer: [ (p.level_counts["green"].to_i.positive? ? "Yes, it has #{p.level_counts["green"]} green (beginner) trails." : nil), p.beginner, (p.lessons["available"] ? "Lessons are offered. #{p.lessons["note"]}" : nil) ].compact.join(" ").squish } if p.beginner_friendly? %>
+<% faqs << { question: "Can you rent a mountain bike at #{p.name}?", answer: "Yes. #{p.rentals["price_note"]}".squish } if p.rentals["available"] && p.rentals["price_note"].present? %>
+<% faqs << { question: "Are e-bikes allowed at #{p.name}?", answer: p.ebikes } if p.ebikes %>
+<% faqs << { question: "Does a ski pass include the bike park at #{p.name}?", answer: p.pass_note } if p.pass_note %>
+<% content_for(:title, fit_title("#{p.name} #{yr}: Lift Tickets, Trails, Rentals and Dates | Snow Way", "#{p.name}: Lift Tickets, Trails and Dates | Snow Way", "#{p.name} Guide | Snow Way")) %>
+<% content_for(:description, "#{p.summary} Trails by level, rentals, lessons, e-bike rules and where to stay.".squish.truncate(300)) %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "Article", "headline" => p.title, "url" => absolute_url(p.path), "author" => author_schema,
+          "publisher" => { "@id" => "https://snowway.app/#organization" }, "isPartOf" => { "@id" => "https://snowway.app/#website" },
+          "dateModified" => checked.iso8601, "citation" => p.sources, "about" => { "@id" => absolute_url(p.path) + "#park" },
+          "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
+        { "@type" => "SportsActivityLocation", "@id" => absolute_url(p.path) + "#park", "name" => p.name, "url" => p.website, "sport" => "Mountain biking",
+          "geo" => { "@type" => "GeoCoordinates", "latitude" => p.latitude, "longitude" => p.longitude },
+          "address" => { "@type" => "PostalAddress", "addressLocality" => p.town, "addressRegion" => p.state, "addressCountry" => p.canada? ? "CA" : "US" }.compact,
+          "containedInPlace" => (r && { "@type" => "SkiResort", "name" => r.name, "url" => absolute_url(resort_path(r)) }),
+          "openingHoursSpecification" => (p.opens && p.closes ? [ { "@type" => "OpeningHoursSpecification", "validFrom" => p.opens.iso8601, "validThrough" => p.closes.iso8601 } ] : nil),
+          "makesOffer" => [ (p.day_price && { "@type" => "Offer", "name" => "Adult day bike lift ticket (#{yr})", "price" => p.day_price, "priceCurrency" => p.currency, "url" => p.lift_ticket["source"] }.compact),
+                            (p.pass_price_text && { "@type" => "Offer", "name" => "Adult bike season pass (#{yr})", "price" => p.season_pass["adult"].to_f, "priceCurrency" => p.season_pass["currency"].presence || p.currency }) ].compact.presence,
+          "sameAs" => p.website }.compact,
+        breadcrumb_schema([ [ "Bike Parks", bike_parks_path ], ([ p.state, bike_parks_state_path(state: BikePark.state_slug(p.state)) ] if BikePark.states.key?(p.state)), [ p.name, nil ] ].compact),
+        faq_schema(faqs)
+      ].compact }) %>
+<% end %>
+
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Bike Parks", bike_parks_path ], ([ p.state, bike_parks_state_path(state: BikePark.state_slug(p.state)) ] if BikePark.states.key?(p.state)), [ p.short_name, nil ] ].compact %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= p.name %>: lift tickets, trails and season dates</h1>
+    <%= render "shared/byline", date: checked %>
+    <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
+      <p class="text-slate-200 leading-relaxed"><%= p.summary %></p>
+      <% if p.website %><p class="mt-3 text-sm"><%= link_to "Official #{p.short_name} bike park site ↗", p.website, target: "_blank", rel: "nofollow noopener", class: "text-cyan-300 underline underline-offset-2" %></p><% end %>
+    </section>
+
+    <section class="mb-8" aria-labelledby="facts-heading">
+      <h2 id="facts-heading" class="text-xl font-bold mb-3"><%= p.short_name %> at a glance</h2>
+      <% rows = [
+           [ "Season", p.season_text ], [ "Hours", p.hours ],
+           [ "Adult day ticket", p.day_price_text && "#{p.day_price_text} (#{yr})#{" · #{p.lift_ticket["note"]}" if p.lift_ticket["note"].present?}" ],
+           [ "Season pass", p.pass_price_text && "#{p.pass_price_text} (#{yr})#{" · #{p.season_pass["note"]}" if p.season_pass["note"].present?}" ],
+           [ "Trails", p.trail_count && [ "#{p.trail_count} trails", (p.trail_miles && "#{p.trail_miles.round} miles") ].compact.join(", ") ],
+           [ "Bike lifts", p.lifts ], [ "Vertical", p.vertical_ft && "#{p.vertical_ft.to_i.to_fs(:delimited)} ft" ],
+           [ "Rentals", p.rentals["available"].nil? ? nil : (p.rentals["available"] ? (p.rentals["price_note"].presence || "Yes") : "No") ],
+           [ "Lessons", p.lessons["available"].nil? ? nil : (p.lessons["available"] ? (p.lessons["note"].presence || "Yes") : "No") ],
+           [ "E-bikes", p.ebikes ], [ "Kids", p.kids ], [ "Gear rules", p.gear_rules ], [ "Passes", p.pass_note ]
+         ].select { |_, v| v.present? } %>
+      <dl class="divide-y divide-slate-700 border border-slate-700 rounded-xl overflow-hidden text-sm">
+        <% rows.each do |label, value| %>
+          <div class="grid grid-cols-3 gap-3 px-4 py-3 bg-slate-800/30"><dt class="text-slate-400 font-semibold"><%= label %></dt><dd class="col-span-2 text-slate-200"><%= value %></dd></div>
+        <% end %>
+      </dl>
+      <p class="text-xs text-slate-400 mt-2">Facts from <%= p.short_name %>'s official pages, checked <%= checked.strftime("%B %-d, %Y") %>. <%= yr.to_i < Date.current.year + 1 ? "#{yr.to_i + 1} prices and dates usually post in spring." : "" %></p>
+    </section>
+
+    <% if p.level_counts.any? || p.signature_trails.any? %>
+      <section class="mb-8" aria-labelledby="trails-heading">
+        <h2 id="trails-heading" class="text-xl font-bold mb-3"><%= p.short_name %> trails by level</h2>
+        <%= render "bike_parks/levels", park: p %>
+        <% if p.signature_trails.any? %>
+          <h3 class="font-bold mt-5 mb-2">Trails to know</h3>
+          <ul class="space-y-2 text-sm">
+            <% p.signature_trails.each do |t| %>
+              <li class="bg-slate-800/40 border border-slate-700 rounded-lg px-4 py-2"><strong><%= t["name"] %></strong><% if t["level"].present? %> <span class="text-slate-400">· <%= t["level"].to_s.tr("_", " ") %></span><% end %><% if t["note"].present? %> <span class="text-slate-300">· <%= t["note"] %></span><% end %></li>
+            <% end %>
+          </ul>
+        <% end %>
+        <p class="text-xs text-slate-400 mt-3">Bike park ratings are set by each park and aren't the same as ski run ratings. A bike park blue often has jumps and drops. Start a level lower at a new park. <%= link_to "How bike park trail ratings work", "/guides/first-time-at-a-bike-park", class: "underline underline-offset-2" %>.</p>
+      </section>
+    <% end %>
+
+    <% if p.beginner.present? || p.lessons["available"] %>
+      <section class="mb-8">
+        <h2 class="text-xl font-bold mb-3">First time at <%= p.short_name %>?</h2>
+        <% if p.beginner.present? %><p class="text-slate-300 mb-3"><%= p.beginner %></p><% end %>
+        <% if p.lessons["available"] && p.lessons["note"].present? %><p class="text-slate-300 mb-3"><strong class="text-white">Lessons:</strong> <%= p.lessons["note"] %></p><% end %>
+        <% if p.rentals["available"] && p.rentals["price_note"].present? %><p class="text-slate-300 mb-3"><strong class="text-white">Rentals:</strong> <%= p.rentals["price_note"] %><% if p.rentals["brands"].present? %> (<%= Array(p.rentals["brands"]).to_sentence %>)<% end %></p><% end %>
+        <p class="text-sm text-slate-300">Read <%= link_to "your first day at a bike park", "/guides/first-time-at-a-bike-park", class: "text-cyan-300 underline underline-offset-2" %> before you go.</p>
+      </section>
+    <% end %>
+
+    <% if p.notes.present? %><p class="mb-8 bg-cyan-500/10 border border-cyan-400/30 rounded-xl p-4 text-sm text-slate-200"><strong>Good to know:</strong> <%= p.notes %></p><% end %>
+
+    <%= render "bike_parks/signup" %>
+
+    <section class="mb-8" aria-labelledby="gear-heading">
+      <h2 id="gear-heading" class="text-xl font-bold mb-3">What to bring</h2>
+      <p class="text-slate-300 text-sm mb-3">Most parks rent full-face helmets and pads with downhill bikes. If you bring your own, this is the kit riders wear:</p>
+      <ul class="grid sm:grid-cols-2 gap-2 text-sm mb-3">
+        <% [ [ "Full-face helmet", "full face mountain bike helmet" ], [ "Knee pads", "mountain bike knee pads" ], [ "Full-finger gloves", "mountain bike gloves" ], [ "Flat pedal shoes", "flat pedal mountain bike shoes" ], [ "Goggles", "mountain bike goggles" ], [ "Elbow pads", "mountain bike elbow pads" ] ].each do |label, q| %>
+          <li class="bg-slate-800/40 border border-slate-700 rounded-lg px-4 py-2"><%= gear_link label, q, class: "text-cyan-300 underline underline-offset-2" %></li>
+        <% end %>
+      </ul>
+      <p class="text-sm text-slate-300 mb-2">Full list: <%= link_to "bike park gear guide", "/guides/bike-park-gear", class: "text-cyan-300 underline underline-offset-2" %>. Set up your bike: <%= link_to "tire pressure calculator", mtb_tire_pressure_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "mountain bike size chart", mtb_size_chart_path, class: "text-cyan-300 underline underline-offset-2" %>.</p>
+      <%= affiliate_disclosure(css: "mt-2") %>
+    </section>
+
+    <% checkin = BikePark.summer_checkin %>
+    <% checkout = checkin + 3 %>
+    <section data-booking class="mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-4" aria-label="Where to stay near <%= p.name %>">
+      <p class="font-bold mb-3">Where to stay near <%= p.short_name %></p>
+      <div class="grid <%= p.nearest_airport_code ? "grid-cols-2" : "grid-cols-1" %> gap-2 text-sm font-semibold">
+        <a href="<%= Affiliate.hotels_url(p, checkin: checkin, checkout: checkout, place: p.place) %>" target="_blank" rel="sponsored nofollow noopener" class="text-center bg-cyan-500 hover:bg-cyan-400 text-slate-900 rounded-lg py-2 transition">Hotels in <%= p.town || p.state %></a>
+        <% if p.nearest_airport_code %><a href="<%= Affiliate.flights_url(p.nearest_airport_code, checkin: checkin, checkout: checkout) %>" target="_blank" rel="sponsored nofollow noopener" class="text-center border border-slate-600 hover:border-cyan-400 rounded-lg py-2 transition">Flights to <%= p.nearest_airport_code %></a><% end %>
+      </div>
+      <p class="mt-2 text-xs text-slate-300">Or compare <a href="<%= Affiliate.vrbo_url(p, checkin: checkin, checkout: checkout, place: p.place) %>" target="_blank" rel="sponsored nofollow noopener" class="text-cyan-300 underline underline-offset-2">condos and houses on Vrbo</a>.</p>
+      <%= affiliate_disclosure("Prices for #{checkin.strftime("%b %-d")} to #{checkout.strftime("%b %-d, %Y")}, peak bike season; change dates on the next page. Bookings may earn Snow Way a commission.", css: "mt-2") %>
+    </section>
+
+    <% if r %>
+      <p class="mb-8 text-sm text-slate-300">❄️ Coming in winter? <%= link_to "#{r.name} snow forecast and report", resort_path(r), class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "best time to ski #{r.name}", best_time_resort_path(r), class: "text-cyan-300 underline underline-offset-2" %></p>
+    <% end %>
+
+    <%= render "shared/faq", faqs: faqs, heading: "#{p.short_name} bike park: questions" %>
+
+    <% near = p.nearby %>
+    <% if near.any? %>
+      <h2 class="text-lg font-bold mb-3">Bike parks near <%= p.short_name %></h2>
+      <ul class="grid sm:grid-cols-2 gap-2 mb-8 text-sm">
+        <% near.each do |o| %>
+          <li><%= link_to o.path, class: "block bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 hover:border-cyan-500 rounded-lg px-4 py-2 transition" do %><span class="font-semibold"><%= o.name %></span><span class="block text-xs text-slate-400"><%= o.place %> · ~<%= p.distance_to(o) %> mi<% if o.trail_count %> · <%= o.trail_count %> trails<% end %></span><% end %></li>
+        <% end %>
+      </ul>
+    <% end %>
+    <p class="text-sm mb-8"><%= link_to "All #{BikePark.all.size} bike parks", bike_parks_path, class: "text-cyan-300 underline underline-offset-2" %><% if BikePark.states.key?(p.state) %> · <%= link_to "bike parks in #{p.state}", bike_parks_state_path(state: BikePark.state_slug(p.state)), class: "text-cyan-300 underline underline-offset-2" %><% end %> · <%= link_to "bike parks near me", bike_parks_near_me_path, class: "text-cyan-300 underline underline-offset-2" %></p>
+
+    <% if p.sources.any? %>
+      <h2 class="text-lg font-bold mb-2">Sources</h2>
+      <ul class="text-xs text-slate-400 space-y-1 mb-8 break-words"><% p.sources.each do |s| %><li><%= link_to s.sub(%r{\Ahttps?://(www\.)?}, ""), s, target: "_blank", rel: "nofollow noopener", class: "underline underline-offset-2 hover:text-cyan-300" %></li><% end %></ul>
+    <% end %>
+  </main>
+</div>

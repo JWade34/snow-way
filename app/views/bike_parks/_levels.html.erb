@@ -1,0 +1,12 @@
+<%# Trail counts by level as a stacked bar plus a legend. locals: (park:) -%>
+<% counts = park.level_counts %>
+<% total = counts.values.sum %>
+<% colors = { "green" => "bg-emerald-500", "blue" => "bg-sky-500", "black" => "bg-slate-200", "double_black" => "bg-rose-500" } %>
+<% if total.positive? %>
+  <div class="flex h-3 rounded-full overflow-hidden border border-slate-600 mb-2" role="img" aria-label="<%= counts.map { |k, v| "#{v} #{k.tr("_", " ")}" }.join(", ") %>">
+    <% counts.each do |k, v| %><span class="<%= colors[k] %>" style="width: <%= (100.0 * v / total).round(1) %>%"></span><% end %>
+  </div>
+  <ul class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300">
+    <% counts.each do |k, v| %><li><span class="inline-block w-2.5 h-2.5 rounded-full align-middle mr-1 <%= colors[k] %>"></span><%= v %> <%= k.tr("_", " ") %> <span class="text-slate-400">(<%= BikePark::LEVELS[k].downcase %>)</span></li><% end %>
+  </ul>
+<% end %>

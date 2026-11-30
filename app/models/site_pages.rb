@@ -73,8 +73,13 @@ module SitePages
     GearItem.visible.exists? ? [ "/what-i-ride" ] : []
   end
 
+  def bike_park_paths
+    return [] if BikePark.all.empty?
+    [ "/bike-parks", "/bike-parks-near-me" ] + BikePark.states.keys.map { |s| "/bike-parks-in-#{BikePark.state_slug(s)}" } + BikePark.all.map(&:path)
+  end
+
   def all_paths
-    static_paths + optional_paths + resort_paths + comparison_paths + month_paths + travel_paths + trip_route_paths + region_paths + hub_paths + guide_paths + report_paths
+    static_paths + optional_paths + bike_park_paths + resort_paths + comparison_paths + month_paths + travel_paths + trip_route_paths + region_paths + hub_paths + guide_paths + report_paths
   end
 
   def url(path)

@@ -1,0 +1,19 @@
+<%# Static list of parks: name, place, trails, vertical, day ticket. -%>
+<%# locals: (parks:, show_state: true) -%>
+<div class="overflow-x-auto border border-slate-700 rounded-xl mb-8">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-800/70 text-slate-300 text-left">
+      <tr><th scope="col" class="px-3 py-2">Bike park</th><th scope="col" class="px-3 py-2 text-right">Trails</th><th scope="col" class="px-3 py-2 text-right">Vertical</th><th scope="col" class="px-3 py-2 text-right">Day ticket</th></tr>
+    </thead>
+    <tbody class="divide-y divide-slate-800">
+      <% parks.each do |p| %>
+        <tr class="hover:bg-slate-800/40">
+          <td class="px-3 py-2"><%= link_to p.name, p.path, class: "font-semibold text-cyan-300 hover:underline" %><span class="block text-xs text-slate-400"><%= show_state ? p.place : p.town %></span></td>
+          <td class="px-3 py-2 text-right tabular-nums"><%= p.trail_count || "–" %></td>
+          <td class="px-3 py-2 text-right tabular-nums"><%= p.vertical_ft ? "#{p.vertical_ft.to_i.to_fs(:delimited)} ft" : "–" %></td>
+          <td class="px-3 py-2 text-right tabular-nums"><%= p.day_price_text ? "#{p.day_price_text}" : "–" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

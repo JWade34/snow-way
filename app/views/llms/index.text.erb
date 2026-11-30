@@ -66,7 +66,12 @@ As of <%= Date.current.strftime("%B %-d, %Y") %>. Full data with per-resort answ
 - [Best ski resorts <%= b.slug.split("-").first %> <%= b.name %>](https://snowway.app<%= b.path %>): <%= t.map { |r, _, _| r.name }.join(", ") %>
 <% end %>
 
-## Winter trips (sourced lists and ski-town guides)
+<% if BikePark.all.any? %>## Mountain bike parks in summer (lift-served, facts from each park's own site, checked <%= BikePark.checked_on %>)
+- [Bike parks in the US and Canada](https://snowway.app/bike-parks): <%= BikePark.all.size %> lift-served bike parks with trails by level, adult day ticket prices and season dates; [bike parks near me](https://snowway.app/bike-parks-near-me)
+<% BikePark.states.each do |s, list| %>- [Bike parks in <%= s %>](https://snowway.app/bike-parks-in-<%= BikePark.state_slug(s) %>): <%= list.map(&:short_name).join(", ") %>
+<% end %><% BikePark.all.each do |b| %>- [<%= b.name %>](https://snowway.app<%= b.path %>): <%= b.summary %>
+<% end %>
+<% end %>## Winter trips (sourced lists and ski-town guides)
 <% { "winter_vacations" => "Best winter vacations in the US", "ski_towns" => "Best ski towns in the US", "beginner_resorts" => "Best ski resorts for beginners", "hot_springs" => "Hot springs in Colorado" }.each do |key, label| %><% next if TravelList.list(key).empty? %>
 - [<%= label %>](https://snowway.app<%= TravelList::PAGES[key] %>)
 <% end %><% WinterTown.all.each do |t| %>

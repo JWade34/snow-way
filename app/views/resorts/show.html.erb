@@ -220,6 +220,9 @@
       <% rank = list.index { |r, _| r.id == @resort.id } %>
       <p class="mb-3 text-sm text-slate-300">When to go: <%= @resort.name %> snows most often in <%= sm.name %><%= rank && rank < 25 ? ", where it ranks #{(rank + 1).ordinalize} of #{list.size} #{kind == :measured ? "western US resorts with snow stations" : "resorts measured at NOAA weather stations"}" : "" %>. See the <%= link_to "best places to ski in #{sm.name}", ski_month_path(sm), class: "text-cyan-300 underline underline-offset-2" %>.</p>
     <% end %>
+    <% if (bike = BikePark.for_resort(@resort)) %>
+      <p class="mb-3 text-sm text-slate-300">🚵 In summer: <%= link_to "#{bike.name} guide", bike.path, class: "text-cyan-300 underline underline-offset-2" %> (lift tickets, trails by level, rentals).</p>
+    <% end %>
     <% if (town = WinterTown.for_resort(@resort).first) %>
       <p class="mb-3 text-sm text-slate-300">Off the slopes: <%= link_to "things to do in #{town.name} in winter", winter_town_path(town), class: "text-cyan-300 underline underline-offset-2" %> (tours, hot springs, free things).</p>
     <% end %>

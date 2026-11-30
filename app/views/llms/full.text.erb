@@ -53,7 +53,12 @@ Ranked by snow days (days with about 1"+ of new snow, 10 seasons measured at USD
 - <%= m.name %>: https://snowway.app/best-places-to-ski-in-<%= m.slug %> (top: <%= top.map { |r, o| "#{r.name} #{m.powder_days(o)} of #{m.days} days" }.join(", ") %>)
 <% end %>
 
-# Winter trips
+<% if BikePark.all.any? %># Mountain bike parks (summer; lift-served; facts from each park's official site, checked <%= BikePark.checked_on %>)
+<% BikePark.all.each do |b| %>
+- <%= b.name %> (<%= b.place %>): https://snowway.app<%= b.path %>. <%= b.summary %><%= " Trails by level: #{b.level_counts.map { |k, v| "#{v} #{k.tr("_", " ")}" }.join(", ")}." if b.level_counts.any? %><%= " Rentals: #{b.rentals["price_note"]}" if b.rentals["price_note"].present? %><%= " E-bikes: #{b.ebikes}" if b.ebikes %> Official site: <%= b.website %>
+<% end %>
+
+<% end %># Winter trips
 <% WinterTown.all.each do |t| %>
 - <%= t.title %>: https://snowway.app<%= t.path %> (<%= t.activities.map { |a| a["where"] }.compact.uniq.first(6).join(", ") %>)
 <% end %><% { "winter_vacations" => "Best winter vacations in the US", "ski_towns" => "Best ski towns in the US", "beginner_resorts" => "Best ski resorts for beginners", "hot_springs" => "Hot springs in Colorado" }.each do |key, label| %><% items = TravelList.list(key) %><% next if items.empty? %>

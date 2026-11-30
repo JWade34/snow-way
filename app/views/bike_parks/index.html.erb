@@ -1,0 +1,76 @@
+<% all = @parks %>
+<% us = all.reject(&:canada?) %>
+<% priced = us.select(&:day_price).sort_by(&:day_price) %>
+<% most_trails = all.select(&:trail_count).max_by(&:trail_count) %>
+<% most_vert = all.select(&:vertical_ft).max_by { |p| p.vertical_ft.to_i } %>
+<% greens = all.select { |p| p.level_counts["green"].to_i.positive? }.sort_by { |p| -p.level_counts["green"] }.first(5) %>
+<% opens = all.filter_map(&:opens).map(&:yday).sort %>
+<% median_open = opens.any? && Date.new(Date.current.year, 1, 1) + opens[opens.size / 2] - 1 %>
+<% answer = "Snow Way lists #{all.size} lift-served mountain bike parks in the US and Canada, with trail counts, adult day ticket prices and season dates from each park's own site." %>
+<% answer += " #{most_trails.name} lists the most trails (#{most_trails.trail_count})." if most_trails %>
+<% answer += " US adult day tickets ran #{priced.first.day_price_text} (#{priced.first.short_name}) to #{priced.last.day_price_text} (#{priced.last.short_name}) last season." if priced.size > 1 %>
+<% faqs = [] %>
+<% faqs << { question: "What is the biggest bike park in North America?", answer: "By trails listed, #{all.select(&:trail_count).max_by(3, &:trail_count).map { |p| "#{p.name} (#{p.trail_count})" }.to_sentence}.#{" By vertical, #{most_vert.name} has #{most_vert.vertical_ft.to_i.to_fs(:delimited)} feet." if most_vert}" } if most_trails %>
+<% faqs << { question: "How much is a bike park lift ticket?", answer: "Across the #{priced.size} US parks with a published #{priced.map(&:season_year).compact.max} price, an adult day ticket ran #{priced.first.day_price_text} to #{priced.last.day_price_text}, with a middle price of #{priced[priced.size / 2].day_price_text}. Buying online in advance is usually cheaper than the window." } if priced.size > 2 %>
+<% faqs << { question: "Which bike parks are best for beginners?", answer: "Parks with the most green (beginner) trails: #{greens.map { |p| "#{p.name} (#{p.level_counts["green"]})" }.to_sentence}. Most parks also sell a first-timer package with a rental bike, ticket and lesson." } if greens.size > 2 %>
+<% faqs << { question: "When do bike parks open?", answer: "Most lift-served bike parks open between late May and late June, once the snow melts, and close in September or October. The middle opening date last season was #{median_open.strftime("%B %-d")}. Southern and lower parks open first." } if median_open %>
+<% faqs << { question: "How do I find a bike park near me?", answer: "Use the bike parks near me finder: tap \"Use my location\" and it sorts all #{all.size} parks by distance. Your location stays in your browser." } %>
+<% content_for(:title, fit_title("Bike Parks in the US and Canada (#{all.size}): Lift Tickets, Trails, Dates | Snow Way", "#{all.size} Bike Parks: Lift Tickets, Trails and Dates | Snow Way")) %>
+<% content_for(:description, "#{answer} Find bike parks near you, by state, and for beginners.".squish.truncate(300)) %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "CollectionPage", "name" => "Bike Parks in the US and Canada", "url" => absolute_url(bike_parks_path), "author" => author_schema,
+          "dateModified" => BikePark.checked_on.iso8601, "isPartOf" => { "@id" => "https://snowway.app/#website" },
+          "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
+        breadcrumb_schema([ [ "Bike Parks", nil ] ]),
+        { "@type" => "ItemList", "name" => "Lift-served bike parks", "numberOfItems" => all.size,
+          "itemListElement" => all.each_with_index.map { |p, i| { "@type" => "ListItem", "position" => i + 1, "name" => p.name, "url" => absolute_url(p.path) } } },
+        faq_schema(faqs) ] }) %>
+<% end %>
+
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Bike Parks", nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Bike parks in the US and Canada</h1>
+    <%= render "shared/byline", date: BikePark.checked_on %>
+    <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
+      <p class="text-slate-200 leading-relaxed"><%= answer %></p>
+      <div class="flex flex-wrap gap-2 mt-4 text-sm">
+        <%= link_to "📍 Bike parks near me", bike_parks_near_me_path, class: "bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-4 py-2 transition" %>
+        <%= link_to "First time at a bike park?", "/guides/first-time-at-a-bike-park", class: "border border-slate-600 hover:border-cyan-400 rounded-lg px-4 py-2" %>
+      </div>
+    </section>
+
+    <% if @states.any? %>
+      <nav aria-label="Bike parks by state" class="mb-8">
+        <h2 class="text-lg font-bold mb-2">By state and province</h2>
+        <ul class="flex flex-wrap gap-2 text-sm">
+          <% @states.each do |state, list| %><li><%= link_to "#{state} (#{list.size})", bike_parks_state_path(state: BikePark.state_slug(state)), class: "inline-block border border-slate-600 hover:border-cyan-400 rounded-full px-3 py-1.5" %></li><% end %>
+        </ul>
+      </nav>
+    <% end %>
+
+    <% @regions.each do |region, list| %>
+      <section id="<%= region.parameterize %>" class="scroll-mt-20">
+        <h2 class="text-xl font-bold mb-3"><%= region %> bike parks</h2>
+        <%= render "bike_parks/table", parks: list %>
+      </section>
+    <% end %>
+    <p class="text-xs text-slate-400 -mt-4 mb-8">Trail counts and prices are as each park published them, mostly for the <%= all.filter_map(&:season_year).tally.max_by(&:last)&.first %> season. Prices are adult full-day bike lift tickets; Canadian prices are in Canadian dollars.</p>
+
+    <%= render "bike_parks/signup" %>
+
+    <section class="mb-8">
+      <h2 class="text-xl font-bold mb-3">Before your first bike park day</h2>
+      <ul class="text-sm text-slate-300 space-y-1">
+        <li><%= link_to "First time at a bike park: what to expect", "/guides/first-time-at-a-bike-park", class: "text-cyan-300 underline underline-offset-2" %></li>
+        <li><%= link_to "Bike park gear: helmets, pads, shoes", "/guides/bike-park-gear", class: "text-cyan-300 underline underline-offset-2" %></li>
+        <li><%= link_to "Downhill mountain biking explained", "/guides/downhill-mountain-biking", class: "text-cyan-300 underline underline-offset-2" %></li>
+        <li><%= link_to "Mountain bike tire pressure calculator", mtb_tire_pressure_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "mountain bike size chart", mtb_size_chart_path, class: "text-cyan-300 underline underline-offset-2" %></li>
+      </ul>
+    </section>
+
+    <%= render "shared/faq", faqs: faqs, heading: "Bike park questions" %>
+  </main>
+</div>
