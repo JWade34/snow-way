@@ -5,7 +5,7 @@ import { Controller } from "@hotwired/stimulus"
 // Add to Home Screen steps. Hidden once installed, and inside the iPhone app.
 export default class extends Controller {
   static targets = ["button", "ios"]
-  static values = { placement: String, appStore: String }
+  static values = { placement: String, appStore: String, yieldToBanner: Boolean }
 
   connect() {
     this.refresh = this.refresh.bind(this)
@@ -26,8 +26,15 @@ export default class extends Controller {
     return /iPhone|iPad|iPod/.test(ua) || (ua.includes("Macintosh") && navigator.maxTouchPoints > 1)
   }
 
+  // Safari on iPhone shows Apple's own Smart App Banner (one-tap Get) once the app is listed, so a header button would
+  // just repeat it. Chrome, Firefox and in-app browsers (Instagram, Facebook, Google) on iPhone get no banner and keep it.
+  get safariBanner() {
+    return this.ios && !!this.appStoreValue &&
+      !/CriOS|FxiOS|EdgiOS|OPiOS|GSA|FBAN|FBAV|Instagram|Line\/|Twitter|TikTok|Snapchat|Pinterest/.test(navigator.userAgent)
+  }
+
   refresh() {
-    const show = !this.app.standalone() && (this.app.prompt || this.ios)
+    const show = !this.app.standalone() && (this.app.prompt || this.ios) && !(this.yieldToBannerValue && this.safariBanner)
     this.buttonTargets.forEach((b) => {
       b.classList.toggle("hidden", !show)
       if (this.ios && this.appStoreValue) b.setAttribute("href", this.appStoreValue)
