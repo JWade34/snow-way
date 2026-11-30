@@ -6094,6 +6094,79 @@ taos:
   - https://taosskivalley.com/member/kachina-basin-activities/
   - https://taosskivalley.com/wp-content/uploads/2026/07/Activities-Guide_2026_v1.JUL_.pdf
   - https://www.elsemanarioonline.com/taos-ski-valley-announces-launch-of-summer-season
+telluride:
+  name: Telluride Bike Park
+  resort: telluride
+  town: Telluride
+  state: Colorado
+  country: USA
+  latitude:
+  longitude:
+  website: https://tellurideskiresort.com/bike-park/
+  status: open
+  checked_on: '2026-11-29'
+  season_year: 2026
+  season:
+    opens:
+    closes:
+    note: Closed for all of summer 2026 for the Lift 4 Modernization project. All
+      downhill, technical and free-ride trails closed.
+    source: https://tellurideskiresort.com/bike-park/
+  hours:
+  lifts:
+  vertical_ft:
+  trails:
+    total:
+    green:
+    blue:
+    black:
+    double_black:
+    miles:
+    source: https://tellurideskiresort.com/bike-park/
+  lift_ticket:
+    adult_day:
+    currency: USD
+    note: No bike park prices are posted, since the park did not run in 2026. Cross-country
+      and hiking trails are free from Gondola Station San Sophia. The gondola is free.
+    source: https://tellurideskiresort.com/bike-park/
+  season_pass:
+    adult:
+    currency: USD
+    note: No 2026 or 2027 bike park pass prices are posted.
+    source: https://tellurideskiresort.com/bike-park/
+  rentals:
+    available:
+    price_note:
+    brands: []
+    source:
+  lessons:
+    available:
+    note:
+    source:
+  ebikes:
+  beginner:
+  kids: Kids camps, Cubs camp nursery, Spider Jump and Mining Sluice ran as usual
+    in summer 2026 while the bike park was closed.
+  gear_rules: Riders should know and follow the Mountain Biker's Responsibility Code.
+  signature_trails: []
+  pass_note:
+  notes: '2026 closure: the resort said too many variables would need to align to
+    give lift-served or other access during Lift 4 construction, which began after
+    ski season ended in April 2026. Denver Gazette reported it on April 28, 2026.
+    Open in 2026: 13 free XC and multi-use trails from the gondola (1 easiest: Russell;
+    8 intermediate including Basin, Boulevard, Sheridan, Village; 4 expert: Boomerang,
+    Prospect, See Forever, Wasatch Connection). These are not downhill bike park trails.
+    The free gondola runs daily 6:30am to midnight. Contact: passes@telski.com or
+    (970) 728-7517.'
+  sources:
+  - https://tellurideskiresort.com/bike-park/
+  - https://tellurideskiresort.com/faqs-category/bike-park-faqs
+  - https://www.denvergazette.com/?p=549838
+  paused: Telluride Bike Park was closed for all of summer 2026 while Lift 4 was rebuilt.
+    The resort lists 2027 dates as to be announced. Free cross-country trails stayed
+    open from the gondola.
+  research_notes:
+  - The official page says Bike Park Closed, 2027 Dates TBA.
 thunder-mountain:
   name: Thunder Mountain Bike Park
   resort:

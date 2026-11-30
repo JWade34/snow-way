@@ -3,6 +3,7 @@
 <% yr = p.season_year %>
 <% checked = p.checked_on || Date.current %>
 <% faqs = [] %>
+<% faqs << { question: "Is #{p.name} open in #{Date.current.year}?", answer: p.paused } if p.paused %>
 <% faqs << { question: "Where is #{p.name}?", answer: "#{p.name} is #{r ? "at #{r.name} in " : "in "}#{p.place}#{p.canada? ? ", Canada" : ""}.#{" The nearest major airport is #{p.nearest_airport_code}." if p.nearest_airport_code}#{" Closest other bike parks: #{p.nearby(2).map { |o| "#{o.name} (about #{p.distance_to(o)} miles)" }.to_sentence}." if p.nearby(2).any?}".squish } %>
 <% faqs << { question: "What are #{p.name}'s hours?", answer: "#{p.hours}#{" (#{yr} season)" if yr}. Hours change with the season, so check the official site before you go.".squish } if p.hours %>
 <% faqs << { question: "How much is a lift ticket at #{p.name}?", answer: "An adult full-day bike lift ticket at #{p.name} was #{p.day_price_text} for the #{yr} season.#{" #{p.lift_ticket["note"]}" if p.lift_ticket["note"].present?}#{" A season pass was #{p.pass_price_text}." if p.pass_price_text} Check the official site for #{yr.to_i + 1} prices, which most parks post in spring.".squish } if p.day_price %>

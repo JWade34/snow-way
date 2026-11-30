@@ -68,7 +68,7 @@ class BikePark
   def name = data["name"]
   def short_name = name.sub(/\A(The\s+)?Bike\s+Park\s+at\s+/i, "").sub(/\s+(Resort\s+)?Bike\s+Park\z/i, "").sub(/\s+Resort\z/, "").presence || name
   def resort_slug = data["resort"]
-  def resort = @resort ||= resort_slug && Resort.find_by(slug: resort_slug)
+  def resort = resort_slug && Resort.find_by(slug: resort_slug) # not memoized: parks are cached for the process, records are not
   def town = data["town"]
   def state = data["state"]
   def state_province = state
@@ -116,7 +116,7 @@ class BikePark
 
   # Pages with fewer than 2 core facts stay out of search (noindex, not in the sitemap) until the park posts more.
   def fact_count = [ trail_count, day_price, opens, lifts, vertical_ft, level_counts.presence, rentals["price_note"].presence, trail_miles ].compact.size
-  def thin? = fact_count < 2
+  def thin? = fact_count < 2 && !paused # a paused park still answers "is it open?"
 
   def open_on?(date) = opens && closes && date.between?(opens, closes)
 
