@@ -1,11 +1,11 @@
-# Snow Way app store listings
+# SnowWay app store listings
 
 Copy, form answers and assets for Google Play and the Apple App Store. Written 2026-11-26 from what the
 site actually collects (see /privacy). Change the answers here if the site starts collecting something new.
 
 ## Shared basics
 
-- **App name:** Snow Way: Ski Snow Forecasts (28 characters; Play and Apple allow 30)
+- **App name:** SnowWay: Ski Snow Forecasts (27 characters; live 1.0 still says "Snow Way: Ski Snow Forecasts" until version 1.0.1; Play and Apple allow 30)
 - **Developer / seller:** Fast City LLC
 - **Category:** Weather (Play and Apple). Second choice on Apple: Sports.
 - **Price:** Free. No in-app purchases.
@@ -22,13 +22,13 @@ site actually collects (see /privacy). Change the answers here if the site start
 > Ski resorts ranked by the next 7 days of snow. Forecasts and powder alerts.
 
 **Full description** (4,000 max):
-> Find the ski resort getting the most snow. Snow Way ranks 214 ski resorts in North America, Japan, Europe and the Southern Hemisphere by the next 7 days of forecast snow, so you know where the powder is before you book.
+> Find the ski resort getting the most snow. SnowWay ranks 214 ski resorts in North America, Japan, Europe and the Southern Hemisphere by the next 7 days of forecast snow, so you know where the powder is before you book.
 >
 > WHAT YOU GET
 > • Powder rankings: every resort ranked by forecast snow, updated through the day
 > • 7-day and 14-day snow forecasts for each resort, base and summit
 > • Powder alerts: a notification when a big storm lines up at your resort, with a forecast picture and a Places to stay button
-> • Siri: ask "Where's the powder in Snow Way?" or "How much snow is Alta getting in Snow Way?" (iPhone)
+> • Siri: ask "Where's the powder in SnowWay?" or "How much snow is Alta getting in SnowWay?" (iPhone)
 > • Home Screen and Lock Screen widgets: the snowiest resorts, or your own resort (iPhone)
 > • Where it's snowing right now, and a weekly powder report
 > • Ikon vs Epic: which pass's resorts are getting more snow
@@ -39,7 +39,7 @@ site actually collects (see /privacy). Change the answers here if the site start
 > Every forecast and guide is free. There's no account to make. Turn on powder alerts with one tap.
 >
 > WORKS ON THE MOUNTAIN
-> If you lose signal on the chairlift, Snow Way shows a no-signal page instead of an error.
+> If you lose signal on the chairlift, SnowWay shows a no-signal page instead of an error.
 >
 > Forecasts come from weather models and change, especially beyond a few days. Always check the resort's own snow report before you drive.
 
@@ -73,7 +73,7 @@ Expected rating: Everyone / PEGI 3.
 18 and over. (Choosing under-13 ages pulls in Google's Families policy, which this app doesn't need.)
 
 ### Ads
-"Does your app contain ads?" **No.** Snow Way has affiliate links (Amazon, Stay22 hotel links) but no ad
+"Does your app contain ads?" **No.** SnowWay has affiliate links (Amazon, Stay22 hotel links) but no ad
 network or ad SDK. If Google's reviewer disagrees, switch to Yes; it doesn't change anything else.
 
 ### App access
@@ -87,17 +87,17 @@ No to all.
 Updated 2026-11-28. Apple searches the app name, subtitle and keyword field together, so no word repeats across them
 ("ski", "snow" and "forecasts" are already in the name).
 
-**App name** (30 max): Snow Way: Ski Snow Forecasts
+**App name** (30 max): SnowWay: Ski Snow Forecasts
 **Subtitle** (30 max): Powder alerts & resort reports (30)
 **Promotional text** (170 max, can change anytime without review):
-> Big storm coming? Snow Way ranks 214 ski resorts by the snow in the next 7 days and pings you before your mountain gets hit. Free, no account.
+> Big storm coming? SnowWay ranks 214 ski resorts by the snow in the next 7 days and pings you before your mountain gets hit. Free, no account.
 
 **Keywords** (100 max, commas, no spaces; check the count in App Store Connect):
 `powder,resort,report,snowboard,epic,ikon,indy,alerts,weather,mountain,conditions,widget,crew,trip`
 (Leave out competitor names such as OpenSnow; Apple can reject them.)
 
 **Description:**
-> Find the ski resort getting the most snow. Snow Way ranks 214 ski resorts in North America, Japan, Europe and the Southern Hemisphere by the next 7 days of forecast snow, so you know where the powder is before you book.
+> Find the ski resort getting the most snow. SnowWay ranks 214 ski resorts in North America, Japan, Europe and the Southern Hemisphere by the next 7 days of forecast snow, so you know where the powder is before you book.
 >
 > POWDER ALERTS
 > • A notification when a big storm lines up at your resort, with a forecast picture and a Places to stay button
@@ -109,7 +109,7 @@ Updated 2026-11-28. Apple searches the app name, subtitle and keyword field toge
 >
 > AT A GLANCE
 > • Home Screen and Lock Screen widgets, and a Control Center button
-> • Siri: "Where's the powder in Snow Way?"
+> • Siri: "Where's the powder in SnowWay?"
 > • Apple Watch app and watch face complication
 >
 > PLAN THE TRIP
@@ -145,9 +145,9 @@ Rebuild them with fresh numbers: `node script/store_shots/capture.cjs https://sn
 After launch, test screenshot 1 with App Store Connect's Product Page Optimization (A/B test on real traffic).
 
 ### App Review notes (paste into "Notes" in App Store Connect)
-> Snow Way is free and needs no account. Everything works without signing in.
+> SnowWay is free and needs no account. Everything works without signing in.
 > Notifications: open any resort and tap "Get <resort> powder alerts". A welcome notification arrives right away.
-> Widgets: Powder Now and My Resort. Siri: "Where's the powder in Snow Way?". Apple Watch app included.
+> Widgets: Powder Now and My Resort. Siri: "Where's the powder in SnowWay?". Apple Watch app included.
 > Ski crews: tap the Crew tab, make a crew, and share the link.
 > Tip jar: on the US storefront only, an optional "Buy me a hot chocolate" link opens Stripe in Safari, as allowed for US apps under guideline 3.1.1(a). It's hidden on other storefronts. It unlocks nothing in the app.
 > The app shows snowway.app's own pages plus native features (notifications, widgets, Siri, Live Activities, Watch).
