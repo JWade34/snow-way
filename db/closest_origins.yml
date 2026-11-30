@@ -1,0 +1,16 @@
+# Cities and states for "closest ski resort to <place>" pages. City coordinates are city-center values from each
+# city's Wikipedia article (checked 2026-11-29). A state page groups its cities.
+# Drive times: bin/rails resorts:closest writes db/closest_resorts.yml (OSRM, same method as db/drive_times.yml).
+cities:
+  dallas: { name: Dallas, state: Texas, lat: 32.7767, lon: -96.7970 }
+  houston: { name: Houston, state: Texas, lat: 29.7604, lon: -95.3698 }
+  austin: { name: Austin, state: Texas, lat: 30.2672, lon: -97.7431 }
+  san-antonio: { name: San Antonio, state: Texas, lat: 29.4241, lon: -98.4936 }
+  atlanta: { name: Atlanta, state: Georgia, lat: 33.7490, lon: -84.3880 }
+  jacksonville: { name: Jacksonville, state: Florida, lat: 30.3322, lon: -81.6557 }
+  orlando: { name: Orlando, state: Florida, lat: 28.5384, lon: -81.3789 }
+  tampa: { name: Tampa, state: Florida, lat: 27.9506, lon: -82.4572 }
+  miami: { name: Miami, state: Florida, lat: 25.7617, lon: -80.1918 }
+states:
+  texas: { name: Texas, cities: [dallas, houston, austin, san-antonio] }
+  florida: { name: Florida, cities: [jacksonville, orlando, tampa, miami] }

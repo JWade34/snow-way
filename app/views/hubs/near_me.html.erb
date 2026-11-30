@@ -43,6 +43,8 @@
         <li><%= link_to hub_path(h), class: "block bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 rounded-lg px-3 py-2 text-sm" do %><span class="font-semibold">Near <%= h.city %></span><span class="block text-xs text-slate-400"><%= h.nearby.size %> resorts</span><% end %></li>
       <% end %>
     </ul>
+    <h2 class="text-xl font-bold mb-3">Closest ski resorts to Texas, Florida and Atlanta</h2>
+    <p class="text-sm mb-10"><%= safe_join(ClosestResorts.all.map { |o| link_to("Closest to #{o.name}", o.path, class: "text-cyan-300 underline underline-offset-2") }, " · ") %></p>
     <%= render "shared/faq", faqs: faqs, heading: "Finding ski resorts near you" %>
   </main>
 </div>
