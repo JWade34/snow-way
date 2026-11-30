@@ -27,6 +27,8 @@
     </ul>
     <% if @topic.slug == "trip-planning" %>
       <%= render "shared/planner_cta", suffix: "topic" %>
+    <% elsif @topic.slug == "bike-parks" %>
+      <p class="mb-10 text-sm">Bike tools: <%= link_to "mountain bike tire pressure calculator", mtb_tire_pressure_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "mountain bike size chart", mtb_size_chart_path, class: "text-cyan-300 underline underline-offset-2" %><% if bike_parks_live? %> · <%= bike_parks_link "Find a bike park", class: "text-cyan-300 underline underline-offset-2" %><% end %></p>
     <% elsif %w[gear snowboarding skiing].include?(@topic.slug) %>
       <p class="mb-10 text-sm">Find your size: <%= link_to "snowboard size calculator", snowboard_size_chart_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "ski size calculator", ski_size_chart_path, class: "text-cyan-300 underline underline-offset-2" %></p>
     <% end %>

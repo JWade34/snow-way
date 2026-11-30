@@ -27,7 +27,7 @@
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "Article", "@id" => absolute_url("/guides/#{@guide.slug}#article"), "headline" => @guide.title, "description" => @guide.description,
           "url" => absolute_url("/guides/#{@guide.slug}"), "mainEntityOfPage" => absolute_url("/guides/#{@guide.slug}"),
-          "image" => { "@type" => "ImageObject", "url" => image_url(@guide.hero[0]), "width" => @guide.hero[1], "height" => @guide.hero[2] },
+          "image" => (@guide.hero ? { "@type" => "ImageObject", "url" => image_url(@guide.hero[0]), "width" => @guide.hero[1], "height" => @guide.hero[2] } : { "@type" => "ImageObject", "url" => "https://snowway.app/preview.png", "width" => 1200, "height" => 630 }),
           "author" => author_schema, "publisher" => { "@id" => "https://snowway.app/#organization" }, "isPartOf" => { "@id" => "https://snowway.app/#website" },
           "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] },
           "datePublished" => @guide.published_on.iso8601, "dateModified" => @guide.updated_on.iso8601 },
@@ -42,8 +42,10 @@
     <article class="guide">
       <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= @guide.title %></h1>
       <p class="text-slate-400 text-sm mb-4">By <%= link_to "Justin McKelvey", author_path, rel: "author", class: "text-slate-300 hover:text-white underline-offset-2 hover:underline" %> · Updated <time datetime="<%= @guide.updated_on.iso8601 %>"><%= @guide.updated_on.strftime("%B %-d, %Y") %></time></p>
-      <% src, w, h, alt = @guide.hero %>
-      <%= image_tag src, alt: alt, width: w, height: h, fetchpriority: "high", class: "w-full h-auto rounded-xl mb-6 aspect-[16/9] object-cover" %>
+      <% if @guide.hero %>
+        <% src, w, h, alt = @guide.hero %>
+        <%= image_tag src, alt: alt, width: w, height: h, fetchpriority: "high", class: "w-full h-auto rounded-xl mb-6 aspect-[16/9] object-cover" %>
+      <% end %>
       <%= @guide.affiliate? ? affiliate_disclosure : tag.div(class: "mb-2") %>
       <%= body %>
       <% airport_deals = {
@@ -65,7 +67,7 @@
       <%= render "shared/faq", faqs: faqs, heading: "FAQ" %>
     </article>
     <%= render "shared/author_box" %>
-    <% if @top.any? %>
+    <% if @top.any? && @guide.category != "bike" %>
       <aside class="bg-slate-800/40 border border-slate-700 rounded-xl p-5 mb-10" aria-labelledby="powder-now">
         <h2 id="powder-now" class="font-bold mb-3">Where the snow is this week</h2>
         <ol class="space-y-1 text-sm">

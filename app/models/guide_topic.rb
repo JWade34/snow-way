@@ -34,6 +34,11 @@ class GuideTopic
       intro: "More ways to play in the snow: snowshoeing, cross-country skiing, snowmobiling, snow tubing, and backcountry touring, with gear and safety basics for each.",
       guides: %w[snowshoeing cross-country-skiing snowmobiling snow-tubing backcountry-skiing splitboarding avalanche-safety-gear best-snow-boots best-heated-jacket]
     },
+    "bike-parks" => {
+      name: "Bike Park Guides",
+      intro: "Summer at the ski resorts: your first bike park day, the gear to wear, and how downhill mountain biking works, plus tire pressure and frame size calculators.",
+      guides: %w[first-time-at-a-bike-park bike-park-gear downhill-mountain-biking]
+    },
     "comparisons" => {
       name: "Ski & Snowboard Comparisons",
       intro: "Head-to-head answers to the questions skiers and snowboarders argue about, each with a side-by-side table.",

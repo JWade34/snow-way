@@ -57,4 +57,18 @@ module ApplicationHelper
     return unless time
     tag.time(time.in_time_zone("America/Denver").strftime("%b %-d, %Y at %-l:%M %p MT"), datetime: time.iso8601)
   end
+
+  # Bike guides link to the /bike-parks section. Plain text if that route isn't there, so they never link to a 404.
+  def bike_parks_live?
+    return @bike_parks_live unless @bike_parks_live.nil?
+    @bike_parks_live = begin
+      Rails.application.routes.recognize_path("/bike-parks").present?
+    rescue ActionController::RoutingError
+      false
+    end
+  end
+
+  def bike_parks_link(text, **opts)
+    bike_parks_live? ? link_to(text, "/bike-parks", **opts) : text
+  end
 end

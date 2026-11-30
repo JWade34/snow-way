@@ -94,6 +94,15 @@ class Guide
     { slug: "apres-ski-outfit", title: "Après-Ski Outfits: What to Wear for Women and Men",
       description: "Après-ski outfit ideas for women and men: the 5-piece formula, boots, sweaters and hats, four looks from classic to retro, what not to wear, and a packing list.",
       keyword: "apres ski outfit", affiliate: true },
+    { slug: "first-time-at-a-bike-park", title: "First Time at a Bike Park: A Beginner's Guide",
+      description: "What to expect on your first bike park day: rent or bring a bike, what to wear, how trail ratings work, loading the lift, etiquette, first-day mistakes and a packing list.",
+      keyword: "bike park for beginners", affiliate: true },
+    { slug: "bike-park-gear", title: "Bike Park Gear: Helmets, Pads, Shoes and Gloves",
+      description: "What to wear and bring to a bike park: full-face vs half-shell helmets, MIPS, Level 1 vs Level 2 knee pads, flat vs clipless shoes, gloves, goggles and body armor.",
+      keyword: "mountain bike helmet", affiliate: true },
+    { slug: "downhill-mountain-biking", title: "Downhill Mountain Biking: A Beginner's Guide",
+      description: "What downhill mountain biking is, how downhill, enduro and trail bikes differ, lift-served vs shuttle vs pedal access, what it costs, safety gear, and how to start.",
+      keyword: "downhill mountain biking", affiliate: true },
     { slug: "ski-trail-ratings", title: "Ski Trail Ratings: Green, Blue, Black Diamond Explained",
       description: "Green circle is easiest, blue square is intermediate, black diamond is advanced, double black is experts only. What each ski trail rating means and how it varies by resort.",
       keyword: "black diamond ski" },
@@ -292,12 +301,14 @@ class Guide
     end.uniq.reject { |s| s == slug }.first(limit).filter_map { |s| Guide.all.find { |g| g.slug == s } }
   end
 
-  CATEGORIES = { "how-to" => "How-to guides", "comparison" => "Comparisons", "gear" => "Gear: how to choose" }.freeze
+  CATEGORIES = { "how-to" => "How-to guides", "comparison" => "Comparisons", "gear" => "Gear: how to choose", "bike" => "Bike parks and mountain biking" }.freeze
+  BIKE = %w[first-time-at-a-bike-park bike-park-gear downhill-mountain-biking].freeze
 
   HERO = {
     "how-to" => [ "photos/powder-jump-800.webp", 800, 419, "Justin McKelvey snowboarding off a powder jump in the trees" ],
     "comparison" => [ "photos/tree-trail-800.webp", 800, 599, "A snowboarder on a snowy trail between tall pines on a bluebird day" ],
-    "gear" => [ "photos/sitting-view-800.webp", 800, 533, "A snowboarder sitting in fresh snow above a valley of snowy ridges" ]
+    "gear" => [ "photos/sitting-view-800.webp", 800, 533, "A snowboarder sitting in fresh snow above a valley of snowy ridges" ],
+    "bike" => nil # no summer photos yet: bike guides show no hero rather than a snow photo
   }.freeze
 
   def hero
@@ -305,6 +316,7 @@ class Guide
   end
 
   def category
+    return "bike" if BIKE.include?(slug)
     return "comparison" if slug.include?("-vs-")
     return "gear" if slug.start_with?("best-", "gifts-", "apres-ski-outfit") || slug.start_with?("snowboard-jacket", "snowboard-pants")
     "how-to"
