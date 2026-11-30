@@ -52,3 +52,7 @@
   kind: content
   value: "Colorado section adds a drive-times-from-Denver table (12 resorts) and FAQ 'How long is the drive from Denver to Colorado ski resorts?'."
   reason: "AI citation gap 'driving to colorado ski resorts in winter tips' (codot.gov, cpr.org, denver7 cited). Drive times from db/drive_times.yml (OSRM on OpenStreetMap, fetched 2026-11-08)."
+- path: /guides/ski-trip-cost
+  kind: description
+  value: "What a ski trip costs, line by line: 2026-27 lift ticket prices with sources, ski resort package pricing, lodging, travel, rentals, lessons, food and savings."
+  reason: "Top query 'ski resort package pricing' (358 impressions, position 4.5) plus 'package cost' (100) are on the page's package section but not in the description. Keeps the sourced content; 8 clicks on 2.4k impressions."
