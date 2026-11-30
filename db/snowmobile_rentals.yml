@@ -779,9 +779,13 @@ hayward:
   - name: Lakewoods Resort (Cable)
     url: https://www.lakewoodsresort.com/rentals/
     kind: rental
-    price_note:
-    price_from_usd:
-    per:
+    price_note: 'In Cable. Ski-Doo Renegade 600 sleds. Rates on the resort''s 2025-26
+      rate sheet (2026-27 not posted yet): Sunday to Thursday $339 one-up, $359 two-up
+      per day (9 am to 6 pm). Weekends and holidays $389 one-up, $419 two-up, with
+      no advance single-day reservations. 2-day weekend $849 or $889, 3-day weekend
+      $1,199 or $1,259. Overnight add-on $80.'
+    price_from_usd: 339
+    per: day
     includes: Half the total rental rate per sled is charged as a deposit when you
       reserve. Late fee $25 per 15 minutes.
     min_age_driver:
