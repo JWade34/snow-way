@@ -1,7 +1,7 @@
 <footer class="relative z-10 border-t border-slate-800 mt-16">
   <div class="max-w-6xl mx-auto px-6 py-12">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
-      <%# The iPhone app hides the site map columns (.web-only) and keeps Support plus a short links line. %>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <%# The iPhone app hides the site map columns (.web-only) and keeps the maker card plus a short links line. %>
       <!-- Brand -->
       <div class="web-only">
         <%= link_to root_path, class: "text-2xl font-extrabold tracking-tight inline-block mb-3" do %>
@@ -97,20 +97,32 @@
         </div>
       </div>
 
-      <!-- Tip Jar -->
-      <div data-tip-jar>
-        <h2 class="text-sm font-bold text-slate-300 uppercase tracking-wider mb-4">Support</h2>
-        <div class="flex flex-col items-start gap-2">
-          <% TipJar.options.each_with_index do |o, i| %>
-            <a href="<%= o.url %>" target="_blank" rel="noopener" data-tip="<%= o.key %>" data-placement="footer"
-               class="inline-flex items-center gap-2 <%= i.zero? ? "bg-gradient-to-r from-cyan-500 to-cyan-400 hover:from-cyan-400 hover:to-cyan-300 text-slate-900" : "border border-slate-600 hover:border-cyan-400 text-white" %> font-bold py-3 px-5 rounded-xl text-sm transition transform hover:scale-105">
-              <span aria-hidden="true"><%= o.emoji %></span><%= o.label %><%= " #{o.price}" if o.price %>
-            </a>
-          <% end %>
-        </div>
-        <p class="text-slate-400 text-xs mt-2">Help keep the forecasts running</p>
-      </div>
     </div>
+
+    <%# The maker: a real person behind the forecasts (trust), the tip buttons, and links to his story and site.
+        Tips hide in the iPhone app outside the US App Store ([data-tip-jar], pwa.js); the rest of the card stays. %>
+    <section aria-labelledby="footer-maker" class="mt-10 bg-gradient-to-br from-cyan-500/10 to-slate-800/60 border border-cyan-500/30 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row gap-4 sm:gap-6 sm:items-center">
+      <%= image_tag "justin-chairlift-storm.webp", alt: "Justin McKelvey on a chairlift in a snowstorm", width: 96, height: 96, loading: "lazy", class: "w-20 h-20 rounded-full object-cover shrink-0 ring-2 ring-cyan-400/50" %>
+      <div class="flex-1 min-w-0">
+        <p class="text-cyan-300 text-xs font-bold uppercase tracking-widest mb-1">Made by a snowboarder</p>
+        <h2 id="footer-maker" class="text-xl font-extrabold text-white mb-1">Hi, I'm Justin.</h2>
+        <p class="text-slate-300 text-sm leading-relaxed mb-4">I built SnowWay because finding the deep days shouldn't take ten browser tabs. It's free, with no ads and no account.</p>
+        <div class="flex flex-wrap items-center gap-3">
+          <% if TipJar.enabled? %>
+            <div data-tip-jar class="flex flex-wrap gap-2">
+              <% TipJar.options.each_with_index do |o, i| %>
+                <a href="<%= o.url %>" target="_blank" rel="noopener" data-tip="<%= o.key %>" data-placement="footer"
+                   class="inline-flex items-center gap-2 <%= i.zero? ? "bg-cyan-400 hover:bg-cyan-300 text-slate-900" : "border border-slate-600 hover:border-cyan-400 text-white" %> font-bold py-3 px-5 rounded-xl text-sm transition">
+                  <span aria-hidden="true"><%= o.emoji %></span><%= o.label %><%= " #{o.price}" if o.price %>
+                </a>
+              <% end %>
+            </div>
+          <% end %>
+          <%= link_to "My story", author_path, class: "inline-block py-3 px-1 text-sm font-semibold text-cyan-300 underline underline-offset-4" %>
+          <%= link_to "justinmckelvey.com ↗", "https://justinmckelvey.com", target: "_blank", rel: "noopener", class: "inline-block py-3 px-1 text-sm font-semibold text-slate-300 hover:text-white underline underline-offset-4" %>
+        </div>
+      </div>
+    </section>
 
     <nav aria-label="App links" class="native-only hidden flex-wrap justify-center gap-x-5 gap-y-1 mt-8 text-sm">
       <%= link_to "Ski crew", new_crew_path, class: "inline-block py-2 text-slate-400 hover:text-white" %>
