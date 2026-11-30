@@ -168,7 +168,32 @@ const formats = [
   { key: "ios-6.3", w: 402, h: 874, scale: 3, vars: "--h1:37px;--sub:16px;--phone-top:242px;--phone-w:320px" },
   { key: "ios-6.9", w: 440, h: 956, scale: 3, vars: "--h1:40px;--sub:17px;--phone-top:262px;--phone-w:350px" },
   { key: "play-phone", w: 360, h: 640, scale: 3, vars: "--h1:31px;--sub:14px;--phone-top:196px;--phone-w:268px" },
+  // iPhone Duo: outer display 1398x2034, inner display 2007x2853 (App Store Connect screenshot specs).
+  { key: "ios-duo-outer", w: 466, h: 678, scale: 3, vars: "--h1:34px;--sub:15px;--phone-top:196px;--phone-w:300px" },
+  { key: "ios-duo-inner", w: 669, h: 951, scale: 3, vars: "--h1:46px;--sub:19px;--phone-top:262px;--phone-w:380px" },
 ]
+
+// Product page "Header" (21:9, 3840x1646, PNG) and "Search Results" (3:2, 3840x2560) creative assets. Apple crops
+// these on different screens, so the words and icon sit inside the art safe area (header 1646x661, search 2168x1030,
+// centered); the phones on the sides are decoration that may be cut off.
+const heroes = [
+  { file: "app-store-header.png", w: 1920, h: 823, safe: [823, 330], h1: 50, sub: 19, icon: 84, phoneW: 270, phoneTop: 150 },
+  { file: "app-store-search-results.png", w: 1920, h: 1280, safe: [1084, 515], h1: 62, sub: 23, icon: 104, phoneW: 360, phoneTop: 230, outerOnly: true },
+]
+const heroCss = `
+.hero { position: absolute; inset: 0; }
+.hero .side { position: absolute; width: var(--pw); height: calc(var(--pw) * 2.17); top: var(--pt); border-radius: 54px; background: #0b1220;
+  padding: 11px; box-shadow: 0 0 0 2px #334155, 0 30px 80px rgba(0,0,0,.6), 0 0 120px rgba(34,211,238,.18); }
+.hero .side .screen { border-radius: 44px; }
+.hero .safe { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: var(--sw); height: var(--sh);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 3; }
+.hero .safe h1 { font-size: var(--h1); }
+.hero .safe .sub { font-size: var(--sub); max-width: 92%; }
+.hero .safe img { width: var(--icon); height: var(--icon); border-radius: 22%; margin-bottom: 18px; box-shadow: 0 20px 60px rgba(34,211,238,.35); }
+.hero .glow { position: absolute; left: 50%; top: 50%; width: 70%; height: 90%; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(7,15,31,.92), rgba(7,15,31,0)); z-index: 2; }
+`
+const side = (name, style) => `<div class="side" style="${style}"><div class="screen">${status()}<img class="app" src="${shot(name)}"></div></div>`
 
 ;(async () => {
   fs.mkdirSync(out, { recursive: true })
@@ -186,6 +211,22 @@ const formats = [
       await pg.evaluate(() => document.fonts.ready)
       await pg.screenshot({ path: path.join(out, `${f.key}-${i + 1}-${s.file.replace(/^\d+-/, "")}.png`) })
     }
+    await pg.close()
+  }
+  for (const [i, x] of heroes.entries()) {
+    const pg = await b.newPage({ viewport: { width: x.w, height: x.h }, deviceScaleFactor: 2 })
+    const edge = Math.round(x.w * 0.03), tilt = (d) => `transform: rotate(${d}deg)`
+    await pg.setContent(`<!doctype html><html><head><style>${css}${heroCss}</style></head>
+      <body style="--w:${x.w}px;--h:${x.h}px;--pw:${x.phoneW}px;--pt:${x.phoneTop}px;--sw:${x.safe[0]}px;--sh:${x.safe[1]}px;--h1:${x.h1}px;--sub:${x.sub}px;--icon:${x.icon}px">
+      ${flakes(160, i + 21)}${ridge}<div class="hero">
+        ${side("home", `left:${edge}px;${tilt(-6)}`)}${x.outerOnly ? "" : side("crew", `left:${edge + x.phoneW * 0.95}px;top:calc(var(--pt) + 60px);${tilt(-2)}`)}
+        ${x.outerOnly ? "" : side("resort", `right:${edge + x.phoneW * 0.95}px;top:calc(var(--pt) + 60px);${tilt(2)}`)}${side("near", `right:${edge}px;${tilt(6)}`)}
+        <div class="glow"></div>
+        <div class="safe"><img src="${icon}"><h1>Where's the <em>powder</em> this week?</h1>
+          <p class="sub">214 ski resorts ranked by the snow coming in the next 7 days. Free, no account.</p></div>
+      </div></body></html>`, { waitUntil: "load" })
+    await pg.evaluate(() => document.fonts.ready)
+    await pg.screenshot({ path: path.join(out, x.file) })
     await pg.close()
   }
   await b.close()
