@@ -1,0 +1,225 @@
+# Ski and snow apps compared on /best-ski-apps and /snowway-vs-<app> (app/models/ski_app.rb). Facts about other apps
+# come from their own sites and App Store listings (sources per app), checked on checked_on. best_for and price_short
+# are short summaries of those facts. research_notes is never shown. Recheck prices each fall.
+checked_on: '2026-11-30'
+apps:
+  snowway:
+    best_for: Free powder rankings and storm alerts
+    price_short: Free, no paid tier
+    name: SnowWay
+    url: https://snowway.app
+    best_at: Ranking ski resorts by the next 7 days of forecast snow, so you know
+      where the powder is before you book.
+    free_tier: Everything. 'Every forecast is free. No sign-up, no paywall.' (App
+      Store)
+    paid_plan:
+    alerts: Yes, free. A notification when a big storm lines up at your resort. Big
+      storms (18in+) break through Focus.
+    coverage: 214 ski resorts in North America, Japan, Europe and the Southern Hemisphere
+      (App Store text).
+    app_store:
+      id: 6840412790
+      url: https://apps.apple.com/us/app/snow-way-ski-snow-forecasts/id6840412790
+      name: 'SnowWay: Ski Snow Forecasts'
+      rating:
+      ratings_count: 0
+      price: Free
+      seller: Fast City LLC
+      in_app_purchases: none
+      checked_on: '2026-11-30'
+    sources:
+    - https://itunes.apple.com/lookup?id=6840412790&country=us
+    research_notes: Version 1.0, releaseDate 2026-11-30 in the API. No ratings yet
+      (API returns 0). Listing name is still 'Snow Way' (two words), not 'SnowWay'.
+      sellerUrl is https://snowway.app/app.
+  opensnow:
+    best_for: Daily forecaster write-ups
+    price_short: Free trial, then $49.99/yr (Base) or $99.99/yr (Premium)
+    name: OpenSnow
+    url: https://opensnow.com
+    best_at: Local Daily Snow write-ups. Its experts write a new Daily Snow forecast
+      each day in the winter for regions in the US, Canada, Europe, Japan, Australia
+      and New Zealand.
+    free_tier: 'Free account after the trial. New accounts get a free trial of all
+      features with no card (opensnow.com/subscription says 5 days). Always free for
+      your current location. App Store lists free features: My Location 15-day forecast,
+      15-day snow forecast summary, historical weather and snow reports, snow report
+      alerts, avalanche forecasts, mountain webcams.'
+    paid_plan: 'Base: $49.99 USD per year for 1 person, or $89.99 per year for 4 people.
+      Premium: $99.99 USD per year for 1 person, or $179.99 per year for 4 people.
+      No monthly price listed. Base lists 10-day forecasts. Premium adds 11 to 15
+      day forecasts, StormNet, custom alerts and recent satellite maps.'
+    alerts: Yes. Snow report alerts are free (App Store free features list). Custom
+      snow report and forecast alerts for favorite resorts are a Premium feature (opensnow.com/subscription).
+    coverage: Daily Snow regions in the US, Canada, Europe, Japan, Australia and New
+      Zealand. 50,000+ weather stations. No resort count stated.
+    app_store:
+      id: 780890907
+      url: https://apps.apple.com/us/app/opensnow/id780890907
+      name: OpenSnow
+      rating: 4.71
+      ratings_count: 9796
+      price: Free
+      seller: Cloudnine Weather, Inc.
+      in_app_purchases: OpenSnow Base $49.99; OpenSnow Legacy $49.99; OpenSnow Base
+        Legacy $49.99
+      checked_on: '2026-11-30'
+    sources:
+    - https://opensnow.com/subscription
+    - https://itunes.apple.com/lookup?id=780890907&country=us
+    - https://apps.apple.com/us/app/opensnow/id780890907
+    research_notes: The App Store text says 'OpenSnow Base ... will renew yearly at
+      $49.99 USD'. The App Store IAP list shows only Base ($49.99), not Premium, so
+      Premium may be web only or not listed. opensnow.com/purchase returned 404. The
+      support page for 2025-26 plan changes returned 404. Feature-to-plan mapping
+      on the subscription page was partly unclear in the fetched text.
+  onthesnow:
+    best_for: Snow reports from 2,000+ ski areas
+    price_short: Free
+    name: OnTheSnow (Ski & Snow Report)
+    url: https://www.onthesnow.com
+    best_at: Snow reports. It calls itself 'the worldwide leader for snow reports
+      and ski conditions', with reports from more than 2,000 ski areas, webcams and
+      skier-posted firsthand reports.
+    free_tier: The app is free with no in-app purchases listed on the US App Store.
+      Features include snow reports, hourly resort forecasts, webcams, firsthand reports,
+      trail maps, SkiGPT and powder alerts.
+    paid_plan:
+    alerts: Yes, free. 'Set a powder alert to a custom tolerance to receive a notification
+      when your favorite resorts get that amount of new snow.' No in-app purchases
+      are listed.
+    coverage: Snow reports from more than 2,000 ski areas (App Store). Site says 'search
+      over 2,000 ski resorts and regions'.
+    app_store:
+      id: 300412347
+      url: https://apps.apple.com/us/app/onthesnow-ski-snow-report/id300412347
+      name: OnTheSnow Ski & Snow Report
+      rating: 4.79
+      ratings_count: 16376
+      price: Free
+      seller: Mountain News LLC
+      in_app_purchases: none listed
+      checked_on: '2026-11-30'
+    sources:
+    - https://www.onthesnow.com/
+    - https://itunes.apple.com/lookup?id=300412347&country=us
+    - https://apps.apple.com/us/app/onthesnow-ski-snow-report/id300412347
+    research_notes: No paid plan found for skiers. The homepage shows an 'ONTHESNOW+
+      PARTNER' label on a featured resort, which looks like a resort partner program,
+      not a consumer plan. Alerts are described in the App Store text only, not on
+      the homepage.
+  slopes:
+    best_for: Tracking your runs
+    price_short: Free; Plus $34.99/yr
+    name: Slopes (Ski & Snowboard)
+    url: https://getslopes.com
+    best_at: Run tracking. It records ski and snowboard days on iPhone and Apple Watch
+      and detects lifts and runs automatically, with detailed stats.
+    free_tier: Free and ad-free. Includes find your friends, unlimited tracking, key
+      stats and summaries, snow conditions, and season and lifetime overviews (App
+      Store).
+    paid_plan: 'Plus: $34.99/year after a 7 day free trial (US). Explore: $79.99/year
+      after a 7 day free trial (US). App Store also lists Plus Family $59.99, Explore
+      Family $139.00, Single Pass $3.99 and 7 Pass Bundle $11.99. Plus adds 3D resort
+      maps, replays and analytics, live lift, run and grooming status at 60+ resorts,
+      and offline maps. Explore adds terrain overlays, a personal heatmap, a route
+      planner and custom offline maps.'
+    alerts: None mentioned on getslopes.com/premium, getslopes.com or the App Store
+      text.
+    coverage: Interactive resort maps for 2,000+ resorts in the US, Canada, the European
+      Alps, Australia, New Zealand and Japan. Live lift and trail status at 60+ resorts
+      (premium page). App Store text says 50+.
+    app_store:
+      id: 643351983
+      url: https://apps.apple.com/us/app/slopes-ski-snowboard/id643351983
+      name: 'Slopes: Ski & Snowboard'
+      rating: 4.86
+      ratings_count: 88392
+      price: Free
+      seller: Breakpoint Studio LLC
+      in_app_purchases: Slopes Plus $34.99; Slopes Plus - Family $59.99; Slopes Explore
+        $79.99; Slopes Explore - Family $139.00; Slopes Single Pass $3.99; 7 Pass
+        Bundle $11.99
+      checked_on: '2026-11-30'
+    sources:
+    - https://getslopes.com/premium
+    - https://getslopes.com/
+    - https://itunes.apple.com/lookup?id=643351983&country=us
+    - https://apps.apple.com/us/app/slopes-ski-snowboard/id643351983
+    research_notes: Premium page says prices vary by country. The App Store text still
+      says 'Slopes Premium' and 'Annual or Family Pass', older naming than the Plus/Explore
+      on the site. Live status count differs (60+ on site, +50 in App Store text).
+      Use the site figure with its source.
+  snow-forecast:
+    best_for: Top, mid and bottom forecasts worldwide
+    price_short: Free 6-day forecasts; SnowPro from $7.99
+    name: 'Snow-Forecast (Snow-Forecast: Ski Weather)'
+    url: https://www.snow-forecast.com
+    best_at: Elevation forecasts. It gives detailed forecasts for the bottom, mid
+      and top of each resort, across 3,300+ mountain destinations.
+    free_tier: 6 day forecasts, weekly regional snow reports, webcams, Snow Finder,
+      My Snow page, weather maps, and free snow alerts by push or email (App Store).
+    paid_plan: SnowPro membership. Site says 'from only £5.99 / €6.99 / $7.99' with
+      no billing period stated. US App Store IAPs include Snow-Forecast Premium Yearly
+      $39.99, Premium Service (Yearly) $24.49, Monthly $5.99 and $12.99, Weekly $7.99,
+      6 Months $17.99 and $34.99. SnowPro adds 16-day forecasts (up from 6), hourly
+      elevation forecasts, alerts for unlimited resorts, no ads and better partner
+      discounts.
+    alerts: Yes. Free snow alerts by push or email. SnowPro adds snow alerts and push
+      notifications for unlimited resorts (App Store). Membership page lists member
+      e-mail alerts 'for up to 50 resorts'.
+    coverage: 3,300+ mountain destinations (App Store).
+    app_store:
+      id: 418032026
+      url: https://apps.apple.com/us/app/snow-forecast-ski-weather/id418032026
+      name: 'Snow-Forecast: Ski Weather'
+      rating: 4.89
+      ratings_count: 1076
+      price: Free
+      seller: Meteo365 Ltd.
+      in_app_purchases: 'Premium Service (Monthly) $5.99; Premium Service (Yearly)
+        $24.49; Premium Service (1 Month) $5.99; Premium Service (6 Months) $17.99;
+        Premium Service (6 Monthly) $17.99; Snow-Forecast Premium: Monthly $5.99;
+        Snow-Forecast Premium: Monthly $12.99; Snow-Forecast Premium: Weekly $7.99;
+        Snow-Forecast Premium: Yearly $39.99; Premium p2: 6 Months $34.99'
+      checked_on: '2026-11-30'
+    sources:
+    - https://www.snow-forecast.com/pages/membership
+    - https://itunes.apple.com/lookup?id=418032026&country=us
+    - https://apps.apple.com/us/app/snow-forecast-ski-weather/id418032026
+    research_notes: 'No single clear US price. The IAP list has many overlapping SKUs,
+      likely old and new tiers. Safest wording: ''SnowPro, from $7.99 on the website;
+      App Store yearly options $24.49 to $39.99''. The membership page showed a Black
+      Friday 30% off banner on 2026-11-30. www.snow-forecast.com/snowpro returned
+      404. Free alert limit is not stated; the ''unlimited'' (App Store) vs ''up to
+      50'' (membership page, email alerts) wording conflicts.'
+  ski-tracks:
+    best_for: GPS run stats
+    price_short: Free download; premium $49.99/yr
+    name: Ski Tracks
+    url: https://www.skitracks.com
+    best_at: GPS run tracking. It records speed, distance, altitude and vertical for
+      each run, works offline, and syncs with Apple Watch.
+    free_tier: The app is free to download. The free feature set is not stated on
+      the site or App Store text.
+    paid_plan: 'Premium subscription, weekly or yearly. US App Store IAPs: Weekly
+      premium $4.99, Yearly premium $49.99. Premium features are not listed.'
+    alerts: None mentioned on skitracks.com or the App Store text.
+    coverage:
+    app_store:
+      id: 365724094
+      url: https://apps.apple.com/us/app/ski-tracks/id365724094
+      name: Ski Tracks
+      rating: 4.78
+      ratings_count: 8883
+      price: Free
+      seller: Fitness & Sports apps SRL
+      in_app_purchases: Weekly premium $4.99; Yearly premium $49.99
+      checked_on: '2026-11-30'
+    sources:
+    - https://www.skitracks.com/
+    - https://itunes.apple.com/lookup?id=365724094&country=us
+    - https://apps.apple.com/us/app/ski-tracks/id365724094
+    research_notes: A separate 'Ski Tracks Lite & GPS Maps' app exists (id 368024976,
+      4.62 from 797 ratings, same seller). The skitracks.com App Store link points
+      to the Lite app. No resort count stated anywhere fetched.

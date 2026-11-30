@@ -1,0 +1,68 @@
+<% a, sw = @app, @snowway %>
+<% other = a.name.sub(/ \(.*\)\z/, "") %>
+<% checked = SkiApp.checked_on %>
+<% n = Resort.count %>
+<% verdicts = {
+     "opensnow" => "Pick SnowWay if you want free powder rankings and storm alerts with no account. Pick OpenSnow if you want its forecasters' daily write-ups and 10 to 15 day forecasts, and you're fine paying $49.99 to $99.99 a year after the free trial.",
+     "onthesnow" => "Pick SnowWay to see which resorts are about to get the most snow in the next 7 days, ranked, with alerts for big storms. Pick OnTheSnow for today's snow reports, webcams and skier reports from 2,000+ ski areas. Both are free."
+   } %>
+<% answer = "SnowWay vs #{other}: #{verdicts[a.slug]}" %>
+<% rows = [
+     [ "Best at", sw.best_at, a.best_at ],
+     [ "Price", sw.price_short, a.paid_plan ? "#{a.price_short}. #{a.paid_plan}" : a.price_short ],
+     [ "What's free", sw.free_tier, a.free_tier ],
+     [ "Snow alerts", sw.alerts, a.alerts ],
+     [ "Coverage", sw.coverage, a.coverage ],
+     [ "App Store rating", sw.rating_text || "New (released #{checked.strftime("%B %Y")})", a.rating_text ]
+   ] %>
+<% faqs = [
+     { question: "Is SnowWay better than #{other}?", answer: verdicts[a.slug] },
+     { question: "What is the difference between SnowWay and #{other}?", answer: "SnowWay ranks #{n} ski resorts by the next 7 days of forecast snow and sends free alerts for big storms. #{other} is best at #{a.best_for.downcase_first}. #{a.slug == "opensnow" ? "OpenSnow's full forecasts need a paid plan after the free trial; SnowWay has no paid tier." : "Both are free."}" },
+     { question: "Is #{other} free?", answer: a.slug == "opensnow" ? "Partly. New accounts get a free trial of every feature, then OpenSnow stays free for your current location and a few features like snow report alerts and webcams. Base costs $49.99 a year ($89.99 for 4 people) and Premium $99.99 a year ($179.99 for 4), as listed #{checked.strftime("%B %-d, %Y")}." : "Yes. The OnTheSnow app is free, with no in-app purchases listed on the US App Store as of #{checked.strftime("%B %-d, %Y")}." },
+     { question: "Is SnowWay free?", answer: "Yes. Every forecast, ranking and powder alert is free, with no account and no paid tier, on snowway.app and in the iPhone app." }
+   ] %>
+<% content_for(:title, fit_title("SnowWay vs #{other}: Which Ski App Is Better for You? | SnowWay", "SnowWay vs #{other}: Ski App Comparison | SnowWay")) %>
+<% content_for(:description, answer.truncate(158)) %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "Article", "headline" => "SnowWay vs #{other}", "url" => absolute_url(a.compare_path), "author" => author_schema,
+          "publisher" => { "@id" => "https://snowway.app/#organization" }, "dateModified" => checked.iso8601, "citation" => a.sources,
+          "about" => [ { "@type" => "MobileApplication", "name" => "SnowWay", "url" => "https://snowway.app" }, { "@type" => "MobileApplication", "name" => other, "url" => a.url } ],
+          "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
+        breadcrumb_schema([ [ "Best ski apps", best_ski_apps_path ], [ "SnowWay vs #{other}", nil ] ]),
+        faq_schema(faqs) ] }) %>
+<% end %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Best ski apps", best_ski_apps_path ], [ "SnowWay vs #{other}", nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">SnowWay vs <%= other %>: which ski app is better for you?</h1>
+    <%= render "shared/byline", date: checked %>
+    <section class="tldr mb-4 bg-slate-800/40 border border-slate-700 rounded-xl p-5"><p class="text-slate-200 leading-relaxed"><%= verdicts[a.slug] %></p></section>
+    <p class="text-sm text-slate-400 mb-8">SnowWay is our app. Everything about <%= other %> comes from its own website and App Store listing, checked <%= checked.strftime("%B %-d, %Y") %>. US prices as listed.</p>
+
+    <h2 class="text-xl font-bold mb-3">Side by side</h2>
+    <div class="overflow-x-auto mb-8 -mx-4 sm:mx-0">
+      <table class="min-w-[560px] w-full text-sm border-collapse">
+        <thead><tr class="text-left text-slate-400 border-b border-slate-700"><th class="py-2 px-3 w-32">Feature</th><th class="py-2 px-3 text-cyan-300">SnowWay</th><th class="py-2 px-3"><%= other %></th></tr></thead>
+        <tbody>
+          <% rows.each do |label, mine, theirs| %>
+            <tr class="border-b border-slate-800 align-top"><th scope="row" class="py-3 px-3 text-left text-slate-400 font-semibold"><%= label %></th><td class="py-3 px-3 text-slate-200"><%= mine || "Not stated" %></td><td class="py-3 px-3 text-slate-300"><%= theirs || "Not stated" %></td></tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="mb-8 bg-cyan-500/10 border border-cyan-500/40 rounded-xl p-5">
+      <h2 class="text-xl font-bold mb-2">Try SnowWay free</h2>
+      <p class="text-slate-300 mb-4">See which of <%= n %> resorts are getting the most snow this week, and get an alert before the next big storm. No account.</p>
+      <p class="flex flex-wrap gap-3"><%= link_to "Get the app", get_app_path, class: "inline-block bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-5 py-3" %><%= link_to "Where it's snowing now", where_is_it_snowing_path, class: "inline-block border border-slate-600 hover:border-cyan-400 rounded-lg px-5 py-3 font-semibold" %></p>
+    </section>
+
+    <%= render "shared/faq", faqs: faqs, heading: "SnowWay vs #{other}: questions" %>
+
+    <p class="text-sm mb-6"><%= link_to "All the best ski apps compared", best_ski_apps_path, class: "text-cyan-300 underline underline-offset-2" %><% SkiApp.comparable.reject { |x| x.slug == a.slug }.each do |x| %> · <%= link_to "SnowWay vs #{x.name.sub(/ \(.*\)\z/, "")}", x.compare_path, class: "text-cyan-300 underline underline-offset-2" %><% end %></p>
+    <h2 class="text-lg font-bold mb-2">Sources</h2>
+    <ul class="text-xs text-slate-400 space-y-1 mb-8 break-words"><% a.sources.each do |s| %><li><%= link_to s.sub(%r{\Ahttps?://(www\.)?}, ""), s, target: "_blank", rel: "nofollow noopener", class: "underline underline-offset-2 hover:text-cyan-300" %></li><% end %></ul>
+  </main>
+</div>

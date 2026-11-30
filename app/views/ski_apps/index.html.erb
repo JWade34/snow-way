@@ -1,0 +1,84 @@
+<% sw = @snowway %>
+<% get = ->(slug) { @apps.find { |a| a.slug == slug } } %>
+<% os, ots, sl, sf = get.("opensnow"), get.("onthesnow"), get.("slopes"), get.("snow-forecast") %>
+<% checked = SkiApp.checked_on %>
+<% season = "#{checked.month >= 7 ? checked.year : checked.year - 1}-#{((checked.month >= 7 ? checked.year : checked.year - 1) + 1).to_s.last(2)}" %>
+<% answer = "The best ski app depends on what you want it to do. For free powder rankings and storm alerts, SnowWay ranks #{Resort.count} ski resorts by the next 7 days of snow, with no paywall. For daily forecaster write-ups, OpenSnow (free trial, then $49.99 a year). For snow reports from 2,000+ ski areas, OnTheSnow (free). For tracking your runs, Slopes (free, Plus $34.99 a year)." %>
+<% faqs = [
+     { question: "What is the best ski app?", answer: answer },
+     { question: "What is the best free snow forecast app?", answer: "SnowWay is free with no paid tier: it ranks #{Resort.count} ski resorts by the next 7 days of forecast snow and sends powder alerts. OnTheSnow is also free, with snow reports and powder alerts for 2,000+ ski areas. Snow-Forecast's free tier has 6-day forecasts for 3,300+ mountains; OpenSnow is free for your current location, and its full forecasts need a paid plan after a free trial." },
+     { question: "Is OpenSnow free?", answer: "Partly. OpenSnow gives new accounts a free trial of every feature, then stays free for your current location and a short list of features like snow report alerts and webcams. Full forecasts need Base ($49.99 a year, or $89.99 for 4 people) or Premium ($99.99 a year, or $179.99 for 4 people), as listed on opensnow.com on #{checked.strftime("%B %-d, %Y")}." },
+     { question: "Is there a free alternative to OpenSnow?", answer: "Yes. SnowWay is free with no account: it ranks #{Resort.count} resorts by forecast snow and sends powder alerts. OnTheSnow is free with snow reports and custom powder alerts. Neither has OpenSnow's daily forecaster write-ups, which is what OpenSnow's paid plans are best at." },
+     { question: "Which ski app has powder alerts?", answer: "SnowWay (free, big storms only), OnTheSnow (free, you set the amount), Snow-Forecast (free alerts, more resorts on SnowPro) and OpenSnow (snow report alerts free, custom forecast alerts on Premium) all send snow alerts. Slopes and Ski Tracks are run trackers and don't list snow alerts." },
+     { question: "What app do skiers use to track runs?", answer: "Slopes has the most App Store ratings of the apps on this page (#{sl&.ratings_count.to_i.to_fs(:delimited)} as of #{checked.strftime("%B %-d")}), with free tracking and paid Plus ($34.99 a year) and Explore ($79.99 a year) plans. Ski Tracks is another GPS tracker, with a $49.99 yearly premium plan." }
+   ] %>
+<% content_for(:title, fit_title("Best Ski Apps #{season}: Snow Forecasts, Reports, Tracking | SnowWay", "Best Ski Apps #{season}: Snow Forecasts and Run Tracking | SnowWay")) %>
+<% content_for(:description, answer.truncate(158)) %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "Article", "headline" => "Best ski apps for #{season}", "url" => absolute_url(best_ski_apps_path), "author" => author_schema,
+          "publisher" => { "@id" => "https://snowway.app/#organization" }, "dateModified" => checked.iso8601,
+          "citation" => @apps.flat_map(&:sources).uniq.first(30),
+          "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
+        breadcrumb_schema([ [ "Best ski apps", nil ] ]),
+        { "@type" => "ItemList", "name" => "Best ski apps", "itemListElement" => @apps.each_with_index.map { |a, i| { "@type" => "ListItem", "position" => i + 1,
+          "item" => { "@type" => "MobileApplication", "name" => a.name, "url" => a.url, "operatingSystem" => "iOS", "applicationCategory" => a.slug.in?(%w[slopes ski-tracks]) ? "SportsApplication" : "WeatherApplication",
+                      "description" => a.best_at, "installUrl" => a.store_url }.compact } } },
+        faq_schema(faqs) ] }) %>
+<% end %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Best ski apps", nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Best ski apps for <%= season %>: snow forecasts, reports and run tracking</h1>
+    <%= render "shared/byline", date: checked %>
+    <section class="tldr mb-4 bg-slate-800/40 border border-slate-700 rounded-xl p-5"><p class="text-slate-200 leading-relaxed"><%= answer %></p></section>
+    <p class="text-sm text-slate-400 mb-8">SnowWay is our app, so read our pick with that in mind. Everything about the other apps comes from their own websites and App Store listings, checked <%= checked.strftime("%B %-d, %Y") %>. Prices are US prices as listed and change often.</p>
+
+    <h2 class="text-xl font-bold mb-3">The best ski apps at a glance</h2>
+    <div class="overflow-x-auto mb-10 -mx-4 sm:mx-0">
+      <table class="min-w-[640px] w-full text-sm border-collapse">
+        <thead><tr class="text-left text-slate-400 border-b border-slate-700"><th class="py-2 px-3">App</th><th class="py-2 px-3">Best for</th><th class="py-2 px-3">Price</th><th class="py-2 px-3">App Store rating</th></tr></thead>
+        <tbody>
+          <% @apps.each do |a| %>
+            <tr class="border-b border-slate-800 <%= "bg-cyan-500/5" if a.snowway? %>">
+              <th scope="row" class="py-3 px-3 text-left font-semibold text-white"><a href="#<%= a.slug %>" class="hover:text-cyan-300"><%= a.snowway? ? "SnowWay" : a.name.sub(/ \(.*\)\z/, "") %></a></th>
+              <td class="py-3 px-3 text-slate-300"><%= a.best_for %></td>
+              <td class="py-3 px-3 text-slate-300"><%= a.price_short %></td>
+              <td class="py-3 px-3 text-slate-300 whitespace-nowrap"><%= a.rating_text ? "#{format("%.1f", a.rating)} (#{number_with_delimiter(a.ratings_count)})" : "New" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <% @apps.each_with_index do |a, i| %>
+      <section id="<%= a.slug %>" class="scroll-mt-20 mb-8 bg-slate-800/40 border <%= a.snowway? ? "border-cyan-500/50" : "border-slate-700" %> rounded-xl p-5">
+        <h2 class="text-xl font-bold mb-1"><%= i + 1 %>. <%= a.name %></h2>
+        <p class="text-cyan-300 text-sm font-semibold mb-3">Best for: <%= a.best_for.downcase_first %></p>
+        <p class="text-slate-300 mb-3"><%= a.best_at %></p>
+        <dl class="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm mb-4">
+          <div><dt class="text-slate-400">Free</dt><dd class="text-slate-200"><%= a.free_tier || "Not stated" %></dd></div>
+          <div><dt class="text-slate-400">Paid plan</dt><dd class="text-slate-200"><%= a.paid_plan || "None" %></dd></div>
+          <div><dt class="text-slate-400">Snow alerts</dt><dd class="text-slate-200"><%= a.alerts || "Not stated" %></dd></div>
+          <div><dt class="text-slate-400">Coverage</dt><dd class="text-slate-200"><%= a.coverage || "Not stated" %></dd></div>
+        </dl>
+        <p class="text-sm flex flex-wrap gap-x-4 gap-y-2">
+          <% if a.snowway? %>
+            <%= link_to "Get SnowWay", get_app_path, class: "inline-block bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-2" %>
+          <% else %>
+            <% if a.store_url %><%= link_to "App Store listing ↗", a.store_url, target: "_blank", rel: "nofollow noopener", class: "text-cyan-300 underline underline-offset-2" %><% end %>
+            <%= link_to "#{a.name.sub(/ \(.*\)\z/, "")} website ↗", a.url, target: "_blank", rel: "nofollow noopener", class: "text-cyan-300 underline underline-offset-2" %>
+            <% if a.slug.in?(SkiApp::COMPARE) %><%= link_to "SnowWay vs #{a.name.sub(/ \(.*\)\z/, "")}", a.compare_path, class: "text-cyan-300 underline underline-offset-2" %><% end %>
+          <% end %>
+        </p>
+      </section>
+    <% end %>
+
+    <%= render "shared/inline_signup" %>
+    <%= render "shared/faq", faqs: faqs, heading: "Ski app questions" %>
+
+    <h2 class="text-lg font-bold mb-2">Sources</h2>
+    <ul class="text-xs text-slate-400 space-y-1 mb-8 break-words"><% @apps.reject(&:snowway?).flat_map(&:sources).uniq.each do |s| %><li><%= link_to s.sub(%r{\Ahttps?://(www\.)?}, ""), s, target: "_blank", rel: "nofollow noopener", class: "underline underline-offset-2 hover:text-cyan-300" %></li><% end %></ul>
+  </main>
+</div>
