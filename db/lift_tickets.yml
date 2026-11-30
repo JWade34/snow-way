@@ -6,7 +6,7 @@
 # - Official resort pages carry no publish date; their "date" is the date we read them (2026-11-07).
 # - OnTheSnow "date" is the page's own "Last Updated" stamp for the daily ticket table.
 # - No Vail Resorts-owned site was fetched; Vail-owned resorts use news coverage only.
-checked_on: 2026-11-29
+checked_on: 2026-11-30
 resorts:
   vail:
     season: 2026-27
@@ -19,6 +19,9 @@ resorts:
     advance_cheaper: true
     kids_note:
     sources:
+    - url: https://www.denvergazette.com/2026/11/11/lift-ticket-hits-392-at-colorado-resort-above-300-at-six-others/
+      publisher: Denver Gazette
+      date: '2026-11-11'
     - url: https://www.stormskiing.com/p/as-steamboat-vail-lift-tickets-hit
       publisher: The Storm Skiing Journal
       date: '2026-08-27'
@@ -46,6 +49,9 @@ resorts:
     advance_cheaper: true
     kids_note:
     sources:
+    - url: https://www.denvergazette.com/2026/11/11/lift-ticket-hits-392-at-colorado-resort-above-300-at-six-others/
+      publisher: Denver Gazette
+      date: '2026-11-11'
     - url: https://townlift.com/2026/09/park-city-deer-valley-among-the-countrys-priciest-ski-days-as-2026-27-tickets-climb-again/
       publisher: TownLift
       date: '2026-09-04'
@@ -91,6 +97,9 @@ resorts:
     advance_cheaper: true
     kids_note:
     sources:
+    - url: https://www.denvergazette.com/2026/11/11/lift-ticket-hits-392-at-colorado-resort-above-300-at-six-others/
+      publisher: Denver Gazette
+      date: '2026-11-11'
     - url: https://townlift.com/2026/09/park-city-deer-valley-among-the-countrys-priciest-ski-days-as-2026-27-tickets-climb-again/
       publisher: TownLift
       date: '2026-09-04'
@@ -105,23 +114,21 @@ resorts:
     research_notes: breckenridge.com redirects to the waitingroom.snow.com queue.
       news.vailresorts.com has no day-ticket prices. Web search budget was used up.
   keystone:
-    season: 2025-26
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
     window_low:
-    window_high: 292
-    note: 2025-26 single-day peak rate was $292. No 2026-27 figure found in news coverage.
+    window_high: 280
+    note: Highest-priced 2026-27 ticket (peak date, no discounts) is $280, per Denver
+      Gazette. Dynamic pricing. No regular price reported.
     advance_cheaper: true
     kids_note:
     sources:
-    - url: https://snowbrains.com/vail-resorts-peak-lift-ticket-prices-hit-record-356-with-six-mountains-now-overs-300/
-      publisher: SnowBrains
-      date: '2025-08-26'
-    - url: https://www.stormskiing.com/p/vail-resorts-cuts-lift-ticket-prices
-      publisher: The Storm Skiing Journal
-      date: '2025-12-09'
-    adult_day_regular:
-    adult_day_regular_kind:
-    research_notes: keystoneresort.com redirects to the waitingroom.snow.com queue.
-      news.vailresorts.com has no day-ticket prices. Web search budget was used up.
+    - url: https://www.denvergazette.com/2026/11/11/lift-ticket-hits-392-at-colorado-resort-above-300-at-six-others/
+      publisher: Denver Gazette
+      date: '2026-11-11'
+    research_notes: 'Vail site waiting room; news only. New: first 2026-27 figure
+      for Keystone (db had only 2025-26 peak $292).'
   heavenly:
     season: 2026-27
     adult_day_regular:
@@ -142,24 +149,21 @@ resorts:
       The $255 card does not say which date it applies to. window_low is just one
       date's price.
   crested-butte:
-    season: 2025-26
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
     window_low:
-    window_high: 239
-    note: 2025-26 single-day peak rate was $239. No 2026-27 figure found in news coverage.
+    window_high: 252
+    note: Highest-priced 2026-27 ticket (peak date, no discounts) is $252, per Denver
+      Gazette. Dynamic pricing. No regular price reported.
     advance_cheaper: true
     kids_note:
     sources:
-    - url: https://snowbrains.com/vail-resorts-peak-lift-ticket-prices-hit-record-356-with-six-mountains-now-overs-300/
-      publisher: SnowBrains
-      date: '2025-08-26'
-    - url: https://www.stormskiing.com/p/vail-resorts-cuts-lift-ticket-prices
-      publisher: The Storm Skiing Journal
-      date: '2025-12-09'
-    adult_day_regular:
-    adult_day_regular_kind:
-    research_notes: skicb.com (Vail Resorts) redirects to the waitingroom.snow.com
-      queue. news.vailresorts.com has only an opening release (Nov 25, 2026), no prices.
-      Web search budget was used up.
+    - url: https://www.denvergazette.com/2026/11/11/lift-ticket-hits-392-at-colorado-resort-above-300-at-six-others/
+      publisher: Denver Gazette
+      date: '2026-11-11'
+    research_notes: 'Vail site waiting room; news only. New: first 2026-27 figure
+      for Crested Butte (db had only 2025-26 peak $239).'
   stowe:
     season: 2025-26
     window_low:
@@ -315,7 +319,7 @@ resorts:
       403 (blocked). Page refers to winter 2026/27 preparation.
   alta:
     season: 2026-27
-    adult_day_regular: 203
+    adult_day_regular: 224
     adult_day_regular_kind: window
     window_low: 193
     window_high: 224
@@ -433,11 +437,16 @@ resorts:
     adult_day_regular_kind: window
   mt-bachelor:
     season: 2026-27
+    adult_day_regular: 194
+    adult_day_regular_kind: window
     window_low: 164
     window_high: 224
-    note: 'Official tentative 2026-27 full-day adult window rates: $164 (Tier 1) to
-      $224 (Tier 4, holiday). Day-of online tickets are $25 less than window; advance
-      online single-day tickets as low as $99.'
+    note: 'Official 2026-27 adult full-day (9am-4pm) window rates, tentatively in
+      effect Dec 4, 2026 to Apr 18, 2027: Tier 1 $164 (early season and most Mon-Thu
+      regular-season dates), Tier 2 $174 (most Fridays), Tier 3 $194 (most Saturdays
+      and Sundays), Tier 4 holiday $224 (Dec 26-31, 2026; Jan 17-18 and Feb 14-15,
+      2027). Single-day tickets bought online on the day of your visit are $25 less
+      than window rates.'
     advance_cheaper: true
     kids_note: Youth (6-12) full day $104 to $137 window. Ages 5 and under free. Kids
       6-12 ski free with an advance online Kids Ski Free 3-of-5, 4-of-6 or 5-of-8
@@ -445,7 +454,9 @@ resorts:
     sources:
     - url: https://www.mtbachelor.com/tickets-passes/lift-tickets
       publisher: Mt. Bachelor (official)
-      date: '2026-11-07'
+      date: '2026-11-30'
+    research_notes: Page says 'most' Saturdays and Sundays are Tier 3; no day-by-day
+      calendar. Rates 'subject to change at any time'.
   aspen-snowmass:
     season: 2026-27
     window_low:
@@ -821,7 +832,7 @@ resorts:
     research_notes: Same ticket as bear-mountain. Window rates not published.
   sugar-bowl:
     season: 2026-27
-    adult_day_regular: 189
+    adult_day_regular: 249
     adult_day_regular_kind: window
     window_low: 89
     window_high: 249
@@ -1057,7 +1068,7 @@ resorts:
       peak) is military only, not used.
   powderhorn:
     season: 2026-27
-    adult_day_regular: 109
+    adult_day_regular: 119
     adult_day_regular_kind: window
     window_low: 89
     window_high: 129
@@ -1154,7 +1165,7 @@ resorts:
       weekend $119/$99). Page calls these retail prices; kind set to window.
   jay-peak:
     season: 2026-27
-    adult_day_regular: 125
+    adult_day_regular: 145
     adult_day_regular_kind: window
     window_low: 69
     window_high: 149

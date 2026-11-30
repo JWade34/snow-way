@@ -336,20 +336,21 @@ resorts:
       a New Year's Eve 'Light Up The Night' event 5pm to 8pm Dec 31, not described
       as night skiing. Likely daytime only but schedule not fully posted.
   camelback:
-    night_skiing:
+    night_skiing: true
     nights:
-    hours:
+    hours: 3pm to close
     terrain:
-    ticket_note:
-    season_note: Club Camelback 21+ nights on December 26, January 16 and February
-      13, with a lift running until 1am
-    source: https://www.camelbackresort.com/
-    checked_on: '2026-11-29'
-    research_notes: 'Homepage: Club Camelback event, ''the lift is spinning for after-dark
-      turns until 1 AM''. Lift tickets page mentions ''Twilight sessions'' but hours
-      say Coming Soon. Season pass page: Value Pass weekend twilight 3pm to close.
-      No regular night schedule or night price found. Only 21+ club nights, no regular
-      night skiing posted.'
+    ticket_note: Twilight lift ticket $39 (3pm to close); Club Camelback Jan 16, 2027,
+      $20 general admission, free with a Jan 16 lift ticket or season pass
+    season_note: Club Camelback on Jan 16, 2027 runs 9pm to 1am with Black Bear 6
+      and select lit trails open.
+    source: https://www.camelbackresort.com/events/tannersville/club-camelback-11590406
+    checked_on: '2026-11-30'
+    research_notes: 'Event page dated January 16 to 17, 2027: ''The mountain stays
+      open until 1:00 AM'', Midnight Laps with Black Bear 6 spinning. Twilight page
+      (https://www.camelbackresort.com/night-skiing-twilight) shows ''3:00 PM to Close
+      $39.00 Per Twilight Lift Ticket'' next to 26-27 season passes, but no dates
+      or closing time. Homepage also lists Club Camelback Dec 26 and Feb 13.'
   canaan-valley:
     night_skiing: false
     nights:
@@ -413,16 +414,19 @@ resorts:
       page: ''Limited beginner terrain'', advance discounts do not apply. Page does
       not say the trails are lit.'
   crystal-mountain:
-    night_skiing:
-    nights:
+    night_skiing: true
+    nights: Select nights
     hours:
-    terrain:
-    ticket_note:
+    terrain: Gold Hills, Discovery and Quicksilver
+    ticket_note: 26/27 Afternoon Pass $379 (1pm to close, night skiing included, operations-dependent)
     season_note:
-    source: https://www.crystalmountainresort.com/
-    checked_on: '2026-11-29'
-    research_notes: Site returned empty pages to the fetcher (bot protection). Not
-      bypassed. Web search budget was used up.
+    source: https://www.ikonpass.com/en/local-passes/crystal-mountain/afternoon-pass
+    checked_on: '2026-11-30'
+    research_notes: 'crystalmountainresort.com returns empty pages to the fetcher
+      (not bypassed). Ikon 26/27 Crystal Afternoon Pass page: ''Valid daily access
+      from 1:00 p.m. until close (night skiing included)'' and night skiing on Gold
+      Hills, Discovery and Quicksilver on select nights. 2026-27 night dates and hours
+      not found. 2025-26 ran Thu to Sun Dec 26 to Mar 15 until 8pm.'
   crystal-mountain-michigan:
     night_skiing: true
     nights: Days when lifts run 9am to 9pm, mid-December to mid-March
@@ -962,18 +966,19 @@ resorts:
       Fri to Sun until Dec 18, then daily except Christmas; closed Tuesdays from March.
       No night skiing mention.'
   mount-bohemia:
-    night_skiing:
+    night_skiing: true
     nights: Thursday
-    hours: Until 8pm
+    hours: 3pm to 8pm
     terrain:
-    ticket_note: Lume night tickets start at 3pm (price not listed)
-    season_note: Thursday night skiing runs from early January to mid-March.
+    ticket_note: Lume night ticket starts at 3pm (price not listed)
+    season_note:
     source: https://www.mtbohemia.com/tickets-passes/
-    checked_on: '2026-11-29'
-    research_notes: 'Page says under the lights until 8pm every Thursday Jan 8 to
-      Mar 12. Those dates are Thursdays in 2026, not 2027, so the text may be last
-      season''s. Lift hours listed: Thu and Fri 10:30am-8pm, Sat 9:30am-8pm. Saturdays
-      are season pass only. Dates on the page fall on 2026 Thursdays (last season).'
+    checked_on: '2026-11-30'
+    research_notes: Page has a '2026-27 Lift Operation Hours' heading listing Thu
+      and Fri 10:30am to 8pm, plus 'Thursday Night Skiing presented by Lume', under
+      the lights until 8pm. The night window text (Jan 8 to Mar 12) matches 2026 Thursdays,
+      so those dates look like last season's and are left out. Hours 3pm to 8pm combine
+      the Lume ticket start (3pm) and the 8pm close.
   mount-seymour:
     night_skiing: true
     nights:
@@ -1157,17 +1162,20 @@ resorts:
       lists hours 9:00 a.m. - 4:00 p.m., no night skiing mentioned. Hours page URL
       404ed.
   nubs-nob:
-    night_skiing:
+    night_skiing: true
     nights:
-    hours: 5:30pm to 9pm
+    hours:
     terrain:
     ticket_note:
-    season_note:
-    source: https://www.nubsnob.com/december-29-update-open-for-night-skiing/
-    checked_on: '2026-11-29'
-    research_notes: 'Evidence is 2025-26 daily updates (Dec 29, 2025: lifts 5:30pm-9pm;
-      other posts: 9am-9pm with a 4:30-5:30 break). Hours page only shows office hours.
-      No 2026-27 night schedule or night price found. Only 2025-26 evidence.'
+    season_note: 2026-27 Bargain Pass is valid all Saturday night sessions and can
+      be used for night-only tickets.
+    source: https://shop.nubsnob.com/seasonpasses
+    checked_on: '2026-11-30'
+    research_notes: '2026-27 season pass page, Bargain Pass ($399.50 early, $470 after
+      10.10.26): ''redeem up to two lift tickets (open to close or night-only) per
+      week'', ''Not valid during Saturday day sessions when night skiing is available'',
+      ''Valid all Saturday night sessions.'' No 2026-27 night dates or hours. 2025-26
+      posts showed nights to 9pm. Lifts not open yet on Nov 30, 2026.'
   ober-mountain:
     night_skiing: true
     nights:
@@ -1673,18 +1681,18 @@ resorts:
       '2026/2027 Winter Lift Tickets and Season Passes on sale now!'. Night Pass exists,
       price not listed.
   sunday-river:
-    night_skiing:
-    nights: Select dates (twilight skiing)
-    hours: 3pm to 6pm
-    terrain:
+    night_skiing: true
+    nights: Daily Dec 19, 2026 to Jan 3, 2027 (twilight); later dates not posted
+    hours: 3pm to 6pm (3pm to 8pm on Dec 31)
+    terrain: South Ridge and North Peak
     ticket_note:
-    season_note:
-    source: https://www.sundayriver.com/hours-of-operation
-    checked_on: '2026-11-29'
-    research_notes: 'Hours page: winter lifts weekdays 9AM-4PM, weekends/holidays
-      8AM-4PM; Twilight skiing 3-6PM on select dates. The dates listed are 2025-26
-      (Dec 20, 2025-Jan 3, 2026, then most weekends to March 14). 2026-27 dates not
-      posted yet. Lit terrain and price not listed. Only 2025-26 twilight dates posted.'
+    season_note: Twilight skiing Dec 19, 2026 to Jan 3, 2027. Extended twilight 3pm
+      to 8pm on New Year's Eve.
+    source: https://www.sundayriver.com/events/christmas-vacation-weeks
+    checked_on: '2026-11-30'
+    research_notes: Christmas Vacation Weeks page lists twilight skiing 3-6PM daily
+      Dec 19, 2026 to Jan 3, 2027 on South Ridge and North Peak, and Extended Twilight
+      3-8PM on Dec 31. Hours page still shows 2025-26 dates. No twilight price listed.
   sunlight-mountain:
     night_skiing:
     nights:

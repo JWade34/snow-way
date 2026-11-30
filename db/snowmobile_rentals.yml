@@ -11,7 +11,7 @@ banff:
   - lake-louise
   - mt-norquay
   - nakiska
-  checked_on: '2026-11-29'
+  checked_on: '2026-11-30'
   why: Snowmobiling isn't permitted in Banff National Park, so Banff tours shuttle
     riders to Panorama, BC.
   season: Snowmobile tours return December 5.
@@ -35,11 +35,28 @@ banff:
       hot drinks and up to $500 minor collision cover.
     min_age_driver: 16
     source: https://tobycreekadventures.com/tour/paradise-basin-snowmobile-tour/
+  - name: Banff Adventures (Kicking Horse tours)
+    url: https://www.banffadventures.com/things-to-do/kicking-horse-snowmobile
+    kind: guided tour
+    price_note: Tours leave from Kicking Horse Mountain Resort in Golden. Half day
+      (3 hours, 600cc) CAD $285 driver, $135 passenger, $90 child. Full day (5 hours,
+      600cc) CAD $335 driver, $165 passenger, $109 child. 900cc and backcountry tours
+      cost more. Shuttle from Banff for full day and backcountry tours only, minimum
+      4 people.
+    price_from_usd:
+    price_from_cad: 285
+    per: tour
+    includes: Snowmobile, helmet and guide. Full day adds lunch; half day adds a snack.
+    min_age_driver: 16
+    source: https://www.banffadventures.com/things-to-do/kicking-horse-snowmobile
   tour_query: snowmobile tour from Banff
   sources:
   - https://tobycreekadventures.com/banff-canmore-snowmobile-tours/
   - https://tobycreekadventures.com/tour/paradise-basin-snowmobile-tour/
   - https://www.banffadventures.com/things-to-do/panorama-snowmobile-tours/
+  - https://www.banffadventures.com/things-to-do/kicking-horse-snowmobile
+  - https://kickinghorseresort.com/purchase/snowmobiling/
+  - https://www.banfflakelouise.com/experiences/snomobiling-golden
   research_notes:
   - Only one operator found that serves Banff directly. Banff Adventures Unlimited
     resells the same Toby Creek tours, so it is not listed separately. The no-snowmobiling-in-the-park
@@ -1667,7 +1684,7 @@ paradise:
   longitude: -85.038
   coords_source: https://en.wikipedia.org/wiki/Paradise,_Michigan
   resorts: []
-  checked_on: '2026-11-29'
+  checked_on: '2026-11-30'
   why: About 200 miles of marked, groomed trails in the immediate area, with trails
     north toward Whitefish Point and on to Newberry, St. Ignace and Grand Marais.
   season: December 1 to March 31 (Michigan trail season)
@@ -1692,6 +1709,20 @@ paradise:
     includes:
     min_age_driver: 21
     source: https://www.renzepowersports.com/Rentals/Snow-Rentals
+  - name: Curtis Adventures (Fish and Hunt Shop)
+    url: https://www.curtisadventures.com/snowmobile-rentals
+    kind: rental
+    price_note: Polaris and Ski-Doo sleds, plus 6% tax. Grand Touring 600 ACE (2-person)
+      $319 per day or $169 for 3 hours. Grand Touring 900 ACE (2-person) or Ski-Doo
+      MXZ Renegade Sport 600 (single) $369 per day or $189 for 3 hours. 3-hour rentals
+      are walk-in only. 10% off 3+ days, 20% off 7+ days. Pickup in Curtis, Hulbert
+      (Sno-Shu Inn) or the North Store on County Road 407 north of Newberry.
+    price_from_usd: 319
+    per: day
+    includes: Full tank of gas (and oil for 2-strokes); return full or pay up to $75.
+      Helmets rent extra. $100 deposit per sled and a $1,500 damage hold on a card.
+    min_age_driver: 21
+    source: https://www.curtisadventures.com/snowmobile-rentals
   tour_query: snowmobile rental Paradise Michigan
   sources:
   - https://explorem123.com/snowmobiling/
@@ -1699,6 +1730,8 @@ paradise:
   - https://www.renzepowersports.com/Rentals/Snow-Rentals
   - https://legislature.mi.gov/documents/mcl/pdf/MCL-324-82120.pdf
   - https://content.govdelivery.com/accounts/MIDNR/bulletins/4164e6f
+  - https://www.curtisadventures.com/
+  - https://www.curtisadventures.com/snowmobile-rentals
   research_notes:
   - Thin. The M-123 byway site (explorem123.com) lists A-1 Paradise Snowmobile Rental
     (906-492-3921, uprental.com returns 404) and Paradise Recreational Sports (906-492-3640,
@@ -2572,3 +2605,75 @@ winter-park:
     $205 rental price says per person. High Country Tours (mysnowmobiletour.com),
     listed by Visit Grand County, runs from Heeney and near Copper Mountain, so it
     was left out. Peek booking widget did not render. Web search budget ran out mid-task.
+greenville:
+  name: Greenville
+  state: Maine
+  latitude: 45.45944
+  longitude: -69.59056
+  coords_source: https://en.wikipedia.org/wiki/Greenville,_Maine
+  resorts:
+  - sugarloaf
+  checked_on: '2026-11-30'
+  why: Rentals and guided rides at the south end of Moosehead Lake, with tours on
+    the Kineo loop and to the B-52 crash site.
+  season: Guided tours run December 20 to April 15 (Northwoods Outfitters).
+  license_rule: Under Maine law, children under 10 must be with an adult, riders under
+    14 may not cross public roads, and riders under 18 must wear a helmet on state-funded
+    trails. Local shops require renters to be 21 with a valid driver's license. Northwoods
+    Outfitters drivers carrying a passenger must be 23.
+  license_source: https://legislature.maine.gov/statutes/12/title12sec13106-A.html
+  trail_pass: Every snowmobile ridden in Maine must be registered, residents and nonresidents
+    alike. Nonresident registration costs $74 for 3 days, $99 for 10 days or $119
+    for the season (rates until July 1, 2027). Riding unregistered can bring a $200
+    to $500 fine.
+  trail_pass_source: https://legislature.maine.gov/statutes/12/title12sec13104.html
+  operators:
+  - name: Northwoods Outfitters
+    url: https://maineoutfitter.com/rental/snowmobiles/
+    kind: both
+    price_note: 2026-27 Ski-Doo rates. Renegade Sport 600 ACE $329 full day, $249
+      half day. Grand Touring Sport 600 ACE (room for two) $349 full day, $269 half
+      day. Renegade Adrenaline 900 $379 full day, $289 half day. Mandatory damage
+      waiver $25 per day. Guide $275 half day or $375 full day per group.
+    price_from_usd: 329
+    per: day
+    includes: Helmet with heat shield, heated grips, unlimited miles, trail map, instruction
+      and a full tank (gas extra). $1,500 deposit per sled.
+    min_age_driver: 21
+    source: https://maineoutfitter.com/rental/snowmobiles/
+  - name: The Birches Resort (Rockwood)
+    url: https://www.birches.com/winter/rentals/rental-equipment/
+    kind: rental
+    price_note: 'Ski-Doo rentals by the full day: $325 for resort guests, $339 for
+      non-guests. Full fee due when booking. On the shore of Moosehead Lake in Rockwood.'
+    price_from_usd: 339
+    per: day
+    includes: Damage deposit required on all motorized rentals.
+    min_age_driver: 21
+    source: https://www.birches.com/winter/rentals/rental-equipment/
+  - name: Moosehead Sled Repair & Rental (Rockwood)
+    url: https://mooseheadsled.com/
+    kind: rental
+    price_note: Ski-Doo 600 Renegade Ace Sport and 600 Ace GT Sport sleds; trail rates
+      are not posted (book online or call). Ice fishing sled $100 per day with a 25-mile
+      limit. 10% off weekly midweek rentals and 10% off when booked by January 1.
+    price_from_usd:
+    per: day
+    includes: Electric shield helmet free with each rental. Bibs, jackets, boots and
+      gloves for rent.
+    min_age_driver:
+    source: https://mooseheadsled.com/snowmobile-rental-specials/
+  tour_query: snowmobile tour Moosehead Lake Maine
+  sources:
+  - https://maineoutfitter.com/
+  - https://maineoutfitter.com/rental/snowmobiles/
+  - https://maineoutfitter.com/adventure/snowmobile-tours/
+  - https://visitmaine.com/organization/maine-ice-fishing-tours-and-snowmobile-rentals-at-moosehead-lake/6498/
+  - https://www.birches.com/
+  - https://www.birches.com/winter/rentals/rental-equipment/
+  - https://mooseheadsled.com/
+  - https://mooseheadsled.com/snowmobile-rental-specials/
+  - https://legislature.maine.gov/statutes/12/title12sec13104.html
+  - https://legislature.maine.gov/statutes/12/title12sec13106-A.html
+  - https://en.wikipedia.org/wiki/Greenville,_Maine
+  research_notes: []
