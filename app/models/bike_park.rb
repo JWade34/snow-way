@@ -145,7 +145,7 @@ class BikePark
 
   # Compact row for the near-me finder (client side) and the hub table.
   def to_finder
-    { s: slug, n: name, r: place, la: latitude.round(3), lo: longitude.round(3), t: trail_count, p: day_price_text }.compact
+    { s: slug, n: name, r: place, la: latitude.round(3), lo: longitude.round(3), t: ("#{trail_count} trails" if trail_count), p: day_price_text }.compact
   end
 
   private

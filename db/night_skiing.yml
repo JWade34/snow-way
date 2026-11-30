@@ -1,0 +1,1917 @@
+# Night skiing by resort (see app/models/night_skiing.rb). true/false from each resort official hours pages for 2026-27,
+# nil when not confirmed (blocked sites, hours not posted). research_notes is never shown.
+resorts:
+  49-degrees-north:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.ski49n.com/ops-calendar
+    checked_on: '2026-11-29'
+    research_notes: Ops calendar says lifts are currently closed and gives no 2026-27
+      hours. FAQ page has no hours. No night skiing info found on fetched pages.
+  afton-alps:
+    night_skiing: true
+    nights: Nightly
+    hours: Lifts run until 9pm Monday to Saturday, 8pm Sunday
+    terrain:
+    ticket_note:
+    season_note: Opening days Nov. 28 and 29 close at 8pm. Nov. 30 to Dec. 4 open
+      3pm to 8pm.
+    source: https://www.aftonalps.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: 'Vail resort. Hours page: Mon-Fri 10am-9pm, Sat 9:30am-9pm, Sun
+      9:30am-8pm. Night skiing page and tickets redirect to the Vail waiting room,
+      so night ticket price not checked. Homepage links night skiing and College Nights
+      pages.'
+  alta:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.alta.com/about#mountain-hours
+    checked_on: '2026-11-29'
+    research_notes: 'Alta homepage mountain hours: lifts open daily 9:15am to 4:30pm.
+      No night skiing mention. Read from alta.com homepage, which links Mountain Info
+      to /about#mountain-hours.'
+  alyeska:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.alyeskaresort.com/night-skiing/
+    checked_on: '2026-11-29'
+    research_notes: Official site returns 307 with no location (bot challenge, not
+      bypassed). Search index snippets of the official night skiing and lift tickets
+      pages say Thursday, Friday and Saturday until 8pm, 4 to 8 pm tickets, Dec 18,
+      2026 to Mar 20, 2027, $49 Alaska ID night ticket Thu and Fri Jan 7 to Mar 11,
+      2027. Not fetched, so not used. Very likely true; confirm by hand.
+  angel-fire:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note: Night skiing is paused for the 2026-27 season. The resort says it
+      will return in future winters.
+    source: https://www.angelfireresort.com/activities/winter-activities/skiing-and-snowboarding/lift-tickets/
+    checked_on: '2026-11-29'
+    research_notes: 'Lift tickets FAQ: For the 2026-27 winter season, night skiing
+      will be paused. Tied to new Angel Express lift (Unofficial Networks, 2026-09-17).
+      Mountain stats page: lifts 9 AM to 4 PM. Normally a night skiing resort, so
+      worth noting on pages as paused this season.'
+  arizona-snowbowl:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.snowbowl.ski/hours/
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page: Open daily, 9 AM to 4 PM, weather permitting. No
+      night skiing mentioned.'
+  attitash:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.attitash.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page: ''NOT YET OPEN FOR THE 26/27 SEASON'', all lift hours
+      TBA. No night skiing mentioned. Vail site.'
+  bear-creek:
+    night_skiing: true
+    nights:
+    hours: 4pm to close
+    terrain:
+    ticket_note: Evening ticket from $50 adult (19 to 60) weekday, $54 weekend and
+      holiday
+    season_note:
+    source: https://www.bcmountainresort.com/activities/ski-snowboarding/lift-tickets-packages/
+    checked_on: '2026-11-29'
+    research_notes: Evening tickets 2026-27, valid 4PM to close. Youth 6-18 and seniors
+      61-69 from $45 weekday, $49 weekend/holiday. Dynamic pricing; $5 RFID fee. Nights
+      and closing time not listed.
+  bear-mountain:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.bigbearmountainresort.com/hours
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page: Bear Mountain 8:30am or 9am to 4pm. Night Sessions
+      page says sessions are at Snow Summit and Snow Valley only, not Bear Mountain.'
+  beaver-mountain:
+    night_skiing: true
+    nights: Mostly private group events, with a few public nights each season (see
+      events calendar)
+    hours: 5 p.m. to 9 p.m.
+    terrain: Little Beaver Lift and surface lift
+    ticket_note: Night lift pass $15 per person Monday to Thursday, $20 Friday and
+      Saturday. Season passes not valid for night skiing.
+    season_note:
+    source: https://www.skithebeav.com/trip-planning/night-skiing/
+    checked_on: '2026-11-29'
+    research_notes: Night page does not name a season year for the prices, so they
+      may not be confirmed 2026-27. No public night dates listed. Rentals and passes
+      open 4:45 p.m., beginner lessons 6:00 p.m. Tickets page (2026-27) confirms season
+      passes may not be used for night skiing.
+  beech-mountain:
+    night_skiing: true
+    nights: Nightly, Dec. 4 to Mar. 7
+    hours: Until 9pm Monday to Thursday, until 10pm Friday to Sunday
+    terrain:
+    ticket_note: Night ticket (5pm to close) adult $44 weekday, $59 weekend, plus
+      $2 media fee
+    season_note: Early season (to Dec. 3) and late season (from Mar. 8) are day only,
+      9am to 5pm.
+    source: https://www.beechmountainresort.com/winter-slope-tickets/
+    checked_on: '2026-11-29'
+    research_notes: 'Hours from https://www.beechmountainresort.com/hours. Holiday
+      Dec 21-Jan 1 9am-10pm daily. Juniors 5-12 and seniors 65+ night: $35 weekday,
+      $49 weekend. Weekend rates start Friday 5pm.'
+  belleayre:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.belleayre.com/
+    checked_on: '2026-11-29'
+    research_notes: belleayre.com returns 403 (ORDA site, bot block, not bypassed).
+      Web search budget used up.
+  big-sky:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.bigskyresort.com/winter-tickets
+    checked_on: '2026-11-29'
+    research_notes: Homepage and winter tickets page do not list lift hours or mention
+      night skiing. Only Ramcharger 8 Early Access add-on ($45) for an hour before
+      opening. No hours page found (/the-mountain/lift-hours 404). Almost certainly
+      daytime only, but no hours page confirmed it.
+  big-white:
+    night_skiing: true
+    nights: Tuesday to Saturday (nightly December 18 to January 2, except December
+      24 and 31)
+    hours: 3:30pm to 8:00pm
+    terrain: Bullet Express and Plaza Chair, 38 acres, plus TELUS Park on Friday and
+      Saturday
+    ticket_note: Night ticket $30 adult online, $40 at the window (CAD, plus 5% GST)
+    season_note: Night skiing starts December 18, 2026
+    source: https://www.bigwhite.com/events-activities/winter-activities/night-skiing
+    checked_on: '2026-11-29'
+    research_notes: Youth, senior, child $22.50 online, $30 window. $10 card fee at
+      window. Lift tickets page also lists night ticket prices.
+  blue-mountain-ontario:
+    night_skiing: true
+    nights: Nightly
+    hours: 3:30pm to close
+    terrain:
+    ticket_note: Night ticket adult 18-64 from $52 midweek, from $67 Friday and Saturday
+      (CAD, plus fees and HST)
+    season_note:
+    source: https://www.bluemountain.ca/plan-your-trip/day-tickets/winter-lift-tickets
+    checked_on: '2026-11-29'
+    research_notes: Youth 5-17 and senior 65+ night from $48 midweek, $63 Fri-Sat.
+      5x7 pass text says Mon-Fri 9AM-9PM. Lift closing time and lit runs not found;
+      hours page only lists activities. Nightly is inferred from the night ticket
+      having midweek and weekend rates.
+  blue-mountain-pa:
+    night_skiing: true
+    nights:
+    hours: 4pm to close
+    terrain:
+    ticket_note: Night ticket from $41
+    season_note: Anticipated opening day December 4, 2026
+    source: https://www.skibluemt.com/lift-ticket-deals/
+    checked_on: '2026-11-29'
+    research_notes: Night Ticket 2026/27, 'Starting at $41', valid 4pm to close on
+      selected day. No age split, nights or closing time listed. Opening date from
+      homepage.
+  bogus-basin:
+    night_skiing: true
+    nights: Nightly during night operations
+    hours: Open until 9pm, 10pm on Fridays and Saturdays
+    terrain: 200 acres and 19 lit trails on The Coach, Deer Point Express, Morning
+      Star Express and Superior Express, plus base area carpets
+    ticket_note:
+    season_note: Night operations typically run mid-December through the end of March
+    source: https://bogusbasin.org/your-mountain/faq/what-do-i-get-with-a-night-season-pass-at-bogus-basin/
+    checked_on: '2026-11-29'
+    research_notes: Hours from homepage https://bogusbasin.org/ (9am to 9pm, 10pm
+      Fri and Sat). Operating hours page had no night details. 2026-27 pass guide
+      URL returned 404. No night-only ticket price found.
+  bolton-valley:
+    night_skiing: true
+    nights: Tuesday to Saturday
+    hours: 4pm to 10pm
+    terrain:
+    ticket_note: Night Only ticket from $29 midweek non-peak, $39 weekend and peak
+    season_note: 'Peak periods: Dec 26, 2026 to Jan 2, 2027; Jan 16 to 18, 2027; Feb
+      13 to 20, 2027'
+    source: https://www.boltonvalley.com/winter/tickets-passes/lift-tickets/
+    checked_on: '2026-11-29'
+    research_notes: Night page https://www.boltonvalley.com/winter/activities/night-skiing-riding/
+      says typically 5 nights a week, Tue-Sat, night ticket 4 to 10pm. Ticket page
+      lists no age split for Night Only; $5 RFID fee extra. Lit runs not listed.
+  boreal:
+    night_skiing: true
+    nights: Daily
+    hours: Until 8pm (lifts 9am to 8pm)
+    terrain: Castle Peak and Accelerator chairs run to 8pm
+    ticket_note: 26/27 Night Pass $259 (season night pass; no single night ticket
+      price listed)
+    season_note:
+    source: https://www.rideboreal.com/explore/facilities/hours-of-operation-winter/
+    checked_on: '2026-11-29'
+    research_notes: 'Hours table: Castle Peak and Accelerator Mon-Sun 9am-8pm; California
+      Cruiser to 5pm. Homepage: ''Open daily, 9am-8pm'' and ''night riding under the
+      lights''. Night Pass exists in menu; page URL guess 404, no price found. Night
+      Pass price from rideboreal.com/passes-memberships/night-pass/night-pass-details/
+      (fetched by another fork).'
+  boston-mills-brandywine:
+    night_skiing: true
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note: 2026-27 hours not yet published.
+    source: https://www.bmbw.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: Vail resort. Hours page links a Night Ski Lift Tickets page, which
+      redirects to the Vail waiting room. All hours TBD pending opening announcement.
+  boyne-mountain:
+    night_skiing: true
+    nights: Select dates all season
+    hours: 5pm to 9pm
+    terrain: Ramshead Terrain Park open under the lights
+    ticket_note: Night-only ticket 5pm to 9pm (price not listed). Northern Nights
+      Pass $219.
+    season_note: 'Northern Nights Pass blackouts: Dec. 27 to 31, 2026; Jan. 16 to
+      17 and Feb. 13 to 14, 2027.'
+    source: https://www.boynemountain.com/season-passes/northern-nights
+    checked_on: '2026-11-29'
+    research_notes: Pass page says Boyne has more night terrain than anywhere else
+      in the Midwest but does not list lit runs. Lift ticket page shows a Night Only
+      5-9pm option with no price shown. help.boynemountain.com season info page failed
+      with a certificate error, so exact night dates were not confirmed.
+  bretton-woods:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.brettonwoods.com/hours/
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page: Alpine lifts 9 AM to 3:30 PM weekdays and weekends/holidays,
+      opening day Nov. 26. No night skiing. Night tubing only at a Winter Chalet event.'
+  brian-head:
+    night_skiing: true
+    nights: Friday and Saturday, plus nightly during holiday periods (except Dec 24
+      and 25)
+    hours: 4pm to 8pm
+    terrain: Blackfoot Lift and Giant Steps Conveyor
+    ticket_note:
+    season_note: 'Night skiing opens Dec 18, conditions permitting. Holiday nights:
+      Dec 20 to Jan 4, Jan 17 to 19, Feb 14 to 22.'
+    source: https://www.brianhead.com/night-tickets
+    checked_on: '2026-11-29'
+    research_notes: Hours and Dec 18 start from /hours-of-operation (no year shown).
+      Night ticket prices marked Coming Soon. Beginner conveyor-only access $19 at
+      ticket window.
+  bridger-bowl:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://bridgerbowl.com/mountain/stats
+    checked_on: '2026-11-29'
+    research_notes: 'Mountain stats page, Daily Lift Operations: ''9 am-4 pm (Christmas
+      Day 10 am-4 pm)''. No night skiing mention. Homepage lists a Torchlight Parade
+      Dec 30, not night skiing. Projected opening Dec 11.'
+  brighton:
+    night_skiing: true
+    nights: Wednesday to Monday (closed Tuesday)
+    hours: 4pm to 9pm
+    terrain: 200+ lit acres, 32 lit runs; Explorer, Majestic, Crest 6, Milly Express
+      and Snake Creek
+    ticket_note:
+    season_note: Sunday nights are new for 2026-27. Conditions permitting.
+    source: https://www.brightonresort.com/winter-operations/night-riding
+    checked_on: '2026-11-29'
+    research_notes: Ticket page shows a Night (4pm to close) option but no price;
+      only 'From $72' for all ticket types. Homepage says four lifts after dark and
+      30 night trails, night-riding page says 32 lit runs and five lifts; used the
+      night-riding page.
+  brundage:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://brundage.com/hours-of-operation/
+    checked_on: '2026-11-29'
+    research_notes: Hours page lists only Easy Street 9AM to 4PM Sat and Sun; other
+      lifts say Coming Soon. No night skiing mention anywhere fetched. Homepage lists
+      a New Year's Eve 'Light Up The Night' event 5pm to 8pm Dec 31, not described
+      as night skiing. Likely daytime only but schedule not fully posted.
+  camelback:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note: Club Camelback 21+ nights on December 26, January 16 and February
+      13, with a lift running until 1am
+    source: https://www.camelbackresort.com/
+    checked_on: '2026-11-29'
+    research_notes: 'Homepage: Club Camelback event, ''the lift is spinning for after-dark
+      turns until 1 AM''. Lift tickets page mentions ''Twilight sessions'' but hours
+      say Coming Soon. Season pass page: Value Pass weekend twilight 3pm to close.
+      No regular night schedule or night price found. Only 21+ club nights, no regular
+      night skiing posted.'
+  canaan-valley:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.canaanresort.com/winter-activities/mountain-rules-and-stats
+    checked_on: '2026-11-29'
+    research_notes: Mountain info page lists ski area hours Mon-Fri 9am-4pm, Sat-Sun
+      8:30am-4pm. No night skiing mentioned.
+  cannon-mountain:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.cannonmt.com/hours
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page: all lifts close by 4:00pm (Mon-Fri 9:00am, Sat-Sun
+      8:30am open). No night skiing.'
+  cataloochee:
+    night_skiing: true
+    nights: Nightly, Dec. 11 to Mar. 6
+    hours: 5pm to 10pm
+    terrain:
+    ticket_note: Night pass adult 13-64 $46 Monday to Thursday, $53 Friday to Sunday
+      and holidays
+    season_note: Also Nov. 25, 27 and 28. No night skiing Dec. 24.
+    source: https://cataloochee.com/pricing-promos/slope-tickets/
+    checked_on: '2026-11-29'
+    research_notes: Peak season Dec 11-Mar 6 9am-10pm per https://cataloochee.com/planning/hours-of-operation/.
+      Youth 5-12 night $32 Mon-Thu, $46 Fri-Sun/holiday. Night upgrade $18/$23.
+  china-peak:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.skichinapeak.com/conditions
+    checked_on: '2026-11-29'
+    research_notes: Homepage, conditions and lift tickets pages show no lift hours
+      and no night skiing. Half day valid 12:30pm to 4pm. No hours page found, so
+      left null.
+  cranmore:
+    night_skiing: true
+    nights: Wednesday and Saturday, plus daily in holiday and vacation periods
+    hours: 2pm to 8pm
+    terrain: 'South Quad terrain: up to five beginner and beginner-intermediate trails
+      and one terrain park'
+    ticket_note: Twilight ticket $79 adult (13+), $59 child (6 to 12) and senior (65+)
+    season_note: Late December through early March. Last night is Saturday, March
+      13, 2027.
+    source: https://www.cranmore.com/tickets
+    checked_on: '2026-11-29'
+    research_notes: 'Cranmore calls it Twilight Skiing. Hours page https://www.cranmore.com/hours:
+      core season Jan to mid-March, Wed 9am-8pm, Sat 8:30am-8pm; Christmas week Dec
+      26-Jan 2, MLK Jan 16-17, Presidents Week Feb 13-20 lifts 8:30am-8pm. Ticket
+      page: ''Limited beginner terrain'', advance discounts do not apply. Page does
+      not say the trails are lit.'
+  crystal-mountain:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.crystalmountainresort.com/
+    checked_on: '2026-11-29'
+    research_notes: Site returned empty pages to the fetcher (bot protection). Not
+      bypassed. Web search budget was used up.
+  crystal-mountain-michigan:
+    night_skiing: true
+    nights: Days when lifts run 9am to 9pm, mid-December to mid-March
+    hours: 5pm to 9pm
+    terrain:
+    ticket_note: Night ticket 5pm to 9pm (price not listed)
+    season_note: 9am to 9pm dates run Dec. 18, 2026 to Mar. 13, 2027, mostly Tuesday
+      to Saturday plus holidays.
+    source: https://www.crystalmountain.com/ski/tickets-rentals-tuning/lift-tickets
+    checked_on: '2026-11-29'
+    research_notes: Night ticket only valid on days lifts are open 9am-9pm. Those
+      dates are on https://www.crystalmountain.com/ski/our-mountain/lift-hours (Dec
+      18-23, 25-31; Jan 1-2, 5-9, 12-17, 19-23, 26-30; Feb 2-6, 9-14, 16-20, 23-27;
+      Mar 2-6, 9-13).
+  cypress-mountain:
+    night_skiing: true
+    nights: Daily
+    hours: 5pm to 10pm
+    terrain:
+    ticket_note: Night Owl tickets sold; price not published
+    season_note:
+    source: https://www.cypressmountain.com/trail-maps-and-stats
+    checked_on: '2026-11-29'
+    research_notes: 'Trail maps page: Night skiing Daily 5-10pm. Tickets page (https://www.cypressmountain.com/downhill-tickets)
+      names Night Owl tickets, no price shown. Help article on season start/end had
+      a TLS error, not fetched.'
+  deer-valley:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.deervalley.com/explore-the-mountain/hours-of-operation
+    checked_on: '2026-11-29'
+    research_notes: Hours page lists no lift hours and no night skiing. Only evening
+      item is the Twilight Ride Series scenic lift ride (closed for season). Left
+      null since lift hours are not published there.
+  diamond-peak:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.diamondpeak.com/visit/faqs/
+    checked_on: '2026-11-29'
+    research_notes: 'FAQ hours: chairlift hours 9:00 a.m. to 4:00 p.m. daily (weather
+      permitting), season starting Dec. 3, 2026. No night skiing.'
+  discovery:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.skidiscovery.com/
+    checked_on: '2026-11-29'
+    research_notes: 'Homepage Hours of Operation section (no separate hours page):
+      lifts 9:30 a.m. to 4 p.m., backside lifts 10 a.m. to 3:45 p.m., early December
+      to April 4. No night skiing mention.'
+  dodge-ridge:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://dodgeridge.com/operating-hours/
+    checked_on: '2026-11-29'
+    research_notes: 'Operating hours page: Friday to Sunday 9am to 4pm, Monday to
+      Thursday closed (early season). No night skiing.'
+  eldora:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.eldora.com/the-mountain/mountain-info/faqs-policies/
+    checked_on: '2026-11-29'
+    research_notes: 'FAQ says: We do not currently have night skiing at the resort.
+      Lift hours 9:00 AM to 4:00 PM weekdays, 8:30 AM to 4:00 PM weekends.'
+  elk-mountain:
+    night_skiing: true
+    nights: Thursday to Saturday
+    hours: Until 9pm
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.elkskier.com/rates-hours/
+    checked_on: '2026-11-29'
+    research_notes: 'Rates & Hours: lifts 8:30am to 9:00pm Thu-Sat, night ticket window
+      4:30pm-9:00pm. Homepage: ''Thursday through Saturday we keep the lights on until
+      9:00 p.m.'' Night ticket $38 to $45 by age, but page does not name a season,
+      so left out of ticket_note.'
+  gore-mountain:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://goremountain.com/
+    checked_on: '2026-11-29'
+    research_notes: goremountain.com returns 403 (ORDA site, bot block, not bypassed).
+  grand-targhee:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.grandtarghee.com/mountain/reports-hours/hours-of-operation
+    checked_on: '2026-11-29'
+    research_notes: Hours page lists Shoshone and Huckleberry 9:00AM to 4:00PM. No
+      night skiing mentioned.
+  granite-peak:
+    night_skiing: true
+    nights: Nightly from Dec. 11
+    hours: Lifts run until 9pm Wednesday to Saturday, 8pm Sunday to Tuesday
+    terrain:
+    ticket_note:
+    season_note: Night skiing starts December 11. Early season and Christmas Eve and
+      Day close at 4pm.
+    source: https://www.skigranitepeak.com/mountain-info/hours-of-operation
+    checked_on: '2026-11-29'
+    research_notes: 'Dec 11-Apr 4: Mon-Tue 10am-8pm, Wed-Thu 10am-9pm, Fri and Sat
+      9am-9pm, Sun 9am-8pm. Dec 26-Jan 2 9am-9pm daily. Dasher and western terrain
+      close at 4pm (5pm from Mar 14). Tickets page mentions Day & Night tickets but
+      prices not shown.'
+  greek-peak:
+    night_skiing: true
+    nights:
+    hours: 3:30pm to close
+    terrain:
+    ticket_note: Night ticket $79 (2026/2027 pricing, subject to change). College
+      Night Mondays from January, $29.
+    season_note: Tentative opening December 5, 2026
+    source: https://www.greekpeak.net/lift-tickets/
+    checked_on: '2026-11-29'
+    research_notes: Hours page https://www.greekpeak.net/hours-of-operation/ still
+      says lifts closed for the season, no night hours posted. Night ticket page gives
+      no age split. Season note is the ski area opening date, not a night start date.
+  grouse-mountain:
+    night_skiing: true
+    nights: 7 days a week
+    hours: 3pm until closing
+    terrain:
+    ticket_note: Night Pass (season, 2026/27) $369 adult (CAD)
+    season_note: Whole 2026/27 season, no blackout dates. Reduced evening hours December
+      24 and 25, 2026.
+    source: https://www.grousemountain.com/products/night-pass
+    checked_on: '2026-11-29'
+    research_notes: 'Night Pass page: full mountain and lift access 7 days a week
+      from 3pm until closing. Prices: Adult $369, Senior $299, Youth/Student $319,
+      Child $149, Tot $49. Hours page shows mountain access Daily 9am to 9pm. Lit
+      run count not published. No single night ticket price found.'
+  gunstock:
+    night_skiing: true
+    nights: Tuesday to Saturday
+    hours: Starts at 3pm
+    terrain: 22 trails, the terrain park and the tubing hill are lit
+    ticket_note: Night ticket adult (30 to 59) $52 Tuesday to Thursday, $69 Friday,
+      Saturday and holidays
+    season_note: December 18, 2026 to March 13, 2027
+    source: https://www.gunstock.com/winter/night-sessions/
+    checked_on: '2026-11-29'
+    research_notes: 'Closing time not listed. Other night prices Tue-Thu / Fri-Sat-holiday:
+      Young Adult 18-29 $48/$56, Youth 6-17 $44/$52, Senior 60-69 $46/$54, 0-5 and
+      70+ free. Holiday pricing Dec 26-Jan 1 and Feb 15-19. Page says skis or snowboard
+      package included with every night ticket; helmets extra.'
+  heavenly:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.skiheavenly.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page 2026/27: ''We are open 7 days a week, 9am - 4pm.''
+      No night skiing. Page loaded normally, no waiting room.'
+  holiday-valley:
+    night_skiing: true
+    nights: Every night
+    hours: Until 9pm Monday to Wednesday, until 10pm Thursday to Sunday
+    terrain:
+    ticket_note: Night ticket $53 adult, $43 junior (3:30pm to 10pm weekends, 3:30pm
+      to close weekdays)
+    season_note:
+    source: https://www.holidayvalley.com/hours/
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page winter hours: Mon-Wed 9AM-9PM, Thu-Fri 9AM-10PM, Sat-Sun
+      8:30AM-10PM, Christmas Day 12-10PM, Dec 26-Jan 1 8:30AM-10PM. Not labeled by
+      season; page still says Saturday, March 14, 2026 was the final night, so hours
+      may be carried over from 2025-26. Ticket prices from https://www.holidayvalley.com/lift-tickets/
+      (tickets on sale Oct 1, 2026, so 2026-27). $5 RFID fee. Age ranges not defined.'
+  homewood:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note: Opening day Friday, December 11, 2026, subject to weather
+    source: https://skihomewood.com/
+    checked_on: '2026-11-29'
+    research_notes: Homepage still says closed for 2025-26 and lists no lift hours.
+      No night skiing mentioned. No hours page found (/mountain/hours-of-operation
+      has no hours).
+  hoodoo:
+    night_skiing: true
+    nights: Wednesday to Saturday, except Winter Break and Spring Break
+    hours: 4pm to 9pm
+    terrain: 23 night runs
+    ticket_note: Night ticket $39 adult (13-64), $49 at peak pricing (2026-27 rates)
+    season_note: Night skiing begins in late December. No night skiing on Sundays.
+    source: https://skihoodoo.com/rates/lift-tickets/
+    checked_on: '2026-11-29'
+    research_notes: Nights, hours and 23 night runs also on https://skihoodoo.com/things-to-do/night-skiing/.
+  hunter-mountain:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.huntermtn.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page: ''Closed until we open for the winter season'', no
+      hours. Night skiing page redirects to Vail waiting room. news.vailresorts.com
+      has no Hunter release.'
+  jack-frost:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.jfbb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: Shared Jack Frost Big Boulder site. Hours page is still the 2025-26
+      closing notice and thanks guests for 'skiing and riding under the lights', but
+      does not say which mountain. Night skiing page redirects to the Vail waiting
+      room. Night skiing is likely at Big Boulder, not Jack Frost; unconfirmed.
+  jackson-hole:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.jacksonhole.com/lift-tickets
+    checked_on: '2026-11-29'
+    research_notes: Lift tickets page lists lift hours. Every lift closes by 4pm.
+      No night skiing mentioned. Night skiing in Jackson is at Snow King.
+  jay-peak:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://jaypeakresort.com/resort/hours-operation
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page, Winter Lift Operations: Upper Mountain (Jet Triple)
+      9a-4p, Lower Mountain closed (early season). No night skiing listed.'
+  jiminy-peak:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.jiminypeak.com/
+    checked_on: '2026-11-29'
+    research_notes: jiminypeak.com returns 403 (bot block, not bypassed).
+  june-mountain:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.junemountain.com/mountain-information/hours-of-operation
+    checked_on: '2026-11-29'
+    research_notes: Hours page (seen via search result) still says closed for 25/26
+      and to check back. 2026-27 hours not posted. Older 2023-24 hours were daytime
+      only, but not used.
+  keystone:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://news.vailresorts.com/press-kit?item=30060
+    checked_on: '2026-11-29'
+    research_notes: keystoneresort.com night skiing page redirects to the Vail waiting
+      room, so not fetched. Vail press kit Keystone Winter Tip Sheet 2025-26 lists
+      night skiing as an activity, Snow Fort After Dark night skiing on Dec. 27, Jan.
+      31, March 14, March 28, and NYE night skiing with fireworks. No hours. No 2026-27
+      night schedule found. Keystone has run night skiing for years, so likely true,
+      but 2026-27 not confirmed. Web search budget ran out before a 2026-27 tip sheet
+      could be found.
+  killington:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://killington.com/hours
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page: Mon-Fri 9:00am-4:00pm, Sat/Sun/peak 8:00am-4:00pm.
+      All schedules close at 4pm. No night skiing.'
+  kirkwood:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.kirkwood.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+    checked_on: '2026-11-29'
+    research_notes: Vail site fetched normally, no waiting room. Terrain and lift
+      status page lists hours OPEN 9AM-4PM, no night skiing mentioned. Full hours
+      page URL 404ed.
+  le-massif:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.lemassif.com/fr/montagne/hiver/horaire-de-la-montagne
+    checked_on: '2026-11-29'
+    research_notes: '2026-27 winter schedule: 8:30am to 3:15pm, 3:30pm or 4pm depending
+      on date (Dec 5 to Apr 11). Evening gondola Fri and Sat is for night luge only.'
+  lee-canyon:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.leecanyonlv.com/hours/
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page: Chairlift Hours 9:00am to 4:00pm daily. Resort hours
+      8 AM to 5 PM. No night skiing.'
+  liberty-mountain:
+    night_skiing: true
+    nights: Every night
+    hours: Until 8pm Sunday to Wednesday, 9pm Thursday, 10pm Friday and Saturday
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.libertymountainresort.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: 'Upcoming Winter Hours: Mon-Wed 9AM-8PM, Thu 9AM-9PM, Fri 9AM-10PM,
+      Sat 8AM-10PM, Sun 8AM-8PM. Holidays 8AM-10PM: 12/25 through Jan 2, MLK 1/18,
+      Chinese New Year 2/6, Presidents Day 2/15 (these dates fit 2026-27). Night ticket
+      page is behind Vail waiting room.'
+  lookout-pass:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://skilookout.com/hours-of-operation/
+    checked_on: '2026-11-29'
+    research_notes: 'Hours of operation page shows daytime only: 9am to 3:30pm pre-Christmas,
+      8:30am to 4pm Christmas break, 9am to 4pm Jan and Feb, closing 3:30 or 4pm in
+      March. No night skiing mention.'
+  loon-mountain:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.loonmtn.com/hours
+    checked_on: '2026-11-29'
+    research_notes: 2026/27 hours page gives only opening times (9am weekdays, 8am
+      weekends/holidays) and says closing times vary by lift. No night skiing mentioned,
+      but no closing times shown, so not marked false.
+  loveland:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://skiloveland.com/hours-of-operation/
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page 2026-27: Mon-Fri 9:00 AM - 4:00 PM, weekends and holidays
+      8:30 AM - 4:00 PM.'
+  lutsen-mountains:
+    night_skiing: true
+    nights: Dec. 21, Jan. 15, Feb. 26, Mar. 12 and Apr. 2 only
+    hours: Until 7pm
+    terrain: Ullr lift only
+    ticket_note:
+    season_note: Family Fest night skiing on select dates only. Regular lifts close
+      at 4pm.
+    source: https://www.lutsen.com/mountain-info/hours-of-operation
+    checked_on: '2026-11-29'
+    research_notes: 'Page: Family Fest night skiing on Ullr runs until 7:00pm on those
+      five dates. Not a regular night program.'
+  mad-river-glen:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.madriverglen.com/hours/
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page: weekends/holidays main lifts 8:30am-4:00pm, midweek
+      9:00am-4:00pm. No night skiing.'
+  mad-river-mountain:
+    night_skiing: true
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note: 2026-27 hours not yet published.
+    source: https://www.skimadriver.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: Vail resort. Hours page links a Night Ski Lift Tickets page, which
+      redirects to the Vail waiting room. All hours TBD.
+  magic-mountain:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.magicmtn.com/
+    checked_on: '2026-11-29'
+    research_notes: Homepage content did not render for the fetcher. /hours, /lift-tickets,
+      /tickets, /mountain-report, /plan-your-trip all 404. Web search budget was used
+      up, so could not find the right page.
+  mammoth-mountain:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.mammothmountain.com/on-the-mountain/hours-of-operation
+    checked_on: '2026-11-29'
+    research_notes: 'Hours of operation page: Scheduled Lift Hours 8:30 AM to 4:00
+      PM Daily. No night skiing.'
+  massanutten:
+    night_skiing: true
+    nights:
+    hours: Until 9pm on many dates
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.massresort.com/hours-calendar/43d24a9688988543dcebdec3.pdf
+    checked_on: '2026-11-29'
+    research_notes: '2026-27 slope hours calendar PDF (linked from /snow-sports/hours-rates/)
+      uses color legend: 9am-5pm, 9am-9pm, 1pm-9pm, 9am-8:30pm, closed. Could not
+      read which dates are which from text. Site does not use the words night skiing;
+      it sells 4, 8 and 12 hour tickets.'
+  mission-ridge:
+    night_skiing: true
+    nights: Wednesday to Saturday, plus holiday dates
+    hours: 4pm to 9pm
+    terrain: Chair 1, Chair 2 and Chair 4, plus the Ottobahn Carpet, 100Laps Rope
+      Tow and Pika Peak Rope Tow, when conditions permit
+    ticket_note:
+    season_note: First 2026-27 night sessions listed for December 18 and 19, 2026
+    source: https://www.missionridge.com/night/
+    checked_on: '2026-11-29'
+    research_notes: Night page (nights, lifts, Chair 2 closes 8:30pm) shows 2025-26
+      holiday dates. 2026-27 dates and 4pm to 9pm hours from https://www.missionridge.com/operating-schedule/
+      (list ends Dec 20). No night ticket price on page.
+  monarch-mountain:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.skimonarch.com/hours/
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page: lifts every day 9AM-4PM, Tomichi closes 3pm.'
+  mont-sainte-anne:
+    night_skiing: true
+    nights:
+    hours: 4pm to 9pm
+    terrain:
+    ticket_note: Night ticket 18-64 $47 regular, $57 maximum rate (CAD, plus taxes)
+    season_note: Last lift time may move earlier depending on daylight.
+    source: https://mont-sainte-anne.com/en/alpine-skiing-rates-and-schedules/
+    checked_on: '2026-11-29'
+    research_notes: Day/Night ticket 12:30pm-9pm. 13-17 and 65+ same as adult; 7-12
+      $32/$37. Hours calendar marks night skiing days but dates not readable in text.
+      Opening date not yet set.
+  mont-tremblant:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.tremblant.ca/mountain-village/mountain-information/hours-of-operation
+    checked_on: '2026-11-29'
+    research_notes: Site blocks automated fetches (Incapsula). Not bypassed. Web search
+      budget was used up, so no news source checked.
+  montage-mountain:
+    night_skiing: true
+    nights:
+    hours: 4pm to 9pm
+    terrain: Full-mountain night skiing
+    ticket_note:
+    season_note:
+    source: https://www.montagemountainresorts.com/dailyrates/
+    checked_on: '2026-11-29'
+    research_notes: 'Homepage says full-mountain night skiing. Daily rates: NIGHT
+      TICKET 4pm to 9pm, $64 adult (12+), but page does not name a season, so left
+      out of ticket_note. Contact page hours show off-season office hours.'
+  montana-snowbowl:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://montanasnowbowl.com/sbblog/hours/
+    checked_on: '2026-11-29'
+    research_notes: 'Winter 26-27 hours page: 9:30 am to 4 pm. Opens Dec 11, 2026,
+      Fri to Sun until Dec 18, then daily except Christmas; closed Tuesdays from March.
+      No night skiing mention.'
+  mount-bohemia:
+    night_skiing:
+    nights: Thursday
+    hours: Until 8pm
+    terrain:
+    ticket_note: Lume night tickets start at 3pm (price not listed)
+    season_note: Thursday night skiing runs from early January to mid-March.
+    source: https://www.mtbohemia.com/tickets-passes/
+    checked_on: '2026-11-29'
+    research_notes: 'Page says under the lights until 8pm every Thursday Jan 8 to
+      Mar 12. Those dates are Thursdays in 2026, not 2027, so the text may be last
+      season''s. Lift hours listed: Thu and Fri 10:30am-8pm, Sat 9:30am-8pm. Saturdays
+      are season pass only. Dates on the page fall on 2026 Thursdays (last season).'
+  mount-seymour:
+    night_skiing: true
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note: Season planned December 11, 2026 to April 4, 2027
+    source: https://mtseymour.ca/the-mountain/todays-conditions-hours
+    checked_on: '2026-11-29'
+    research_notes: 'Conditions page tracks Night Runs Open (0 now, pre-season) and
+      a night status per run. Season pass page: value pass valid from 4:30pm to close
+      on weekends and holidays. Hours page (https://mtseymour.ca/the-mountain/hours-of-operation)
+      lists season dates but no night hours yet.'
+  mount-snow:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.mountsnow.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: Hours page labeled Winter 2026-27. No lift runs past 4:00 PM.
+      Only tubing runs to 7pm Saturdays. Vail site; this page loaded without the waiting
+      room (tickets page did redirect to waiting room).
+  mount-st-louis-moonstone:
+    night_skiing: true
+    nights: Select dates, including Dec. 26 to Jan. 3 and Family Day (Feb. 15)
+    hours: 4pm to 9pm
+    terrain:
+    ticket_note: Night ticket 4pm to 9pm (price not listed)
+    season_note:
+    source: https://www.mountstlouis.com/faq/
+    checked_on: '2026-11-29'
+    research_notes: 'FAQ: open 9am-9pm Dec 26-Jan 3 and Family Day Monday Feb 15 (26/27
+      season). Ticket types list NIGHT 4pm to 9pm. Not clear if other nights run.'
+  mount-sunapee:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.mountsunapee.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page: ''Not Yet Open for the 26/27 Season'', all hours
+      TBA. No night skiing mentioned. Vail site.'
+  mountain-creek:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://mountaincreek.com/skiing-riding/tickets-passes/
+    checked_on: '2026-11-29'
+    research_notes: Only a Twilight Access Ticket starting 3PM ($59.99 weekdays, $79.99
+      weekends/holidays plus fees, not available after 3/16), no end time and no season
+      label. Mountain report hours column is blank. No page states night skiing, so
+      left null.
+  mountain-high:
+    night_skiing: true
+    nights: Fridays and Saturdays on the December 2026 calendar (plus Sunday Dec 20)
+    hours: Night ticket 5pm to 10pm (when available)
+    terrain:
+    ticket_note: Night ticket $69-$89; military night ticket $59
+    season_note: 2026-27 season opened Tuesday, November 24. Night hours vary by date
+      on the hours calendar.
+    source: https://www.mthigh.com/site/tickets-and-groups
+    checked_on: '2026-11-29'
+    research_notes: Hours calendar https://www.mthigh.com/site/mountain/mountain-info/hours/@@index.html?start_date=739756
+      shows 9:00 AM - 10:00 PM at West on Dec 4, 5, 11, 12, 18, 19, 20 2026. Older
+      pages said Wed-Sun nights; not used. Night price range not labeled adult.
+  mt-ashland:
+    night_skiing: true
+    nights: Thursdays and Fridays and select Saturdays, as marked on the calendar
+    hours: 3pm to 9pm
+    terrain:
+    ticket_note: Twilight ticket $30 adult (13-69), 3pm to 9pm, 2026-27
+    season_note: Twilight nights are marked on the operating calendar. Schedule is
+      a projection and depends on weather.
+    source: https://www.mtashland.com/operating-schedule/
+    checked_on: '2026-11-29'
+    research_notes: Called Twilight skiing. Area is open 9am to 9pm on twilight nights.
+      Ticket from https://www.mtashland.com/lift-tickets/. Specific dates were calendar
+      colors the fetcher could not read.
+  mt-bachelor:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.mtbachelor.com/the-mountain/hours-of-operation/
+    checked_on: '2026-11-29'
+    research_notes: Hours of operation page lists lifts 9:00am to 4:00pm, December
+      4, 2026 to May 31, 2027, with no night or evening operations.
+  mt-baker:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.mtbaker.us/the-mountain/operations-hours/
+    checked_on: '2026-11-29'
+    research_notes: Hours are only in a calendar image the fetcher could not read.
+      No night skiing mention in page text. Not marked false because daytime-only
+      hours were not readable.
+  mt-hood-meadows:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.skihood.com/explore/Schedule
+    checked_on: '2026-11-29'
+    research_notes: Site renders with JavaScript; fetched pages came back empty. A
+      search snippet said 2026-27 night operations run Dec 18, 2026 to Mar 7, 2027,
+      9am to 9pm, with a 4pm ticket, but this was not confirmed from a fetched page.
+      Likely true; recheck in a browser.
+  mt-norquay:
+    night_skiing: true
+    nights: Friday and Saturday
+    hours: 6pm to 9:30pm
+    terrain: Cascade Chair, Magic Carpet and a lit terrain park
+    ticket_note: Night Skiing Pass $129; single night ticket prices TBD
+    season_note: Opens January 1, 2027. Night operations until March 13, 2027.
+    source: https://banffnorquay.com/night-skiing/
+    checked_on: '2026-11-29'
+    research_notes: Night page date range reads January 1st, 2026 to March 13th, 2027
+      but header says Opening January 1st, 2027. Hours page (https://banffnorquay.com/hours-of-operation/)
+      shows night operation until March 13th, 2027, Cascade Chair to 9:30. Pass currency
+      not stated on page (Canadian resort).
+  mt-rose:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://skirose.com/mountain-information/
+    checked_on: '2026-11-29'
+    research_notes: 'Mountain information page: full-day lift hours 9:00 am to 4:00
+      pm, afternoon tickets 12:30 to 4:00 pm. No night skiing.'
+  mt-spokane:
+    night_skiing: true
+    nights: Wednesday to Saturday
+    hours: 3pm to 9pm
+    terrain:
+    ticket_note: Night ticket $45, ages 7 and up, plus Washington sales tax. Kids
+      6 and under ski free.
+    season_note: December 16 to March 14. Closed Christmas Eve and Christmas Day.
+      Conditions permitting.
+    source: https://www.mtspokane.com/nightski
+    checked_on: '2026-11-29'
+    research_notes: Page does not name the season. Dec 16 is a Wednesday in 2026,
+      which fits 2026-27. Page says select night lifts and terrain, no list.
+  nakiska:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://skinakiska.com/contact-us/
+    checked_on: '2026-11-29'
+    research_notes: 'Hours section on contact page: regular season 9:30 am to 4:30
+      pm, later 9:00 am to 4:00 pm. No night skiing.'
+  northstar:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.northstarcalifornia.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx
+    checked_on: '2026-11-29'
+    research_notes: Vail site fetched normally, no waiting room. Lift status page
+      lists hours 9:00 a.m. - 4:00 p.m., no night skiing mentioned. Hours page URL
+      404ed.
+  nubs-nob:
+    night_skiing:
+    nights:
+    hours: 5:30pm to 9pm
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.nubsnob.com/december-29-update-open-for-night-skiing/
+    checked_on: '2026-11-29'
+    research_notes: 'Evidence is 2025-26 daily updates (Dec 29, 2025: lifts 5:30pm-9pm;
+      other posts: 9am-9pm with a 4:30-5:30 break). Hours page only shows office hours.
+      No 2026-27 night schedule or night price found. Only 2025-26 evidence.'
+  ober-mountain:
+    night_skiing: true
+    nights:
+    hours: Last 4 hours of slope operation
+    terrain:
+    ticket_note: Night tickets sold on site only (price not listed). Night Season
+      Pass $279 all ages, $349 from Dec. 7.
+    season_note: Night ticket option starts Dec. 9.
+    source: https://www.obergatlinburg.com/activities/ski-snowboard
+    checked_on: '2026-11-29'
+    research_notes: 'Page: Day (4hr and 8hr) and Night sessions; night tickets are
+      on-site purchase only for the last 4 hours of slope operation. Operating hours
+      page says mid/late winter hours coming soon. Site is obergatlinburg.com (obermountain.com
+      redirects).'
+  okemo:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.okemo.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page for 2026-27: Mon-Fri 9am-4pm, weekends and holidays
+      8am-4pm. Only tubing open until 8pm on Mar 13 (Let It Glow).'
+  palisades-tahoe:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.palisadestahoe.com/mountain-information/hours-of-operation
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page: chairlifts, Aerial Tram, Funitel and Base to Base
+      Gondola 9:00am - 4:00pm daily. No night skiing.'
+  paoli-peaks:
+    night_skiing: true
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note: 2026-27 hours not yet published.
+    source: https://www.paolipeaks.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: Vail resort. Hours page links a Night Ski Lift Tickets page, which
+      redirects to the Vail waiting room. All hours TBD.
+  park-city:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.parkcitymountain.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: 'Hours of operation page for 2026-27 (Nov 25, 2026 to Apr 19,
+      2027): daily lift operations 9am to 4pm. Only the Canyons Village Skyway and
+      Frostwood Gondola run to 6pm (transport). No night skiing. Page loaded normally,
+      no waiting room.'
+  pats-peak:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.patspeak.com/
+    checked_on: '2026-11-29'
+    research_notes: patspeak.com returns 403 to the fetcher (bot block, not bypassed).
+      A search snippet from a Pats Peak page said night lift hours Mon-Thu 4pm-9pm
+      and Fri-Sat 4pm-10pm, and a 2025-26 press release mentioned night skiing Under
+      the Lights from Dec 27. Could not open either page, and they are last season.
+      Almost surely true; needs a readable 2026-27 source.
+  perfect-north-slopes:
+    night_skiing: true
+    nights: Nightly
+    hours: Until 9:30pm Sunday to Thursday, until midnight Friday and Saturday
+    terrain:
+    ticket_note:
+    season_note: Open until midnight every day Dec. 26 to Jan. 1.
+    source: https://perfectnorth.com/hours/
+    checked_on: '2026-11-29'
+    research_notes: Ski hours 9:30am-9:30pm Sun-Thu, 9:30am-midnight Fri-Sat. No night-only
+      ticket. Lift tickets ($89 13+, $64 12 and under/60+/military) are 8-hour sessions;
+      $10 late-day credit after 5:30pm Sun-Thu or 8pm Fri-Sat (https://perfectnorth.com/lift-tickets/).
+  powder-mountain:
+    night_skiing: true
+    nights: Seven days a week
+    hours: 4pm to 8:30pm
+    terrain: 'Sundown area: 8 lit trails served by Sundown Express quad and Sun Tunnel
+      surface lift'
+    ticket_note: Night tickets start at $29
+    season_note:
+    source: https://powdermountain.com/night-skiing
+    checked_on: '2026-11-29'
+    research_notes: Season not named on the price line. No night season dates published.
+  powderhorn:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.powderhorn.com/hours/
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page 2027 winter season: Monday - Sunday 9:00 AM - 4:00PM.
+      Wild West Express closed for construction.'
+  purgatory:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.purgatory.ski/mountain/lift-tickets/
+    checked_on: '2026-11-29'
+    research_notes: Lift tickets page and homepage say Open for Winter Daily, 9am-4pm.
+      No night skiing mentioned.
+  red-lodge-mountain:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.redlodgemountain.com/mountain/snow-report/
+    checked_on: '2026-11-29'
+    research_notes: Snow report lists each lift's hours, all ending by 4:00pm (e.g.
+      Stache Express 9:00am-4:00pm, Grizzly Peak 9:30am-3:30pm). No night skiing mention.
+      Opening day moved to Dec 3. No dedicated hours page; lift-tickets page has no
+      hours.
+  red-river:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.redriverskiarea.com/winter/winter-mountain/hours-stats/
+    checked_on: '2026-11-29'
+    research_notes: 'Hours and Stats page: all chairs 9:00am to 4:00pm or earlier.
+      No night skiing. Saturday torchlight parade and fireworks is an event, not night
+      skiing.'
+  roundtop:
+    night_skiing: true
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.skiroundtop.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: 2026-27 hours page lists 'Night Ski Lift Tickets' under Daily
+      Access, but no slope hours yet. Night skiing page is behind the Vail waiting
+      room. roundtopmountainresort.com has a cert error; skiroundtop.com is the live
+      domain.
+  schweitzer:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.schweitzer.com/mountain-info/hours
+    checked_on: '2026-11-29'
+    research_notes: Hours page lists 'Twilight Skiing' under Winter Activities with
+      status 'Closed for the season' and no days, hours, lifts or price. Lift hours
+      are deferred to the Mountain Report page, which showed no hours. Twilight skiing
+      seems to be offered but 2026-27 details are not posted. Web search budget was
+      used up, so no further lookup.
+  seven-springs:
+    night_skiing: true
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.7springs.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: Hours page lists 'Night Ski Lift Tickets' and 'Night Shift Special'
+      under Daily Access. Says slope hours 'will be posted soon'. Night skiing page
+      is behind the Vail waiting room.
+  shawnee-mountain:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.shawneemt.com/
+    checked_on: '2026-11-29'
+    research_notes: shawneemt.com returns 403 (bot block, not bypassed).
+  sierra-at-tahoe:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.sierraattahoe.com/hours-of-operation/
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page 2026-27: Mon-Fri 9 AM to 4 PM, weekends and holidays
+      8:30 AM to 4 PM. No night skiing.'
+  silver-mountain:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://silvermt.com/hours-of-operation/
+    checked_on: '2026-11-29'
+    research_notes: Winter chairlift hours 9AM-4PM Sat-Sun, 9AM-3:30PM Mon-Fri. Calendar
+      key has a 'Night Ski' category but no night ski dates shown yet (calendar was
+      November 2026). Events page has none. Daily operations start Dec 15. /night-skiing
+      is a 404.
+  silverstar:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.skisilverstar.com/the-mountain/hours-of-operation/
+    checked_on: '2026-11-29'
+    research_notes: Hours page content loads by script and showed no hours. Winter
+      tickets page has no night info. Unknown.
+  sipapu:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.sipapu.ski/hours-of-operation/
+    checked_on: '2026-11-29'
+    research_notes: Hours page lists operating dates only (open daily Dec 11, 2026
+      to March 28, 2027), no lift times and no night skiing. Not enough to mark false.
+  ski-cooper:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.skicooper.com/mountain-stats-map/
+    checked_on: '2026-11-29'
+    research_notes: 'Mountain Stats and Map page lift schedule: 10th Mountain Double
+      9:00 am-4:00 pm, other lifts close by 4pm. No night skiing.'
+  ski-santa-fe:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.skisantafe.com/hours/daily
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page: chairlift hours 9:00 to 4:00 through March 14, 2027,
+      then 9:30 to 4:30. No night skiing.'
+  smugglers-notch:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.smuggs.com/
+    checked_on: '2026-11-29'
+    research_notes: smuggs.com returns HTTP 402 to the fetcher (blocked). An earlier
+      search showed 2024-25 check-in PDFs on smuggs.com listing lifts Mon-Fri 8:30am-4:00pm,
+      Sat/Sun 8:00am-4:00pm, but I could not open them, and they are an old season.
+      Likely daytime only; not marked false without a page I could read.
+  snow-king:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://snowkingmountain.com/activities/jackson-hole-night-skiing/
+    checked_on: '2026-11-29'
+    research_notes: Official site returns 403 to our fetcher (bot block, not bypassed).
+      Search index shows an official 'Jackson Hole Night Skiing' page, Monday to Friday
+      4 to 6:30 pm, but the page itself was not fetched. Very likely true; confirm
+      by hand.
+  snow-summit:
+    night_skiing: true
+    nights: Select dates, December 12, 2026 to March 13, 2027
+    hours: 3PM to 8:30PM
+    terrain: Chairs 1, 2 and 8 until 8:30PM; Chairs 3 and 4 until 6:30PM; carpet until
+      5PM. Bear Bottom Beginner Area, Miracle Mile, Summit Run, Westridge Park.
+    ticket_note: Night-only adult $109 at Snow Summit, child (5-12) $55. Night add-on
+      to a day ticket $19 adult, $10 child.
+    season_note: '2026-27 dates: Dec 12, 19-23, 25-31; Jan 1-2, 8-9, 15-17, 22-23,
+      29-30; Feb 5-6, 12-14, 19-20, 26-27; Mar 6, 13. Subject to change.'
+    source: https://www.bigbearmountainresort.com/things-to-do/night-sessions
+    checked_on: '2026-11-29'
+    research_notes: Night Sessions are at Snow Summit and Snow Valley only, not Bear
+      Mountain. Search snippet mentioned a Snow Summit only night ticket not being
+      offered; the fetched page lists $109, so verify. Pass holders get night sessions
+      free.
+  snowbasin:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.snowbasin.com/about/faqs/
+    checked_on: '2026-11-29'
+    research_notes: 'FAQ page: ''Winter Season: (Late-November through Mid-April)
+      Lifts operate daily 9:00am - 4:00pm.'' No night skiing. No dedicated hours page
+      found.'
+  snowbird:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.snowbird.com/activities-events/events/events-calendar/opening-day/
+    checked_on: '2026-11-29'
+    research_notes: No season hours page found. Opening day (Nov 25, 2026) lift hours
+      all daytime, latest close Chickadee 5pm. No night skiing mentioned anywhere
+      fetched. Likely false but no full-season hours page to confirm.
+  snowshoe:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.snowshoemtn.com/things-to-do/activities/night-skiing-at-silver-creek
+    checked_on: '2026-11-29'
+    research_notes: Site blocks automated fetches (Incapsula). Sitemap lists a night-skiing-at-silver-creek
+      page but its content could not be read. Not bypassed.
+  solitude:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.solitudemountain.com/mountain-and-village/mountain-information/hours-of-operation
+    checked_on: '2026-11-29'
+    research_notes: 'Winter 2026/27 hours page: all lifts close by 4pm (5pm Fri to
+      Sun in spring for Apex, Moonbeam, Link). No night skiing.'
+  spirit-mountain:
+    night_skiing: true
+    nights:
+    hours:
+    terrain:
+    ticket_note: Night ticket $62 online, $67 at the ticket counter, plus tax
+    season_note:
+    source: https://spiritmt.com/winter/tickets-rentals/
+    checked_on: '2026-11-29'
+    research_notes: Night ticket listed on tickets page. Hours page only covers opening
+      weekend (Nov 28-29, 2026, 10am-5pm). Night schedule not yet published.
+  steamboat:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.steamboat.com/the-mountain/hours-of-operation
+    checked_on: '2026-11-29'
+    research_notes: steamboat.com pages returned empty content (JS app or blocked),
+      so hours could not be read. Unknown.
+  stevens-pass:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.stevenspass.com/
+    checked_on: '2026-11-29'
+    research_notes: Vail site blocked the fetcher. news.vailresorts.com homepage had
+      no Stevens Pass night skiing info. Search budget used up.
+  stowe:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.stowe.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: Hours page only lists opening weekend (Gondola 11/28 and 11/29,
+      7:30 AM to 5 PM) and no night skiing. Full season lift hours not posted yet,
+      so not marked false. Only evening item is the Spruce Peak ice rink.
+  stratton:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.stratton.com/
+    checked_on: '2026-11-29'
+    research_notes: All stratton.com pages came back empty to the fetcher (JS-rendered).
+      No data.
+  sugar-bowl:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.sugarbowl.com/hours
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page: 9:00am - 4:00pm. No night skiing.'
+  sugar-mountain:
+    night_skiing: true
+    nights:
+    hours: 6pm to 10pm
+    terrain:
+    ticket_note: Night ticket adult 12+ $47 Monday to Thursday, up to $60 other days
+    season_note:
+    source: https://skisugar.com/tickets/
+    checked_on: '2026-11-29'
+    research_notes: 'Night session 6-10pm and Twilight 12:30-4:30 and 6-10pm. Price
+      table columns (Mon-Thurs, Fri, Sat, Sun, Holiday) did not extract cleanly: adult
+      night values 47, 60, 47, 60. Junior 5-11 night $39 Mon-Thu. Trail map marks
+      lit slopes. Night nights not listed.'
+  sugarbush:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.sugarbush.com/mountain/hours
+    checked_on: '2026-11-29'
+    research_notes: Hours page heading 'Winer 2026/2027 Operating Hours' still shows
+      both Lincoln Peak and Mt. Ellen 'Closed for the season'. No night skiing mentioned
+      on hours or lift ticket pages, but no hours posted, so not marked false.
+  sugarloaf:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.sugarloaf.com/mountain-report
+    checked_on: '2026-11-29'
+    research_notes: Mountain report lift status did not load; no hours page found
+      (/hours and /hours-of-operation 404). Lift tickets page has no hours or night
+      info.
+  summit-at-snoqualmie:
+    night_skiing: true
+    nights: Summit West Wednesday to Sunday, Summit Central Wednesday to Monday, Alpental
+      Thursday to Sunday
+    hours: Until 9pm
+    terrain: Three areas open late in January and February. Summit Central has lit
+      beginner, intermediate and advanced runs and terrain parks.
+    ticket_note:
+    season_note: Three areas open late in January and February. Limited areas and
+      dates in March.
+    source: https://www.summitatsnoqualmie.com/activities/night-skiing
+    checked_on: '2026-11-29'
+    research_notes: Page says Night Tickets from $39 but names no season, so ticket_note
+      left null. A search snippet suggested an Alpental party-pack page says Alpental
+      is closed for night skiing; not fetched, conflict unresolved.
+  sun-peaks:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.sunpeaksresort.com/ski-ride/the-mountain/winter-hours-of-operation
+    checked_on: '2026-11-29'
+    research_notes: Main chairs close 4:00pm, but Lower and Upper Carpets and Village
+      Platter run 9:00am to 7:00pm. Page does not call it night skiing or mention
+      lights. Day tickets page has no evening ticket. Left null.
+  sun-valley:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.sunvalley.com/the-mountain/mountain-report
+    checked_on: '2026-11-29'
+    research_notes: 'Mountain report lists ''Operating Hours: 9:00 am - 4:00 pm'';
+      lifts close 2:45pm to 4pm. Dollar Mountain lifts 9am to 4pm. No night skiing
+      mention.'
+  sundance:
+    night_skiing: true
+    nights: Monday, Wednesday, Friday and Saturday
+    hours: 4:30pm to 9pm
+    terrain: Everything off Outlaw Lift and Jake's Lift, including all three terrain
+      parks
+    ticket_note: Adult Night (ages 13+) $75
+    season_note: Night skiing for 2026/2027 opens when conditions permit.
+    source: https://www.sundanceresort.com/activities/skiing-snowboarding/
+    checked_on: '2026-11-29'
+    research_notes: Price from https://www.sundanceresort.com/tickets-passes/ under
+      '2026/2027 Winter Lift Tickets and Season Passes on sale now!'. Night Pass exists,
+      price not listed.
+  sunday-river:
+    night_skiing:
+    nights: Select dates (twilight skiing)
+    hours: 3pm to 6pm
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.sundayriver.com/hours-of-operation
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page: winter lifts weekdays 9AM-4PM, weekends/holidays
+      8AM-4PM; Twilight skiing 3-6PM on select dates. The dates listed are 2025-26
+      (Dec 20, 2025-Jan 3, 2026, then most weekends to March 14). 2026-27 dates not
+      posted yet. Lit terrain and price not listed. Only 2025-26 twilight dates posted.'
+  sunlight-mountain:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://sunlightmtn.com/explore/mountain-status/
+    checked_on: '2026-11-29'
+    research_notes: Homepage, mountain status and lift tickets pages list no lift
+      hours and no night skiing. Opening day December 11. Parent lists it as part
+      of the CO check set; could not find an hours page to confirm daytime only.
+  tamarack:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://tamarackidaho.com/night-skiing
+    checked_on: '2026-11-29'
+    research_notes: Night skiing page is a single MLK weekend event on Saturday Jan
+      17, 2026 (last season), 6PM to 9PM on the Discovery Chair, ticket $5 online
+      or $10 day of. No 2026-27 night dates posted. One-off event, not regular night
+      skiing.
+  terry-peak:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://terrypeak.com/about-terry-peak
+    checked_on: '2026-11-29'
+    research_notes: 'About page: open 9am to 4pm daily, including major holidays.
+      No night skiing mentioned.'
+  the-highlands:
+    night_skiing: true
+    nights: Select evenings, late December to March
+    hours: 5pm to 9pm
+    terrain:
+    ticket_note: Night tickets from $25
+    season_note: 'Night dates: Dec. 26 to 31, 2026; Jan. 1 to 2, 6 to 9, 13 to 17,
+      20 to 23, 27 to 30; Feb. 3 to 6, 10 to 20, 24 to 27; Mar. 3 to 6, 10 to 13,
+      2027.'
+    source: https://www.highlandsharborsprings.com/lift-tickets
+    checked_on: '2026-11-29'
+    research_notes: Night dates from https://www.highlandsharborsprings.com/resort-services-and-policies/lift-ticket-faq.
+      Full day tickets include night skiing on night dates. Lit terrain not given
+      on fetched pages.
+  timberline:
+    night_skiing: true
+    nights: Friday and Saturday nights starting on Christmas, plus holiday periods
+      Dec 25 to Jan 2, Jan 17 and Feb 14
+    hours: 4pm to 8pm
+    terrain: Bruno's and Pucci
+    ticket_note: Night ticket $60 adult, 4pm to 8pm
+    season_note: Christmas through March 6
+    source: https://timberlinelodge.com/mountain/lift-tickets/
+    checked_on: '2026-11-29'
+    research_notes: Page names no season for the night price. Dates fit 2026-27 (Jan
+      17 and Feb 14, 2027 are holiday Sundays; Mar 6, 2027 is a Saturday). Page says
+      winter tickets go on sale when the 2026/2027 season starts.
+  timberline-mountain:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://timberlinemountain.com/lift-tickets/
+    checked_on: '2026-11-29'
+    research_notes: No night skiing text found. Hours page 404 and homepage hours
+      empty. Late day credit starts after 4pm Thu-Sat (within 4 hours of closing),
+      which implies an 8pm close those days, but not stated.
+  wachusett-mountain:
+    night_skiing: true
+    nights: Every night
+    hours: 4pm to 9:30pm
+    terrain:
+    ticket_note:
+    season_note: Night sessions run December 25, 2026 to March 13, 2027
+    source: https://www.wachusett.com/tickets-passes/lift-tickets/daily-lift-tickets/
+    checked_on: '2026-11-29'
+    research_notes: 'Ticket sessions: Evening 4pm-7pm; Night 4pm-9:30 (12/25/26-3/13/27
+      only); Twilight 7pm-9:30pm (same dates). Prices not on page (rates link is labeled
+      2024-2025). Hours page https://www.wachusett.com/the-mountain/your-visit/hours/
+      still shows 2025-26 footnote, Mon-Fri 9:00am-9:30pm and weekends 8:00am-9:30pm.'
+  waterville-valley:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.waterville.com/hours-of-operation
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page, Winter Hours: Alpine lifts Mon-Fri 9am-3:30pm, Sat/Sun
+      8am-3:30pm. No night skiing. Page does not name a season year.'
+  whistler-blackcomb:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.whistlerblackcomb.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: 'Vail site loaded normally, no waiting room. Hours page: base
+      lifts 9:00am to 3:30pm, later 8:30am to 4:00pm. No night skiing mentioned.'
+  white-pass:
+    night_skiing: true
+    nights: 'Select Saturdays plus holiday nights: Dec 26 and 31, Jan 2, 9, 16, 17,
+      23 and 30, Feb 6, 13, 14, 20 and 27'
+    hours: 4pm to 8pm. New Year's Eve until 9pm.
+    terrain:
+    ticket_note:
+    season_note: December 26 to February 27
+    source: https://www.skiwhitepass.com/the-mountain/hours-and-lifts
+    checked_on: '2026-11-29'
+    research_notes: Dates have no year on page. They are Saturdays in 2026-27 (Jan
+      17 and Feb 14 are holiday Sundays), so they fit 2026-27. Day lifts 8:45am to
+      4pm daily.
+  whiteface:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://whiteface.com/
+    checked_on: '2026-11-29'
+    research_notes: whiteface.com returns 403 (ORDA site, bot block, not bypassed).
+  whitefish-mountain:
+    night_skiing: true
+    nights: Fridays and Saturdays, Jan. 8 to March 6, 2027, plus nightly Dec. 26,
+      2026 to Jan. 2, 2027 and Feb. 12 to 14, 2027
+    hours: 4 to 8:30 p.m.
+    terrain: Slopes under Chairs 2, 3 and 6 are lit
+    ticket_note: Night ticket $38 ages 7 and up; free for ages 6 and younger and season
+      passholders
+    season_note: Pricing, dates and times may change without notice
+    source: https://skiwhitefish.com/night-skiing/
+    checked_on: '2026-11-29'
+    research_notes: www.skiwhitefish.com has a TLS cert mismatch; fetched skiwhitefish.com
+      instead (same official site).
+  whitetail:
+    night_skiing: true
+    nights: Thursday to Sunday, plus holiday Mondays
+    hours: Until 9pm
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.skiwhitetail.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: 'Upcoming Winter Hours: Mon-Wed 9:00 AM-5:00 PM, Thu-Sun 9:00
+      AM-9:00 PM, holiday Mondays 9:00 AM-9:00 PM. Page says opening day not announced.
+      These are general resort hours, not labeled as lift hours. Page links Night
+      Ski Lift Tickets (waiting room).'
+  wildcat-mountain:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.skiwildcat.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page: ''not yet open for the 2026/2027 winter season'',
+      lift hours TBA. No night skiing mentioned. Vail site.'
+  wilmot-mountain:
+    night_skiing: true
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note: 2026-27 hours not yet published.
+    source: https://www.wilmotmountain.com
+    checked_on: '2026-11-29'
+    research_notes: Vail resort. Homepage links a Night Skiing and Riding page (under
+      the lights). That page redirects to the Vail waiting room. Hours page says 2026/27
+      season hours are coming soon.
+  windham-mountain:
+    night_skiing:
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.windhammountainclub.com/lift-tickets/
+    checked_on: '2026-11-29'
+    research_notes: Homepage, Mountain Info and Lift Tickets pages do not mention
+      night skiing. Footer 'Hours of Operations' Mon-Fri 9 AM-4 PM, Sat-Sun 8 AM-4
+      PM, but not clear these are lift hours. Not marked false.
+  winter-park:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://www.winterparkresort.com/the-mountain/hours-of-operation
+    checked_on: '2026-11-29'
+    research_notes: 'Hours page: Nov 13 to Dec 5, 2026 daily 9am to 4pm; from Dec
+      5 lifts open 8:00am Saturdays and Sundays, through April 4, 2027. No night skiing.
+      Homepage lists GlowNight Tubing Thursday to Saturday nights, which is tubing,
+      not skiing.'
+  wintergreen:
+    night_skiing: true
+    nights: Thursday to Saturday and holidays
+    hours: 4pm to close
+    terrain:
+    ticket_note: 'Night ticket adult 13-64: $29 Thursday Locals Night, $49 Friday
+      and Saturday, $59 holidays'
+    season_note: 'Holiday nights: Dec. 25 to 31, Jan. 1 to 2, Jan. 17 and Feb. 14.'
+    source: https://www.wintergreenresort.com/lift-tickets/
+    checked_on: '2026-11-29'
+    research_notes: 'Youth 6-12 and senior 65+ night: $19 Thu, $39 Fri/Sat, $49 holiday.
+      Closing time not stated.'
+  wolf-creek:
+    night_skiing: false
+    nights:
+    hours:
+    terrain:
+    ticket_note:
+    season_note:
+    source: https://wolfcreekski.com/
+    checked_on: '2026-11-29'
+    research_notes: 'Homepage Hours of Operation: lifts normally open 8:30 a.m. to
+      4:00 p.m. No night skiing.'

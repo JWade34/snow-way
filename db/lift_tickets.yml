@@ -6,308 +6,1242 @@
 # - Official resort pages carry no publish date; their "date" is the date we read them (2026-11-07).
 # - OnTheSnow "date" is the page's own "Last Updated" stamp for the daily ticket table.
 # - No Vail Resorts-owned site was fetched; Vail-owned resorts use news coverage only.
-checked_on: 2026-11-07
+checked_on: 2026-11-29
 resorts:
   vail:
-    season: "2026-27"
-    window_low: null
+    season: 2026-27
+    window_low:
     window_high: 374
-    note: "Reported top (peak-day) adult rate for 2026-27 is $374. Vail Resorts uses dynamic pricing. In Dec 2025 Vail Resorts cut prices for tickets bought 30 or more days ahead, averaging over 30 percent off; that program was announced for the 2025-26 season. 2025-26 peak was $356."
+    note: Reported top (peak-day) adult rate for 2026-27 is $374. Vail Resorts uses
+      dynamic pricing. In Dec 2025 Vail Resorts cut prices for tickets bought 30 or
+      more days ahead, averaging over 30 percent off; that program was announced for
+      the 2025-26 season. 2025-26 peak was $356.
     advance_cheaper: true
-    kids_note: null
+    kids_note:
     sources:
-      - { url: "https://www.stormskiing.com/p/as-steamboat-vail-lift-tickets-hit", publisher: "The Storm Skiing Journal", date: "2026-08-27" }
-      - { url: "https://townlift.com/2026/09/park-city-deer-valley-among-the-countrys-priciest-ski-days-as-2026-27-tickets-climb-again/", publisher: "TownLift", date: "2026-09-04" }
-      - { url: "https://www.stormskiing.com/p/vail-resorts-cuts-lift-ticket-prices", publisher: "The Storm Skiing Journal", date: "2025-12-09" }
-      - { url: "https://snowbrains.com/vail-resorts-peak-lift-ticket-prices-hit-record-356-with-six-mountains-now-overs-300/", publisher: "SnowBrains", date: "2025-08-26" }
+    - url: https://www.stormskiing.com/p/as-steamboat-vail-lift-tickets-hit
+      publisher: The Storm Skiing Journal
+      date: '2026-08-27'
+    - url: https://townlift.com/2026/09/park-city-deer-valley-among-the-countrys-priciest-ski-days-as-2026-27-tickets-climb-again/
+      publisher: TownLift
+      date: '2026-09-04'
+    - url: https://www.stormskiing.com/p/vail-resorts-cuts-lift-ticket-prices
+      publisher: The Storm Skiing Journal
+      date: '2025-12-09'
+    - url: https://snowbrains.com/vail-resorts-peak-lift-ticket-prices-hit-record-356-with-six-mountains-now-overs-300/
+      publisher: SnowBrains
+      date: '2025-08-26'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: vail.com redirects to the waitingroom.snow.com queue. news.vailresorts.com
+      (Vail opening release, Nov 13, 2026) shows no day-ticket prices. Web search
+      budget was used up.
   beaver-creek:
-    season: "2026-27"
-    window_low: null
+    season: 2026-27
+    window_low:
     window_high: 392
-    note: "Reported peak-day adult price for 2026-27 is $392, the highest on TownLift's list. 2025-26 peak was $356. Vail Resorts discounts tickets bought 30 or more days ahead (announced Dec 2025, averaging over 30 percent off)."
+    note: Reported peak-day adult price for 2026-27 is $392, the highest on TownLift's
+      list. 2025-26 peak was $356. Vail Resorts discounts tickets bought 30 or more
+      days ahead (announced Dec 2025, averaging over 30 percent off).
     advance_cheaper: true
-    kids_note: null
+    kids_note:
     sources:
-      - { url: "https://townlift.com/2026/09/park-city-deer-valley-among-the-countrys-priciest-ski-days-as-2026-27-tickets-climb-again/", publisher: "TownLift", date: "2026-09-04" }
-      - { url: "https://snowbrains.com/vail-resorts-peak-lift-ticket-prices-hit-record-356-with-six-mountains-now-overs-300/", publisher: "SnowBrains", date: "2025-08-26" }
-      - { url: "https://www.stormskiing.com/p/vail-resorts-cuts-lift-ticket-prices", publisher: "The Storm Skiing Journal", date: "2025-12-09" }
+    - url: https://townlift.com/2026/09/park-city-deer-valley-among-the-countrys-priciest-ski-days-as-2026-27-tickets-climb-again/
+      publisher: TownLift
+      date: '2026-09-04'
+    - url: https://snowbrains.com/vail-resorts-peak-lift-ticket-prices-hit-record-356-with-six-mountains-now-overs-300/
+      publisher: SnowBrains
+      date: '2025-08-26'
+    - url: https://www.stormskiing.com/p/vail-resorts-cuts-lift-ticket-prices
+      publisher: The Storm Skiing Journal
+      date: '2025-12-09'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: beavercreek.com redirects to the waitingroom.snow.com queue. news.vailresorts.com
+      (fetched 2026-11-29) has no day-ticket prices. Web search budget was used up,
+      so no news coverage checked.
   park-city:
-    season: "2026-27"
-    window_low: null
+    season: 2026-27
+    window_low:
     window_high: 369
-    note: "Peak-day adult ticket at Park City Mountain will cost $369 for 2026-27, per TownLift; dynamic pricing means tickets are considerably cheaper bought ahead and on lower-demand dates. 2025-26 peak was $351 (SnowBrains)."
+    note: Peak-day adult ticket at Park City Mountain will cost $369 for 2026-27,
+      per TownLift; dynamic pricing means tickets are considerably cheaper bought
+      ahead and on lower-demand dates. 2025-26 peak was $351 (SnowBrains).
     advance_cheaper: true
-    kids_note: null
+    kids_note:
     sources:
-      - { url: "https://townlift.com/2026/09/park-city-deer-valley-among-the-countrys-priciest-ski-days-as-2026-27-tickets-climb-again/", publisher: "TownLift", date: "2026-09-04" }
-      - { url: "https://snowbrains.com/vail-resorts-peak-lift-ticket-prices-hit-record-356-with-six-mountains-now-overs-300/", publisher: "SnowBrains", date: "2025-08-26" }
+    - url: https://townlift.com/2026/09/park-city-deer-valley-among-the-countrys-priciest-ski-days-as-2026-27-tickets-climb-again/
+      publisher: TownLift
+      date: '2026-09-04'
+    - url: https://snowbrains.com/vail-resorts-peak-lift-ticket-prices-hit-record-356-with-six-mountains-now-overs-300/
+      publisher: SnowBrains
+      date: '2025-08-26'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: Vail site loaded with no waiting room. Peak window price not published.
+      The $325 card does not say which date it applies to, so it is not used as window_high.
+      window_low is just the day-of price for one date, not a season low.
   breckenridge:
-    season: "2026-27"
-    window_low: null
+    season: 2026-27
+    window_low:
     window_high: 332
-    note: "Reported peak-day adult price for 2026-27 is $332. 2025-26 peak was $321. Vail Resorts discounts tickets bought 30 or more days ahead (announced Dec 2025, averaging over 30 percent off)."
+    note: Reported peak-day adult price for 2026-27 is $332. 2025-26 peak was $321.
+      Vail Resorts discounts tickets bought 30 or more days ahead (announced Dec 2025,
+      averaging over 30 percent off).
     advance_cheaper: true
-    kids_note: null
+    kids_note:
     sources:
-      - { url: "https://townlift.com/2026/09/park-city-deer-valley-among-the-countrys-priciest-ski-days-as-2026-27-tickets-climb-again/", publisher: "TownLift", date: "2026-09-04" }
-      - { url: "https://snowbrains.com/vail-resorts-peak-lift-ticket-prices-hit-record-356-with-six-mountains-now-overs-300/", publisher: "SnowBrains", date: "2025-08-26" }
-      - { url: "https://www.stormskiing.com/p/vail-resorts-cuts-lift-ticket-prices", publisher: "The Storm Skiing Journal", date: "2025-12-09" }
+    - url: https://townlift.com/2026/09/park-city-deer-valley-among-the-countrys-priciest-ski-days-as-2026-27-tickets-climb-again/
+      publisher: TownLift
+      date: '2026-09-04'
+    - url: https://snowbrains.com/vail-resorts-peak-lift-ticket-prices-hit-record-356-with-six-mountains-now-overs-300/
+      publisher: SnowBrains
+      date: '2025-08-26'
+    - url: https://www.stormskiing.com/p/vail-resorts-cuts-lift-ticket-prices
+      publisher: The Storm Skiing Journal
+      date: '2025-12-09'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: breckenridge.com redirects to the waitingroom.snow.com queue.
+      news.vailresorts.com has no day-ticket prices. Web search budget was used up.
   keystone:
-    season: "2025-26"
-    window_low: null
+    season: 2025-26
+    window_low:
     window_high: 292
-    note: "2025-26 single-day peak rate was $292. No 2026-27 figure found in news coverage."
+    note: 2025-26 single-day peak rate was $292. No 2026-27 figure found in news coverage.
     advance_cheaper: true
-    kids_note: null
+    kids_note:
     sources:
-      - { url: "https://snowbrains.com/vail-resorts-peak-lift-ticket-prices-hit-record-356-with-six-mountains-now-overs-300/", publisher: "SnowBrains", date: "2025-08-26" }
-      - { url: "https://www.stormskiing.com/p/vail-resorts-cuts-lift-ticket-prices", publisher: "The Storm Skiing Journal", date: "2025-12-09" }
+    - url: https://snowbrains.com/vail-resorts-peak-lift-ticket-prices-hit-record-356-with-six-mountains-now-overs-300/
+      publisher: SnowBrains
+      date: '2025-08-26'
+    - url: https://www.stormskiing.com/p/vail-resorts-cuts-lift-ticket-prices
+      publisher: The Storm Skiing Journal
+      date: '2025-12-09'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: keystoneresort.com redirects to the waitingroom.snow.com queue.
+      news.vailresorts.com has no day-ticket prices. Web search budget was used up.
   heavenly:
-    season: "2025-26"
-    window_low: null
-    window_high: 305
-    note: "2025-26 single-day peak rate was $305. No 2026-27 figure found in news coverage."
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
+    window_low: 164
+    window_high:
+    note: Official site, dynamic pricing. Online 1-day adult (19-64) price for Nov
+      29, 2026 was $164, child (5-12) $115. The '1-Day Lift Ticket (Advance Purchase)'
+      card showed $255 adult and says 7 days ahead saves up to 10% vs. the peak window
+      price. Epic 1-Day Pass (restricted) $124.
     advance_cheaper: true
-    kids_note: null
+    kids_note: Child (5-12) $115 online for Nov 29, 2026.
     sources:
-      - { url: "https://snowbrains.com/vail-resorts-peak-lift-ticket-prices-hit-record-356-with-six-mountains-now-overs-300/", publisher: "SnowBrains", date: "2025-08-26" }
-      - { url: "https://www.stormskiing.com/p/vail-resorts-cuts-lift-ticket-prices", publisher: "The Storm Skiing Journal", date: "2025-12-09" }
+    - url: https://www.skiheavenly.com/plan-your-trip/lift-access/tickets.aspx
+      publisher: Heavenly Mountain Resort (official)
+      date: '2026-11-29'
+    research_notes: Vail site loaded with no waiting room. Peak window price not published.
+      The $255 card does not say which date it applies to. window_low is just one
+      date's price.
   crested-butte:
-    season: "2025-26"
-    window_low: null
+    season: 2025-26
+    window_low:
     window_high: 239
-    note: "2025-26 single-day peak rate was $239. No 2026-27 figure found in news coverage."
+    note: 2025-26 single-day peak rate was $239. No 2026-27 figure found in news coverage.
     advance_cheaper: true
-    kids_note: null
+    kids_note:
     sources:
-      - { url: "https://snowbrains.com/vail-resorts-peak-lift-ticket-prices-hit-record-356-with-six-mountains-now-overs-300/", publisher: "SnowBrains", date: "2025-08-26" }
-      - { url: "https://www.stormskiing.com/p/vail-resorts-cuts-lift-ticket-prices", publisher: "The Storm Skiing Journal", date: "2025-12-09" }
+    - url: https://snowbrains.com/vail-resorts-peak-lift-ticket-prices-hit-record-356-with-six-mountains-now-overs-300/
+      publisher: SnowBrains
+      date: '2025-08-26'
+    - url: https://www.stormskiing.com/p/vail-resorts-cuts-lift-ticket-prices
+      publisher: The Storm Skiing Journal
+      date: '2025-12-09'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: skicb.com (Vail Resorts) redirects to the waitingroom.snow.com
+      queue. news.vailresorts.com has only an opening release (Nov 25, 2026), no prices.
+      Web search budget was used up.
   stowe:
-    season: "2025-26"
-    window_low: null
+    season: 2025-26
+    window_low:
     window_high: 235
-    note: "2025-26 single-day peak rate was $235. No 2026-27 figure found in news coverage."
+    note: 2025-26 single-day peak rate was $235. No 2026-27 figure found in news coverage.
     advance_cheaper: true
-    kids_note: null
+    kids_note:
     sources:
-      - { url: "https://snowbrains.com/vail-resorts-peak-lift-ticket-prices-hit-record-356-with-six-mountains-now-overs-300/", publisher: "SnowBrains", date: "2025-08-26" }
-      - { url: "https://www.stormskiing.com/p/vail-resorts-cuts-lift-ticket-prices", publisher: "The Storm Skiing Journal", date: "2025-12-09" }
+    - url: https://snowbrains.com/vail-resorts-peak-lift-ticket-prices-hit-record-356-with-six-mountains-now-overs-300/
+      publisher: SnowBrains
+      date: '2025-08-26'
+    - url: https://www.stormskiing.com/p/vail-resorts-cuts-lift-ticket-prices
+      publisher: The Storm Skiing Journal
+      date: '2025-12-09'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: stowe.com (Vail Resorts) redirects to the waitingroom.snow.com
+      queue. Web search budget was used up.
   deer-valley:
-    season: "2026-27"
-    window_low: null
+    season: 2026-27
+    window_low:
     window_high: 349
-    note: "Peak-day adult price is $349 for 2026-27. Window price for Sat Dec 26, 2026 was $349, or $309 online (save $40). Dynamic pricing; cheaper bought ahead and on lower-demand dates. 2025-26 peak walk-up was $329."
+    note: Peak-day adult price is $349 for 2026-27. Window price for Sat Dec 26, 2026
+      was $349, or $309 online (save $40). Dynamic pricing; cheaper bought ahead and
+      on lower-demand dates. 2025-26 peak walk-up was $329.
     advance_cheaper: true
-    kids_note: null
+    kids_note:
     sources:
-      - { url: "https://townlift.com/2026/09/park-city-deer-valley-among-the-countrys-priciest-ski-days-as-2026-27-tickets-climb-again/", publisher: "TownLift", date: "2026-09-04" }
-      - { url: "https://snowbrains.com/2026-27-lift-ticket-prices/", publisher: "SnowBrains", date: "2026-08-19" }
+    - url: https://townlift.com/2026/09/park-city-deer-valley-among-the-countrys-priciest-ski-days-as-2026-27-tickets-climb-again/
+      publisher: TownLift
+      date: '2026-09-04'
+    - url: https://snowbrains.com/2026-27-lift-ticket-prices/
+      publisher: SnowBrains
+      date: '2026-08-19'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: Skiers only. Calendar says it shows the lowest priced lift ticket
+      product for each date. The page did not show which age was selected. Price levels
+      fit adult. No window rate published.
   steamboat:
-    season: "2026-27"
-    window_low: null
+    season: 2026-27
+    window_low:
     window_high: 344
-    note: "Window price for Sat Dec 26, 2026 was $344, or $258 online (25% off). TownLift also lists Steamboat's 2026-27 peak at $344."
+    note: Window price for Sat Dec 26, 2026 was $344, or $258 online (25% off). TownLift
+      also lists Steamboat's 2026-27 peak at $344.
     advance_cheaper: true
-    kids_note: null
+    kids_note:
     sources:
-      - { url: "https://snowbrains.com/2026-27-lift-ticket-prices/", publisher: "SnowBrains", date: "2026-08-19" }
-      - { url: "https://townlift.com/2026/09/park-city-deer-valley-among-the-countrys-priciest-ski-days-as-2026-27-tickets-climb-again/", publisher: "TownLift", date: "2026-09-04" }
+    - url: https://snowbrains.com/2026-27-lift-ticket-prices/
+      publisher: SnowBrains
+      date: '2026-08-19'
+    - url: https://townlift.com/2026/09/park-city-deer-valley-among-the-countrys-priciest-ski-days-as-2026-27-tickets-climb-again/
+      publisher: TownLift
+      date: '2026-09-04'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: steamboat.com served an Incapsula bot-check page to a normal fetch.
+      Not bypassed. Web search budget was used up, so no press or news source checked.
   winter-park:
-    season: "2026-27"
-    window_low: null
+    season: 2026-27
+    window_low:
     window_high: 267
-    note: "Window price for Sat Dec 26, 2026 (holiday date) was $267, or $207 online (22% off). Not a confirmed season maximum."
+    note: Window price for Sat Dec 26, 2026 (holiday date) was $267, or $207 online
+      (22% off). Not a confirmed season maximum.
     advance_cheaper: true
-    kids_note: null
+    kids_note:
     sources:
-      - { url: "https://snowbrains.com/2026-27-lift-ticket-prices/", publisher: "SnowBrains", date: "2026-08-19" }
+    - url: https://snowbrains.com/2026-27-lift-ticket-prices/
+      publisher: SnowBrains
+      date: '2026-08-19'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: Dynamic pricing, no window price published. $89 Thursday is a
+      day-of-week product, kept out of window_low.
   jackson-hole:
-    season: "2026-27"
-    window_low: null
+    season: 2026-27
+    window_low:
     window_high: 339
-    note: "Window price for Sat Dec 26, 2026 (holiday date) was $339, or $255 online (15% off). Official site says single-day adult tickets start at $85 and the earlier you buy, the more you save (season not stated on page)."
+    note: Window price for Sat Dec 26, 2026 (holiday date) was $339, or $255 online
+      (15% off). Official site says single-day adult tickets start at $85 and the
+      earlier you buy, the more you save (season not stated on page).
     advance_cheaper: true
-    kids_note: "Children 4 and under ski free, per the official lift ticket page."
+    kids_note: Children 4 and under ski free, per the official lift ticket page.
     sources:
-      - { url: "https://snowbrains.com/2026-27-lift-ticket-prices/", publisher: "SnowBrains", date: "2026-08-19" }
-      - { url: "https://www.jacksonhole.com/lift-tickets", publisher: "Jackson Hole Mountain Resort (official)", date: "2026-11-07" }
+    - url: https://snowbrains.com/2026-27-lift-ticket-prices/
+      publisher: SnowBrains
+      date: '2026-08-19'
+    - url: https://www.jacksonhole.com/lift-tickets
+      publisher: Jackson Hole Mountain Resort (official)
+      date: '2026-11-07'
   big-sky:
-    season: "2026-27"
-    window_low: null
+    season: 2026-27
+    window_low:
     window_high: 289
-    note: "Window price for Sat Dec 26, 2026 (holiday date) was $289, or $260 online (10% off). Not a confirmed season maximum."
+    note: Window price for Sat Dec 26, 2026 (holiday date) was $289, or $260 online
+      (10% off). Not a confirmed season maximum.
     advance_cheaper: true
-    kids_note: null
+    kids_note:
     sources:
-      - { url: "https://snowbrains.com/2026-27-lift-ticket-prices/", publisher: "SnowBrains", date: "2026-08-19" }
+    - url: https://snowbrains.com/2026-27-lift-ticket-prices/
+      publisher: SnowBrains
+      date: '2026-08-19'
   mammoth-mountain:
-    season: "2026-27"
-    window_low: null
+    season: 2026-27
+    window_low:
     window_high: 269
-    note: "Window price for Sat Dec 26, 2026 (holiday date) was $269, or $209 online (save $60). Not a confirmed season maximum."
+    note: Window price for Sat Dec 26, 2026 (holiday date) was $269, or $209 online
+      (save $60). Not a confirmed season maximum.
     advance_cheaper: true
-    kids_note: null
+    kids_note:
     sources:
-      - { url: "https://snowbrains.com/2026-27-lift-ticket-prices/", publisher: "SnowBrains", date: "2026-08-19" }
+    - url: https://snowbrains.com/2026-27-lift-ticket-prices/
+      publisher: SnowBrains
+      date: '2026-08-19'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: Calendar shows the lowest priced product per date and did not
+      show the age selected. Price levels fit adult. No window rate printed.
   palisades-tahoe:
-    season: "2026-27"
-    window_low: null
+    season: 2026-27
+    window_low:
     window_high: 289
-    note: "Window price for Sat Dec 26, 2026 (holiday date) was $289, or $246 online (15% off). Not a confirmed season maximum."
+    note: Window price for Sat Dec 26, 2026 (holiday date) was $289, or $246 online
+      (15% off). Not a confirmed season maximum.
     advance_cheaper: true
-    kids_note: null
+    kids_note:
     sources:
-      - { url: "https://snowbrains.com/2026-27-lift-ticket-prices/", publisher: "SnowBrains", date: "2026-08-19" }
+    - url: https://snowbrains.com/2026-27-lift-ticket-prices/
+      publisher: SnowBrains
+      date: '2026-08-19'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: shop.palisadestahoe.com returned 403 (blocked). Did not bypass.
+      Web search budget was used up, so no news fallback.
   snowbird:
-    season: "2026-27"
-    window_low: null
+    season: 2026-27
+    window_low:
     window_high: 239
-    note: "TownLift lists Snowbird's 2026-27 peak at $239. SnowBrains lists the Sat Dec 26, 2026 window price at $238, or $215 online (15% off)."
+    note: TownLift lists Snowbird's 2026-27 peak at $239. SnowBrains lists the Sat
+      Dec 26, 2026 window price at $238, or $215 online (15% off).
     advance_cheaper: true
-    kids_note: null
+    kids_note:
     sources:
-      - { url: "https://townlift.com/2026/09/park-city-deer-valley-among-the-countrys-priciest-ski-days-as-2026-27-tickets-climb-again/", publisher: "TownLift", date: "2026-09-04" }
-      - { url: "https://snowbrains.com/2026-27-lift-ticket-prices/", publisher: "SnowBrains", date: "2026-08-19" }
+    - url: https://townlift.com/2026/09/park-city-deer-valley-among-the-countrys-priciest-ski-days-as-2026-27-tickets-climb-again/
+      publisher: TownLift
+      date: '2026-09-04'
+    - url: https://snowbrains.com/2026-27-lift-ticket-prices/
+      publisher: SnowBrains
+      date: '2026-08-19'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: Only 'starting at' online prices. pass.snowbird.com store returned
+      403 (blocked). Page refers to winter 2026/27 preparation.
   alta:
-    season: "2025-26"
-    window_low: null
-    window_high: 209
-    note: "Last season's window price was $209 (SnowBrains). As of Aug 16, 2026, Alta said 2026-27 pricing would be released in the fall."
-    advance_cheaper: null
-    kids_note: null
+    season: 2026-27
+    adult_day_regular: 203
+    adult_day_regular_kind: window
+    window_low: 193
+    window_high: 224
+    note: Official 2026-27 full-day rates. Adult window rate $203 off-peak, $224 peak.
+      Peak is Friday to Sunday Dec 11 to Apr 4, plus holidays Dec 18 to Jan 3, Jan
+      18 and Feb 15. Child 12 and under $115 / $125. 80+ free. Online tickets bought
+      six or more days ahead save $10 (for example $193 off-peak, $214 peak in the
+      online calendar).
+    advance_cheaper: true
+    kids_note: Child 12 and under $115 off-peak, $125 peak. 80+ ski free.
     sources:
-      - { url: "https://snowbrains.com/2026-27-lift-ticket-prices/", publisher: "SnowBrains", date: "2026-08-19" }
+    - url: https://www.alta.com/tickets-and-passes
+      publisher: Alta Ski Area (official)
+      date: '2026-11-29'
+    - url: https://shop.alta.com/lift-tickets
+      publisher: Alta Ski Area online store (official)
+      date: '2026-11-29'
+    research_notes: Skiers only. window_low is the online price with the $10 six-day-ahead
+      savings.
   solitude:
-    season: "2026-27"
-    window_low: null
+    season: 2026-27
+    window_low:
     window_high: 199
-    note: "Solitude's 2026-27 peak ticket is $199, per TownLift."
-    advance_cheaper: null
-    kids_note: null
+    note: Solitude's 2026-27 peak ticket is $199, per TownLift.
+    advance_cheaper:
+    kids_note:
     sources:
-      - { url: "https://townlift.com/2026/09/park-city-deer-valley-among-the-countrys-priciest-ski-days-as-2026-27-tickets-climb-again/", publisher: "TownLift", date: "2026-09-04" }
+    - url: https://townlift.com/2026/09/park-city-deer-valley-among-the-countrys-priciest-ski-days-as-2026-27-tickets-climb-again/
+      publisher: TownLift
+      date: '2026-09-04'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: shop.solitudemountain.com returned 403 (blocked). Did not bypass.
+      Web search budget was used up, so no news fallback.
   brighton:
-    season: "2026-27"
-    window_low: null
+    season: 2026-27
+    window_low:
     window_high: 195
-    note: "Window price for Sat Dec 26, 2026 (holiday date) was $195, or $136 online (30% off). Not a confirmed season maximum."
+    note: Window price for Sat Dec 26, 2026 (holiday date) was $195, or $136 online
+      (30% off). Not a confirmed season maximum.
     advance_cheaper: true
-    kids_note: null
+    kids_note:
     sources:
-      - { url: "https://snowbrains.com/2026-27-lift-ticket-prices/", publisher: "SnowBrains", date: "2026-08-19" }
+    - url: https://snowbrains.com/2026-27-lift-ticket-prices/
+      publisher: SnowBrains
+      date: '2026-08-19'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: Dynamic pricing. Only a 'from' price is shown. Season is the one
+      in progress (site footer 2026).
   killington:
-    season: "2026-27"
-    window_low: null
+    season: 2026-27
+    window_low:
     window_high: 225
-    note: "Window price for Sat Dec 26, 2026 (holiday date) was $225, or $203 online (10% off). Not a confirmed season maximum."
+    note: Window price for Sat Dec 26, 2026 (holiday date) was $225, or $203 online
+      (10% off). Not a confirmed season maximum.
     advance_cheaper: true
-    kids_note: null
+    kids_note:
     sources:
-      - { url: "https://snowbrains.com/2026-27-lift-ticket-prices/", publisher: "SnowBrains", date: "2026-08-19" }
+    - url: https://snowbrains.com/2026-27-lift-ticket-prices/
+      publisher: SnowBrains
+      date: '2026-08-19'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: Dynamic online pricing only, no standard price. Military rates
+      (Adult midweek $74 / $106 / $74) are military only, not used.
   sugarloaf:
-    season: "2026-27"
-    window_low: null
+    season: 2026-27
+    window_low:
     window_high: 150
-    note: "Window price for Sat Dec 26 and Dec 28, 2026 was $150, or $90 online (40% off). Official site: the earlier you buy, the more you save."
+    note: 'Window price for Sat Dec 26 and Dec 28, 2026 was $150, or $90 online (40%
+      off). Official site: the earlier you buy, the more you save.'
     advance_cheaper: true
-    kids_note: null
+    kids_note:
     sources:
-      - { url: "https://snowbrains.com/2026-27-lift-ticket-prices/", publisher: "SnowBrains", date: "2026-08-19" }
-      - { url: "https://www.sugarloaf.com/lift-tickets", publisher: "Sugarloaf (official)", date: "2026-11-07" }
+    - url: https://snowbrains.com/2026-27-lift-ticket-prices/
+      publisher: SnowBrains
+      date: '2026-08-19'
+    - url: https://www.sugarloaf.com/lift-tickets
+      publisher: Sugarloaf (official)
+      date: '2026-11-07'
   taos-ski-valley:
-    season: "2026-27"
-    window_low: null
+    season: 2026-27
+    window_low:
     window_high: 185
-    note: "Window price for Sat Dec 26, 2026 (holiday date) was $185. Official tickets page says adult (18-64) prices start at $75 when booked 72 hours in advance."
+    note: Window price for Sat Dec 26, 2026 (holiday date) was $185. Official tickets
+      page says adult (18-64) prices start at $75 when booked 72 hours in advance.
     advance_cheaper: true
-    kids_note: "Children 6 and under ski free (adults 80+ too), per the official tickets page."
+    kids_note: Children 6 and under ski free (adults 80+ too), per the official tickets
+      page.
     sources:
-      - { url: "https://snowbrains.com/2026-27-lift-ticket-prices/", publisher: "SnowBrains", date: "2026-08-19" }
-      - { url: "https://www.skitaos.com/tickets", publisher: "Taos Ski Valley (official)", date: "2026-11-07" }
+    - url: https://snowbrains.com/2026-27-lift-ticket-prices/
+      publisher: SnowBrains
+      date: '2026-08-19'
+    - url: https://www.skitaos.com/tickets
+      publisher: Taos Ski Valley (official)
+      date: '2026-11-07'
   loveland:
-    season: "2026-27"
+    season: 2026-27
     window_low: 119
     window_high: 159
-    note: "Official 2026-27 adult (15+) window rates: $119 early season (open to Dec 13, 2026), $159 regular season (Dec 14, 2026 to Apr 4, 2027), late season TBA. Limited discounted pre-purchase tickets are sold online; regular-season advance tickets not available within 24 hours of the date."
+    note: 'Official 2026-27 adult (15+) window rates: $119 early season (open to Dec
+      13, 2026), $159 regular season (Dec 14, 2026 to Apr 4, 2027), late season TBA.
+      Limited discounted pre-purchase tickets are sold online; regular-season advance
+      tickets not available within 24 hours of the date.'
     advance_cheaper: true
-    kids_note: "Child (6-14) window $40 early season, $45 regular season. Ages 5 and under ski free (ticket still required from the window). Senior (60+) $109 regular season."
+    kids_note: Child (6-14) window $40 early season, $45 regular season. Ages 5 and
+      under ski free (ticket still required from the window). Senior (60+) $109 regular
+      season.
     sources:
-      - { url: "https://skiloveland.com/lift-tickets/", publisher: "Loveland Ski Area (official)", date: "2026-11-07" }
+    - url: https://skiloveland.com/lift-tickets/
+      publisher: Loveland Ski Area (official)
+      date: '2026-11-07'
+    adult_day_regular: 159
+    adult_day_regular_kind: window
   mt-bachelor:
-    season: "2026-27"
+    season: 2026-27
     window_low: 164
     window_high: 224
-    note: "Official tentative 2026-27 full-day adult window rates: $164 (Tier 1) to $224 (Tier 4, holiday). Day-of online tickets are $25 less than window; advance online single-day tickets as low as $99."
+    note: 'Official tentative 2026-27 full-day adult window rates: $164 (Tier 1) to
+      $224 (Tier 4, holiday). Day-of online tickets are $25 less than window; advance
+      online single-day tickets as low as $99.'
     advance_cheaper: true
-    kids_note: "Youth (6-12) full day $104 to $137 window. Ages 5 and under free. Kids 6-12 ski free with an advance online Kids Ski Free 3-of-5, 4-of-6 or 5-of-8 day adult ticket."
+    kids_note: Youth (6-12) full day $104 to $137 window. Ages 5 and under free. Kids
+      6-12 ski free with an advance online Kids Ski Free 3-of-5, 4-of-6 or 5-of-8
+      day adult ticket.
     sources:
-      - { url: "https://www.mtbachelor.com/tickets-passes/lift-tickets", publisher: "Mt. Bachelor (official)", date: "2026-11-07" }
+    - url: https://www.mtbachelor.com/tickets-passes/lift-tickets
+      publisher: Mt. Bachelor (official)
+      date: '2026-11-07'
   aspen-snowmass:
-    season: "2026-27"
-    window_low: null
-    window_high: null
-    note: "Sources conflict. Denver Gazette (Sep 9, 2026) called $209 the standard price. OnTheSnow (updated Oct 23, 2026) lists 2026/27 adult 1-day at $279 weekday and $309 weekend. Official site: book 30+ days ahead for up to 25% off, or 7+ days ahead for up to 20% off (not guaranteed)."
+    season: 2026-27
+    window_low:
+    window_high:
+    note: 'Sources conflict. Denver Gazette (Sep 9, 2026) called $209 the standard
+      price. OnTheSnow (updated Oct 23, 2026) lists 2026/27 adult 1-day at $279 weekday
+      and $309 weekend. Official site: book 30+ days ahead for up to 25% off, or 7+
+      days ahead for up to 20% off (not guaranteed).'
     advance_cheaper: true
-    kids_note: "Kids 6 and under ski free every day, all season (official). OnTheSnow lists child (7-12) and junior (13-17) at $195 weekday, $216 weekend."
+    kids_note: Kids 6 and under ski free every day, all season (official). OnTheSnow
+      lists child (7-12) and junior (13-17) at $195 weekday, $216 weekend.
     sources:
-      - { url: "https://www.denvergazette.com/2026/09/09/aspen-lift-tickets-priced-at-3-75-for-early-season-date-but-why/", publisher: "Denver Gazette", date: "2026-09-09" }
-      - { url: "https://www.onthesnow.com/colorado/aspen-snowmass/lift-tickets.html", publisher: "OnTheSnow", date: "2026-10-23" }
-      - { url: "https://www.aspensnowmass.com/plan-your-stay/advance-purchase", publisher: "Aspen Snowmass (official)", date: "2026-11-07" }
+    - url: https://www.denvergazette.com/2026/09/09/aspen-lift-tickets-priced-at-3-75-for-early-season-date-but-why/
+      publisher: Denver Gazette
+      date: '2026-09-09'
+    - url: https://www.onthesnow.com/colorado/aspen-snowmass/lift-tickets.html
+      publisher: OnTheSnow
+      date: '2026-10-23'
+    - url: https://www.aspensnowmass.com/plan-your-stay/advance-purchase
+      publisher: Aspen Snowmass (official)
+      date: '2026-11-07'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: No standard 1-day adult price published. The $59 is an early-season
+      Snowmass-only in-person rate.
   telluride:
-    season: "2025-26"
-    window_low: null
-    window_high: null
-    note: "No 2026-27 daily price found. OnTheSnow's daily table (last updated Oct 2, 2025, so 2025-26) listed adult 1-day at $245. Official site advises buying online before arrival for the best rate of the season."
+    season: 2025-26
+    window_low:
+    window_high:
+    note: No 2026-27 daily price found. OnTheSnow's daily table (last updated Oct
+      2, 2025, so 2025-26) listed adult 1-day at $245. Official site advises buying
+      online before arrival for the best rate of the season.
     advance_cheaper: true
-    kids_note: "OnTheSnow (2025-26): ages 0-5 free, junior (6-12) $125."
+    kids_note: 'OnTheSnow (2025-26): ages 0-5 free, junior (6-12) $125.'
     sources:
-      - { url: "https://www.onthesnow.com/colorado/telluride/lift-tickets.html", publisher: "OnTheSnow", date: "2025-10-02" }
-      - { url: "https://tellurideskiresort.com/ski/", publisher: "Telluride Ski Resort (official)", date: "2026-11-07" }
+    - url: https://www.onthesnow.com/colorado/telluride/lift-tickets.html
+      publisher: OnTheSnow
+      date: '2025-10-02'
+    - url: https://tellurideskiresort.com/ski/
+      publisher: Telluride Ski Resort (official)
+      date: '2026-11-07'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: No day-ticket price on the ski page. shop.tellurideskiresort.com
+      returned 403 to a normal fetch (not bypassed). Web search budget was used up.
   copper-mountain:
-    season: "2025-26"
-    window_low: null
-    window_high: null
-    note: "No 2026-27 daily price found. OnTheSnow's daily table (last updated Oct 3, 2025, so 2025-26) listed adult (13+) at $264 weekday and $274 weekend; it says buying online is generally cheaper than the window."
+    season: 2025-26
+    window_low:
+    window_high:
+    note: No 2026-27 daily price found. OnTheSnow's daily table (last updated Oct
+      3, 2025, so 2025-26) listed adult (13+) at $264 weekday and $274 weekend; it
+      says buying online is generally cheaper than the window.
     advance_cheaper: true
-    kids_note: "Copper's 2026-27 season pass includes a free kid's pass (17 and under) with an adult pass, per the official site. This applies to season passes, not day tickets."
+    kids_note: Copper's 2026-27 season pass includes a free kid's pass (17 and under)
+      with an adult pass, per the official site. This applies to season passes, not
+      day tickets.
     sources:
-      - { url: "https://www.onthesnow.com/colorado/copper-mountain-resort/lift-tickets.html", publisher: "OnTheSnow", date: "2025-10-03" }
-      - { url: "https://www.coppercolorado.com/tickets-passes/lift-tickets", publisher: "Copper Mountain (official)", date: "2026-11-07" }
+    - url: https://www.onthesnow.com/colorado/copper-mountain-resort/lift-tickets.html
+      publisher: OnTheSnow
+      date: '2025-10-03'
+    - url: https://www.coppercolorado.com/tickets-passes/lift-tickets
+      publisher: Copper Mountain (official)
+      date: '2026-11-07'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: Dynamic pricing, no standard or window figure published. Play
+      Forever beneficiaries labeled 2026/27, so page is current season.
   arapahoe-basin:
-    season: "2025-26"
-    window_low: null
-    window_high: null
-    note: "No 2026-27 daily price found. OnTheSnow's daily table (last updated Oct 10, 2025, sample December pricing) listed adult (23+) at $119 weekday and $140 weekend, and says to buy online in advance for the best deals."
+    season: 2025-26
+    window_low:
+    window_high:
+    note: No 2026-27 daily price found. OnTheSnow's daily table (last updated Oct
+      10, 2025, sample December pricing) listed adult (23+) at $119 weekday and $140
+      weekend, and says to buy online in advance for the best deals.
     advance_cheaper: true
-    kids_note: "OnTheSnow (2025-26): child (5-12) $72 weekday, $84 weekend."
+    kids_note: 'OnTheSnow (2025-26): child (5-12) $72 weekday, $84 weekend.'
     sources:
-      - { url: "https://www.onthesnow.com/colorado/arapahoe-basin-ski-area/lift-tickets.html", publisher: "OnTheSnow", date: "2025-10-10" }
+    - url: https://www.onthesnow.com/colorado/arapahoe-basin-ski-area/lift-tickets.html
+      publisher: OnTheSnow
+      date: '2025-10-10'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: Dynamic online pricing only. No dollar figure for a day ticket
+      on the page. Store is store.arapahoebasin.com (not fetched).
   sun-valley:
-    season: "2025-26"
-    window_low: null
-    window_high: null
-    note: "No 2026-27 daily price found. OnTheSnow's daily table (last updated Oct 2, 2025) listed a Dec 22 sample online price of $253 for adults (13-64)."
-    advance_cheaper: null
-    kids_note: "OnTheSnow (2025-26 sample): child (5-12) $127."
+    season: 2025-26
+    window_low:
+    window_high:
+    note: No 2026-27 daily price found. OnTheSnow's daily table (last updated Oct
+      2, 2025) listed a Dec 22 sample online price of $253 for adults (13-64).
+    advance_cheaper:
+    kids_note: 'OnTheSnow (2025-26 sample): child (5-12) $127.'
     sources:
-      - { url: "https://www.onthesnow.com/idaho/sun-valley/lift-tickets.html", publisher: "OnTheSnow", date: "2025-10-02" }
+    - url: https://www.onthesnow.com/idaho/sun-valley/lift-tickets.html
+      publisher: OnTheSnow
+      date: '2025-10-02'
   snowbasin:
-    season: "2025-26"
-    window_low: null
-    window_high: null
-    note: "No 2026-27 daily price found. OnTheSnow's daily table (last updated Oct 8, 2025) listed adult (13-64) at $169 weekday and $219 weekend. Official site: buy online ahead of your visit for the best price; the earlier you buy, the more you save."
+    season: 2025-26
+    window_low:
+    window_high:
+    note: 'No 2026-27 daily price found. OnTheSnow''s daily table (last updated Oct
+      8, 2025) listed adult (13-64) at $169 weekday and $219 weekend. Official site:
+      buy online ahead of your visit for the best price; the earlier you buy, the
+      more you save.'
     advance_cheaper: true
-    kids_note: "Children 4 and under ski free with a Basin Access Card (official)."
+    kids_note: Children 4 and under ski free with a Basin Access Card (official).
     sources:
-      - { url: "https://www.onthesnow.com/utah/snowbasin/lift-tickets.html", publisher: "OnTheSnow", date: "2025-10-08" }
-      - { url: "https://www.snowbasin.com/tickets-passes/lift-tickets", publisher: "Snowbasin (official)", date: "2026-11-07" }
+    - url: https://www.onthesnow.com/utah/snowbasin/lift-tickets.html
+      publisher: OnTheSnow
+      date: '2025-10-08'
+    - url: https://www.snowbasin.com/tickets-passes/lift-tickets
+      publisher: Snowbasin (official)
+      date: '2026-11-07'
+    adult_day_regular:
+    adult_day_regular_kind:
+    research_notes: shop.snowbasin.com returned 403 (blocked). Did not bypass. No
+      single-day price found. Flex Card is multi-day, so not used.
   sunday-river:
-    season: "2025-26"
-    window_low: null
-    window_high: null
-    note: "No 2026-27 daily price found. Official site says full-day tickets must be purchased online and the earlier you buy, the more you save. OnTheSnow sample online pricing (last updated Nov 4, 2025) listed adult (19-64) at $81 weekday and $117 weekend."
+    season: 2025-26
+    window_low:
+    window_high:
+    note: No 2026-27 daily price found. Official site says full-day tickets must be
+      purchased online and the earlier you buy, the more you save. OnTheSnow sample
+      online pricing (last updated Nov 4, 2025) listed adult (19-64) at $81 weekday
+      and $117 weekend.
     advance_cheaper: true
-    kids_note: null
+    kids_note:
     sources:
-      - { url: "https://www.sundayriver.com/lift-tickets/full-day", publisher: "Sunday River (official)", date: "2026-11-07" }
-      - { url: "https://www.onthesnow.com/maine/sunday-river/lift-tickets.html", publisher: "OnTheSnow", date: "2025-11-04" }
+    - url: https://www.sundayriver.com/lift-tickets/full-day
+      publisher: Sunday River (official)
+      date: '2026-11-07'
+    - url: https://www.onthesnow.com/maine/sunday-river/lift-tickets.html
+      publisher: OnTheSnow
+      date: '2025-11-04'
+  beaver-mountain:
+    season: 2026-27
+    adult_day_regular: 75
+    adult_day_regular_kind: online
+    window_low: 75
+    window_high: 75
+    note: Official 2026-2027 day passes. Adult (12-69) All Day $75, 9 a.m. to 4 p.m.
+      Senior (70+) All Day $60. Adult half day $55. Adult 10-pack $720 at the Logan
+      office or ticket counter, $740 online.
+    advance_cheaper: false
+    kids_note:
+    sources:
+    - url: https://www.skithebeav.com/tickets-and-passes/
+      publisher: Beaver Mountain (official)
+      date: '2026-11-29'
+    research_notes: Single flat price listed with an online Purchase button. No separate
+      window rate shown. The only price difference stated is the 10-pack, which is
+      cheaper at the counter.
+  brian-head:
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
+    window_low: 9
+    window_high:
+    note: 'Official site: 26-27 lift tickets on sale, ''many days starting at $9''.
+      Prices are dynamic. Earlier purchase is cheaper and rates increase the day of.
+      Tickets include a $10 Brian Head Cash resort credit. The online calendar showed
+      $29 to $45 for Nov 30 to Dec 5, 2026.'
+    advance_cheaper: true
+    kids_note:
+    sources:
+    - url: https://www.brianhead.com/lift-tickets/
+      publisher: Brian Head Resort (official)
+      date: '2026-11-29'
+    - url: https://shop.brianhead.com/tickets?step=dates&Link=Lift+Tickets&Department=TICKET%3AWIN&Category=VARIABLE&Item=1DAY
+      publisher: Brian Head Resort online store (official)
+      date: '2026-11-29'
+    research_notes: No window or standard rate published. The calendar does not state
+      the age group for the shown prices. $9 is the site's own 'as low as' claim.
+  powder-mountain:
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
+    window_low: 63
+    window_high: 229
+    note: 'Official site: All-Day Ticket $63 to $229 per day, 9:00am to 8:30pm. Book
+      early and save. Daily tickets are limited. Afternoon $99 (1:30 to 8:30pm). Night
+      $29 (4:00 to 8:30pm). Flex Pass $599 for any 4 days.'
+    advance_cheaper: true
+    kids_note:
+    sources:
+    - url: https://powdermountain.com/lift-tickets
+      publisher: Powder Mountain (official)
+      date: '2026-11-29'
+    research_notes: Page does not print the season year or the age group. Treated
+      as the current 2026-27 season (fetched 2026-11-29, 'new this season' afternoon
+      ticket).
+  sundance:
+    season: 2026-27
+    adult_day_regular: 169
+    adult_day_regular_kind: window
+    window_low: 169
+    window_high: 169
+    note: 'Official 2026/2027 rates. Adult Day (13+) $169, 9am to 4:30pm. Adult afternoon/evening
+      $120. Adult night $75. Child day (6-12) $99. Senior day (65+) $79. Beginner
+      area $59. S-Card: $119 first day, then $109 adult day after that.'
+    advance_cheaper: false
+    kids_note: Child day (6-12) $99.
+    sources:
+    - url: https://www.sundanceresort.com/tickets-passes/
+      publisher: Sundance Mountain Resort (official)
+      date: '2026-11-29'
+    research_notes: One flat day rate, sold online and at the ticket office. Site
+      says the S-Card is the only way to save on the daily rate, so online is not
+      cheaper. S-Card $109 left out of window_low because it needs a card.
+  bear-mountain:
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
+    window_low: 105
+    window_high: 179
+    note: Official Big Bear Mountain Resort site. Approximate online 1-day adult (18-64)
+      price $105 to $179, valid at Snow Valley, Snow Summit and Bear Mountain. Snow
+      Valley only $89 to $109. Teen/senior $91 to $156. Child (5-12) $53 to $90. Window
+      rates are higher.
+    advance_cheaper: true
+    kids_note: Child (5-12) $53 to $90 online. 4 and under and 80+ free.
+    sources:
+    - url: https://www.bigbearmountainresort.com/ski-and-snowboard/lift-tickets
+      publisher: Big Bear Mountain Resort (official)
+      date: '2026-11-29'
+    research_notes: Same ticket as snow-summit. Holiday dates listed are Dec 19-31,
+      2026 and 2027 dates, so this is 2026-27. Window rates not published.
+  china-peak:
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
+    window_low: 129
+    window_high: 179
+    note: Official 2026-2027 winter day pass rates. Adult (13-69) online as low as
+      $139, early/late season as low as $129. Resort (window) rate up to $179. Senior
+      (70-74) $109 to $149. Child (6-12) $39 to $79. Highest rates are day of at the
+      window.
+    advance_cheaper: true
+    kids_note: Child (6-12) as low as $49 online ($39 early/late), up to $79 at the
+      resort. 5 and under free.
+    sources:
+    - url: https://www.skichinapeak.com/lift-tickets
+      publisher: China Peak (official)
+      date: '2026-11-29'
+    research_notes: Window rate is given only as 'up to $179', so adult_day_regular
+      left null. Use 179 as the window ceiling if a number is needed.
+  dodge-ridge:
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
+    window_low: 109
+    window_high: 159
+    note: 'Official site: adult/teen (13-69) variable online daily price ''up to $159''.
+      Window price is higher (full price). Black Friday adult/teen ticket $109, online
+      only Nov 26-30, 2026, valid any day of 2026/27. 4-day pass $316 ($79/day).'
+    advance_cheaper: true
+    kids_note: Youth (6-12) up to $79 online. 5 and under free.
+    sources:
+    - url: https://dodgeridge.com/lift-tickets/
+      publisher: Dodge Ridge (official)
+      date: '2026-11-29'
+    research_notes: No window rate number published. window_low is the Black Friday
+      sale ticket.
+  june-mountain:
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
+    window_low: 139
+    window_high: 169
+    note: 'Official online calendar, 1-day winter lift ticket, Dec 19, 2026 to Jan
+      9, 2027: $139 to $169, each date showing ''Save $30'' to ''Save $50''. Site
+      says book by Dec 14 and save up to 34%. Same-day tickets are window only.'
+    advance_cheaper: true
+    kids_note: Kids 12 and under ski free with a free Kids Season Pass.
+    sources:
+    - url: https://www.junemountain.com/plan-your-trip/lift-tickets
+      publisher: June Mountain (official)
+      date: '2026-11-29'
+    - url: https://book.junemountain.com/ecomm/shop/calendar/11220783/en-US/?productcategoryid=117&days=1&agecategory=8&startmonth=12&startYear=2026
+      publisher: June Mountain online store (official)
+      date: '2026-11-29'
+    research_notes: Calendar did not show the age selected. Kids are free, so prices
+      are adult/teen level. First calendar date is Dec 19, 2026. Price plus savings
+      suggests a non-advance rate near $189 to $199, but that is not printed.
+  kirkwood:
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
+    window_low: 133
+    window_high:
+    note: Official site, dynamic pricing. Online 1-day adult (19-64) price for Nov
+      29, 2026 was $133, child (5-12) $93. The '1-Day Lift Ticket (Advance Purchase)'
+      card showed $199 adult and says 7 days ahead saves up to 15% vs. the peak window
+      price. Epic 1-Day Pass (restricted) $124.
+    advance_cheaper: true
+    kids_note: Child (5-12) $93 online for Nov 29, 2026.
+    sources:
+    - url: https://www.kirkwood.com/plan-your-trip/lift-access/tickets.aspx
+      publisher: Kirkwood Mountain Resort (official)
+      date: '2026-11-29'
+    research_notes: Vail site loaded with no waiting room. Peak window price not published.
+      window_low is just one date's price.
+  mountain-high:
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
+    window_low: 99
+    window_high: 159
+    note: 'Official site: Anytime Flex Ticket $99 to $159, valid 8 hours or until
+      close, sold online. If available, tickets at the resort are up to $20 more than
+      that day''s highest online rate. Valid at East and West resorts. Afternoon $79
+      to $139. Night $69 to $89. Child (12 and under) $59 to $79.'
+    advance_cheaper: true
+    kids_note: Child (12 and under) $59 to $79. One free ticket for a child 5 and
+      under per paying adult.
+    sources:
+    - url: https://www.mthigh.com/site/tickets-and-groups/ticket-pricing/lift-tickets.html
+      publisher: Mountain High (official)
+      date: '2026-11-29'
+    research_notes: Page mentions 2026/27. Flex ticket is the standard all-day ticket.
+      No fixed window rate.
+  northstar:
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
+    window_low: 164
+    window_high:
+    note: Official site, dynamic pricing. Online 1-day adult (19-64) price for Nov
+      29, 2026 was $164, child (5-12) $115. The '1-Day Lift Ticket (Advance Purchase)'
+      card showed $255 adult and says 7 days ahead saves up to 10% vs. the peak window
+      price. Epic 1-Day Pass (restricted) $124.
+    advance_cheaper: true
+    kids_note: Child (5-12) $115 online for Nov 29, 2026.
+    sources:
+    - url: https://www.northstarcalifornia.com/plan-your-trip/lift-access/tickets.aspx
+      publisher: Northstar California (official)
+      date: '2026-11-29'
+    research_notes: Vail site loaded with no waiting room. Peak window price not published.
+      window_low is just one date's price.
+  sierra-at-tahoe:
+    season: 2026-27
+    adult_day_regular: 167
+    adult_day_regular_kind: window
+    window_low: 167
+    window_high: 191
+    note: Official 2026/27 lift ticket rates. Adult (23-64) single day $167 non-peak,
+      $191 peak. Young adult (13-22) and senior (65-79) $152 / $176. Child (5-12)
+      $70 / $79. 3-PAK adult $97/day. Online saves up to 45% vs. walk-up and holiday
+      rates.
+    advance_cheaper: true
+    kids_note: Child (5-12) $70 non-peak, $79 peak. 4 and under and 80+ free.
+    sources:
+    - url: https://sierraattahoe.com/lift-tickets/
+      publisher: Sierra-at-Tahoe (official)
+      date: '2026-11-29'
+    research_notes: Published table rates treated as walk-up (window) rates since
+      online is said to save up to 45%.
+  snow-summit:
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
+    window_low: 105
+    window_high: 179
+    note: Official Big Bear Mountain Resort site. Approximate online 1-day adult (18-64)
+      price $105 to $179, valid at Snow Summit, Bear Mountain and Snow Valley. Snow
+      Valley only $89 to $109. Night session add-on $19. Window rates are higher.
+    advance_cheaper: true
+    kids_note: Child (5-12) $53 to $90 online. 4 and under and 80+ free.
+    sources:
+    - url: https://www.bigbearmountainresort.com/ski-and-snowboard/lift-tickets
+      publisher: Big Bear Mountain Resort (official)
+      date: '2026-11-29'
+    research_notes: Same ticket as bear-mountain. Window rates not published.
+  sugar-bowl:
+    season: 2026-27
+    adult_day_regular: 189
+    adult_day_regular_kind: window
+    window_low: 89
+    window_high: 249
+    note: 'Official rates, adult (23-64). Sun-Fri: online from $89, window $189. Sat
+      and holidays: online from $114, window $249. Midweek ticket $89 (Mon-Thu non-holiday,
+      online only, until Nov 30). Peak blackouts Dec 19, 2026 to Jan 3, 2027, Jan
+      16-18 and Feb 13-21, 2027.'
+    advance_cheaper: true
+    kids_note: Child (6-12) online from $49, window $109 Sun-Fri and $139 Sat/holiday.
+      5 and under free.
+    sources:
+    - url: https://www.sugarbowl.com/tickets
+      publisher: Sugar Bowl Resort (official)
+      date: '2026-11-29'
+    research_notes:
+  beech-mountain:
+    season: 2026-27
+    adult_day_regular: 97
+    adult_day_regular_kind: window
+    window_low: 60
+    window_high: 97
+    note: 'Official 2026-27 adult (13-64) rates: 8 Hour Flex $60 weekday, $97 weekend.
+      12 Hour Flex $86 weekday, $116 weekend. Weekend pricing applies in the holiday
+      period (Dec 21, 2026 to Jan 1, 2027). Early and late season use weekday pricing.
+      All lift tickets add a $2 media fee.'
+    advance_cheaper: false
+    kids_note: 'Juniors 5-12: 8 Hour Flex $50 weekday, $73 weekend. Kids 4 and under
+      ski free.'
+    sources:
+    - url: https://www.beechmountainresort.com/winter-slope-tickets/
+      publisher: Beech Mountain Resort (official)
+      date: '2026-11-29'
+    research_notes: Page lists 2026-27 season dates (opening Nov 21, 2026) next to
+      the prices. Used the 8 Hour Flex as the full-day ticket; multi-day tickets are
+      charged at the 8-hour rate. Prices are fixed, sold online or reload.
+  cataloochee:
+    season: 2026-27
+    adult_day_regular: 116
+    adult_day_regular_kind: window
+    window_low: 76
+    window_high: 116
+    note: 'Official 2026-2027 adult (13-64) Marathon Pass (full day): $116 holiday
+      period and weekends (Sat and Sun), $76 weekdays Mon-Fri non-holiday. 6-hour
+      pass $93 / $58.'
+    advance_cheaper: false
+    kids_note: Youth 5-12 Marathon Pass $93 weekend/holiday, $66 weekday. Ages 0-4
+      free with a full-price adult.
+    sources:
+    - url: https://cataloochee.com/pricing-promos/slope-tickets/
+      publisher: Cataloochee Ski Area (official)
+      date: '2026-11-29'
+    research_notes: Page heading reads 2026 - 2027 Season. Fixed rates; reservations
+      online.
+  sugar-mountain:
+    season: 2026-27
+    adult_day_regular: 104
+    adult_day_regular_kind: window
+    window_low: 65
+    window_high: 104
+    note: 'Official 2026-27 adult (12+) full day (9am-4:30pm): $65 Mon-Fri, $104 Saturday,
+      Sunday and holiday. Holiday rates apply Dec 17, 2026 to Jan 1, 2027. MLK and
+      Presidents Day Mondays are midweek rates.'
+    advance_cheaper: false
+    kids_note: Juniors 5-11 full day $54 Mon-Fri, $76 weekend/holiday. Kids 4 and
+      under $4.
+    sources:
+    - url: https://skisugar.com/tickets/
+      publisher: Sugar Mountain Resort (official)
+      date: '2026-11-29'
+    research_notes: Tickets are sold first come, first served at the window. Online
+      sales are reload only, up to 2 days ahead. Weekday column spans Mon-Thurs and
+      Friday (colspan in table).
+  mount-bohemia:
+    season: 2026-27
+    adult_day_regular: 107
+    adult_day_regular_kind: online
+    window_low: 107
+    window_high: 107
+    note: 'Official 2026-2027 daily lift ticket rate: $107.00. Buy online before you
+      arrive. FastPass add-on $25 per day.'
+    advance_cheaper: false
+    kids_note:
+    sources:
+    - url: https://www.mtbohemia.com/tickets-passes/
+      publisher: Mount Bohemia (official)
+      date: '2026-11-29'
+    research_notes: Page shows one daily rate, with no age split and no window rate.
+      Treated as the adult online price.
+  nubs-nob:
+    season: 2026-27
+    adult_day_regular: 120
+    adult_day_regular_kind: window
+    window_low: 85
+    window_high: 120
+    note: 'Official 2026-27 open-to-close window rates, adult 20-69: $120 holiday
+      and Saturday, $102 Friday and Sunday, $85 Monday-Thursday. Online tickets are
+      $5 less. Non-holiday Mondays are $10 off the window rate.'
+    advance_cheaper: true
+    kids_note: Teen 13-19 $95 / $90 / $75. Child 9-12 $85 / $80 / $65. Ages 8 and
+      under and 70+ free.
+    sources:
+    - url: https://shop.nubsnob.com/tickets
+      publisher: Nub's Nob (official ticket store)
+      date: '2026-11-29'
+    research_notes: Holiday periods 12/26/26-1/2/27, 1/16-17/27, 2/13-14/27. Regular
+      uses the Saturday rate; Sunday is $102. Online calendar showed $60 for Dec 18
+      and $80 most weekend dates in December (with the $5 online discount); not used
+      as window_low since age is not labeled.
+  bear-creek:
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
+    window_low: 55
+    window_high:
+    note: 'Official 2026-27 adult (19-60) extended day ticket (open to close): weekday
+      starting at $55, weekend and holiday starting at $72. The earlier you buy, the
+      more you save. Plus a $5 RFID card fee.'
+    advance_cheaper: true
+    kids_note: 'Youth 6-18 and seniors 61-69: weekday from $49, weekend from $67.
+      Kids 5 and under and 70+ free.'
+    sources:
+    - url: https://www.bcmountainresort.com/activities/ski-snowboarding/lift-tickets-packages/
+      publisher: Bear Creek Mountain Resort (official)
+      date: '2026-11-29'
+    research_notes: Only 'starting at' prices. Resort holidays Dec 25, 2026-Jan 3,
+      2027; Jan 16-18; Feb 13-15, 2027.
+  blue-mountain-pa:
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
+    window_low: 55
+    window_high:
+    note: Official 2026/27 8-hour lift ticket starting at $55. Tickets must be bought
+      online. The earlier you buy, the more you save.
+    advance_cheaper: true
+    kids_note:
+    sources:
+    - url: https://www.skibluemt.com/lift-ticket-deals/
+      publisher: Blue Mountain Resort (official)
+      date: '2026-11-29'
+    research_notes: Only 'starting at' prices; age not stated for the $55. No window
+      sales.
+  elk-mountain:
+    season: 2026-27
+    adult_day_regular: 98
+    adult_day_regular_kind: online
+    window_low: 82
+    window_high: 98
+    note: 'Official 2026-27 adult (18-64) 8-hour ticket: $82 Mon-Thu, $86 Friday,
+      $98 weekends and holidays. Extended ticket (8:30am-9pm, Thu-Sat): $94 Thu/Fri,
+      $104 Saturday and holidays. Prices are online reload prices; a first-time online
+      buy adds a $5 media charge.'
+    advance_cheaper: false
+    kids_note: 'Junior 12-17 and senior 65-74 8-hour: $68 / $72 / $85. Child 6-11:
+      $57 / $62 / $73.'
+    sources:
+    - url: https://www.elkskier.com/lift-tickets/
+      publisher: Elk Mountain Ski Resort (official)
+      date: '2026-11-29'
+    research_notes: Holiday rates Dec 24, 2026-Jan 1, 2027, Jan 18 and Feb 15, 2027.
+      Window rate not stated separately. window_high uses 8-hour; the extended ticket
+      tops out at $104.
+  montage-mountain:
+    season: 2026-27
+    adult_day_regular: 93
+    adult_day_regular_kind: window
+    window_low: 93
+    window_high: 99
+    note: 'Official adult (12+) daily rates: 8-hour flex $93, extended full day (9am-9pm)
+      $99, 6-hour $84, 4-hour $75, night $64. Same price every day. Ski-For-All special:
+      $45 Mon-Thu non-holiday, rentals included before 4pm.'
+    advance_cheaper: false
+    kids_note: Children 6-11 $39 any day, any time. 5 and under free.
+    sources:
+    - url: https://www.montagemountainresorts.com/dailyrates/
+      publisher: Montage Mountain Resorts (official)
+      date: '2026-11-29'
+    research_notes: Page has no season label. Ski-For-All blackouts list Jan 18 and
+      Feb 15, which are the 2027 MLK and Presidents Day Mondays, so the rates are
+      for 2026-27. Used 8-hour as the comparable full day.
+  greek-peak:
+    season: 2026-27
+    adult_day_regular: 125
+    adult_day_regular_kind: online
+    window_low: 125
+    window_high: 125
+    note: 'Official 2026/2027 pricing (subject to change): 1-Day Lift Ticket, open
+      to close, $125. 3-Day Pass $249 ($83 per day). Night ticket $79. Beginner Area
+      Pass $68. No ticket windows; all tickets must be bought online before arrival.'
+    advance_cheaper: false
+    kids_note: Ages 6 and under ski free.
+    sources:
+    - url: https://www.greekpeak.net/lift-tickets/
+      publisher: Greek Peak Mountain Resort (official)
+      date: '2026-11-29'
+    research_notes: Single published day price, no age split stated. No window sales.
+  holiday-valley:
+    season: 2026-27
+    adult_day_regular: 120
+    adult_day_regular_kind: online
+    window_low: 100
+    window_high: 120
+    note: 'Official adult rates: weekend/holiday all day $120, weekend/holiday 8-hour
+      $115, weekday (non-holiday) all day $100, weekday 8-hour $96. Plus a one-time
+      $5 RFID card fee. Tickets on sale Oct 1, 2026.'
+    advance_cheaper: false
+    kids_note: 'Junior: weekend/holiday all day $95, weekday all day $81.'
+    sources:
+    - url: https://www.holidayvalley.com/lift-tickets/
+      publisher: Holiday Valley (official)
+      date: '2026-11-29'
+    research_notes: Season inferred from 'Lift tickets will go on sale on Thursday,
+      October 1, 2026.' Prices shown with Buy Now buttons; window rate not stated
+      separately. A 'Saturday & Sunday All Day' adult ticket is $190 (two days).
+  monarch-mountain:
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
+    window_low: 69
+    window_high:
+    note: 'Online tickets are dynamically priced by date. ''Lift tickets start at
+      just $69 online.'' Window prices may be up to 40% higher than online. Migration
+      ticket: season pass holders from other mountains ski for $69 Monday through
+      Friday (window only). Super-Seniors (69+) get a $25 Monarch Only Season Pass.'
+    advance_cheaper: true
+    kids_note:
+    sources:
+    - url: https://skimonarch.com/tickets/
+      publisher: Monarch Mountain (official)
+      date: '2026-11-29'
+    research_notes: Page does not print a season label next to prices; footer 2026,
+      Migration and Partner offers current. Military table (Adult $69 standard, $119
+      peak) is military only, not used.
+  powderhorn:
+    season: 2026-27
+    adult_day_regular: 109
+    adult_day_regular_kind: window
+    window_low: 89
+    window_high: 129
+    note: '2026-27 Adult & Teen (13-74) All-Mountain Day Ticket. Walk-Up: $109 Monday-Thursday,
+      $119 Friday-Sunday, $129 Holiday. Online: $89 Monday-Thursday, $99 Friday-Sunday,
+      $109 Holiday. Online saves up to $20 on walk-up rates. Prices exclude the $5
+      RFID media fee. Holiday pricing Dec. 21, 2026 to Jan. 3, 2027, Jan 16-18, and
+      Feb 13-15, 2027. 4-Packs $69.75 a day before prices increase December 2 (sold
+      until 12/17).'
+    advance_cheaper: true
+    kids_note: Junior (6-12) online $39/$49/$59, walk-up $59/$69/$79 (Mon-Thu/Fri-Sun/Holiday).
+    sources:
+    - url: https://www.powderhorn.com/tickets27/
+      publisher: Powderhorn Mountain Resort (official)
+      date: '2026-11-29'
+    research_notes:
+  ski-cooper:
+    season: 2026-27
+    adult_day_regular: 99
+    adult_day_regular_kind:
+    window_low: 49
+    window_high: 99
+    note: '2026-27 Day Pass Pricing, Ages 22-68: $49 Mondays-Fridays (Discounted Rate,
+      not during holidays or spring break), $99 Saturdays & Sundays (Full Rate), $99
+      Holidays & Spring Break (Full Rate). Holding prices at last year''s rates. Holiday/Spring
+      Break dates: Dec. 19, 2026-Jan. 3, 2027, Jan. 15-17, 2027, Feb. 12-14, 2027,
+      Mar. 13-26, 2027. Ages 15-21: $40 weekday, $69 weekend/holiday.'
+    advance_cheaper:
+    kids_note: Ages 6-14 $35 every day. Ages 5 & under and 69+ should buy a season
+      pass for the best price.
+    sources:
+    - url: https://www.skicooper.com/cooper-day-pass/
+      publisher: Ski Cooper (official)
+      date: '2026-11-29'
+    research_notes: Page does not say whether these are window or online prices. Ski
+      Cooper calls the $99 weekend price the Full Rate; caller may prefer 99 as the
+      regular number.
+  sunlight-mountain:
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
+    window_low: 74
+    window_high:
+    note: Single & Multi-Day Tickets 'From $74'. Booking online in advance ensures
+      the best prices. Sunny 6 Pack (six transferable full-day tickets) starting at
+      $419, offer ends November 30, 2026.
+    advance_cheaper: true
+    kids_note:
+    sources:
+    - url: https://sunlightmtn.com/lift-tickets/
+      publisher: Sunlight Mountain Resort (official)
+      date: '2026-11-29'
+    research_notes: From-price only, not tied to an age on the page. Same page lists
+      2026-27 season passes, so treated as current season.
+  wolf-creek:
+    season: 2026-27
+    adult_day_regular: 96
+    adult_day_regular_kind: window
+    window_low: 96
+    window_high: 110
+    note: '2026-2027 Day Tickets, Adult (13-64) All Day: $96 regular rates (all dates
+      besides peak), $110 peak rates. Peak dates: Dec 20-23, 26-31; Jan 1-2, 16-17;
+      Feb 12-14; Mar 14-18. Senior (65-79) $66 regular, $80 peak. Half day $80 regular.
+      Beginner lifts all ages $54. 80+ ski free. Online presale opens once Wolf Creek
+      runs 7 days a week.'
+    advance_cheaper: false
+    kids_note: Child (6-12) $47 regular, $57 peak. Tot (5 & under) $6.
+    sources:
+    - url: https://wolfcreekski.com/tickets-passes/
+      publisher: Wolf Creek Ski Area (official)
+      date: '2026-11-29'
+    research_notes: Page does not label these window vs online; one rate table, online
+      buying is for time and a reloadable ticket, not a discount. Kind set to window
+      as the posted standard rate.
+  bolton-valley:
+    season: 2026-27
+    adult_day_regular: 119
+    adult_day_regular_kind: window
+    window_low: 99
+    window_high: 119
+    note: 'Adult Full Day (9am-4pm) retail: $99 Midweek Non-Peak, $119 Weekend/Peak.
+      ''All The Hours'' (Tue-Sat 9am-10pm) $109 / $129. $49 Mondays on non-peak Mondays.
+      Prices exclude the $5 RFID card. Peak periods: December 26, 2026 - January 2,
+      2027; January 16-18, 2027; February 13-20, 2027. Buying in advance online is
+      the best way to save; current online price may be below retail.'
+    advance_cheaper: true
+    kids_note: Youth (6-17) Full Day $89 midweek, $99 weekend/peak. Children 5 & under
+      free (RFID card $5). 75 & over $20.
+    sources:
+    - url: https://www.boltonvalley.com/winter/tickets-passes/lift-tickets/
+      publisher: Bolton Valley (official)
+      date: '2026-11-29'
+    research_notes: Table order read as adult then youth per column (midweek $99/$89,
+      weekend $119/$99). Page calls these retail prices; kind set to window.
+  jay-peak:
+    season: 2026-27
+    adult_day_regular: 125
+    adult_day_regular_kind: window
+    window_low: 69
+    window_high: 149
+    note: '2026+27 Adult (19-64) day tickets. Window rate (on-site, day-of): $125
+      Midweek Mon-Thu, $145 Weekends Fri-Sun, $149 Holidays. Advance online: $105
+      / $125 / $129 (save $20, not available day-of). Early Season 1-Day tickets $69
+      for adults, juniors and seniors from Saturday, November 28, until more terrain
+      opens. M4 4-pack $329+tx by December 1, 2026.'
+    advance_cheaper: true
+    kids_note: Junior (6-18) window $103/$122/$125, online $83/$102/$105. Toddler
+      (5 & under) $50/$67/$69.
+    sources:
+    - url: https://jaypeakresort.com/skiing-riding/tickets-passes/202627-lift-tickets
+      publisher: Jay Peak Resort (official)
+      date: '2026-11-29'
+    research_notes:
+  mad-river-glen:
+    season: 2026-27
+    adult_day_regular: 129
+    adult_day_regular_kind: online
+    window_low: 129
+    window_high: 129
+    note: 2026-2027 Day Tickets, Adult Full Day $129 (online). Ticket prices are higher
+      at the window (amount not shown). Co-op shareholders get 15% off ($110). Half
+      day $93. Day ticket sales are limited, mainly on weekends and holidays.
+    advance_cheaper: true
+    kids_note: Jr (6-18)/Senior (65+) Full Day $103.
+    sources:
+    - url: https://www.madriverglen.com/lift-tickets/
+      publisher: Mad River Glen (official)
+      date: '2026-11-29'
+    research_notes: One full-day adult price for all dates. Holiday dates listed but
+      no separate holiday price.
+  magic-mountain:
+    season: 2026-27
+    adult_day_regular: 129
+    adult_day_regular_kind: window
+    window_low: 114
+    window_high: 129
+    note: '26/27 Daily Tickets, Adult (18-64) all day until 4pm: $114 online, $129
+      in person. Same-day walk-up purchases add a $14 service fee. Vermont sales tax
+      added. RFID card $5 first time. Everyone is a Local Day: $79 online, $89 in
+      person on non-holiday Thursdays. Magic is open Thursdays-Sundays plus holiday
+      weeks.'
+    advance_cheaper: true
+    kids_note: Youth (6-17) $104 online, $119 in person. Kids under 6 $5.
+    sources:
+    - url: https://www.magicmtn.com/lift-ticket-info
+      publisher: Magic Mountain (official)
+      date: '2026-11-29'
+    research_notes:
+  smugglers-notch:
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
+    window_low: 65
+    window_high: 129
+    note: '2026/2027 Full Day rates, Adult (19-64): $65 Early/Late Season (Opening-December
+      17, 2026 and March 29, 2027-Closing), $89 Regular Season Monday-Thursday (December
+      18, 2026-March 28, 2027), $129 Peak (Fri-Sun in regular season and holidays
+      December 26, 2026-January 3, 2027, January 18, 2027 and February 13-21, 2027).
+      Winter 2026/2027 ticket sales ''available soon''. Daily sales are capped.'
+    advance_cheaper:
+    kids_note: 'Youth (6-18) & Senior (65+): $49 / $75 / $104. Youth 5 & under free.'
+    sources:
+    - url: https://www.smuggs.com/tickets-passes/lift-tickets/
+      publisher: Smugglers' Notch Resort (official)
+      date: '2026-11-29'
+    research_notes: Page does not say window or online. Online reload is described
+      as a saving but no amount given.
+  sugarbush:
+    season: 2026-27
+    adult_day_regular:
+    adult_day_regular_kind:
+    window_low: 133
+    window_high:
+    note: 'All Mountain Lift Ticket (Lincoln Peak + Mt. Ellen) ''starting at just
+      $133'', every day of the season, online eTicket. Mt. Ellen-only ticket ''starting
+      at just $50''. $99 Best Deal Ticket good any day of the 26/27 season plus a
+      bonus day. 26/27 Quad Pack: four transferable All Mountain tickets at $119 each.
+      Lift tickets from $99/day bundled with lodging.'
+    advance_cheaper:
+    kids_note:
+    sources:
+    - url: https://www.sugarbush.com/plan-your-trip/lift-tickets
+      publisher: Sugarbush Resort (official)
+      date: '2026-11-29'
+    research_notes: Dynamic from-price only. Page says there is no ticket window line
+      (online purchase, RFID pickup). $99 Best Deal and $50 Mt. Ellen kept out of
+      window_low.

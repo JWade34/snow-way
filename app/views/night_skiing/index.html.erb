@@ -1,0 +1,45 @@
+<% entries = @entries %>
+<% states = NightSkiing.states %>
+<% by_state = entries.group_by { |e| e.resort.state_province }.sort_by { |s, l| [ -l.size, s ] } %>
+<% answer = "#{entries.size} of the #{NightSkiing.checked_count} North American ski resorts Snow Way checked run night skiing this season, most of them in #{by_state.first(3).map(&:first).to_sentence}." %>
+<% faqs = [] %>
+<% faqs << { question: "Which ski resorts offer night skiing?", answer: "#{answer} The full list with nights and hours is below." } %>
+<% by_state.first(6).each do |state, list| %>
+  <% faqs << { question: "Where can you night ski in #{state}?", answer: "#{list.map { |e| "#{e.resort.name}#{" (#{NightSkiing.line(e.info)})" if NightSkiing.line(e.info)}" }.to_sentence}." } %>
+<% end %>
+<% faqs << { question: "Is night skiing cheaper?", answer: "Usually. Night tickets listed on resort sites include #{entries.select { |e| e.info["ticket_note"].present? }.first(3).map { |e| "#{e.resort.name}: #{e.info["ticket_note"].sub(/\.\z/, "")}" }.join("; ")}." } if entries.count { |e| e.info["ticket_note"].present? } >= 2 %>
+<% content_for(:title, fit_title("Night Skiing: #{entries.size} Ski Resorts With Night Skiing (Nights, Hours) | Snow Way", "Night Skiing: Resorts, Nights and Hours | Snow Way")) %>
+<% content_for(:description, "#{answer} Nights, hours, lit runs and night ticket prices from each resort's site, plus a near-me finder.".truncate(300)) %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "CollectionPage", "name" => "Ski resorts with night skiing", "url" => absolute_url(night_skiing_path), "author" => author_schema, "dateModified" => NightSkiing.checked_on.iso8601,
+          "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
+        breadcrumb_schema([ [ "Night Skiing", nil ] ]),
+        { "@type" => "ItemList", "name" => "Ski resorts with night skiing", "itemListElement" => entries.each_with_index.map { |e, i| { "@type" => "ListItem", "position" => i + 1, "name" => e.resort.name, "url" => absolute_url(resort_path(e.resort)) } } },
+        faq_schema(faqs) ] }) %>
+<% end %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-3xl mx-auto px-4 sm:px-6 py-8" data-controller="bike-nearby" data-bike-nearby-base-value="/resorts/" data-bike-nearby-noun-value="resorts with night skiing" data-bike-nearby-unit-value="" data-bike-nearby-parks-value="<%= entries.map { |e| { s: e.resort.slug, n: e.resort.name, r: e.resort.state_province, la: e.resort.latitude.to_f.round(3), lo: e.resort.longitude.to_f.round(3), t: NightSkiing.line(e.info) }.compact }.to_json %>">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Night Skiing", nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Night skiing: resorts with lights on</h1>
+    <%= render "shared/byline", date: NightSkiing.checked_on %>
+    <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5" data-bike-nearby-target="prompt">
+      <p class="text-slate-200 leading-relaxed"><%= answer %></p>
+      <button type="button" data-action="bike-nearby#locate" class="mt-4 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-5 py-3 transition">📍 Night skiing near me</button>
+      <p class="text-xs text-slate-400 mt-2">Your location stays in your browser.</p>
+    </section>
+    <p class="text-slate-300 text-sm mb-3" aria-live="polite" data-bike-nearby-target="status"></p>
+    <ul class="space-y-2 mb-8" data-bike-nearby-target="results"></ul>
+    <% if states.any? %>
+      <nav class="mb-8" aria-label="Night skiing by state"><ul class="flex flex-wrap gap-2 text-sm"><% states.each do |s, l| %><li><%= link_to "#{s} (#{l.size})", night_skiing_state_path(state: NightSkiing.state_slug(s)), class: "inline-block border border-slate-600 hover:border-cyan-400 rounded-full px-3 py-1.5" %></li><% end %></ul></nav>
+    <% end %>
+    <% by_state.each do |state, list| %>
+      <h2 class="text-xl font-bold mb-3">Night skiing in <%= state %></h2>
+      <%= render "night_skiing/list", entries: list, totals: @totals, show_state: false %>
+    <% end %>
+    <p class="text-xs text-slate-400 mb-8">Nights and hours as each resort lists them for 2026-27, checked <%= NightSkiing.checked_on.strftime("%B %-d, %Y") %>. Night sessions usually start once there's enough snow, and holiday weeks can add nights.</p>
+    <%= render "shared/inline_signup" %>
+    <%= render "shared/faq", faqs: faqs, heading: "Night skiing: questions" %>
+  </main>
+</div>

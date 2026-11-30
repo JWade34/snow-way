@@ -20,6 +20,9 @@
 <% SitePages.report_paths.each do |path| %>
   <url><loc><%= SitePages.url(path) %></loc><lastmod><%= path.split("/").last %></lastmod></url>
 <% end %>
+<% SitePages.night_skiing_paths.each do |path| %>
+  <url><loc><%= SitePages.url(path) %></loc><lastmod><%= NightSkiing.checked_on.iso8601 %></lastmod></url>
+<% end %>
 <% SitePages.snowmobile_paths.each do |path| %>
   <url><loc><%= SitePages.url(path) %></loc><lastmod><%= SnowmobileTown.checked_on.iso8601 %></lastmod></url>
 <% end %>

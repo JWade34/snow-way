@@ -6,7 +6,7 @@ const KEY = "snowway_near_me"
 
 export default class extends Controller {
   static targets = ["status", "results", "prompt"]
-  static values = { parks: Array }
+  static values = { parks: Array, base: { type: String, default: "/bike-parks/" }, noun: { type: String, default: "bike parks" }, unit: { type: String, default: "day" } }
 
   connect() {
     try {
@@ -17,13 +17,13 @@ export default class extends Controller {
 
   locate() {
     if (!navigator.geolocation) { this.statusTarget.textContent = "Your browser doesn't support location. Pick a state below."; return }
-    this.statusTarget.textContent = "Finding bike parks near you…"
+    this.statusTarget.textContent = `Finding ${this.nounValue} near you…`
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const lat = Math.round(pos.coords.latitude * 100) / 100, lon = Math.round(pos.coords.longitude * 100) / 100
         try { localStorage.setItem(KEY, JSON.stringify({ lat, lon, at: Date.now() })) } catch (e) {}
         this.render(lat, lon)
-        window.posthog?.capture?.("bike_near_me_located")
+        window.posthog?.capture?.("near_me_located", { list: this.nounValue })
         window.snowwayApp?.haptic?.("success")
       },
       () => { this.statusTarget.textContent = "Location wasn't shared. Pick a state below instead." },
@@ -36,12 +36,12 @@ export default class extends Controller {
       .map((p) => ({ ...p, mi: this.miles(lat, lon, p.la, p.lo) }))
       .sort((a, b) => a.mi - b.mi)
       .slice(0, 12)
-    this.statusTarget.textContent = `The ${nearest.length} closest bike parks (straight-line miles).`
+    this.statusTarget.textContent = `The ${nearest.length} closest ${this.nounValue} (straight-line miles).`
     if (this.hasPromptTarget) this.promptTarget.classList.add("hidden")
     this.resultsTarget.innerHTML = nearest.map((p) => `
-      <li><a href="/bike-parks/${encodeURIComponent(p.s)}" class="flex justify-between gap-3 bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 hover:border-cyan-500 rounded-lg px-4 py-3 transition">
-        <span><span class="font-semibold">${this.escape(p.n)}</span><span class="block text-xs text-slate-400">${this.escape(p.r)} · ~${p.mi} mi${p.t ? " · " + p.t + " trails" : ""}</span></span>
-        ${p.p ? `<span class="text-cyan-300 font-bold self-center">${this.escape(p.p)} <span class="text-xs text-slate-400 font-normal">day</span></span>` : ""}
+      <li><a href="${this.baseValue}${encodeURIComponent(p.s)}" class="flex justify-between gap-3 bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 hover:border-cyan-500 rounded-lg px-4 py-3 transition">
+        <span><span class="font-semibold">${this.escape(p.n)}</span><span class="block text-xs text-slate-400">${this.escape(p.r)} · ~${p.mi} mi${p.t ? " · " + this.escape(p.t) : ""}</span></span>
+        ${p.p ? `<span class="text-cyan-300 font-bold self-center">${this.escape(p.p)} <span class="text-xs text-slate-400 font-normal">${this.escape(this.unitValue)}</span></span>` : ""}
       </a></li>`).join("")
   }
 

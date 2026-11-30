@@ -1,0 +1,27 @@
+<% st, entries = @state, @entries %>
+<% unconfirmed = NightSkiing.unconfirmed_in(st) %>
+<% answer = "#{entries.size == 1 ? "One #{st} ski resort has confirmed night skiing for 2026-27" : "#{entries.size} #{st} ski resorts run night skiing"}: #{entries.map { |e| "#{e.resort.name}#{" (#{NightSkiing.line(e.info)})" if NightSkiing.line(e.info)}" }.to_sentence}.#{" We couldn't confirm 2026-27 night hours for #{unconfirmed.map(&:name).to_sentence}." if unconfirmed.any?}" %>
+<% faqs = [ { question: "Where can you night ski in #{st}?", answer: answer } ] %>
+<% cheap = entries.select { |e| e.info["ticket_note"].present? } %>
+<% faqs << { question: "How much is night skiing in #{st}?", answer: cheap.map { |e| "#{e.resort.name}: #{e.info["ticket_note"].sub(/\.\z/, "")}" }.join(". ") + "." } if cheap.any? %>
+<% content_for(:title, fit_title("Night Skiing in #{st}: #{entries.size} Resorts, Nights and Hours | Snow Way", "Night Skiing in #{st} | Snow Way")) %>
+<% content_for(:description, answer.truncate(300)) %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "CollectionPage", "name" => "Night skiing in #{st}", "url" => absolute_url(night_skiing_state_path(state: NightSkiing.state_slug(st))), "author" => author_schema, "dateModified" => NightSkiing.checked_on.iso8601 },
+        breadcrumb_schema([ [ "Night Skiing", night_skiing_path ], [ st, nil ] ]), faq_schema(faqs) ] }) %>
+<% end %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Night Skiing", night_skiing_path ], [ st, nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Night skiing in <%= st %></h1>
+    <%= render "shared/byline", date: NightSkiing.checked_on %>
+    <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5"><p class="text-slate-200 leading-relaxed"><%= answer %></p></section>
+    <h2 class="text-xl font-bold mb-3">Resorts with night skiing</h2>
+    <%= render "night_skiing/list", entries: entries, totals: @totals, show_state: false %>
+    <%= render "shared/inline_signup" %>
+    <%= render "shared/faq", faqs: faqs, heading: "Night skiing in #{st}: questions" %>
+    <p class="text-sm mb-8"><%= link_to "All night skiing", night_skiing_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "#{st} ski resorts", "/ski-resorts/#{st.parameterize}", class: "text-cyan-300 underline underline-offset-2" %></p>
+  </main>
+</div>

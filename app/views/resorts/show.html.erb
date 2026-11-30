@@ -220,6 +220,9 @@
       <% rank = list.index { |r, _| r.id == @resort.id } %>
       <p class="mb-3 text-sm text-slate-300">When to go: <%= @resort.name %> snows most often in <%= sm.name %><%= rank && rank < 25 ? ", where it ranks #{(rank + 1).ordinalize} of #{list.size} #{kind == :measured ? "western US resorts with snow stations" : "resorts measured at NOAA weather stations"}" : "" %>. See the <%= link_to "best places to ski in #{sm.name}", ski_month_path(sm), class: "text-cyan-300 underline underline-offset-2" %>.</p>
     <% end %>
+    <% if (night = NightSkiing.info(@resort)) %>
+      <p class="mb-3 text-sm text-slate-300">🌙 Night skiing: <%= NightSkiing.line(night) || "yes" %><% if night["ticket_note"].present? %> · <%= night["ticket_note"] %><% end %>. <%= link_to "All night skiing", night_skiing_path, class: "text-cyan-300 underline underline-offset-2" %></p>
+    <% end %>
     <% if (sled = SnowmobileTown.for_resort(@resort).first) %>
       <p class="mb-3 text-sm text-slate-300">🛷 Snowmobiling nearby: <%= link_to "snowmobile rentals in #{sled.name}", sled.path, class: "text-cyan-300 underline underline-offset-2" %> (prices, tours, license rules).</p>
     <% end %>

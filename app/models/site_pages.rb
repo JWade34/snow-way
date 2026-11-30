@@ -73,6 +73,11 @@ module SitePages
     GearItem.visible.exists? ? [ "/what-i-ride" ] : []
   end
 
+  def night_skiing_paths
+    return [] if NightSkiing.slugs.empty?
+    [ "/night-skiing" ] + NightSkiing.states.keys.map { |s| "/night-skiing-in-#{NightSkiing.state_slug(s)}" }
+  end
+
   def snowmobile_paths
     return [] if SnowmobileTown.all.empty?
     [ "/snowmobile-rentals" ] + SnowmobileTown.all.reject(&:thin?).map(&:path)
@@ -88,7 +93,7 @@ module SitePages
   end
 
   def all_paths
-    static_paths + optional_paths + snowmobile_paths + closest_paths + bike_park_paths + resort_paths + comparison_paths + month_paths + travel_paths + trip_route_paths + region_paths + hub_paths + guide_paths + report_paths
+    static_paths + optional_paths + night_skiing_paths + snowmobile_paths + closest_paths + bike_park_paths + resort_paths + comparison_paths + month_paths + travel_paths + trip_route_paths + region_paths + hub_paths + guide_paths + report_paths
   end
 
   def url(path)

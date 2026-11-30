@@ -1,0 +1,19 @@
+<%# locals: (entries:, totals:, show_state: true) -%>
+<ul class="space-y-2 mb-8">
+  <% entries.each do |e| %>
+    <% r, i = e.resort, e.info %>
+    <li class="bg-slate-800/40 border border-slate-700 rounded-xl p-4">
+      <div class="flex justify-between gap-3">
+        <div>
+          <h3 class="font-bold"><%= link_to r.name, resort_path(r), class: "hover:text-cyan-300" %></h3>
+          <p class="text-xs text-slate-400"><%= show_state ? r.state_province : "" %><%= " · " if show_state && i["terrain"].present? %><%= i["terrain"] %></p>
+        </div>
+        <span class="text-right shrink-0 whitespace-nowrap text-cyan-300 font-bold self-start"><%= inches(totals.fetch(r.id, 0.0)) %> <span class="text-xs text-slate-400 font-normal">7-day</span></span>
+      </div>
+      <p class="text-sm text-slate-200 mt-2"><strong>Nights:</strong> <%= NightSkiing.line(i) || "See resort site" %></p>
+      <% if i["ticket_note"].present? %><p class="text-sm text-slate-300"><strong class="text-white">Night ticket:</strong> <%= i["ticket_note"] %></p><% end %>
+      <% if i["season_note"].present? %><p class="text-xs text-slate-400 mt-1"><%= i["season_note"] %></p><% end %>
+      <% if i["source"].present? %><p class="text-xs mt-1"><%= link_to "Official hours ↗", i["source"], target: "_blank", rel: "nofollow noopener", class: "text-slate-400 underline" %></p><% end %>
+    </li>
+  <% end %>
+</ul>

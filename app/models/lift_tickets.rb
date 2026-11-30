@@ -25,4 +25,16 @@ module LiftTickets
   def for(resort)
     publishable[resort.slug]
   end
+
+  # Standard regular-season adult full-day price (window, or the standard online price where there is no window).
+  # Dynamic "from" prices are left out so resorts compare on the same basis.
+  def regular(resort)
+    d = (data["resorts"] || {})[resort.slug]
+    d && d["season"].to_s == SEASON && Array(d["sources"]).any? && d["adult_day_regular"].presence&.to_f
+  end
+
+  # [[resort, price], ...] cheapest first, among resorts with a comparable regular price.
+  def cheapest(resorts)
+    resorts.filter_map { |r| (p = regular(r)) && [ r, p ] }.sort_by(&:last)
+  end
 end

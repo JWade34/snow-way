@@ -163,14 +163,17 @@ big-sky:
   - name: Summit All Terrain Rentals
     url: https://www.summitatr.com/
     kind: rental
-    price_note: Prices not shown on the website. Self-guided Polaris rentals with
-      a GPS route on 16 miles of groomed trails.
-    price_from_usd:
-    per:
-    includes: Sled, helmet, goggles, GPS, damage and medical coverage with a $1,000
-      deductible. Winter gear package $40 per person.
+    price_note: Self-guided 'Show up and Ride' rentals at the Big Sky shop on Gallatin
+      Road. 2026 Polaris 650 Switchback XC (1 rider) is $225 for 2 hours, $300 for
+      4 hours and $350 for 1 day. 2-up model $275, $350 and $400. Mountain sleds $250
+      to $480. Taxes and fees extra. Season December 2 to April 15, weather permitting.
+    price_from_usd: 350
+    per: day
+    includes: Insurance with a $1,000 deductible, helmet, goggles and fuel on 650
+      models. 850 models pay for fuel used. GPS with a preset route on 16 miles of
+      groomed trails. Gear package (suit, boots, gloves) extra.
     min_age_driver: 18
-    source: https://www.summitatr.com/about/faq/
+    source: https://www.summitatr.com/snowmobile-rentals-big-sky/show-up-and-ride-snowmobiles-rentals/
   tour_query: snowmobile tour Big Sky Montana
   sources:
   - https://bigskyresort.com/winter-activities/snowmobile-tours
@@ -756,6 +759,16 @@ hayward:
     includes:
     min_age_driver:
     source: https://members.haywardareachamber.com/list/member/hayward-power-sports-882
+  - name: Lakewoods Resort (Cable)
+    url: https://www.lakewoodsresort.com/rentals/
+    kind: rental
+    price_note:
+    price_from_usd:
+    per:
+    includes: Half the total rental rate per sled is charged as a deposit when you
+      reserve. Late fee $25 per 15 minutes.
+    min_age_driver:
+    source: https://www.lakewoodsresort.com/wp-content/uploads/2026/01/25-26-snowmobile-rate-brochure.png
   tour_query: snowmobile tour Hayward Wisconsin
   sources:
   - https://www.travelwisconsin.com/article/snowmobiling/winter-thrills-await-on-haywards-snowmobile-trails
@@ -1141,13 +1154,14 @@ lake-placid:
     url: https://lakeplacidsnowmobilingandgokarts.com/snowmobiles/
     kind: guided tour
     price_note: 90-minute guided tours on new Ski-Doo Expedition and Renegade sleds
-      over farm fields and state trails. Prices are on the booking page only. Based
-      at 129 Hobart Rd, Gabriels, near Saranac Lake.
+      over farm fields and state trails. One or two riders per sled. Prices are on
+      the booking page only. Based at 129 Hobart Rd, Gabriels, near Saranac Lake.
     price_from_usd:
     per: tour
-    includes:
+    includes: Helmets with full face shields. Heated hand warmers for drivers. Extra
+      cold-weather gear on request when booking. No experience needed.
     min_age_driver: 18
-    source: https://lakeplacidsnowmobilingandgokarts.com/snowmobiles/
+    source: https://lakeplacidsnowmobilingandgokarts.com/faqs/
   - name: Sara-Placid Sled & Spoke
     url: https://www.sledandspoke.com/rentals
     kind: both
@@ -1351,6 +1365,17 @@ lutsen:
       to card on file.
     min_age_driver: 21
     source: https://gunflint.com/activities/snowmobile-rentals/
+  - name: Hungry Jack Lodge
+    url: https://hungryjacklodge.com/about/services/equipment-rentals/
+    kind: rental
+    price_note: Polaris Adventure 650 sled, two-up seat optional. $325 per day plus
+      fuel and tax (2026 rates). The lodge is off the Gunflint Trail, 32 miles northwest
+      of Grand Marais.
+    price_from_usd: 325
+    per: day
+    includes: Fuel and tax extra.
+    min_age_driver:
+    source: https://hungryjacklodge.com/about/services/equipment-rentals/
   tour_query: snowmobile tour Grand Marais Minnesota
   sources:
   - https://www.visitcookcounty.com/outdoors/winter-activities/snowmobiling/
@@ -1393,23 +1418,29 @@ mammoth-lakes:
   - name: Mammoth Snowmobile Adventures (Mammoth Mountain)
     url: https://www.mammothmountain.com/winter-activities/snowmobile-adventures
     kind: guided tour
-    price_note: 90-minute guided tours from Main Lodge. Prices shown only in the booking
-      tool. 10% off when booked 14 or more days ahead, outside blackout dates.
+    price_note: 90-minute guided tours from Main Lodge, daily at 10:15 am and 1:15
+      pm. The full visit takes about 2 hours 15 minutes. Open November 25, 2026 to
+      April 4, 2027, conditions permitting. Prices shown only in the booking tool.
+      Optional insurance add-on $15. 10% off when booked 14 or more days ahead.
     price_from_usd:
     per: tour
-    includes: Open-face helmet and $1,200 deductible insurance. Outerwear is not rented.
+    includes: Open-face helmet and $1,200 deductible insurance. Outerwear, boots and
+      gloves are not rented.
     min_age_driver: 16
     source: https://www.mammothmountain.com/winter-activities/snowmobile-adventures
   - name: DJ's Snowmobile Adventures
     url: https://snowmobilemammoth.com/
     kind: both
-    price_note: Snowpark rentals, guided backcountry tours and self-guided tours.
-      No prices listed online.
-    price_from_usd:
+    price_note: At Smokey Bear Flat on Highway 395. 1-hour family snowpark ride $125
+      per machine. Guided 1.5-hour tour $170, 2-hour $210, 3-hour $380 per machine.
+      Self-guided 1.5-hour tour $200 per machine plus a $600 refundable deposit. Up
+      to 2 riders per machine. Opening day December 19, 2026, weather permitting.
+    price_from_usd: 125
     per: tour
-    includes:
-    min_age_driver:
-    source: https://snowmobilemammoth.com/
+    includes: Snowmobile, open-face helmet, instruction and practice time. Bring your
+      own goggles and winter clothing.
+    min_age_driver: 16
+    source: https://snowmobilemammoth.com/tours-and-rentals
   tour_query: snowmobile tour Mammoth Lakes
   sources:
   - https://monocounty.org/things-to-do/by-snow/snowmobiling
@@ -1465,6 +1496,20 @@ minocqua:
     includes:
     min_age_driver:
     source: https://www.snowmobile-rental-wisconsin.com/
+  - name: 4 Seasons Powersports Rental (Conover)
+    url: https://www.4seasonspowersportsrental.com/snowmobile-rentals.html
+    kind: both
+    price_note: In Conover near Eagle River. Ski-Doo MXZ and Renegade from $165 per
+      day. Ski-Doo Grand Touring from $190 per day. Second seat for a passenger can
+      be added on the MXZ and Renegade. Damage protection $58 per day per sled. Guided
+      Bond Falls tours Tuesday to Thursday by request, price by phone.
+    price_from_usd: 165
+    per: day
+    includes: Wisconsin and Michigan trail passes. Gas not included; return full.
+      Heated helmets, jackets, bibs and gloves rent extra. $1,500 card hold per sled.
+      Guided tours include sled, gear, fuel and oil.
+    min_age_driver:
+    source: https://www.4seasonspowersportsrental.com/faqs.html
   tour_query: snowmobile tour Minocqua Wisconsin
   sources:
   - https://www.minocqua.org/things-to-do/winter-activities/snowmobiling/
@@ -2029,6 +2074,34 @@ steamboat-springs:
       Steamboat lodging.
     min_age_driver:
     source: https://coloradosledrentals.com/rabbit-ears-adventures/
+  - name: Saddleback Ranch
+    url: https://www.saddlebackranch.net/
+    kind: guided tour
+    price_note: 'Working cattle ranch 17 miles west of Steamboat Resort. Per person:
+      2-hour tour or 2-hour sunset tour $219 driver, $110 adult passenger, $60 child
+      passenger (3 to 15). 3-hour Ultimate tour $259, $145, $95. 5-hour package with
+      3-hour ride, lunch and tubing $329, $170, $100. Season mid-December to end of
+      March, snow permitting.'
+    price_from_usd: 219
+    per: tour
+    includes: Guide, DOT helmet, and hot chocolate and a cookie after the ride. Lunch
+      on the 5-hour package. A few loaner snowsuits and boots. Bring gloves and goggles
+      (required).
+    min_age_driver: 16
+    source: https://www.saddlebackranch.net/winter-activities/snowmobiling/
+  - name: Steamboat Lake Outpost
+    url: https://steamboatlakeoutpost.com/
+    kind: both
+    price_note: In Clark, north of Steamboat Springs, next to Steamboat Lake. 2-hour
+      guided tours at 10 am and 2 pm daily. Full-day rentals, 8:30 am to 4:30 pm,
+      ridden from the property. Prices are not shown on the website.
+    price_from_usd:
+    per:
+    includes: 'Tours: helmet, goggles and safety gear, with a free round-trip shuttle
+      you can book. Rentals: helmet, goggles, radio and beacon, with more avalanche
+      gear on request. Renters cover damage up to $2,000.'
+    min_age_driver: 16
+    source: https://steamboatlakeoutpost.com/winter-activities/
   tour_query: snowmobile tour Steamboat Springs
   sources:
   - https://coloradosledrentals.com/
@@ -2082,14 +2155,15 @@ stowe:
   - name: Snowmobile Vermont (Stowe)
     url: https://www.snowmobilevermont.com/stowe/
     kind: guided tour
-    price_note: Two Hour Backcountry Tour from $219 (2026-27 season). About 25 miles
-      through Mount Mansfield State Forest.
+    price_note: 'Two Hour Backcountry Tour (2026-27 season): single (1 driver) $219,
+      double (driver and passenger) $289, passenger on the guide''s sled $159. About
+      25 miles through Mount Mansfield State Forest. Arrive one hour before the tour.'
     price_from_usd: 219
     per: tour
-    includes: New Polaris snowmobile with fuel, helmet, guide and a safety demo. Snowsuits
-      and boots can be rented on site.
+    includes: Full-face shielded helmet at no extra cost. Boots and snowsuits can
+      be rented for a fee.
     min_age_driver: 16
-    source: https://www.snowmobilevermont.com/stowe/
+    source: https://www.snowmobilevermont.com/stowe/two-hour-backcountry-tour/
   tour_query: snowmobile tour Stowe Vermont
   sources:
   - https://www.snowmobilevermont.com/stowe/

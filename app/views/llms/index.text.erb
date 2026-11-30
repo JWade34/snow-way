@@ -72,7 +72,10 @@ As of <%= Date.current.strftime("%B %-d, %Y") %>. Full data with per-resort answ
 <% BikePark.states.each do |s, list| %>- [Bike parks in <%= s %>](https://snowway.app/bike-parks-in-<%= BikePark.state_slug(s) %>): <%= list.map(&:short_name).join(", ") %>
 <% end %><% BikePark.all.each do |b| %>- [<%= b.name %>](https://snowway.app<%= b.path %>): <%= b.summary %>
 <% end %>
-<% end %>## Snowmobile rentals (operators' own sites, prices as listed, checked <%= SnowmobileTown.checked_on %>)
+<% end %><% if NightSkiing.slugs.any? %>## Night skiing (resort sites, 2026-27)
+- [Ski resorts with night skiing](https://snowway.app/night-skiing): <%= NightSkiing.all.map { |e| "#{e.resort.name} (#{NightSkiing.line(e.info) || "yes"})" }.join("; ") %>
+<% end %>
+## Snowmobile rentals (operators' own sites, prices as listed, checked <%= SnowmobileTown.checked_on %>)
 - [Snowmobile rentals](https://snowway.app/snowmobile-rentals): <%= SnowmobileTown.all.size %> towns, prices, license and trail-pass rules
 <% SnowmobileTown.all.reject(&:thin?).each do |t| %>- [Snowmobile rentals in <%= t.place %>](https://snowway.app<%= t.path %>): <%= t.summary %>
 <% end %>
