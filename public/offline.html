@@ -5,22 +5,43 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f172a">
-<title>No signal | SnowWay</title>
+<title>Can't connect | SnowWay</title>
 <style>
   body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0f172a; color: #e2e8f0; font-family: system-ui, -apple-system, sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
   .logo { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; }
   .logo span { color: #22d3ee; }
   h1 { font-size: 22px; margin: 0 0 8px; }
   p { color: #94a3b8; font-size: 16px; line-height: 1.5; max-width: 22rem; margin: 0 auto 24px; }
+  .status { font-size: 14px; color: #64748b; margin-top: 16px; }
   button { background: #22d3ee; color: #0f172a; font-weight: 700; font-size: 16px; border: 0; border-radius: 12px; padding: 14px 28px; cursor: pointer; }
 </style>
 </head>
 <body>
   <main>
     <div class="logo">SNOW<span>WAY</span></div>
-    <h1>No signal right now</h1>
-    <p>SnowWay needs a connection to load the latest forecasts. Try again when you're off the lift or back in range.</p>
-    <button type="button" onclick="location.reload()">Try again</button>
+    <h1>Can't reach SnowWay</h1>
+    <p>Your connection may be weak, or we're updating for a moment. We'll reconnect on our own as soon as we can.</p>
+    <button type="button" id="retry">Try again</button>
+    <div class="status" id="status" aria-live="polite">Checking every few seconds…</div>
   </main>
+  <script>
+    // Shown by the service worker when a page can't load. Checks on its own and goes back as soon as the site answers.
+    var HOME = location.pathname === "/offline.html" ? "/" : location.href
+    var tries = 0, going = false
+    function go() { if (!going) { going = true; location.replace(HOME) } }
+    function check() {
+      tries++
+      fetch("/up?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); go() })
+        .catch(function () {
+          document.getElementById("status").textContent = tries > 3 ? "Still trying. Check that you have signal or Wi-Fi." : "Checking every few seconds…"
+          setTimeout(check, Math.min(3000 + tries * 1000, 10000))
+        })
+    }
+    document.getElementById("retry").addEventListener("click", function () { tries = 0; check() })
+    window.addEventListener("online", function () { tries = 0; check() })
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { tries = 0; check() } })
+    setTimeout(check, 1500)
+  </script>
 </body>
 </html>
