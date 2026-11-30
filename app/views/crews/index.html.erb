@@ -13,7 +13,7 @@
             <span class="flex items-center justify-between gap-3">
               <span class="min-w-0">
                 <span class="block text-lg font-bold truncate"><%= crew.name %></span>
-                <span class="block text-sm text-slate-400 truncate"><%= pluralize(crew.members.size, "skier") %> · <%= crew.members.sort_by(&:created_at).map(&:display_name).first(4).join(", ") %></span>
+                <span class="block text-sm text-slate-400 truncate"><%= pluralize(crew.members.size, "member") %> · <%= crew.members.sort_by(&:created_at).map(&:display_name).first(4).join(", ") %></span>
               </span>
               <% if top %><span class="shrink-0 text-right"><span class="block text-cyan-300 text-2xl font-extrabold"><%= top[1] %>"</span><span class="block text-xs text-slate-400 max-w-28 truncate"><%= top[0].name %></span></span><% end %>
             </span>

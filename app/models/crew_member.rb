@@ -12,7 +12,7 @@ class CrewMember < ApplicationRecord
   validates :rsvp, inclusion: { in: RSVPS.keys }, allow_nil: true
 
   def pass_label = Resort::PICKABLE_PASSES[pass] || "No pass"
-  def display_name = name.presence || "A skier"
+  def display_name = name.presence || "A friend"
 
   # This member's answer to "Who's in?" for that resort, if it's from the last week.
   def rsvp_for(resort)
