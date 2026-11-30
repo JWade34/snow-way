@@ -12,7 +12,7 @@
   <button type="button" data-action="share#copy" class="inline-flex items-center bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-cyan-400 text-white font-semibold rounded-full px-4 py-2.5 text-sm cursor-pointer transition"><span data-share-target="copyLabel">Copy link</span></button>
   <% end %>
   <% if image %>
-    <a href="<%= image %>" target="_blank" rel="noopener" download data-action="share#track" data-method="save_image" class="inline-flex items-center text-cyan-300 hover:text-cyan-200 underline underline-offset-4 px-2 py-2.5 text-sm">Save image</a>
+    <a href="<%= image %>" target="_blank" rel="noopener" download data-action="share#track" data-method="save_image" data-share-target="save" class="inline-flex items-center text-cyan-300 hover:text-cyan-200 underline underline-offset-4 px-2 py-2.5 text-sm">Save image</a>
   <% end %>
   <% if crew %>
     <%= link_to "Plan it with your crew", new_crew_path, data: { action: "share#track", method: "crew" }, class: "inline-flex items-center text-cyan-300 hover:text-cyan-200 underline underline-offset-4 px-2 py-2.5 text-sm" %>

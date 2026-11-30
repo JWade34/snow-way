@@ -5,7 +5,7 @@ import { Controller } from "@hotwired/stimulus"
 // itself with the message. Without a share sheet (desktops, Android's in-app browser): text a friend on phones,
 // copy the link everywhere. Nothing is sent automatically.
 export default class extends Controller {
-  static targets = ["native", "sms", "copyLabel"]
+  static targets = ["native", "sms", "copyLabel", "save"]
   static values = { url: String, text: String, placement: String, image: String }
 
   connect() {
@@ -13,6 +13,9 @@ export default class extends Controller {
     const phone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
     this.nativeTargets.forEach((el) => { el.hidden = !sheet })
     this.smsTargets.forEach((el) => { el.hidden = sheet || !phone })
+    // In the phone apps a plain link to the PNG opens it full screen with no way back. The Share button already
+    // sends the picture, and the share sheet has Save Image, so the link is hidden there.
+    if (window.Capacitor?.isNativePlatform?.()) this.saveTargets.forEach((el) => { el.hidden = true })
     // Fetch the picture before the tap: Safari opens the share sheet only right after a tap, so it can't wait for a download.
     if (this.imageValue && navigator.canShare && "IntersectionObserver" in window) {
       this.observer = new IntersectionObserver((entries) => {
