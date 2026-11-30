@@ -1,6 +1,6 @@
 // SnowWay service worker. Forecasts change all day, so pages always come from the network.
 // The only thing cached is a small offline page, shown when the phone has no signal (common on a chairlift).
-const OFFLINE_CACHE = "snowway-offline-v1"
+const OFFLINE_CACHE = "snowway-offline-v2"
 const OFFLINE_URL = "/offline.html"
 
 self.addEventListener("install", (event) => {
@@ -17,7 +17,10 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.mode !== "navigate") return
-  event.respondWith(fetch(event.request).catch(() => caches.match(OFFLINE_URL)))
+  // One quick retry first: phones often drop the first request after waking up or switching towers, and a deploy
+  // restarts the server for a few seconds. Only a second failure shows the offline page (which keeps retrying).
+  const retry = () => new Promise((r) => setTimeout(r, 1500)).then(() => fetch(event.request))
+  event.respondWith(fetch(event.request).catch(retry).catch(() => caches.match(OFFLINE_URL)))
 })
 
 // Powder alert notifications. The server sends { title, body, url, tag }.

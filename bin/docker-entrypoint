@@ -9,9 +9,17 @@ fi
 # If running the rails server then create or migrate existing database
 if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
   ./bin/rails db:prepare
-  ./bin/rails resorts:sync
-  ./bin/rails search:backfill_if_empty || true
-  ./bin/rails seo:apply_proposals || true
+  # The rest runs after the server is up. Railway stops the old container before starting this one (the database
+  # volume can only attach to one), so every second spent here was downtime: the phone apps showed "can't connect".
+  # One Rails boot instead of three, in the background; pages are fine with the previous sync's data for a minute.
+  (set +e; sleep 10; ./bin/rails runner 'require "rake"; Rails.application.load_tasks
+    %w[resorts:sync search:backfill_if_empty seo:apply_proposals].each do |t|
+      begin
+        Rake::Task[t].invoke
+      rescue StandardError => e
+        warn "deploy task #{t} failed: #{e.class}: #{e.message}"
+      end
+    end') &
 fi
 
 exec "${@}"
