@@ -131,6 +131,13 @@ class AppGrowthFeaturesTest < ActionDispatch::IntegrationTest
     get "/", headers: { "User-Agent" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS)" }
     assert_select "[data-controller=welcome] button[data-pass=epic]"
     assert_select "[data-controller=welcome]", text: /Siri/
+    assert_select "[data-controller=welcome] [data-step=goal] button[data-goal]", 3 # powder, crew, home mountain
+    assert_select "[data-controller=welcome] #welcome-resorts option[data-slug]"
+  end
+
+  test "the crew card shows for people not in a crew" do
+    get "/"
+    assert_select "aside[data-controller=crew-nudge] a[href=?]", new_crew_path
   end
 
   test "the Android app gets the app layout without iPhone-only features" do
@@ -140,8 +147,8 @@ class AppGrowthFeaturesTest < ActionDispatch::IntegrationTest
       assert_select "html.native-app"
       assert_select "nav.app-tabs a[data-tab]", 4
       assert_select "[data-controller=welcome] button[data-pass=epic]"
-      assert_select "[data-controller=welcome]", text: /Siri|Step 2 of 3/, count: 0
-      assert_select "[data-controller=welcome]", text: /Step 1 of 2/ # pass, then location (no notifications without Firebase keys)
+      assert_select "[data-controller=welcome]", text: /Siri|Step 2 of 4/, count: 0
+      assert_select "[data-controller=welcome]", text: /Step 1 of 3/ # pass, location, then goal (no notifications without Firebase keys)
       assert_select "[data-controller=welcome] [data-step=location] button[data-action='welcome#locate']"
       assert_select "meta[name=native-push]", count: 0 # Apple keys alone don't turn on Android notifications
       get "/notifications", headers: android
@@ -158,7 +165,7 @@ class AppGrowthFeaturesTest < ActionDispatch::IntegrationTest
     Fcm.stub(:enabled?, true) do
       get "/", headers: android
       assert_select "meta[name=native-push][content=android]"
-      assert_select "[data-controller=welcome]", text: /Step 1 of 3/ # pass, notifications, location
+      assert_select "[data-controller=welcome]", text: /Step 1 of 4/ # pass, notifications, location, goal
       get "/notifications", headers: android
       assert_select "section.hidden h2", text: "Notifications on this device", count: 0
 

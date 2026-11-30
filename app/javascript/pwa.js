@@ -56,9 +56,13 @@ if (nativeApp() && !window.snowwayApp.listening) {
     if (e.target.closest?.("button, [data-haptic], summary")) window.snowwayApp.haptic(e.target.closest("[data-haptic]")?.dataset.haptic || "light")
   }, { passive: true })
   document.addEventListener("change", (e) => { if (e.target.matches?.("select, input[type=checkbox], input[type=radio]")) window.snowwayApp.haptic("selection") })
-  // Email signup worked: a success tap, and a good moment to ask for an App Store rating (Apple limits how often it shows).
+  // Email signup, starting a crew or joining one worked: a success tap, and a good moment to ask for an App Store
+  // rating (the app waits for the 3rd session and Apple limits how often it shows).
   document.addEventListener("turbo:submit-end", (e) => {
-    if (e.detail?.success && e.target?.action?.includes("/subscribers")) { window.snowwayApp.haptic("success"); window.snowwayApp.native("requestReview") }
+    const action = e.target?.action || ""
+    if (e.detail?.success && (action.includes("/subscribers") || /\/crew(\/[a-z0-9]{8}\/join)?$/.test(new URL(action, location.href).pathname))) {
+      window.snowwayApp.haptic("success"); window.snowwayApp.native("requestReview")
+    }
   })
   // Opening the app clears the red badge. Each resort page tells iOS about the visit, so Siri Suggestions and
   // Spotlight can offer that resort, and the home screen widget can default to it.

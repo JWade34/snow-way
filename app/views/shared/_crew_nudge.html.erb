@@ -1,0 +1,11 @@
+<%# Ski crew invite card. Hidden on a visitor's first day (they're still finding their way); from a later visit on it
+    shows until they start a crew or dismiss it (crew_nudge_controller.js). Not rendered for anyone already in a crew. -%>
+<% if cookies.signed[:crews].blank? %>
+  <aside data-controller="crew-nudge" class="hidden relative mt-6 bg-gradient-to-br from-cyan-500/15 to-slate-800/60 border border-cyan-500/40 rounded-2xl p-5" aria-labelledby="crew-nudge-title">
+    <button type="button" data-action="crew-nudge#dismiss" aria-label="Hide this" class="absolute top-1 right-1 w-11 h-11 text-slate-400 hover:text-white cursor-pointer">✕</button>
+    <p class="text-cyan-300 text-xs font-bold uppercase tracking-widest mb-1">Ski crews</p>
+    <h2 id="crew-nudge-title" class="text-xl font-extrabold mb-1 pr-8">Skiing with friends?</h2>
+    <p class="text-slate-300 text-sm mb-4">Make one link for the group chat. Everyone adds their pass, and you see which resorts you can all ski, ranked by this week's snow. Free, no accounts.</p>
+    <%= link_to "Start a crew", new_crew_path, data: { action: "crew-nudge#start" }, class: "inline-block bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-5 py-3 transition" %>
+  </aside>
+<% end %>

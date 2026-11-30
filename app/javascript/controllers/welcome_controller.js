@@ -1,12 +1,13 @@
 import { Controller } from "@hotwired/stimulus"
 
-// First launch of the phone apps: thank-you, pass picker, then soft asks for powder alerts and location. Shown once.
+// First launch of the phone apps: thank-you, pass picker, soft asks for powder alerts and location, then "What are
+// you here for?", which decides where they land (powder rankings, a new crew, or their home mountain). Shown once.
 // Location is saved the same way the Near me page saves it (nearby_controller.js), so that page opens sorted.
 const SEEN = "snowway_welcomed"
 const NEAR = "snowway_near_me"
 
 export default class extends Controller {
-  static targets = ["step", "push", "locate"]
+  static targets = ["step", "push", "locate", "homeForm", "homeInput"]
 
   connect() {
     if (localStorage.getItem(SEEN)) { this.element.remove(); return }
@@ -44,7 +45,7 @@ export default class extends Controller {
   afterAlerts() {
     if (this.alertsDone) return
     this.alertsDone = true
-    navigator.geolocation ? this.show("location") : this.finish()
+    navigator.geolocation ? this.show("location") : this.goal()
   }
 
   // Asks the phone for location once. Yes: the Near me page opens sorted by distance. No: carry on.
@@ -55,11 +56,39 @@ export default class extends Controller {
         const lat = Math.round(pos.coords.latitude * 100) / 100, lon = Math.round(pos.coords.longitude * 100) / 100
         try { localStorage.setItem(NEAR, JSON.stringify({ lat, lon, at: Date.now() })) } catch (e) {}
         window.posthog?.capture?.("welcome_location", { outcome: "granted" })
-        this.finish("/ski-resorts-near-me")
+        this.located = true
+        this.goal()
       },
-      () => { window.posthog?.capture?.("welcome_location", { outcome: "denied" }); this.finish() },
+      () => { window.posthog?.capture?.("welcome_location", { outcome: "denied" }); this.goal() },
       { timeout: 15000, maximumAge: 600000 }
     )
+  }
+
+  goal() { this.show("goal") }
+
+  choose(event) {
+    const goal = event.currentTarget.dataset.goal
+    window.posthog?.capture?.("welcome_goal", { goal, located: !!this.located })
+    if (goal === "home") {
+      this.homeFormTarget.classList.remove("hidden")
+      this.homeInputTarget.focus()
+      return
+    }
+    // Located: the Near me page opens sorted by distance, so the powder close to them comes first.
+    this.finish(goal === "crew" ? "/crew/new" : (this.located ? "/ski-resorts-near-me" : "/"))
+  }
+
+  // Same matching as the homepage search: an exact pick from the list jumps on change; a partial name on Go.
+  pickHome(event) {
+    if (event.type === "submit") event.preventDefault()
+    const query = this.homeInputTarget.value.trim().toLowerCase()
+    if (!query) return
+    const options = Array.from(this.element.querySelectorAll("#welcome-resorts option"))
+    const match = options.find((o) => o.value.toLowerCase() === query) || (event.type === "submit" &&
+      (options.find((o) => o.value.toLowerCase().startsWith(query)) || options.find((o) => o.value.toLowerCase().includes(query))))
+    if (!match) return
+    window.posthog?.capture?.("welcome_home", { resort: match.dataset.slug })
+    this.finish(`/resorts/${match.dataset.slug}`)
   }
 
   finish(next) {

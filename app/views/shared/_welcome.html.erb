@@ -1,7 +1,7 @@
 <%# Phone apps only, first launch: a thank-you, the pass picker, then soft asks before the phone's notification and
     location prompts (people who say yes here are far more likely to allow them, and the phone only lets an app ask
     once). Each is one tap and skippable. Shown once per install. -%>
-<% steps = native_push? ? 3 : 2 %>
+<% steps = native_push? ? 4 : 3 %>
 <div data-controller="welcome" class="hidden fixed inset-0 z-[60] overflow-hidden bg-gradient-to-b from-[#12385a] via-slate-900 to-slate-950 text-white" role="dialog" aria-modal="true" aria-label="Welcome to SnowWay">
   <div class="absolute inset-0 pointer-events-none opacity-60" aria-hidden="true">
     <% 28.times do |i| %><span class="absolute rounded-full bg-white" style="left:<%= (i * 37) % 100 %>%;top:<%= (i * 53) % 100 %>%;width:<%= 2 + i % 3 %>px;height:<%= 2 + i % 3 %>px;opacity:<%= 0.2 + (i % 5) * 0.12 %>"></span><% end %>
@@ -29,7 +29,7 @@
 
     <% if native_push? %>
     <section data-welcome-target="step" data-step="alerts" class="hidden text-center">
-      <p class="text-cyan-300 text-sm font-bold uppercase tracking-widest mb-2">Step 2 of 3</p>
+      <p class="text-cyan-300 text-sm font-bold uppercase tracking-widest mb-2">Step 2 of 4</p>
       <div class="text-6xl mb-4" aria-hidden="true">🔔</div>
       <h2 class="text-3xl font-extrabold leading-tight mb-3">Want a heads-up before big storms?</h2>
       <p class="text-slate-300 text-lg leading-relaxed mb-8">We only ping you when a big storm lines up. A few times a season, never spam.</p>
@@ -39,12 +39,36 @@
     <% end %>
 
     <section data-welcome-target="step" data-step="location" class="hidden text-center">
-      <p class="text-cyan-300 text-sm font-bold uppercase tracking-widest mb-2">Step <%= steps %> of <%= steps %></p>
+      <p class="text-cyan-300 text-sm font-bold uppercase tracking-widest mb-2">Step <%= steps - 1 %> of <%= steps %></p>
       <div class="text-6xl mb-4" aria-hidden="true">📍</div>
       <h2 class="text-3xl font-extrabold leading-tight mb-3">See the powder near you?</h2>
       <p class="text-slate-300 text-lg leading-relaxed mb-8">We'll sort resorts by how close they are. Your location stays on your phone.</p>
       <button type="button" data-action="welcome#locate" data-welcome-target="locate" class="w-full bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-extrabold text-lg rounded-2xl py-4 cursor-pointer disabled:opacity-60">Use my location</button>
-      <button type="button" data-action="welcome#finish" class="mt-5 text-slate-400 underline underline-offset-4 py-3 cursor-pointer">Not now</button>
+      <button type="button" data-action="welcome#goal" class="mt-5 text-slate-400 underline underline-offset-4 py-3 cursor-pointer">Not now</button>
+    </section>
+
+    <%# Last step: what they came for decides where they land, instead of one page for everyone. %>
+    <section data-welcome-target="step" data-step="goal" class="hidden">
+      <p class="text-cyan-300 text-sm font-bold uppercase tracking-widest mb-2 text-center">Step <%= steps %> of <%= steps %></p>
+      <h2 class="text-3xl font-extrabold leading-tight mb-6 text-center">What are you here for?</h2>
+      <div class="grid gap-3">
+        <button type="button" data-action="welcome#choose" data-goal="powder" data-haptic="selection" class="text-left rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-cyan-400 px-4 py-4 cursor-pointer">
+          <span class="block text-lg font-extrabold">❄️ Find the powder this week</span><span class="block text-sm text-slate-400 mt-0.5">The resorts getting the most snow, on your pass</span></button>
+        <button type="button" data-action="welcome#choose" data-goal="crew" data-haptic="selection" class="text-left rounded-2xl border border-cyan-500/60 bg-cyan-500/10 hover:border-cyan-300 px-4 py-4 cursor-pointer">
+          <span class="block text-lg font-extrabold">👥 Plan a trip with friends</span><span class="block text-sm text-slate-300 mt-0.5">One link for the group chat. See where you can all ski.</span></button>
+        <button type="button" data-action="welcome#choose" data-goal="home" data-haptic="selection" class="text-left rounded-2xl border border-slate-600 bg-slate-800/60 hover:border-cyan-400 px-4 py-4 cursor-pointer">
+          <span class="block text-lg font-extrabold">🏔️ Check my home mountain</span><span class="block text-sm text-slate-400 mt-0.5">Snow report, 7-day forecast and powder alerts</span></button>
+      </div>
+      <form data-welcome-target="homeForm" data-action="submit->welcome#pickHome" class="hidden mt-4" role="search">
+        <label for="welcome-resort" class="block text-sm font-semibold text-slate-200 mb-2">Which mountain?</label>
+        <div class="flex gap-2">
+          <input id="welcome-resort" type="search" list="welcome-resorts" placeholder="Start typing a resort" autocomplete="off" data-welcome-target="homeInput" data-action="change->welcome#pickHome"
+                 class="flex-1 min-w-0 bg-slate-800 border border-slate-600 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+          <button type="submit" class="shrink-0 bg-cyan-400 text-slate-900 font-bold rounded-xl px-4 cursor-pointer">Go</button>
+        </div>
+        <datalist id="welcome-resorts"><% Resort.order(:name).pluck(:name, :slug).each do |name, slug| %><option value="<%= name %>" data-slug="<%= slug %>"></option><% end %></datalist>
+      </form>
+      <button type="button" data-action="welcome#finish" class="mt-5 w-full text-slate-400 underline underline-offset-4 py-3 cursor-pointer">Just look around</button>
     </section>
 
     <section data-welcome-target="step" data-step="done" class="hidden text-center">
