@@ -38,6 +38,7 @@
       <% end %>
     </div>
     <%= render "bike_parks/signup" %>
+    <%= render "bike_parks/gear" %>
     <%= render "shared/faq", faqs: faqs, heading: "#{st} bike parks: questions" %>
     <p class="text-sm mb-8"><%= link_to "All bike parks", bike_parks_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "Bike parks near me", bike_parks_near_me_path, class: "text-cyan-300 underline underline-offset-2" %> ·
       <%= safe_join(BikePark.states.keys.reject { |s| s == st }.first(8).map { |s| link_to("#{s}", bike_parks_state_path(state: BikePark.state_slug(s)), class: "text-cyan-300 underline underline-offset-2") }, " · ") %></p>

@@ -1,0 +1,12 @@
+<%# Bike park kit with affiliate gear links (REI/Amazon via gear_link). Clicks are tracked by placement. -%>
+<section class="mb-8" aria-labelledby="gear-heading" data-placement="bike_gear">
+    <h2 id="gear-heading" class="text-xl font-bold mb-3">What to bring</h2>
+    <p class="text-slate-300 text-sm mb-3">Most parks rent full-face helmets and pads with downhill bikes. If you bring your own, this is the kit riders wear:</p>
+    <ul class="grid sm:grid-cols-2 gap-2 text-sm mb-3">
+    <% [ [ "Full-face helmet", "full face mountain bike helmet" ], [ "Knee pads", "mountain bike knee pads" ], [ "Full-finger gloves", "mountain bike gloves" ], [ "Flat pedal shoes", "flat pedal mountain bike shoes" ], [ "Goggles", "mountain bike goggles" ], [ "Elbow pads", "mountain bike elbow pads" ] ].each do |label, q| %>
+      <li class="bg-slate-800/40 border border-slate-700 rounded-lg px-4 py-2"><%= gear_link label, q, class: "text-cyan-300 underline underline-offset-2" %></li>
+    <% end %>
+    </ul>
+    <p class="text-sm text-slate-300 mb-2">Full list: <%= link_to "bike park gear guide", "/guides/bike-park-gear", class: "text-cyan-300 underline underline-offset-2" %>. Set up your bike: <%= link_to "tire pressure calculator", mtb_tire_pressure_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "mountain bike size chart", mtb_size_chart_path, class: "text-cyan-300 underline underline-offset-2" %>.</p>
+    <%= affiliate_disclosure(css: "mt-2") %>
+  </section>

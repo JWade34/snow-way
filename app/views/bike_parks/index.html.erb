@@ -60,6 +60,7 @@
     <p class="text-xs text-slate-400 -mt-4 mb-8">Trail counts and prices are as each park published them, mostly for the <%= all.filter_map(&:season_year).tally.max_by(&:last)&.first %> season. Prices are adult full-day bike lift tickets; Canadian prices are in Canadian dollars.</p>
 
     <%= render "bike_parks/signup" %>
+    <%= render "bike_parks/gear" %>
 
     <section class="mb-8">
       <h2 class="text-xl font-bold mb-3">Before your first bike park day</h2>

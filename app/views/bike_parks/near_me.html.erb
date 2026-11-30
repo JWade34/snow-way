@@ -22,6 +22,7 @@
     </section>
     <p class="text-slate-300 text-sm mb-3" aria-live="polite" data-bike-nearby-target="status"></p>
     <ul class="space-y-2 mb-10" data-bike-nearby-target="results"></ul>
+    <%= render "bike_parks/signup" %>
     <h2 class="text-xl font-bold mb-3">Or browse by state</h2>
     <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-10">
       <% BikePark.states.each do |state, list| %>
@@ -29,6 +30,7 @@
       <% end %>
       <li><%= link_to "All #{@parks.size} bike parks", bike_parks_path, class: "block bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 rounded-lg px-3 py-2 text-sm font-semibold" %></li>
     </ul>
+    <%= render "bike_parks/gear" %>
     <%= render "shared/faq", faqs: faqs, heading: "Finding a bike park" %>
   </main>
 </div>
