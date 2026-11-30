@@ -12,6 +12,7 @@ class StateBestTimeTest < ActiveSupport::TestCase
   end
 
   test "states need three measured resorts" do
+    StateBestTime.instance_variable_set(:@all, nil) # memoized per process: another test may have filled it with more resorts
     assert_empty StateBestTime.all # the test fixtures have one measured resort per state
   end
 end

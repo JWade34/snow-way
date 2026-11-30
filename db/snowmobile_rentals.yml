@@ -1,0 +1,2500 @@
+# Snowmobile rentals and tours by town (see app/models/snowmobile_town.rb). Operators are real businesses with their
+# own sites; prices only as listed on checked_on. research_notes is never shown on a page.
+banff:
+  name: Banff
+  state: Alberta
+  latitude: 51.1751
+  longitude: -115.5721
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Banff%2C%20Alberta
+  resorts:
+  - banff-sunshine
+  - lake-louise
+  - mt-norquay
+  - nakiska
+  checked_on: '2026-11-29'
+  why: Snowmobiling isn't permitted in Banff National Park, so Banff tours shuttle
+    riders to Panorama, BC.
+  season: Snowmobile tours return December 5.
+  license_rule: On the Toby Creek tours sold by Banff Adventures, drivers must be
+    16 and a provincial driver's license is not required. Passengers must be at least
+    5.
+  license_source: https://www.banffadventures.com/things-to-do/panorama-snowmobile-tours/
+  trail_pass:
+  trail_pass_source:
+  operators:
+  - name: Toby Creek Adventures
+    url: https://tobycreekadventures.com/banff-canmore-snowmobile-tours/
+    kind: guided tour
+    price_note: Paradise Basin tour (3.5 to 4 hours) CAD $339 driver, $169 passenger,
+      $109 child. Round-trip shuttle from Banff hotels CAD $40 per person. Self-drive
+      tours from CAD $119.
+    price_from_usd:
+    price_from_cad: 339
+    per: tour
+    includes: CMBGA guide, 2-seat Ski-Doo 600, DOT helmet, goggles, boots, BBQ lunch,
+      hot drinks and up to $500 minor collision cover.
+    min_age_driver: 16
+    source: https://tobycreekadventures.com/tour/paradise-basin-snowmobile-tour/
+  tour_query: snowmobile tour from Banff
+  sources:
+  - https://tobycreekadventures.com/banff-canmore-snowmobile-tours/
+  - https://tobycreekadventures.com/tour/paradise-basin-snowmobile-tour/
+  - https://www.banffadventures.com/things-to-do/panorama-snowmobile-tours/
+  research_notes:
+  - Only one operator found that serves Banff directly. Banff Adventures Unlimited
+    resells the same Toby Creek tours, so it is not listed separately. The no-snowmobiling-in-the-park
+    fact is from Toby Creek's page; Parks Canada pages fetched did not mention it.
+    Golden operators (see golden) are the other option for Banff visitors but their
+    pages do not mention Banff, so they are not listed here. Tours ride in BC, not
+    Alberta.
+bend:
+  name: Bend
+  state: Oregon
+  latitude: 44.0582
+  longitude: -121.3153
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Bend%2C%20Oregon
+  resorts:
+  - mt-bachelor
+  - hoodoo
+  checked_on: '2026-11-29'
+  why: Kapka and Wanoga sno-parks near Mt. Bachelor connect to dozens of miles of
+    groomed snowmobile trails.
+  season: Sno-Park permits apply November 1 to April 30. Central Oregon Adventures
+    plans to open December 5 for 2026-27.
+  license_rule: 'Oregon law requires a driver license to operate a snowmobile, or
+    a snowmobile operator permit earned through a state-approved safety course. Operators
+    add their own limits: Octane Adventures drivers must be 21 (25 with a passenger).'
+  license_source: https://oregon.public.law/statutes/ors_821.160
+  trail_pass: 'An Oregon Sno-Park permit is required to park at Sno-Parks from November
+    1 to April 30: $4 daily, $9 for 3 days, $25 annual.'
+  trail_pass_source: https://www.oregon.gov/odot/DMV/pages/vehicle/sno_park_permits.aspx
+  operators:
+  - name: Central Oregon Adventures
+    url: https://www.coadventures.com/
+    kind: both
+    price_note: 2-hour guided tour around Mt. Bachelor $180 single, $260 with passenger.
+      Half-day rental (no guide) $235 single, $285 double, gas included. 2026-27 season.
+    price_from_usd: 180
+    per: tour
+    includes: Rentals include gas, no trailering needed.
+    min_age_driver: 18
+    source: https://www.coadventures.com/
+  - name: Octane Adventures
+    url: https://octaneadventures.com/snowmobile-tours-bend-oregon/
+    kind: guided tour
+    price_note: 2-hour tour $190 single, $260 double. 4-hour tour $300 single, $400
+      double. Leaves from Ten Mile Sno-Park in Newberry National Volcanic Monument.
+    price_from_usd: 190
+    per: tour
+    includes: Helmets and goggles. Clothing extra, $50 full kit.
+    min_age_driver: 21
+    source: https://octaneadventures.com/snowmobile-tours-bend-oregon/
+  - name: Central Oregon Rentals
+    url: http://www.central-oregon-rentals.com/snowmobile-rentals.html
+    kind: rental
+    price_note: Ski-Doo Expedition Sport $175 for 5 hours, $230 full day. Tandem 2-person
+      sled $190 for 5 hours, $280 full day. Fuel used is billed at the end.
+    price_from_usd: 230
+    per: day
+    includes: Snowmobile, trailer, DOT helmet and trail map. Clothing $10 per piece
+      or $30 full set.
+    min_age_driver:
+    source: http://www.central-oregon-rentals.com/snowmobile-rentals.html
+  - name: Adrenaline Rentals
+    url: https://www.adrenaline-rentals.com/snowmobile-rentals
+    kind: rental
+    price_note: Polaris and Ski-Doo sleds, single and 2-up, from Sunriver. No prices
+      on the rentals page.
+    price_from_usd:
+    per: day
+    includes:
+    min_age_driver:
+    source: https://www.adrenaline-rentals.com/snowmobile-rentals
+  tour_query: snowmobile tour Bend Oregon
+  sources:
+  - https://traveloregon.com/plan-your-trip/outdoor-recreation/guide-to-snowmobiling-in-central-oregon
+  - https://www.coadventures.com/
+  - https://octaneadventures.com/snowmobile-tours-bend-oregon/
+  - http://www.central-oregon-rentals.com/snowmobile-rentals.html
+  - https://www.adrenaline-rentals.com/snowmobile-rentals
+  - https://oregon.public.law/statutes/ors_821.160
+  - https://www.oregon.gov/odot/DMV/pages/vehicle/sno_park_permits.aspx
+  research_notes:
+  - Operators from the Travel Oregon Central Oregon snowmobiling guide. Central Oregon
+    Adventures min age 18 with license comes from Travel Oregon, not the operator
+    page. visitcentraloregon.com returned 403. visitbend.com redirected and was not
+    used. Elevation Adventure Rentals had no prices and was left out.
+big-sky:
+  name: Big Sky
+  state: Montana
+  latitude: 45.26
+  longitude: -111.31
+  coords_source: https://en.wikipedia.org/wiki/Big_Sky,_Montana
+  resorts:
+  - big-sky
+  - bridger-bowl
+  checked_on: '2026-11-29'
+  why: Tours from Gallatin Canyon climb the Buck Ridge trail from 6,200 ft to over
+    9,000 ft, and a rental shop in Big Sky rides 16 miles of groomed trails right
+    from its door.
+  season: December 5 to April 15, weather permitting (Canyon Adventures 2026-27).
+  license_rule: In Montana, riders without a valid driver's license must complete
+    a Montana-approved snowmobile safety course to ride on public lands. Big Sky rental
+    shops require drivers to be 16 (Canyon Adventures) or 18 (Summit All Terrain Rentals)
+    with a valid driver's license.
+  license_source: https://fwp.mt.gov/buyandapply/registerboatsandvehicles/snowmobile-regulations-and-registration
+  trail_pass: 'Renters do not need a Montana winter trail pass but must carry proof
+    of rental. Riders on their own sleds need a trail pass: $20 per machine for residents,
+    $35 for nonresidents.'
+  trail_pass_source: https://fwp.mt.gov/buyandapply/registerboatsandvehicles/snowmobile-regulations-and-registration
+  operators:
+  - name: Canyon Adventures
+    url: https://www.canyonadventuresmt.com/
+    kind: both
+    price_note: 2026-27 rates per sled. Half day (4 hours) from $310 (Arctic Cat 600).
+      Full day (7.5 hours) from $375. Unguided 4 hours from $310. Guide fee $350 half
+      day, $450 full day, 1 guide per 6 sleds. Two-sled minimum. Plus 4% resort tax,
+      4% Forest Service fee, optional $50 insurance.
+    price_from_usd: 375
+    per: day
+    includes: Helmets, goggles and gloves included. Suits $25, boots $25.
+    min_age_driver: 16
+    source: https://www.canyonadventuresmt.com/winter-tours
+  - name: Summit All Terrain Rentals
+    url: https://www.summitatr.com/
+    kind: rental
+    price_note: Prices not shown on the website. Self-guided Polaris rentals with
+      a GPS route on 16 miles of groomed trails.
+    price_from_usd:
+    per:
+    includes: Sled, helmet, goggles, GPS, damage and medical coverage with a $1,000
+      deductible. Winter gear package $40 per person.
+    min_age_driver: 18
+    source: https://www.summitatr.com/about/faq/
+  tour_query: snowmobile tour Big Sky Montana
+  sources:
+  - https://bigskyresort.com/winter-activities/snowmobile-tours
+  - https://www.canyonadventuresmt.com/winter-tours
+  - https://www.canyonadventuresmt.com/pricing
+  - https://www.summitatr.com/
+  - https://www.summitatr.com/about/faq/
+  - https://www.yellowstonevacations.com/tour/two-top-snowmobile-rentals/
+  - https://fwp.mt.gov/buyandapply/registerboatsandvehicles/snowmobile-regulations-and-registration
+  - https://en.wikipedia.org/wiki/Big_Sky,_Montana
+  research_notes:
+  - All three operators are named on Big Sky Resort's snowmobile page (resort says
+    it is not affiliated). Canyon Adventures site said closed for the season at fetch
+    time but showed 2026-27 rates and dates. Summit ATR prices are only on its Polaris
+    Adventures booking pages, which returned 403, so price and per left null. Summit
+    says the person signing the rental must be 25. Canyon says someone in the group
+    must be 21 to rent. Montana $5 rental trail enhancement fee seen only in a search
+    snippet of state law, not on the FWP page, so not used. Two Top overlaps with
+    the west-yellowstone town.
+breckenridge:
+  name: Breckenridge
+  state: Colorado
+  latitude: 39.483
+  longitude: -106.047
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Breckenridge%2C%20Colorado
+  resorts:
+  - breckenridge
+  - keystone
+  - copper-mountain
+  - arapahoe-basin
+  - loveland
+  - vail
+  - beaver-creek
+  - ski-cooper
+  checked_on: '2026-11-29'
+  why: Guided tours from town climb to Georgia Pass on the Continental Divide at 11,585
+    feet.
+  season:
+  license_rule: Colorado requires anyone age 10 to 16 who drives a snowmobile on public
+    land to be certified, or supervised by a certified adult 18 or older. Outfitters
+    set their own rules. Good Times Adventures lets drivers 15 and up drive, and drivers
+    must be 18 to carry a passenger.
+  license_source: https://cpw.state.co.us/activities/off-highway-vehicles-and-snowmobiles
+  trail_pass: Snowmobiles used on public land or trails in Colorado must be registered
+    with Colorado Parks and Wildlife. Nonresidents riding their own sled need a nonresident
+    snowmobile permit, $51.25 for 2026, valid through September 30.
+  trail_pass_source: https://cpw.state.co.us/register-snowmobile
+  operators:
+  - name: Good Times Adventures
+    url: https://goodtimesadventures.com/
+    kind: guided tour
+    price_note: Two-hour guided tour. Solo driver from $258 per snowmobile, driver
+      and passenger from $351. Plus an $11 permit fee and $15 damage insurance per
+      snowmobile. Booking open for the 2026-27 winter.
+    price_from_usd: 258
+    per: tour
+    includes: Insulated snowsuits, snow boots and open-face helmets at no extra charge.
+      Bring your own gloves and goggles.
+    min_age_driver: 15
+    source: https://goodtimesadventures.com/snowmobiling.html
+  - name: High Country Tours
+    url: https://www.mysnowmobiletour.com/
+    kind: guided tour
+    price_note: Guided tours from the Heeney and Birdseye outposts. Prices are not
+      posted. Call for rates.
+    price_from_usd:
+    per: tour
+    includes: Operating lesson before departure and free hot chocolate at the trail
+      hut. A valid learner's permit or driver's license is required to drive.
+    min_age_driver:
+    source: https://www.mysnowmobiletour.com/
+  - name: Fun For You Rentals
+    url: https://www.funforyourentals.com/
+    kind: rental
+    price_note: Unguided trail rentals only, no tours. Prices are not posted on the
+      site. A $350 refundable deposit per snowmobile is extra. US Forest Service fees
+      of $10 per person are paid at the trailhead.
+    price_from_usd:
+    per: day
+    includes: Free truck rental when you rent two or more snowmobiles. A single-snowmobile
+      rental has a $75 truck fee. Goggles are $24.99 extra.
+    min_age_driver: 18
+    source: https://trytn.com/en/FunForYouRentals/details/6dd3147b-f186-4b33-9696-adf2d4bf231a
+  tour_query: snowmobile tour Breckenridge
+  sources:
+  - https://gobreck.com/trip-ideas/other-outdoor/guided-activities-in-breckenridge/
+  - https://goodtimesadventures.com/snowmobiling.html
+  - https://www.mysnowmobiletour.com/
+  - https://www.funforyourentals.com/
+  - https://trytn.com/en/FunForYouRentals/details/6dd3147b-f186-4b33-9696-adf2d4bf231a
+  - https://cpw.state.co.us/activities/off-highway-vehicles-and-snowmobiles
+  - https://cpw.state.co.us/register-snowmobile
+  research_notes:
+  - 'gobreck.com names Good Times Adventures as the town''s snowmobile operator. Good
+    Times rates are not labeled with a year but the page is booking 2026-27. Fun For
+    You Rentals'' own site lists no prices; its booking page (trytn.com) shows renters
+    must be 21+ and drivers 18+, but rates did not load. High Country Tours outposts
+    are in Heeney and Birdseye (near Leadville), under an hour away, with Breckenridge
+    meeting points. No official season dates found for Breckenridge, so season is
+    null. CPW pages do not say whether renters need their own permit on outfitter
+    sleds. Summit County Powersports (Silverthorne) skipped: only Polaris booking
+    listings, no own site found.'
+cooke-city:
+  name: Cooke City
+  state: Montana
+  latitude: 45.02
+  longitude: -109.934
+  coords_source: https://nominatim.openstreetmap.org/search?q=Cooke+City,+Montana&format=json&limit=1
+  resorts:
+  - red-lodge-mountain
+  checked_on: '2026-11-29'
+  why: The Cooke City Chamber says the area has over 33 miles of groomed snowmobile
+    trails, next to Yellowstone's Northeast Entrance.
+  season:
+  license_rule: Montana says riders without a valid driver's license must complete
+    a Montana-approved snowmobile safety course to ride on public lands. Hi-Mark Rentals
+    requires renters to be 25 with a valid driver's license and drivers to be 21 with
+    a valid driver's license.
+  license_source: https://fwp.mt.gov/activities/snowmobiling
+  trail_pass: Nonresidents need a Nonresident Winter Trail Pass to ride Montana's
+    groomed trails. It costs $35 per machine and is good for one season. People renting
+    a registered rental sled are exempt but must carry proof of rental.
+  trail_pass_source: https://fwp.mt.gov/activities/snowmobiling
+  operators:
+  - name: Hi-Mark Rentals (Cooke City Exxon)
+    url: https://www.cookecityexxon.com/
+    kind: rental
+    price_note: Polaris 850 RMK Khaos single full day rental $375. Full day 8am to
+      4pm. Half day 12pm to 4pm. Up to 7 day rentals. Return full of fuel or pay a
+      $65 charge.
+    price_from_usd: 375
+    per: day
+    includes: Helmet, goggles, backpack, shovel and probe. Avalanche beacon $15 per
+      day extra.
+    min_age_driver: 21
+    source: https://www.cookecityexxon.com/snowmobile-rental-info
+  - name: Beartooth Powder Guides
+    url: https://www.beartoothpowder.com/
+    kind: guided tour
+    price_note: Full day guiding for 1 to 3 people $750 total. Additional riders $250
+      per person. The page sends riders to Cooke City Exxon for sled rentals.
+    price_from_usd: 750
+    per: tour
+    includes:
+    min_age_driver:
+    source: https://www.beartoothpowder.com/snowmobile
+  - name: Beartooth Rides & Guides
+    url: https://beartoothridesandguides.com/
+    kind: both
+    price_note: Guided days, riding clinics and snowmobile rentals in Cooke City and
+      the Beartooth Mountains. Prices not listed on the site.
+    price_from_usd:
+    per: tour
+    includes: Riders must bring or rent a helmet, radio, avalanche pack or vest with
+      beacon, probe and shovel.
+    min_age_driver:
+    source: https://beartoothridesandguides.com/services/
+  tour_query: snowmobile tour Cooke City Montana
+  sources:
+  - https://www.cookecitychamber.org/
+  - https://ridecookecity.com/
+  - https://www.cookecityexxon.com/snowmobile-rental-info
+  - https://www.beartoothpowder.com/snowmobile
+  - https://beartoothridesandguides.com/
+  - https://beartoothridesandguides.com/services/
+  - https://fwp.mt.gov/activities/snowmobiling
+  research_notes:
+  - 'Upper Yellowstone Snowmobile Club (ridecookecity.com) says about 33 miles of
+    groomed trails, same as the chamber. Chamber says winter access from the Chief
+    Joseph Highway is by snowmobile or snowcoach only past Pilot Peak Campground until
+    spring; not put in public text because it reads as a road-status note. Cooke City
+    Motor Sports / Beartooth Adventures: cookecitymotorsports.com and beartoothadv.com
+    do not resolve, skipped. Bearclaw Sales and Service not checked (search budget
+    ran out). Polaris Adventures listings show Hi-Mark from $345 or $350; used the
+    operator''s own $375 page instead. No published season dates found. Red Lodge
+    Mountain is about 31 mi straight-line but the Beartooth Highway route is closed
+    in winter, so the drive is much longer. Montana safety course page gives no age
+    range.'
+eagle-river:
+  name: Eagle River
+  state: Wisconsin
+  latitude: 45.92
+  longitude: -89.25028
+  coords_source: https://en.wikipedia.org/wiki/Eagle_River,_Wisconsin
+  resorts: []
+  checked_on: '2026-11-29'
+  why: The Eagle River chamber says the town is known as the Snowmobile Capital of
+    the World.
+  season:
+  license_rule: Wisconsin requires a snowmobile safety certificate for anyone born
+    on or after Jan. 1, 1985 who is 12 or older. Certificates from other states and
+    provinces are honored. The Toy Shop requires renters to be 21 with a valid driver's
+    license and a credit card in their name.
+  license_source: https://dnr.wisconsin.gov/Education/OutdoorSkills/safetyEducation
+  trail_pass: If you ride your own out-of-state sled, you need a $50 Wisconsin nonresident
+    trail pass and your home-state registration shown on the sled. Passes are good
+    for one season and expire June 30. Rental shops must register their sleds with
+    the DNR and need a Wisconsin trail pass for rental sleds used on public trails.
+  trail_pass_source: https://dnr.wisconsin.gov/permits/registrations/snowmobile/trailpass.html
+  operators:
+  - name: The Toy Shop of Eagle River
+    url: https://www.thetoyshoponline.com/snowmobile-rentals
+    kind: rental
+    price_note: Polaris Indy 550 ES single rider from $165 on weekdays. Indy 550 LXT
+      2-up from $179 on weekdays. 23-hour rental, 10 AM pickup and 9 AM return. Gas
+      and oil not included. Optional damage coverage $60 per day. $1000 card hold
+      at check-in.
+    price_from_usd: 165
+    per: day
+    includes: Helmets up to 2XL, Wisconsin trail stickers, heated grips, one tank
+      of oil. Balaclava required under helmets.
+    min_age_driver: 21
+    source: https://www.thetoyshoponline.com/snowmobile-rentals
+  - name: Boat Sport Marine
+    url: https://rentals.boatsport.com/product-category/snowmobile-rental
+    kind: both
+    price_note: Polaris Indy 121 ES 550 from $165. Polaris Indy LXT 550 2-up from
+      $165. High performance 600 from $249. Guided snowmobile tours from $349. Rental
+      length not stated on the page.
+    price_from_usd: 165
+    per: day
+    includes:
+    min_age_driver:
+    source: https://rentals.boatsport.com/product-category/snowmobile-rental
+  - name: Track Side
+    url: https://www.tracksideinc.com/
+    kind: rental
+    price_note: Rents snowmobiles from one of the largest rental fleets in the Northwoods,
+      per the Eagle River chamber.
+    price_from_usd:
+    per: day
+    includes:
+    min_age_driver:
+    source: https://eagleriver.org/businesses/track-side/
+  tour_query: snowmobile tour Eagle River Wisconsin
+  sources:
+  - https://eagleriver.org/heaven-and-snow-on-earth/
+  - https://en.wikipedia.org/wiki/Eagle_River,_Wisconsin
+  - https://www.thetoyshoponline.com/snowmobile-rentals
+  - https://rentals.boatsport.com/product-category/snowmobile-rental
+  - https://eagleriver.org/businesses/track-side/
+  - https://eagleriver.org/businesses/boat-sport-marine-inc/
+  - https://eagleriver.org/businesses/toy-shop-of-eagle-river-llc/
+  - https://dnr.wisconsin.gov/Education/OutdoorSkills/safetyEducation
+  - https://dnr.wisconsin.gov/permits/registrations/snowmobile/trailpass.html
+  - https://dnr.wisconsin.gov/permits/registrations/snowmobile
+  research_notes:
+  - 'Operators are the three named on eagleriver.org (Heaven and Snow on Earth page).
+    Snowmobile Capital of the World claim is on eagleriver.org itself, with the registered
+    mark. tracksideinc.com and the Polaris Adventures booking pages returned 403,
+    so Track Side prices are not included. Boat Sport rental page shows from prices
+    without a duration; per: day is an assumption, confirm. Toy Shop holiday dates
+    (Dec 22 to Jan 5, Feb 13 to 17) must be paid in full and cannot be canceled. The
+    DNR trail pass page lists no fine amount, so no fine is stated. Granite Peak (Wausau)
+    is about 70 miles away, so resorts is empty. Season dates not published by the
+    operators or chamber pages fetched.'
+  - Prices not checked.
+gaylord:
+  name: Gaylord
+  state: Michigan
+  latitude: 45.025
+  longitude: -84.677
+  coords_source: https://en.wikipedia.org/wiki/Gaylord,_Michigan
+  resorts:
+  - boyne-mountain
+  - nubs-nob
+  - the-highlands
+  checked_on: '2026-11-29'
+  why: A snowmobile network of more than 500 miles across eight counties, an average
+    of 148 inches of snow, and the 62-mile North Central State Trail to the Straits
+    of Mackinac.
+  season: December 1 to March 31 on the North Central State Trail, weather permitting
+  license_rule: Michigan law lets riders 12 to 16 drive only with a snowmobile safety
+    certificate or under direct supervision of someone 21 or older. Kids under 12
+    need direct adult supervision and may not cross roads. Gaylord-area rental shops
+    require drivers to be 18 with a valid driver's license.
+  license_source: https://legislature.mi.gov/documents/mcl/pdf/MCL-324-82120.pdf
+  trail_pass: Michigan's snowmobile trail permit costs $65 starting in 2026 and is
+    valid October 1 to September 30. Nonresidents must also display a valid registration
+    from their home state or province. Ask your rental shop if the permit comes with
+    the sled.
+  trail_pass_source: https://content.govdelivery.com/accounts/MIDNR/bulletins/4164e6f
+  operators:
+  - name: Sledhouse Snowmobile Rentals
+    url: https://www.sledhouserentals.com/
+    kind: rental
+    price_note: 24-hour rental from $325 for a single-rider sled and from $359 for
+      a 2-up. $20 off Monday to Thursday, another $10 off multi-day.
+    price_from_usd: 325
+    per: day
+    includes: Helmet rental from $25 per trip. Snowmobile suit $50 per trip.
+    min_age_driver:
+    source: https://www.sledhouserentals.com/
+  - name: Snowbelt Motorsports
+    url: https://www.snowbeltmotorsports.com/snowmobiles
+    kind: rental
+    price_note: Single and 2-up sleds booked online. Damage deposit of $500 to $750
+      on a credit card. Trail is one block away.
+    price_from_usd:
+    per: day
+    includes: Free helmet. Jackets and bibs $25 each.
+    min_age_driver: 18
+    source: https://www.snowbeltmotorsports.com/snowmobiles
+  - name: Indian River Sports Center
+    url: https://www.ir-sc.com/rentals
+    kind: rental
+    price_note: 2025-2026 rates posted as an image on the rentals page. Prices include
+      sales tax. Fuel extra. Rentals start at 9am.
+    price_from_usd:
+    per: day
+    includes: Fuel not included.
+    min_age_driver: 18
+    source: https://www.ir-sc.com/rentals
+  tour_query: snowmobile rental Gaylord Michigan
+  sources:
+  - https://www.gaylordmichigan.net/pick-your-season/winter/snowmobile/
+  - https://www.gaylordmichigan.net/member/sledhouse-snowmobile-rentals/
+  - https://www.sledhouserentals.com/
+  - https://www.snowbeltmotorsports.com/rentals
+  - https://www.snowbeltmotorsports.com/snowmobiles
+  - https://www.ir-sc.com/rentals
+  - https://legislature.mi.gov/documents/mcl/pdf/MCL-324-82120.pdf
+  - https://content.govdelivery.com/accounts/MIDNR/bulletins/4164e6f
+  research_notes:
+  - 'Chose Gaylord: the Gaylord CVB lists the sled rentals and the trail facts. Boathouse
+    Marine and Powersports (bhgaylord.com) is listed by the CVB but its rental page
+    links out to Sledhouse, so not counted separately. Ride Lewiston is listed by
+    the CVB but its site shows no snowmobile rentals. Indian River Sports Center is
+    in Indian River, about 30 miles north. Snowbelt prices only in booking tool. Resorts
+    by straight-line distance from Gaylord: Boyne Mountain about 16 mi, Nubs Nob and
+    The Highlands about 35 mi; Crystal Mountain (MI) about 75 mi, excluded. michigan.gov
+    returned 403.'
+girdwood:
+  name: Girdwood
+  state: Alaska
+  latitude: 60.9632
+  longitude: -149.1337
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Girdwood%2C%20Alaska
+  resorts:
+  - alyeska
+  checked_on: '2026-11-29'
+  why: Guided tours from Girdwood ride to Spencer Glacier, Turnagain Pass and the
+    Crow Pass mining area in the Chugach Mountains.
+  season: Mid-November to mid-April.
+  license_rule: Glacier City Snowmobile Tours says drivers must be at least 16. Alaska
+    Backcountry Adventures rentals need a valid driver license and a driver age of
+    21.
+  license_source: https://www.alaska.org/detail/glacier-city-snowmobile-tours
+  trail_pass:
+  trail_pass_source:
+  operators:
+  - name: Glacier City Snowmobile Tours
+    url: https://glaciercitytours.com/
+    kind: guided tour
+    price_note: Scenic Mountain Tour (3.5 hours, November to January) $275 adult,
+      $175 child. Blue Ice Glacier Tour (5.5 hours, January to May) $375 adult. User
+      and card fees extra.
+    price_from_usd: 275
+    per: tour
+    includes: Winter gear provided.
+    min_age_driver: 16
+    source: https://www.alaska.org/detail/glacier-city-snowmobile-tours
+  - name: Alaska Wild Guides
+    url: https://www.alaskawildguides.com/
+    kind: guided tour
+    price_note: 4-hour Turnagain Pass tour $275 driver, $200 passenger 16+, $175 child
+      (mid-January to mid-April). 5-hour Spencer Glacier tour from $350.
+    price_from_usd: 275
+    per: tour
+    includes: Ski-Doo sled, guide, riding lesson, boots, pants, coat, helmet, gloves,
+      goggles and hot drinks.
+    min_age_driver:
+    source: https://www.alaskawildguides.com/product/turnagain-pass-snowmobile-day-tour
+  - name: Alaska Backcountry Adventures
+    url: https://youralaskavacation.com/anchorage-snowmobile-rentals/
+    kind: both
+    price_note: Rental $325 for 1 day (Ski-Doo 600, single or 2-up), December through
+      March. Knik Glacier tour $395 driver, $295 passenger. Based in Palmer, north
+      of Anchorage.
+    price_from_usd: 325
+    per: day
+    includes: Snowmobile and helmet(s) on rentals.
+    min_age_driver: 21
+    source: https://youralaskavacation.com/anchorage-snowmobile-rentals/
+  tour_query: snowmobile tour Girdwood Alaska
+  sources:
+  - https://www.alaska.org/destination/girdwood/snowmobiling-tours
+  - https://www.alaska.org/destination/anchorage/snowmobiling-tours
+  - https://www.alaska.org/detail/glacier-city-snowmobile-tours
+  - https://glaciercitytours.com/
+  - https://www.alaskawildguides.com/product/turnagain-pass-snowmobile-day-tour
+  - https://youralaskavacation.com/anchorage-snowmobile-rentals/
+  - https://www.alaska.org/detail/alaska-backcountry-adventures-snowmachine-tours
+  research_notes:
+  - Glacier City prices come from its alaska.org listing; its own site shows no prices.
+    Alaska Wild Guides min age is 8 for all riders; no driver age given. Alaska Backcountry
+    Adventures is in Palmer, about an hour north of Anchorage (per alaska.org), farther
+    than 60 miles from Girdwood. No state license page fetched; Alaska rule is from
+    operators.
+golden:
+  name: Golden
+  state: British Columbia
+  latitude: 51.2992
+  longitude: -116.9645
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Golden%2C%20British%20Columbia
+  resorts:
+  - kicking-horse
+  - lake-louise
+  checked_on: '2026-11-29'
+  why: Golden has over 240 km of groomed trail, 4 maintained areas and 13 zones, including
+    Quartz Creek and Gorman Lake.
+  season: Late November or early December to late March or early April, depending
+    on snow.
+  license_rule: White N' Wild says drivers must be 16 or older with a valid driver's
+    license. Passengers must be at least 5.
+  license_source: https://www.whitenwild.ca/
+  trail_pass: Groomed trails need a CAD $30 trail pass per sled, GST included, bought
+    at the trailhead. Passengers get a free pass. Golden Snowmobile Club members ride
+    without one.
+  trail_pass_source: https://sledgolden.com/trail-fees-membership/
+  operators:
+  - name: White N' Wild Snowmobile Tours
+    url: https://www.whitenwild.ca/
+    kind: guided tour
+    price_note: 2-hour tour CAD $249 single, $399 with adult passenger, $349 with
+      child passenger 13 and under.
+    price_from_usd:
+    price_from_cad: 249
+    per: tour
+    includes: Gear, fuel and fees. One-piece suit, boots, DOT helmet and neck warmer.
+    min_age_driver: 16
+    source: https://www.whitenwild.ca/
+  - name: Golden Snowmobile Rentals and Tours
+    url: https://goldensnowmobilerentals.com/
+    kind: both
+    price_note: Day rental from $425 (Polaris Voyageur 146) to $600, plus insurance
+      and fuel. 2-up seat $50 more. Currency not stated on the page.
+    price_from_usd:
+    price_from_cad: 425
+    per: day
+    includes:
+    min_age_driver:
+    source: https://goldensnowmobilerentals.com/snowmobile-rentals/
+  - name: Rocky Mountain Riders
+    url: http://www.rockymountainriders.com
+    kind: both
+    price_note: Guided tours and sled rentals, December 1 to April 30. Tourism Golden
+      lists rates from $200.
+    price_from_usd:
+    price_from_cad:
+    per: tour
+    includes:
+    min_age_driver:
+    source: https://www.tourismgolden.com/activities/winter/snowmobiling/rocky-mountain-riders-snowmobile-tours-rentals
+  tour_query: snowmobile tour Golden BC
+  sources:
+  - https://www.tourismgolden.com/activities/winter/snowmobiling
+  - https://www.whitenwild.ca/
+  - https://goldensnowmobilerentals.com/snowmobile-rentals/
+  - http://www.rockymountainriders.com
+  - https://www.tourismgolden.com/activities/winter/snowmobiling/rocky-mountain-riders-snowmobile-tours-rentals
+  - https://sledgolden.com/trail-fees-membership/
+  research_notes:
+  - All three operators are named on the Tourism Golden snowmobiling page. Rocky Mountain
+    Riders' own site shows no prices; the $200 figure is from Tourism Golden and does
+    not say what it covers, so price_from_cad is null. Golden Snowmobile Rentals does
+    not state currency; it is a Golden, BC business.
+grand-lake:
+  name: Grand Lake
+  state: Colorado
+  latitude: 40.2522
+  longitude: -105.8231
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Grand%20Lake%2C%20Colorado
+  resorts:
+  - winter-park
+  - eldora
+  - loveland
+  - arapahoe-basin
+  - keystone
+  - breckenridge
+  - steamboat
+  - copper-mountain
+  - vail
+  checked_on: '2026-11-29'
+  why: Grand County has more than 1,000 miles of snowmobile trails, and sleds ride
+    from Grand Lake shops straight into about 130 miles of Arapaho National Forest
+    trails.
+  season: December 15, 2026 to April 4, 2027, weather permitting (On The Trail Outfitters).
+  license_rule: Colorado says riders aged 10 to 16 on public land must hold a snowmobile
+    safety certificate or ride with a certified adult 18 or older. Shops set their
+    own driver rules, so check when you book.
+  license_source: https://cpw.state.co.us/ohv
+  trail_pass: Nonresidents riding their own sleds on Colorado public land or trails
+    need a nonresident snowmobile permit. It costs $51.25 and is valid through the
+    next September 30. The state page does not mention rental sleds.
+  trail_pass_source: https://cpw.state.co.us/register-snowmobile
+  operators:
+  - name: On The Trail Outfitters
+    url: https://www.onthetrailoutfitters.com/
+    kind: both
+    price_note: Self-guided rentals for 2026-27. Ski-Doo Renegade 600 (1 rider) is
+      $185 for 2 hours, $235 for 4 hours and $335 for 8 hours. Two-up Ski-Doo Grand
+      Touring 600 is $210, $260 and $360. Mountain sleds run $310 to $460. Taxes and
+      fees extra.
+    price_from_usd: 335
+    per: day
+    includes: Snowmobile, insulated one-piece suit, boots, helmet, one tank of fuel
+      and a trail map. You ride from the shop, no trailer needed.
+    min_age_driver:
+    source: https://www.onthetrailoutfitters.com/winter/snowmobile-rentals-in-colorado/
+  - name: Grand Adventures (Grand Lake)
+    url: https://grandadventures.com/self-guided-snowmobile-rentals/
+    kind: rental
+    price_note: Self-guided rentals of 2, 4, 6 and 8 hours plus multi-day. Prices
+      are shown only in online booking. 2-machine minimum.
+    price_from_usd:
+    per: day
+    includes: DOT helmet provided. Bring your own warm clothes, boots, gloves and
+      goggles. Card hold of $500 per touring sled or $1,500 per Backcountry sled.
+    min_age_driver:
+    source: https://grandadventures.com/self-guided-snowmobile-rentals/
+  tour_query: snowmobile tour Grand Lake Colorado
+  sources:
+  - https://www.onthetrailoutfitters.com/
+  - https://www.onthetrailoutfitters.com/winter/snowmobile-rentals-in-colorado/
+  - https://grandadventures.com/self-guided-snowmobile-rentals/
+  - https://www.visitgrandcounty.com/things-to-do/snowmobiling/
+  - https://www.visitgrandcounty.com/vendors/on-the-trail-rentals
+  - https://www.playwinterpark.com/snowmobiling
+  - https://cpw.state.co.us/ohv
+  - https://cpw.state.co.us/register-snowmobile
+  research_notes:
+  - Only 2 operators with their own sites found; the brief asks for 3 to 6. Winding
+    River Resort, listed by the Winter Park chamber, is where On The Trail operates,
+    so it is not a separate operator. On The Trail Rentals (onthetrailrentals.com)
+    now redirects to onthetrailoutfitters.com. Polaris Adventures booking pages returned
+    403, so not used. Grand Adventures prices sit in a Peek booking widget that did
+    not render; no Grand Lake age rule on the fetched page (an older 404 page said
+    21+, not used). gograndlake.com 'Snowmobile Capital' blog post returned 404. Resorts
+    are by straight-line distance from db/resorts.yml; Eldora and Loveland are across
+    the Divide with no direct winter road. Web search budget ran out mid-task.
+hayward:
+  name: Hayward
+  state: Wisconsin
+  latitude: 46.01
+  longitude: -91.48056
+  coords_source: https://en.wikipedia.org/wiki/Hayward,_Wisconsin
+  resorts: []
+  checked_on: '2026-11-29'
+  why: Over 600 miles of snowmobile trails in the Hayward region, per Travel Wisconsin.
+  season:
+  license_rule: Wisconsin requires a snowmobile safety certificate for anyone born
+    on or after Jan. 1, 1985 who is 12 or older. Certificates from other states and
+    provinces are honored. Runamuk Rides requires drivers to be 18 with a current
+    driver's license and a credit card.
+  license_source: https://dnr.wisconsin.gov/Education/OutdoorSkills/safetyEducation
+  trail_pass: If you ride your own out-of-state sled, you need a $50 Wisconsin nonresident
+    trail pass and your home-state registration shown on the sled. Passes are good
+    for one season and expire June 30. Rental shops must register their sleds with
+    the DNR and need a Wisconsin trail pass for rental sleds used on public trails.
+  trail_pass_source: https://dnr.wisconsin.gov/permits/registrations/snowmobile/trailpass.html
+  operators:
+  - name: Runamuk Rides
+    url: https://runamukrides.com/rental_equipment_types/snowmobiles/
+    kind: both
+    price_note: Ski-Doo Renegade Adrenaline, 1 or 2 person. Self-guided from $329
+      for 4 hours. Daily rentals from $379. Guided 2-hour tours from $399 per 1-person
+      sled (2 sled minimum) plus a $399 guide fee per group. $1500 security deposit
+      per machine.
+    price_from_usd: 379
+    per: day
+    includes: Helmets, trail map and suggested routes. Trailside start and on-site
+      fuel pump. Guided tours include machine, fuel and guide.
+    min_age_driver: 18
+    source: https://runamukrides.com/rental_equipment_types/snowmobiles/
+  - name: Hayward Power Sports
+    url: http://www.haywardpowersports.com
+    kind: rental
+    price_note: Rents snowmobiles near the trails, 10 minutes east of Hayward on Highway
+      77.
+    price_from_usd:
+    per: day
+    includes:
+    min_age_driver:
+    source: https://members.haywardareachamber.com/list/member/hayward-power-sports-882
+  tour_query: snowmobile tour Hayward Wisconsin
+  sources:
+  - https://www.travelwisconsin.com/article/snowmobiling/winter-thrills-await-on-haywards-snowmobile-trails
+  - https://en.wikipedia.org/wiki/Hayward,_Wisconsin
+  - https://runamukrides.com/rental_equipment_types/snowmobiles/
+  - http://www.runamukrides.com
+  - https://members.haywardareachamber.com/list/member/runamuk-rides-805
+  - https://members.haywardareachamber.com/list/member/hayward-power-sports-882
+  - https://dnr.wisconsin.gov/Education/OutdoorSkills/safetyEducation
+  - https://dnr.wisconsin.gov/permits/registrations/snowmobile/trailpass.html
+  - https://dnr.wisconsin.gov/permits/registrations/snowmobile
+  research_notes:
+  - Only 2 operators (below the 3 target). haywardpowersports.com and its Polaris
+    Adventures pages returned 403, so its prices are not included; the 'Hayward Power
+    Sports' snowmobile rental claim is from the chamber listing, which says it rents
+    equipment near the trail. A search snippet showed a Polaris listing from $329
+    but that page was blocked. Petit's Outdoor Rentals (chamber listing) offers snowmobile
+    rentals, but its own website was not found before the search budget ran out. Hayward
+    chamber winter PDF could not be parsed. Runamuk under-21 riders must be with a
+    parent or guardian. Granite Peak is over 100 miles away, so resorts is empty.
+  - Prices not checked.
+island-park:
+  name: Island Park
+  state: Idaho
+  latitude: 44.424
+  longitude: -111.371
+  coords_source: https://nominatim.openstreetmap.org/search?q=Island+Park,+Idaho&format=json&limit=1
+  resorts:
+  - grand-targhee
+  - big-sky
+  - jackson-hole
+  checked_on: '2026-11-29'
+  why: The Island Park Chamber says the area has more than 600 miles of groomed snowmobile
+    trails.
+  season: Island Park Rentals rents late December to March.
+  license_rule: Idaho Parks and Recreation does not list a renter age or license rule.
+    High Mountain Adventures requires renters to be 21 with a valid driver's license.
+  license_source: https://highmountainadventures.com/winter-rentals
+  trail_pass: Idaho requires all out-of-state snowmobilers to buy a nonresident snowmobile
+    user certificate. It costs $59.50 and is good for one year. Rental machines carry
+    their own $75.50 rental registration.
+  trail_pass_source: https://parksandrecreation.idaho.gov/park-activity/snowmobiling/
+  operators:
+  - name: High Mountain Adventures
+    url: https://highmountainadventures.com/
+    kind: both
+    price_note: 2, 4 and 8 hour rentals and guided tours. Sleds from $289 (2026 650
+      Switchback 146), $299 (650 RMK SP 155) and $329 (850 RMK Khaos), shown as 'starting
+      at'. The page does not say which rental length the starting price is for. Booking
+      2026-27 season.
+    price_from_usd: 289
+    per:
+    includes: 'Gear extra: full suit $50, helmet $20, boots $10, gloves $10, goggles
+      $5.'
+    min_age_driver: 21
+    source: https://highmountainadventures.com/winter-rentals
+  - name: Island Park Back Country Rentals
+    url: https://islandparkbackcountryrentals.com/
+    kind: rental
+    price_note: Ski-Doo and Polaris trail and mountain sleds, including a two-rider
+      Grand Touring. Prices shown only in the online booking system.
+    price_from_usd:
+    per: day
+    includes: Helmets required. Helmet and safety gear rentals available.
+    min_age_driver:
+    source: https://islandparkbackcountryrentals.com/
+  - name: Island Park Rentals
+    url: https://www.islandparkrentals.com/
+    kind: rental
+    price_note: Ski-Doo trail and mountain sleds, late December to March. Prices shown
+      only through booking.
+    price_from_usd:
+    per: day
+    includes: Gear and damage waiver optional extras.
+    min_age_driver:
+    source: https://www.islandparkrentals.com/rentals/snowmobile/
+  tour_query: snowmobile tour Island Park Idaho
+  sources:
+  - https://islandparkchamber.org/play/snowmobiling
+  - https://islandparkchamber.org/play/snowmobiling/island-park-back-country-rentals
+  - https://highmountainadventures.com/winter-rentals
+  - https://islandparkbackcountryrentals.com/
+  - https://www.islandparkrentals.com/rentals/snowmobile/
+  - https://parksandrecreation.idaho.gov/park-activity/snowmobiling/
+  research_notes:
+  - 'Chamber lists High Mountain Adventures, Island Park Adventures, Island Park Back
+    Country Rentals, Island Park Expeditions, Island Park Rentals, plus Highmark and
+    Yellowstone Adventures in West Yellowstone. Island Park Adventures (islandparkadventures.com)
+    returned 403, skipped. Island Park Expeditions homepage had no snowmobile info,
+    skipped. Island Park Back Country Rentals FareHarbor booking page did not load
+    (no-assets error), so no price. High Mountain per left null because the ''starting
+    at'' duration is not stated. Operators cite different trail totals (500+, 950+);
+    used the chamber''s 600+. Idaho parks page does not say whether renters need the
+    nonresident certificate. Resort distances are straight-line: Grand Targhee about
+    48 mi, Big Sky about 60 mi, Jackson Hole about 64 mi.'
+jackman:
+  name: Jackman
+  state: Maine
+  latitude: 45.60833
+  longitude: -70.18972
+  coords_source: https://en.wikipedia.org/wiki/Jackman,_Maine
+  resorts:
+  - sugarloaf
+  checked_on: '2026-11-29'
+  why: The ITS 89/75 border crossing into Quebec is open 24/7. Riders need a passport
+    or photo ID, registration, insurance and a Quebec trail pass.
+  season: As early as December through March.
+  license_rule: 'Under Maine law, children under 10 must be with an adult, riders
+    under 14 may not cross public roads, and riders under 18 must wear a helmet on
+    state-funded trails. Jackman area shops require a valid driver''s license: 201
+    Powersports drivers must be 18, Northern Outdoors renters 21.'
+  license_source: https://legislature.maine.gov/statutes/12/title12sec13106-A.html
+  trail_pass: Every snowmobile ridden in Maine must have a Maine registration, residents
+    and nonresidents alike. Nonresident registration costs $74 for 3 days, $99 for
+    10 days or $119 for the season (rates until July 1, 2027). Riding unregistered
+    can bring a $200 to $500 fine.
+  trail_pass_source: https://legislature.maine.gov/statutes/12/title12sec13104.html
+  operators:
+  - name: 201 Powersports
+    url: https://201powersports.com/snowmobile-rentals/
+    kind: rental
+    price_note: Polaris Pro Star S4 Indy Adventure (1 or 2 riders) $250 for 4 hours,
+      $350 for 8 hours. Polaris XC 650 $275 or $375. 2 days from $700. Fleet rates
+      for all locations; Jackman shop at 581 Main Street.
+    price_from_usd: 350
+    per: day
+    includes: Helmets with heated shields. Full tank of fuel and oil, refuel before
+      return. Gear $10 per item or $40 per day for a full set. $1,000 security deposit,
+      or $500 with a $25 per day premium waiver.
+    min_age_driver: 18
+    source: https://201powersports.com/rental-policy/
+  - name: Northern Outdoors
+    url: https://www.northernoutdoors.com/maine/snowmobile-rentals/
+    kind: rental
+    price_note: In The Forks on US Route 201. Full day (8:30am to 4:30pm) $350, half
+      day $250 (no half days Saturdays), same rate single or double. Plus taxes and
+      fees. Rentals start January 1, weather permitting.
+    price_from_usd: 350
+    per: day
+    includes: Helmet with heated shield, all fluids, trail map and a full tank. Riding
+      gear set $30 per day or $10 per item.
+    min_age_driver: 21
+    source: https://www.northernoutdoors.com/maine/snowmobile-rentals/
+  tour_query: snowmobile tour Jackman Maine
+  sources:
+  - https://www.jackmanmaine.us/snowmobiling
+  - https://201powersports.com/
+  - https://201powersports.com/snowmobile-rentals/
+  - https://201powersports.com/rental-policy/
+  - https://www.northernoutdoors.com/maine/snowmobile-rentals/
+  - https://visitmaine.com/things-to-do/winter-activities/snowmobiling-trails-and-rentals
+  - https://legislature.maine.gov/statutes/12/title12sec13104.html
+  - https://legislature.maine.gov/statutes/12/title12sec13106-A.html
+  - https://en.wikipedia.org/wiki/Jackman,_Maine
+  research_notes:
+  - Only one rental shop confirmed in Jackman itself (201 Powersports). Northern Outdoors
+    is in The Forks, south of Jackman on Route 201. SledHead Ventures (guided multi-day
+    trips, listed on visitmaine.com at 11 Nutmeg Way) left out because sledheadventures.com
+    returned a 500 error. Jackman Powersports site returned 403. Maine IF&W (maine.gov)
+    returned 403, so rules come from Maine statutes on legislature.maine.gov. Polaris
+    Adventures pages returned 403 (not bypassed). The 201 Powersports rate table is
+    not location specific. Web search budget ran out late in this task.
+jackson-hole:
+  name: Jackson
+  state: Wyoming
+  latitude: 43.47333
+  longitude: -110.59583
+  coords_source: https://en.wikipedia.org/wiki/Jackson,_Wyoming
+  resorts:
+  - jackson-hole
+  - snow-king
+  - grand-targhee
+  checked_on: '2026-11-29'
+  why: Guided day tours run from Jackson to Granite Hot Springs, the Gros Ventre,
+    Greys River, Togwotee Pass and Yellowstone. The Togwotee Pass area has 600 miles
+    of groomed trails.
+  season: Granite Hot Springs half-day tours run December 1 to March 31 (Teton Tour
+    Company).
+  license_rule: Jackson tour companies require drivers to be 16 or older with a valid
+    driver's license. Passengers must be at least 5 or 6, by company. A valid driver's
+    license is required to drive a snowmobile in Yellowstone.
+  license_source: https://www.jacksonholewy.com/directory/old-faithful-snowmobile-tours/
+  trail_pass: Every snowmobile in Wyoming must show a resident or nonresident user
+    fee decal. For 2026-27 it is $50 for residents and $75 for nonresidents. Rental
+    and guided sleds carry a $150 commercial permit bought by the company.
+  trail_pass_source: https://wyoparks.wyo.gov/index.php/snowmobile/snowmobile-permits-fees-trails
+  operators:
+  - name: Teton Tour Company
+    url: https://www.tetontourco.com/
+    kind: guided tour
+    price_note: Prices not shown on the website. Half-day Granite Hot Springs tour
+      is 4 to 5 hours with 20 miles of riding and a soak. Full day is 6 to 7 hours
+      with lunch. Optional $25 per sled damage waiver.
+    price_from_usd:
+    per: tour
+    includes: Hotel pickup, snowmobile suit, boots, helmet and gloves, gas and oil,
+      guide. Lunch on full-day tours.
+    min_age_driver: 16
+    source: https://www.tetontourco.com/snowmobiling/scenic-wildlife-tours/granite-hot-springs/
+  - name: Old Faithful Snowmobile Tours
+    url: https://www.snowmobilingtours.com/
+    kind: guided tour
+    price_note: Prices not shown on the website. Day tours to Yellowstone (90 to 100
+      miles), Gros Ventre, Greys River and Togwotee, plus 3-day trips.
+    price_from_usd:
+    per: tour
+    includes: Hotel pickup in Jackson, cold-weather gear, a breakfast or continental
+      meal, Ski-Doo four-stroke sleds with heated handlebars, guide.
+    min_age_driver: 16
+    source: https://www.snowmobilingtours.com/day-tours
+  - name: Scenic Safaris
+    url: https://www.scenic-safaris.com/
+    kind: guided tour
+    price_note: Snowmobile prices not shown on the website. Runs snowmobile tours
+      in Yellowstone and Grand Teton areas, including Old Faithful and the Grand Canyon
+      of the Yellowstone.
+    price_from_usd:
+    per: tour
+    includes:
+    min_age_driver:
+    source: http://www.jacksonholewy.com/things-to-do/snowmobiling/
+  tour_query: snowmobile tour Jackson Hole
+  sources:
+  - http://www.jacksonholewy.com/things-to-do/snowmobiling/
+  - https://www.jacksonholewy.com/directory/old-faithful-snowmobile-tours/
+  - https://www.jacksonholewy.com/directory/teton-tour-company/
+  - https://www.tetontourco.com/snowmobiling/scenic-wildlife-tours/granite-hot-springs/
+  - https://www.snowmobilingtours.com/day-tours
+  - https://www.snowmobilingtours.com/faq/
+  - https://www.scenic-safaris.com/
+  - https://wyoparks.wyo.gov/index.php/snowmobile/snowmobile-permits-fees-trails
+  - https://en.wikipedia.org/wiki/Jackson,_Wyoming
+  research_notes:
+  - Operators are the three named on the Jackson Hole Chamber (jacksonholewy.com)
+    snowmobiling page. None of the three shows snowmobile prices on its own site.
+    Teton Tour Company's FareHarbor booking page did not load (no-assets error). Off
+    Grid Experiences (Moran) shows $205 to $250 full-day rentals only on BRP's listing
+    site, and no own website was found, so it was left out. jacksonholesnowmobile.com
+    returned no content. Yellowstone license rule is from the Old Faithful Snowmobile
+    Tours FAQ, which says it is a Park Service rule; NPS pages tried returned 404.
+    Wyoming Parks page does not say whether a renter needs their own decal; it says
+    commercial (non-guided rental) sleds need a commercial permit. Web search budget
+    ran out before more price sources could be found.
+killington:
+  name: Killington
+  state: Vermont
+  latitude: 43.64806
+  longitude: -72.79333
+  coords_source: https://en.wikipedia.org/wiki/Killington,_Vermont
+  resorts:
+  - killington
+  - okemo
+  - magic-mountain
+  - sugarbush
+  - stratton
+  - mad-river-glen
+  - mount-sunapee
+  - mount-snow
+  checked_on: '2026-11-29'
+  why: Snowmobile Vermont runs one and two hour guided tours from bases in Bridgewater
+    and Plymouth, plus kid-sized sled tours.
+  season: VAST trails run Dec. 15 to April 15. Tours depend on natural snow.
+  license_rule: Vermont requires anyone born after July 1, 1983 to finish a six-hour
+    safety course to ride the VAST trails. Riders 8 to 11 may ride under direct parent
+    supervision without it. Children under 8 may not ride. Helmets are required. Snowmobile
+    Vermont says no driver's license is needed on its tours, drivers must be 16 or
+    older, and drivers under 18 cannot take passengers. Vermont Mountain Adventures
+    requires a valid driver's license. Snow Country requires drivers to be 18 or older.
+  license_source: https://vtvast.org/what-you-need-to-ride-in-vermont.html
+  trail_pass: Every sled on the VAST trails needs a VAST TMA trail pass, bought online
+    from October 1 to April 15, with club dues included. A sled registered in another
+    state or province does not need Vermont registration. Unregistered sleds pay $36
+    for a non-Vermont resident registration. Liability insurance of at least $25,000
+    per person, $50,000 for two or more, and $10,000 property damage is required.
+  trail_pass_source: https://vtvast.org/what-you-need-to-ride-in-vermont.html
+  operators:
+  - name: Snowmobile Vermont One Hour Mountain Tour (Bridgewater)
+    url: https://www.snowmobilevermont.com/killington-okemo/mountain-tour-1hr/
+    kind: guided tour
+    price_note: 1 hour guided tour. $139 single sled, $199 double sled (driver plus
+      passenger, no switching), $109 passenger with guide.
+    price_from_usd: 139
+    per: tour
+    includes: Full-face shielded helmet included. Snowsuits and boots extra. Bring
+      boots, snow pants, coat and gloves.
+    min_age_driver: 16
+    source: https://www.snowmobilevermont.com/killington-okemo/mountain-tour-1hr/
+  - name: Snowmobile Vermont Two Hour Backcountry Tour (Plymouth)
+    url: https://www.snowmobilevermont.com/killington-okemo/back-country-2hr/
+    kind: guided tour
+    price_note: 2 hour guided tour through Calvin Coolidge State Forest. $199 single
+      sled, $269 double sled, $139 passenger with guide.
+    price_from_usd: 199
+    per: tour
+    includes: Full-face helmet with shield included. Bring boots, snow pants, coat
+      and gloves.
+    min_age_driver: 16
+    source: https://www.snowmobilevermont.com/killington-okemo/back-country-2hr/
+  - name: Snowmobile Vermont Kids Snowmobile Tour (Bridgewater)
+    url: https://www.snowmobilevermont.com/killington-okemo/kids-tour/
+    kind: guided tour
+    price_note: 1 hour kids tour on kid-sized sleds, $139. Ages 4 to 12, 100 lbs or
+      less.
+    price_from_usd: 139
+    per: tour
+    includes:
+    min_age_driver: 4
+    source: https://www.snowmobilevermont.com/killington-okemo/kids-tour/
+  - name: Snow Country Snowmobile
+    url: https://www.snowcountryvt.com/
+    kind: both
+    price_note: 'Rentals: half day (8am to 12pm or 12:30 to 4:30pm) $235 single, $75
+      passenger. Full day (8am to 4pm) $350 single, $95 passenger. One hour guided
+      tour $120 single, $50 passenger. In Proctorsville, about 2 miles south of Ludlow
+      and Okemo.'
+    price_from_usd: 350
+    per: day
+    includes: Helmets only. Dress like a ski day.
+    min_age_driver: 18
+    source: https://www.snowcountryvt.com/rentals/
+  - name: Vermont Mountain Adventures
+    url: https://vermontmountainadventures.com/
+    kind: guided tour
+    price_note: Guided tours on two-seat sleds from Manchester, near Bromley. Prices
+      not listed on the site.
+    price_from_usd:
+    per: tour
+    includes: Bring snow pants, thick gloves, winter boots and a jacket. DOT helmets
+      accepted, ski helmets not.
+    min_age_driver:
+    source: https://vermontmountainadventures.com/faq
+  tour_query: snowmobile tour Killington Vermont
+  sources:
+  - https://killington.com/off-mountain-activities
+  - https://www.snowmobilevermont.com/killington-okemo/mountain-tour-1hr/
+  - https://www.snowmobilevermont.com/killington-okemo/back-country-2hr/
+  - https://www.snowmobilevermont.com/killington-okemo/kids-tour/
+  - https://www.snowmobilevermont.com/faq/
+  - https://okemo.com/blog/snowmobile-okemo.aspx
+  - https://www.snowcountryvt.com/rentals/
+  - https://www.snowcountryvt.com/tours/
+  - https://vermontmountainadventures.com/faq
+  - https://www.mountsnow.com/blog/snowmobile-tours-mount-snow.aspx
+  - https://www.stowe.com/blog/snowmobiling.aspx
+  - https://vtvast.org/what-you-need-to-ride-in-vermont.html
+  - https://en.wikipedia.org/wiki/Killington,_Vermont
+  research_notes:
+  - Killington's own off-mountain page links only Snowmobile Vermont. Snow Country
+    and Vermont Mountain Adventures come from Okemo's and Mount Snow's blogs. Snow
+    Country is in Proctorsville (about 20 miles from Killington); rental page does
+    not say what is included beyond helmets (tours page) or guided vs self-guided,
+    but Okemo's blog says riders can rent their own sleds by the half or full day.
+    Vermont Mountain Adventures is in Manchester (about 40 miles); home page and FAQ
+    show no prices. Kids tour min_age_driver 4 is the kids-sled age range, not a full-size
+    sled rule. Season line is the statewide VAST window as quoted on Stowe Mountain
+    Resort's blog; Killington operators publish no dates. Bear Trax Adventures (Killington
+    partner) is snowshoe only, not included. VAST TMA prices not shown on the fetched
+    VAST page, so not listed.
+lake-placid:
+  name: Lake Placid
+  state: New York
+  latitude: 44.28556
+  longitude: -73.98528
+  coords_source: https://en.wikipedia.org/wiki/Lake_Placid,_New_York
+  resorts:
+  - whiteface
+  - gore-mountain
+  checked_on: '2026-11-29'
+  why: The 34-mile Adirondack Rail Trail links Lake Placid, Saranac Lake and Tupper
+    Lake, and a signed trail reaches Lake Placid's Main Street.
+  season:
+  license_rule: 'In New York, riders 14 to 17 need a recognized safety course to ride
+    without an adult, and out-of-state safety certificates are accepted. Shops set
+    their own rules: Farmhouse Snowmobiling requires drivers to be 18 with a valid
+    driver''s license or permit.'
+  license_source: https://parks.ny.gov/activities/snowmobiling/snowmobile-education
+  trail_pass: Every snowmobile ridden in New York needs a valid New York registration.
+    Out-of-state owners can buy a 15-day temporary registration online for $65 with
+    a NYSSA voucher or $135 without.
+  trail_pass_source: https://dmv.ny.gov/registration/how-register-snowmobile
+  operators:
+  - name: Farmhouse Snowmobiling
+    url: https://lakeplacidsnowmobilingandgokarts.com/snowmobiles/
+    kind: guided tour
+    price_note: 90-minute guided tours on new Ski-Doo Expedition and Renegade sleds
+      over farm fields and state trails. Prices are on the booking page only. Based
+      at 129 Hobart Rd, Gabriels, near Saranac Lake.
+    price_from_usd:
+    per: tour
+    includes:
+    min_age_driver: 18
+    source: https://lakeplacidsnowmobilingandgokarts.com/snowmobiles/
+  - name: Sara-Placid Sled & Spoke
+    url: https://www.sledandspoke.com/rentals
+    kind: both
+    price_note: Guided and self-guided rides on new Polaris sleds from its Saranac
+      Lake shop on the Adirondack Rail Trail. Prices are on the booking page only.
+    price_from_usd:
+    per:
+    includes: Helmets included.
+    min_age_driver:
+    source: https://www.sledandspoke.com/rentals
+  tour_query: snowmobile tour Lake Placid
+  sources:
+  - https://www.lakeplacid.com/do/outdoors/winterspring/snowmobiling
+  - https://lakeplacidsnowmobilingandgokarts.com/
+  - https://lakeplacidsnowmobilingandgokarts.com/snowmobiles/
+  - https://saranaclake.com/snowmobiling/farmhouse-snowmobiling
+  - https://www.sledandspoke.com/
+  - https://www.sledandspoke.com/rentals
+  - https://hotelsaranac.com/activities/snowmobiling
+  - https://parks.ny.gov/activities/snowmobiling/snowmobile-education
+  - https://dmv.ny.gov/registration/how-register-snowmobile
+  - https://en.wikipedia.org/wiki/Lake_Placid,_New_York
+  research_notes:
+  - Lake Placid tourism snowmobiling page names only Farmhouse Snowmobiling. Adirondack
+    Snowmobile (42 Dandelion Way) appears in directories and on lakeplacid.com search
+    results, but its lakeplacid.com page returned 404 and no own website was found,
+    so it was left out. FareHarbor booking pages did not render prices. Polaris Adventures
+    pages returned 403 (not bypassed). Whiteface Lodge blog returned 403. farmhouseoutdoors.com
+    had a certificate error. Vermont resorts (mad-river-glen, sugarbush, bolton-valley)
+    are 53 to 57 miles straight line but across Lake Champlain, left out. Season not
+    published by any fetched source.
+lake-tahoe:
+  name: Lake Tahoe
+  state: California
+  latitude: 39.0885
+  longitude: -120.0504
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Lake%20Tahoe
+  resorts:
+  - heavenly
+  - palisades-tahoe
+  - northstar
+  - kirkwood
+  - sierra-at-tahoe
+  - sugar-bowl
+  - homewood
+  - boreal
+  - diamond-peak
+  - mt-rose
+  checked_on: '2026-11-29'
+  why: Guided tours leave from Brockway Summit on the North Shore, from Zephyr Cove
+    on the East Shore and from Hope Valley south of the lake.
+  season: Typically December through April, depending on snow.
+  license_rule: Zephyr Cove says sled drivers must be 16 or older with a valid driver's
+    license. Riders under 18 need written parent or guardian consent. Passengers must
+    be at least 5.
+  license_source: https://www.zephyrcove.com/things-to-do/snowmobile-tours
+  trail_pass:
+  trail_pass_source:
+  operators:
+  - name: Lake Tahoe Snowmobile Tours
+    url: https://laketahoesnowmobile.com/
+    kind: guided tour
+    price_note: 2-hour Group Summit Tour $255 single, $295 double. Private tours from
+      $340 (2 hours) to $595 (4 hours) single.
+    price_from_usd: 255
+    per: tour
+    includes:
+    min_age_driver:
+    source: https://laketahoesnowmobile.com/
+  - name: Zephyr Cove Snowmobile Center
+    url: https://www.zephyrcove.com/things-to-do/snowmobile-tours
+    kind: guided tour
+    price_note: 2-hour Scenic Lakeview Tour $250 single rider, $280 double, $100 child
+      with guide. Prices change with the time of season.
+    price_from_usd: 250
+    per: tour
+    includes: Snowmobile, guide, transportation and a DOT helmet. Clothing rents for
+      extra.
+    min_age_driver: 16
+    source: https://www.zephyrcove.com/snowmobiles/scenic-lakeview-tour
+  - name: Coldstream Adventures
+    url: https://www.coldstreamadventures.com/
+    kind: guided tour
+    price_note: 2-hour public tour $260 single, $300 double on weekdays. $270 single,
+      $310 double on weekends and holidays. Plus 6% tax and booking fee.
+    price_from_usd: 260
+    per: tour
+    includes: 'Helmet, goggles, guide, snowmobile and fuel. Clothing extra: full gear
+      package $35.'
+    min_age_driver:
+    source: https://www.coldstreamadventures.com/rates
+  - name: Lake Tahoe Adventures
+    url: https://www.laketahoeadventures.com/
+    kind: guided tour
+    price_note: Summit and Ultimate tours from Hope Valley. No prices on the home
+      page.
+    price_from_usd:
+    per: tour
+    includes:
+    min_age_driver:
+    source: https://www.laketahoeadventures.com/
+  tour_query: snowmobile tour Lake Tahoe
+  sources:
+  - https://www.visitrenotahoe.com/things-to-do/outdoor-activities/snowmobiling-in-lake-tahoe
+  - https://laketahoesnowmobile.com/
+  - https://www.zephyrcove.com/things-to-do/snowmobile-tours
+  - https://www.zephyrcove.com/snowmobiles/scenic-lakeview-tour
+  - https://www.coldstreamadventures.com/rates
+  - https://www.laketahoeadventures.com/
+  research_notes:
+  - Operators taken from the Visit Reno Tahoe snowmobiling page. Zephyr Cove is on
+    the Nevada shore. North Tahoe Regional Park rentals page (ntpud.org) returned
+    403, so it was skipped. Sierra Adventures (wildsierra.com) page had no snowmobile
+    prices, so it was left out. No fetched California state page gave a snowmobile
+    license rule, so the rule comes from Zephyr Cove.
+leavenworth:
+  name: Leavenworth
+  state: Washington
+  latitude: 47.5969
+  longitude: -120.6611
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Leavenworth%2C%20Washington
+  resorts:
+  - stevens-pass
+  - mission-ridge
+  checked_on: '2026-11-29'
+  why: Leavenworth has over 200 miles of groomed snowmobile trails, per Washington
+    State Tourism.
+  season: Mid-December through March, depending on snowfall.
+  license_rule: Leavenworth Snowmobile Rentals requires renters to be 21 with a driver's
+    license. Riders 16 may drive with a parent. On Leavenworth Snowmobile Tours, single
+    drivers must be 16 and drivers with a passenger 18.
+  license_source: https://www.leavenworthsnowmobilerentals.com/rates.html
+  trail_pass: 'Washington Sno-Parks need a parking permit: $25 one day, $50 seasonal,
+    $70 special groomed trail ($3 more at retail vendors). Chiwawa and Nason Ridge
+    need the seasonal plus special groomed trail permit.'
+  trail_pass_source: https://parks.wa.gov/passes-permits/permits/sno-park-permits
+  operators:
+  - name: Leavenworth Snowmobile Rentals
+    url: https://www.leavenworthsnowmobilerentals.com/
+    kind: both
+    price_note: Full-day (7.5 hours) single sled $279 weekday, $309 weekend. Half
+      day from $179. Fuel $50 and insurance $30 extra for a full day. 1-hour guided
+      Fun Tour from $99.
+    price_from_usd: 279
+    per: day
+    includes: 'Sleds go out with fuel, oil, helmets and maps. Fuel is billed: $25
+      half day, $50 full day.'
+    min_age_driver: 21
+    source: https://www.leavenworthsnowmobilerentals.com/rates.html
+  - name: Leavenworth Snowmobile Tours
+    url: https://www.leavenworthsnowmobile.com/
+    kind: guided tour
+    price_note: 1-hour tour $160 single, $210 double in peak season ($114 / $159 off-peak).
+      2-hour tour $250 single peak. Peak is December and January to February weekends.
+    price_from_usd: 114
+    per: tour
+    includes: Snow suits, boots, gloves and DOT helmets at no extra charge.
+    min_age_driver: 16
+    source: https://www.leavenworthsnowmobile.com/
+  tour_query: snowmobile tour Leavenworth WA
+  sources:
+  - https://leavenworth.org/experience/snowmobiling
+  - https://stateofwatourism.com/snowmobiling-in-washington/
+  - https://www.leavenworthsnowmobilerentals.com/rates.html
+  - https://www.leavenworthsnowmobile.com/
+  - https://parks.wa.gov/passes-permits/permits/sno-park-permits
+  research_notes:
+  - Only two operators are listed on the Leavenworth chamber snowmobiling page, so
+    this town has 2. Rental rates page shows no season year. Chamber page says 150
+    miles of trails and the tour operator says 300 miles of state groomed trails;
+    the 200-mile figure is from Washington State Tourism.
+lutsen:
+  name: Lutsen
+  state: Minnesota
+  latitude: 47.647
+  longitude: -90.675
+  coords_source: https://en.wikipedia.org/wiki/Lutsen,_Minnesota
+  resorts:
+  - lutsen-mountains
+  checked_on: '2026-11-29'
+  why: Cook County has over 450 miles of snowmobile trails, including the 146-mile
+    C.J. Ramstad/North Shore State Trail from Grand Marais to Duluth.
+  season:
+  license_rule: Minnesota requires snowmobile safety certification for anyone born
+    after December 31, 1976 to ride on public lands. Gunflint Lodge requires drivers
+    to be 21 with a valid driver's license.
+  license_source: https://www.dnr.state.mn.us/safety/vehicle/snowmobile/index.html
+  trail_pass: Sleds registered in Minnesota have the state trail pass built into the
+    registration. A sled not registered in Minnesota needs a $51 state trail pass,
+    valid November 1 to June 30, to ride state or grant-in-aid trails.
+  trail_pass_source: https://www.dnr.state.mn.us/licenses/snowmobile/trailpermit.html
+  operators:
+  - name: Gunflint Lodge
+    url: https://gunflint.com/activities/snowmobile-rentals/
+    kind: rental
+    price_note: 'Full-day rental, 9am to 5pm: $350 for lodge guests, $400 for day
+      guests. Gas extra. Guided half-day tours listed as coming soon.'
+    price_from_usd: 350
+    per: day
+    includes: Two helmets per sled. Extra helmets $25, heated visors $20. Gas charged
+      to card on file.
+    min_age_driver: 21
+    source: https://gunflint.com/activities/snowmobile-rentals/
+  tour_query: snowmobile tour Grand Marais Minnesota
+  sources:
+  - https://www.visitcookcounty.com/outdoors/winter-activities/snowmobiling/
+  - https://www.visitcookcounty.com/outdoors/winter-activities/
+  - https://gunflint.com/activities/snowmobile-rentals/
+  - https://www.dnr.state.mn.us/safety/vehicle/snowmobile/index.html
+  - https://www.dnr.state.mn.us/licenses/snowmobile/trailpermit.html
+  - https://en.wikipedia.org/wiki/Lutsen,_Minnesota
+  research_notes:
+  - Thin. Visit Cook County's rental directory loads by script and showed no names.
+    Gunflint Lodge (on Gunflint Lake, up the Gunflint Trail from Grand Marais; Lutsen
+    is 18 miles southwest of Grand Marais per Wikipedia) is the only operator confirmed
+    with prices. Bearskin Lodge and Lutsen Mountains sites show no sled rentals. Web
+    search budget ran out before more North Shore operators could be found. Visit
+    Cook County says the area averages 120 inches of snow. Gunflint says the MN safety
+    course is required for Minnesota residents born after 1976; the DNR page says
+    anyone born after Dec 31, 1976, which is what the license_rule uses. MN DNR regulations
+    PDF too large to fetch. Spirit Mountain (Duluth) is about 90 miles, excluded.
+mammoth-lakes:
+  name: Mammoth Lakes
+  state: California
+  latitude: 37.6433
+  longitude: -118.9669
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Mammoth%20Lakes%2C%20California
+  resorts:
+  - mammoth-mountain
+  - june-mountain
+  checked_on: '2026-11-29'
+  why: DJ's Snowmobile Adventures connects riders to over 100 miles of groomed trails
+    from Smokey Bear Flat on Highway 395.
+  season: Mammoth Mountain tours run daily November 25, 2026 to April 4, 2027, conditions
+    permitting. DJ's plans to open December 19, 2026.
+  license_rule: Mammoth Mountain says drivers must be at least 16, hold a driver's
+    license and have a parent or guardian present. Passengers must be at least 5 and
+    42 inches tall.
+  license_source: https://www.mammothmountain.com/winter-activities/snowmobile-adventures
+  trail_pass:
+  trail_pass_source:
+  operators:
+  - name: Mammoth Snowmobile Adventures (Mammoth Mountain)
+    url: https://www.mammothmountain.com/winter-activities/snowmobile-adventures
+    kind: guided tour
+    price_note: 90-minute guided tours from Main Lodge. Prices shown only in the booking
+      tool. 10% off when booked 14 or more days ahead, outside blackout dates.
+    price_from_usd:
+    per: tour
+    includes: Open-face helmet and $1,200 deductible insurance. Outerwear is not rented.
+    min_age_driver: 16
+    source: https://www.mammothmountain.com/winter-activities/snowmobile-adventures
+  - name: DJ's Snowmobile Adventures
+    url: https://snowmobilemammoth.com/
+    kind: both
+    price_note: Snowpark rentals, guided backcountry tours and self-guided tours.
+      No prices listed online.
+    price_from_usd:
+    per: tour
+    includes:
+    min_age_driver:
+    source: https://snowmobilemammoth.com/
+  tour_query: snowmobile tour Mammoth Lakes
+  sources:
+  - https://monocounty.org/things-to-do/by-snow/snowmobiling
+  - https://www.mammothmountain.com/winter-activities/snowmobile-adventures
+  - https://snowmobilemammoth.com/
+  - https://www.monocounty.org/listing/djs-snowmobile-adventures-inc/819/
+  research_notes:
+  - 'Only two operators exist per the Mono County snowmobiling page, so this town
+    has 2, below the usual 3. Neither site shows prices. DJ''s age rules: snowpark
+    passengers 4+, backcountry tour riders 6+.'
+minocqua:
+  name: Minocqua
+  state: Wisconsin
+  latitude: 45.870639
+  longitude: -89.709167
+  coords_source: https://en.wikipedia.org/wiki/Minocqua,_Wisconsin
+  resorts: []
+  checked_on: '2026-11-29'
+  why: More than 1,700 miles of groomed snowmobile trails in the Minocqua area, per
+    the Minocqua chamber.
+  season:
+  license_rule: Wisconsin requires a snowmobile safety certificate for anyone born
+    on or after Jan. 1, 1985 who is 12 or older. Certificates from other states and
+    provinces are honored. Adventure North requires renters to be 21, and tour drivers
+    to be 18 with a driver's license.
+  license_source: https://dnr.wisconsin.gov/Education/OutdoorSkills/safetyEducation
+  trail_pass: If you ride your own out-of-state sled, you need a $50 Wisconsin nonresident
+    trail pass and your home-state registration shown on the sled. Passes are good
+    for one season and expire June 30. Rental shops must register their sleds with
+    the DNR and need a Wisconsin trail pass for rental sleds used on public trails.
+  trail_pass_source: https://dnr.wisconsin.gov/permits/registrations/snowmobile/trailpass.html
+  operators:
+  - name: Adventure North Snowmobile Tours and Rentals
+    url: https://www.adventuresnowmobiletours.com/
+    kind: both
+    price_note: 'Self-guided rental $210 per sled Monday to Thursday and $250 Friday
+      to Sunday and holidays (9 AM to 6 PM, or to 8:30 AM next day). Weekend package
+      $550. One-time $40 gas fee. Guided 3-hour tour $175 per sled plus $20 per adult
+      passenger. All-day 7-hour tour $275 per sled. Spring special March 1 to April
+      1: $200 per day on weekends.'
+    price_from_usd: 210
+    per: day
+    includes: Helmets at no charge. Gas is a one-time $40 fee.
+    min_age_driver: 21
+    source: https://www.adventuresnowmobiletours.com/
+  - name: P-Dog Snowmobile Rental and Repair (St. Germain)
+    url: https://www.snowmobile-rental-wisconsin.com/
+    kind: rental
+    price_note: 600cc single and 2-up sleds. $270 for a 1-day rental Monday to Thursday.
+      $290 for weekend (2-day minimum Friday to Sunday) and holiday rentals.
+    price_from_usd: 270
+    per: day
+    includes:
+    min_age_driver:
+    source: https://www.snowmobile-rental-wisconsin.com/
+  tour_query: snowmobile tour Minocqua Wisconsin
+  sources:
+  - https://www.minocqua.org/things-to-do/winter-activities/snowmobiling/
+  - https://www.minocqua.org/blog/post/your-guide-to-snowmobiling-in-minocqua/
+  - https://en.wikipedia.org/wiki/Minocqua,_Wisconsin
+  - https://www.adventuresnowmobiletours.com/
+  - https://oneidacountywi.com/business/activities/adventure-north-snowmobile-tours-and-rentals
+  - https://www.snowmobile-rental-wisconsin.com/
+  - https://dnr.wisconsin.gov/Education/OutdoorSkills/safetyEducation
+  - https://dnr.wisconsin.gov/permits/registrations/snowmobile/trailpass.html
+  - https://dnr.wisconsin.gov/permits/registrations/snowmobile
+  research_notes:
+  - Only 2 operators found with a working own site (below the 3 target). The Minocqua
+    chamber guide also names Minocqua Sport Rental (minocquarentals.com returned 404)
+    and Minocqua Powersport Rental (no own website found, only an Adventure Collective
+    listing at $275 per day) and Watercraft Sales Inc. (no own site found; may be
+    a Three Lakes business). P-Dog is in St. Germain, about 20 miles from Minocqua.
+    P-Dog page wording for weekend price is '2-Day rental Fri-Sun $290'; read as $290
+    per day, confirm. Adventure North site cites both Jan 1 and Dec 31, 1985 as the
+    safety cert cutoff; the DNR says Jan. 1, 1985. A Travel Wisconsin search snippet
+    said Adventure North is open Dec 1 to Apr 1, but the fetched page did not show
+    it, so season is null. Web search budget ran out before more operators could be
+    found. Granite Peak is about 65 miles away, so resorts is empty.
+munising:
+  name: Munising
+  state: Michigan
+  latitude: 46.427
+  longitude: -86.629
+  coords_source: https://en.wikipedia.org/wiki/Munising,_Michigan
+  resorts: []
+  checked_on: '2026-11-29'
+  why: Ten trails near Munising cover over 300 miles and are groomed daily, and the
+    area averages nearly 235 inches of snow.
+  season: December 1 to March 31 (Michigan trail season)
+  license_rule: Michigan law lets riders 12 to 16 drive only with a snowmobile safety
+    certificate or under direct supervision of someone 21 or older. Kids under 12
+    need direct adult supervision and may not cross roads. Munising rental shops require
+    drivers to be 18 or 21 with a valid driver's license.
+  license_source: https://legislature.mi.gov/documents/mcl/pdf/MCL-324-82120.pdf
+  trail_pass: Michigan's snowmobile trail permit costs $65 starting in 2026 and is
+    valid October 1 to September 30. Nonresidents must also display a valid registration
+    from their home state or province. Ask your rental shop if the permit comes with
+    the sled.
+  trail_pass_source: https://content.govdelivery.com/accounts/MIDNR/bulletins/4164e6f
+  operators:
+  - name: Munising Snowmobile Rentals
+    url: https://www.munisingsnowmobilerentals.com/
+    kind: rental
+    price_note: Ski-Doo single and 2-up sleds. Rates by phone, plus 6% tax. No rental
+      deposit and no mileage limits.
+    price_from_usd:
+    per: day
+    includes: Helmets, jackets and bibs available to rent. Return the sled with the
+      same gas level.
+    min_age_driver: 18
+    source: https://www.munisingsnowmobilerentals.com/index.php?page=Rental_Information
+  - name: Renze Power Sports (U.P. Power Sport Rental)
+    url: https://www.renzepowersports.com/Rentals/Snow-Rentals
+    kind: rental
+    price_note: Polaris sleds booked online through Polaris Adventures. Damage deposit
+      required. Rates not shown on the shop's page.
+    price_from_usd:
+    per: day
+    includes:
+    min_age_driver: 21
+    source: https://www.renzepowersports.com/Rentals/Snow-Rentals
+  tour_query: snowmobile rental Munising Michigan
+  sources:
+  - https://www.munising.org/activities/munising-snowmobile-rentals/
+  - https://www.munising.org/?p=14971
+  - https://www.munisingsnowmobilerentals.com/index.php?page=Rental_Information
+  - https://www.renzepowersports.com/Rentals/Snow-Rentals
+  - https://legislature.mi.gov/documents/mcl/pdf/MCL-324-82120.pdf
+  - https://content.govdelivery.com/accounts/MIDNR/bulletins/4164e6f
+  - https://www.wnmufm.org/recreation/2026-05-12/dnr-raises-permit-fees-for-snowm
+  research_notes:
+  - Only 2 operators found with their own sites. michigan.gov DNR pages and adventures.polaris.com
+    returned 403, so Renze's online prices (Polaris booking, search snippets showed
+    'starting at $198.69') were not verified and left null. Munising Snowmobile Rentals
+    gives rates by phone only. Renze passengers must be 10+ and 54 inches tall; Munising
+    Snowmobile Rentals 2-up passengers 10+. Season dates from munising.org blog 'Top
+    Snowmobile Stops in the Munising Area' and the DNR bulletin (trails open Dec 1
+    to March 31). No resort from the list within 60 miles.
+old-forge:
+  name: Old Forge
+  state: New York
+  latitude: 43.70639
+  longitude: -74.96917
+  coords_source: https://en.wikipedia.org/wiki/Old_Forge,_New_York
+  resorts:
+  - gore-mountain
+  checked_on: '2026-11-29'
+  why: Old Forge controls primary access to more than 500 miles of groomed trails,
+    and riders can also cross the frozen Fulton Chain of Lakes.
+  season: Trails scheduled to open December 7, conditions permitting. Snofest in March
+    2027 closes the season.
+  license_rule: 'In New York, riders 14 to 17 need a recognized safety course to ride
+    without an adult, and out-of-state safety certificates are accepted. Shops set
+    their own rules: Adirondack Mountain Sports requires a valid driver''s license,
+    a renter age of 25 and a driver age of 18.'
+  license_source: https://parks.ny.gov/activities/snowmobiling/snowmobile-education
+  trail_pass: To ride the trail system you need a valid New York snowmobile registration
+    and a Towns of Webb and Inlet trail permit. The 2026-27 seasonal permit is $80
+    through November 15, 2026 and $100 after. A 7-day permit is $55 and must be picked
+    up in person. Out-of-state owners can buy a 15-day New York temporary registration
+    online for $65 with a NYSSA voucher or $135 without.
+  trail_pass_source: https://ftp.oldforgeny.com/snow/permits.html
+  operators:
+  - name: Adirondack Mountain Sports
+    url: https://www.adkmtnsports.com/snowmobile-rentals
+    kind: rental
+    price_note: "$290 per day Monday to Thursday, $330 per day Friday to Sunday, 2-day
+      minimum, plus 8.25% sales tax. Pickup 9am, return by 5pm."
+    price_from_usd: 290
+    per: day
+    includes: Helmets (one for a single, two for a double). Full tank of gas and oil,
+      refill or be charged. $100 nonrefundable deposit at booking and a $500 card
+      hold per sled.
+    min_age_driver: 18
+    source: https://www.adkmtnsports.com/snowmobile-rentals
+  - name: Adirondack Sport Center
+    url: https://adirondacksportcenter.com/rentals.html
+    kind: rental
+    price_note: "$250 per day with a 10am to 4pm ride window. Located between Tug
+      Hill and Old Forge, with cabins on site."
+    price_from_usd: 250
+    per: day
+    includes: Sleds fueled on site. Renter covers accidental damage under the rental
+      contract.
+    min_age_driver:
+    source: https://adirondacksportcenter.com/rentals.html
+  tour_query: snowmobile tour Old Forge
+  sources:
+  - https://oldforgeny.com/snow/snowmobile_rentals.html
+  - https://oldforgeny.com/snow/
+  - https://www.oldforgeny.com/snow/faqs.html
+  - https://ftp.oldforgeny.com/snow/permits.html
+  - https://www.adkmtnsports.com/snowmobile-rentals
+  - https://adirondacksportcenter.com/rentals.html
+  - https://parks.ny.gov/activities/snowmobiling/snowmobile-education
+  - https://dmv.ny.gov/registration/how-register-snowmobile
+  - https://en.wikipedia.org/wiki/Old_Forge,_New_York
+  research_notes:
+  - Town rental page lists Adirondack Mountain Sports and Old Forge Sport Tours; the
+    latter has no website shown, so it was left out. RPM Snowmobile Rentals and ADK
+    Snowmobile Outfitters showed up only in directories with no fetched official site.
+    Adirondack Sport Center page is on a pages.dev host per search; the adirondacksportcenter.com
+    URL loaded. Wikipedia also says USA Today dubbed Old Forge the Snowmobile Capital
+    of the East (not used in public text). Whiteface is about 70 miles straight line,
+    left out.
+paradise:
+  name: Paradise
+  state: Michigan
+  latitude: 46.628
+  longitude: -85.038
+  coords_source: https://en.wikipedia.org/wiki/Paradise,_Michigan
+  resorts: []
+  checked_on: '2026-11-29'
+  why: About 200 miles of marked, groomed trails in the immediate area, with trails
+    north toward Whitefish Point and on to Newberry, St. Ignace and Grand Marais.
+  season: December 1 to March 31 (Michigan trail season)
+  license_rule: Michigan law lets riders 12 to 16 drive only with a snowmobile safety
+    certificate or under direct supervision of someone 21 or older. Kids under 12
+    need direct adult supervision and may not cross roads. Renze Power Sports requires
+    drivers to be 21 with a valid driver's license.
+  license_source: https://legislature.mi.gov/documents/mcl/pdf/MCL-324-82120.pdf
+  trail_pass: Michigan's snowmobile trail permit costs $65 starting in 2026 and is
+    valid October 1 to September 30. Nonresidents must also display a valid registration
+    from their home state or province. Ask your rental shop if the permit comes with
+    the sled.
+  trail_pass_source: https://content.govdelivery.com/accounts/MIDNR/bulletins/4164e6f
+  operators:
+  - name: Renze Power Sports (U.P. Power Sport Rental)
+    url: https://www.renzepowersports.com/Rentals/Snow-Rentals
+    kind: rental
+    price_note: Polaris sleds with pickup at Clarke Motel in Eckerman and two Newberry
+      locations. Booked online through Polaris Adventures. Damage deposit required.
+    price_from_usd:
+    per: day
+    includes:
+    min_age_driver: 21
+    source: https://www.renzepowersports.com/Rentals/Snow-Rentals
+  tour_query: snowmobile rental Paradise Michigan
+  sources:
+  - https://explorem123.com/snowmobiling/
+  - https://www.paradisemichigan.org/
+  - https://www.renzepowersports.com/Rentals/Snow-Rentals
+  - https://legislature.mi.gov/documents/mcl/pdf/MCL-324-82120.pdf
+  - https://content.govdelivery.com/accounts/MIDNR/bulletins/4164e6f
+  research_notes:
+  - Thin. The M-123 byway site (explorem123.com) lists A-1 Paradise Snowmobile Rental
+    (906-492-3921, uprental.com returns 404) and Paradise Recreational Sports (906-492-3640,
+    paradiserecsport.com does not resolve). Both excluded because their sites do not
+    load. The chamber site names no sled rentals. Renze's Eckerman pickup (Clarke
+    Motel) is the closest rental with a working site; prices sit behind adventures.polaris.com
+    (403). explorem123 says the byway region averages 106 inches of snow. Web search
+    budget ran out before more operators could be checked. Season from Michigan DNR
+    bulletin. No resort from the list within 60 miles.
+park-city:
+  name: Park City
+  state: Utah
+  latitude: 40.646
+  longitude: -111.498
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Park%20City%2C%20Utah
+  resorts:
+  - park-city
+  - deer-valley
+  - brighton
+  - solitude
+  - alta
+  - snowbird
+  - sundance
+  - snowbasin
+  - powder-mountain
+  checked_on: '2026-11-29'
+  why: Guided tours run on private ranch land near town, including 1,000 acres next
+    to Canyons Village, and Utah has 800+ miles of groomed snowmobile trails.
+  season: December through March, depending on snow
+  license_rule: Utah law requires anyone driving an off-highway vehicle, which includes
+    snowmobiles, on public land or trails to hold a state-approved OHV safety certificate.
+    Park City outfitters set their own rules. Most require drivers to be 16 or older
+    with a valid driver's license.
+  license_source: https://le.utah.gov/xcode/Title41/Chapter22/C41-22-S30_2022050420230101.html
+  trail_pass: Nonresidents riding their own snowmobile on public land in Utah need
+    a nonresident OHV decal, pay an annual user fee and show a safety course certificate.
+    Official tours led by a licensed OHV tour guide are exempt.
+  trail_pass_source: https://le.utah.gov/xcode/Title41/Chapter22/C41-22-S35_2024050120240501.html
+  operators:
+  - name: Red Pine Adventures
+    url: https://redpinetours.com/
+    kind: guided tour
+    price_note: About 1.5-hour guided tour, $299 single rider, doubles add $50. Private
+      ride $500 per machine. Taking reservations for 2026-27.
+    price_from_usd: 299
+    per: tour
+    includes: Free transport from the Park City area. Helmets available. Bring gloves,
+      goggles, boots and snow clothes.
+    min_age_driver: 16
+    source: https://redpinetours.com/
+  - name: Park City Peaks
+    url: https://www.powderutah.com/
+    kind: guided tour
+    price_note: 2-hour tour from $279 per driver, $59 per passenger. 3-hour from $379
+      per driver, $69 per passenger. 4-hour lunch trip from $475, single drivers only.
+    price_from_usd: 279
+    per: tour
+    includes: Guided ride on Ski-Doo sleds over 20,000 private acres in Oakley, up
+      to 11,000 feet. Lunch $9 extra.
+    min_age_driver:
+    source: https://www.powderutah.com/tours
+  - name: Backcountry Snowmobiling
+    url: https://backcountrysnow.com/
+    kind: guided tour
+    price_note: 2-hour tour $269 per driver weekdays, $279 weekends. 3-hour tour $369
+      weekdays, $379 weekends. Second rider $59 or $69.
+    price_from_usd: 269
+    per: tour
+    includes: Snow suits, boots and gloves for rent. Base camp in Coalville at 7,500
+      feet.
+    min_age_driver: 16
+    source: https://backcountrysnow.com/snowmobile-tours/
+  - name: Uinta Recreation
+    url: https://www.uintarecreation.com/
+    kind: rental
+    price_note: Unguided rentals near Strawberry Reservoir, 20 to 30 minutes from
+      Park City. Ski-Doo 600 single from $199 for 2 hours, $239 for 3 hours, $289
+      full day (6 to 7 hours). Two-up Expedition $339 full day.
+    price_from_usd: 289
+    per: day
+    includes: Free helmet. Gear package $45, goggles $10, oil $12. Fuel charged by
+      use. Damage waiver $40 to $50 per day. Renter must be 21+ with a valid driver's
+      license.
+    min_age_driver: 16
+    source: https://www.uintarecreation.com/snowmobiles-rentals-park-city-snowmobile-rentals/
+  tour_query: snowmobile tour Park City
+  sources:
+  - https://www.visitutah.com/places-to-go/cities-and-towns/park-city/snowmobiling
+  - https://redpinetours.com/
+  - https://www.powderutah.com/
+  - https://www.powderutah.com/tours
+  - https://backcountrysnow.com/snowmobile-tours/
+  - https://www.uintarecreation.com/snowmobiles-rentals-park-city-snowmobile-rentals/
+  - https://le.utah.gov/xcode/Title41/Chapter22/C41-22-S30_2022050420230101.html
+  - https://le.utah.gov/xcode/Title41/Chapter22/C41-22-S35_2024050120240501.html
+  - https://le.utah.gov/xcode/Title41/Chapter22/C41-22-S2_2026050620260506.html
+  research_notes:
+  - Operators from the Visit Utah Park City snowmobiling page. Park City Peaks was
+    formerly Thousand Peaks (per Visit Utah). Its homepage says 20,000 private acres;
+    Visit Utah says 60,000, so the operator figure is used. Utah Code 41-22-2 defines
+    snowmobiles as off-highway vehicles. recreation.utah.gov returned 403, so state
+    rules come from Utah Code on le.utah.gov. Utah State Parks snowmobile pages returned
+    404. Deer Valley's page no longer lists snowmobiling. parkcitymag.com returned
+    403. redpineadventures.com is now an unrelated site; the operator's current site
+    is redpinetours.com. Uinta Recreation 16-17 year olds must be with a parent or
+    guardian. Backcountry Snowmobiling HQ is in Coalville. Web search budget ran out
+    late in research.
+pittsburg:
+  name: Pittsburg
+  state: New Hampshire
+  latitude: 45.14222
+  longitude: -71.27333
+  coords_source: https://en.wikipedia.org/wiki/Pittsburg,_New_Hampshire
+  resorts:
+  - sugarloaf
+  - sunday-river
+  - wildcat-mountain
+  - bretton-woods
+  - jay-peak
+  checked_on: '2026-11-29'
+  why: Nearly 200 miles of groomed trail within Pittsburg, with links to Vermont,
+    Maine and Quebec.
+  season: Deep snow from Christmas to the first week in April.
+  license_rule: In New Hampshire, riders 12 and older need a valid driver's license
+    (an out-of-state or Canadian license counts) or a completed snowmobile safety
+    course, and must carry proof. Riders under 14 must be with an adult 18 or older.
+    Riders and passengers under 18 must wear a helmet and eye protection. Tall Timber
+    and Bear Rock require drivers to be 21 with a valid driver's license.
+  license_source: https://www.gc.nh.gov/rsa/html/XVIII/215-C/215-C-49.htm
+  trail_pass: A snowmobile must be registered to ride in New Hampshire unless it stays
+    on the owner's land. Registrations expire May 1 each year.
+  trail_pass_source: https://gc.nh.gov/rsa/html/XVIII/215-C/215-C-36.htm
+  operators:
+  - name: Lopstick
+    url: https://lopstick.com/experiences/rental-experience-lopstick/
+    kind: rental
+    price_note: Single sled $260 full day (8am to 5pm) or $170 half day. 2-up sled
+      $270 full day or $180 half day. Pickup at 545 Beach Rd.
+    price_from_usd: 260
+    per: day
+    includes: Helmets, a trail map and a ride suggestion. Bring a license.
+    min_age_driver:
+    source: https://lopstick.com/experiences/rental-experience-lopstick/
+  - name: Tall Timber Lodge
+    url: http://www.talltimber.com/snowmobiling-in-pittsburg-nh/snowmobile-rentals-in-pittsburg-nh/
+    kind: rental
+    price_note: Full day (8am to 5pm) $260 for a 1-person sled, $270 for a 2-person
+      sled. Half day $170 or $190, not offered Saturdays. Ski-Doo 4-stroke sleds.
+    price_from_usd: 260
+    per: day
+    includes: "$100 deposit per sled at booking and a $1,000 card hold at pickup.
+      Helmet and proper clothing required."
+    min_age_driver: 21
+    source: http://www.talltimber.com/snowmobiling-in-pittsburg-nh/snowmobile-rentals-in-pittsburg-nh/
+  - name: Bear Rock Adventures
+    url: https://bearrockadventures.com/snowmobiles/
+    kind: rental
+    price_note: Polaris Indy Adventure 650 and ProStar S4 Adventure, 1 or 2 riders,
+      listed from $187.28. The page does not say if that is per hour or per day. Hourly
+      and multi-day options.
+    price_from_usd:
+    per:
+    includes: Helmets provided. Eye protection required.
+    min_age_driver: 21
+    source: https://bearrockadventures.com/faq/
+  - name: Trailside Rentals & Pathfinders Sno-Tours
+    url: http://www.trailsiderentals.com/
+    kind: both
+    price_note: Prices not listed online. Open 7 days, 8am to 5pm, at 1632 Main Street
+      (Route 3).
+    price_from_usd:
+    per:
+    includes:
+    min_age_driver:
+    source: http://www.trailsiderentals.com/
+  tour_query: snowmobile tour Pittsburg New Hampshire
+  sources:
+  - https://pittsburg-nh.gov/snowmobile-trails/
+  - https://pittsburgridgerunners.org
+  - https://pittsburgridgerunners.org/local-services/
+  - https://lopstick.com/experiences/rental-experience-lopstick/
+  - http://www.talltimber.com/snowmobiling-in-pittsburg-nh/snowmobile-rentals-in-pittsburg-nh/
+  - https://bearrockadventures.com/snowmobiles/
+  - https://bearrockadventures.com/faq/
+  - http://www.trailsiderentals.com/
+  - https://www.gc.nh.gov/rsa/html/XVIII/215-C/215-C-49.htm
+  - https://gc.nh.gov/rsa/html/XVIII/215-C/215-C-36.htm
+  - https://en.wikipedia.org/wiki/Pittsburg,_New_Hampshire
+  research_notes:
+  - Operators taken from the Pittsburg Ridge Runners local services page. NH Fish
+    and Game (wildlife.nh.gov) returned 403 on every page, so state rules come from
+    the RSA 215-C statute text on gc.nh.gov. Nonresident registration fee not confirmed
+    from a fetched page. Bear Rock min age 21; 18 to 20 may drive with a license if
+    a parent or guardian is along the whole rental. Trailside pricing is on a subpage
+    not fetched. Resorts are 47 to 62 miles straight line; road trips are longer.
+    Polaris Adventures pages returned 403 (not bypassed).
+rangeley:
+  name: Rangeley
+  state: Maine
+  latitude: 44.99167
+  longitude: -70.76444
+  coords_source: https://en.wikipedia.org/wiki/Rangeley,_Maine
+  resorts:
+  - sugarloaf
+  - sunday-river
+  - wildcat-mountain
+  - bretton-woods
+  checked_on: '2026-11-29'
+  why: About 170 miles of groomed trails around Rangeley connect to the interstate
+    snowmobile network.
+  season: Local trails are open December 15 to April 15 each year.
+  license_rule: Under Maine law, children under 10 must be with an adult, riders under
+    14 may not cross public roads, and riders under 18 must wear a helmet on state-funded
+    trails. Mountain View Adventures requires renters to be 21 with a valid driver's
+    license.
+  license_source: https://legislature.maine.gov/statutes/12/title12sec13106-A.html
+  trail_pass: Every snowmobile ridden in Maine must have a Maine registration. Nonresident
+    registration costs $74 for 3 days, $99 for 10 days or $119 for the season (rates
+    until July 1, 2027). Riding unregistered can bring a $200 to $500 fine.
+  trail_pass_source: https://legislature.maine.gov/statutes/12/title12sec13104.html
+  operators:
+  - name: Mountain View Adventures
+    url: https://mvamaine.com/
+    kind: rental
+    price_note: 'Cash prices: beginner solo $375 full day (8 hours) or $250 half day
+      (4 hours). Two-up or advanced solo $425 full day or $275 half day. Card prices
+      slightly higher ($390 for a beginner full day). Timber and mountain sleds from
+      $400 per day.'
+    price_from_usd: 375
+    per: day
+    includes: Helmets included. $2,080 card security deposit per sled. Open daily
+      8am to 4pm at 2770 Main St.
+    min_age_driver: 21
+    source: https://mvamaine.com/
+  - name: Rangeley Snowmobile Rentals
+    url: https://rangeleysnowmobiles.com/
+    kind: rental
+    price_note: Ski-Doo, Arctic Cat and Yamaha sleds, including 2-rider models. Prices
+      are on the booking page only.
+    price_from_usd:
+    per:
+    includes:
+    min_age_driver:
+    source: https://rangeleysnowmobiles.com/
+  tour_query: snowmobile tour Rangeley Maine
+  sources:
+  - https://www.saddlebackmaine.com/activity/snowmobiling/
+  - https://rangeleysnowmobiles.com/
+  - https://mvamaine.com/
+  - https://www.rangeleysnowmobile.com/
+  - https://www.rangeleysnowmobile.com/services.html
+  - https://legislature.maine.gov/statutes/12/title12sec13104.html
+  - https://legislature.maine.gov/statutes/12/title12sec13106-A.html
+  - https://en.wikipedia.org/wiki/Rangeley,_Maine
+  research_notes:
+  - 'Saddleback''s snowmobiling page points to rangeleysnowmobiles.com; the club site
+    lists Rangeley Snowmobile Rentals as a sponsor. rangeleypowersports.com redirects
+    to mvamaine.com (Mountain View Adventures). Northeast Snowmobile Rentals (Polaris
+    outfitter on Main Street) left out: Polaris pages and the Rangeley chamber directory
+    returned 403 (not bypassed) and no own site was found. Dockside Sports domain
+    is for sale. Maine IF&W rental agent list returned 403. Recreogo booking page
+    did not render prices.'
+revelstoke:
+  name: Revelstoke
+  state: British Columbia
+  latitude: 50.998
+  longitude: -118.1957
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Revelstoke%2C%20British%20Columbia
+  resorts:
+  - revelstoke
+  checked_on: '2026-11-29'
+  why: Riders stage from Frisby and Boulder, groomed into the alpine by the Revelstoke
+    Snowmobile Club, with 12 to 18 metres of snow a year.
+  season: December to April.
+  license_rule: Stoked Mountain Adventures requires riders to be 19 or older with
+    a valid driver's licence. Great Canadian Tours requires a valid driver's license,
+    age 21 for winter rentals and 19 for tours.
+  license_source: https://stokedmountainadventures.com/snowmobile-rental-policies/
+  trail_pass: Boulder and Frisby trail fee is CAD $30 per rider per day.
+  trail_pass_source: https://stokedmountainadventures.com/snowmobile-rental-policies/
+  operators:
+  - name: Stoked Mountain Adventures
+    url: https://stokedmountainadventures.com/
+    kind: rental
+    price_note: 8-hour day rental from CAD $400 (2026 Ski-Doo Summit X Expert 850)
+      to $550. Fuel, CAD $30 trail fee and CAD $70 avalanche gear extra.
+    price_from_usd:
+    price_from_cad: 400
+    per: day
+    includes: Free delivery to Boulder or Frisby staging, belts and spark plugs.
+    min_age_driver: 19
+    source: https://stokedmountainadventures.com/snowmobile-rentals-in-revelstoke/
+  - name: Great Canadian Tours
+    url: https://www.riderevelstoke.ca/
+    kind: both
+    price_note: Guided day and multi-day tours and 8-hour rentals. Prices shown only
+      in the booking tool. Avalanche gear CAD $40 a day.
+    price_from_usd:
+    price_from_cad:
+    per: day
+    includes: Tours include suit, boots, full-face helmet and avalanche safety gear.
+    min_age_driver: 21
+    source: https://www.riderevelstoke.ca/tour-rental-info
+  - name: Full Speed Rentals
+    url: https://www.fullspeedrentals.com/winter
+    kind: rental
+    price_note: Ski-Doo and Polaris sled rentals December to April, with direct sled
+      access to Boulder, Turtle and Frisby. No prices on the site.
+    price_from_usd:
+    price_from_cad:
+    per: day
+    includes: Airbag packs, beacons, probes and shovels for rent.
+    min_age_driver:
+    source: https://www.fullspeedrentals.com/winter
+  tour_query: snowmobile tour Revelstoke
+  sources:
+  - https://seerevelstoke.com/activities/snowmobiling
+  - https://stokedmountainadventures.com/snowmobile-rentals-in-revelstoke/
+  - https://stokedmountainadventures.com/snowmobile-rental-policies/
+  - https://www.riderevelstoke.ca/tour-rental-info
+  - https://www.fullspeedrentals.com/winter
+  research_notes:
+  - Operators from the Tourism Revelstoke snowmobiling page. sledrent.ca and freeriderrentals.com
+    returned empty pages. coldsmokesledrentals.ca redirects to an unrelated site,
+    so it was left out. revelstokesnowmobileclub.com did not resolve, so the trail
+    fee is from Stoked's policy page. Great Canadian min age 21 is for rentals; tours
+    are 19.
+steamboat-springs:
+  name: Steamboat Springs
+  state: Colorado
+  latitude: 40.4848
+  longitude: -106.8317
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Steamboat%20Springs%2C%20Colorado
+  resorts:
+  - steamboat
+  checked_on: '2026-11-29'
+  why: Guided tours and self-guided rentals run on National Forest trails and groomed
+    trails near Rabbit Ears Pass, with shuttles from Steamboat lodging.
+  season: December 15 to April 15, weather permitting (Colorado Sled Rentals).
+  license_rule: Colorado says riders aged 10 to 16 on public land must hold a snowmobile
+    safety certificate or ride with a certified adult 18 or older. Colorado Sled Rentals
+    requires renters to be 18+ and drivers 16+ with a valid driver's license or learner's
+    permit.
+  license_source: https://coloradosledrentals.com/rentals/steamboat-snowmobile-rentals/
+  trail_pass: Nonresidents riding their own sleds on Colorado public land or trails
+    need a nonresident snowmobile permit. It costs $51.25 and is valid through the
+    next September 30. The state page does not mention rental sleds.
+  trail_pass_source: https://cpw.state.co.us/register-snowmobile
+  operators:
+  - name: Colorado Sled Rentals
+    url: https://coloradosledrentals.com/
+    kind: both
+    price_note: Self-guided rentals from $360.40 per day plus tax (Entry-Level and
+      All-Around sleds), $545.90 for turbo sleds. Private guided backcountry tours
+      from $439.90 per person for 4 hours and $598.90 for 8 hours, 2-person minimum.
+      Trailhead delivery $106, boots or monosuit $42.40.
+    price_from_usd: 360.4
+    per: day
+    includes: Full tank of gas, helmet, avalanche beacon, shovel, probe, radio, backpack
+      and GPS. Goggles and warm layers not included. Unguided rentals are for riders
+      who can tow and load a trailer.
+    min_age_driver: 16
+    source: https://coloradosledrentals.com/rentals/steamboat-snowmobile-rentals/
+  - name: Rabbit Ears Adventures
+    url: https://www.rabbitearsadventures.com/
+    kind: guided tour
+    price_note: 'Guided tours on groomed trails near Rabbit Ears Pass. 2 hours: $240.24
+      to drive, $183.04 per passenger. 3 hours: $303.16 to drive, $205.92 per passenger.
+      Tax included.'
+    price_from_usd: 240.24
+    per: tour
+    includes: Guide, full-face helmet, fuel, damage coverage and a free shuttle from
+      Steamboat lodging.
+    min_age_driver:
+    source: https://coloradosledrentals.com/rabbit-ears-adventures/
+  tour_query: snowmobile tour Steamboat Springs
+  sources:
+  - https://coloradosledrentals.com/
+  - https://coloradosledrentals.com/rentals/steamboat-snowmobile-rentals/
+  - https://coloradosledrentals.com/private-guided-backcountry-adventures-in-steamboat/
+  - https://coloradosledrentals.com/rabbit-ears-adventures/
+  - https://www.rabbitearsadventures.com/
+  - https://www.steamboatchamber.com/listing/colorado-sled-rentals/5031/
+  - https://cpw.state.co.us/ohv
+  - https://cpw.state.co.us/register-snowmobile
+  research_notes:
+  - Only 2 operators confirmed, and they are sister companies (Rabbit Ears Adventures
+    says Colorado Sled Rentals is its sister company). Steamboat Snowmobile Tours
+    (steamboatsnowmobile.com) failed to load with a self-signed certificate error,
+    and MapQuest shows mixed open/closed status, so it was left out. High Mountain
+    Snowmobile Tours and Rocky Mountain Sled Rentals had no own website found. Steamboat
+    Lake Outpost not checked because the web search budget ran out. Rabbit Ears Adventures
+    prices come from the Colorado Sled Rentals page; its own site shows prices only
+    in FareHarbor. Rabbit Ears tours check in at CSR Steamboat or a ranch on HWY 14
+    near Walden.
+stowe:
+  name: Stowe
+  state: Vermont
+  latitude: 44.50056
+  longitude: -72.71833
+  coords_source: https://en.wikipedia.org/wiki/Stowe,_Vermont
+  resorts:
+  - stowe
+  - smugglers-notch
+  - bolton-valley
+  - mad-river-glen
+  - sugarbush
+  - jay-peak
+  checked_on: '2026-11-29'
+  why: Guided tours from downtown Stowe run about 25 miles through the 44,444-acre
+    Mount Mansfield State Forest.
+  season: VAST trails run Dec. 15 to April 15. Tours depend on natural snow.
+  license_rule: Vermont requires anyone born after July 1, 1983 to finish a six-hour
+    safety course to ride the VAST trails. Riders 8 to 11 may ride under direct parent
+    supervision without it. Children under 8 may not ride. Helmets are required. Snowmobile
+    Vermont says no driver's license is needed on its guided tours. Drivers must be
+    16 or older with written parent permission, and 18 or older to carry a passenger.
+  license_source: https://vtvast.org/what-you-need-to-ride-in-vermont.html
+  trail_pass: Every sled on the VAST trails needs a VAST TMA trail pass, bought online
+    from October 1 to April 15, with club dues included. A sled registered in another
+    state or province does not need Vermont registration. Unregistered sleds pay $36
+    for a non-Vermont resident registration. Liability insurance of at least $25,000
+    per person, $50,000 for two or more, and $10,000 property damage is required.
+  trail_pass_source: https://vtvast.org/what-you-need-to-ride-in-vermont.html
+  operators:
+  - name: Snowmobile Vermont (Stowe)
+    url: https://www.snowmobilevermont.com/stowe/
+    kind: guided tour
+    price_note: Two Hour Backcountry Tour from $219 (2026-27 season). About 25 miles
+      through Mount Mansfield State Forest.
+    price_from_usd: 219
+    per: tour
+    includes: New Polaris snowmobile with fuel, helmet, guide and a safety demo. Snowsuits
+      and boots can be rented on site.
+    min_age_driver: 16
+    source: https://www.snowmobilevermont.com/stowe/
+  tour_query: snowmobile tour Stowe Vermont
+  sources:
+  - https://www.snowmobilevermont.com/stowe/
+  - https://www.snowmobilevermont.com/faq/
+  - https://www.stowe.com/blog/snowmobiling.aspx
+  - https://gostowe.com/blog-snowmobiling-stowe-no-experience-required/
+  - https://vtvast.org/what-you-need-to-ride-in-vermont.html
+  - https://en.wikipedia.org/wiki/Stowe,_Vermont
+  research_notes:
+  - 'Only one operator could be verified in Stowe. Stowe Mountain Resort''s blog and
+    Go Stowe both name only Snowmobile Vermont in town. Spruce Peak sends guests to
+    Spruce Peak Outfitters for referrals and names no operator. NEK Adventures (St.
+    Johnsbury, named on stowe.com) was skipped: its site fails with a TLS certificate
+    for another domain. Green Mountain Snowmobile Adventures (Jeffersonville) was
+    skipped: greenmtnsnowmobile.com does not resolve. Topnotch snowmobiling page returned
+    404. Snowmobile Vermont''s Stowe page shows only a from price; single vs double
+    split is not listed for Stowe. Season line is from Stowe Mountain Resort''s blog
+    citing VAST. Safety course rule is the general VAST trail rule; operators did
+    not say whether it applies to guided tour drivers.'
+sun-valley:
+  name: Ketchum and Sun Valley
+  state: Idaho
+  latitude: 43.68
+  longitude: -114.365
+  coords_source: https://en.wikipedia.org/wiki/Ketchum,_Idaho
+  resorts:
+  - sun-valley
+  checked_on: '2026-11-29'
+  why: Riders near Ketchum use the Baker Creek area, about ten miles north of town.
+    Just over Galena Summit, the Smiley Creek and Stanley area has 170 miles of groomed
+    trail.
+  season: Sawtooth Traxx rentals run December 20 to March 31, snow permitting.
+  license_rule: Idaho requires a helmet for riders under 18. Sawtooth Traxx requires
+    drivers to be 16 or older. No driver's license rule was published by the state
+    or operators checked.
+  license_source: https://www.sawtoothtraxx.com/snowmobile-rentals-1
+  trail_pass: Owners of rental snowmobiles must buy a $75.50 Idaho validation sticker
+    and show it on the sled. Out-of-state riders on their own sleds need a $59.50
+    nonresident user certificate.
+  trail_pass_source: https://parksandrecreation.idaho.gov/wp-content/uploads/Snowmobiling_in_Idaho_Small.pdf
+  operators:
+  - name: Smiley Creek Lodge
+    url: https://www.smileycreeklodge.com/
+    kind: both
+    price_note: Prices not shown on the website. Unguided rentals on groomed trails
+      to alpine lakes, with an optional trainer. Day trips or overnight stays at the
+      lodge.
+    price_from_usd:
+    per: day
+    includes:
+    min_age_driver:
+    source: https://www.smileycreeklodge.com/
+  - name: Sawtooth Traxx
+    url: https://www.sawtoothtraxx.com/
+    kind: rental
+    price_note: Based in Stanley, about 1 hour from Ketchum. Full day (9 am to 4 pm)
+      $300 single, $375 double. Half day (3 hours) $225 single, $300 double. $2,000
+      card hold, refunded if no damage.
+    price_from_usd: 300
+    per: day
+    includes: Helmets and gas. Bibs, jackets and boots for rent.
+    min_age_driver: 16
+    source: https://www.sawtoothtraxx.com/snowmobile-rentals-1
+  tour_query: snowmobile tour Sun Valley Idaho
+  sources:
+  - https://visitsunvalley.com/things-to-do/snowmobiling/
+  - https://visitsunvalley.com/to-do/sawtooth-traxx/
+  - https://www.sawtoothtraxx.com/snowmobile-rentals-1
+  - https://www.smileycreeklodge.com/
+  - https://parksandrecreation.idaho.gov/wp-content/uploads/Snowmobiling_in_Idaho_Small.pdf
+  - https://en.wikipedia.org/wiki/Ketchum,_Idaho
+  research_notes:
+  - Only two operators found. Both are named on Visit Sun Valley's snowmobiling page.
+    Smiley Creek Lodge prices are on FareHarbor, which did not load (no-assets error).
+    Sun Valley Guides (snowmobile-assisted ski touring) pages on squarespace returned
+    404, so left out. Smiley Creek Lodge has a Ketchum mailing address but sits in
+    the Sawtooth Valley (allsunvalley.com says 26 miles into the valley). Idaho fees
+    are from the 2024/2025 IDPR brochure, the newest found. Web search budget ran
+    out before a third operator could be found.
+vail:
+  name: Vail
+  state: Colorado
+  latitude: 39.644
+  longitude: -106.389
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Vail%2C%20Colorado
+  resorts:
+  - vail
+  - beaver-creek
+  - copper-mountain
+  - breckenridge
+  - keystone
+  - arapahoe-basin
+  - ski-cooper
+  - loveland
+  checked_on: '2026-11-29'
+  why: Tours launch from historic Camp Hale on the largest commercial snowmobile trail
+    system near Vail, with elevations near 12,500 feet.
+  season: December through May
+  license_rule: Colorado requires anyone age 10 to 16 who drives a snowmobile on public
+    land to be certified, or supervised by a certified adult 18 or older. Vail outfitters
+    ask drivers for a valid driver's license. At Nova Guides, drivers 16 and 17 need
+    a license, ride their own machine and need a driver 21 or older in the group.
+  license_source: https://cpw.state.co.us/activities/off-highway-vehicles-and-snowmobiles
+  trail_pass: Snowmobiles used on public land or trails in Colorado must be registered
+    with Colorado Parks and Wildlife. Nonresidents riding their own sled need a nonresident
+    snowmobile permit, $51.25 for 2026, valid through September 30.
+  trail_pass_source: https://cpw.state.co.us/register-snowmobile
+  operators:
+  - name: Nova Guides
+    url: https://www.novaguides.com/
+    kind: both
+    price_note: Guided tours from $139, 2 to 6 hours, from Camp Hale. Unguided rentals
+      of 2, 4 or 8 hours, rental prices not posted. Rentals add a $20 per person grooming
+      and trail fee.
+    price_from_usd: 139
+    per: tour
+    includes: New Ski-Doo snowmobile and helmet. Goggles, gloves or boots $5 each,
+      snowsuits $30. Round-trip transport $35 and lunch $25 per person on half and
+      full day tours.
+    min_age_driver: 16
+    source: https://www.novaguides.com/tours-rentals/snowmobile-rentals/
+  - name: Vail Backcountry Tours
+    url: https://vailbackcountrytours.com/
+    kind: guided tour
+    price_note: 2-hour tour $280 single, $420 double. 3-hour half day tour $380 single,
+      $520 double. Private guide $600.
+    price_from_usd: 280
+    per: tour
+    includes: Boots, helmets and extra outer layers. Stop at a private yurt for a
+      hot drink and snack.
+    min_age_driver: 15
+    source: https://vailbackcountrytours.com/
+  - name: Vail Extreme Rentals
+    url: https://www.vailextremerentals.com/
+    kind: rental
+    price_note: Unguided rentals. Ski-Doo 600 Expedition two-up sled $350 half day,
+      $500 full day. Performance sleds up to $900 full day.
+    price_from_usd: 500
+    per: day
+    includes: Helmets, goggles, gloves and boots with every snowmobile.
+    min_age_driver:
+    source: https://www.vailextremerentals.com/snowmobiles/
+  - name: Beaver Creek Snowmobiling Tours and Rentals
+    url: https://beavercreeksnowmobiling.com/
+    kind: both
+    price_note: Guided tours and self-guided rentals from Camp Hale on over 50 miles
+      of groomed trails. Prices are not posted. Call for rates.
+    price_from_usd:
+    per: tour
+    includes: Snowmobile, helmet, snowsuit and insulated boots. Free transport from
+      Avon, Vail, Beaver Creek and Edwards on guided tours.
+    min_age_driver: 14
+    source: https://beavercreeksnowmobiling.com/snowmobile-faq/
+  tour_query: snowmobile tour Vail
+  sources:
+  - https://discovervail.com/things-to-do/snowmobiling/
+  - https://www.novaguides.com/
+  - https://www.novaguides.com/tours-rentals/snowmobile-rentals/
+  - https://www.novaguides.com/tours-rentals/snowmobile-tours/
+  - https://vailbackcountrytours.com/
+  - https://vailbackcountrytours.com/plans/
+  - https://www.vailextremerentals.com/snowmobiles/
+  - https://beavercreeksnowmobiling.com/snowmobile-faq/
+  - https://cpw.state.co.us/activities/off-highway-vehicles-and-snowmobiles
+  - https://cpw.state.co.us/register-snowmobile
+  research_notes:
+  - 'Operators taken from the Discover Vail snowmobiling page. Season from Discover
+    Vail. Beaver Creek Snowmobiling FAQ says the week of Thanksgiving through the
+    second week of April, snow permitting. Nova Guides ''from $139'' is from its home
+    page; per-tour prices sit in a FareHarbor widget that was not read. Vail Backcountry
+    Tours lets 15/16 year olds ride alone with a valid driver permit. Beaver Creek
+    requires drivers 14+ with a valid driver''s license. Rocky Mountain Adventure
+    Rentals (rmar1.com, Minturn) skipped: its snowmobile page redirected off-site.
+    Sage Outdoor Adventures not checked. Web search budget ran out late in research.'
+west-yellowstone:
+  name: West Yellowstone
+  state: Montana
+  latitude: 44.663
+  longitude: -111.101
+  coords_source: https://nominatim.openstreetmap.org/search?q=West+Yellowstone,+Montana&format=json&limit=1
+  resorts:
+  - big-sky
+  - grand-targhee
+  checked_on: '2026-11-29'
+  why: West Yellowstone has over 400 miles of groomed snowmobile trails, per Destination
+    Yellowstone.
+  season: Rentals run December 15 to March 15 (Highmark Rentals and Yellowstone Vacation
+    Tours).
+  license_rule: Montana says riders without a valid driver's license must complete
+    a Montana-approved snowmobile safety course to ride on public lands. Yellowstone
+    Vacation Tours requires drivers to be 16 or older with a valid US or international
+    driver's license shown at pickup.
+  license_source: https://fwp.mt.gov/activities/snowmobiling
+  trail_pass: Nonresidents need a Nonresident Winter Trail Pass to ride Montana's
+    groomed trails. It costs $35 per machine and is good for one season. People renting
+    a registered rental sled are exempt but must carry proof of rental.
+  trail_pass_source: https://fwp.mt.gov/activities/snowmobiling
+  operators:
+  - name: Highmark Rentals
+    url: https://highmarkrentals.com/
+    kind: rental
+    price_note: 'Per-day rates from $230 for a Ski-Doo 900 Ace two-seater to $425
+      for top mountain sleds. Youth MXZ 200 is $150 per day (ages 8 to 13). Gas extra:
+      return full or pay for fuel used. Season December 15 to March 15.'
+    price_from_usd: 230
+    per: day
+    includes: Gas not included. Clothing packages (helmet, jacket, bibs, boots, gloves)
+      rent separately.
+    min_age_driver:
+    source: https://highmarkrentals.com/snowmobile-rentals
+  - name: Backcountry Adventures
+    url: https://backcountry-adventures.com/
+    kind: both
+    price_note: Per-day rates from $189 (2026 Polaris S4) to $299 (2027 Polaris 850
+      RMK). Ski-Doo double-ride sleds $225 and $235 per day. Full tank of gas included
+      for an 8am to 5pm rental.
+    price_from_usd: 189
+    per: day
+    includes: One full tank of gas. Helmets, suits, gloves and boots rent separately.
+      Valid driver's license required, or a permit with adult supervision.
+    min_age_driver:
+    source: https://backcountry-adventures.com/fleet
+  - name: Yellowstone Vacation Tours
+    url: https://www.yellowstonevacations.com/
+    kind: both
+    price_note: Ski-Doo single and double sleds. Prices not listed on the rental page.
+      Rates exclude 4% tax and clothing. Rentals December 15, 2026 to March 15, 2027.
+    price_from_usd:
+    per: day
+    includes: DOT helmet and one tank of gas. Clothing extra. Optional damage agreement
+      $25 per day with $750 deductible.
+    min_age_driver: 16
+    source: https://www.yellowstonevacations.com/snowmobile-rentals/yvt-rentals
+  - name: Travelers Snowmobile Rentals
+    url: https://www.allyellowstone.com/
+    kind: both
+    price_note: Full and multi-day rentals. Clothing (boots, helmet, suit, gloves)
+      is $25 for 1 day, $20 per day for 2 days, $15 per day for 3 days, no more than
+      $45 for 3 or more days.
+    price_from_usd:
+    per: day
+    includes: Free tank of gas on consecutive-day rentals, 4 to 5 pm at the Sinclair
+      station. Clothing extra.
+    min_age_driver:
+    source: https://www.allyellowstone.com/faq
+  tour_query: snowmobile tour West Yellowstone
+  sources:
+  - https://destinationyellowstone.com/adventures/snowmobiling/
+  - https://highmarkrentals.com/snowmobile-rentals
+  - https://backcountry-adventures.com/fleet
+  - https://www.yellowstonevacations.com/snowmobile-rentals/yvt-rentals
+  - https://www.yellowstonevacations.com/tour/yellowstone-vacations-snowmobile-rentals/
+  - https://www.allyellowstone.com/faq
+  - https://www.allyellowstone.com/rentals
+  - https://fwp.mt.gov/activities/snowmobiling
+  research_notes:
+  - 'Destination Yellowstone names Back Country Adventures, Highmark, Traveler''s
+    and Yellowstone Vacations. Travelers site shows ''Starting at $204, Full or Multi-Day,
+    1-4 passengers'' under a ''Summer Yellowstone Rentals'' label, so it is unclear
+    if that is a snowmobile price; left price_from_usd null. Yellowstone Adventures
+    (yellowstoneadventures.com) returned 403, skipped. Two Top Snowmobile Rentals:
+    twotopsnowmobile.com does not resolve, no own site found, skipped. Yellowstone
+    Arctic Yamaha domain is for sale, skipped. Yellowstone Vacation Tours prices sit
+    behind booking links, not fetched. Highmark lists no minimum driving age (renter
+    18+). Resort distances are straight-line: Big Sky about 45 mi, Grand Targhee about
+    61 mi.'
+whistler:
+  name: Whistler
+  state: British Columbia
+  latitude: 50.1172
+  longitude: -122.9543
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Whistler%2C%20British%20Columbia
+  resorts:
+  - whistler-blackcomb
+  checked_on: '2026-11-29'
+  why: Guided tours run 2 to 8 hours on Bombardier mountain sleds, with a 5 to 1 guest
+    to guide ratio at Whistler Snowmobile.
+  season:
+  license_rule: Blackcomb Snowmobile drivers must be 19 or older with a full valid
+    driver's license equal to a BC Class 5. BC N licenses are accepted, L licenses
+    are not. Passengers must be 5 or older.
+  license_source: https://www.blackcombsnowmobile.com/faq/
+  trail_pass:
+  trail_pass_source:
+  operators:
+  - name: Blackcomb Snowmobile
+    url: https://www.blackcombsnowmobile.com/
+    kind: guided tour
+    price_note: '2-hour Wilderness Tour CAD $279 single driver, $239 per passenger
+      sharing. 3-hour tour CAD $329. Family Tour: kids 5 to 12 ride free with a paying
+      adult.'
+    price_from_usd:
+    price_from_cad: 279
+    per: tour
+    includes: Machine and fuel, guide, DOT full face helmet and warm clothing if needed.
+    min_age_driver: 19
+    source: https://www.blackcombsnowmobile.com/
+  - name: Whistler Snowmobile
+    url: https://whistlersnowmobile.com/
+    kind: guided tour
+    price_note: 2-hour Cruiser Tour $279 single, $239 per person doubling up (CAD
+      per the Whistler BC location). Longer tours from 3 to 8 hours. A division of
+      Blackcomb Snowmobile.
+    price_from_usd:
+    price_from_cad: 279
+    per: tour
+    includes: Warm drink and snack at a backcountry log cabin.
+    min_age_driver:
+    source: https://whistlersnowmobile.com/cruiser_tour/
+  - name: The Adventure Group (TAG Whistler)
+    url: https://tagwhistler.com/activities/snowmobile-tours/
+    kind: guided tour
+    price_note: 2-hour Cougar Mountain Discovery Tour and 2.5-hour Backcountry and
+      Family tours. Prices shown only in the booking tool.
+    price_from_usd:
+    price_from_cad:
+    per: tour
+    includes: Helmet, goggles, safety briefing and a TAG Day Ticket for basecamp activities.
+      Driver and passenger can swap at no cost.
+    min_age_driver:
+    source: https://tagwhistler.com/activities/snowmobile-tours/
+  tour_query: snowmobile tour Whistler
+  sources:
+  - https://www.blackcombsnowmobile.com/
+  - https://www.blackcombsnowmobile.com/faq/
+  - https://whistlersnowmobile.com/
+  - https://whistlersnowmobile.com/cruiser_tour/
+  - https://tagwhistler.com/activities/snowmobile-tours/
+  research_notes:
+  - whistler.com snowmobiling page returned 403. canadianwilderness.com (Canadian
+    Wilderness Adventures) returned 404, so it was skipped. Whistler Snowmobile and
+    Blackcomb Snowmobile are the same company under two brands. No season dates found
+    on any operator page.
+winter-park:
+  name: Winter Park
+  state: Colorado
+  latitude: 39.918
+  longitude: -105.7856
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Winter%20Park%2C%20Colorado
+  resorts:
+  - winter-park
+  - eldora
+  - loveland
+  - arapahoe-basin
+  - keystone
+  - breckenridge
+  - copper-mountain
+  - vail
+  - beaver-creek
+  - ski-cooper
+  checked_on: '2026-11-29'
+  why: Guided tours from Winter Park climb to nearly 12,000 feet along the Continental
+    Divide, and Fraser tours offer electric Ski-Doo sleds.
+  season: November through April. Guided tours expected to open November 26 and Winter
+    Park self-guided rentals December 10.
+  license_rule: 'Colorado says riders aged 10 to 16 on public land must hold a snowmobile
+    safety certificate or ride with a certified adult 18 or older. Grand Adventures
+    requires a valid driver''s license: 18+ to drive a guided tour alone (15 to 17
+    with a guardian), and 21+ to rent self-guided alone (16 to 20 with a guardian).'
+  license_source: https://www.winterparkresort.com/things-to-do/activities/snowmobiling
+  trail_pass: Nonresidents riding their own sleds on Colorado public land or trails
+    need a nonresident snowmobile permit. It costs $51.25 and is valid through the
+    next September 30. The state page does not mention rental sleds.
+  trail_pass_source: https://cpw.state.co.us/register-snowmobile
+  operators:
+  - name: Grand Adventures
+    url: https://grandadventures.com/snowmobiling/
+    kind: both
+    price_note: Guided tours of 1 to 3 hours listed from $185. Self-guided rentals
+      of 2 or 3 hours listed from $205 per person. Both are 'from' prices on the BRP
+      booking pages. Self-guided has a 2-machine minimum and is closed Wednesdays.
+    price_from_usd: 185
+    per: tour
+    includes: Guide, sled, fuel and DOT helmet on tours. Snow clothes and boots for
+      rent. Goggles and gloves required.
+    min_age_driver: 15
+    source: https://experiences.brp.com/en-us/adventures/snowmobile-tour-winter-park
+  - name: On The Trail Outfitters
+    url: https://www.onthetrailoutfitters.com/
+    kind: both
+    price_note: In Grand Lake, about 25 miles north. Self-guided Ski-Doo Renegade
+      600 (1 rider) is $185 for 2 hours and $335 for 8 hours for 2026-27. Two-up Grand
+      Touring 600 is $210 to $360. Taxes and fees extra.
+    price_from_usd: 335
+    per: day
+    includes: Snowmobile, suit, boots, helmet, one tank of fuel and a trail map.
+    min_age_driver:
+    source: https://www.onthetrailoutfitters.com/winter/snowmobile-rentals-in-colorado/
+  tour_query: snowmobile tour Winter Park Colorado
+  sources:
+  - https://www.winterparkresort.com/things-to-do/activities/snowmobiling
+  - https://grandadventures.com/snowmobiling/
+  - https://grandadventures.com/guided-tours/
+  - https://grandadventures.com/self-guided-snowmobile-rentals/
+  - https://experiences.brp.com/en-us/adventures/snowmobile-tour-winter-park
+  - https://experiences.brp.com/en-us/adventures/snowmobile-rental-winter-park-colorado
+  - https://www.playwinterpark.com/snowmobiling
+  - https://www.onthetrailoutfitters.com/winter/snowmobile-rentals-in-colorado/
+  - https://cpw.state.co.us/ohv
+  - https://cpw.state.co.us/register-snowmobile
+  research_notes:
+  - Grand Adventures is the only operator in Winter Park and Fraser named by the resort
+    and chamber (it merged with Trailblazers in Fraser). Only 2 operators total; the
+    second is in Grand Lake. Grand Adventures' own pages show no prices; prices come
+    from its BRP Experiences listings, which do not tie the price to a duration. The
+    $205 rental price says per person. High Country Tours (mysnowmobiletour.com),
+    listed by Visit Grand County, runs from Heeney and near Copper Mountain, so it
+    was left out. Peek booking widget did not render. Web search budget ran out mid-task.

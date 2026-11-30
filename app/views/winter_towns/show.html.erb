@@ -70,6 +70,9 @@
     <% end %>
     <% if t.bookable.any? %><%= affiliate_disclosure("Tour links compare GetYourGuide options and may earn Snow Way a commission. Official site links don't.", css: "mb-8 -mt-4") %><% end %>
 
+    <% sled = SnowmobileTown.all.find { |x| (x.resort_slugs & t.resorts.map(&:slug)).any? } %>
+    <% if sled %><p class="mb-8 text-sm text-slate-300">🛷 Want your own sled? <%= link_to "Snowmobile rentals in #{sled.name}", sled.path, class: "text-cyan-300 underline underline-offset-2" %>: listed prices, tours and license rules.</p><% end %>
+
     <% if t.free.any? %>
       <h2 class="text-xl font-bold mb-3">Free things to do</h2>
       <ul class="list-disc pl-5 text-slate-300 space-y-1 mb-8"><% t.free.each do |f| %><% k, v = f.to_s.split(":", 2) %><li><% if v %><strong class="text-white"><%= k %>:</strong><%= v %><% else %><%= f %><% end %></li><% end %></ul>

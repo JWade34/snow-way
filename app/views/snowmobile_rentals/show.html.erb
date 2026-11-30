@@ -1,0 +1,70 @@
+<% t = @town %>
+<% checked = t.checked_on || Date.current %>
+<% c = t.cheapest_day %>
+<% faqs = [] %>
+<% faqs << { question: "How much does it cost to rent a snowmobile in #{t.name}?", answer: (c ? "The lowest listed full-day rate in #{t.name} is #{t.price_text(c)} at #{c["name"]}: #{c["price_note"]}" : "Operators in #{t.name} don't all publish prices online. Listed rates: #{t.operators.filter_map { |o| "#{o["name"]}: #{o["price_note"]}" if o["price_note"].present? }.first(2).join(" ").presence || "check each operator's site below."}").squish } %>
+<% faqs << { question: "Do you need a license to rent a snowmobile in #{t.name}?", answer: t.license_rule } if t.license_rule %>
+<% faqs << { question: "Do you need a trail pass to snowmobile in #{t.state}?", answer: t.trail_pass } if t.trail_pass %>
+<% faqs << { question: "When is snowmobile season in #{t.name}?", answer: "#{t.season.sub(/\.\z/, "")}. Rentals open once trails have enough snow to groom.#{" This week, #{t.resorts.first.name} has #{inches(@totals.fetch(t.resorts.first.id, 0.0))} of snow in the 7-day forecast." if t.resorts.any?}" } if t.season %>
+<% faqs << { question: "How old do you have to be to drive a snowmobile in #{t.name}?", answer: "It depends on the operator: listed minimums are #{t.min_ages.uniq.sort.map { |a| "#{a}" }.to_sentence} for drivers. Younger kids can usually ride as passengers." } if t.min_ages.any? %>
+<% content_for(:title, fit_title("Snowmobile Rentals in #{t.name}: Prices, Tours and Rules (#{checked.year}) | Snow Way", "Snowmobile Rentals in #{t.name}: Prices and Tours | Snow Way", "Snowmobile Rentals in #{t.name} | Snow Way")) %>
+<% content_for(:description, t.summary.truncate(300)) %>
+<% content_for(:robots, "noindex, follow") if t.thin? %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "Article", "headline" => "Snowmobile rentals in #{t.place}", "url" => absolute_url(t.path), "author" => author_schema,
+          "publisher" => { "@id" => "https://snowway.app/#organization" }, "dateModified" => checked.iso8601, "citation" => t.sources,
+          "about" => { "@type" => "Place", "name" => t.place, "geo" => { "@type" => "GeoCoordinates", "latitude" => t.latitude, "longitude" => t.longitude } },
+          "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
+        breadcrumb_schema([ [ "Snowmobile Rentals", snowmobile_rentals_path ], [ t.name, nil ] ]),
+        { "@type" => "ItemList", "name" => "Snowmobile rentals and tours in #{t.place}", "itemListElement" => t.operators.each_with_index.map { |o, i| { "@type" => "ListItem", "position" => i + 1, "item" => { "@type" => "LocalBusiness", "name" => o["name"], "url" => o["url"], "description" => o["price_note"] }.compact } } },
+        faq_schema(faqs) ] }) %>
+<% end %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Snowmobile Rentals", snowmobile_rentals_path ], [ t.name, nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Snowmobile rentals in <%= t.name %></h1>
+    <%= render "shared/byline", date: checked %>
+    <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5"><p class="text-slate-200 leading-relaxed"><%= t.summary %></p></section>
+
+    <section class="mb-8" data-placement="snowmobile_operators">
+      <h2 class="text-xl font-bold mb-3">Rentals and tours</h2>
+      <div class="grid sm:grid-cols-2 gap-3 mb-3"><% t.operators.each do |o| %><%= render "snowmobile_rentals/operator", o: o, town: t %><% end %></div>
+      <% if t.tour_query %>
+        <p class="text-sm"><a href="<%= Affiliate.tours_url(t.tour_query) %>" target="_blank" rel="sponsored nofollow noopener" class="inline-block bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-4 py-2 transition">Compare bookable snowmobile tours ↗</a></p>
+        <%= affiliate_disclosure("The tour button compares GetYourGuide options and may earn Snow Way a commission. Official site links don't.", css: "mt-2") %>
+      <% end %>
+      <p class="text-xs text-slate-400 mt-2">Prices as listed on each operator's site, checked <%= checked.strftime("%B %-d, %Y") %>. Gas, gear and guide fees are often extra.</p>
+    </section>
+
+    <% if t.license_rule || t.trail_pass %>
+      <section class="mb-8">
+        <h2 class="text-xl font-bold mb-3">Rules: license, age and trail pass</h2>
+        <% if t.license_rule %><p class="text-slate-300 mb-3"><%= t.license_rule %><% if t.license_source %> <%= link_to "Source", t.license_source, target: "_blank", rel: "nofollow noopener", class: "text-xs text-slate-400 underline" %><% end %></p><% end %>
+        <% if t.trail_pass %><p class="text-slate-300 mb-3"><strong class="text-white">Trail pass:</strong> <%= t.trail_pass %><% if t.trail_pass_source %> <%= link_to "Source", t.trail_pass_source, target: "_blank", rel: "nofollow noopener", class: "text-xs text-slate-400 underline" %><% end %></p><% end %>
+      </section>
+    <% end %>
+
+    <% if (r = t.resorts.first) %>
+      <%= render "shared/trip_deals", resort: r, heading: "Where to stay near #{t.name}" %>
+      <section class="mb-8">
+        <h2 class="text-xl font-bold mb-3">Snow this week nearby</h2>
+        <ul class="space-y-2 text-sm">
+          <% t.resorts.each do |x| %><li><%= link_to resort_path(x), class: "flex justify-between bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 rounded-lg px-4 py-2" do %><span class="font-semibold"><%= x.name %></span><span class="text-cyan-300 font-bold"><%= inches(@totals.fetch(x.id, 0.0)) %> <span class="text-xs text-slate-400 font-normal">7-day</span></span><% end %></li><% end %>
+        </ul>
+      </section>
+    <% end %>
+
+    <%= render "shared/inline_signup" %>
+    <%= render "shared/faq", faqs: faqs, heading: "Snowmobiling in #{t.name}: questions" %>
+
+    <h2 class="text-lg font-bold mb-3">Snowmobile rentals nearby</h2>
+    <p class="text-sm mb-6"><%= safe_join(t.nearby.map { |o| link_to("#{o.name} (~#{t.distance_to(o)} mi)", o.path, class: "text-cyan-300 underline underline-offset-2") }, " · ") %> · <%= link_to "All snowmobile rentals", snowmobile_rentals_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "Snowmobiling guide", "/guides/snowmobiling", class: "text-cyan-300 underline underline-offset-2" %></p>
+
+    <% if t.sources.any? %>
+      <h2 class="text-lg font-bold mb-2">Sources</h2>
+      <ul class="text-xs text-slate-400 space-y-1 mb-8 break-words"><% t.sources.each do |s| %><li><%= link_to s.sub(%r{\Ahttps?://(www\.)?}, ""), s, target: "_blank", rel: "nofollow noopener", class: "underline underline-offset-2 hover:text-cyan-300" %></li><% end %></ul>
+    <% end %>
+  </main>
+</div>

@@ -1,0 +1,52 @@
+<% towns = @towns %>
+<% prices = SnowmobileTown.day_prices %>
+<% vals = prices.map { |o| o["price_from_usd"].to_f } %>
+<% mid = vals.any? && vals[vals.size / 2] %>
+<% ages = towns.flat_map(&:min_ages) %>
+<% eagle = towns.find { |t| t.slug == "eagle-river" } %>
+<% wi = towns.find { |t| t.state == "Wisconsin" && t.license_rule } %>
+<% by_state = towns.group_by(&:state).sort_by { |s, l| [ -l.size, s ] } %>
+<% answer = "Snow Way lists #{towns.sum { |t| t.operators.size }} snowmobile rental and tour companies in #{towns.size} towns across the US and Canada." %>
+<% answer += " Listed full-day rentals in the US run $#{prices.first["price_from_usd"].to_i} to $#{prices.last["price_from_usd"].to_i}, with a middle rate around $#{mid.round}." if prices.size > 2 %>
+<% faqs = [] %>
+<% faqs << { question: "How much does it cost to rent a snowmobile?", answer: "Across #{prices.size} listed US full-day rates, a snowmobile rental runs $#{prices.first["price_from_usd"].to_i} (#{prices.first["name"]}, #{prices.first["town"]}) to $#{prices.last["price_from_usd"].to_i} (#{prices.last["name"]}, #{prices.last["town"]}). The middle rate is about $#{mid.round} a day. Gas, gear, insurance and two-up sleds often cost extra, and guided tours are priced separately." } if prices.size > 2 %>
+<% faqs << { question: "Do you need a license to rent a snowmobile?", answer: "Usually yes. Most rental shops listed here require a valid driver's license, and minimum driver ages run from #{ages.min} to #{ages.max}. Some states add a safety course: #{wi.license_rule.split(". ").first}." } if ages.any? && wi %>
+<% faqs << { question: "What is the snowmobile capital of the world?", answer: "#{eagle.why} #{eagle.operators.size} rental companies operate there; the lowest listed full-day rate is #{eagle.price_text(eagle.cheapest_day)}." } if eagle&.why && eagle.cheapest_day %>
+<% faqs << { question: "Where can you rent a snowmobile?", answer: "Snow Way lists rentals and tours in #{by_state.first(6).map { |s, l| "#{s} (#{l.map(&:name).to_sentence})" }.join("; ")}, plus #{[ by_state.size - 6, 0 ].max} more states and provinces below." } %>
+<% content_for(:title, fit_title("Snowmobile Rentals: Prices in #{towns.size} Towns, License Rules, Tours | Snow Way", "Snowmobile Rentals: Prices, Rules and Tours | Snow Way")) %>
+<% content_for(:description, "#{answer} License and age rules, trail passes and tours.".truncate(300)) %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "CollectionPage", "name" => "Snowmobile rentals", "url" => absolute_url(snowmobile_rentals_path), "author" => author_schema, "dateModified" => SnowmobileTown.checked_on.iso8601,
+          "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
+        breadcrumb_schema([ [ "Snowmobile Rentals", nil ] ]),
+        { "@type" => "ItemList", "name" => "Snowmobile rentals by town", "itemListElement" => towns.each_with_index.map { |t, i| { "@type" => "ListItem", "position" => i + 1, "name" => "Snowmobile rentals in #{t.place}", "url" => absolute_url(t.path) } } },
+        faq_schema(faqs) ] }) %>
+<% end %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Snowmobile Rentals", nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Snowmobile rentals: prices, rules and tours</h1>
+    <%= render "shared/byline", date: SnowmobileTown.checked_on %>
+    <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5"><p class="text-slate-200 leading-relaxed"><%= answer %></p></section>
+
+    <% by_state.each do |state, list| %>
+      <section class="mb-6">
+        <h2 class="text-xl font-bold mb-3">Snowmobiling in <%= state %></h2>
+        <ul class="grid sm:grid-cols-2 gap-2 text-sm">
+          <% list.each do |t| %>
+            <li><%= link_to t.path, class: "block bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 hover:border-cyan-500 rounded-lg px-4 py-3 transition" do %>
+              <span class="font-semibold"><%= t.name %></span>
+              <span class="block text-xs text-slate-400"><%= pluralize(t.operators.size, "operator") %><% if (c = t.cheapest_day) %> · full day from <%= t.price_text(c) %><% end %></span>
+            <% end %></li>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
+
+    <%= render "shared/inline_signup" %>
+    <%= render "shared/faq", faqs: faqs, heading: "Renting a snowmobile: questions" %>
+    <p class="text-sm mb-8">Before you ride: <%= link_to "snowmobiling guide", "/guides/snowmobiling", class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "where it's snowing this week", where_is_it_snowing_path, class: "text-cyan-300 underline underline-offset-2" %></p>
+  </main>
+</div>

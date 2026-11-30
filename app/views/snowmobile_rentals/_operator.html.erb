@@ -1,0 +1,8 @@
+<%# locals: (o:, town:) -%>
+<article class="bg-slate-800/40 border border-slate-700 rounded-xl p-4 flex flex-col">
+  <h3 class="font-bold"><%= o["name"] %></h3>
+  <p class="text-cyan-300 text-xs font-semibold mb-2"><%= { "rental" => "Self-guided rentals", "guided tour" => "Guided tours", "both" => "Rentals and guided tours" }[o["kind"]] || "Snowmobiling" %><% if o["min_age_driver"].present? %> · drivers <%= o["min_age_driver"] %>+<% end %></p>
+  <% if o["price_note"].present? %><p class="text-slate-200 text-sm mb-1"><%= o["price_note"] %></p><% end %>
+  <% if o["includes"].present? %><p class="text-slate-400 text-xs mb-2"><%= o["includes"] %></p><% end %>
+  <div class="mt-auto pt-2"><%= link_to "Official site ↗", o["url"], target: "_blank", rel: "nofollow noopener", class: "inline-block text-sm border border-slate-600 hover:border-cyan-400 rounded-lg px-3 py-1.5" %></div>
+</article>

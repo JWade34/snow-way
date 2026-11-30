@@ -93,6 +93,8 @@ Rails.application.routes.draw do
   get "mountain-bike-tire-pressure" => "tools#mtb_tire_pressure", as: :mtb_tire_pressure
   get "mountain-bike-size-chart" => "tools#mtb_size", as: :mtb_size_chart
   get "closest-ski-resort-to-:id" => "closest_resorts#show", as: :closest_resort, constraints: { id: /[a-z]+(?:-[a-z]+)*/ }
+  get "snowmobile-rentals" => "snowmobile_rentals#index", as: :snowmobile_rentals
+  get "snowmobile-rentals/:id" => "snowmobile_rentals#show", as: :snowmobile_rental
   get "bike-parks" => "bike_parks#index", as: :bike_parks
   get "bike-parks-near-me" => "bike_parks#near_me", as: :bike_parks_near_me
   get "bike-parks-in-:state" => "bike_parks#state", as: :bike_parks_state, constraints: { state: /[a-z]+(?:-[a-z]+)*/ }

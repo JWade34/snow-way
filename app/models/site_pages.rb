@@ -73,6 +73,11 @@ module SitePages
     GearItem.visible.exists? ? [ "/what-i-ride" ] : []
   end
 
+  def snowmobile_paths
+    return [] if SnowmobileTown.all.empty?
+    [ "/snowmobile-rentals" ] + SnowmobileTown.all.reject(&:thin?).map(&:path)
+  end
+
   def closest_paths
     ClosestResorts.all.select(&:nearest).map(&:path)
   end
@@ -83,7 +88,7 @@ module SitePages
   end
 
   def all_paths
-    static_paths + optional_paths + closest_paths + bike_park_paths + resort_paths + comparison_paths + month_paths + travel_paths + trip_route_paths + region_paths + hub_paths + guide_paths + report_paths
+    static_paths + optional_paths + snowmobile_paths + closest_paths + bike_park_paths + resort_paths + comparison_paths + month_paths + travel_paths + trip_route_paths + region_paths + hub_paths + guide_paths + report_paths
   end
 
   def url(path)
