@@ -34,6 +34,13 @@ class BikePark
     all.group_by(&:state).select { |_, list| list.size >= STATE_PAGE_MIN }.sort_by { |s, list| [ -list.size, s ] }.to_h
   end
 
+  # Top parks by a published number (:trail_count, :vertical_ft or :trail_miles), optionally US only.
+  def self.biggest(by, limit = 5, us_only: false)
+    (us_only ? all.reject(&:canada?) : all).select { |p| p.public_send(by) }.sort_by { |p| -p.public_send(by).to_f }.first(limit)
+  end
+
+  def self.most_searched(list = all) = list.select { |p| p.search_volume.positive? }.max_by(&:search_volume)
+
   def self.state_slug(state) = state.parameterize
   def self.find_state(slug) = states.find { |s, _| state_slug(s) == slug } || raise(ActiveRecord::RecordNotFound)
 

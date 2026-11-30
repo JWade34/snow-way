@@ -3,6 +3,8 @@
 <% yr = p.season_year %>
 <% checked = p.checked_on || Date.current %>
 <% faqs = [] %>
+<% faqs << { question: "Where is #{p.name}?", answer: "#{p.name} is #{r ? "at #{r.name} in " : "in "}#{p.place}#{p.canada? ? ", Canada" : ""}.#{" The nearest major airport is #{p.nearest_airport_code}." if p.nearest_airport_code}#{" Closest other bike parks: #{p.nearby(2).map { |o| "#{o.name} (about #{p.distance_to(o)} miles)" }.to_sentence}." if p.nearby(2).any?}".squish } %>
+<% faqs << { question: "What are #{p.name}'s hours?", answer: "#{p.hours}#{" (#{yr} season)" if yr}. Hours change with the season, so check the official site before you go.".squish } if p.hours %>
 <% faqs << { question: "How much is a lift ticket at #{p.name}?", answer: "An adult full-day bike lift ticket at #{p.name} was #{p.day_price_text} for the #{yr} season.#{" #{p.lift_ticket["note"]}" if p.lift_ticket["note"].present?}#{" A season pass was #{p.pass_price_text}." if p.pass_price_text} Check the official site for #{yr.to_i + 1} prices, which most parks post in spring.".squish } if p.day_price %>
 <% faqs << { question: "When does #{p.name} open?", answer: "The #{yr} season ran #{p.season_text}.#{" #{p.season["note"]}" if p.season["note"].present? && p.opens}#{" Hours: #{p.hours}." if p.hours} Dates depend on snowmelt, so check the official site before you go.".squish } if p.season_text %>
 <% faqs << { question: "How many trails does #{p.name} have?", answer: "#{p.name} lists #{p.trail_count} trails#{" covering about #{p.trail_miles.round} miles" if p.trail_miles}#{": " + p.level_counts.map { |k, v| "#{v} #{k.tr("_", " ")}" }.to_sentence if p.level_counts.any?}.#{" Bikes ride #{p.lifts} #{p.lifts.to_i == 1 ? "lift" : "lifts"}" if p.lifts}#{" with #{p.vertical_ft.to_i.to_fs(:delimited)} feet of vertical" if p.vertical_ft}#{"." if p.lifts}".squish } if p.trail_count %>
@@ -11,7 +13,7 @@
 <% faqs << { question: "Are e-bikes allowed at #{p.name}?", answer: p.ebikes } if p.ebikes %>
 <% faqs << { question: "Does a ski pass include the bike park at #{p.name}?", answer: p.pass_note } if p.pass_note %>
 <% content_for(:robots, "noindex, follow") if p.thin? %>
-<% content_for(:title, fit_title("#{p.name} #{yr}: Lift Tickets, Trails, Rentals and Dates | Snow Way", "#{p.name}: Lift Tickets, Trails and Dates | Snow Way", "#{p.name} Guide | Snow Way")) %>
+<% content_for(:title, fit_title("#{p.name}: Tickets, Hours, Trail Map and #{yr} Dates | Snow Way", "#{p.name}: Tickets, Hours and Trails | Snow Way", "#{p.name}: Lift Tickets, Trails and Dates | Snow Way", "#{p.name} Guide | Snow Way")) %>
 <% content_for(:description, "#{p.summary} Trails by level, rentals, lessons, e-bike rules and where to stay.".squish.truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -36,12 +38,12 @@
   <%= render "shared/header" %>
   <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
     <%= render "shared/breadcrumbs", crumbs: [ [ "Bike Parks", bike_parks_path ], ([ p.state, bike_parks_state_path(state: BikePark.state_slug(p.state)) ] if BikePark.states.key?(p.state)), [ p.short_name, nil ] ].compact %>
-    <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= p.name %>: lift tickets, trails and season dates</h1>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= p.name %>: tickets, hours, trails and season dates</h1>
     <%= render "shared/byline", date: checked %>
     <% if p.paused %><p class="mb-4 bg-amber-500/10 border border-amber-400/40 rounded-xl p-4 text-sm text-amber-100" role="status"><strong>Paused:</strong> <%= p.paused %></p><% end %>
     <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed"><%= p.summary %></p>
-      <% if p.website %><p class="mt-3 text-sm"><%= link_to "Official #{p.short_name} bike park site ↗", p.website, target: "_blank", rel: "nofollow noopener", class: "text-cyan-300 underline underline-offset-2" %></p><% end %>
+      <% if p.website %><p class="mt-3 text-sm"><%= link_to "Official site: trail map, tickets and conditions ↗", p.website, target: "_blank", rel: "nofollow noopener", class: "text-cyan-300 underline underline-offset-2" %></p><% end %>
     </section>
 
     <section class="mb-8" aria-labelledby="facts-heading">

@@ -10,12 +10,19 @@
 <% answer += " #{most_trails.name} lists the most trails (#{most_trails.trail_count})." if most_trails %>
 <% answer += " US adult day tickets ran #{priced.first.day_price_text} (#{priced.first.short_name}) to #{priced.last.day_price_text} (#{priced.last.short_name}) last season." if priced.size > 1 %>
 <% faqs = [] %>
+<% us_big = BikePark.biggest(:trail_count, 3, us_only: true) %>
+<% whistler = all.find { |p| p.slug == "whistler" } %>
+<% top_search = BikePark.most_searched(us) %>
+<% faqs << { question: "What is the biggest bike park in the US?", answer: "By trails listed, #{us_big.map { |p| "#{p.name} in #{p.state} (#{p.trail_count} trails)" }.to_sentence}.#{(v = BikePark.biggest(:vertical_ft, 1, us_only: true).first) ? " By lift-served vertical, #{v.name} has #{v.vertical_ft.to_i.to_fs(:delimited)} feet." : ""} Counts are as each park publishes them." } if us_big.size > 2 %>
 <% faqs << { question: "What is the biggest bike park in North America?", answer: "By trails listed, #{all.select(&:trail_count).max_by(3, &:trail_count).map { |p| "#{p.name} (#{p.trail_count})" }.to_sentence}.#{" By vertical, #{most_vert.name} has #{most_vert.vertical_ft.to_i.to_fs(:delimited)} feet." if most_vert}" } if most_trails %>
+<% faqs << { question: "What is the most famous bike park?", answer: "Whistler Mountain Bike Park in British Columbia. It is the biggest park on this list (#{whistler.trail_count} trails), hosted Crankworx Whistler from July 24 to August 2, 2026, and hosted a UCI Downhill World Cup in September 2026. In the US, #{top_search.name} is the most-searched bike park name on Google (about #{top_search.search_volume.to_fs(:delimited)} searches a month)." } if whistler&.trail_count && top_search %>
+<% faqs << { question: "What is the best bike park in the US?", answer: "There is no official ranking. By size, #{us_big.first&.name} leads. By Google searches, #{top_search&.name} is the most looked-up park. For beginners, look for parks with many green trails and a first-timer package: #{greens.reject(&:canada?).first(3).map(&:name).to_sentence}." } if top_search && us_big.any? %>
+<% faqs << { question: "Are bike parks free?", answer: "Lift-served bike parks charge for the lift: US adult day tickets ran #{priced.first.day_price_text} to #{priced.last.day_price_text} last season. Some sell cheaper pedal-up access instead. Deer Valley's Pedal Pass was $12 a day, and Copper Mountain allowed free pedal-up riding with a signed waiver." } if priced.size > 1 %>
 <% faqs << { question: "How much is a bike park lift ticket?", answer: "Across the #{priced.size} US parks with a published #{priced.map(&:season_year).compact.max} price, an adult day ticket ran #{priced.first.day_price_text} to #{priced.last.day_price_text}, with a middle price of #{priced[priced.size / 2].day_price_text}. Buying online in advance is usually cheaper than the window." } if priced.size > 2 %>
 <% faqs << { question: "Which bike parks are best for beginners?", answer: "Parks with the most green (beginner) trails: #{greens.map { |p| "#{p.name} (#{p.level_counts["green"]})" }.to_sentence}. Most parks also sell a first-timer package with a rental bike, ticket and lesson." } if greens.size > 2 %>
 <% faqs << { question: "When do bike parks open?", answer: "Most lift-served bike parks open between late May and late June, once the snow melts, and close in September or October. The middle opening date last season was #{median_open.strftime("%B %-d")}. Southern and lower parks open first." } if median_open %>
 <% faqs << { question: "How do I find a bike park near me?", answer: "Use the bike parks near me finder: tap \"Use my location\" and it sorts all #{all.size} parks by distance. Your location stays in your browser." } %>
-<% content_for(:title, fit_title("Bike Parks in the US and Canada (#{all.size}): Lift Tickets, Trails, Dates | Snow Way", "#{all.size} Bike Parks: Lift Tickets, Trails and Dates | Snow Way")) %>
+<% content_for(:title, fit_title("Bike Parks in the US and Canada: All #{all.size}, Biggest, Prices, Dates | Snow Way", "Bike Parks in the US and Canada (#{all.size}): Lift Tickets, Trails, Dates | Snow Way", "#{all.size} Bike Parks: Lift Tickets, Trails and Dates | Snow Way")) %>
 <% content_for(:description, "#{answer} Find bike parks near you, by state, and for beginners.".squish.truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -50,6 +57,21 @@
         </ul>
       </nav>
     <% end %>
+
+    <section class="mb-8" aria-labelledby="biggest-heading">
+      <h2 id="biggest-heading" class="text-xl font-bold mb-3">Biggest bike parks</h2>
+      <div class="grid sm:grid-cols-3 gap-3 text-sm">
+        <% [ [ "Most trails", :trail_count, ->(p) { "#{p.trail_count} trails" } ], [ "Most vertical", :vertical_ft, ->(p) { "#{p.vertical_ft.to_i.to_fs(:delimited)} ft" } ], [ "Most miles", :trail_miles, ->(p) { "#{p.trail_miles.round} mi" } ] ].each do |label, by, fmt| %>
+          <div class="bg-slate-800/40 border border-slate-700 rounded-xl p-4">
+            <h3 class="font-bold mb-2"><%= label %></h3>
+            <ol class="space-y-1 list-decimal pl-4">
+              <% BikePark.biggest(by, 5).each do |p| %><li><%= link_to p.short_name, p.path, class: "text-cyan-300 hover:underline" %> <span class="text-slate-400"><%= fmt.(p) %></span></li><% end %>
+            </ol>
+          </div>
+        <% end %>
+      </div>
+      <p class="text-xs text-slate-400 mt-2">As each park publishes them. Some parks don't publish a number, so they can't be ranked here.</p>
+    </section>
 
     <% @regions.each do |region, list| %>
       <section id="<%= region.parameterize %>" class="scroll-mt-20">

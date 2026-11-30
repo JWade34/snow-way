@@ -6,11 +6,11 @@
 <% answer += " #{parks.first.name} lists the most trails (#{parks.first.trail_count})." if parks.first.trail_count %>
 <% answer += " Adult day tickets ran #{priced.first.day_price_text} to #{priced.last.day_price_text} last season." if priced.size > 1 %>
 <% faqs = [] %>
-<% faqs << { question: "What is the best bike park in #{st}?", answer: "It depends on your level. By size, #{parks.select(&:trail_count).first(3).map { |p| "#{p.name} (#{p.trail_count} trails)" }.to_sentence} are the biggest. Every park below links to its trails by level, prices and season dates." } if parks.count(&:trail_count) > 1 %>
+<% faqs << { question: "What is the best bike park in #{st}?", answer: "It depends on your level. #{(t = BikePark.most_searched(parks)) ? "#{t.name} is the most-searched on Google. " : ""}By size, #{parks.select(&:trail_count).first(3).map { |p| "#{p.name} (#{p.trail_count} trails)" }.to_sentence} are the biggest. Every park below links to its trails by level, prices and season dates." } if parks.count(&:trail_count) > 1 %>
 <% faqs << { question: "What is the cheapest bike park in #{st}?", answer: "Of the parks with a published #{priced.first.season_year} price, #{priced.first.name} had the lowest adult day ticket at #{priced.first.day_price_text}." } if priced.size > 1 %>
 <% faqs << { question: "Which #{st} bike park is best for beginners?", answer: "#{greens.first(3).map { |p| "#{p.name} (#{p.level_counts["green"]} green trails)" }.to_sentence} have the most beginner terrain." } if greens.any? %>
 <% faqs << { question: "When do #{st} bike parks open?", answer: parks.select { |p| p.opens }.sort_by(&:opens).map { |p| "#{p.short_name}: #{p.opens.strftime("%B %-d")}" }.join(". ") + " (#{parks.filter_map(&:season_year).max} dates)." } if parks.any?(&:opens) %>
-<% content_for(:title, fit_title("Bike Parks in #{st} (#{parks.size}): Lift Tickets, Trails and Dates | Snow Way", "Bike Parks in #{st}: Tickets and Trails | Snow Way")) %>
+<% content_for(:title, fit_title("Best Bike Parks in #{st} (#{parks.size}): Biggest, Beginner, Prices | Snow Way", "Bike Parks in #{st} (#{parks.size}): Lift Tickets, Trails and Dates | Snow Way", "Bike Parks in #{st}: Tickets and Trails | Snow Way")) %>
 <% content_for(:description, answer.truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
