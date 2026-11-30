@@ -1,4 +1,10 @@
-# Snow Way brand voice
+# SnowWay brand voice
+
+## The name
+- **Logo (wordmark):** SNOWWAY, all caps, two colors: SNOW in white, WAY in cyan (#67e8f9 on dark; on light backgrounds use dark slate plus cyan-600). Use it only as the logo: site header, app icon screens, share images, social graphics.
+- **In writing:** SnowWay, one word, capital S and W, same color as the text around it. Titles, sentences, emails, App Store text, social captions, outreach. Never SNOWWAY in a sentence or page title (it reads as shouting, and Google and AI tools match the name as written).
+- **Alias:** "Snow Way" (two words) only as an also-known-as in structured data, llms.txt, Wikidata and the About page, so two-word searches still find us.
+- Not to be confused with Sno-Way (snowplow maker). Never shorten to "SW".
 
 **One line:** the friend who checked every forecast and texts you "go to Alta Thursday." It's useful first and stoked second.
 
