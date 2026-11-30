@@ -105,6 +105,12 @@ class BikePark
   def date_range = [ opens&.strftime("%B %-d"), closes&.strftime("%B %-d") ].compact.join(" to ")
   def access = data["access"].presence || "lift" # "lift" or "shuttle"
 
+  def paused = data["paused"].presence
+
+  # Pages with fewer than 2 core facts stay out of search (noindex, not in the sitemap) until the park posts more.
+  def fact_count = [ trail_count, day_price, opens, lifts, vertical_ft, level_counts.presence, rentals["price_note"].presence, trail_miles ].compact.size
+  def thin? = fact_count < 2
+
   def open_on?(date) = opens && closes && date.between?(opens, closes)
 
   def title = "#{name} Guide: Lift Tickets, Trails, Rentals and Season Dates"

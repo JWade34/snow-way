@@ -10,6 +10,7 @@
 <% faqs << { question: "Can you rent a mountain bike at #{p.name}?", answer: "Yes. #{p.rentals["price_note"]}".squish } if p.rentals["available"] && p.rentals["price_note"].present? %>
 <% faqs << { question: "Are e-bikes allowed at #{p.name}?", answer: p.ebikes } if p.ebikes %>
 <% faqs << { question: "Does a ski pass include the bike park at #{p.name}?", answer: p.pass_note } if p.pass_note %>
+<% content_for(:robots, "noindex, follow") if p.thin? %>
 <% content_for(:title, fit_title("#{p.name} #{yr}: Lift Tickets, Trails, Rentals and Dates | Snow Way", "#{p.name}: Lift Tickets, Trails and Dates | Snow Way", "#{p.name} Guide | Snow Way")) %>
 <% content_for(:description, "#{p.summary} Trails by level, rentals, lessons, e-bike rules and where to stay.".squish.truncate(300)) %>
 <% content_for(:head) do %>
@@ -37,6 +38,7 @@
     <%= render "shared/breadcrumbs", crumbs: [ [ "Bike Parks", bike_parks_path ], ([ p.state, bike_parks_state_path(state: BikePark.state_slug(p.state)) ] if BikePark.states.key?(p.state)), [ p.short_name, nil ] ].compact %>
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= p.name %>: lift tickets, trails and season dates</h1>
     <%= render "shared/byline", date: checked %>
+    <% if p.paused %><p class="mb-4 bg-amber-500/10 border border-amber-400/40 rounded-xl p-4 text-sm text-amber-100" role="status"><strong>Paused:</strong> <%= p.paused %></p><% end %>
     <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed"><%= p.summary %></p>
       <% if p.website %><p class="mt-3 text-sm"><%= link_to "Official #{p.short_name} bike park site ↗", p.website, target: "_blank", rel: "nofollow noopener", class: "text-cyan-300 underline underline-offset-2" %></p><% end %>
@@ -46,7 +48,7 @@
       <h2 id="facts-heading" class="text-xl font-bold mb-3"><%= p.short_name %> at a glance</h2>
       <% rows = [
            [ "Season", p.season_text ], [ "Hours", p.hours ],
-           [ "Adult day ticket", p.day_price_text && "#{p.day_price_text} (#{yr})#{" · #{p.lift_ticket["note"]}" if p.lift_ticket["note"].present?}" ],
+           [ "Adult day ticket", p.day_price_text ? "#{p.day_price_text} (#{yr})#{" · #{p.lift_ticket["note"]}" if p.lift_ticket["note"].present?}" : p.lift_ticket["note"].presence ],
            [ "Season pass", p.pass_price_text && "#{p.pass_price_text} (#{yr})#{" · #{p.season_pass["note"]}" if p.season_pass["note"].present?}" ],
            [ "Trails", p.trail_count && [ "#{p.trail_count} trails", (p.trail_miles && "#{p.trail_miles.round} miles") ].compact.join(", ") ],
            [ "Bike lifts", p.lifts ], [ "Vertical", p.vertical_ft && "#{p.vertical_ft.to_i.to_fs(:delimited)} ft" ],

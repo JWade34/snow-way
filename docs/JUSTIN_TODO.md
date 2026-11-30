@@ -26,6 +26,8 @@ Last updated: 2026-11-28
 - [ ] **REI (via Impact): application in review (submitted 2026-11-05).** When approved: create a link, add it on Railway as `REI_IMPACT_LINK` (or send it to Claude). If declined, reapply once Search Console shows traffic.
 
 ## When you have time
+- **Bike parks (live 11/29):** write 3 short "my take" notes from your bike shop years (what to rent vs bring, first bike park day mistakes, sizing). Only what you write goes on the site.
+- **Bike parks to check by hand** (their sites blocked our checks, so they have no page yet): Jiminy Peak, Whiteface, Snow King, Apex. Also confirm Gore, Canaan Valley and Tremblant really have no lift-served biking. Tell Claude what you find.
 
 - [ ] **Build in public: "Snow Way Build Log" series.** Plan, first 10 episodes and tracker in `docs/social/build-in-public.md`. One Build Log every Friday is the minimum. Say "give me this week's build log" for the numbers and moments.
 

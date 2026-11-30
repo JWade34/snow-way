@@ -70,7 +70,7 @@ class BikeParksTest < ActionDispatch::IntegrationTest
       assert_response :not_found
     end
     get "/sitemap.xml"
-    BikePark.all.each { |p| assert_includes response.body, "https://snowway.app#{p.path}" }
+    BikePark.all.each { |p| assert_equal !p.thin?, response.body.include?("https://snowway.app#{p.path}<"), p.slug }
   end
 
   test "resort page links to its bike park" do

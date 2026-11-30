@@ -75,7 +75,7 @@ module SitePages
 
   def bike_park_paths
     return [] if BikePark.all.empty?
-    [ "/bike-parks", "/bike-parks-near-me" ] + BikePark.states.keys.map { |s| "/bike-parks-in-#{BikePark.state_slug(s)}" } + BikePark.all.map(&:path)
+    [ "/bike-parks", "/bike-parks-near-me" ] + BikePark.states.keys.map { |s| "/bike-parks-in-#{BikePark.state_slug(s)}" } + BikePark.all.reject(&:thin?).map(&:path)
   end
 
   def all_paths

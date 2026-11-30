@@ -1,6 +1,6 @@
 # Snow Way: resort life all year (bike parks, resort golf line, après, partners)
 
-Written 2026-11-28 from a planning chat with Justin. **Status: parked until February 2027.** Nothing here is built. Full research: `~/.mckelvey/idea-reports/2026-11-28-mtb-golf-snowway-model.md`.
+Written 2026-11-28 from a planning chat with Justin. **Status: bike parks started 2026-11-29 (Justin moved it up from February so pages age before the April season).** Built: /bike-parks hub, 77 park pages, state pages, near me, 3 guides, 2 tools. Data: db/bike_parks.yml. Kill rule below still applies. Full research: `~/.mckelvey/idea-reports/2026-11-28-mtb-golf-snowway-model.md`.
 
 ## The idea in one line
 Snow Way covers **mountain resorts all year**, not just snow: ski and snowboard in winter, resort bike parks in summer, and the après culture across both. The scope is set by **place (resorts), not by sport**.

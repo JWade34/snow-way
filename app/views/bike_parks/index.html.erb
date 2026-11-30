@@ -6,7 +6,7 @@
 <% greens = all.select { |p| p.level_counts["green"].to_i.positive? }.sort_by { |p| -p.level_counts["green"] }.first(5) %>
 <% opens = all.filter_map(&:opens).map(&:yday).sort %>
 <% median_open = opens.any? && Date.new(Date.current.year, 1, 1) + opens[opens.size / 2] - 1 %>
-<% answer = "Snow Way lists #{all.size} lift-served mountain bike parks in the US and Canada, with trail counts, adult day ticket prices and season dates from each park's own site." %>
+<% answer = "Snow Way lists #{all.count { |p| p.access == "lift" }} lift-served mountain bike parks in the US and Canada#{" (plus #{all.count { |p| p.access == "shuttle" }} shuttle-served)" if all.any? { |p| p.access == "shuttle" }}, with trail counts, adult day ticket prices and season dates from each park's own site." %>
 <% answer += " #{most_trails.name} lists the most trails (#{most_trails.trail_count})." if most_trails %>
 <% answer += " US adult day tickets ran #{priced.first.day_price_text} (#{priced.first.short_name}) to #{priced.last.day_price_text} (#{priced.last.short_name}) last season." if priced.size > 1 %>
 <% faqs = [] %>

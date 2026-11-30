@@ -14,7 +14,7 @@
 <% sections = body.scan("<h2").size %>
 <% if sections >= 6 %>
   <% gear = @guide.affiliate? && !%w[ski-trip-packing-list kids-ski-packing-list].include?(@guide.slug) %>
-  <% inline = render("shared/inline_signup", magnet: gear ? "packing-checklist" : "powder-calendar", id: "guide-inline") %>
+  <% inline = @guide.category == "bike" ? render("bike_parks/signup", id: "guide-inline") : render("shared/inline_signup", magnet: gear ? "packing-checklist" : "powder-calendar", id: "guide-inline") %>
   <% target = (sections / 3.0).ceil + 1 %>
   <% seen = 0 %>
   <% body = body.gsub("<h2") { (seen += 1) == target ? "#{inline}<h2" : "<h2" }.html_safe %>
