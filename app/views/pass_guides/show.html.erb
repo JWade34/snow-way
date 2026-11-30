@@ -17,8 +17,8 @@
 <% faqs << { question: "When does the #{g.name} price go up?", answer: "The official site says prices go up after #{deadline.strftime("%B %-d, %Y")}. Buy before then to lock in the current price." } if upcoming %>
 <% faqs << { question: "Is the #{g.name} worth it?", answer: "At peak window prices, the adult pass pays for itself in about #{be} days of skiing (based on the median peak-day ticket at #{g.window_prices.size} #{g.name} resorts we track). Buying lift tickets online in advance is often cheaper than the window, so count your likely days honestly." } if be %>
 <% g.variants.each do |v| %><% faqs << { question: "Does the #{v["name"]} have blackout dates?", answer: v["blackout_note"].to_s } if v["blackout_note"].present? %><% end %>
-<% faqs << { question: "How many resorts are on the #{g.name}?", answer: "#{m["resort_count"]}. Snow Way tracks #{members.size} of them in North America with live snow forecasts." } if m["resort_count"].present? %>
-<% content_for(:title, fit_title("#{g.name} #{g.on_sale? ? "Price" : ""} #{season}: #{g.on_sale? ? "#{money.(m["adult_price_usd"]).to_str}, Days & Blackouts" : "Sold Out, What to Know"} | Snow Way".squeeze(" "), "#{g.name} #{season} | Snow Way")) %>
+<% faqs << { question: "How many resorts are on the #{g.name}?", answer: "#{m["resort_count"]}. SnowWay tracks #{members.size} of them in North America with live snow forecasts." } if m["resort_count"].present? %>
+<% content_for(:title, fit_title("#{g.name} #{g.on_sale? ? "Price" : ""} #{season}: #{g.on_sale? ? "#{money.(m["adult_price_usd"]).to_str}, Days & Blackouts" : "Sold Out, What to Know"} | SnowWay".squeeze(" "), "#{g.name} #{season} | SnowWay")) %>
 <% faqs.concat(PassDeals.faqs.select { |f| f[:question].include?(g.name) && !f[:question].include?("Local") }) %>
 <% content_for(:description, answer.truncate(300)) %>
 <% content_for(:head) do %>

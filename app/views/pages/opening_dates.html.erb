@@ -4,13 +4,13 @@
 <% season_year = today.month >= 7 ? today.year : today.year - 1 %>
 <% season = "#{season_year}-#{(season_year + 1).to_s.last(2)}" %>
 <% faqs = [] %>
-<% faqs << { question: "When do ski resorts open for the #{season} season?", answer: @resorts.any? ? "Of the resorts Snow Way tracks, #{@resorts.first.name} has the earliest #{season} opening date (#{@resorts.first.opening_date.strftime("%B %-d")}). Most western resorts open between mid-November and early December, depending on snow." : "Most western resorts open between mid-November and early December, depending on snow." } %>
-<% faqs << { question: "Which ski resorts are open right now?", answer: opened.any? ? "As of #{@checked_on&.strftime("%B %-d, %Y")}, these resorts had opened for #{season}: #{opened.map(&:name).to_sentence}." : "As of #{today.strftime("%B %-d, %Y")}, none of the resorts Snow Way tracks have reported opening for #{season} yet." } %>
+<% faqs << { question: "When do ski resorts open for the #{season} season?", answer: @resorts.any? ? "Of the resorts SnowWay tracks, #{@resorts.first.name} has the earliest #{season} opening date (#{@resorts.first.opening_date.strftime("%B %-d")}). Most western resorts open between mid-November and early December, depending on snow." : "Most western resorts open between mid-November and early December, depending on snow." } %>
+<% faqs << { question: "Which ski resorts are open right now?", answer: opened.any? ? "As of #{@checked_on&.strftime("%B %-d, %Y")}, these resorts had opened for #{season}: #{opened.map(&:name).to_sentence}." : "As of #{today.strftime("%B %-d, %Y")}, none of the resorts SnowWay tracks have reported opening for #{season} yet." } %>
 <% upcoming.select { |r| %w[vail breckenridge park-city mammoth-mountain palisades-tahoe whistler-blackcomb jackson-hole].include?(r.slug) }.each do |r| %>
   <% faqs << { question: "When does #{r.name} open for #{season}?", answer: r.opening_status == "delayed" ? (r.opening_date > today ? "#{r.name} delayed its opening to #{r.opening_date.strftime("%B %-d, %Y")}. Opening dates can move with the snow." : "#{r.name} delayed its opening and hasn't announced a new date yet. Check back; we update opening dates from official sources.") : "#{r.name} is scheduled to open on #{r.opening_date.strftime("%B %-d, %Y")}. Opening dates can move with the snow." } %>
 <% end %>
 
-<% content_for(:title, fit_title("Ski Resort Opening Dates #{season}: Every Resort, With Sources#{@checked_on ? " (Updated #{@checked_on.strftime("%b %-d")})" : ""} | Snow Way", "Ski Resort Opening Dates #{season} | Snow Way")) %>
+<% content_for(:title, fit_title("Ski Resort Opening Dates #{season}: Every Resort, With Sources#{@checked_on ? " (Updated #{@checked_on.strftime("%b %-d")})" : ""} | SnowWay", "Ski Resort Opening Dates #{season} | SnowWay")) %>
 <% content_for(:description, "#{season} ski resort opening dates for #{@resorts.size} North American resorts, with live snow forecasts. #{faqs.first[:answer]}".truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [

@@ -6,14 +6,14 @@
 <% eagle = towns.find { |t| t.slug == "eagle-river" } %>
 <% wi = towns.find { |t| t.state == "Wisconsin" && t.license_rule } %>
 <% by_state = towns.group_by(&:state).sort_by { |s, l| [ -l.size, s ] } %>
-<% answer = "Snow Way lists #{towns.sum { |t| t.operators.size }} snowmobile rental and tour companies in #{towns.size} towns across the US and Canada." %>
+<% answer = "SnowWay lists #{towns.sum { |t| t.operators.size }} snowmobile rental and tour companies in #{towns.size} towns across the US and Canada." %>
 <% answer += " Listed full-day rentals in the US run $#{prices.first["price_from_usd"].to_i} to $#{prices.last["price_from_usd"].to_i}, with a middle rate around $#{mid.round}." if prices.size > 2 %>
 <% faqs = [] %>
 <% faqs << { question: "How much does it cost to rent a snowmobile?", answer: "Across #{prices.size} listed US full-day rates, a snowmobile rental runs $#{prices.first["price_from_usd"].to_i} (#{prices.first["name"]}, #{prices.first["town"]}) to $#{prices.last["price_from_usd"].to_i} (#{prices.last["name"]}, #{prices.last["town"]}). The middle rate is about $#{mid.round} a day. Gas, gear, insurance and two-up sleds often cost extra, and guided tours are priced separately." } if prices.size > 2 %>
 <% faqs << { question: "Do you need a license to rent a snowmobile?", answer: "Usually yes. Most rental shops listed here require a valid driver's license, and minimum driver ages run from #{ages.min} to #{ages.max}. Some states add a safety course: #{wi.license_rule.split(". ").first}." } if ages.any? && wi %>
 <% faqs << { question: "What is the snowmobile capital of the world?", answer: "#{eagle.why} #{eagle.operators.size} rental companies operate there; the lowest listed full-day rate is #{eagle.price_text(eagle.cheapest_day)}." } if eagle&.why && eagle.cheapest_day %>
-<% faqs << { question: "Where can you rent a snowmobile?", answer: "Snow Way lists rentals and tours in #{by_state.first(6).map { |s, l| "#{s} (#{l.map(&:name).to_sentence})" }.join("; ")}, plus #{[ by_state.size - 6, 0 ].max} more states and provinces below." } %>
-<% content_for(:title, fit_title("Snowmobile Rentals: Prices in #{towns.size} Towns, License Rules, Tours | Snow Way", "Snowmobile Rentals: Prices, Rules and Tours | Snow Way")) %>
+<% faqs << { question: "Where can you rent a snowmobile?", answer: "SnowWay lists rentals and tours in #{by_state.first(6).map { |s, l| "#{s} (#{l.map(&:name).to_sentence})" }.join("; ")}, plus #{[ by_state.size - 6, 0 ].max} more states and provinces below." } %>
+<% content_for(:title, fit_title("Snowmobile Rentals: Prices in #{towns.size} Towns, License Rules, Tours | SnowWay", "Snowmobile Rentals: Prices, Rules and Tours | SnowWay")) %>
 <% content_for(:description, "#{answer} License and age rules, trail passes and tours.".truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [

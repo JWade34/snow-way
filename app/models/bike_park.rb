@@ -1,4 +1,4 @@
-# Lift-served (and shuttle-served) mountain bike parks, from db/bike_parks.yml. Most sit at a ski resort Snow Way
+# Lift-served (and shuttle-served) mountain bike parks, from db/bike_parks.yml. Most sit at a ski resort SnowWay
 # already tracks (`resort:`); dedicated parks like Highland or Thunder Mountain stand alone with their own coordinates.
 # Every fact comes from the park's own pages, read on `checked_on`, for the season in `season_year`. Unknowns stay nil.
 class BikePark

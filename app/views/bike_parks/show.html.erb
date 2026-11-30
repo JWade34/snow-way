@@ -14,7 +14,7 @@
 <% faqs << { question: "Are e-bikes allowed at #{p.name}?", answer: p.ebikes } if p.ebikes %>
 <% faqs << { question: "Does a ski pass include the bike park at #{p.name}?", answer: p.pass_note } if p.pass_note %>
 <% content_for(:robots, "noindex, follow") if p.thin? %>
-<% content_for(:title, fit_title("#{p.name}: Tickets, Hours, Trail Map and #{yr} Dates | Snow Way", "#{p.name}: Tickets, Hours and Trails | Snow Way", "#{p.name}: Lift Tickets, Trails and Dates | Snow Way", "#{p.name} Guide | Snow Way")) %>
+<% content_for(:title, fit_title("#{p.name}: Tickets, Hours, Trail Map and #{yr} Dates | SnowWay", "#{p.name}: Tickets, Hours and Trails | SnowWay", "#{p.name}: Lift Tickets, Trails and Dates | SnowWay", "#{p.name} Guide | SnowWay")) %>
 <% content_for(:description, "#{p.summary} Trails by level, rentals, lessons, e-bike rules and where to stay.".squish.truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -108,7 +108,7 @@
         <% if p.nearest_airport_code %><a href="<%= Affiliate.flights_url(p.nearest_airport_code, checkin: checkin, checkout: checkout) %>" target="_blank" rel="sponsored nofollow noopener" class="text-center border border-slate-600 hover:border-cyan-400 rounded-lg py-2 transition">Flights to <%= p.nearest_airport_code %></a><% end %>
       </div>
       <p class="mt-2 text-xs text-slate-300">Or compare <a href="<%= Affiliate.vrbo_url(p, checkin: checkin, checkout: checkout, place: p.place) %>" target="_blank" rel="sponsored nofollow noopener" class="text-cyan-300 underline underline-offset-2">condos and houses on Vrbo</a>.</p>
-      <%= affiliate_disclosure("Prices for #{checkin.strftime("%b %-d")} to #{checkout.strftime("%b %-d, %Y")}, peak bike season; change dates on the next page. Bookings may earn Snow Way a commission.", css: "mt-2") %>
+      <%= affiliate_disclosure("Prices for #{checkin.strftime("%b %-d")} to #{checkout.strftime("%b %-d, %Y")}, peak bike season; change dates on the next page. Bookings may earn SnowWay a commission.", css: "mt-2") %>
     </section>
 
     <% if r %>

@@ -14,7 +14,7 @@ class GrowthMailer < ApplicationMailer
   def sponsor_inquiry(inquiry)
     @inquiry = inquiry
     mail to: ENV.fetch("REPORT_EMAIL", "justin@superdupr.com"), reply_to: inquiry["email"],
-         subject: "Snow Way sponsor inquiry: #{[ inquiry["company"].presence, inquiry["name"] ].compact.join(", ")}"
+         subject: "SnowWay sponsor inquiry: #{[ inquiry["company"].presence, inquiry["name"] ].compact.join(", ")}"
   end
 
   def weekly(report = GrowthReport.last_week)
@@ -23,7 +23,7 @@ class GrowthMailer < ApplicationMailer
     @prev = report.previous_totals
     @pages = report.pages
     mail to: ENV.fetch("REPORT_EMAIL", "justin@superdupr.com"),
-         subject: "Snow Way week of #{report.range.first.strftime("%b %-d")}: #{@totals[:clicks]} search clicks, #{@totals[:signups]} signups, #{@totals[:affiliate_clicks]} affiliate clicks"
+         subject: "SnowWay week of #{report.range.first.strftime("%b %-d")}: #{@totals[:clicks]} search clicks, #{@totals[:signups]} signups, #{@totals[:affiliate_clicks]} affiliate clicks"
   end
 
   # Thursday: a ready-to-paste Reddit post built from this week's powder report. Justin posts it by hand

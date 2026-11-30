@@ -115,11 +115,11 @@ const appScreen = (name) => phone(`${status()}<img class="app" src="${shot(name)
 const lock = phone(`<div class="wall"></div><svg class="mtn" viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M0 170 L80 80 L140 140 L210 40 L280 130 L340 90 L400 150 L400 300 L0 300Z" fill="#e2e8f0" opacity=".9"/><path d="M0 220 L100 150 L180 210 L260 140 L340 200 L400 170 L400 300 L0 300Z" fill="#94a3b8" opacity=".55"/></svg>
   ${status(true)}
   <div class="clock"><div class="d">Saturday, November 28</div><div class="t">9:41</div></div>
-  <div class="note"><div class="hd"><img src="${icon}"><span>SNOW WAY</span><span>now</span></div>
+  <div class="note"><div class="hd"><img src="${icon}"><span>SNOWWAY</span><span>now</span></div>
     <b>Mt. Baker: 12" in the next 3 days</b><div class="st">Powder alert · Washington</div>
     <p>Biggest day is Monday. Rooms go fast on powder weeks.</p><img class="pic" src="${og}"></div>
   <div class="acts"><div>See forecast <span>❄︎</span></div><div>Places to stay <span>⌂</span></div></div>
-  <div class="note" style="margin-top:12px"><div class="hd"><img src="${icon}"><span>SNOW WAY</span><span>2h ago</span></div>
+  <div class="note" style="margin-top:12px"><div class="hd"><img src="${icon}"><span>SNOWWAY</span><span>2h ago</span></div>
     <b>Powder Hounds: Whistler gets 10" this week</b><p>A resort your whole crew can ski.</p></div>`)
 
 const top3 = powder.slice(0, 3)
@@ -137,7 +137,7 @@ const widgets = phone(`<div class="home"></div>${status(true)}
 
 const siri = phone(`<div class="siri"></div>${status(true)}<div style="position:relative">
   <div class="ask"><span>Where's the powder in Snow Way?</span></div>
-  <div class="card"><div class="hd"><img src="${icon}">SNOW WAY · EPIC PASS</div>
+  <div class="card"><div class="hd"><img src="${icon}">SNOWWAY · EPIC PASS</div>
     ${epic.slice(0, 3).map((r) => `<div class="row" style="display:flex;justify-content:space-between;margin-top:10px;font-weight:700;font-size:16px"><span>${short(r.name)}</span><span style="color:#67e8f9;font-weight:800">${r.next_7_days_in}"</span></div>`).join("")}
     <div class="say">${short(epic[0].name)} is forecast to get ${epic[0].next_3_days_in} inches in the next 3 days and ${epic[0].next_7_days_in} inches in the next 7 days.</div></div></div>
   <div class="orb"></div>`)

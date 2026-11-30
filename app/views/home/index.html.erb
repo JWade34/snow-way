@@ -1,4 +1,4 @@
-<% content_for(:title, "Snow Way — Which Ski Resort Is Getting the Most Snow?") %>
+<% content_for(:title, "SnowWay — Which Ski Resort Is Getting the Most Snow?") %>
 <% if @top_resort %>
   <% content_for(:description, "#{@top_resort.name} leads with #{@top_resort.projected_snowfall_7_day}\" of snow projected in the next 7 days. Find the best powder conditions at North American ski resorts.") %>
 <% else %>
@@ -11,7 +11,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Snow Way",
+    "name": "SnowWay",
     "url": "https://snowway.app",
     "description": "Find the ski resort getting the most snow in the next 7 days. Chase the powder with one tap.",
     "applicationCategory": "TravelApplication",
@@ -60,7 +60,7 @@
   <!-- Hero: answer, a resort search for people who already picked a mountain, then this week's #1 -->
   <main id="main" class="relative z-10 w-full max-w-xl mx-auto px-4 pt-6 pb-10">
     <h1 class="home-h1 text-2xl md:text-3xl font-extrabold text-center leading-tight mb-2">Which ski resort is getting the most snow this week?</h1>
-    <p class="web-only text-slate-400 text-sm text-center mb-5">Snow Way ranks <%= @resort_count %> North American ski resorts by 7-day forecast snow, updated every 6 hours, plus <%= link_to "#{Resort.international.count} international resorts", regions_path, class: "underline underline-offset-2" %>.</p>
+    <p class="web-only text-slate-400 text-sm text-center mb-5">SnowWay ranks <%= @resort_count %> North American ski resorts by 7-day forecast snow, updated every 6 hours, plus <%= link_to "#{Resort.international.count} international resorts", regions_path, class: "underline underline-offset-2" %>.</p>
 
     <form action="<%= resorts_path %>" class="mb-6" data-controller="resort-search" data-action="submit->resort-search#go" role="search">
       <label for="resort-search" class="block text-sm font-semibold text-slate-200 mb-2">Already know where you're going?</label>
@@ -126,7 +126,7 @@
 
   <!-- How it works + FAQ: the plain-language answers search engines and AI assistants quote -->
   <section class="relative z-10 max-w-4xl w-full mx-auto px-6 pb-12">
-    <h2 class="web-only text-xl font-bold mb-4">How Snow Way works</h2>
+    <h2 class="web-only text-xl font-bold mb-4">How SnowWay works</h2>
     <ol class="web-only grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10">
       <li class="bg-slate-800/40 border border-slate-700 rounded-lg p-4"><p class="font-semibold mb-1">1. Forecast every resort</p><p class="text-slate-300 text-sm">We pull a 16-day snowfall forecast for each resort at mid-mountain and the summit from Open-Meteo, every 6 hours.</p></li>
       <li class="bg-slate-800/40 border border-slate-700 rounded-lg p-4"><p class="font-semibold mb-1">2. Rank by 7-day snow</p><p class="text-slate-300 text-sm">Resorts are ranked by total snow expected over the next 7 days, the range where forecasts are most useful.</p></li>

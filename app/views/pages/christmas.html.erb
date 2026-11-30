@@ -8,7 +8,7 @@
 <% faqs << { question: "Can you use an Epic Local Pass or Ikon Base Pass over Christmas?", answer: "Not everywhere. The Epic Local Pass is restricted December 26 to 31 at nine resorts, including Vail, Beaver Creek, Park City, Heavenly and Northstar, but not at Breckenridge, Keystone or Crested Butte (epicpass.com). The Ikon Base Pass is blacked out December 26 to 30 at select destinations; Arapahoe Basin is one that has no blackouts. The full Epic Pass and full Ikon Pass have no blackout dates." } %>
 <% faqs << { question: "When should you book a Christmas ski trip?", answer: "As early as you can. Christmas to New Year's is the busiest week of the ski season, and lodging near the lifts sells out first. Book lessons and rentals ahead too." } %>
 <% faqs << { question: "How do you avoid crowds skiing over Christmas?", answer: "Get on the first chair, ski through lunch, pick a weekday over a weekend, and choose a less famous resort nearby. Days right after New Year's are usually quieter." } %>
-<% content_for(:title, fit_title("Best Ski Resorts for Christmas #{year}: Where the Snow Is | Snow Way", "Best Ski Resorts for Christmas #{year} | Snow Way")) %>
+<% content_for(:title, fit_title("Best Ski Resorts for Christmas #{year}: Where the Snow Is | SnowWay", "Best Ski Resorts for Christmas #{year} | SnowWay")) %>
 <% content_for(:description, "The best ski resorts for Christmas #{year} by region, ranked by how often December brings new snow (10 seasons of station data), plus blackout dates and Christmas-week lodging.") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -24,7 +24,7 @@
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Best ski resorts for Christmas <%= year %></h1>
     <%= render "shared/byline", date: Date.current %>
     <section class="tldr mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
-      <p class="text-slate-200 leading-relaxed"><strong>Snow Way's short answer:</strong> <%= faqs.first[:answer] %></p>
+      <p class="text-slate-200 leading-relaxed"><strong>SnowWay's short answer:</strong> <%= faqs.first[:answer] %></p>
     </section>
 
     <%= render "shared/christmas_week" %>

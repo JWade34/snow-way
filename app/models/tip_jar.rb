@@ -1,4 +1,4 @@
-# Optional tips to support Snow Way, paid through Stripe Payment Links (no account, no card data on our side).
+# Optional tips to support SnowWay, paid through Stripe Payment Links (no account, no card data on our side).
 # Each option shows only when its Railway variable holds the Payment Link URL.
 # The iPhone app shows them only on the US App Store, where Apple allows links to outside payments (3.1.1(a)).
 module TipJar

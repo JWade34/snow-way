@@ -34,7 +34,7 @@ class OgCard < OgImage
                  "beginner_resorts" => "Best ski resorts for beginners", "hot_springs" => "Hot springs in Colorado" }
       captions = { "winter_vacations" => "snowy trips, what to do and where to stay", "ski_towns" => "real mountain towns, ranked",
                    "beginner_resorts" => "learning areas and beginner terrain compared", "hot_springs" => "where to soak, near ski resorts" }
-      new(kicker: "SNOW WAY GUIDE", title: titles[key], big: items.size.to_s, caption: captions[key])
+      new(kicker: "SNOWWAY GUIDE", title: titles[key], big: items.size.to_s, caption: captions[key])
     end
   end
 

@@ -1,6 +1,6 @@
 // Makes snowway.app installable as an app. Registers the service worker, keeps the browser's install prompt
 // for the "Get the app" buttons, and tells PostHog when the site is opened as an installed app.
-// Inside the Snow Way iPhone app (Capacitor shell), the site counts as installed too.
+// Inside the SnowWay iPhone app (Capacitor shell), the site counts as installed too.
 const nativeApp = () => !!window.Capacitor?.isNativePlatform?.()
 const standalone = () => nativeApp() || window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true
 const capture = (event, props = {}) => window.posthog?.capture?.(event, { page: window.location.pathname, ...props })

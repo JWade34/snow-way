@@ -75,7 +75,7 @@
   </div>
   <div>
     <h2 class="text-lg font-bold mb-1">Content gaps</h2>
-    <p class="text-slate-400 text-xs mb-2">Searches where Snow Way shows up below page 1. Each one is a page to improve or create.</p>
+    <p class="text-slate-400 text-xs mb-2">Searches where SnowWay shows up below page 1. Each one is a page to improve or create.</p>
     <ul class="text-sm divide-y divide-slate-800 border border-slate-800 rounded-xl">
       <% @report.query_gaps.each do |g| %><li class="flex justify-between gap-3 px-3 py-2"><span class="truncate"><%= g[:query] %></span><span class="text-slate-400 shrink-0">#<%= g[:position] %> · <%= g[:impressions] %></span></li><% end %>
       <% if @report.query_gaps.empty? %><li class="px-3 py-4 text-slate-400">Nothing yet.</li><% end %>

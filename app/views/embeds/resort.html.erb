@@ -1,4 +1,4 @@
-<% content_for(:title, "#{@resort.name} snow forecast | Snow Way") %>
+<% content_for(:title, "#{@resort.name} snow forecast | SnowWay") %>
 <% content_for(:canonical, "https://snowway.app/resorts/#{@resort.slug}") %>
 <% days = @summary.forecasts %>
 <% max = [ days.map { |d| d.snowfall_inches.to_f }.max.to_f, 1.0 ].max %>
@@ -19,5 +19,5 @@
   </div>
   <div class="flex gap-1 mb-3"><% days.each do |d| %><span class="flex-1 text-center text-[10px] text-slate-400"><%= d.forecast_date.strftime("%a") %></span><% end %></div>
   <p class="text-xs text-slate-300 mb-2">Last 48 hours: <%= inches(@summary.recent) %></p>
-  <p class="text-xs text-slate-400">Snow forecast by <a href="https://snowway.app/resorts/<%= @resort.slug %>" target="_blank" rel="noopener" class="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">Snow Way</a>, updated every 6 hours</p>
+  <p class="text-xs text-slate-400">Snow forecast by <a href="https://snowway.app/resorts/<%= @resort.slug %>" target="_blank" rel="noopener" class="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">SnowWay</a>, updated every 6 hours</p>
 </div>

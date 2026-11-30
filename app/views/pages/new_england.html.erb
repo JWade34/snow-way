@@ -15,7 +15,7 @@
         faq_schema(meta[:faqs])
       ].compact }) %>
 <% end %>
-<% content_for(:title, "New England Ski Forecast This Week: VT, NH & ME Snow | Snow Way") %>
+<% content_for(:title, "New England Ski Forecast This Week: VT, NH & ME Snow | SnowWay") %>
 <% content_for(:description, meta[:description]) %>
 
 <div class="min-h-screen">
@@ -48,7 +48,7 @@
               </li>
             <% end %>
           </ul>
-          <%= affiliate_disclosure("Room links search #{wk_label}; change dates on the next page. Bookings may earn Snow Way a commission.", css: "mt-2") %>
+          <%= affiliate_disclosure("Room links search #{wk_label}; change dates on the next page. Bookings may earn SnowWay a commission.", css: "mt-2") %>
         </section>
       <% end %>
 
@@ -106,12 +106,12 @@
             <li><%= link_to label, Affiliate.gear_url(query), rel: "sponsored nofollow noopener", target: "_blank", class: "inline-block bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-cyan-500 rounded-lg px-3 py-2 text-sm transition" %></li>
           <% end %>
         </ul>
-        <%= affiliate_disclosure("Shopping links may earn Snow Way a commission.", css: "mt-1") %>
+        <%= affiliate_disclosure("Shopping links may earn SnowWay a commission.", css: "mt-1") %>
       </section>
 
       <section id="how" class="mb-10 text-sm text-slate-300 leading-relaxed" aria-labelledby="how-heading">
         <h2 id="how-heading" class="text-xl font-bold mb-3 text-white">How this forecast works</h2>
-        <p class="mb-2">Every 6 hours Snow Way pulls the weather-model forecast from Open-Meteo for two points at each resort: mid-mountain, where most skiing happens, and the summit. The ranking uses mid-mountain snow over the next 7 days. Past snow (24 hours, 48 hours, 7 days) comes from the same models, so treat it as an estimate, not a resort snow report.</p>
+        <p class="mb-2">Every 6 hours SnowWay pulls the weather-model forecast from Open-Meteo for two points at each resort: mid-mountain, where most skiing happens, and the summit. The ranking uses mid-mountain snow over the next 7 days. Past snow (24 hours, 48 hours, 7 days) comes from the same models, so treat it as an estimate, not a resort snow report.</p>
         <p>Snow days a season is different: it is measured, not modeled. It counts days with 1 inch or more of new snow at a NOAA co-op or CoCoRaHS weather station near the resort, November to April, over 10 winters (2015-16 to 2024-25). <%= link_to "Read the method", powder_study_path, class: "text-cyan-300 underline underline-offset-2" %>.</p>
       </section>
 

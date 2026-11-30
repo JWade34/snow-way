@@ -1,5 +1,5 @@
-<% content_for(:title, "Privacy Policy | Snow Way") %>
-<% content_for(:description, "What Snow Way collects and why: your email if you sign up, anonymous usage analytics, and affiliate link clicks. No accounts, no selling your data.") %>
+<% content_for(:title, "Privacy Policy | SnowWay") %>
+<% content_for(:description, "What SnowWay collects and why: your email if you sign up, anonymous usage analytics, and affiliate link clicks. No accounts, no selling your data.") %>
 <% content_for(:head) do %><%= json_ld({ "@context" => "https://schema.org", "@graph" => [ breadcrumb_schema([ [ "Privacy Policy", nil ] ]) ] }) %><% end %>
 <div class="min-h-screen">
   <%= render "shared/header" %>
@@ -7,12 +7,12 @@
     <%= render "shared/breadcrumbs", crumbs: [ [ "Privacy Policy", nil ] ] %>
     <article class="guide">
       <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Privacy policy</h1>
-      <p class="text-slate-400 text-sm">Last updated <time datetime="2026-11-27">November 27, 2026</time>. This policy covers snowway.app and the Snow Way app you can install from it.</p>
+      <p class="text-slate-400 text-sm">Last updated <time datetime="2026-11-27">November 27, 2026</time>. This policy covers snowway.app and the SnowWay app you can install from it.</p>
 
-      <div class="tldr"><p><strong>Short version:</strong> you don't need an account to use Snow Way. If you sign up for emails, we keep your email address to send them. We use analytics to see which pages people use. We never sell your personal information.</p></div>
+      <div class="tldr"><p><strong>Short version:</strong> you don't need an account to use SnowWay. If you sign up for emails, we keep your email address to send them. We use analytics to see which pages people use. We never sell your personal information.</p></div>
 
       <h2>Who we are</h2>
-      <p>Snow Way is run by Justin McKelvey through Fast City LLC. Questions about this policy or your data go through <a href="https://justinmckelvey.com" rel="noopener">justinmckelvey.com</a>.</p>
+      <p>SnowWay is run by Justin McKelvey through Fast City LLC. Questions about this policy or your data go through <a href="https://justinmckelvey.com" rel="noopener">justinmckelvey.com</a>.</p>
 
       <h2>What we collect</h2>
       <h3>If you sign up for emails</h3>
@@ -51,13 +51,13 @@
       <p>Your browser keeps a few small settings on your device, like your packing checklist progress and which promos you've closed. If you install the app, it saves a small offline page so you see a message instead of an error when you have no signal.</p>
 
       <h2>Affiliate partners</h2>
-      <p>Some links go to stores and booking sites, such as Amazon and hotel and vacation rental sites through Stay22. When you click one, that site may set its own cookies so it can credit Snow Way for a purchase. Their privacy policies apply on their sites. The current list is on our <%= link_to "affiliate disclosure", affiliate_disclosure_path %>.</p>
+      <p>Some links go to stores and booking sites, such as Amazon and hotel and vacation rental sites through Stay22. When you click one, that site may set its own cookies so it can credit SnowWay for a purchase. Their privacy policies apply on their sites. The current list is on our <%= link_to "affiliate disclosure", affiliate_disclosure_path %>.</p>
 
       <h2>What we don't do</h2>
       <ul>
         <li>We don't sell or rent your personal information.</li>
         <li>We don't require an account or collect payment details.</li>
-        <li>Snow Way isn't directed at children under 13, and we don't knowingly collect their information.</li>
+        <li>SnowWay isn't directed at children under 13, and we don't knowingly collect their information.</li>
       </ul>
 
       <h2>Your choices</h2>

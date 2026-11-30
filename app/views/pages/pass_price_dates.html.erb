@@ -22,7 +22,7 @@
      { question: "Is the Epic Pass cheaper for young adults?",
        answer: "Yes. For #{season}, Vail Resorts added a 20% discount for ages 13 to 30: #{money.(epic.launch.young_adult)} at launch and #{money.(el.young_adult)} at the final price, against #{money.(epic.launch.adult)} and #{money.(el.adult)} for adults." }
    ] %>
-<% content_for(:title, fit_title("When Do Epic and Ikon Pass Prices Go Up? #{season} Dates | Snow Way", "When Do Ski Pass Prices Go Up? #{season} | Snow Way")) %>
+<% content_for(:title, fit_title("When Do Epic and Ikon Pass Prices Go Up? #{season} Dates | SnowWay", "When Do Ski Pass Prices Go Up? #{season} | SnowWay")) %>
 <% content_for(:description, "Epic and Ikon Pass price increase dates for #{season}, with the price at each step: Epic #{money.(epic.launch.adult)} to #{money.(el.adult)}, Ikon #{money.(ikon.launch.adult)} to #{money.(il.adult)}. When to buy for #{next_season}.".truncate(160, separator: " ")) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [

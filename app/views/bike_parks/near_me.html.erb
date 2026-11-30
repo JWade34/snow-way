@@ -1,9 +1,9 @@
 <% faqs = [
-  { question: "How do I find a bike park near me?", answer: "Tap \"Use my location\" on this page. It sorts the #{@parks.size} lift-served bike parks Snow Way lists in the US and Canada by straight-line distance, with trail counts and day ticket prices. Your location stays in your browser." },
+  { question: "How do I find a bike park near me?", answer: "Tap \"Use my location\" on this page. It sorts the #{@parks.size} lift-served bike parks SnowWay lists in the US and Canada by straight-line distance, with trail counts and day ticket prices. Your location stays in your browser." },
   { question: "What is a lift-served bike park?", answer: "A ski resort or dedicated hill that runs chairlifts or gondolas for mountain bikes in summer, with downhill trails rated green to double black. You ride down and take the lift back up, so there's no climbing." },
   { question: "Do I need my own bike for a bike park?", answer: "No. Most parks rent downhill bikes with a full-face helmet and pads. Bring your own only if it's a trail, enduro or downhill bike in good shape, with strong brakes." }
 ] %>
-<% content_for(:title, "Bike Parks Near Me: Closest Lift-Served Mountain Bike Parks | Snow Way") %>
+<% content_for(:title, "Bike Parks Near Me: Closest Lift-Served Mountain Bike Parks | SnowWay") %>
 <% content_for(:description, "Find the lift-served mountain bike parks closest to you, with trails and day ticket prices. #{@parks.size} parks in the US and Canada. Your location stays in your browser.") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -17,7 +17,7 @@
     <%= render "shared/breadcrumbs", crumbs: [ [ "Bike Parks", bike_parks_path ], [ "Near Me", nil ] ] %>
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Bike parks near me</h1>
     <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5" data-bike-nearby-target="prompt">
-      <p class="text-slate-200 leading-relaxed">See the closest of the <%= @parks.size %> lift-served mountain bike parks in the US and Canada, with trail counts and day ticket prices. Your location is only used in your browser and never sent to Snow Way.</p>
+      <p class="text-slate-200 leading-relaxed">See the closest of the <%= @parks.size %> lift-served mountain bike parks in the US and Canada, with trail counts and day ticket prices. Your location is only used in your browser and never sent to SnowWay.</p>
       <button type="button" data-action="bike-nearby#locate" class="mt-4 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-5 py-3 transition">📍 Use my location</button>
     </section>
     <p class="text-slate-300 text-sm mb-3" aria-live="polite" data-bike-nearby-target="status"></p>

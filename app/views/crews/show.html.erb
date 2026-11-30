@@ -4,7 +4,7 @@
 <% invite = @crew.invite_text(url, lead) %>
 <% invited = @crew.members.where.not(invited_by_id: nil).group(:invited_by_id).count %>
 <% brought = @me ? invited[@me.id].to_i : 0 %>
-<% content_for(:title, "Join the #{@crew.name} crew on Snow Way") %>
+<% content_for(:title, "Join the #{@crew.name} crew on SnowWay") %>
 <% content_for(:description, lead ? "Where can we all ski this week? #{lead[0].name} leads with #{lead[1]}\" in the next 7 days. Add your pass." : "Add your pass and see where the powder is for everyone in the crew.") %>
 <% content_for(:og_image, "https://snowway.app/og/resorts/#{lead[0].slug}.png?v=#{Date.current.strftime("%Y%m%d")}") if lead %>
 <% content_for(:head) do %><meta name="robots" content="noindex, nofollow"><% end %>

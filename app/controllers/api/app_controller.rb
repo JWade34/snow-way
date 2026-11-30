@@ -1,4 +1,4 @@
-# Small read-only JSON feed for the Snow Way iPhone app's native features (Siri, Shortcuts, Spotlight).
+# Small read-only JSON feed for the SnowWay iPhone app's native features (Siri, Shortcuts, Spotlight).
 # Public forecast data only, the same numbers every resort page shows. Cached for 15 minutes.
 module Api
   class AppController < ApplicationController

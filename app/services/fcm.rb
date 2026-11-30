@@ -1,6 +1,6 @@
 require "googleauth"
 
-# Sends powder alerts to the Snow Way Android app through Firebase Cloud Messaging (HTTP v1 API).
+# Sends powder alerts to the SnowWay Android app through Firebase Cloud Messaging (HTTP v1 API).
 # Off until Railway has FCM_SERVICE_ACCOUNT_JSON: the Firebase service account key file's text
 # (Firebase console > Project settings > Service accounts > Generate new private key).
 # The Android app (MainActivity) sets up the notification channels these pushes use.

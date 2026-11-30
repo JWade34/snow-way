@@ -1,4 +1,4 @@
-# Ski resorts tracked by Snow Way (North America first, then international).
+# Ski resorts tracked by SnowWay (North America first, then international).
 # Coordinates are checked against Open-Meteo terrain elevation (must fall within base..summit).
 # Sync to the database with: bin/rails resorts:sync
 - name: Alyeska

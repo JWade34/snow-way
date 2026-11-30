@@ -21,7 +21,7 @@
 <% end %>
 <% faqs << { question: "Is #{@resort.name} getting snow right now?", answer: @summary.answer } %>
 
-<% content_for(:title, fit_title("Best Time to Ski #{@resort.name}: Snowiest Months | Snow Way", "Best Time to Ski #{@resort.name} | Snow Way")) %>
+<% content_for(:title, fit_title("Best Time to Ski #{@resort.name}: Snowiest Months | SnowWay", "Best Time to Ski #{@resort.name} | SnowWay")) %>
 <% content_for(:description, (faqs.first[:answer]).truncate(158)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -89,7 +89,7 @@
       <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-10">
         <li><strong class="text-white">Deepest snow:</strong> <%= top3.map { |m, _| month_name.(m) }.to_sentence %> get the most snowfall, which usually means the best coverage and the most powder days.</li>
         <li><strong class="text-white">Main season:</strong> months that bring at least 5% of the season's snow are <%= season.map { |m| Date::ABBR_MONTHNAMES[m] }.join(", ") %>. Actual opening and closing dates are set by the resort.</li>
-        <li><strong class="text-white">Book on the forecast:</strong> history tells you which months are reliable; the <%= link_to "7-day forecast", resort_path(@resort), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> tells you which week. Snow Way ranks every resort on it daily.</li>
+        <li><strong class="text-white">Book on the forecast:</strong> history tells you which months are reliable; the <%= link_to "7-day forecast", resort_path(@resort), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> tells you which week. SnowWay ranks every resort on it daily.</li>
       </ul>
     <% end %>
 

@@ -39,7 +39,7 @@ class Crew < ApplicationRecord
   # Invite text for the group chat. Names the crew's snowiest resort when snow is coming.
   def invite_text(url, lead = nil)
     pitch = lead && lead[1].to_i.positive? ? " Right now #{lead[0].name} leads with #{lead[1]}\" in the next 7 days." : ""
-    "Join our #{name} ski crew on Snow Way.#{pitch} Add your pass and we'll see where we can all ski: #{url}"
+    "Join our #{name} ski crew on SnowWay.#{pitch} Add your pass and we'll see where we can all ski: #{url}"
   end
 
   # {"in" => [members], "maybe" => [...], "out" => [...]} for the crew's top resort this week.

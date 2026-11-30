@@ -2,7 +2,7 @@
 <html lang="en"<%= raw(%( class="native-app")) if native_app? %>>
   <head>
     <% seo = SeoOverride.for_path(request.path) %>
-    <% page_title = seo&.title.presence || content_for(:title) || "Snow Way - Chase the Powder" %>
+    <% page_title = seo&.title.presence || content_for(:title) || "SnowWay - Chase the Powder" %>
     <%# content_for returns HTML-escaped text; unescape once so ERB escapes it exactly once (was showing "it&amp;#39;s" in Google). %>
     <% meta_description = CGI.unescapeHTML((seo&.description.presence || content_for(:description).presence || "Find the ski resort getting the most snow in the next 7 days. Chase the powder with one tap.").to_s).squish.truncate(158, separator: " ") %>
     <title><%= page_title %></title>
@@ -18,7 +18,7 @@
     <%= csrf_meta_tags %>
     <% if PushSubscription.web_enabled? %><meta name="vapid-public-key" content="<%= PushSubscription.vapid_public_key %>"><% end %>
     <% if native_push? %><meta name="native-push" content="<%= android_app? ? "android" : "ios" %>"><% end %>
-    <%# Safari's Smart App Banner ("Snow Way: Open / Get") once the iPhone app is in the App Store. Not inside the app itself. %>
+    <%# Safari's Smart App Banner ("SnowWay: Open / Get") once the iPhone app is in the App Store. Not inside the app itself. %>
     <% if AppLinks.app_store_id && !native_app? %><meta name="apple-itunes-app" content="app-id=<%= AppLinks.app_store_id %>"><% end %>
     <%= csp_meta_tag %>
 
@@ -45,12 +45,12 @@
 
     <!-- JSON-LD: site entity graph (same @ids everywhere, so every page links to one brand and one author) -->
     <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
-          { "@type" => "WebSite", "@id" => "https://snowway.app/#website", "name" => "Snow Way", "url" => "https://snowway.app",
-            "alternateName" => [ "SnowWay", "snowway.app", "Snow Way ski snow forecasts" ],
+          { "@type" => "WebSite", "@id" => "https://snowway.app/#website", "name" => "SnowWay", "url" => "https://snowway.app",
+            "alternateName" => [ "Snow Way", "snowway.app", "SnowWay ski snow forecasts", "Snow Way ski snow forecasts" ],
             "description" => "Find the ski resort getting the most snow in the next 7 days. Chase the powder with one tap.",
             "publisher" => { "@id" => "https://snowway.app/#organization" }, "inLanguage" => "en-US",
             "potentialAction" => { "@type" => "SearchAction", "target" => "https://snowway.app/resorts?sort=name&q={search_term_string}", "query-input" => "required name=search_term_string" } },
-          { "@type" => "Organization", "@id" => "https://snowway.app/#organization", "name" => "Snow Way", "url" => "https://snowway.app",
+          { "@type" => "Organization", "@id" => "https://snowway.app/#organization", "name" => "SnowWay", "alternateName" => [ "Snow Way", "snowway.app" ], "url" => "https://snowway.app",
             "logo" => { "@type" => "ImageObject", "url" => "https://snowway.app/icon.png" },
             "sameAs" => [ "https://www.wikidata.org/wiki/Q142069934", "https://www.instagram.com/snowway.app/" ],
             "founder" => { "@id" => "https://justinmckelvey.com/#person" } },
@@ -61,7 +61,7 @@
     <meta name="robots" content="<%= content_for?(:robots) ? yield(:robots) : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" %>" />
     <link rel="alternate" type="text/plain" href="https://snowway.app/llms.txt" title="LLM-friendly site index" />
     <link rel="alternate" type="text/plain" href="https://snowway.app/llms-full.txt" title="LLM-friendly full data" />
-    <link rel="alternate" type="application/atom+xml" href="https://snowway.app/feed.xml" title="Snow Way powder reports and guides" />
+    <link rel="alternate" type="application/atom+xml" href="https://snowway.app/feed.xml" title="SnowWay powder reports and guides" />
 
     <%= yield :head %>
 
@@ -69,7 +69,7 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
-    <meta name="apple-mobile-web-app-title" content="Snow Way">
+    <meta name="apple-mobile-web-app-title" content="SnowWay">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
 
     <link rel="preload" href="<%= asset_path("plus-jakarta-sans-latin.woff2") %>" as="font" type="font/woff2" crossorigin>
@@ -88,7 +88,7 @@
         // Stay22 Let Me Allez (Lift/Spark/Nova) turns booking links into affiliate links. It costs ~2s of CPU,
         // so it loads on the visitor's first interaction (booking buttons are below the fold), never on page load.
         // Let Me Allez also hijacks taps on links (even our own menu links) and redirects them through its
-        // affiliate proxy. Catch taps on Snow Way links first, at the window in the capture phase, so its
+        // affiliate proxy. Catch taps on SnowWay links first, at the window in the capture phase, so its
         // handlers never see them. The browser (or Turbo) then navigates normally. Outbound links are untouched.
         ;['click', 'auxclick', 'mousedown', 'pointerdown', 'touchstart', 'touchend', 'pointerup', 'mouseup'].forEach(function (evt) {
           window.addEventListener(evt, function (e) {
@@ -104,7 +104,7 @@
           stay22Loaded = true
           // Let Me Allez's auto-linking rewrites place names, including our own internal links ("Winter Park
           // snow forecast"), into hotel links. Keep internal navigation internal: undo any rewrite of a link
-          // that pointed at Snow Way. Outbound booking links (Kayak, Booking.com) still convert.
+          // that pointed at SnowWay. Outbound booking links (Kayak, Booking.com) still convert.
           new MutationObserver(function (mutations) {
             mutations.forEach(function (m) {
               // Auto-inserted links around plain place names ("Spark") go back to plain text.

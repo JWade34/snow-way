@@ -9,7 +9,7 @@
 <% faqs << { question: "Can you use an Epic Day Pass over Christmas?", answer: "Only if you buy the version that includes peak dates. The standard Day Pass can't be used November 27 to 28, December 26 to 31, January 16 or February 13 to 14, at any resort." } %>
 <% faqs << { question: "Is the Epic Day Pass worth it?", answer: "Usually, if you know you'll ski at Vail Resorts mountains. Reported 2026-27 peak window prices run #{epic_rows.first(3).map { |r, d| "#{number_to_currency(d["window_high"], precision: 0)} at #{r.name}" }.to_sentence}, against $50 to $106 a day for the Day Pass. If you'll ski more than about a week, compare the full Epic Pass ($1,245 for adults, no blackout dates)." } if epic_rows.any? %>
 <% faqs << { question: "Epic Day Pass vs Epic Pass: which should I buy?", answer: "The Day Pass is for 1 to 7 days. The full Epic Pass ($1,245 adult, $995 for ages 13 to 30) is unlimited with no blackout dates. At the top of the Day Pass range, 7 days cost about $742, so the full pass makes sense once you'll ski well past a week, or you need Christmas week without paying for peak dates." } %>
-<% content_for(:title, "Epic Day Pass 2026-27: Price, Blackouts & Dec 6 Deadline | Snow Way") %>
+<% content_for(:title, "Epic Day Pass 2026-27: Price, Blackouts & Dec 6 Deadline | SnowWay") %>
 <% content_for(:description, "The 2026-27 Epic Day Pass costs $50 to $106 a day for 1 to 7 days and goes off sale December 6. Blackout dates, peak-date option, and what window tickets cost instead.") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -25,7 +25,7 @@
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Epic Day Pass 2026-27</h1>
     <%= render "shared/byline", date: checked %>
     <section class="tldr mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
-      <p class="text-slate-200 leading-relaxed"><strong>Snow Way's short answer:</strong> the Epic Day Pass is the ski pass for 1 to 7 days at Vail Resorts mountains, from $50 to $106 a day. You pick the days and resorts later. <% if Date.current <= off_sale %><strong>It goes off sale December 6, 2026</strong>, and <% end %>the standard version can't be used on peak dates like December 26 to 31, so buy the peak version if you're going over Christmas.</p>
+      <p class="text-slate-200 leading-relaxed"><strong>SnowWay's short answer:</strong> the Epic Day Pass is the ski pass for 1 to 7 days at Vail Resorts mountains, from $50 to $106 a day. You pick the days and resorts later. <% if Date.current <= off_sale %><strong>It goes off sale December 6, 2026</strong>, and <% end %>the standard version can't be used on peak dates like December 26 to 31, so buy the peak version if you're going over Christmas.</p>
       <p class="text-slate-400 text-xs mt-3">Price range and deadline from <%= link_to "Vail Resorts, November 16, 2026", vr, rel: "nofollow noopener", target: "_blank", class: "underline" %>; peak dates from <%= link_to "epicpass.com", peak, rel: "nofollow noopener", target: "_blank", class: "underline" %>. Checked <%= checked.strftime("%B %-d, %Y") %>.</p>
     </section>
 

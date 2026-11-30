@@ -3,7 +3,7 @@ class ApplicationController < ActionController::Base
   after_action :track_ai_referral
   helper_method :native_app?, :android_app?, :native_push?
 
-  # The Snow Way phone apps (iPhone and Android) add "SnowWayApp" to their user agent (mobile/capacitor.config.json).
+  # The SnowWay phone apps (iPhone and Android) add "SnowWayApp" to their user agent (mobile/capacitor.config.json).
   # Pages are never publicly cached (Cache-Control: private), so app-only markup can't leak to the website.
   def native_app?
     request.user_agent.to_s.include?("SnowWayApp")

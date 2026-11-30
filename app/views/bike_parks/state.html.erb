@@ -2,7 +2,7 @@
 <% st = @state %>
 <% priced = parks.select(&:day_price).sort_by(&:day_price) %>
 <% greens = parks.select { |p| p.level_counts["green"].to_i.positive? }.sort_by { |p| -p.level_counts["green"] } %>
-<% answer = "#{st} has #{parks.size} lift-served bike parks on Snow Way: #{parks.map(&:short_name).to_sentence}." %>
+<% answer = "#{st} has #{parks.size} lift-served bike parks on SnowWay: #{parks.map(&:short_name).to_sentence}." %>
 <% answer += " #{parks.first.name} lists the most trails (#{parks.first.trail_count})." if parks.first.trail_count %>
 <% answer += " Adult day tickets ran #{priced.first.day_price_text} to #{priced.last.day_price_text} last season." if priced.size > 1 %>
 <% faqs = [] %>
@@ -10,7 +10,7 @@
 <% faqs << { question: "What is the cheapest bike park in #{st}?", answer: "Of the parks with a published #{priced.first.season_year} price, #{priced.first.name} had the lowest adult day ticket at #{priced.first.day_price_text}." } if priced.size > 1 %>
 <% faqs << { question: "Which #{st} bike park is best for beginners?", answer: "#{greens.first(3).map { |p| "#{p.name} (#{p.level_counts["green"]} green trails)" }.to_sentence} have the most beginner terrain." } if greens.any? %>
 <% faqs << { question: "When do #{st} bike parks open?", answer: parks.select { |p| p.opens }.sort_by(&:opens).map { |p| "#{p.short_name}: #{p.opens.strftime("%B %-d")}" }.join(". ") + " (#{parks.filter_map(&:season_year).max} dates)." } if parks.any?(&:opens) %>
-<% content_for(:title, fit_title("Best Bike Parks in #{st} (#{parks.size}): Biggest, Beginner, Prices | Snow Way", "Bike Parks in #{st} (#{parks.size}): Lift Tickets, Trails and Dates | Snow Way", "Bike Parks in #{st}: Tickets and Trails | Snow Way")) %>
+<% content_for(:title, fit_title("Best Bike Parks in #{st} (#{parks.size}): Biggest, Beginner, Prices | SnowWay", "Bike Parks in #{st} (#{parks.size}): Lift Tickets, Trails and Dates | SnowWay", "Bike Parks in #{st}: Tickets and Trails | SnowWay")) %>
 <% content_for(:description, answer.truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [

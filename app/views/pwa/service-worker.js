@@ -1,4 +1,4 @@
-// Snow Way service worker. Forecasts change all day, so pages always come from the network.
+// SnowWay service worker. Forecasts change all day, so pages always come from the network.
 // The only thing cached is a small offline page, shown when the phone has no signal (common on a chairlift).
 const OFFLINE_CACHE = "snowway-offline-v1"
 const OFFLINE_URL = "/offline.html"
@@ -24,7 +24,7 @@ self.addEventListener("fetch", (event) => {
 self.addEventListener("push", (event) => {
   let data = {}
   try { data = event.data ? event.data.json() : {} } catch (_) { data = { body: event.data && event.data.text() } }
-  event.waitUntil(self.registration.showNotification(data.title || "Snow Way powder alert", {
+  event.waitUntil(self.registration.showNotification(data.title || "SnowWay powder alert", {
     body: data.body || "",
     icon: "/icons/icon-192.png",
     badge: "/icons/icon-192.png",
@@ -34,7 +34,7 @@ self.addEventListener("push", (event) => {
   }))
 })
 
-// Tapping a notification opens its page, reusing an open Snow Way window when there is one.
+// Tapping a notification opens its page, reusing an open SnowWay window when there is one.
 self.addEventListener("notificationclick", (event) => {
   event.notification.close()
   const url = new URL((event.notification.data && event.notification.data.url) || "/", self.location.origin).href

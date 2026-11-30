@@ -2,7 +2,7 @@ import AppIntents
 import CoreLocation
 import SwiftUI
 
-// Siri and Shortcuts. These work with no setup: "Hey Siri, where's the powder in Snow Way?"
+// Siri and Shortcuts. These work with no setup: "Hey Siri, where's the powder in SnowWay?"
 // They also show up in the Shortcuts app, Spotlight and the Action button.
 
 @available(iOS 16.0, *)
@@ -102,7 +102,7 @@ struct ResortSnowIntent: AppIntent {
 
 @available(iOS 16.0, *)
 struct OpenResortIntent: AppIntent {
-    static var title: LocalizedStringResource = "Open a resort in Snow Way"
+    static var title: LocalizedStringResource = "Open a resort in SnowWay"
     static var openAppWhenRun = true
 
     @Parameter(title: "Resort")

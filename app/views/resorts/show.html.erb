@@ -1,4 +1,4 @@
-<% content_for(:title, fit_title("#{@resort.name} Snow Report, Weather & 14-Day Forecast | Snow Way", "#{@resort.name} Snow Report & Weather | Snow Way", "#{@resort.name} Snow Report | Snow Way")) %>
+<% content_for(:title, fit_title("#{@resort.name} Snow Report, Weather & 14-Day Forecast | SnowWay", "#{@resort.name} Snow Report & Weather | SnowWay", "#{@resort.name} Snow Report | SnowWay")) %>
 <% content_for(:description, "#{@summary.answer} Summit #{number_with_delimiter(@resort.elevation_summit)} ft, nearest airport #{@resort.nearest_airport_code}.".truncate(300)) %>
 
 <% page_url = "https://snowway.app/resorts/#{@resort.slug}" %>
@@ -30,7 +30,7 @@
       {
         "@type" => "BreadcrumbList",
         "itemListElement" => [
-          { "@type" => "ListItem", "position" => 1, "name" => "Snow Way", "item" => "https://snowway.app/" },
+          { "@type" => "ListItem", "position" => 1, "name" => "SnowWay", "item" => "https://snowway.app/" },
           { "@type" => "ListItem", "position" => 2, "name" => "Ski Resorts", "item" => "https://snowway.app/ski-resorts" },
           { "@type" => "ListItem", "position" => 3, "name" => @resort.region_name, "item" => "https://snowway.app/ski-resorts/#{@resort.region_slug}" },
           { "@type" => "ListItem", "position" => 4, "name" => "#{@resort.name} Snow Report", "item" => page_url }
@@ -326,7 +326,7 @@
           </div>
           <iframe data-interaction-src="<%= map_url %>" title="Lodging near <%= @resort.name %>" width="100%" height="420" class="relative block" style="background:transparent" loading="lazy"></iframe>
         </div>
-        <%= affiliate_disclosure("Lodging map by Stay22. Bookings may earn Snow Way a commission.", css: "mt-2") %>
+        <%= affiliate_disclosure("Lodging map by Stay22. Bookings may earn SnowWay a commission.", css: "mt-2") %>
       <% end %>
     </div>
 
@@ -383,7 +383,7 @@
         <% if LiftTickets.for(@resort) %>
           <%= link_to "Lift ticket prices →", lift_tickets_resort_path(@resort), class: "block text-xs text-cyan-300 hover:text-cyan-200 mt-1" %>
         <% end %>
-        <%= affiliate_disclosure("Bookings may earn Snow Way a commission.", css: "mt-2") %>
+        <%= affiliate_disclosure("Bookings may earn SnowWay a commission.", css: "mt-2") %>
       </div>
       <a href="#alert-form" class="block bg-gradient-to-r from-cyan-500/10 to-slate-800/40 border border-cyan-500/30 rounded-xl p-4 hover:border-cyan-400 transition">
         <p class="font-bold text-sm">🔔 <%= @resort.name %> powder alerts</p>

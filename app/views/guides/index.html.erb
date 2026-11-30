@@ -1,4 +1,4 @@
-<% content_for(:title, "Ski & Snowboard Guides: Sizing, How-To & Gear | Snow Way") %>
+<% content_for(:title, "Ski & Snowboard Guides: Sizing, How-To & Gear | SnowWay") %>
 <% content_for(:description, "Ski and snowboard guides: size calculators, first-day how-tos, gear buying guides for boots, goggles, jackets and more, and head-to-head comparisons.") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [ breadcrumb_schema([ [ "Guides", nil ] ]),
@@ -10,7 +10,7 @@
     <%= render "shared/breadcrumbs", crumbs: [ [ "Guides", nil ] ] %>
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Ski &amp; snowboard guides</h1>
     <section class="mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
-      <p class="text-slate-200 leading-relaxed">Snow Way has <%= @guides.size %> guides for skiers and snowboarders across five topics: trip planning, skiing, snowboarding, gear, and comparisons, plus free ski and snowboard size calculators and two free printable PDFs. Every guide is written by <%= link_to "Justin McKelvey", author_path, rel: "author", class: "text-cyan-300 underline underline-offset-2" %>, a former Vail and Salt Lake City local.</p>
+      <p class="text-slate-200 leading-relaxed">SnowWay has <%= @guides.size %> guides for skiers and snowboarders across five topics: trip planning, skiing, snowboarding, gear, and comparisons, plus free ski and snowboard size calculators and two free printable PDFs. Every guide is written by <%= link_to "Justin McKelvey", author_path, rel: "author", class: "text-cyan-300 underline underline-offset-2" %>, a former Vail and Salt Lake City local.</p>
     </section>
     <h2 class="text-xl font-bold mb-3">Browse by topic</h2>
     <ul class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-10">
@@ -27,7 +27,7 @@
       <li><%= link_to mtb_tire_pressure_path, class: "block bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 rounded-xl p-5 transition" do %><span class="font-bold text-lg block">Mountain bike tire pressure calculator</span><span class="text-slate-300 text-sm">Front and rear psi by weight, riding style, and tubeless or tubes.</span><% end %></li>
       <li><%= link_to mtb_size_chart_path, class: "block bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 rounded-xl p-5 transition" do %><span class="font-bold text-lg block">Mountain bike size chart</span><span class="text-slate-300 text-sm">Frame size by height, plus Trek, Giant and Santa Cruz charts.</span><% end %></li>
       <li><%= link_to ski_trip_planner_path, class: "block bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 rounded-xl p-5 transition" do %><span class="font-bold text-lg block">Free Ski Trip Planner (PDF)</span><span class="text-slate-300 text-sm">Timeline, hub cities, pass guide, budget, and packing list.</span><% end %></li>
-      <li><%= link_to powder_calendar_path, class: "block bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 rounded-xl p-5 transition" do %><span class="font-bold text-lg block">Free Powder Calendar (PDF)</span><span class="text-slate-300 text-sm">When the snow really falls at every resort Snow Way tracks.</span><% end %></li>
+      <li><%= link_to powder_calendar_path, class: "block bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 rounded-xl p-5 transition" do %><span class="font-bold text-lg block">Free Powder Calendar (PDF)</span><span class="text-slate-300 text-sm">When the snow really falls at every resort SnowWay tracks.</span><% end %></li>
     </ul>
     <%# Data studies and pass deadlines: pages that live outside /guides, linked here so readers (and crawlers) find them. %>
     <h2 class="text-xl font-bold mb-3">Snow data and pass deadlines</h2>

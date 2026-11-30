@@ -4,7 +4,7 @@
 <% faqs = w.faqs %>
 <% sure = w.every_year_deep %>
 <% years = "#{w.first_year}-#{w.last_year}" %>
-<% content_for(:title, fit_title("White Christmas Odds at Ski Resorts: #{w.last_year - w.first_year + 1} Years of Snow Data | Snow Way", "White Christmas Odds at Ski Resorts | Snow Way")) %>
+<% content_for(:title, fit_title("White Christmas Odds at Ski Resorts: #{w.last_year - w.first_year + 1} Years of Snow Data | SnowWay", "White Christmas Odds at Ski Resorts | SnowWay")) %>
 <% content_for(:description, "Which ski resorts have snow on Christmas Day? #{rows.size} western resorts measured #{years}: #{sure.size} had #{w::DEEP}+ inches every Christmas. Odds by resort and region.".truncate(160, separator: " ")) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [

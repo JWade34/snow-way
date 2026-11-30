@@ -79,7 +79,7 @@ class NewEnglandReport
     by_state.each do |state, state_rows|
       top = state_rows.first
       list << { question: "What is the #{state} ski forecast this week?",
-                answer: top && top.week > 0 ? "#{top.resort.name} has the most snow forecast in #{state} over the next 7 days: #{inches(top.week)} at mid-mountain and #{inches(top.summit_week)} at the summit. #{state_rows.count { |x| x.week > 0 }} of #{state_rows.size} #{state} resorts Snow Way tracks have snow in the forecast." : "None of the #{state_rows.size} #{state} ski resorts Snow Way tracks has new snow in its 7-day forecast as of #{today}." }
+                answer: top && top.week > 0 ? "#{top.resort.name} has the most snow forecast in #{state} over the next 7 days: #{inches(top.week)} at mid-mountain and #{inches(top.summit_week)} at the summit. #{state_rows.count { |x| x.week > 0 }} of #{state_rows.size} #{state} resorts SnowWay tracks have snow in the forecast." : "None of the #{state_rows.size} #{state} ski resorts SnowWay tracks has new snow in its 7-day forecast as of #{today}." }
     end
     past = rows.select { |x| x.past_week > 0 }.sort_by { |x| -x.past_week }
     list << { question: "How much snow has New England gotten in the last week?",
@@ -87,7 +87,7 @@ class NewEnglandReport
     list << { question: "Where should I ski in New England this weekend?",
               answer: picks.any? ? "For the weekend of #{weekend_label}, the most new snow is forecast at #{picks.map { |x| "#{x.resort.name} (#{inches(x.week)})" }.to_sentence}. Forecasts change daily, so check again the day before you drive up." : "No New England resort has new snow in the 7-day forecast yet. Resorts with snowmaking and high summits hold up best in a dry week." }
     list << { question: "Where does this New England snow forecast come from?",
-              answer: "Snow Way pulls weather-model forecasts from Open-Meteo for two points at each resort, mid-mountain and the summit, and refreshes them every 6 hours. The snow-days-per-season numbers come from 10 winters of NOAA weather-station records (2015-16 to 2024-25), not from a model." }
+              answer: "SnowWay pulls weather-model forecasts from Open-Meteo for two points at each resort, mid-mountain and the summit, and refreshes them every 6 hours. The snow-days-per-season numbers come from 10 winters of NOAA weather-station records (2015-16 to 2024-25), not from a model." }
   end
 
   private

@@ -13,6 +13,6 @@ export default class extends Controller {
     this.previewTarget.src = `/embed/resorts/${slug}`
     this.codeTarget.value =
       `<iframe src="https://snowway.app/embed/resorts/${slug}" title="${name} snow forecast" width="100%" height="250" style="border:0;border-radius:12px;max-width:420px" loading="lazy"></iframe>\n` +
-      `<p style="font-size:12px"><a href="https://snowway.app/resorts/${slug}">${name} snow forecast</a> by Snow Way</p>`
+      `<p style="font-size:12px"><a href="https://snowway.app/resorts/${slug}">${name} snow forecast</a> by SnowWay</p>`
   }
 }

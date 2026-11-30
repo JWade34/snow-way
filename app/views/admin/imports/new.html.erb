@@ -10,7 +10,7 @@ Mammoth: the longest season in California, go in April.</pre>
   <div class="mb-6 space-y-2 text-sm">
     <p class="text-emerald-300">Marked ridden: <%= @import.marked.any? ? @import.marked.to_sentence : "none" %></p>
     <% if @import.written.any? %><p class="text-cyan-200">Draft takes saved for: <%= safe_join(@import.written.map { |n| r = Resort.find_by(name: n); r ? link_to(n, edit_admin_visit_path(r.slug), class: "underline") : n }, ", ") %>. Open each to review and publish.</p><% end %>
-    <% if @import.unmatched.any? %><p class="text-amber-200">Didn't recognize: <%= @import.unmatched.uniq.to_sentence %>. Try the full resort name, or it may be a resort Snow Way doesn't track yet (send Claude the list).</p><% end %>
+    <% if @import.unmatched.any? %><p class="text-amber-200">Didn't recognize: <%= @import.unmatched.uniq.to_sentence %>. Try the full resort name, or it may be a resort SnowWay doesn't track yet (send Claude the list).</p><% end %>
   </div>
 <% end %>
 

@@ -6,7 +6,7 @@
 <% greens = all.select { |p| p.level_counts["green"].to_i.positive? }.sort_by { |p| -p.level_counts["green"] }.first(5) %>
 <% opens = all.filter_map(&:opens).map(&:yday).sort %>
 <% median_open = opens.any? && Date.new(Date.current.year, 1, 1) + opens[opens.size / 2] - 1 %>
-<% answer = "Snow Way lists #{all.count { |p| p.access == "lift" }} lift-served mountain bike parks in the US and Canada#{" (plus #{all.count { |p| p.access == "shuttle" }} shuttle-served)" if all.any? { |p| p.access == "shuttle" }}, with trail counts, adult day ticket prices and season dates from each park's own site." %>
+<% answer = "SnowWay lists #{all.count { |p| p.access == "lift" }} lift-served mountain bike parks in the US and Canada#{" (plus #{all.count { |p| p.access == "shuttle" }} shuttle-served)" if all.any? { |p| p.access == "shuttle" }}, with trail counts, adult day ticket prices and season dates from each park's own site." %>
 <% answer += " #{most_trails.name} lists the most trails (#{most_trails.trail_count})." if most_trails %>
 <% answer += " US adult day tickets ran #{priced.first.day_price_text} (#{priced.first.short_name}) to #{priced.last.day_price_text} (#{priced.last.short_name}) last season." if priced.size > 1 %>
 <% faqs = [] %>
@@ -22,7 +22,7 @@
 <% faqs << { question: "Which bike parks are best for beginners?", answer: "Parks with the most green (beginner) trails: #{greens.map { |p| "#{p.name} (#{p.level_counts["green"]})" }.to_sentence}. Most parks also sell a first-timer package with a rental bike, ticket and lesson." } if greens.size > 2 %>
 <% faqs << { question: "When do bike parks open?", answer: "Most lift-served bike parks open between late May and late June, once the snow melts, and close in September or October. The middle opening date last season was #{median_open.strftime("%B %-d")}. Southern and lower parks open first." } if median_open %>
 <% faqs << { question: "How do I find a bike park near me?", answer: "Use the bike parks near me finder: tap \"Use my location\" and it sorts all #{all.size} parks by distance. Your location stays in your browser." } %>
-<% content_for(:title, fit_title("Bike Parks in the US and Canada: All #{all.size}, Biggest, Prices, Dates | Snow Way", "Bike Parks in the US and Canada (#{all.size}): Lift Tickets, Trails, Dates | Snow Way", "#{all.size} Bike Parks: Lift Tickets, Trails and Dates | Snow Way")) %>
+<% content_for(:title, fit_title("Bike Parks in the US and Canada: All #{all.size}, Biggest, Prices, Dates | SnowWay", "Bike Parks in the US and Canada (#{all.size}): Lift Tickets, Trails, Dates | SnowWay", "#{all.size} Bike Parks: Lift Tickets, Trails and Dates | SnowWay")) %>
 <% content_for(:description, "#{answer} Find bike parks near you, by state, and for beginners.".squish.truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [

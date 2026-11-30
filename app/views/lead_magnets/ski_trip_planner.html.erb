@@ -1,10 +1,10 @@
 <% content_for(:hide_promo, "1") %>
 <% faqs = [
   { question: "How far in advance should I plan a ski trip?", answer: "Pick your month and pass about three months out, book flexible flights and lodging six to eight weeks out, reserve rentals and lessons two weeks out, and commit to a specific resort about three days before a storm, when short-range forecasts are reliable." },
-  { question: "What's the best city to fly into for a ski trip?", answer: "Fly into a hub with several resorts nearby so a storm anywhere in the region works for you. By number of resorts within 120 miles, the top hubs Snow Way tracks are #{@hubs.first(3).map { |h| "#{h.city} (#{h.nearby.count { |_, mi| mi <= 120 }})" }.to_sentence}." },
-  { question: "What's in the Snow Way Ski Trip Planner?", answer: "A free printable PDF with a countdown timeline, a table of the best hub cities by nearby resorts, a quick pass guide, a trip budget worksheet, a 7-day forecast tracker, a full packing checklist, and a notes page." }
+  { question: "What's the best city to fly into for a ski trip?", answer: "Fly into a hub with several resorts nearby so a storm anywhere in the region works for you. By number of resorts within 120 miles, the top hubs SnowWay tracks are #{@hubs.first(3).map { |h| "#{h.city} (#{h.nearby.count { |_, mi| mi <= 120 }})" }.to_sentence}." },
+  { question: "What's in the SnowWay Ski Trip Planner?", answer: "A free printable PDF with a countdown timeline, a table of the best hub cities by nearby resorts, a quick pass guide, a trip budget worksheet, a 7-day forecast tracker, a full packing checklist, and a notes page." }
 ] %>
-<% content_for(:title, "Free Printable Ski Trip Planner: Timeline, Budget, Packing | Snow Way") %>
+<% content_for(:title, "Free Printable Ski Trip Planner: Timeline, Budget, Packing | SnowWay") %>
 <% content_for(:description, "Free printable ski trip planner: a countdown timeline, best hub cities, pass guide, budget worksheet, 7-day forecast tracker, and packing checklist.") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [

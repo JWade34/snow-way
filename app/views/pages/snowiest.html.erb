@@ -5,7 +5,7 @@
 <% leader = @week.first %>
 <% faqs = [] %>
 <% if top %>
-  <% faqs << { question: "What is the snowiest ski resort in North America?", answer: "#{top[0].name} in #{top[0].state_province} reports the most snow of any resort Snow Way tracks, about #{top[1]["inches"]} inches a year on average. #{@ranked[1..2].map { |r, d| "#{r.name} (#{d["inches"]}\")" }.to_sentence} are next." } %>
+  <% faqs << { question: "What is the snowiest ski resort in North America?", answer: "#{top[0].name} in #{top[0].state_province} reports the most snow of any resort SnowWay tracks, about #{top[1]["inches"]} inches a year on average. #{@ranked[1..2].map { |r, d| "#{r.name} (#{d["inches"]}\")" }.to_sentence} are next." } %>
   <% faqs << { question: "What is the snowiest ski resort in the United States?", answer: "#{us.first[0].name}, #{us.first[0].state_province}, with a resort-reported average of about #{us.first[1]["inches"]} inches of snow a year." } if us.any? && us.first != top %>
   <% %w[Colorado Utah California Washington Vermont Wyoming Montana British\ Columbia].each do |state| %>
     <% r, d = by_state[state] %>
@@ -14,12 +14,12 @@
   <% end %>
 <% end %>
 <% faqs.insert([ faqs.size, 1 ].min, { question: "Which ski resort is getting the most snow this week?", answer: leader && @totals[leader.id].to_f > 0 ? "As of #{today}, #{leader.name} leads North America with #{inches(@totals[leader.id])} of snow forecast over the next 7 days, followed by #{@week[1..2].map { |r| "#{r.name} (#{inches(@totals[r.id])})" }.to_sentence}." : "As of #{today}, no North American resort has significant new snow in its 7-day forecast." }) %>
-<% content_for(:title, "Snowiest Ski Resorts in North America, Ranked | Snow Way") %>
+<% content_for(:title, "Snowiest Ski Resorts in North America, Ranked | SnowWay") %>
 <% content_for(:description, "The snowiest ski resorts in the US and Canada ranked by resort-reported average annual snowfall, with sources, plus where it's snowing most this week.") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "Dataset", "name" => "Snowiest ski resorts in North America by average annual snowfall", "url" => absolute_url(snowiest_resorts_path),
-          "description" => "Resort-reported average annual snowfall for North American ski resorts, each with a cited source, compiled by Snow Way.",
+          "description" => "Resort-reported average annual snowfall for North American ski resorts, each with a cited source, compiled by SnowWay.",
           "creator" => { "@id" => "https://snowway.app/#organization" }, "author" => author_schema, "license" => "https://creativecommons.org/licenses/by/4.0/",
           "dateModified" => (AverageSnowfall.checked_on || Date.current).to_s, "isAccessibleForFree" => true,
           "variableMeasured" => "Average annual snowfall (inches)" },

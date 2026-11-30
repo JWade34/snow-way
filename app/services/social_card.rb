@@ -1,6 +1,6 @@
 require "vips"
 
-# Instagram-sized graphics in the Snow Way look (dark slate, falling snow, cyan + amber).
+# Instagram-sized graphics in the SnowWay look (dark slate, falling snow, cyan + amber).
 #   SocialCard.new(:report, format: :post).to_png   # this week's snowiest resorts, live data
 #   SocialCard.new(:brand, format: :story).to_png
 # Formats: post 1080x1350 (Instagram portrait), square 1080x1080, story 1080x1920.

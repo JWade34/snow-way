@@ -8,10 +8,10 @@
   { question: "Where should I stay in #{name}?", answer: @lodging.summary },
   ({ question: "Is there ski-in/ski-out lodging at #{name}?", answer: "Yes. For lodging at or steps from the lifts, look in #{slopeside.map(&:name).to_sentence}. Expect to pay the most for these areas, especially over holidays." } if slopeside.any?),
   { question: "Where is the cheapest place to stay near #{name}?", answer: "#{cheapest.name} is usually the lowest-cost area: #{cheapest.note}" },
-  { question: "What airport do you fly into for #{name}?", answer: "The closest major airport to #{name} is #{airport}. Snow Way lists it as the nearest airport with regular flights." },
+  { question: "What airport do you fly into for #{name}?", answer: "The closest major airport to #{name} is #{airport}. SnowWay lists it as the nearest airport with regular flights." },
   { question: "When should I book lodging for #{name}?", answer: "Book Christmas to New Year's, Martin Luther King Jr. weekend, Presidents' Day weekend, and spring break months ahead, since slopeside lodging sells out first. For other weeks, refundable bookings let you hold a room and still move your trip toward the best snow forecast." }
 ].compact %>
-<% content_for(:title, fit_title("Where to Stay in #{name}: Best Areas & Hotels Near the Lifts | Snow Way", "Where to Stay in #{name}: Best Areas & Hotels | Snow Way", "Where to Stay in #{name} | Snow Way")) %>
+<% content_for(:title, fit_title("Where to Stay in #{name}: Best Areas & Hotels Near the Lifts | SnowWay", "Where to Stay in #{name}: Best Areas & Hotels | SnowWay", "Where to Stay in #{name} | SnowWay")) %>
 <% content_for(:description, "Where to stay in #{name}: #{@lodging.summary}") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -60,7 +60,7 @@
         </section>
       <% end %>
     </div>
-    <%= affiliate_disclosure("Hotel searches show prices for #{checkin.strftime("%b %-d")} to #{checkout.strftime("%b %-d")}; change dates on the next page. Bookings may earn Snow Way a commission.", css: "mb-10") %>
+    <%= affiliate_disclosure("Hotel searches show prices for #{checkin.strftime("%b %-d")} to #{checkout.strftime("%b %-d")}; change dates on the next page. Bookings may earn SnowWay a commission.", css: "mb-10") %>
 
     <h2 class="text-xl font-bold mb-3"><%= name %> lodging areas compared</h2>
     <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
@@ -84,7 +84,7 @@
         </div>
         <iframe data-interaction-src="<%= map_url %>" title="Lodging near <%= name %>" width="100%" height="420" class="relative block" style="background:transparent" loading="lazy"></iframe>
       </div>
-      <%= affiliate_disclosure("Lodging map by Stay22. Bookings may earn Snow Way a commission.", css: "mt-2 mb-10") %>
+      <%= affiliate_disclosure("Lodging map by Stay22. Bookings may earn SnowWay a commission.", css: "mt-2 mb-10") %>
     <% end %>
 
     <h2 class="text-xl font-bold mb-3">Tips for booking a <%= name %> trip</h2>

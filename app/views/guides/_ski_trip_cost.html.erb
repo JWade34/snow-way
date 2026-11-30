@@ -55,7 +55,7 @@
   <li><strong>Fees.</strong> Cleaning, resort and parking fees can add a lot to a vacation rental. Compare the total, not the nightly rate.</li>
   <li><strong>A kitchen</strong> costs a bit more but saves on every meal.</li>
 </ul>
-<p>Many resort pages on Snow Way have a where-to-stay guide, for example <% if Lodging.slugs.include?("park-city") %><%= link_to "where to stay in Park City", where_to_stay_resort_path("park-city") %><% else %><%= link_to "Park City", resort_path("park-city") %><% end %>.</p>
+<p>Many resort pages on SnowWay have a where-to-stay guide, for example <% if Lodging.slugs.include?("park-city") %><%= link_to "where to stay in Park City", where_to_stay_resort_path("park-city") %><% else %><%= link_to "Park City", resort_path("park-city") %><% end %>.</p>
 
 <h2>Travel</h2>
 <p>For a family, travel cost depends mostly on whether you drive or fly. Driving costs roughly the same for two people or six; flying multiplies by every seat and adds bags, ski bags and a rental car. Our guide to <%= link_to "driving vs flying to a ski resort", guide_path("ski-trip-drive-or-fly") %> walks through the math.</p>

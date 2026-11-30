@@ -7,7 +7,7 @@ class SubscriberMailer < ApplicationMailer
     @magnet = LeadMagnetsController::MAGNETS[magnet] && magnet
     @download_url = download_url(@magnet, subscriber) if @magnet
     unsubscribe_headers
-    mail to: subscriber.email, subject: @magnet ? "Your #{LeadMagnetsController::MAGNETS[@magnet][:label]} is here ❄️" : "You're on the Snow Way powder alert list ❄️"
+    mail to: subscriber.email, subject: @magnet ? "Your #{LeadMagnetsController::MAGNETS[@magnet][:label]} is here ❄️" : "You're on the SnowWay powder alert list ❄️"
   end
 
   # alerts: [[resort, inches_next_3_days], ...] — first entry is the headline.

@@ -8,7 +8,7 @@
 <% snowiest = stops.max_by { |s| @totals.fetch(s.resort.id, 0.0) } %>
 <% no_local = !Resort.where(state_province: pl.state).exists? %>
 <% faqs = [ { question: "What is the closest ski resort to #{pl.name}?", answer: answer } ] %>
-<% faqs << { question: "Are there ski resorts in #{pl.state}?", answer: "Snow Way tracks no ski resorts in #{pl.state}. The nearest are #{stops.map { |s| s.resort.state_province }.uniq.first(2).to_sentence} resorts, starting with #{n.resort.name}." } if no_local %>
+<% faqs << { question: "Are there ski resorts in #{pl.state}?", answer: "SnowWay tracks no ski resorts in #{pl.state}. The nearest are #{stops.map { |s| s.resort.state_province }.uniq.first(2).to_sentence} resorts, starting with #{n.resort.name}." } if no_local %>
 <% if pl.state? %>
   <% pl.cities.each do |c| %>
     <% row = (ClosestResorts.times[c] || {}).first %>
@@ -18,7 +18,7 @@
 <% end %>
 <% faqs << { question: "Which ski resort near #{pl.name} has the most snow this week?", answer: "As of #{Date.current.strftime("%B %-d")}, #{snowiest.resort.name} has the most snow in the 7-day forecast of the resorts on this page: #{inches(@totals.fetch(snowiest.resort.id, 0.0))}." } if snowiest && @totals.fetch(snowiest.resort.id, 0.0) > 0 %>
 <% faqs << { question: "Is it faster to fly?", answer: "For drives over about 8 hours, usually. #{n.resort.name}'s nearest major airport is #{n.resort.nearest_airport_code}. Flight links below search flights into it." } if n.minutes > 480 && n.resort.nearest_airport_code %>
-<% content_for(:title, fit_title("Closest Ski Resort to #{pl.name}: #{n.resort.name} (#{n.minutes / 60} Hr Drive) | Snow Way", "Closest Ski Resort to #{pl.name} (Drive Times) | Snow Way")) %>
+<% content_for(:title, fit_title("Closest Ski Resort to #{pl.name}: #{n.resort.name} (#{n.minutes / 60} Hr Drive) | SnowWay", "Closest Ski Resort to #{pl.name} (Drive Times) | SnowWay")) %>
 <% content_for(:description, "#{answer} The #{stops.size} nearest ski resorts to #{pl.name} by real driving time, with this week's snow.".truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [

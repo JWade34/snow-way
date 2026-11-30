@@ -1,6 +1,6 @@
 <% content_for(:title, "Resorts I've ridden") %>
 <h1 class="text-2xl font-extrabold mb-1">Resorts I've ridden</h1>
-<p class="text-slate-400 text-sm mb-6"><%= @visits.size %> of <%= Resort.count %> checked. Rode one Snow Way doesn't track? Mention it on the <%= link_to "paste page", admin_import_path, class: "underline" %> and it'll show as unmatched so it can be added.</p>
+<p class="text-slate-400 text-sm mb-6"><%= @visits.size %> of <%= Resort.count %> checked. Rode one SnowWay doesn't track? Mention it on the <%= link_to "paste page", admin_import_path, class: "underline" %> and it'll show as unmatched so it can be added.</p>
 
 <% if @visits.any? %>
   <h2 class="text-lg font-bold mb-3">Your takes</h2>

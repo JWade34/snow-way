@@ -149,7 +149,7 @@ class ResortSummary
     parts = []
     if total > 0
       parts << "As of #{long_date(as_of)}, #{resort.name} is forecast to get #{inches(total)} of snow at mid-mountain over the next 7 days#{summit_note}, " \
-               "ranking ##{rank} of #{ranked_count} #{resort.market_label} ski resorts Snow Way tracks."
+               "ranking ##{rank} of #{ranked_count} #{resort.market_label} ski resorts SnowWay tracks."
       parts << "The biggest day is #{day_label(biggest_day.forecast_date)} with #{inches(biggest_day.snowfall_inches)}." if biggest_day
     else
       parts << "As of #{long_date(as_of)}, #{resort.name} has no new snow in the forecast for the next 7 days."
@@ -221,7 +221,7 @@ class ResortSummary
     parts << "live mountain webcams" if links["webcams"]
     parts << "the current trail map" if links["trail_map"]
     return nil if parts.empty?
-    "#{resort.name} posts #{parts.to_sentence} on its official website; Snow Way links to both from this page, next to the snow report. Check the webcams before you drive up: they show real snow on the ground, which forecasts can't."
+    "#{resort.name} posts #{parts.to_sentence} on its official website; SnowWay links to both from this page, next to the snow report. Check the webcams before you drive up: they show real snow on the ground, which forecasts can't."
   end
 
   def snow_report_answer
@@ -237,7 +237,7 @@ class ResortSummary
       "Yes. #{resort.name} is forecast to get #{inches(total)} of snow at mid-mountain#{summit_note} from #{short_date(as_of)} through #{short_date(forecast_through)}, " \
         "with snow on #{days} of the next 7 days#{biggest_day ? " and the most on #{day_label(biggest_day.forecast_date)} (#{inches(biggest_day.snowfall_inches)})" : ""}."
     else
-      "No new snow is forecast at #{resort.name} from #{short_date(as_of)} through #{short_date(forecast_through)}. Snow Way updates this forecast every day."
+      "No new snow is forecast at #{resort.name} from #{short_date(as_of)} through #{short_date(forecast_through)}. SnowWay updates this forecast every day."
     end
   end
 
@@ -245,7 +245,7 @@ class ResortSummary
     if (day = next_snow_day)
       "The next day with 1 inch or more in the forecast is #{day_label(day.forecast_date)}, with #{inches(day.snowfall_inches)} expected."
     else
-      "No day with 1 inch or more of snow is in the forecast through #{short_date(forecast_through)}. Snow Way checks the forecast daily, so this updates as storms appear."
+      "No day with 1 inch or more of snow is in the forecast through #{short_date(forecast_through)}. SnowWay checks the forecast daily, so this updates as storms appear."
     end
   end
 

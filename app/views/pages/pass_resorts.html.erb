@@ -6,18 +6,18 @@
 <% official = { "epic" => "epicpass.com", "ikon" => "ikonpass.com", "indy" => "indyskipass.com", "mountain_collective" => "mountaincollective.com" }.fetch(@pass) %>
 <% by_region = @resorts.group_by(&:state_province).sort_by { |region, rs| -rs.size } %>
 <% faqs = [] %>
-<% faqs << { question: "Which #{@pass_name} resort is getting the most snow this week?", answer: leader && @totals.fetch(leader.id, 0.0) > 0 ? "As of #{today}, #{leader.name} leads the #{@pass_name} resorts Snow Way tracks with #{inches(@totals[leader.id])} of snow forecast over the next 7 days#{(runners = @resorts[1..2].select { |r| @totals.fetch(r.id, 0.0) > 0 }).any? ? ", followed by #{runners.map { |r| "#{r.name} (#{inches(@totals[r.id])})" }.to_sentence}" : ""}." : "As of #{today}, none of the #{@pass_name} resorts Snow Way tracks have new snow in the 7-day forecast." } %>
-<% faqs << { question: "What ski resorts are on the #{@pass_name}?", answer: "Snow Way tracks #{@resorts.size} #{@pass_name} resorts in North America for #{Date.current.month >= 7 ? Date.current.year : Date.current.year - 1}-#{((Date.current.month >= 7 ? Date.current.year : Date.current.year - 1) + 1).to_s.last(2)}: #{@resorts.map(&:name).sort.to_sentence}. The full pass also includes smaller and international resorts; see #{official} for the complete list." } %>
+<% faqs << { question: "Which #{@pass_name} resort is getting the most snow this week?", answer: leader && @totals.fetch(leader.id, 0.0) > 0 ? "As of #{today}, #{leader.name} leads the #{@pass_name} resorts SnowWay tracks with #{inches(@totals[leader.id])} of snow forecast over the next 7 days#{(runners = @resorts[1..2].select { |r| @totals.fetch(r.id, 0.0) > 0 }).any? ? ", followed by #{runners.map { |r| "#{r.name} (#{inches(@totals[r.id])})" }.to_sentence}" : ""}." : "As of #{today}, none of the #{@pass_name} resorts SnowWay tracks have new snow in the 7-day forecast." } %>
+<% faqs << { question: "What ski resorts are on the #{@pass_name}?", answer: "SnowWay tracks #{@resorts.size} #{@pass_name} resorts in North America for #{Date.current.month >= 7 ? Date.current.year : Date.current.year - 1}-#{((Date.current.month >= 7 ? Date.current.year : Date.current.year - 1) + 1).to_s.last(2)}: #{@resorts.map(&:name).sort.to_sentence}. The full pass also includes smaller and international resorts; see #{official} for the complete list." } %>
 <% faqs << { question: "How much is the #{@pass_name}?", answer: "The adult #{@pass_name} was #{price} as of #{@prices[:checked_on]&.strftime("%B %-d, %Y")}. #{@prices[:passes].dig(@pass, "price_note").to_s.include?("November 15") && Date.current <= Date.new(Date.current.year, 11, 15) ? "Prices go up after November 15. " : ""}Check #{official} for current prices." } if price %>
-<% faqs << { question: "Which states have the most #{@pass_name} resorts?", answer: "Among the resorts Snow Way tracks: #{by_region.first(4).map { |region, rs| "#{region} (#{rs.size})" }.to_sentence}." } %>
+<% faqs << { question: "Which states have the most #{@pass_name} resorts?", answer: "Among the resorts SnowWay tracks: #{by_region.first(4).map { |region, rs| "#{region} (#{rs.size})" }.to_sentence}." } %>
 <% if @abroad.any? %>
-  <% faqs << { question: "Which international resorts are on the #{@pass_name}?", answer: "Outside North America, Snow Way tracks #{@abroad.size} #{@pass_name} resorts: #{@abroad.group_by(&:country).map { |c, rs| "#{rs.map(&:name).to_sentence} (#{c})" }.join("; ")}. Day limits differ by resort; check #{official} before you book." } %>
+  <% faqs << { question: "Which international resorts are on the #{@pass_name}?", answer: "Outside North America, SnowWay tracks #{@abroad.size} #{@pass_name} resorts: #{@abroad.group_by(&:country).map { |c, rs| "#{rs.map(&:name).to_sentence} (#{c})" }.join("; ")}. Day limits differ by resort; check #{official} before you book." } %>
 <% end %>
-<% faqs << { question: "Is the Epic Pass or Ikon Pass better?", answer: "It depends on where you'll ski. Compare which pass's resorts are getting more snow this week, and what each costs, on Snow Way's Ikon vs Epic page." } if %w[epic ikon].include?(@pass) %>
+<% faqs << { question: "Is the Epic Pass or Ikon Pass better?", answer: "It depends on where you'll ski. Compare which pass's resorts are getting more snow this week, and what each costs, on SnowWay's Ikon vs Epic page." } if %w[epic ikon].include?(@pass) %>
 <% faqs << { question: "What is the Indy Pass?", answer: "The Indy Pass gives a set number of days at a large network of independent ski areas, mostly smaller and mid-size mountains that aren't on the Epic or Ikon Pass. Check indyskipass.com for the full list and current price." } if @pass == "indy" %>
 
 <% faqs.concat(PassDeals.faqs.select { |f| f[:question].include?(@pass_name) }) %>
-<% content_for(:title, "#{@pass_name} Resorts: Full List & This Week's Snow | Snow Way") %>
+<% content_for(:title, "#{@pass_name} Resorts: Full List & This Week's Snow | SnowWay") %>
 <% content_for(:description, "#{@resorts.size} #{@pass_name} resorts in North America ranked by snow this week, with day limits, opening dates, and price. #{faqs.first[:answer]}") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -58,7 +58,7 @@
       </table>
     </div>
 
-    <%= render "shared/alert_form", heading: "Get powder alerts", blurb: "We'll email you when a big storm lines up at the resorts Snow Way tracks, plus a free snow report every Thursday. No spam, unsubscribe anytime." %>
+    <%= render "shared/alert_form", heading: "Get powder alerts", blurb: "We'll email you when a big storm lines up at the resorts SnowWay tracks, plus a free snow report every Thursday. No spam, unsubscribe anytime." %>
 
     <% if @abroad.any? %>
       <h2 class="text-xl font-bold mb-3"><%= @pass_name %> resorts outside North America</h2>

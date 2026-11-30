@@ -3,10 +3,10 @@
 <% return unless TipJar.enabled? %>
 <div data-tip-jar class="<%= card ? "bg-slate-800/40 border border-slate-700 rounded-xl p-5 my-8" : "mt-3 text-sm" %>">
   <% if card %>
-    <h2 class="text-xl font-bold mb-1 mt-0">Like Snow Way?</h2>
+    <h2 class="text-xl font-bold mb-1 mt-0">Like SnowWay?</h2>
     <p class="text-slate-300 mb-3">It's free, with no ads and no account. If it found you a powder day, you can say thanks.</p>
   <% else %>
-    <p class="text-slate-400 mb-2">Snow Way is free. If it found you a powder day:</p>
+    <p class="text-slate-400 mb-2">SnowWay is free. If it found you a powder day:</p>
   <% end %>
   <div class="flex flex-wrap gap-2">
     <% TipJar.options.each do |o| %>

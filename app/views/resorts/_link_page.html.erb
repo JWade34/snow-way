@@ -14,7 +14,7 @@
 <% answer = (cams ? "#{r.name}'s live webcams are on the resort's official site (link below). " : "The official #{r.name} trail map is on the resort's website (link below). ") + bits.join(" ") %>
 <% faqs = [] %>
 <% if cams %>
-  <% faqs << { question: "Where can I see #{r.name} webcams?", answer: "#{r.name} posts its live webcams on its official website: #{url}. Snow Way links to them next to today's snow report and forecast." } %>
+  <% faqs << { question: "Where can I see #{r.name} webcams?", answer: "#{r.name} posts its live webcams on its official website: #{url}. SnowWay links to them next to today's snow report and forecast." } %>
   <% faqs << { question: "Is it snowing at #{r.name} right now?", answer: s.has_forecast? ? s.snow_report_answer : "Check the live webcams for current conditions." } %>
 <% else %>
   <% faqs << { question: "Where is the #{r.name} trail map?", answer: "The current #{r.name} trail map is on the resort's official website: #{url}. Trail maps change between seasons, so use the resort's own version." } %>
@@ -22,7 +22,7 @@
 <% end %>
 <% faqs << { question: "Is #{r.name} open?", answer: s.opening_answer } if r.opening_date %>
 <% title = cams ? "#{r.name} Webcams: Live Cams + Today's Snow Report" : "#{r.name} Trail Map + Today's Snow Report" %>
-<% content_for(:title, fit_title("#{title} | Snow Way", "#{r.name} #{cams ? "Webcams" : "Trail Map"} | Snow Way")) %>
+<% content_for(:title, fit_title("#{title} | SnowWay", "#{r.name} #{cams ? "Webcams" : "Trail Map"} | SnowWay")) %>
 <% content_for(:description, answer.truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -39,7 +39,7 @@
     <section class="mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed mb-4"><%= answer %></p>
       <%= link_to "#{cams ? "📷 Open the live #{r.name} webcams" : "🗺️ Open the official #{r.name} trail map"} ↗", url, target: "_blank", rel: "noopener", class: "inline-block bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-5 py-3" %>
-      <p class="text-slate-400 text-xs mt-3">Opens <%= URI(url).host rescue "the resort's site" %>. Snow Way doesn't host <%= r.name %>'s <%= label %>; we link to the official source.</p>
+      <p class="text-slate-400 text-xs mt-3">Opens <%= URI(url).host rescue "the resort's site" %>. SnowWay doesn't host <%= r.name %>'s <%= label %>; we link to the official source.</p>
     </section>
 
     <% if s.has_forecast? %>

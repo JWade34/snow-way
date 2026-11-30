@@ -12,7 +12,7 @@
   ({ question: "Is #{name} on the Epic or Ikon Pass?", answer: pass == "Independent" ? "#{name} isn't on the Epic or Ikon Pass for 2026-27. Check the resort's own season passes and multi-day tickets." : "#{name} is on the #{pass} for 2026-27. If you'll ski more than a few days, a pass often costs less than day tickets." } if pass),
   { question: "When are #{name} lift tickets most expensive?", answer: "Holiday periods (Christmas to New Year's, MLK and Presidents' Day weekends) and Saturdays are usually the priciest days. Midweek days in early December, January and April are usually the cheapest." }
 ].compact %>
-<% content_for(:title, fit_title("#{name} Lift Tickets 2026-27: Prices & How to Save | Snow Way", "#{name} Lift Tickets: Prices & How to Save | Snow Way", "#{name} Lift Tickets | Snow Way")) %>
+<% content_for(:title, fit_title("#{name} Lift Tickets 2026-27: Prices & How to Save | SnowWay", "#{name} Lift Tickets: Prices & How to Save | SnowWay", "#{name} Lift Tickets | SnowWay")) %>
 <% content_for(:description, "#{name} lift ticket prices for 2026-27: #{headline.sub(/\A#{Regexp.escape(name)} /, "")}. How to pay less, kids' tickets, and pass options.") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -46,7 +46,7 @@
     <h2 class="text-xl font-bold mb-3">What the latest reports say</h2>
     <p class="text-slate-300 leading-relaxed mb-3"><%= t["note"] %></p>
     <% if t["kids_note"].present? %><p class="text-slate-300 leading-relaxed mb-3"><strong class="text-white">Kids:</strong> <%= t["kids_note"] %></p><% end %>
-    <p class="text-slate-400 text-xs mb-10">Sources: <%= safe_join(sources.map { |s| link_to("#{s["publisher"]} (#{s["date"]})", s["url"], rel: "nofollow noopener", target: "_blank", class: "underline underline-offset-2") }, ", ") %>. Snow Way doesn't sell tickets; always confirm the price for your dates with <%= link_to "#{name}", @resort.website_url, rel: "noopener", target: "_blank", class: "underline underline-offset-2" %> before you go.</p>
+    <p class="text-slate-400 text-xs mb-10">Sources: <%= safe_join(sources.map { |s| link_to("#{s["publisher"]} (#{s["date"]})", s["url"], rel: "nofollow noopener", target: "_blank", class: "underline underline-offset-2") }, ", ") %>. SnowWay doesn't sell tickets; always confirm the price for your dates with <%= link_to "#{name}", @resort.website_url, rel: "noopener", target: "_blank", class: "underline underline-offset-2" %> before you go.</p>
 
     <%= render "shared/storm_deal", resort: @resort, summary: @summary %>
     <%= render "shared/trip_deals", resort: @resort, heading: "Book the rest of your #{name} trip", css: "mb-10" %>

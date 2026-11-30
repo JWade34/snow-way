@@ -1,5 +1,5 @@
 <% delta = ->(key) { p = @prev[key].to_i; c = @totals[key].to_i; p.zero? ? (c.zero? ? "no change" : "new") : "#{c >= p ? "+" : ""}#{((c - p) * 100.0 / p).round}%" } -%>
-Snow Way, <%= @report.range.first.strftime("%b %-d") %>–<%= @report.range.last.strftime("%b %-d") %> (vs the week before)
+SnowWay, <%= @report.range.first.strftime("%b %-d") %>–<%= @report.range.last.strftime("%b %-d") %> (vs the week before)
 
 Search impressions: <%= @totals[:impressions] %> (<%= delta.(:impressions) %>)
 Search clicks:      <%= @totals[:clicks] %> (<%= delta.(:clicks) %>)  Google <%= @totals[:google_clicks] %> · Bing <%= @totals[:bing_clicks] %>

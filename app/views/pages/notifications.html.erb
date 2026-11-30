@@ -1,5 +1,5 @@
-<% content_for(:title, "Alerts and Settings | Snow Way") %>
-<% content_for(:description, "Choose your ski pass and which Snow Way notifications this device gets: powder alerts, crew alerts, the Thursday Powder Report and gear sales.") %>
+<% content_for(:title, "Alerts and Settings | SnowWay") %>
+<% content_for(:description, "Choose your ski pass and which SnowWay notifications this device gets: powder alerts, crew alerts, the Thursday Powder Report and gear sales.") %>
 <% content_for(:head) do %><meta name="robots" content="noindex, follow"><% end %>
 <% crews = Crew.where(token: cookies.signed[:crews].to_s.split(",")).order(updated_at: :desc) %>
 <div class="min-h-screen">

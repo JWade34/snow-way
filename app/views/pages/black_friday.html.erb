@@ -1,5 +1,5 @@
 <% checked = BlackFridayDeals.checked_on %>
-<% content_for(:title, "Black Friday Ski Deals 2026: Gear and Pass Sales Still On | Snow Way") %>
+<% content_for(:title, "Black Friday Ski Deals 2026: Gear and Pass Sales Still On | SnowWay") %>
 <% content_for(:description, "Black Friday 2026 ski and snowboard deals we checked on each store's own site: evo, Burton, Christy Sports, Arc'teryx, Smartwool and more, plus Ikon and Epic pass deadlines.") %>
 <% content_for(:head) do %><%= json_ld({ "@context" => "https://schema.org", "@graph" => [ breadcrumb_schema([ [ "Black Friday Ski Deals", nil ] ]) ] }) %><% end %>
 <% deal_card = lambda do |d| %>
@@ -22,7 +22,7 @@
     <%= render "shared/breadcrumbs", crumbs: [ [ "Black Friday Ski Deals", nil ] ] %>
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Black Friday ski deals 2026</h1>
     <p class="text-slate-300 text-lg mb-2">Ski and snowboard sales we checked on each store's own site on <time datetime="<%= checked %>"><%= checked.strftime("%B %-d, %Y") %></time>. Deals drop off this page when they end.</p>
-    <%= affiliate_disclosure("The store sale links aren't affiliate links; the small-gear links are. If you buy through an affiliate link, Snow Way may earn a commission at no extra cost to you.") %>
+    <%= affiliate_disclosure("The store sale links aren't affiliate links; the small-gear links are. If you buy through an affiliate link, SnowWay may earn a commission at no extra cost to you.") %>
 
     <% if @gear.empty? && @passes.empty? %>
       <p class="text-slate-300 bg-slate-800/50 border border-slate-700 rounded-xl p-5">Black Friday sales are over for this year. <%= link_to "See where the powder is this week", resorts_path, class: "text-cyan-300 underline" %>.</p>

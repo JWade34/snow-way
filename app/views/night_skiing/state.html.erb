@@ -4,7 +4,7 @@
 <% faqs = [ { question: "Where can you night ski in #{st}?", answer: answer } ] %>
 <% cheap = entries.select { |e| e.info["ticket_note"].present? } %>
 <% faqs << { question: "How much is night skiing in #{st}?", answer: cheap.map { |e| "#{e.resort.name}: #{e.info["ticket_note"].sub(/\.\z/, "")}" }.join(". ") + "." } if cheap.any? %>
-<% content_for(:title, fit_title("Night Skiing in #{st}: #{entries.size} Resorts, Nights and Hours | Snow Way", "Night Skiing in #{st} | Snow Way")) %>
+<% content_for(:title, fit_title("Night Skiing in #{st}: #{entries.size} Resorts, Nights and Hours | SnowWay", "Night Skiing in #{st} | SnowWay")) %>
 <% content_for(:description, answer.truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [

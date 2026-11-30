@@ -1,5 +1,5 @@
-<% content_for(:title, fit_title("#{@topic.name}: #{@guides.size} Guides | Snow Way", "#{@topic.name} | Snow Way")) %>
-<% content_for(:description, "#{@topic.intro} #{@guides.size} guides from Snow Way.") %>
+<% content_for(:title, fit_title("#{@topic.name}: #{@guides.size} Guides | SnowWay", "#{@topic.name} | SnowWay")) %>
+<% content_for(:description, "#{@topic.intro} #{@guides.size} guides from SnowWay.") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "CollectionPage", "name" => @topic.name, "description" => @topic.intro, "url" => absolute_url("/guides/#{@topic.slug}"),

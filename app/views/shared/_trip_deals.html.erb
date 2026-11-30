@@ -9,5 +9,5 @@
   </div>
   <p class="mt-2 text-xs text-slate-300">Or compare: <a href="<%= Affiliate.vrbo_url(resort, checkin: checkin, checkout: checkout) %>" target="_blank" rel="sponsored nofollow noopener" class="text-cyan-300 underline underline-offset-2">condos and houses on Vrbo</a> · <a href="<%= Affiliate.expedia_hotels_url(resort, checkin: checkin, checkout: checkout) %>" target="_blank" rel="sponsored nofollow noopener" class="text-cyan-300 underline underline-offset-2">hotels on Expedia</a></p>
   <%= render "shared/christmas_line", resort: resort %>
-  <%= affiliate_disclosure("Prices for #{checkin.strftime("%b %-d")} to #{checkout.strftime("%b %-d")}; change dates on the next page. Bookings may earn Snow Way a commission.", css: "mt-2") %>
+  <%= affiliate_disclosure("Prices for #{checkin.strftime("%b %-d")} to #{checkout.strftime("%b %-d")}; change dates on the next page. Bookings may earn SnowWay a commission.", css: "mt-2") %>
 </section>

@@ -62,10 +62,10 @@ class GrowthTest < ActionDispatch::IntegrationTest
   end
 
   test "an override replaces the page title and the changes page lists it" do
-    SeoOverride.create!(path: "/resorts/vail", title: "Vail Snow Report Override Title | Snow Way")
-    SiteChange.create!(path: "/resorts/vail", kind: "title", after_value: "Vail Snow Report Override Title | Snow Way", reason: "test", status: "proposed")
+    SeoOverride.create!(path: "/resorts/vail", title: "Vail Snow Report Override Title | SnowWay")
+    SiteChange.create!(path: "/resorts/vail", kind: "title", after_value: "Vail Snow Report Override Title | SnowWay", reason: "test", status: "proposed")
     get "/resorts/vail"
-    assert_includes response.body, "<title>Vail Snow Report Override Title | Snow Way</title>"
+    assert_includes response.body, "<title>Vail Snow Report Override Title | SnowWay</title>"
     get "/admin/changes", headers: @auth
     assert_response :success
     assert_includes response.body, "Waiting for your OK"
@@ -173,7 +173,7 @@ class GrowthTest < ActionDispatch::IntegrationTest
     get "/manifest.json"
     assert_response :success
     manifest = JSON.parse(response.body)
-    assert_equal [ "Snow Way", "standalone" ], manifest.values_at("short_name", "display")
+    assert_equal [ "SnowWay", "standalone" ], manifest.values_at("short_name", "display")
     manifest["icons"].each { |i| assert File.exist?(Rails.root.join("public", i["src"].delete_prefix("/"))), i["src"] }
     Array(manifest["screenshots"]).each { |i| assert File.exist?(Rails.root.join("public", i["src"].delete_prefix("/"))), i["src"] }
     get "/service-worker.js"
@@ -182,7 +182,7 @@ class GrowthTest < ActionDispatch::IntegrationTest
     assert File.exist?(Rails.root.join("public/offline.html"))
     get "/app"
     assert_response :success
-    assert_select "h1", "Get the Snow Way app"
+    assert_select "h1", "Get the SnowWay app"
     assert_includes response.body, "WebApplication"
     get "/"
     assert_select "link[rel=manifest][href=\"/manifest.json\"]"
@@ -252,7 +252,7 @@ class GrowthTest < ActionDispatch::IntegrationTest
   end
 
   test "AI citation check records whether snowway.app is cited" do
-    AiCitations.record("perplexity", "vail snow forecast", Date.current) { { text: "Snow Way says 10 inches", sources: [ "https://snowway.app/resorts/vail", "https://www.opensnow.com/x" ] } }
+    AiCitations.record("perplexity", "vail snow forecast", Date.current) { { text: "SnowWay says 10 inches", sources: [ "https://snowway.app/resorts/vail", "https://www.opensnow.com/x" ] } }
     AiCitations.record("perplexity", "aspen vs vail", Date.current) { raise "HTTP 401" }
     checks = AiCitationCheck.latest_run.to_a
     assert_equal 50, AiCitationCheck.rate(checks.select(&:cited) + checks.reject(&:cited).reject(&:error) + [ AiCitationCheck.new(cited: false) ])

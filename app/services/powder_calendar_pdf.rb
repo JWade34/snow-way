@@ -25,7 +25,7 @@ class PowderCalendarPdf
   end
 
   def render
-    pdf = Prawn::Document.new(page_size: "LETTER", margin: 36, info: { Title: "Snow Way #{season} Powder Calendar", Author: "Snow Way" })
+    pdf = Prawn::Document.new(page_size: "LETTER", margin: 36, info: { Title: "SnowWay #{season} Powder Calendar", Author: "SnowWay" })
     register_fonts(pdf)
     cover(pdf)
     pdf.start_new_page
@@ -167,7 +167,7 @@ class PowderCalendarPdf
     pdf.image ABOUT_PHOTO.to_s, at: [ 10, y - 10 ], width: 76, height: 76 if File.exist?(ABOUT_PHOTO)
     pdf.bounding_box([ 100, y - 12 ], width: pdf.bounds.width - 112, height: 76) do
       pdf.font("Jakarta", style: :bold) { pdf.text "Hi, I'm Justin.", size: 13, color: CYAN }
-      pdf.text "I ran snowboard and bike shops before I taught myself to code, and I built Snow Way because I was tired of checking ten tabs before booking a trip. "                "I hope this helps you find a deep day. See you on the chair.", size: 9.5, color: "E2E8F0", leading: 2
+      pdf.text "I ran snowboard and bike shops before I taught myself to code, and I built SnowWay because I was tired of checking ten tabs before booking a trip. "                "I hope this helps you find a deep day. See you on the chair.", size: 9.5, color: "E2E8F0", leading: 2
     end
     pdf.move_cursor_to y - 106
     pdf.fill_color DARK

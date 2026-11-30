@@ -19,7 +19,7 @@
   <% seen = 0 %>
   <% body = body.gsub("<h2") { (seen += 1) == target ? "#{inline}<h2" : "<h2" }.html_safe %>
 <% end %>
-<% content_for(:title, @guide.title.length > 55 ? @guide.title : "#{@guide.title} | Snow Way") %>
+<% content_for(:title, @guide.title.length > 55 ? @guide.title : "#{@guide.title} | SnowWay") %>
 <% content_for(:description, @guide.description) %>
 <% content_for(:og_type, "article") %>
 <% content_for(:og_extra) do %><meta property="article:published_time" content="<%= @guide.published_on.iso8601 %>" /><meta property="article:modified_time" content="<%= @guide.updated_on.iso8601 %>" /><meta property="article:author" content="https://snowway.app/authors/justin-mckelvey" /><% end %>

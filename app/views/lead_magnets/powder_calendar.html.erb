@@ -6,11 +6,11 @@
 <% { "Colorado" => "Colorado", "Utah" => "Utah", "California" => "California", "Vermont" => "Vermont" }.each do |region, label| %>
   <% rs = @regions[region] || [] %>
   <% if (m = best_month.(rs)) %>
-    <% faqs << { question: "What is the best month to ski in #{label}?", answer: "#{month_name.(m)} is the snowiest month at the most #{label} resorts Snow Way tracks (#{rs.count { |r| r.snowiest_months(1).first&.first == m }} of #{rs.size}), based on 10 seasons of modeled summit snowfall (a weather model, so it shows the seasonal pattern, not totals). Most #{label} resorts get the bulk of their snow from #{rs.flat_map { |r| r.snowiest_months(3).map(&:first) }.tally.sort_by { |_, n| -n }.first(3).map { |mm, _| month_name.(mm) }.sort_by { |n| Date::MONTHNAMES.index(n).then { |i| i < 7 ? i + 12 : i } }.to_sentence}." } %>
+    <% faqs << { question: "What is the best month to ski in #{label}?", answer: "#{month_name.(m)} is the snowiest month at the most #{label} resorts SnowWay tracks (#{rs.count { |r| r.snowiest_months(1).first&.first == m }} of #{rs.size}), based on 10 seasons of modeled summit snowfall (a weather model, so it shows the seasonal pattern, not totals). Most #{label} resorts get the bulk of their snow from #{rs.flat_map { |r| r.snowiest_months(3).map(&:first) }.tally.sort_by { |_, n| -n }.first(3).map { |mm, _| month_name.(mm) }.sort_by { |n| Date::MONTHNAMES.index(n).then { |i| i < 7 ? i + 12 : i } }.to_sentence}." } %>
   <% end %>
 <% end %>
-<% faqs << { question: "What's in the Snow Way Powder Calendar?", answer: "A free PDF with every resort Snow Way tracks: its three snowiest months, #{season} opening date, Epic or Ikon pass access, and nearest airport, grouped by state and province." } %>
-<% content_for(:title, fit_title("Free #{season} Powder Calendar: Best Month to Ski #{@resorts.size} Resorts | Snow Way", "Free #{season} Powder Calendar | Snow Way")) %>
+<% faqs << { question: "What's in the SnowWay Powder Calendar?", answer: "A free PDF with every resort SnowWay tracks: its three snowiest months, #{season} opening date, Epic or Ikon pass access, and nearest airport, grouped by state and province." } %>
+<% content_for(:title, fit_title("Free #{season} Powder Calendar: Best Month to Ski #{@resorts.size} Resorts | SnowWay", "Free #{season} Powder Calendar | SnowWay")) %>
 <% content_for(:description, "Free PDF: the snowiest months, #{season} opening dates, passes, and airports for #{@resorts.size} North American ski resorts. Plan your trip for the best snow.") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -46,7 +46,7 @@
       <%= image_tag "justin-chairlift-storm.webp", alt: "Justin McKelvey grinning on a chairlift in a snowstorm, goggles on and snow on his jacket", width: 960, height: 720, loading: "lazy", class: "rounded-lg w-full h-auto" %>
       <figcaption class="text-slate-300">
         <p class="font-bold text-white text-lg mb-1">Built for days like this.</p>
-        <p class="text-sm">I'm Justin. I ran snowboard and bike shops before I taught myself to code, and I built Snow Way so finding the deep days takes one look instead of ten tabs. The Powder Calendar is the cheat sheet I wish I'd had for planning trips.</p>
+        <p class="text-sm">I'm Justin. I ran snowboard and bike shops before I taught myself to code, and I built SnowWay so finding the deep days takes one look instead of ten tabs. The Powder Calendar is the cheat sheet I wish I'd had for planning trips.</p>
       </figcaption>
     </figure>
 

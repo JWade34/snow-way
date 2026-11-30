@@ -14,7 +14,7 @@
       <nav aria-label="Explore" class="web-only">
         <h2 class="text-sm font-bold text-slate-300 uppercase tracking-wider mb-4">Explore</h2>
         <ul class="space-y-1">
-          <li><%= link_to "Get the Snow Way App", get_app_path, class: "inline-block py-1 text-slate-400 hover:text-white transition text-sm" %></li>
+          <li><%= link_to "Get the SnowWay App", get_app_path, class: "inline-block py-1 text-slate-400 hover:text-white transition text-sm" %></li>
           <li><%= link_to "Start a Ski Crew", new_crew_path, class: "inline-block py-1 text-slate-400 hover:text-white transition text-sm" %></li>
           <% if BlackFridayDeals.gear.any? || BlackFridayDeals.passes.any? %><li><%= link_to "Black Friday Ski Deals", black_friday_deals_path, class: "inline-block py-1 text-slate-400 hover:text-white transition text-sm" %></li><% end %>
           <li><%= link_to "Powder Rankings", resorts_path, class: "inline-block py-1 text-slate-400 hover:text-white transition text-sm" %></li>
@@ -43,7 +43,7 @@
           <li><%= link_to "Free Ski Trip Planner", ski_trip_planner_path, class: "inline-block py-1 text-slate-400 hover:text-white transition text-sm" %></li>
           <li><%= link_to "Privacy Policy", privacy_path, class: "inline-block py-1 text-slate-400 hover:text-white transition text-sm" %></li>
           <li><%= link_to "About", about_path, class: "inline-block py-1 text-slate-400 hover:text-white transition text-sm" %></li>
-          <li><%= link_to "Sponsor Snow Way", sponsor_path, class: "inline-block py-1 text-slate-400 hover:text-white transition text-sm" %></li>
+          <li><%= link_to "Sponsor SnowWay", sponsor_path, class: "inline-block py-1 text-slate-400 hover:text-white transition text-sm" %></li>
         </ul>
       </nav>
 
@@ -74,7 +74,7 @@
       <!-- About -->
       <div class="web-only">
         <h2 class="text-sm font-bold text-slate-300 uppercase tracking-wider mb-4">About</h2>
-        <p class="text-slate-400 text-sm mb-2">Follow Snow Way: <a href="https://www.instagram.com/snowway.app/" target="_blank" rel="noopener" class="text-slate-300 hover:text-white underline underline-offset-2 transition">@snowway.app</a></p>
+        <p class="text-slate-400 text-sm mb-2">Follow SnowWay: <a href="https://www.instagram.com/snowway.app/" target="_blank" rel="noopener" class="text-slate-300 hover:text-white underline underline-offset-2 transition">@snowway.app</a></p>
         <p class="text-slate-400 text-sm mb-3">Built by <a href="https://justinmckelvey.com/projects/snowway" target="_blank" rel="noopener" class="text-slate-300 hover:text-white underline underline-offset-2 transition">Justin McKelvey</a></p>
         <div class="flex gap-3">
           <!-- X / Twitter -->
@@ -120,7 +120,7 @@
 
     <!-- Bottom Bar -->
     <div class="border-t border-slate-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-slate-400 text-xs">&copy; <%= Date.today.year %> Snow Way. Weather data from <a href="https://open-meteo.com" target="_blank" rel="noopener" class="hover:text-slate-400 transition">Open-Meteo</a>.</p>
+      <p class="text-slate-400 text-xs">&copy; <%= Date.today.year %> SnowWay. Weather data from <a href="https://open-meteo.com" target="_blank" rel="noopener" class="hover:text-slate-400 transition">Open-Meteo</a>.</p>
       <p class="text-slate-400 text-xs">Made with fresh powder in mind.</p>
     </div>
   </div>

@@ -27,7 +27,7 @@ class PackingChecklistPdf
            "Dry change of clothes for after skiing", "Favorite stuffed animal or tablet for the drive or flight" ].freeze
 
   def render
-    pdf = Prawn::Document.new(page_size: "LETTER", margin: 48, info: { Title: "Snow Way Ski Trip Packing Checklist", Author: "Snow Way" })
+    pdf = Prawn::Document.new(page_size: "LETTER", margin: 48, info: { Title: "SnowWay Ski Trip Packing Checklist", Author: "SnowWay" })
     pdf.font_families.update("Jakarta" => { normal: FONT_DIR.join("PlusJakartaSans-Medium.ttf").to_s, bold: FONT_DIR.join("PlusJakartaSans-Bold.ttf").to_s })
     pdf.font "Jakarta"
     pdf.formatted_text [ { text: "SNOW", color: DARK, size: 18, styles: [ :bold ] }, { text: "WAY", color: CYAN, size: 18, styles: [ :bold ] } ]

@@ -22,12 +22,12 @@
      ([ "Top on the Epic Pass", epic[0], "##{b.ranked.index(epic) + 1} overall" ] if epic),
      ([ "Top on the Ikon Pass", ikon[0], "##{b.ranked.index(ikon) + 1} overall" ] if ikon)
    ].compact %>
-<% faqs = [ { question: "What is the #1 ski resort in #{b.name}?", answer: "#{top.first[0].name} ranks first on Snow Way's score, which combines snow days (measured over 10 seasons at the nearest snow or weather station), resort-reported annual snowfall and vertical drop. #{top[1..2].map { |r, _, _| r.name }.to_sentence} are next." } ] %>
+<% faqs = [ { question: "What is the #1 ski resort in #{b.name}?", answer: "#{top.first[0].name} ranks first on SnowWay's score, which combines snow days (measured over 10 seasons at the nearest snow or weather station), resort-reported annual snowfall and vertical drop. #{top[1..2].map { |r, _, _| r.name }.to_sentence} are next." } ] %>
 <% qs = { "Most snow days" => "Which #{b.label} ski resort gets the most snow days?", "Most annual snowfall" => "Which #{b.label} ski resort gets the most snow?",
           "Biggest vertical" => "Which #{b.label} ski resort has the most vertical?", "Best for beginners" => "What is the best #{b.label} ski resort for beginners?",
           "Top on the Epic Pass" => "What is the best #{b.label} ski resort on the Epic Pass?", "Top on the Ikon Pass" => "What is the best #{b.label} ski resort on the Ikon Pass?" } %>
 <% picks.each do |label, r, why| %><% q = qs[label] || (hub ? "What is the closest ski resort to #{hub.city}?" : nil) %><% faqs << { question: q, answer: "#{r.name}: #{why}." } if q %><% end %>
-<% content_for(:title, fit_title("Best Ski Resorts in #{b.name} (#{year}), Ranked by Snow | Snow Way", "Best Ski Resorts in #{b.name} (#{year}) | Snow Way", "Best Ski Resorts in #{b.name} | Snow Way").sub("in the East Coast", "on the East Coast")) %>
+<% content_for(:title, fit_title("Best Ski Resorts in #{b.name} (#{year}), Ranked by Snow | SnowWay", "Best Ski Resorts in #{b.name} (#{year}) | SnowWay", "Best Ski Resorts in #{b.name} | SnowWay").sub("in the East Coast", "on the East Coast")) %>
 <% content_for(:description, "#{answer} Snow days, snowfall, vertical and pass for each, plus this week's snow.".sub("in the East Coast", "on the East Coast").truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [

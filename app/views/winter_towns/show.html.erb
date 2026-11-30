@@ -14,7 +14,7 @@
 <% faqs << { question: "What can you do for free in #{t.name} in winter?", answer: t.free.first(4).map { |f| f.to_s.sub(/\.\z/, "") }.join(". ") + "." } if t.free.any? %>
 <% faqs << { question: "Is it snowing in #{t.name} this week?", answer: "As of #{Date.current.strftime("%B %-d, %Y")}, #{t.resorts.map { |x| "#{x.name} has #{inches(@totals.fetch(x.id, 0.0))}" }.to_sentence} of snow in the 7-day forecast." } %>
 
-<% content_for(:title, fit_title("Things to Do in #{t.name} in Winter: Beyond Skiing | Snow Way", "Things to Do in #{t.name} in Winter | Snow Way")) %>
+<% content_for(:title, fit_title("Things to Do in #{t.name} in Winter: Beyond Skiing | SnowWay", "Things to Do in #{t.name} in Winter | SnowWay")) %>
 <% content_for(:description, "#{answer} Bookable tours, free things and winter events in #{t.name}, with this week's snow.".squish.truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -68,7 +68,7 @@
         </div>
       </section>
     <% end %>
-    <% if t.bookable.any? %><%= affiliate_disclosure("Tour links compare GetYourGuide options and may earn Snow Way a commission. Official site links don't.", css: "mb-8 -mt-4") %><% end %>
+    <% if t.bookable.any? %><%= affiliate_disclosure("Tour links compare GetYourGuide options and may earn SnowWay a commission. Official site links don't.", css: "mb-8 -mt-4") %><% end %>
 
     <% sled = SnowmobileTown.all.find { |x| (x.resort_slugs & t.resorts.map(&:slug)).any? } %>
     <% if sled %><p class="mb-8 text-sm text-slate-300">🛷 Want your own sled? <%= link_to "Snowmobile rentals in #{sled.name}", sled.path, class: "text-cyan-300 underline underline-offset-2" %>: listed prices, tours and license rules.</p><% end %>

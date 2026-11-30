@@ -5,6 +5,6 @@ class LlmsGuidesTest < ActionDispatch::IntegrationTest
     get "/llms-full.txt"
     assert_response :success
     assert_equal Guide.all.size, response.body.scan(%r{^URL: https://snowway.app/guides/}).size
-    assert_match(/^Q: /, response.body.split("# Snow Way guides").last)
+    assert_match(/^Q: /, response.body.split("# SnowWay guides").last)
   end
 end

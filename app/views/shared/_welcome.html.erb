@@ -2,7 +2,7 @@
     location prompts (people who say yes here are far more likely to allow them, and the phone only lets an app ask
     once). Each is one tap and skippable. Shown once per install. -%>
 <% steps = native_push? ? 3 : 2 %>
-<div data-controller="welcome" class="hidden fixed inset-0 z-[60] overflow-hidden bg-gradient-to-b from-[#12385a] via-slate-900 to-slate-950 text-white" role="dialog" aria-modal="true" aria-label="Welcome to Snow Way">
+<div data-controller="welcome" class="hidden fixed inset-0 z-[60] overflow-hidden bg-gradient-to-b from-[#12385a] via-slate-900 to-slate-950 text-white" role="dialog" aria-modal="true" aria-label="Welcome to SnowWay">
   <div class="absolute inset-0 pointer-events-none opacity-60" aria-hidden="true">
     <% 28.times do |i| %><span class="absolute rounded-full bg-white" style="left:<%= (i * 37) % 100 %>%;top:<%= (i * 53) % 100 %>%;width:<%= 2 + i % 3 %>px;height:<%= 2 + i % 3 %>px;opacity:<%= 0.2 + (i % 5) * 0.12 %>"></span><% end %>
   </div>
@@ -10,7 +10,7 @@
 
     <section data-welcome-target="step" data-step="hello" class="text-center">
       <img src="/icon.png" alt="" width="96" height="96" class="mx-auto w-24 h-24 rounded-3xl shadow-2xl shadow-cyan-500/30 mb-8">
-      <h2 class="text-3xl font-extrabold leading-tight mb-3">Thanks for downloading <span class="text-cyan-300 whitespace-nowrap">Snow Way</span></h2>
+      <h2 class="text-3xl font-extrabold leading-tight mb-3">Thanks for downloading <span class="text-cyan-300 whitespace-nowrap">SnowWay</span></h2>
       <p class="text-slate-300 text-lg leading-relaxed mb-10">Every week we rank <%= Resort.count %> ski resorts by the snow that's coming, so you know where the powder is before everyone else.</p>
       <button type="button" data-action="welcome#next" data-haptic="medium" class="w-full bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-extrabold text-lg rounded-2xl py-4 cursor-pointer">Let's find powder</button>
     </section>

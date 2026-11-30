@@ -1,4 +1,4 @@
-# The funnel Snow Way optimizes: search impressions → clicks (Google + Bing) → email signups → affiliate clicks.
+# The funnel SnowWay optimizes: search impressions → clicks (Google + Bing) → email signups → affiliate clicks.
 # Powers the admin Growth tab, the Monday email, and (later) the improvement loops.
 class GrowthReport
   PageRow = Struct.new(:path, :impressions, :clicks, :position, :prev_clicks, :signups, :affiliate_clicks, keyword_init: true) do
@@ -54,7 +54,7 @@ class GrowthReport
     end
   end
 
-  # Searches people use where Snow Way shows up but ranks poorly: candidates for new or better pages.
+  # Searches people use where SnowWay shows up but ranks poorly: candidates for new or better pages.
   def query_gaps(limit: 25)
     SearchStat.queries.between(range).where(source: "google")
       .group(:query).having("SUM(impressions) >= 10")
@@ -90,7 +90,7 @@ class GrowthReport
       pages: targets.select { |t| t[:score].positive? }.sort_by { |t| -t[:score] }.first(limit) }
   end
 
-  # Questions from the latest AI citation check where no engine cited Snow Way, with who they cited instead.
+  # Questions from the latest AI citation check where no engine cited SnowWay, with who they cited instead.
   def self.citation_gaps
     AiCitationCheck.latest_run.where(error: nil).group_by(&:query).filter_map do |query, checks|
       next if checks.any?(&:cited)

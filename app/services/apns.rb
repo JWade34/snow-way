@@ -1,4 +1,4 @@
-# Sends powder alerts to the Snow Way iPhone app through Apple Push Notification service (token auth).
+# Sends powder alerts to the SnowWay iPhone app through Apple Push Notification service (token auth).
 # Off until these Railway variables exist: APNS_KEY_P8 (the .p8 key's text), APNS_KEY_ID.
 # Xcode builds get tokens for Apple's sandbox servers; App Store and TestFlight builds get production tokens.
 # Each push goes to production first (sandbox first if APNS_ENV=development) and retries the other one when Apple

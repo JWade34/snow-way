@@ -17,9 +17,9 @@ class SiteChangeTest < ActiveSupport::TestCase
 
   test "low-traffic title change goes live as an override, then reverts when it underperforms similar pages" do
     stats("/resorts/alyeska", (Date.current - 56)..(Date.current - 1), impressions: 20, clicks: 1, position: 9.0)
-    change = SiteChange.propose!(path: "/resorts/alyeska", kind: "title", value: "Alyeska Snow Report: Alaska Powder Forecast | Snow Way", reason: "test")
+    change = SiteChange.propose!(path: "/resorts/alyeska", kind: "title", value: "Alyeska Snow Report: Alaska Powder Forecast | SnowWay", reason: "test")
     assert_equal "live", change.status
-    assert_equal "Alyeska Snow Report: Alaska Powder Forecast | Snow Way", SeoOverride.for_path("/resorts/alyeska").title
+    assert_equal "Alyeska Snow Report: Alaska Powder Forecast | SnowWay", SeoOverride.for_path("/resorts/alyeska").title
 
     start = change.applied_at.to_date
     before = (start - 28)..(start - 1)

@@ -5,7 +5,7 @@
   { question: "What does ski boot flex mean?", answer: "Flex is how stiff the boot is when you lean forward. Lower numbers are softer and more forgiving; higher numbers are stiffer and more responsive. Beginners usually ski 60 to 80 flex (men's) or 50 to 70 (women's); experts often ski 120 or more." },
   { question: "Why are 26.0 and 26.5 the same boot?", answer: "Most ski boots come in full-size shells, so the 26.0 and 26.5 share the same plastic shell. The half size changes the liner or footbed, not the shell length. That's why a shell fit matters more than the number on the box." }
 ] %>
-<% content_for(:title, "Ski Boot Size Chart: Mondopoint to US Shoe Size | Snow Way") %>
+<% content_for(:title, "Ski Boot Size Chart: Mondopoint to US Shoe Size | SnowWay") %>
 <% content_for(:description, "Ski boot size chart and calculator: convert US men's and women's shoe sizes to mondopoint, plus flex by ability, last width, and how a ski boot should fit.") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -111,7 +111,7 @@
       <p>Snowboard boots use regular US shoe sizes and usually fit true to size or a half size down. Your boot size also sets your board width; the <%= link_to "snowboard size calculator", snowboard_size_chart_path %> checks both.</p>
       <h2>Next steps</h2>
       <p>Read <%= link_to "how to choose ski boots", guide_path("best-ski-boots") %> for flex, fit and when to see a boot fitter, then size your skis with the <%= link_to "ski size calculator", ski_size_chart_path %>. Sizing kids? See <%= link_to "kids' ski gear and sizing", guide_path("kids-ski-gear") %>. Browse <%= gear_link "ski boots", "ski boots" %> and <%= gear_link "ski socks", "ski socks" %>.</p>
-      <%= affiliate_disclosure("Shopping links may earn Snow Way a commission.", css: "mt-2") %>
+      <%= affiliate_disclosure("Shopping links may earn SnowWay a commission.", css: "mt-2") %>
       <p class="text-slate-400 text-xs">Conversions are approximate. A boot brand's own size chart and a shell fit take priority.</p>
     </div>
 

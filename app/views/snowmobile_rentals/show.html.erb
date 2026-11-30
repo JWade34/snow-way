@@ -7,7 +7,7 @@
 <% faqs << { question: "Do you need a trail pass to snowmobile in #{t.state}?", answer: t.trail_pass } if t.trail_pass %>
 <% faqs << { question: "When is snowmobile season in #{t.name}?", answer: "#{t.season.sub(/\.\z/, "")}. Rentals open once trails have enough snow to groom.#{" This week, #{t.resorts.first.name} has #{inches(@totals.fetch(t.resorts.first.id, 0.0))} of snow in the 7-day forecast." if t.resorts.any?}" } if t.season %>
 <% faqs << { question: "How old do you have to be to drive a snowmobile in #{t.name}?", answer: "It depends on the operator: listed minimums are #{t.min_ages.uniq.sort.map { |a| "#{a}" }.to_sentence} for drivers. Younger kids can usually ride as passengers." } if t.min_ages.any? %>
-<% content_for(:title, fit_title("Snowmobile Rentals in #{t.name}: Prices, Tours and Rules (#{checked.year}) | Snow Way", "Snowmobile Rentals in #{t.name}: Prices and Tours | Snow Way", "Snowmobile Rentals in #{t.name} | Snow Way")) %>
+<% content_for(:title, fit_title("Snowmobile Rentals in #{t.name}: Prices, Tours and Rules (#{checked.year}) | SnowWay", "Snowmobile Rentals in #{t.name}: Prices and Tours | SnowWay", "Snowmobile Rentals in #{t.name} | SnowWay")) %>
 <% content_for(:description, t.summary.truncate(300)) %>
 <% content_for(:robots, "noindex, follow") if t.thin? %>
 <% content_for(:head) do %>
@@ -33,7 +33,7 @@
       <div class="grid sm:grid-cols-2 gap-3 mb-3"><% t.operators.each do |o| %><%= render "snowmobile_rentals/operator", o: o, town: t %><% end %></div>
       <% if t.tour_query %>
         <p class="text-sm"><a href="<%= Affiliate.tours_url(t.tour_query) %>" target="_blank" rel="sponsored nofollow noopener" class="inline-block bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-4 py-2 transition">Compare bookable snowmobile tours ↗</a></p>
-        <%= affiliate_disclosure("The tour button compares GetYourGuide options and may earn Snow Way a commission. Official site links don't.", css: "mt-2") %>
+        <%= affiliate_disclosure("The tour button compares GetYourGuide options and may earn SnowWay a commission. Official site links don't.", css: "mt-2") %>
       <% end %>
       <p class="text-xs text-slate-400 mt-2">Prices as listed on each operator's site, checked <%= checked.strftime("%B %-d, %Y") %>. Gas, gear and guide fees are often extra.</p>
     </section>

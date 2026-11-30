@@ -28,7 +28,7 @@
   ({ question: "Which is closer to #{hub[:city]}, #{a.name} or #{b.name}?", answer: "#{closer.name} is closer. Without traffic or snow, #{a.name} is #{drive.(a)[:text]} from #{hub[:city]} and #{b.name} is #{drive.(b)[:text]}. Winter storms and weekend traffic can add hours." } if hub),
   { question: "What airports serve #{a.name} and #{b.name}?", answer: "#{a.name}: #{a.airport_name} (#{a.nearest_airport_code}). #{b.name}: #{b.airport_name} (#{b.nearest_airport_code})." }
 ].compact %>
-<% content_for(:title, fit_title("#{c.title}: Snow, Terrain & Which to Pick | Snow Way", "#{c.title}: Which Is Better? | Snow Way", "#{c.title} | Snow Way")) %>
+<% content_for(:title, fit_title("#{c.title}: Snow, Terrain & Which to Pick | SnowWay", "#{c.title}: Which Is Better? | SnowWay", "#{c.title} | SnowWay")) %>
 <% content_for(:description, "#{c.title} compared: #{c.verdict}") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [

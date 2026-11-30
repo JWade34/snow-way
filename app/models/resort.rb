@@ -276,7 +276,7 @@ class Resort < ApplicationRecord
     AIRPORTS.fetch(nearest_airport_code, nearest_airport_code)
   end
 
-  # Halfway between base and summit: the elevation Snow Way's headline forecast uses.
+  # Halfway between base and summit: the elevation SnowWay's headline forecast uses.
   def mid_elevation
     ((elevation_base.to_i + elevation_summit.to_i) / 2.0).round
   end

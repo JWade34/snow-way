@@ -31,7 +31,7 @@ class TripPlannerPdf
   BUDGET = [ "Lift tickets or pass", "Flights", "Lodging", "Rental car / gas / parking", "Ski or snowboard rentals", "Lessons", "Food and drinks", "Gear to buy", "Après and extras" ].freeze
 
   def render
-    pdf = Prawn::Document.new(page_size: "LETTER", margin: 44, info: { Title: "Snow Way Ski Trip Planner", Author: "Snow Way" })
+    pdf = Prawn::Document.new(page_size: "LETTER", margin: 44, info: { Title: "SnowWay Ski Trip Planner", Author: "SnowWay" })
     pdf.font_families.update("Jakarta" => { normal: FONT_DIR.join("PlusJakartaSans-Medium.ttf").to_s, bold: FONT_DIR.join("PlusJakartaSans-ExtraBold.ttf").to_s })
     pdf.font "Jakarta"
     cover(pdf)

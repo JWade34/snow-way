@@ -22,7 +22,7 @@
 <% if pg.fly_closer.any? %><% faqs << { question: "Is it better to fly into #{pg.destination} or #{pg.origin_name}?", answer: pg.fly_closer.map { |f| "#{f["airport"]}: #{f["note"].to_s.sub(/\.\z/, "")}." }.join(" ") } %><% end %>
 <% faqs << { question: "How much snow is #{pg.destination} getting this week?", answer: "As of #{Date.current.strftime("%B %-d, %Y")}, #{pg.resorts.map { |x| "#{x.name} has #{inches(@totals.fetch(x.id, 0.0))}" }.to_sentence} of snow forecast over the next 7 days." } %>
 
-<% content_for(:title, fit_title("#{pg.title}: Drive Time, Shuttles & Winter Driving | Snow Way", "#{pg.title}: Drive Time & Shuttles | Snow Way", "#{pg.title} | Snow Way")) %>
+<% content_for(:title, fit_title("#{pg.title}: Drive Time, Shuttles & Winter Driving | SnowWay", "#{pg.title}: Drive Time & Shuttles | SnowWay", "#{pg.title} | SnowWay")) %>
 <% content_for(:description, "#{answer} Shuttles, buses and winter driving rules for #{pg.title}.".squish.truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [

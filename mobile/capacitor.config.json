@@ -1,6 +1,6 @@
 {
   "appId": "app.snowway",
-  "appName": "Snow Way",
+  "appName": "SnowWay",
   "webDir": "www",
   "server": {
     "url": "https://snowway.app/?utm_source=ios_app&utm_medium=app",

@@ -62,7 +62,7 @@ export default class extends Controller {
       .map((r) => ({ ...r, mi: this.miles(lat, lon, r.la, r.lo) }))
       .sort((a, b) => a.mi - b.mi)
       .slice(0, 12)
-    const line = `the ${nearest.length} closest resorts Snow Way tracks (straight-line miles).`
+    const line = `the ${nearest.length} closest resorts SnowWay tracks (straight-line miles).`
     const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1)
     this.statusTarget.textContent = note.endsWith(": ") ? note + line : note + cap(line)
     if (this.hasPromptTarget) this.promptTarget.classList.add("hidden")

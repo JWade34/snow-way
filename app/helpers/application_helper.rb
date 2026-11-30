@@ -25,7 +25,7 @@ module ApplicationHelper
   def breadcrumb_schema(crumbs)
     {
       "@type" => "BreadcrumbList",
-      "itemListElement" => ([ [ "Snow Way", "/" ] ] + crumbs).each_with_index.map do |(name, path), i|
+      "itemListElement" => ([ [ "SnowWay", "/" ] ] + crumbs).each_with_index.map do |(name, path), i|
         { "@type" => "ListItem", "position" => i + 1, "name" => name, "item" => (absolute_url(path) if path) }.compact
       end
     }

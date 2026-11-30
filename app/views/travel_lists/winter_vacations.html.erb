@@ -2,7 +2,7 @@
 <% answer = "The best winter vacations in the US for snow: #{@items.first(5).map { |i| "#{i["name"]} (#{i["best_for"]})" }.to_sentence}." %>
 <% faqs = [ { question: "What are the best winter vacations in the US?", answer: answer } ] %>
 <% @items.first(5).each do |i| %><% faqs << { question: "Why visit #{i["name"].sub(/ in winter\z/i, "")} in winter?", answer: "#{i["why"]}#{i["when"].present? ? " Best time: #{i["when"].to_s.sub(/\.\z/, "")}." : ""}" } %><% end %>
-<% content_for(:title, fit_title("Best Winter Vacations in the US (#{year}): #{@items.size} Snowy Trips | Snow Way", "Best Winter Vacations in the US (#{year}) | Snow Way")) %>
+<% content_for(:title, fit_title("Best Winter Vacations in the US (#{year}): #{@items.size} Snowy Trips | SnowWay", "Best Winter Vacations in the US (#{year}) | SnowWay")) %>
 <% content_for(:description, "#{answer} What to do, when to go and where to stay for each.".truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -44,7 +44,7 @@
         </li>
       <% end %>
     </ol>
-    <%= affiliate_disclosure("Hotel and rental links may earn Snow Way a commission.", css: "mb-8") %>
+    <%= affiliate_disclosure("Hotel and rental links may earn SnowWay a commission.", css: "mb-8") %>
     <%= render "shared/calendar_cta" %>
     <%= render "shared/faq", faqs: faqs, heading: "Winter vacation questions" %>
     <p class="text-sm text-slate-300 mb-6">More: <%= link_to "Best ski towns", ski_towns_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "Best places to ski in #{SkiMonth.current.name}", ski_month_path(SkiMonth.current), class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "Getting to the resorts", trip_routes_path, class: "text-cyan-300 underline underline-offset-2" %></p>

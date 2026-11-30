@@ -1,20 +1,20 @@
 <% faqs = [
-     { question: "Is there a Snow Way app?",
-       answer: "Yes. Snow Way installs straight from your browser, with no app store needed. On iPhone, open snowway.app in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome and tap Install app. It's free." },
-     { question: "Is the Snow Way app free?",
-       answer: "Yes. The app and every forecast, ranking and guide on Snow Way are free. There's no account to make." },
+     { question: "Is there a SnowWay app?",
+       answer: "Yes. SnowWay installs straight from your browser, with no app store needed. On iPhone, open snowway.app in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome and tap Install app. It's free." },
+     { question: "Is the SnowWay app free?",
+       answer: "Yes. The app and every forecast, ranking and guide on SnowWay are free. There's no account to make." },
      { question: "What's different about the app?",
        answer: "It opens full screen from your home screen, straight to the powder rankings, without browser bars. Long-press the icon on Android for shortcuts to where it's snowing, the rankings and the powder report. If you lose signal on the mountain, it shows a no-signal page instead of a browser error." },
-     { question: "Can the Snow Way app send powder alerts?",
-       answer: "Yes. Tap Turn on notifications on this page or on any resort page, and Snow Way will notify you when a big storm is in the forecast. It works in Chrome, Edge and Firefox, on Android, in Safari on a Mac, and on iPhone and iPad once Snow Way is on your Home Screen (iOS 16.4 or later)." },
+     { question: "Can the SnowWay app send powder alerts?",
+       answer: "Yes. Tap Turn on notifications on this page or on any resort page, and SnowWay will notify you when a big storm is in the forecast. It works in Chrome, Edge and Firefox, on Android, in Safari on a Mac, and on iPhone and iPad once SnowWay is on your Home Screen (iOS 16.4 or later)." },
      { question: "Does it update automatically?",
        answer: "Yes. The app always loads the latest forecasts and pages from snowway.app, so there's nothing to update." }
    ] %>
-<% content_for(:title, "Get the Snow Way App: Free Ski Snow Forecasts on Your Phone") %>
-<% content_for(:description, "Put Snow Way on your home screen: free powder rankings and 7-day snow forecasts for 180+ ski resorts, full screen, no app store needed. Install in two taps.") %>
+<% content_for(:title, "Get the SnowWay App: Free Ski Snow Forecasts on Your Phone") %>
+<% content_for(:description, "Put SnowWay on your home screen: free powder rankings and 7-day snow forecasts for 180+ ski resorts, full screen, no app store needed. Install in two taps.") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
-        { "@type" => "WebApplication", "name" => "Snow Way", "url" => "https://snowway.app/", "applicationCategory" => "WeatherApplication",
+        { "@type" => "WebApplication", "name" => "SnowWay", "url" => "https://snowway.app/", "applicationCategory" => "WeatherApplication",
           "operatingSystem" => "iOS, Android, Windows, macOS", "browserRequirements" => "Requires a modern web browser",
           "description" => "Ski resorts ranked by the next 7 days of snow, with forecasts and snow reports for 180+ resorts.",
           "offers" => { "@type" => "Offer", "price" => "0", "priceCurrency" => "USD" }, "publisher" => { "@id" => "https://snowway.app/#organization" } },
@@ -29,12 +29,12 @@
     <div class="flex items-center gap-4 mb-6">
       <img src="/icons/icon-192.png" alt="" width="72" height="72" class="w-[72px] h-[72px] rounded-2xl shrink-0">
       <div>
-        <h1 class="text-3xl md:text-4xl font-extrabold leading-tight">Get the Snow Way app</h1>
+        <h1 class="text-3xl md:text-4xl font-extrabold leading-tight">Get the SnowWay app</h1>
         <p class="text-slate-400">Free. No app store, no account.</p>
       </div>
     </div>
 
-    <p class="text-lg text-slate-200 mb-6">Snow Way ranks 180+ ski resorts by the next 7 days of snow. Put it on your home screen and it opens like any other app: full screen, one tap, straight to where the powder is.</p>
+    <p class="text-lg text-slate-200 mb-6">SnowWay ranks 180+ ski resorts by the next 7 days of snow. Put it on your home screen and it opens like any other app: full screen, one tap, straight to where the powder is.</p>
 
     <% if AppLinks.app_store_url %>
       <section class="mb-8 bg-slate-800/60 border border-slate-700 rounded-2xl p-5">
@@ -48,7 +48,7 @@
     <% end %>
 
     <div class="mb-8">
-      <a href="#install-steps" data-install-target="button" data-action="install#install" class="hidden bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold text-lg rounded-xl px-6 py-3 transition">Install Snow Way</a>
+      <a href="#install-steps" data-install-target="button" data-action="install#install" class="hidden bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold text-lg rounded-xl px-6 py-3 transition">Install SnowWay</a>
     </div>
 
     <section id="install-steps" class="scroll-mt-20 mb-10">
@@ -80,7 +80,7 @@
       <li class="bg-slate-800/40 border border-slate-700 rounded-xl p-4"><strong class="block text-white mb-1">Full screen</strong><span class="text-slate-300 text-sm">No browser bars, more room for forecasts and snow tables.</span></li>
       <li class="bg-slate-800/40 border border-slate-700 rounded-xl p-4"><strong class="block text-white mb-1">Shortcuts</strong><span class="text-slate-300 text-sm">On Android, long-press the icon for where it's snowing, the rankings or the powder report.</span></li>
       <li class="bg-slate-800/40 border border-slate-700 rounded-xl p-4"><strong class="block text-white mb-1">Always current</strong><span class="text-slate-300 text-sm">Nothing to update. It loads the latest forecasts every time you open it.</span></li>
-      <li class="sm:col-span-2 bg-slate-800/40 border border-slate-700 rounded-xl p-4"><strong class="block text-white mb-1">Powder alerts</strong><span class="text-slate-300 text-sm">Turn on notifications and we'll tell you when a big storm is coming. On iPhone, this works once Snow Way is on your Home Screen.</span></li>
+      <li class="sm:col-span-2 bg-slate-800/40 border border-slate-700 rounded-xl p-4"><strong class="block text-white mb-1">Powder alerts</strong><span class="text-slate-300 text-sm">Turn on notifications and we'll tell you when a big storm is coming. On iPhone, this works once SnowWay is on your Home Screen.</span></li>
       <li class="sm:col-span-2 bg-slate-800/40 border border-slate-700 rounded-xl p-4"><strong class="block text-white mb-1">Ski crews</strong><span class="text-slate-300 text-sm">Send one link to your group chat. Everyone adds their pass, and you see which resorts you can all ski, ranked by the snow coming. <%= link_to "Start a crew", new_crew_path, class: "text-cyan-300 underline underline-offset-2" %>.</span></li>
     </ul>
 
@@ -88,7 +88,7 @@
 
     <%= render "shared/inline_signup", magnet: "powder-calendar", id: "app-page" %>
 
-    <%= render "shared/faq", faqs: faqs, heading: "Snow Way app questions" %>
+    <%= render "shared/faq", faqs: faqs, heading: "SnowWay app questions" %>
 
     <p class="text-slate-300 mb-10">Start with <%= link_to "where it's snowing right now", where_is_it_snowing_path, class: "text-cyan-300 underline underline-offset-2" %> or the <%= link_to "powder rankings", resorts_path, class: "text-cyan-300 underline underline-offset-2" %>.</p>
   </main>

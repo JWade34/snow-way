@@ -11,7 +11,7 @@ class Admin::BaseController < ApplicationController
     password = ENV["ADMIN_PASSWORD"].to_s
     return head(:not_found) if password.length < 12
 
-    authenticate_or_request_with_http_basic("Snow Way admin") do |user, pass|
+    authenticate_or_request_with_http_basic("SnowWay admin") do |user, pass|
       ActiveSupport::SecurityUtils.secure_compare(user, "justin") & ActiveSupport::SecurityUtils.secure_compare(pass, password)
     end
   end

@@ -28,7 +28,7 @@
      ({ question: "Which region of the western US gets the most powder days?", answer: findings.find { |f| f.start_with?("#{best_region} resorts") } } if br),
      { question: "How was this measured?", answer: "From measured snow, not a weather model. Each resort is matched by hand to a USDA SNOTEL snow station on the mountain or in the same drainage, and we counted the days in July 2015 to June 2025 when the station's snow-water reading rose 0.1 inch or more (about an inch of snow) on a day averaging 34°F or colder, so rain doesn't count. Resorts without a close station are left out rather than estimated. Eastern and Canadian resorts, which have no SNOTEL stations, are listed separately using the nearest NOAA weather station within 5 miles." }
    ].compact %>
-<% content_for(:title, "Powder Day Odds: Which Ski Resorts Get Snow Most Often | Snow Way") %>
+<% content_for(:title, "Powder Day Odds: Which Ski Resorts Get Snow Most Often | SnowWay") %>
 <% content_for(:description, "10 years of measured snow at #{season.size} western US ski resorts: #{findings.first} Free data download.".truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -49,7 +49,7 @@
   <%= render "shared/header" %>
   <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
     <%= render "shared/breadcrumbs", crumbs: [ [ "Powder Day Odds", nil ] ] %>
-    <p class="text-cyan-300 text-xs font-bold uppercase tracking-widest mb-2">Snow Way data study</p>
+    <p class="text-cyan-300 text-xs font-bold uppercase tracking-widest mb-2">SnowWay data study</p>
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Powder day odds: which ski resorts get new snow most often</h1>
     <%= render "shared/byline", date: study_date %>
     <p class="text-slate-300 mb-6">10 seasons of measured snow, <%= season.size %> western US resorts, one question: how often does it actually snow? We matched each resort to a USDA snow station on or near the mountain and counted every day with about an inch or more of new snow, November through April.</p>

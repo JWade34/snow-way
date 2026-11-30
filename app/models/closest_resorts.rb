@@ -1,5 +1,5 @@
 # "Closest ski resort to Dallas / Texas / Florida" pages: real driving times (db/closest_resorts.yml, OSRM) from the
-# cities in db/closest_origins.yml to the nearest US resorts Snow Way tracks.
+# cities in db/closest_origins.yml to the nearest US resorts SnowWay tracks.
 class ClosestResorts
   ORIGINS = Rails.root.join("db/closest_origins.yml")
   TIMES = Rails.root.join("db/closest_resorts.yml")

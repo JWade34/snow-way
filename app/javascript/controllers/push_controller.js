@@ -1,8 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
 
 // Powder alerts as phone notifications (Web Push). Works in Chrome, Edge, Firefox and Android, in Safari on a Mac,
-// and on iPhone once Snow Way is on the Home Screen (iOS 16.4+). iPhone visitors in Safari get the install steps instead.
-// Inside the Snow Way phone apps it uses native notifications instead (Capacitor PushNotifications): Apple push on
+// and on iPhone once SnowWay is on the Home Screen (iOS 16.4+). iPhone visitors in Safari get the install steps instead.
+// Inside the SnowWay phone apps it uses native notifications instead (Capacitor PushNotifications): Apple push on
 // iPhone, Firebase Cloud Messaging on Android. The layout's native-push meta says the server can send to this app.
 // One device can follow several resorts; each alert is remembered in localStorage so the button shows "on".
 export default class extends Controller {

@@ -1,14 +1,14 @@
 <% entries = @entries %>
 <% states = NightSkiing.states %>
 <% by_state = entries.group_by { |e| e.resort.state_province }.sort_by { |s, l| [ -l.size, s ] } %>
-<% answer = "#{entries.size} of the #{NightSkiing.checked_count} North American ski resorts Snow Way checked run night skiing this season, most of them in #{by_state.first(3).map(&:first).to_sentence}." %>
+<% answer = "#{entries.size} of the #{NightSkiing.checked_count} North American ski resorts SnowWay checked run night skiing this season, most of them in #{by_state.first(3).map(&:first).to_sentence}." %>
 <% faqs = [] %>
 <% faqs << { question: "Which ski resorts offer night skiing?", answer: "#{answer} The full list with nights and hours is below." } %>
 <% by_state.first(6).each do |state, list| %>
   <% faqs << { question: "Where can you night ski in #{state}?", answer: "#{list.map { |e| "#{e.resort.name}#{" (#{NightSkiing.line(e.info)})" if NightSkiing.line(e.info)}" }.to_sentence}." } %>
 <% end %>
 <% faqs << { question: "Is night skiing cheaper?", answer: "Usually. Night tickets listed on resort sites include #{entries.select { |e| e.info["ticket_note"].present? }.first(3).map { |e| "#{e.resort.name}: #{e.info["ticket_note"].sub(/\.\z/, "")}" }.join("; ")}." } if entries.count { |e| e.info["ticket_note"].present? } >= 2 %>
-<% content_for(:title, fit_title("Night Skiing: #{entries.size} Ski Resorts With Night Skiing (Nights, Hours) | Snow Way", "Night Skiing: Resorts, Nights and Hours | Snow Way")) %>
+<% content_for(:title, fit_title("Night Skiing: #{entries.size} Ski Resorts With Night Skiing (Nights, Hours) | SnowWay", "Night Skiing: Resorts, Nights and Hours | SnowWay")) %>
 <% content_for(:description, "#{answer} Nights, hours, lit runs and night ticket prices from each resort's site, plus a near-me finder.".truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [

@@ -17,7 +17,7 @@
 <% faqs << { question: "What does #{t.name} do for New Year's Eve?", answer: t.nye.map { |e| "#{sn.(e["name"])} (#{fmt.(e["date"])})" }.to_sentence + "." } if t.nye.any? %>
 <% faqs << { question: "When should I book a Christmas trip to #{t.name}?", answer: "As early as you can. Christmas to New Year's is the busiest week of the ski season, and lodging close to the lifts sells out first. Reserve ski school and rentals ahead too." } %>
 <% faqs << { question: "What airport do you fly into for #{t.name}?", answer: "#{t.airports.to_sentence}." } if t.airports.any? %>
-<% content_for(:title, fit_title("Christmas in #{t.name} #{year}: Events, Snow & Where to Stay | Snow Way", "Christmas in #{t.name} #{year}: Events & Snow | Snow Way", "Christmas in #{t.name} #{year} | Snow Way")) %>
+<% content_for(:title, fit_title("Christmas in #{t.name} #{year}: Events, Snow & Where to Stay | SnowWay", "Christmas in #{t.name} #{year}: Events & Snow | SnowWay", "Christmas in #{t.name} #{year} | SnowWay")) %>
 <% content_for(:description, "Christmas in #{t.name} #{year}: #{t.events.first(2).map { |e| e["name"] }.to_sentence.presence || "holiday events"}, New Year's Eve, December snow odds from 10 seasons of station data, and Christmas-week hotels.".truncate(158, separator: " ")) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -33,7 +33,7 @@
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Christmas in <%= t.name %> <%= year %></h1>
     <%= render "shared/byline", date: checked %>
     <section class="tldr mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
-      <p class="text-slate-200 leading-relaxed"><strong>Snow Way's short answer:</strong> <%= faqs.first[:answer] %> <%= faqs.second[:answer] %></p>
+      <p class="text-slate-200 leading-relaxed"><strong>SnowWay's short answer:</strong> <%= faqs.first[:answer] %> <%= faqs.second[:answer] %></p>
       <p class="text-slate-400 text-xs mt-3">Events checked <%= checked.strftime("%B %-d, %Y") %> against official town and resort calendars; each one links its source. Dates can change, so confirm before you go.</p>
     </section>
 
@@ -91,7 +91,7 @@
         <a href="<%= Affiliate.hotels_url(lead, checkin: nin, checkout: nout, place: t.place) %>" target="_blank" rel="sponsored nofollow noopener" class="text-center border border-slate-600 hover:border-cyan-400 rounded-lg py-2">Hotels for New Year's (Dec 30 to Jan 2)</a>
         <a href="<%= Affiliate.vrbo_url(lead, checkin: nin, checkout: nout, place: t.place) %>" target="_blank" rel="sponsored nofollow noopener" class="text-center border border-slate-600 hover:border-cyan-400 rounded-lg py-2">Rentals for New Year's</a>
       </div>
-      <%= affiliate_disclosure("Hotel and rental links go to Booking.com and Vrbo; if you book, Snow Way may earn a commission at no extra cost to you.", css: "mt-3") %>
+      <%= affiliate_disclosure("Hotel and rental links go to Booking.com and Vrbo; if you book, SnowWay may earn a commission at no extra cost to you.", css: "mt-3") %>
     </section>
 
     <p class="text-slate-300 mb-8">More: <%= link_to "best ski resorts for Christmas", christmas_skiing_path, class: "text-cyan-300 underline" %> · <%= link_to "ski resorts open now", open_now_path, class: "text-cyan-300 underline" %> · <%= link_to "pass blackout dates", "/ski-pass-blackout-dates", class: "text-cyan-300 underline" %> · <%= link_to "gifts for skiers", guide_path("gifts-for-skiers"), class: "text-cyan-300 underline" %><% ChristmasTown.all.reject { _1.slug == t.slug }.each do |o| %> · <%= link_to "Christmas in #{o.name}", o.path, class: "text-cyan-300 underline" %><% end %></p>

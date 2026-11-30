@@ -4,7 +4,7 @@
 <% faqs = [ { question: "What is the best ski resort for beginners?", answer: answer } ] %>
 <% items.group_by { |i| @resorts[i["slug"]].state_province }.each do |state, l| %><% faqs << { question: "What is the best ski resort for beginners in #{state}?", answer: "#{name.(l.first)}. #{l.first["why"]}" } %><% end %>
 <% faqs << { question: "What percentage of beginner terrain should a resort have for first-timers?", answer: "More matters less than where it is. A separate learning area with slow lifts or magic carpets, away from fast traffic, helps most. After that, look for plenty of easy green and blue runs to progress on." } %>
-<% content_for(:title, fit_title("Best Ski Resorts for Beginners (#{Date.current.year}-#{(Date.current.year + 1) % 100}): Learning Areas Compared | Snow Way", "Best Ski Resorts for Beginners | Snow Way")) %>
+<% content_for(:title, fit_title("Best Ski Resorts for Beginners (#{Date.current.year}-#{(Date.current.year + 1) % 100}): Learning Areas Compared | SnowWay", "Best Ski Resorts for Beginners | SnowWay")) %>
 <% content_for(:description, "#{answer} Learning areas, first-timer programs and this week's snow.".truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -48,7 +48,7 @@
         </section>
       <% end %>
     </div>
-    <%= affiliate_disclosure("Hotel and rental links may earn Snow Way a commission.", css: "mb-8") %>
+    <%= affiliate_disclosure("Hotel and rental links may earn SnowWay a commission.", css: "mb-8") %>
     <h2 class="text-xl font-bold mb-3">Before your first day</h2>
     <ul class="text-sm text-slate-300 space-y-1 mb-10">
       <li><%= link_to "How to ski: a first-day guide", guide_path("how-to-ski"), class: "text-cyan-300 underline underline-offset-2" %></li>

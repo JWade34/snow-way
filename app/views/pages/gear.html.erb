@@ -1,4 +1,4 @@
-<% content_for(:title, "What I Ride: Justin McKelvey's Snow Gear | Snow Way") %>
+<% content_for(:title, "What I Ride: Justin McKelvey's Snow Gear | SnowWay") %>
 <% content_for(:description, "The boards, boots, bindings, and outerwear Justin McKelvey actually rides, from a former snowboard shop owner and Vail local, with an honest note on each.") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -11,7 +11,7 @@
     <%= render "shared/breadcrumbs", crumbs: [ [ "Justin McKelvey", author_path ], [ "What I ride", nil ] ] %>
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3">What I ride</h1>
     <p class="text-slate-300 mb-2">The gear I actually own and use, from someone who used to run a snowboard shop. No free samples, no paid spots, just what's in my closet and what I think of it.</p>
-    <p class="text-slate-400 text-xs mb-8">Shop links are affiliate links: Snow Way may earn a commission at no cost to you. <%= link_to "Disclosure", affiliate_disclosure_path, class: "underline" %>.</p>
+    <p class="text-slate-400 text-xs mb-8">Shop links are affiliate links: SnowWay may earn a commission at no cost to you. <%= link_to "Disclosure", affiliate_disclosure_path, class: "underline" %>.</p>
     <% GearItem.by_category(@items).each do |category, items| %>
       <h2 class="text-xl font-bold mt-8 mb-3"><%= category %></h2>
       <ul class="space-y-3">
