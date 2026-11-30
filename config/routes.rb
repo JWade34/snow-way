@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   scope "api/app", controller: "api/app", defaults: { format: :json }, format: false do
     get "powder", action: :powder, as: :api_app_powder
     get "resorts", action: :resorts, as: :api_app_resorts
+    get "mine", action: :mine, as: :api_app_mine
     get "resorts/:slug", action: :resort, as: :api_app_resort
   end
   get ".well-known/assetlinks.json" => "app_links#assetlinks", format: false, defaults: { format: :json }

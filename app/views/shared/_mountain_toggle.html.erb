@@ -1,0 +1,11 @@
+<%# locals: (resort:) -%>
+<%# Phone apps only: star a resort into "My mountains" and mark one as home. Saved on the phone. -%>
+<div data-controller="my-mountains" data-my-mountains-mode-value="toggle" data-my-mountains-slug-value="<%= resort.slug %>"
+     class="hidden">
+ <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+  <button type="button" data-action="my-mountains#toggle" data-my-mountains-target="star" aria-pressed="false"
+          class="rounded-full border border-slate-600 aria-pressed:border-amber-400 aria-pressed:text-amber-300 px-4 py-2.5 text-sm font-semibold text-slate-200 cursor-pointer"><span data-my-mountains-target="starLabel">☆ Add to my mountains</span></button>
+  <button type="button" data-action="my-mountains#makeHome" data-my-mountains-target="home" aria-pressed="false"
+          class="rounded-full border border-slate-600 aria-pressed:border-cyan-400 aria-pressed:text-cyan-300 px-4 py-2.5 text-sm font-semibold text-slate-200 cursor-pointer"><span data-my-mountains-target="homeLabel">Make it my home mountain</span></button>
+</div>
+</div>

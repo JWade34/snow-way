@@ -1,0 +1,6 @@
+<%# Phone apps only: the visitor's home mountain first, then the resorts they starred. Hidden on the website. -%>
+<section data-controller="my-mountains" data-my-mountains-mode-value="list" class="hidden mb-6 bg-slate-800/60 border border-slate-700 rounded-2xl p-5 text-left" aria-label="My mountains">
+  <h2 class="text-lg font-bold mb-2">My mountains</h2>
+  <p data-my-mountains-target="empty" class="hidden text-slate-400 text-sm">Open any resort and tap ☆ to add it here. Tap "Make it my home mountain" on the one you ski most and it shows up first.</p>
+  <ol data-my-mountains-target="items" class="space-y-1"></ol>
+</section>

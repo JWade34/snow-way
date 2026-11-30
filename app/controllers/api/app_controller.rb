@@ -32,6 +32,14 @@ module Api
       render json: { resorts: list.first(q.present? ? 25 : 50).map { |r| { slug: r.slug, name: r.name, region: region(r) } } }
     end
 
+    # "My mountains" on the app home: the starred resorts, in the order given (home mountain first).
+    def mine
+      slugs = params[:slugs].to_s.split(",").map(&:strip).compact_blank.uniq.first(20)
+      by_slug = Resort.where(slug: slugs).index_by(&:slug)
+      week, three = Resort.projected_totals(days: 7), Resort.projected_totals(days: 3)
+      render json: { resorts: slugs.filter_map { |s| by_slug[s] }.map { |r| card(r, week, three) } }
+    end
+
     def resort
       r = Resort.find_by!(slug: params[:slug])
       render json: card(r, Resort.projected_totals(days: 7), Resort.projected_totals(days: 3))

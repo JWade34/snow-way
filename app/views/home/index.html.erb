@@ -74,6 +74,7 @@
       </datalist>
     </form>
 
+    <%= render "shared/my_mountains" if native_app? %>
     <% if @top_resort %>
       <% total = @top_resort.projected_snowfall_7_day %>
       <section class="top-card bg-slate-800/60 border border-slate-700 rounded-2xl p-5 text-center mb-6" aria-labelledby="top-resort">
