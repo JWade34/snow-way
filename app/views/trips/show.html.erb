@@ -109,7 +109,15 @@
         <h2 id="stay-h" class="text-lg font-extrabold text-white">Places to stay</h2>
         <a href="<%= Affiliate.vrbo_url(@trip.resort, checkin: @trip.starts_on, checkout: @trip.ends_on, adults: @trip.adults) %>" target="_blank" rel="sponsored nofollow noopener" class="flex items-center justify-between rounded-xl bg-slate-800/60 border border-slate-600 hover:border-cyan-400 px-4 py-3 no-underline text-white font-bold">Condos for <%= @trip.adults %> near <%= @trip.resort.name %><span aria-hidden="true">›</span></a>
         <a href="<%= Affiliate.hotels_url(@trip.resort, checkin: @trip.starts_on, checkout: @trip.ends_on, adults: @trip.adults) %>" target="_blank" rel="sponsored nofollow noopener" class="flex items-center justify-between rounded-xl bg-slate-800/60 border border-slate-600 hover:border-cyan-400 px-4 py-3 no-underline text-white font-bold">Hotels, <%= @trip.dates_label %><span aria-hidden="true">›</span></a>
-        <a href="<%= Affiliate.flights_url(@trip.resort.nearest_airport_code, checkin: @trip.starts_on, checkout: @trip.ends_on) %>" target="_blank" rel="sponsored nofollow noopener" class="flex items-center justify-between rounded-xl bg-slate-800/60 border border-slate-600 hover:border-cyan-400 px-4 py-3 no-underline text-white font-bold">Flights to <%= @trip.resort.nearest_airport_code %><span aria-hidden="true">›</span></a>
+        <% to = @trip.resort.nearest_airport_code; from = @me&.home_airport %>
+        <a href="<%= Affiliate.flights_url(to, checkin: @trip.starts_on, checkout: @trip.ends_on, from: from) %>" target="_blank" rel="sponsored nofollow noopener" class="flex items-center justify-between rounded-xl bg-slate-800/60 border border-slate-600 hover:border-cyan-400 px-4 py-3 no-underline text-white font-bold"><%= from && from != to ? "Your flight: #{from} to #{to}" : "Flights to #{to}" %><span aria-hidden="true">›</span></a>
+        <% if @me %>
+          <%= form_with url: trip_airport_path(@trip.token), class: "flex items-center gap-2 text-sm" do %>
+            <label for="home_airport" class="text-slate-400"><%= from ? "Flying from" : "Flying? Your airport" %></label>
+            <input id="home_airport" name="home_airport" value="<%= from %>" maxlength="3" placeholder="AUS" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" class="w-20 uppercase rounded-lg bg-slate-900 border border-slate-600 px-3 py-2 text-white text-center font-bold">
+            <button type="submit" class="rounded-lg border border-slate-600 hover:border-cyan-400 px-3 py-2 font-bold text-white cursor-pointer">Save</button>
+          <% end %>
+        <% end %>
         <%= affiliate_disclosure("Searches use your trip dates and group size. Bookings may earn SnowWay a commission.", css: "mt-1") %>
       </section>
 

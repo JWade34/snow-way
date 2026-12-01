@@ -65,4 +65,14 @@ class TripsTest < ActionDispatch::IntegrationTest
     long = @crew.trips.build(resort: @vail, starts_on: Date.current, ends_on: Date.current + 20)
     assert_not long.valid?
   end
+
+  test "setting your airport turns the flight link into your own round trip" do
+    post trip_airport_path(@trip.token), params: { home_airport: "aus" }
+    assert_equal "AUS", @host.reload.home_airport
+    get trip_page_path(@trip.token)
+    to = @vail.nearest_airport_code
+    assert_select "#stay a[href*='kayak.com/flights/AUS-#{to}/#{@trip.starts_on.iso8601}/#{@trip.ends_on.iso8601}']", text: /Your flight: AUS to #{to}/
+    post trip_airport_path(@trip.token), params: { home_airport: "not an airport" }
+    assert_nil @host.reload.home_airport
+  end
 end

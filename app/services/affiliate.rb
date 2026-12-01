@@ -87,8 +87,10 @@ module Affiliate
   end
 
   # Kayak searches convert through Stay22 Let Me Allez, like Booking.com.
-  def flights_url(airport, checkin: Date.current + 2, checkout: Date.current + 5)
-    "https://www.kayak.com/flights/#{airport}/#{checkin.iso8601}/#{checkout.iso8601}?sort=bestflight_a"
+  # from: the traveler's home airport (trip pages), so the search is that person's real round trip.
+  def flights_url(airport, checkin: Date.current + 2, checkout: Date.current + 5, from: nil)
+    route = from.present? && from != airport ? "#{from}-#{airport}" : airport
+    "https://www.kayak.com/flights/#{route}/#{checkin.iso8601}/#{checkout.iso8601}?sort=bestflight_a"
   end
 
   def cars_url(airport, checkin: Date.current + 2, checkout: Date.current + 5)

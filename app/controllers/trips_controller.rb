@@ -22,6 +22,14 @@ class TripsController < ApplicationController
     redirect_to trip_page_path(@trip.token, joined: (status == "in" ? 1 : nil))
   end
 
+  # "Flying from?": this person's home airport, so their flight link is their real round trip.
+  def airport
+    me = crew_member_for(@trip.crew)
+    code = params[:home_airport].to_s.strip.upcase[/\A[A-Z]{3}\z/]
+    me&.update(home_airport: code)
+    redirect_to trip_page_path(@trip.token, anchor: "stay")
+  end
+
   # Add to calendar: an all-day event for the trip dates.
   def calendar
     url = trip_page_url(@trip.token, host: "snowway.app", protocol: "https")

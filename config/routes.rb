@@ -85,6 +85,7 @@ Rails.application.routes.draw do
   post "plan" => "plans#create", as: :plan_trip
   get "trip/:token" => "trips#show", as: :trip_page, constraints: { token: /[a-z0-9]{8}/ }
   post "trip/:token/rsvp" => "trips#rsvp", as: :trip_rsvp, constraints: { token: /[a-z0-9]{8}/ }
+  post "trip/:token/airport" => "trips#airport", as: :trip_airport, constraints: { token: /[a-z0-9]{8}/ }
   get "trip/:token/calendar.ics" => "trips#calendar", as: :trip_calendar, constraints: { token: /[a-z0-9]{8}/ }, format: false
   get "black-friday-ski-deals" => "pages#black_friday", as: :black_friday_deals
   match "unsubscribe/:token" => "subscribers#unsubscribe", via: [ :get, :post ], as: :unsubscribe
