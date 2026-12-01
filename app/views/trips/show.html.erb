@@ -30,6 +30,9 @@
     </section>
 
     <div class="px-4 pt-5 space-y-6">
+      <% if params[:created] && @me %>
+        <p role="status" class="rounded-xl bg-cyan-400/15 border border-cyan-400/50 text-cyan-100 px-4 py-3"><strong class="text-white">Your trip is ready.</strong> Send it to the crew below. Friends join with one tap, no app needed.</p>
+      <% end %>
       <% if params[:joined] && @status == "in" %>
         <p role="status" class="rounded-xl bg-cyan-400 text-slate-900 font-extrabold px-4 py-3 text-center">You're in. We'll tell you when the snow for your dates changes.</p>
       <% end %>

@@ -5,6 +5,13 @@ module CrewCookies
 
   private
 
+  # Crews this device still belongs to (the :crews cookie also remembers crews you've left), newest first.
+  def my_crews
+    tokens = cookies.signed[:crews].to_s.split(",")
+    Crew.where(token: tokens).includes(:members).select { |c| c.members.any? { |m| m.member_token == cookies.signed["crew_#{c.token}"] } }
+        .sort_by { |c| -tokens.index(c.token).to_i }
+  end
+
   def crew_member_for(crew) = crew.members.find_by(member_token: cookies.signed["crew_#{crew.token}"])
 
   def remember(crew, member)

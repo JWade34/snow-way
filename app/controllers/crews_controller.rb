@@ -113,13 +113,6 @@ class CrewsController < ApplicationController
 
   def resort_names = @resort_names = Resort.order(:name).pluck(:name)
 
-  # Crews this device still belongs to (the :crews cookie also remembers crews you've left).
-  def my_crews
-    tokens = cookies.signed[:crews].to_s.split(",")
-    Crew.where(token: tokens).includes(:members).select { |c| c.members.any? { |m| m.member_token == cookies.signed["crew_#{c.token}"] } }
-        .sort_by { |c| -tokens.index(c.token).to_i }
-  end
-
   def find_crew
     @crew = Crew.find_by!(token: params[:token])
   end

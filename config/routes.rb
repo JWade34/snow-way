@@ -81,6 +81,8 @@ Rails.application.routes.draw do
   post "crew/:token/rsvp" => "crews#rsvp", as: :crew_rsvp, constraints: { token: /[a-z0-9]{8}/ }
   post "crew/:token/home" => "crews#home", as: :crew_home, constraints: { token: /[a-z0-9]{8}/ }
   get "crew/:token/claim" => "crews#claim", as: :crew_claim, constraints: { token: /[a-z0-9]{8}/ }
+  get "plan" => "plans#show", as: :plan
+  post "plan" => "plans#create", as: :plan_trip
   get "trip/:token" => "trips#show", as: :trip_page, constraints: { token: /[a-z0-9]{8}/ }
   post "trip/:token/rsvp" => "trips#rsvp", as: :trip_rsvp, constraints: { token: /[a-z0-9]{8}/ }
   get "trip/:token/calendar.ics" => "trips#calendar", as: :trip_calendar, constraints: { token: /[a-z0-9]{8}/ }, format: false
