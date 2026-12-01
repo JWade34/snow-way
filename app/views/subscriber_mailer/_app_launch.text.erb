@@ -1,0 +1,16 @@
+<% if AppLaunch.launch_week? %>NEW: THE SNOWWAY APP
+I just got back from Thanksgiving in Red River and Taos. SnowWay had the storm days ahead, and it was right: it started snowing as we drove into town. Finding our Airbnb cabin in a white-out was a different story.
+
+SnowWay is now a real iPhone app. Free on the App Store, no account. If you're heading to the mountains over the holidays, three things help:
+- Powder alerts. Pick your mountains and it tells you when a big storm lines up.
+- Crews. Send one link to the family group chat. Everyone adds their pass, and you see which resorts you can all ski, ranked by the snow coming.
+- Widgets. The top powder pick and your home mountain right on your Home Screen.
+
+Get the free app: <%= AppLaunch.url(campaign) %>
+On Android, open snowway.app in Chrome and tap Install app.
+
+Know someone skiing over Christmas? Forward this to them. And where are you skiing this season? Hit reply. I haven't picked yet. Vail, Brighton and Tahoe are my usual.
+
+<% elsif AppLaunch.reminder? %>New: the SnowWay iPhone app is free on the App Store, with powder alerts and crews for your holiday trip: <%= AppLaunch.url(campaign) %>
+
+<% end %>

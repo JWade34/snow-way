@@ -12,9 +12,9 @@ class WeeklyReportJob < ApplicationJob
     totals = Resort.projected_totals.slice(*Resort.north_america.ids)
     resorts = Resort.where(id: totals.keys).index_by(&:id)
     ranked = totals.sort_by { |_, v| -v }.filter_map { |id, v| [ resorts[id], v ] if resorts[id] }.first(8)
-    return if ranked.empty? || ranked.first.last < MIN_TOP_INCHES
+    return if ranked.empty? || (ranked.first.last < MIN_TOP_INCHES && !AppLaunch.launch_week?)
 
-    send_push(ranked)
+    send_push(ranked) if ranked.first.last >= MIN_TOP_INCHES
 
     Subscriber.where(weekly_report: true, unsubscribed_at: nil)
       .where("weekly_sent_at IS NULL OR weekly_sent_at < ?", 6.days.ago)

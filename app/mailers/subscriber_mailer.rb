@@ -27,7 +27,11 @@ class SubscriberMailer < ApplicationMailer
     @month = SkiMonth.current
     resort, inches = ranked.first
     unsubscribe_headers
-    mail to: subscriber.email, subject: "Where it's snowing this week: #{resort.name} leads with #{inches.round}\""
+    subject = "Where it's snowing this week: #{resort.name} leads with #{inches.round}\""
+    if AppLaunch.launch_week?
+      subject = inches >= WeeklyReportJob::MIN_TOP_INCHES ? "The SnowWay app is out. Plus #{resort.name} leads with #{inches.round}\"" : "The SnowWay app is out (free)"
+    end
+    mail to: subscriber.email, subject:
   end
 
   # Thursday New England forecast for people who signed up on /new-england (Boston Globe readers).

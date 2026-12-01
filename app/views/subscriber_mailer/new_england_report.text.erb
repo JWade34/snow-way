@@ -1,4 +1,4 @@
-<% r = @report %><% lead = r.leader %>NEW ENGLAND SKI FORECAST (<%= Date.current.strftime("%B %-d") %>)
+<% r = @report %><% lead = r.leader %><%= render "subscriber_mailer/app_launch", campaign: "new_england" %>NEW ENGLAND SKI FORECAST (<%= Date.current.strftime("%B %-d") %>)
 <%= lead && lead.week > 0 ? "#{lead.resort.name} leads with #{lead.week.round(1)}\" over the next 7 days." : "No big snow in the 7-day forecast." %>
 Mid-mountain, next 7 days (summit in parentheses).
 <% r.by_state.each do |state, rows| %>

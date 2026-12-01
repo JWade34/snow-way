@@ -1,5 +1,5 @@
 <% resort, inches = @ranked.first %>
-WHERE IT'S SNOWING THIS WEEK (<%= Date.current.strftime("%B %-d") %>)
+<%= render "subscriber_mailer/app_launch", campaign: "weekly" %>WHERE IT'S SNOWING THIS WEEK (<%= Date.current.strftime("%B %-d") %>)
 <%= resort.name %> leads with <%= inches.round(1) %>" forecast over the next 7 days.
 
 <% @ranked.each_with_index do |(r, amount), i| %><%= i + 1 %>. <%= r.name %> (<%= r.state_province %>): <%= amount.round(1) %>"
