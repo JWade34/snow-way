@@ -39,12 +39,17 @@
         </div>
         <details class="group rounded-xl border <%= @when.key == "custom" ? "border-cyan-400" : "border-slate-700" %> bg-slate-800/40" <%= "open" if @when.key == "custom" %>>
           <summary class="cursor-pointer list-none px-4 py-3 font-bold text-white"><%= @when.key == "custom" ? "Your dates: #{@when.starts_on.strftime('%b %-d')} to #{@when.ends_on.strftime('%b %-d')}" : "Pick your own dates" %></summary>
-          <div class="px-4 pb-4 grid grid-cols-2 gap-3">
-            <div><label for="starts_on" class="block text-sm font-semibold text-slate-300 mb-1">First day</label>
-              <input id="starts_on" name="starts_on" type="date" min="<%= Date.current.iso8601 %>" value="<%= @when.starts_on.iso8601 if @when.key == "custom" %>" class="w-full rounded-lg bg-slate-900 border border-slate-600 px-3 py-2.5 text-white"></div>
-            <div><label for="ends_on" class="block text-sm font-semibold text-slate-300 mb-1">Last day</label>
-              <input id="ends_on" name="ends_on" type="date" min="<%= Date.current.iso8601 %>" value="<%= @when.ends_on.iso8601 if @when.key == "custom" %>" class="w-full rounded-lg bg-slate-900 border border-slate-600 px-3 py-2.5 text-white"></div>
-            <button type="submit" class="col-span-2 min-h-[48px] rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-extrabold cursor-pointer">Show picks for these dates</button>
+          <div class="px-4 pb-4 space-y-3" data-controller="range-calendar" data-range-calendar-min-value="<%= Date.current.iso8601 %>" data-range-calendar-max-value="<%= Trip::MAX_DAYS - 1 %>">
+            <input type="hidden" name="starts_on" value="<%= @when.starts_on.iso8601 if @when.key == "custom" %>" data-range-calendar-target="start">
+            <input type="hidden" name="ends_on" value="<%= @when.ends_on.iso8601 if @when.key == "custom" %>" data-range-calendar-target="end">
+            <div class="flex items-center justify-between">
+              <button type="button" data-action="range-calendar#prev" aria-label="Previous month" class="w-11 h-11 rounded-lg text-slate-300 hover:bg-slate-700 cursor-pointer text-xl">&lsaquo;</button>
+              <p class="font-extrabold text-white" data-range-calendar-target="month" aria-live="polite"></p>
+              <button type="button" data-action="range-calendar#next" aria-label="Next month" class="w-11 h-11 rounded-lg text-slate-300 hover:bg-slate-700 cursor-pointer text-xl">&rsaquo;</button>
+            </div>
+            <div class="grid grid-cols-7 gap-1" data-range-calendar-target="grid"></div>
+            <p class="text-sm text-slate-300 text-center" data-range-calendar-target="label" aria-live="polite"></p>
+            <button type="submit" data-range-calendar-target="submit" class="w-full min-h-[48px] rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-extrabold cursor-pointer disabled:opacity-40 disabled:cursor-default">Show picks for these dates</button>
           </div>
         </details>
       </div>
