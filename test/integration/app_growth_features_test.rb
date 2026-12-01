@@ -119,7 +119,7 @@ class AppGrowthFeaturesTest < ActionDispatch::IntegrationTest
     get "/", headers: app
     assert_select "html.native-app"
     assert_select "meta[name=viewport][content*='viewport-fit=cover']"
-    assert_select "nav.app-tabs a[data-tab]", 4
+    assert_select "nav.app-tabs a[data-tab]", 5
     assert_select "nav.app-tabs a[aria-current=page][data-tab=powder]"
     assert_select "aside[data-controller=promo]", count: 0
 
@@ -145,7 +145,7 @@ class AppGrowthFeaturesTest < ActionDispatch::IntegrationTest
     Apns.stub(:enabled?, true) do
       get "/", headers: android
       assert_select "html.native-app"
-      assert_select "nav.app-tabs a[data-tab]", 4
+      assert_select "nav.app-tabs a[data-tab]", 5
       assert_select "[data-controller=welcome] button[data-pass=epic]"
       assert_select "[data-controller=welcome]", text: /Siri|Step 2 of 4/, count: 0
       assert_select "[data-controller=welcome]", text: /Step 1 of 3/ # pass, location, then goal (no notifications without Firebase keys)

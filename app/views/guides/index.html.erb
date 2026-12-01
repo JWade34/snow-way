@@ -7,9 +7,25 @@
 <div class="min-h-screen">
   <%= render "shared/header" %>
   <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
-    <%= render "shared/breadcrumbs", crumbs: [ [ "Guides", nil ] ] %>
-    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Ski &amp; snowboard guides</h1>
-    <section class="mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
+    <div class="web-only"><%= render "shared/breadcrumbs", crumbs: [ [ "Guides", nil ] ] %></div>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= native_app? ? "Plan your trip" : "Ski & snowboard guides" %></h1>
+    <%# App only: the Plan tab lands here, so the trip-planning essentials come first, one tap each. %>
+    <% if native_app? %>
+      <% starts = [ [ "🗺️", "Plan a ski trip", "Step by step, from dates to packing", guide_path("how-to-plan-a-ski-trip") ],
+                    [ "💵", "What a ski trip costs", "Tickets, lodging, rentals, food", guide_path("ski-trip-cost") ],
+                    [ "🎟️", "Ikon vs Epic", "Which pass fits where you ski", ikon_vs_epic_path ],
+                    [ "🧥", "What to wear skiing", "Layers for cold and powder days", guide_path("what-to-wear-skiing") ] ] %>
+      <ul class="grid grid-cols-2 gap-2.5 mb-8">
+        <% starts.each do |icon, name, blurb, path| %>
+          <li><a href="<%= path %>" class="block h-full bg-slate-800/60 border border-slate-700 hover:border-cyan-500 rounded-2xl p-3.5 transition">
+            <span aria-hidden="true" class="text-2xl block mb-1.5"><%= icon %></span>
+            <span class="font-bold block text-sm leading-snug"><%= name %></span>
+            <span class="text-slate-400 text-xs leading-snug block mt-0.5"><%= blurb %></span>
+          </a></li>
+        <% end %>
+      </ul>
+    <% end %>
+    <section class="web-only mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed">SnowWay has <%= @guides.size %> guides for skiers and snowboarders across five topics: trip planning, skiing, snowboarding, gear, and comparisons, plus free ski and snowboard size calculators and two free printable PDFs. Every guide is written by <%= link_to "Justin McKelvey", author_path, rel: "author", class: "text-cyan-300 underline underline-offset-2" %>, a former Vail and Salt Lake City local.</p>
     </section>
     <h2 class="text-xl font-bold mb-3">Browse by topic</h2>

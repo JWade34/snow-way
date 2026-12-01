@@ -34,6 +34,16 @@ class MyMountainsTest < ActionDispatch::IntegrationTest
     Resort.alias_method :projected_snowfall_7_day, :real_snowfall_7_day
   end
 
+  test "the app has a Plan tab that opens trip-planning essentials" do
+    get root_url, headers: { "User-Agent" => APP_UA }
+    assert_select "a[data-tab=plan][href=?]", guides_path
+    get guides_url, headers: { "User-Agent" => APP_UA }
+    assert_select "h1", "Plan your trip"
+    assert_select "a[data-tab=plan][aria-current=page]"
+    get guides_url
+    assert_select "h1", "Ski & snowboard guides"
+  end
+
   test "app home has the My mountains card" do
     get root_url, headers: { "User-Agent" => APP_UA }
     assert_select "section[data-my-mountains-mode-value=list]"
