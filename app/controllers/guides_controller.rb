@@ -1,6 +1,10 @@
 class GuidesController < ApplicationController
+  include CrewCookies
+
   def index
     @guides = Guide.all
+    # The app's Plan tab lands here: this phone's upcoming trips come first.
+    @my_trips = Trip.upcoming.where(crew_id: my_crews.map(&:id)).includes(:resort, :crew, :rsvps).limit(5) if native_app?
   end
 
   def topic

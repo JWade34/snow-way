@@ -9,7 +9,27 @@
   <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
     <div class="web-only"><%= render "shared/breadcrumbs", crumbs: [ [ "Guides", nil ] ] %></div>
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= native_app? ? "Plan your trip" : "Ski & snowboard guides" %></h1>
-    <%# App only: the Plan tab lands here, so the trip-planning essentials come first, one tap each. %>
+    <%# App only: the Plan tab lands here. Your trips first, then the planner, then the trip-planning essentials. %>
+    <% if native_app? && @my_trips.present? %>
+      <section aria-labelledby="your-trips" class="mb-4 space-y-2">
+        <h2 id="your-trips" class="text-xs font-extrabold tracking-widest text-slate-400">YOUR TRIPS</h2>
+        <% @my_trips.each do |trip| %>
+          <a href="<%= trip_page_path(trip.token) %>" class="flex rounded-2xl overflow-hidden border border-cyan-400 no-underline">
+            <span class="w-24 shrink-0 bg-cover bg-center" style="background-image: url(<%= image_path("trip-hero.jpg") %>)" aria-hidden="true"></span>
+            <span class="flex-1 min-w-0 p-3 bg-slate-900">
+              <span class="block font-extrabold text-white truncate"><%= trip.resort.name %>, <%= trip.dates_label %></span>
+              <span class="block text-sm text-slate-400"><%= trip.countdown_label %> · <%= trip.going.size %> of <%= trip.crew.members.size %> in</span>
+              <% if trip.waiting.any? %><span class="block text-sm font-extrabold text-amber-300">Next: get <%= trip.waiting.map(&:display_name).first(2).to_sentence %> in</span><% end %>
+            </span>
+          </a>
+        <% end %>
+      </section>
+    <% end %>
+    <a href="<%= plan_path %>" class="flex items-center gap-3 mb-8 min-h-[64px] px-4 rounded-2xl bg-cyan-400/10 border border-cyan-400/50 hover:border-cyan-300 no-underline">
+      <svg aria-hidden="true" class="w-6 h-6 text-cyan-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span class="flex-1"><span class="block font-extrabold text-white">Plan a trip</span><span class="block text-sm text-slate-400">Pick a weekend, see where the snow and your passes line up</span></span>
+      <svg aria-hidden="true" class="w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
+    </a>
     <% if native_app? %>
       <% starts = [ [ "🗺️", "Plan a ski trip", "Step by step, from dates to packing", guide_path("how-to-plan-a-ski-trip") ],
                     [ "💵", "What a ski trip costs", "Tickets, lodging, rentals, food", guide_path("ski-trip-cost") ],

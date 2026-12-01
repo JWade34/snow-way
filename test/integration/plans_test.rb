@@ -51,4 +51,16 @@ class PlansTest < ActionDispatch::IntegrationTest
     post plan_trip_path, params: { resort: resorts(:vail).slug, starts_on: "nope", ends_on: "" }
     assert_redirected_to plan_path
   end
+
+  test "the app's Plan tab shows your upcoming trips, then the planner" do
+    app = { "User-Agent" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS)" }
+    post plan_trip_path, params: { resort: resorts(:vail).slug, starts_on: Date.current + 3, ends_on: Date.current + 5, member_name: "Justin" }
+    trip = Trip.last
+    get guides_path, headers: app
+    assert_select "#your-trips"
+    assert_select "a[href=?]", trip_page_path(trip.token), text: /Vail/
+    assert_select "a[href=?]", plan_path, text: /Plan a trip/
+    get plan_path, headers: app
+    assert_select "nav[aria-label=App] a[aria-current=page]", text: /Plan/
+  end
 end
