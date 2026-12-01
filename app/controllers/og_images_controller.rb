@@ -22,7 +22,7 @@ class OgImagesController < ApplicationController
 
   # Link preview for /app: the pitch plus this week's live top three, so a texted link always shows real snow.
   def app
-    png = Rails.cache.fetch([ "app_card", Date.current ], expires_in: 1.day) { AppCard.new.to_png }
+    png = Rails.cache.fetch([ "app_card", 2, Date.current ], expires_in: 1.day) { AppCard.new.to_png }
     expires_in 6.hours, public: true
     send_data png, type: "image/png", disposition: "inline"
   end
