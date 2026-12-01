@@ -16,7 +16,8 @@ public class SnowWayPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "viewedResort", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "storefront", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setPass", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "apnsToken", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "apnsToken", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "shareImage", returnType: CAPPluginReturnPromise)
     ]
 
     static let resortActivity = "app.snowway.resort"
@@ -92,5 +93,26 @@ public class SnowWayPlugin: CAPPlugin, CAPBridgedPlugin {
             WidgetCenter.shared.reloadAllTimelines()
             call.resolve()
         }
+    }
+
+    // "Share this storm": the iPhone share sheet with the picture itself (Messages, Instagram, Save Image) plus the
+    // message and link. The web view can't always hand iOS a picture, so the app downloads and shares it natively.
+    @objc func shareImage(_ call: CAPPluginCall) {
+        guard let raw = call.getString("url"), let url = URL(string: raw, relativeTo: URL(string: "https://snowway.app")!)?.absoluteURL,
+              url.host == "snowway.app" else { return call.reject("snowway.app image url required") }
+        let text = call.getString("text") ?? ""
+        URLSession.shared.dataTask(with: url) { data, response, _ in
+            guard let data, (response as? HTTPURLResponse)?.statusCode == 200, let image = UIImage(data: data) else {
+                return call.reject("image download failed")
+            }
+            DispatchQueue.main.async {
+                guard let presenter = self.bridge?.viewController else { return call.reject("no screen") }
+                let sheet = UIActivityViewController(activityItems: text.isEmpty ? [image] : [image, text], applicationActivities: nil)
+                sheet.popoverPresentationController?.sourceView = presenter.view
+                sheet.popoverPresentationController?.sourceRect = CGRect(x: presenter.view.bounds.midX, y: presenter.view.bounds.midY, width: 0, height: 0)
+                sheet.completionWithItemsHandler = { _, completed, _, _ in call.resolve(["shared": completed]) }
+                presenter.present(sheet, animated: true)
+            }
+        }.resume()
     }
 }

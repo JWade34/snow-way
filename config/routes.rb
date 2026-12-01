@@ -9,6 +9,7 @@ Rails.application.routes.draw do
     get "resorts/:slug", action: :resort, as: :api_app_resort
   end
   get ".well-known/assetlinks.json" => "app_links#assetlinks", format: false, defaults: { format: :json }
+  get ".well-known/apple-app-site-association" => "app_links#apple_app_site_association", format: false, defaults: { format: :json }
   root "home#index"
 
   resources :resorts, only: [ :index, :show ] do
@@ -71,6 +72,7 @@ Rails.application.routes.draw do
   post "app_notifications" => "app_notifications#index", as: :app_notifications
   post "app_notifications/seen" => "app_notifications#seen", as: :seen_app_notifications
   get "crew" => "crews#index", as: :my_crews
+  get "crew/find" => "crews#find", as: :find_crew
   resources :crews, only: [ :new, :create ], path: "crew"
   get "crew/:token" => "crews#show", as: :crew_page, constraints: { token: /[a-z0-9]{8}/ }
   post "crew/:token/join" => "crews#join", as: :crew_join, constraints: { token: /[a-z0-9]{8}/ }
@@ -78,6 +80,7 @@ Rails.application.routes.draw do
   post "crew/:token/rename" => "crews#rename", as: :crew_rename, constraints: { token: /[a-z0-9]{8}/ }
   post "crew/:token/rsvp" => "crews#rsvp", as: :crew_rsvp, constraints: { token: /[a-z0-9]{8}/ }
   post "crew/:token/home" => "crews#home", as: :crew_home, constraints: { token: /[a-z0-9]{8}/ }
+  get "crew/:token/claim" => "crews#claim", as: :crew_claim, constraints: { token: /[a-z0-9]{8}/ }
   get "black-friday-ski-deals" => "pages#black_friday", as: :black_friday_deals
   match "unsubscribe/:token" => "subscribers#unsubscribe", via: [ :get, :post ], as: :unsubscribe
   match "weekly/:token" => "subscribers#weekly", via: [ :get, :post ], as: :weekly_report

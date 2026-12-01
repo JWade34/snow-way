@@ -79,4 +79,10 @@ end
   def bike_parks_link(text, **opts)
     bike_parks_live? ? link_to(text, "/bike-parks", **opts) : text
   end
+
+  # Opens the iPhone app on your own crew spot (CrewsController#claim via the app's snowway:// link). Good for 1 hour.
+  def crew_claim_link(crew, member)
+    key = Rails.application.message_verifier(:crew_claim).generate(member.id, purpose: crew.token, expires_in: 1.hour)
+    "snowway://crew/#{crew.token}/claim?key=#{CGI.escape(key)}" # the app's own link: iOS won't leave Safari for a same-site link
+  end
 end

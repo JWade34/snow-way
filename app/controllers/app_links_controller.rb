@@ -10,4 +10,13 @@ class AppLinksController < ApplicationController
     expires_in 1.hour, public: true
     render json: statements
   end
+
+  # Universal links for the iPhone app: tapping a crew or resort link in Messages opens the app (when it's
+  # installed) instead of Safari, so friends join a crew inside the app. Needs app build 1.0.2 or later.
+  IOS_APP_ID = "K36P898K34.app.snowway"
+
+  def apple_app_site_association
+    expires_in 1.hour, public: true
+    render json: { applinks: { details: [ { appIDs: [ IOS_APP_ID ], components: [ { "/" => "/crew/*" }, { "/" => "/resorts/*" } ] } ] } }
+  end
 end

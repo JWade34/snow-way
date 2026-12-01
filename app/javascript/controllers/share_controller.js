@@ -9,7 +9,7 @@ export default class extends Controller {
   static values = { url: String, text: String, placement: String, image: String }
 
   connect() {
-    const sheet = !!navigator.share
+    const sheet = !!navigator.share || !!this.nativeImageShare
     const phone = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
     this.nativeTargets.forEach((el) => { el.hidden = !sheet })
     this.smsTargets.forEach((el) => { el.hidden = sheet || !phone })
@@ -45,8 +45,18 @@ export default class extends Controller {
 
   track(event) { this.capture(event.currentTarget.dataset.method) }
 
+  // App build 1.0.2+ shares the picture natively (the web view can't always hand iOS a file).
+  get nativeImageShare() {
+    return this.imageValue && window.Capacitor?.PluginHeaders?.find((h) => h.name === "SnowWay")?.methods?.some((m) => m.name === "shareImage")
+  }
+
   async share() {
     window.snowwayApp?.haptic?.("light")
+    if (this.nativeImageShare) {
+      this.capture("image_native")
+      const plugin = window.Capacitor?.Plugins?.SnowWay
+      try { return await plugin.shareImage({ url: this.imageValue, text: `${this.textValue} ${this.urlValue}` }) } catch (_) {}
+    }
     const file = this.file ? await this.file : null
     if (file) {
       this.capture("image")

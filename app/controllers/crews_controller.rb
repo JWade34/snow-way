@@ -2,13 +2,25 @@
 # No accounts. Each member is remembered by a signed cookie on their own device.
 class CrewsController < ApplicationController
   rate_limit to: 20, within: 1.hour, only: [ :create, :join, :rsvp ], with: -> { head :too_many_requests }
-  before_action :find_crew, only: [ :show, :join, :leave, :rename, :rsvp, :home ]
+  before_action :find_crew, only: [ :show, :join, :leave, :rename, :rsvp, :home, :claim ]
   before_action :resort_names, only: [ :new, :show ]
 
   # The app's Crew tab: every crew you're in on this device, newest first. None yet: start one.
   def index
     @crews = my_crews
-    redirect_to new_crew_path if @crews.empty?
+    return unless @crews.empty?
+    flash.keep(:find_alert)
+    redirect_to new_crew_path
+  end
+
+  # "Got a crew invite?": a pasted crew link (or its 8-letter code) opens that crew, with "tap your name" first,
+  # so someone who joined in Safari or on another phone links this device to the same spot.
+  def find
+    token = params[:link].to_s[%r{crew/([a-z0-9]{8})}i, 1] || params[:link].to_s.strip[/\A[a-z0-9]{8}\z/i]
+    crew = token && Crew.find_by(token: token.downcase)
+    return redirect_to crew_page_path(crew.token, find: 1) if crew
+    flash[:find_alert] = "That doesn't look like a crew link. It looks like snowway.app/crew/ and 8 letters."
+    redirect_to my_crews_path
   end
 
   # From a resort page (?resort=telluride) the crew starts as that mountain's crew, name prefilled.
@@ -52,6 +64,15 @@ class CrewsController < ApplicationController
                                  invited_by: @crew.members.find_by(id: params[:from]))
       remember(@crew, @me)
     end
+    redirect_to crew_page_path(@crew.token)
+  end
+
+  # "Open in the SnowWay app" from Safari: a signed, short-lived key for your own spot, so the app (opened by the
+  # universal link) remembers you exactly, creator powers included. Expired or wrong keys just open the crew page.
+  def claim
+    id = Rails.application.message_verifier(:crew_claim).verified(params[:key].to_s, purpose: @crew.token)
+    member = id && @crew.members.find_by(id: id)
+    remember(@crew, member) if member
     redirect_to crew_page_path(@crew.token)
   end
 

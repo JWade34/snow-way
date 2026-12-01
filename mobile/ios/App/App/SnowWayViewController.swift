@@ -31,7 +31,12 @@ class SnowWayViewController: CAPBridgeViewController {
     }
 
     private func load(path: String) {
-        webView?.load(URLRequest(url: SnowWayAPI.pageURL(path)))
+        // Paths can carry a query (?from=12, a crew hand-off key): keep it and add the app's utm tags.
+        if let q = path.firstIndex(of: "?"), let url = URL(string: "https://snowway.app" + path[..<q] + "?" + path[path.index(after: q)...] + "&utm_source=ios_app&utm_medium=app") {
+            webView?.load(URLRequest(url: url))
+        } else {
+            webView?.load(URLRequest(url: SnowWayAPI.pageURL(path)))
+        }
     }
 }
 

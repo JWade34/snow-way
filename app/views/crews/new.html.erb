@@ -7,6 +7,7 @@
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= @resort ? "Start a #{@resort.name} crew" : "Start a ski crew" %></h1>
     <p class="text-slate-300 text-lg mb-6">One link for the group chat. Everyone picks their pass, and you see which resorts you can all ski, ranked by the snow coming this week. No accounts.</p>
     <% if flash[:alert] %><p class="text-amber-300 mb-4"><%= flash[:alert] %></p><% end %>
+    <%= render "crews/have_invite", css: "mb-6" unless @resort %>
     <%= form_with url: crews_path, class: "bg-slate-800/40 border border-slate-700 rounded-xl p-5 space-y-5" do %>
       <div>
         <label for="crew_name" class="block text-sm font-semibold text-slate-300 mb-2">Crew name</label>

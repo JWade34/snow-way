@@ -66,7 +66,8 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey: Any] = [:]) -> Bool {
         // Widget taps open snowway://resorts/vail (or snowway:///) in the app.
         if url.scheme == "snowway" {
-            let path = "/" + [url.host, url.path].compactMap { $0 }.joined().trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+            var path = "/" + [url.host, url.path].compactMap { $0 }.joined().trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+            if let query = url.query, !query.isEmpty { path += "?" + query } // e.g. a crew hand-off key
             SnowWayViewController.open(path: path)
             NotificationCenter.default.post(name: .snowWayOpenPath, object: path)
             return true
@@ -85,6 +86,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         if userActivity.activityType == CSSearchableItemActionType,
            let id = userActivity.userInfo?[CSSearchableItemActivityIdentifier] as? String, id.hasPrefix("resort-") {
             SnowWayViewController.open(path: "/resorts/" + id.dropFirst("resort-".count))
+            return true
+        }
+        // Universal links: a snowway.app crew or resort link tapped in Messages, Mail or Notes opens here.
+        if userActivity.activityType == NSUserActivityTypeBrowsingWeb, let url = userActivity.webpageURL,
+           let host = url.host, host == "snowway.app" || host.hasSuffix(".snowway.app") {
+            var path = url.path.isEmpty ? "/" : url.path
+            if let query = url.query, !query.isEmpty { path += "?" + query }
+            SnowWayViewController.open(path: path)
+            NotificationCenter.default.post(name: .snowWayOpenPath, object: path)
             return true
         }
         // Called when the app was launched with an activity, including Universal Links.

@@ -29,6 +29,9 @@
         <% end %>
       </ul>
       <% if @me %>
+        <% if AppLinks::UNIVERSAL_LINKS_LIVE && !native_app? && request.user_agent.to_s.match?(/iPhone|iPad/) %>
+          <p class="mt-3"><a href="<%= crew_claim_link(@crew, @me) %>" onclick="var s=<%= (AppLinks.app_store_url || get_app_url).to_json %>;setTimeout(function(){if(!document.hidden)location.href=s},1500)" class="inline-flex items-center gap-2 rounded-full bg-slate-800 border border-slate-600 hover:border-cyan-400 px-4 py-2 text-sm font-semibold text-white no-underline">📱 Open in the SnowWay app</a></p>
+        <% end %>
         <% if flash[:alert] || flash[:notice] %>
           <p role="status" class="mt-3 inline-block rounded-lg px-3 py-2 text-sm <%= flash[:alert] ? "bg-amber-500/15 text-amber-200 border border-amber-500/40" : "bg-cyan-500/10 text-cyan-200 border border-cyan-500/30" %>"><%= flash[:alert] || flash[:notice] %></p>
         <% end %>
@@ -66,6 +69,20 @@
       <% end %>
     <% end %>
 
+    <%# Came from "Got a crew invite?": they're probably already in, so their name comes first. %>
+    <% if !@me && params[:find] && @crew.members.any? %>
+      <%= form_with url: crew_join_path(@crew.token), class: "bg-cyan-400/10 border border-cyan-400/40 rounded-xl p-5 mb-4 text-center" do %>
+        <h2 class="text-xl font-bold mb-1">Which one is you?</h2>
+        <p class="text-sm text-slate-400 mb-4">Tap your name to use this crew here too. Same crew, same RSVPs.</p>
+        <div class="flex flex-wrap justify-center gap-2">
+          <% @crew.members.order(:created_at).each do |m| %>
+            <button type="submit" name="member_id" value="<%= m.id %>" data-haptic="success"
+                    class="rounded-full border border-cyan-400/60 hover:bg-cyan-400 hover:text-slate-900 px-5 py-2.5 font-semibold text-white cursor-pointer transition"><%= m.display_name %></button>
+          <% end %>
+        </div>
+        <p class="text-xs text-slate-500 mt-4">Not on the list? Join below.</p>
+      <% end %>
+    <% end %>
     <% unless @me %>
       <%= form_with url: crew_join_path(@crew.token), class: "bg-cyan-400/10 border border-cyan-400/40 rounded-xl p-5 mb-8 space-y-4" do %>
         <h2 class="text-xl font-bold">Join the crew</h2>
