@@ -10,6 +10,9 @@ class CrewMember < ApplicationRecord
   validates :name, length: { maximum: 30 }
   validates :pass, inclusion: { in: Resort::PICKABLE_PASSES.keys + [ "none" ] }, allow_nil: true
   validates :rsvp, inclusion: { in: RSVPS.keys }, allow_nil: true
+  validates :home_airport, format: { with: /\A[A-Z]{3}\z/ }, allow_nil: true
+  has_many :trip_rsvps, dependent: :destroy
+  has_many :created_trips, class_name: "Trip", foreign_key: :created_by_id, inverse_of: :created_by, dependent: :nullify
 
   def pass_label = Resort::PICKABLE_PASSES[pass] || "No pass"
   def display_name = name.presence || "A friend"

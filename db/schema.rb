@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_030000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_200000) do
   create_table "affiliate_clicks", force: :cascade do |t|
     t.string "page_path", null: false
     t.string "merchant", null: false
@@ -68,6 +68,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_030000) do
     t.integer "rsvp_resort_id"
     t.datetime "rsvp_at"
     t.integer "invited_by_id"
+    t.string "home_airport"
     t.index ["crew_id", "member_token"], name: "index_crew_members_on_crew_id_and_member_token", unique: true
     t.index ["crew_id"], name: "index_crew_members_on_crew_id"
     t.index ["invited_by_id"], name: "index_crew_members_on_invited_by_id"
@@ -276,6 +277,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_030000) do
     t.index ["token"], name: "index_subscribers_on_token", unique: true
   end
 
+  create_table "trip_rsvps", force: :cascade do |t|
+    t.integer "trip_id", null: false
+    t.integer "crew_member_id", null: false
+    t.string "status", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["crew_member_id"], name: "index_trip_rsvps_on_crew_member_id"
+    t.index ["trip_id", "crew_member_id"], name: "index_trip_rsvps_on_trip_id_and_crew_member_id", unique: true
+    t.index ["trip_id"], name: "index_trip_rsvps_on_trip_id"
+  end
+
+  create_table "trips", force: :cascade do |t|
+    t.string "token", null: false
+    t.integer "crew_id", null: false
+    t.integer "resort_id", null: false
+    t.integer "created_by_id"
+    t.date "starts_on", null: false
+    t.date "ends_on", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_by_id"], name: "index_trips_on_created_by_id"
+    t.index ["crew_id"], name: "index_trips_on_crew_id"
+    t.index ["resort_id"], name: "index_trips_on_resort_id"
+    t.index ["token"], name: "index_trips_on_token", unique: true
+  end
+
   add_foreign_key "crew_members", "crews"
   add_foreign_key "crews", "resorts", column: "home_resort_id"
   add_foreign_key "live_activities", "resorts"
@@ -283,4 +310,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_030000) do
   add_foreign_key "resort_visits", "resorts"
   add_foreign_key "snow_forecasts", "resorts"
   add_foreign_key "subscribers", "resorts"
+  add_foreign_key "trip_rsvps", "crew_members"
+  add_foreign_key "trip_rsvps", "trips"
+  add_foreign_key "trips", "crew_members", column: "created_by_id"
+  add_foreign_key "trips", "crews"
+  add_foreign_key "trips", "resorts"
 end

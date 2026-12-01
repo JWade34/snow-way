@@ -1,6 +1,7 @@
 # Ski crews: one link for the group chat. Friends add their pass and see where they can all ski, ranked by snow.
 # No accounts. Each member is remembered by a signed cookie on their own device.
 class CrewsController < ApplicationController
+  include CrewCookies
   rate_limit to: 20, within: 1.hour, only: [ :create, :join, :rsvp ], with: -> { head :too_many_requests }
   before_action :find_crew, only: [ :show, :join, :leave, :rename, :rsvp, :home, :claim ]
   before_action :resort_names, only: [ :new, :show ]
@@ -51,19 +52,7 @@ class CrewsController < ApplicationController
   # Joining from a second device or browser (the app and Safari keep separate cookies) shouldn't add you twice:
   # tapping your name, or typing a name already in the crew, links this device to that spot instead.
   def join
-    @me = @crew.members.find_by(member_token: cookies.signed[cookie_key])
-    existing = @crew.members.find_by(id: params[:member_id]) ||
-               (clean_name && @crew.members.where("LOWER(name) = ?", clean_name.downcase).first)
-    if @me
-      @me.update(name: clean_name || @me.name, pass: clean_pass || @me.pass)
-    elsif existing
-      existing.update(pass: clean_pass) if clean_pass
-      remember(@crew, existing)
-    elsif @crew.members.count < Crew::MAX_MEMBERS
-      @me = @crew.members.create(member_token: SecureRandom.hex(16), name: clean_name, pass: clean_pass,
-                                 invited_by: @crew.members.find_by(id: params[:from]))
-      remember(@crew, @me)
-    end
+    @me = join_crew(@crew, from: @crew.members.find_by(id: params[:from]))
     redirect_to crew_page_path(@crew.token)
   end
 
@@ -136,13 +125,4 @@ class CrewsController < ApplicationController
   end
 
   def cookie_key = "crew_#{(@crew || Crew.new).token}"
-
-  def remember(crew, member)
-    cookies.signed.permanent["crew_#{crew.token}"] = { value: member.member_token, httponly: true, same_site: :lax }
-    known = (cookies.signed[:crews].to_s.split(",") + [ crew.token ]).uniq.last(10)
-    cookies.signed.permanent[:crews] = { value: known.join(","), httponly: true, same_site: :lax }
-  end
-
-  def clean_name = params[:member_name].to_s.strip.gsub(/[<>]/, "").truncate(30, omission: "").presence
-  def clean_pass = params[:pass].presence_in(Resort::PICKABLE_PASSES.keys + [ "none" ])
 end
