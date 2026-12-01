@@ -82,7 +82,13 @@ class CrewsController < ApplicationController
   def home
     me = @crew.members.find_by(member_token: cookies.signed[cookie_key])
     if me && me == @crew.creator
-      @crew.update(home_resort: params[:remove].present? ? nil : chosen_resort || @crew.home_resort)
+      typed = params[:resort_name].to_s.strip
+      resort = chosen_resort
+      if params[:remove].blank? && resort.nil? && typed.present?
+        return redirect_to crew_page_path(@crew.token, settings: 1), alert: "We couldn't find \"#{typed.truncate(40)}\". Pick a resort from the list as you type."
+      end
+      @crew.update(home_resort: params[:remove].present? ? nil : resort || @crew.home_resort)
+      return redirect_to crew_page_path(@crew.token), notice: @crew.home_resort ? "#{@crew.home_resort.name} is your crew's mountain." : "No home mountain. Your crew follows the best snow."
     end
     redirect_to crew_page_path(@crew.token)
   end
@@ -92,7 +98,7 @@ class CrewsController < ApplicationController
   # A resort picked by slug (a link from a resort page) or by its name typed into the picker.
   def chosen_resort
     Resort.find_by(slug: params[:resort_slug].presence) ||
-      (name = params[:resort_name].to_s.strip.presence) && Resort.where("LOWER(name) = ?", name.downcase).first
+      Resort.match_name(params[:resort_name])
   end
 
   def resort_names = @resort_names = Resort.order(:name).pluck(:name)

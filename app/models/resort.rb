@@ -329,6 +329,18 @@ class Resort < ApplicationRecord
   }
 
   # Get top resort by projected snowfall
+  # A resort from what someone typed: "Vail", "vail", "Vail, CO" (iOS autofill adds the state), "Vail Mountain",
+  # "Snowbird Utah". Exact name first, then the name with a trailing place dropped, then a unique prefix or slug.
+  def self.match_name(typed)
+    q = typed.to_s.squish.downcase
+    return nil if q.blank?
+    names = pluck(:id, :name).map { |id, n| [ id, n.downcase ] }
+    tries = [ q, q.sub(/\s*[,(].*\z/, ""), q.sub(/\s+(mountain|resort|ski area|ski resort)\z/, "") ].uniq.reject(&:blank?)
+    hit = tries.lazy.filter_map { |t| names.find { |_, n| n == t } }.first ||
+          tries.lazy.filter_map { |t| (m = names.select { |_, n| n.start_with?(t) || t.start_with?("#{n} ") }).size == 1 ? m.first : nil }.first
+    hit ? find(hit[0]) : find_by(slug: tries.last.parameterize)
+  end
+
   def self.top_powder_destination
     north_america.by_most_snow.first
   end

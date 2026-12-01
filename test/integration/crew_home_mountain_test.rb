@@ -34,6 +34,22 @@ class CrewHomeMountainTest < ActionDispatch::IntegrationTest
     assert_nil crew.reload.home_resort
   end
 
+  test "the home mountain saves from what iOS autofill types, and says so; a name we can't match says that too" do
+    post "/crew", params: { name: "Vail 2005", member_name: "Jo", pass: "epic" }
+    crew = Crew.last
+    post crew_home_path(crew.token), params: { resort_name: "#{@vail.name}, CO" }
+    assert_equal @vail, crew.reload.home_resort
+    follow_redirect!
+    assert_select "p[role=status]", text: "#{@vail.name} is your crew's mountain."
+    assert_select "p", text: "Our mountain"
+
+    post crew_home_path(crew.token), params: { resort_name: "Nowhere Peak" }
+    assert_equal @vail, crew.reload.home_resort # unchanged
+    follow_redirect!
+    assert_select "p[role=status]", text: /couldn't find "Nowhere Peak"/
+    assert_select "details[open]"
+  end
+
   test "an invite link previews as the crew picture and greets the friend by who invited them" do
     post "/crew", params: { name: "", member_name: "Jo", pass: "epic", resort_slug: @vail.slug }
     crew = Crew.last
