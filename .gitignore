@@ -36,3 +36,6 @@
 /app/assets/builds/*
 !/app/assets/builds/.keep
 *.sqlite3
+
+# iCloud Desktop sync makes "name 2.ext" copies; never commit them
+* 2.*
