@@ -146,6 +146,7 @@
     <%= yield :trip_bar unless native_app? %>
     <% if native_app? %>
       <%= render "shared/app_tabs" %>
+      <%= render "shared/app_inbox" %>
       <%= render "shared/welcome" %>
     <% else %>
       <%= render "shared/promo_bar", compact: content_for?(:trip_bar) unless content_for?(:hide_promo) %>

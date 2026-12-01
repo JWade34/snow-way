@@ -68,6 +68,8 @@ Rails.application.routes.draw do
   post "push_subscriptions/live_activity" => "push_subscriptions#live_activity"
   patch "push_subscriptions/settings" => "push_subscriptions#settings", as: :push_subscription_settings
   get "notifications" => "pages#notifications", as: :notification_settings
+  post "app_notifications" => "app_notifications#index", as: :app_notifications
+  post "app_notifications/seen" => "app_notifications#seen", as: :seen_app_notifications
   get "crew" => "crews#index", as: :my_crews
   resources :crews, only: [ :new, :create ], path: "crew"
   get "crew/:token" => "crews#show", as: :crew_page, constraints: { token: /[a-z0-9]{8}/ }

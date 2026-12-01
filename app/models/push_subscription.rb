@@ -61,6 +61,7 @@ class PushSubscription < ApplicationRecord
       self.class.where(endpoint:).destroy_all
     elsif result.ok
       update_column(:failures, 0) if failures.positive?
+      AppNotification.record(endpoint:, title:, body:, url:, tag:)
     else
       failures + 1 >= MAX_FAILURES ? destroy : update_column(:failures, failures + 1)
     end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_235718) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_030000) do
   create_table "affiliate_clicks", force: :cascade do |t|
     t.string "page_path", null: false
     t.string "merchant", null: false
@@ -43,6 +43,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_235718) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["visited_on", "source", "path"], name: "index_ai_referrals_on_visited_on_and_source_and_path", unique: true
+  end
+
+  create_table "app_notifications", force: :cascade do |t|
+    t.string "endpoint", null: false
+    t.string "title", null: false
+    t.string "body"
+    t.string "url"
+    t.string "tag"
+    t.datetime "seen_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["endpoint", "created_at"], name: "index_app_notifications_on_endpoint_and_created_at"
   end
 
   create_table "crew_members", force: :cascade do |t|

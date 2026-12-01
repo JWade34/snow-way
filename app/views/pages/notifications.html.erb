@@ -7,6 +7,14 @@
   <main id="main" class="max-w-xl mx-auto px-4 sm:px-6 py-8" data-controller="alert-settings">
     <h1 class="text-3xl font-extrabold mb-6">Alerts and settings</h1>
 
+    <%# Phone apps: the notifications this device got lately (filled by app_inbox_controller.js), so a badge is never a mystery. %>
+    <% if native_app? %>
+      <section id="recent-alerts" hidden class="mb-8">
+        <h2 class="text-lg font-bold mb-3">Recent alerts</h2>
+        <ul data-recent-alerts-list class="space-y-2"></ul>
+      </section>
+    <% end %>
+
     <section class="mb-8">
       <h2 class="text-lg font-bold mb-1">Your ski pass</h2>
       <p class="text-slate-400 text-sm mb-3"><%= android_app? ? "The app uses it" : "Siri and the app use it" %> to show the powder you can ski.</p>

@@ -12,7 +12,7 @@
       <li>
         <a href="<%= path %>" data-tab="<%= label.parameterize %>" data-haptic="selection" <%= "aria-current=\"page\"".html_safe if active %>
            class="flex flex-col items-center gap-0.5 pt-2 pb-1.5 text-[11px] font-semibold <%= active ? "text-cyan-300" : "text-slate-400" %>">
-          <svg aria-hidden="true" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><%= icon.html_safe %></svg>
+          <span class="relative"><svg aria-hidden="true" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><%= icon.html_safe %></svg><% if label == "Alerts" %><span data-inbox-dot hidden class="absolute -top-0.5 -right-1 w-2.5 h-2.5 rounded-full bg-red-500 ring-2 ring-slate-950"></span><% end %></span>
           <%= label %>
         </a>
       </li>

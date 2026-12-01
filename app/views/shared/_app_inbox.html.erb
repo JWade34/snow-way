@@ -1,0 +1,16 @@
+<%# Phone apps only. When a notification arrived but the app was opened from its icon, this bar says what it was
+    (one tap to see it). Also lights the dot on the Alerts tab and fills Recent alerts there. app_inbox_controller.js -%>
+<div data-controller="app-inbox" data-turbo-permanent id="app-inbox">
+  <div data-app-inbox-target="banner" hidden role="status"
+       class="fixed inset-x-3 z-[60] mx-auto max-w-xl rounded-2xl bg-slate-800/95 backdrop-blur-xl border border-cyan-400/50 shadow-2xl shadow-black/50 flex items-center gap-3 pl-4 pr-1.5 py-2.5"
+       style="top: calc(env(safe-area-inset-top) + 0.5rem)">
+    <span aria-hidden="true" class="text-xl">🔔</span>
+    <button type="button" data-action="app-inbox#open" data-app-inbox-target="link" class="flex-1 min-w-0 text-left cursor-pointer">
+      <span data-app-inbox-target="kind" class="block text-[11px] font-bold uppercase tracking-wider text-amber-300">New alert</span>
+      <span data-app-inbox-target="title" class="block text-sm font-bold text-white truncate"></span>
+      <span data-app-inbox-target="body" class="block text-xs text-slate-300 truncate"></span>
+    </button>
+    <button type="button" data-action="app-inbox#open" class="shrink-0 rounded-full bg-cyan-400 text-slate-900 text-sm font-bold px-3.5 py-2 cursor-pointer">View</button>
+    <button type="button" data-action="app-inbox#dismiss" aria-label="Dismiss" class="shrink-0 w-10 h-10 grid place-items-center text-slate-400 hover:text-white text-xl cursor-pointer">×</button>
+  </div>
+</div>
