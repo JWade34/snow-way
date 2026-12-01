@@ -10,8 +10,8 @@ export const mountains = () => { try { return JSON.parse(localStorage.getItem(LI
 export const home = () => localStorage.getItem(HOME)
 
 export default class extends Controller {
-  static targets = ["star", "starLabel", "home", "homeLabel", "items", "empty"]
-  static values = { mode: String, slug: String, name: String }
+  static targets = ["star", "starLabel", "home", "homeLabel", "items", "empty", "suggestions", "addLink"]
+  static values = { mode: String, slug: String, name: String, suggestions: Object }
 
   connect() {
     if (!window.Capacitor?.isNativePlatform?.()) return
@@ -61,33 +61,70 @@ export default class extends Controller {
   async renderList() {
     const homeSlug = home()
     const slugs = [ ...new Set([ homeSlug, ...mountains() ].filter(Boolean)) ]
-    if (!slugs.length) { this.emptyTarget.classList.remove("hidden"); this.itemsTarget.replaceChildren(); return }
+    if (!slugs.length) {
+      this.addLinkTarget.classList.add("hidden")
+      this.itemsTarget.replaceChildren()
+      this.renderSuggestions()
+      this.emptyTarget.classList.remove("hidden")
+      return
+    }
     this.emptyTarget.classList.add("hidden")
+    this.addLinkTarget.classList.remove("hidden")
     const data = await fetch(`/api/app/mine?slugs=${encodeURIComponent(slugs.join(","))}`).then((r) => r.json()).catch(() => null)
     if (!data?.resorts) return
-    this.itemsTarget.replaceChildren(...data.resorts.map((r) => {
-      const isHome = r.slug === homeSlug
-      const li = document.createElement("li")
-      const a = document.createElement("a")
-      a.href = `/resorts/${r.slug}`
-      a.className = isHome
-        ? "block rounded-xl bg-slate-900/60 border border-cyan-500/40 p-4 no-underline text-white"
-        : "flex justify-between gap-3 py-2 no-underline text-white"
-      if (isHome) {
-        const label = document.createElement("p"); label.className = "text-xs font-bold tracking-widest text-amber-300 uppercase"; label.textContent = "Home mountain"
-        const row = document.createElement("div"); row.className = "flex items-baseline justify-between gap-3 mt-1"
-        const name = document.createElement("span"); name.className = "text-xl font-bold"; name.textContent = r.name
-        const snow = document.createElement("span"); snow.className = "text-3xl font-extrabold text-cyan-300"; snow.textContent = `${r.next_7_days_in}"`
-        row.append(name, snow)
-        const sub = document.createElement("p"); sub.className = "text-slate-400 text-sm mt-1"
-        sub.textContent = [ "snow in the next 7 days", `${r.next_3_days_in}" in the next 3`, r.temp_f != null ? `${r.temp_f}°F now` : null ].filter(Boolean).join(" · ")
-        a.append(label, row, sub)
-      } else {
-        const name = document.createElement("span"); name.className = "font-semibold"; name.textContent = `★ ${r.name}`
-        const snow = document.createElement("span"); snow.className = "text-cyan-300 font-bold"; snow.textContent = `${r.next_7_days_in}"`
-        a.append(name, snow)
-      }
-      li.append(a); return li
+    // Home first, then the deepest week first, like a weather app's saved places.
+    const rows = data.resorts.sort((a, b) => (b.slug === homeSlug) - (a.slug === homeSlug) || b.next_7_days_in - a.next_7_days_in)
+    const max = Math.max(6, ...rows.map((r) => r.next_7_days_in))
+    this.itemsTarget.replaceChildren(...rows.map((r) => this.row(r, r.slug === homeSlug, max)))
+  }
+
+  row(r, isHome, max) {
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }
+    const li = el("li")
+    const a = el("a", "flex items-center gap-3 py-3 no-underline text-white")
+    a.href = `/resorts/${r.slug}`
+    const left = el("div", "flex-1 min-w-0")
+    const top = el("div", "flex items-center gap-2")
+    top.append(el("span", "font-semibold truncate", r.name))
+    if (isHome) top.append(el("span", "shrink-0 rounded-full bg-amber-400/15 text-amber-300 text-[11px] font-bold uppercase tracking-wider px-2 py-0.5", "Home"))
+    if (r.next_7_days_in >= 6) top.append(el("span", "shrink-0 rounded-full bg-cyan-400/15 text-cyan-300 text-[11px] font-bold uppercase tracking-wider px-2 py-0.5", "Powder"))
+    const sub = el("p", "text-xs text-slate-400 truncate mt-0.5",
+      [ r.region, r.next_3_days_in > 0 ? `${r.next_3_days_in}" next 3 days` : null, r.temp_f != null ? `${r.temp_f}°F` : null ].filter(Boolean).join(" · "))
+    const bar = el("div", "mt-1.5 h-1 rounded-full bg-slate-700/70 overflow-hidden")
+    const fill = el("div", "h-full rounded-full bg-cyan-400")
+    fill.style.width = `${Math.max(3, Math.round((r.next_7_days_in / max) * 100))}%`
+    bar.append(fill)
+    left.append(top, sub, bar)
+    const right = el("div", "shrink-0 text-right")
+    right.append(el("span", "block text-2xl font-extrabold text-cyan-300 leading-none", `${r.next_7_days_in}"`), el("span", "block text-[11px] text-slate-400 mt-1", "7-day"))
+    a.append(left, right)
+    li.append(a)
+    return li
+  }
+
+  // One tap to follow a mountain: the snowiest ones this week on the pass this phone picked.
+  renderSuggestions() {
+    const pass = localStorage.getItem("snowway_pass")
+    const picks = this.suggestionsValue[pass] || this.suggestionsValue.none || []
+    this.suggestionsTarget.replaceChildren(...picks.map((p) => {
+      const b = document.createElement("button")
+      b.type = "button"
+      b.className = "rounded-full border border-slate-600 hover:border-cyan-400 px-3.5 py-2 text-sm font-semibold text-slate-200 cursor-pointer"
+      b.textContent = `+ ${p.name}`
+      b.addEventListener("click", () => {
+        this.save([ ...mountains(), p.slug ], home())
+        window.snowwayApp?.haptic?.("light")
+        window.posthog?.capture?.("mountain_added", { resort: p.slug, placement: "suggestion" })
+      })
+      return b
     }))
+  }
+
+  // "+ Add" jumps to the resort search right above, ready to type.
+  focusSearch() {
+    const input = document.getElementById("resort-search")
+    if (!input) return (window.location.href = "/resorts")
+    input.scrollIntoView({ behavior: "smooth", block: "center" })
+    input.focus()
   }
 }

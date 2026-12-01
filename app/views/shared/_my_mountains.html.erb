@@ -1,6 +1,19 @@
-<%# Phone apps only: the visitor's home mountain first, then the resorts they starred. Hidden on the website. -%>
-<section data-controller="my-mountains" data-my-mountains-mode-value="list" class="hidden mb-6 bg-slate-800/60 border border-slate-700 rounded-2xl p-5 text-left" aria-label="My mountains">
-  <h2 class="text-lg font-bold mb-2">My mountains</h2>
-  <p data-my-mountains-target="empty" class="hidden text-slate-400 text-sm">Open any resort and tap ☆ to add it here. Tap "Make it my home mountain" on the one you ski most and it shows up first.</p>
-  <ol data-my-mountains-target="items" class="space-y-1"></ol>
+<%# Phone apps only: the visitor's home mountain first, then the resorts they starred. Hidden on the website.
+    Empty: one-tap suggestions on the pass they picked (snowiest this week), not instructions. Filled: a compact list
+    like a weather app's saved places, with a bar so the deepest week stands out. -%>
+<% week = Resort.projected_totals(days: 7) %>
+<% pool = Resort.north_america.to_a.sort_by { |r| -week[r.id].to_f } %>
+<% pick = ->(list) { list.first(4).map { |r| { slug: r.slug, name: r.name } } } %>
+<% suggestions = Resort::PICKABLE_PASSES.keys.to_h { |p| [ p, pick.(pool.select { |r| r.on_pass?(p) }) ] }.merge("none" => pick.(pool)) %>
+<section data-controller="my-mountains" data-my-mountains-mode-value="list" data-my-mountains-suggestions-value="<%= suggestions.to_json %>"
+         class="hidden mb-5 bg-slate-800/60 border border-slate-700 rounded-2xl px-4 pt-3 pb-2 text-left" aria-labelledby="my-mountains-title">
+  <div class="flex items-center justify-between gap-3">
+    <h2 id="my-mountains-title" class="text-base font-bold">My mountains</h2>
+    <button type="button" data-action="my-mountains#focusSearch" data-my-mountains-target="addLink" class="hidden text-sm font-semibold text-cyan-300 py-2 px-1 cursor-pointer">+ Add</button>
+  </div>
+  <div data-my-mountains-target="empty" class="hidden pb-2">
+    <p class="text-slate-400 text-sm mb-3">Tap to follow a mountain. Its snow shows here every time you open SnowWay.</p>
+    <div data-my-mountains-target="suggestions" class="flex flex-wrap gap-2"></div>
+  </div>
+  <ol data-my-mountains-target="items" class="divide-y divide-slate-700/60"></ol>
 </section>
