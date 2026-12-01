@@ -1,5 +1,5 @@
 <%# locals: (selected: nil) -%>
-<fieldset>
+<fieldset data-controller="saved-pass" data-action="change->saved-pass#save">
   <legend class="text-sm font-semibold text-slate-300 mb-2">Your pass</legend>
   <div class="flex flex-wrap gap-2">
     <% Resort::PICKABLE_PASSES.merge("none" => "No pass").each do |key, label| %>

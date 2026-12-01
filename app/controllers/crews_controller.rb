@@ -2,7 +2,8 @@
 # No accounts. Each member is remembered by a signed cookie on their own device.
 class CrewsController < ApplicationController
   rate_limit to: 20, within: 1.hour, only: [ :create, :join, :rsvp ], with: -> { head :too_many_requests }
-  before_action :find_crew, only: [ :show, :join, :leave, :rename, :rsvp ]
+  before_action :find_crew, only: [ :show, :join, :leave, :rename, :rsvp, :home ]
+  before_action :resort_names, only: [ :new, :show ]
 
   # The app's Crew tab: every crew you're in on this device, newest first. None yet: start one.
   def index
@@ -10,10 +11,14 @@ class CrewsController < ApplicationController
     redirect_to new_crew_path if @crews.empty?
   end
 
-  def new; end
+  # From a resort page (?resort=telluride) the crew starts as that mountain's crew, name prefilled.
+  def new
+    @resort = Resort.find_by(slug: params[:resort])
+  end
 
   def create
-    crew = Crew.new(name: params[:name].to_s.strip.truncate(40, omission: "").presence || "Ski")
+    home = chosen_resort
+    crew = Crew.new(name: params[:name].to_s.strip.truncate(40, omission: "").presence || home&.name || "Ski", home_resort: home)
     member = crew.members.build(member_token: SecureRandom.hex(16), name: clean_name, pass: clean_pass)
     if crew.save
       remember(crew, member)
@@ -26,7 +31,8 @@ class CrewsController < ApplicationController
   def show
     @me = @crew.members.find_by(member_token: cookies.signed[cookie_key])
     @ranking = @crew.ranking
-    @top = @ranking.first&.first
+    @lead = @crew.lead
+    @top = @lead&.first
     @inviter = @crew.members.find_by(id: params[:from]) unless @me # invite links carry ?from=<member id>
   end
 
@@ -72,7 +78,24 @@ class CrewsController < ApplicationController
     redirect_to crew_page_path(@crew.token)
   end
 
+  # The crew's creator picks, changes or removes the home mountain.
+  def home
+    me = @crew.members.find_by(member_token: cookies.signed[cookie_key])
+    if me && me == @crew.creator
+      @crew.update(home_resort: params[:remove].present? ? nil : chosen_resort || @crew.home_resort)
+    end
+    redirect_to crew_page_path(@crew.token)
+  end
+
   private
+
+  # A resort picked by slug (a link from a resort page) or by its name typed into the picker.
+  def chosen_resort
+    Resort.find_by(slug: params[:resort_slug].presence) ||
+      (name = params[:resort_name].to_s.strip.presence) && Resort.where("LOWER(name) = ?", name.downcase).first
+  end
+
+  def resort_names = @resort_names = Resort.order(:name).pluck(:name)
 
   # Crews this device still belongs to (the :crews cookie also remembers crews you've left).
   def my_crews

@@ -1,4 +1,4 @@
-<%# locals: (text:, url:, placement:, label: "Share this storm", crew: true, css: "", image: nil, copy: true) -%>
+<%# locals: (text:, url:, placement:, label: "Share this storm", crew: true, css: "", image: nil, copy: true, resort: nil) -%>
 <%# Share a forecast with friends: the share sheet on phones, else text or copy. "Plan it with your crew" starts a crew.
     image: a fun share card path (ShareCard). Phones that can share files send the picture itself, plus a Save image link. %>
 <% link = "#{url}#{url.include?("?") ? "&" : "?"}utm_source=share&utm_medium=friend&utm_campaign=#{placement}" %>
@@ -15,6 +15,6 @@
     <a href="<%= image %>" target="_blank" rel="noopener" download data-action="share#track" data-method="save_image" data-share-target="save" class="inline-flex items-center text-cyan-300 hover:text-cyan-200 underline underline-offset-4 px-2 py-2.5 text-sm">Save image</a>
   <% end %>
   <% if crew %>
-    <%= link_to "Plan it with your crew", new_crew_path, data: { action: "share#track", method: "crew" }, class: "inline-flex items-center text-cyan-300 hover:text-cyan-200 underline underline-offset-4 px-2 py-2.5 text-sm" %>
+    <%= link_to(resort ? "Start a #{resort.name} crew" : "Plan it with your crew", new_crew_path(resort: resort&.slug), data: { action: "share#track", method: "crew" }, class: "inline-flex items-center text-cyan-300 hover:text-cyan-200 underline underline-offset-4 px-2 py-2.5 text-sm") %>
   <% end %>
 </div>

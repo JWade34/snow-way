@@ -75,6 +75,7 @@ Rails.application.routes.draw do
   post "crew/:token/leave" => "crews#leave", as: :crew_leave, constraints: { token: /[a-z0-9]{8}/ }
   post "crew/:token/rename" => "crews#rename", as: :crew_rename, constraints: { token: /[a-z0-9]{8}/ }
   post "crew/:token/rsvp" => "crews#rsvp", as: :crew_rsvp, constraints: { token: /[a-z0-9]{8}/ }
+  post "crew/:token/home" => "crews#home", as: :crew_home, constraints: { token: /[a-z0-9]{8}/ }
   get "black-friday-ski-deals" => "pages#black_friday", as: :black_friday_deals
   match "unsubscribe/:token" => "subscribers#unsubscribe", via: [ :get, :post ], as: :unsubscribe
   match "weekly/:token" => "subscribers#weekly", via: [ :get, :post ], as: :weekly_report

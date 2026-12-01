@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_200000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_30_235718) do
   create_table "affiliate_clicks", force: :cascade do |t|
     t.string "page_path", null: false
     t.string "merchant", null: false
@@ -66,6 +66,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_200000) do
     t.string "name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "home_resort_id"
+    t.index ["home_resort_id"], name: "index_crews_on_home_resort_id"
     t.index ["token"], name: "index_crews_on_token", unique: true
   end
 
@@ -263,6 +265,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_200000) do
   end
 
   add_foreign_key "crew_members", "crews"
+  add_foreign_key "crews", "resorts", column: "home_resort_id"
   add_foreign_key "live_activities", "resorts"
   add_foreign_key "push_subscriptions", "crews"
   add_foreign_key "resort_visits", "resorts"

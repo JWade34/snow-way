@@ -1,4 +1,5 @@
-<% lead = @ranking.first %>
+<% lead = @lead %>
+<% home = @crew.home_resort %>
 <%# Members' invite links carry ?from=<their id>, so the crew page can say who brought whom. %>
 <% url = "https://snowway.app/crew/#{@crew.token}#{"?from=#{@me.id}" if @me}" %>
 <% invite = @crew.invite_text(url, lead) %>
@@ -20,6 +21,16 @@
           <label for="crew_rename" class="sr-only">Crew name</label>
           <input id="crew_rename" name="name" value="<%= @crew.name %>" maxlength="40" required class="flex-1 min-w-0 rounded-lg bg-slate-900 border border-slate-600 px-3 py-2.5 text-white">
           <button type="submit" class="shrink-0 bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 cursor-pointer">Save</button>
+        <% end %>
+      </details>
+      <details class="-mt-2 mb-4">
+        <summary class="inline-block text-xs text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer py-2 list-none [&::-webkit-details-marker]:hidden"><%= home ? "Change home mountain" : "Set a home mountain" %></summary>
+        <%= form_with url: crew_home_path(@crew.token), class: "mt-1 space-y-2" do %>
+          <%= render "crews/home_picker", names: @resort_names, field_id: "crew_home" %>
+          <div class="flex gap-2">
+            <button type="submit" class="bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-2.5 cursor-pointer">Save</button>
+            <% if home %><button type="submit" name="remove" value="1" class="text-sm text-slate-400 hover:text-white underline underline-offset-2 px-2 cursor-pointer">No home mountain</button><% end %>
+          </div>
         <% end %>
       </details>
     <% end %>
@@ -57,6 +68,15 @@
       <% end %>
     <% end %>
 
+    <% if home && lead %>
+      <%= link_to resort_path(home), class: "block text-center rounded-2xl bg-slate-800/60 border border-cyan-500/40 hover:border-cyan-400 p-5 mb-8 no-underline transition" do %>
+        <p class="text-amber-300 text-xs font-bold uppercase tracking-widest mb-1">Our mountain</p>
+        <p class="text-2xl font-extrabold text-white"><%= home.name %></p>
+        <p class="text-6xl font-extrabold text-cyan-300 my-1"><%= lead[1] %>"</p>
+        <p class="text-slate-400 text-sm">snow in the next 7 days · <%= lead[2] %>" in the next 3<% if home.current_temp_f %> · <%= home.current_temp_f %>°F now<% end %></p>
+      <% end %>
+    <% end %>
+
     <section data-controller="crew-invite" data-crew-invite-url-value="<%= url %>" data-crew-invite-text-value="<%= invite %>"
              class="<%= params[:created] ? "bg-cyan-400/10 border-cyan-400/40" : "bg-slate-800/40 border-slate-700" %> border rounded-xl p-5 mb-8">
       <h2 class="text-xl font-bold mb-1"><%= params[:created] ? "Your crew link is ready. Send it to the group chat." : "Invite your crew" %></h2>
@@ -67,16 +87,16 @@
         <button type="button" data-action="crew-invite#share" data-crew-invite-target="share" class="hidden flex-1 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg px-4 py-3 cursor-pointer transition">Share…</button>
         <button type="button" data-action="crew-invite#copy" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg px-4 py-3 cursor-pointer transition"><span data-crew-invite-target="copyLabel">Copy link</span></button>
       </div>
-      <% if lead && lead[1].to_i.positive? %>
-        <p class="text-slate-400 text-sm mt-4 mb-1 text-center">Or send the crew's powder pick as a picture:</p>
-        <%= render "shared/share_storm", placement: "crew_card", url: url, label: "Share powder pick", crew: false, copy: false,
-                   text: "#{@crew.name} powder pick this week: #{lead[0].name}, #{lead[1]}\" in the next 7 days. Who's in?",
+      <% if lead && (home || lead[1].to_i.positive?) %>
+        <p class="text-slate-400 text-sm mt-4 mb-1 text-center"><%= home ? "Or send the crew #{home.name}'s forecast as a picture:" : "Or send the crew's powder pick as a picture:" %></p>
+        <%= render "shared/share_storm", placement: "crew_card", url: url, label: home ? "Share #{home.name}" : "Share powder pick", crew: false, copy: false,
+                   text: home ? "#{home.name} this week: #{lead[1]}\" of snow in the next 7 days. Who's in?" : "#{@crew.name} powder pick this week: #{lead[0].name}, #{lead[1]}\" in the next 7 days. Who's in?",
                    image: crew_share_image_path(@crew.token, size: "square", d: Date.current.strftime("%Y%m%d")) %>
       <% end %>
     </section>
 
     <section class="mb-8">
-      <h2 class="text-2xl font-bold mb-1">Where you can all ski this week</h2>
+      <h2 class="text-2xl font-bold mb-1"><%= home ? "Or chase the powder" : "Where you can all ski this week" %></h2>
       <p class="text-slate-400 text-sm mb-4">
         <% if @crew.passes.empty? %>Nobody has picked a pass yet, so this is every resort.
         <% elsif @crew.overlap? %>Resorts on <%= @crew.passes.map { |p| Resort::PICKABLE_PASSES[p] }.to_sentence %>, ranked by forecast snow.
@@ -100,12 +120,12 @@
       <% end %>
     </section>
 
-    <% if lead && lead[1].positive? %>
+    <% if lead && (home || lead[1].positive?) %>
       <% answers = @crew.rsvps(lead[0]) %>
       <% mine = @me&.rsvp_for(lead[0]) %>
       <section id="whos-in" class="scroll-mt-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5 mb-8">
         <h2 class="text-xl font-bold mb-1">Who's in for <%= lead[0].name %>?</h2>
-        <p class="text-slate-400 text-sm mb-3"><%= lead[1] %>" forecast in the next 7 days. Answers reset after a week.</p>
+        <p class="text-slate-400 text-sm mb-3"><%= lead[1] %>" of snow forecast in the next 7 days. Answers reset after a week.</p>
         <% if @me %>
           <%= form_with url: crew_rsvp_path(@crew.token), class: "flex flex-wrap gap-2 mb-3" do %>
             <input type="hidden" name="resort_id" value="<%= lead[0].id %>">

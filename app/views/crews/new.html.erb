@@ -4,18 +4,19 @@
 <div class="min-h-screen">
   <%= render "shared/header" %>
   <main id="main" class="max-w-xl mx-auto px-4 sm:px-6 py-8">
-    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Start a ski crew</h1>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= @resort ? "Start a #{@resort.name} crew" : "Start a ski crew" %></h1>
     <p class="text-slate-300 text-lg mb-6">One link for the group chat. Everyone picks their pass, and you see which resorts you can all ski, ranked by the snow coming this week. No accounts.</p>
     <% if flash[:alert] %><p class="text-amber-300 mb-4"><%= flash[:alert] %></p><% end %>
     <%= form_with url: crews_path, class: "bg-slate-800/40 border border-slate-700 rounded-xl p-5 space-y-5" do %>
       <div>
         <label for="crew_name" class="block text-sm font-semibold text-slate-300 mb-2">Crew name</label>
-        <input id="crew_name" name="name" maxlength="40" required placeholder="Saturday Shredders" class="w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-3 text-white placeholder-slate-500">
+        <input id="crew_name" name="name" maxlength="40" required placeholder="<%= @resort ? "#{@resort.name} Crew" : "Saturday Shredders" %>"<% if @resort %> value="<%= @resort.name %>"<% end %> class="w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-3 text-white placeholder-slate-500">
       </div>
       <div>
         <label for="member_name" class="block text-sm font-semibold text-slate-300 mb-2">Your first name <span class="font-normal text-slate-500">(so your friends know who's in)</span></label>
         <input id="member_name" name="member_name" maxlength="30" autocomplete="given-name" class="w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-3 text-white">
       </div>
+      <%= render "crews/home_picker", resort: @resort, names: @resort_names %>
       <%= render "crews/pass_picker" %>
       <button type="submit" class="w-full bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-3 cursor-pointer transition">Make our crew link</button>
     <% end %>

@@ -1,0 +1,18 @@
+<%# locals: (resort: nil, names:, field_id: "resort_name") -%>
+<%# Optional home mountain for a crew. Coming from a resort page it's already picked; otherwise type to search. -%>
+<div>
+  <% if resort %>
+    <input type="hidden" name="resort_slug" value="<%= resort.slug %>">
+    <p class="block text-sm font-semibold text-slate-300 mb-2">Your crew's mountain</p>
+    <div class="flex items-center justify-between gap-3 rounded-lg bg-slate-900 border border-cyan-500/50 px-4 py-3">
+      <span class="text-white font-semibold">🏔 <%= resort.name %></span>
+      <%= link_to "Change", new_crew_path, class: "text-sm text-slate-400 underline underline-offset-2" %>
+    </div>
+    <p class="text-slate-500 text-xs mt-2">It leads your crew page, the picture you send the group, and Who's in, every week.</p>
+  <% else %>
+    <label for="<%= field_id %>" class="block text-sm font-semibold text-slate-300 mb-2">Got a home mountain? <span class="font-normal text-slate-500">(optional)</span></label>
+    <input id="<%= field_id %>" name="resort_name" list="<%= field_id %>-options" autocomplete="off" placeholder="Telluride, Vail, Alta..." class="w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-3 text-white placeholder-slate-500">
+    <datalist id="<%= field_id %>-options"><% names.each do |n| %><option value="<%= n %>"></option><% end %></datalist>
+    <p class="text-slate-500 text-xs mt-2">Pick one if your crew always skis the same place. Leave it blank and we'll find the best snow you can all ski.</p>
+  <% end %>
+</div>

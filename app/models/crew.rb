@@ -3,6 +3,9 @@
 class Crew < ApplicationRecord
   has_many :members, class_name: "CrewMember", dependent: :destroy
   has_many :push_subscriptions, dependent: :nullify
+  # Optional: the one mountain this crew is about (a college crew that always goes to Telluride).
+  # It leads the crew page, the share picture, Who's in and alerts, even on a week another resort has more snow.
+  belongs_to :home_resort, class_name: "Resort", optional: true
 
   MAX_MEMBERS = 30
   ALERT_INCHES = 12 # 3-day forecast at a crew resort that sends a crew powder alert
@@ -31,13 +34,26 @@ class Crew < ApplicationRecord
     list = shared_resorts(pool)
     @overlap = list.any? || passes.empty?
     list = pool.to_a.select { |r| passes.any? { |p| r.on_pass?(p) } } unless @overlap
+    list = list.reject { |r| r.id == home_resort_id } if home_resort_id
     list.sort_by { |r| -week[r.id].to_f }.first(limit).map { |r| [ r, week[r.id].to_f.round, three[r.id].to_f.round ] }
+  end
+
+  # The crew's mountain this week: [resort, 7-day inches, 3-day inches]. The home mountain when the crew has one,
+  # else the snowiest resort everyone can ski.
+  def lead
+    return ranking.first unless home_resort
+    week, three = Resort.projected_totals(days: 7), Resort.projected_totals(days: 3)
+    [ home_resort, week[home_resort_id].to_f.round, three[home_resort_id].to_f.round ]
   end
 
   def overlap? = @overlap.nil? ? (ranking && @overlap) : @overlap
 
   # Invite text for the group chat. Names the crew's snowiest resort when snow is coming.
   def invite_text(url, lead = nil)
+    if home_resort
+      snow = lead && lead[1].to_i.positive? ? " #{home_resort.name} has #{lead[1]}\" coming in the next 7 days." : ""
+      return "Join our #{name} crew on SnowWay.#{snow} Add your pass and say if you're in for #{home_resort.name}: #{url}"
+    end
     pitch = lead && lead[1].to_i.positive? ? " Right now #{lead[0].name} leads with #{lead[1]}\" in the next 7 days." : ""
     "Join our #{name} ski crew on SnowWay.#{pitch} Add your pass and we'll see where we can all ski: #{url}"
   end

@@ -34,7 +34,7 @@ class OgImagesController < ApplicationController
     crew = Crew.find_by!(token: params[:token])
     size = share_size
     png = Rails.cache.fetch([ "share_card", "crew", crew.id, crew.updated_at.to_i, crew.members.maximum(:updated_at).to_i, size, Date.current ], expires_in: 1.day) do
-      ShareCard.crew(crew, crew.ranking.first, format: size).to_png
+      ShareCard.crew(crew, crew.lead, format: size).to_png
     end
     send_share(png, "snowway-crew-#{size}.png")
   end

@@ -56,6 +56,9 @@ class PowderAlertJob < ApplicationJob
   # Works for email subscribers and push subscriptions: both have resort_id and threshold_inches.
   def alerts_for(subscriber, totals, resorts, ranked)
     if subscriber.respond_to?(:crew) && subscriber.crew
+      if (home = subscriber.crew.home_resort_id) # a crew about one mountain hears about that mountain
+        return totals[home].to_f >= Crew::ALERT_INCHES ? [ [ resorts[home] || Resort.find(home), totals[home].to_f ] ] : nil
+      end
       ids = subscriber.crew.shared_resorts(Resort.where(id: totals.keys)).map(&:id)
       mine = ranked.select { |r, _| ids.include?(r.id) }
       mine.first(4) if mine.any? && mine.first.last >= Crew::ALERT_INCHES

@@ -14,7 +14,7 @@ class SharingTest < ActionDispatch::IntegrationTest
       assert_equal "https://snowway.app/resorts/vail?utm_source=share&utm_medium=friend&utm_campaign=resort", el.first["data-share-url-value"]
     end
     assert_select "[data-controller=share] button", text: /Share this storm/
-    assert_select "[data-controller=share] a[href='/crew/new']", text: "Plan it with your crew"
+    assert_select "[data-controller=share] a[href='/crew/new?resort=vail']", text: "Start a Vail crew"
   end
 
   test "the live powder report has a share button; archived ones don't" do

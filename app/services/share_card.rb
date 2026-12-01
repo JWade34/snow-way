@@ -25,7 +25,7 @@ class ShareCard < SocialCard
 
   # lead is the crew's top resort from Crew#ranking: [resort, 7-day inches, 3-day inches].
   def self.crew(crew, lead, format: :square)
-    new(format:, data: { kind: :crew, crew: crew.name, members: crew.members.count, name: lead&.first&.name,
+    new(format:, data: { kind: :crew, crew: crew.name, members: crew.members.count, name: lead&.first&.name, home: crew.home_resort_id.present?,
                          place: lead && [ lead[0].state_province, lead[0].country ].compact_blank.uniq.join(", "), inches: lead ? lead[1].to_i : 0 })
   end
 
@@ -77,7 +77,7 @@ class ShareCard < SocialCard
     y += story? ? 170 : 118
     text("#{d[:crew].to_s.upcase} CREW", y, size: story? ? 40 : 34, weight: "ExtraBold", color: AMBER, align: :center, spacing: 6)
     y += story? ? 80 : 60
-    text("Our powder pick\nthis week", y, size: story? ? 92 : 72, weight: "ExtraBold", color: WHITE, align: :center)
+    text(d[:home] ? "Our mountain\nthis week" : "Our powder pick\nthis week", y, size: story? ? 92 : 72, weight: "ExtraBold", color: WHITE, align: :center)
     y += story? ? 260 : 190
     if d[:name]
       name_size = story? ? 84 : 66

@@ -74,7 +74,7 @@
       <%= render "shared/push_alert", resort: @resort, placement: "hero", hero: true if native_app? %>
       <p class="hero-email mt-4 text-sm"><a href="#alert-form" class="text-cyan-300 hover:text-cyan-200 underline underline-offset-4">🔔 Email me when <%= @resort.name %> gets a big storm</a></p>
       <% week = @resort.projected_snowfall_7_day.to_f.round %>
-      <%= render "shared/share_storm", placement: "resort", url: resort_url(@resort, host: "snowway.app", protocol: "https"), css: "mt-4",
+      <%= render "shared/share_storm", placement: "resort", url: resort_url(@resort, host: "snowway.app", protocol: "https"), css: "mt-4", resort: @resort,
                  label: week >= 3 ? "Share this storm" : "Share forecast",
                  text: week >= 3 ? "#{@resort.name} is getting #{week}\" of snow in the next 7 days. Who's in?" : "Here's the #{@resort.name} snow forecast for this week.",
                  image: (resort_share_image_path(@resort.slug, size: "story", d: Date.current.strftime("%Y%m%d")) if week >= 3) %>
