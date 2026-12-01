@@ -17,6 +17,7 @@
    ] %>
 <% content_for(:title, "SnowWay App: Free Ski Snow Forecasts and Powder Alerts | SnowWay") %>
 <% content_for(:description, "Free iPhone app: #{n} ski resorts ranked by the next 7 days of snow, powder alerts, widgets, Siri and Apple Watch. No account, no paywall. Android installs from the browser.") %>
+<% content_for(:og_image, app_og_image_url(d: Date.current.strftime("%Y%m%d"), host: "snowway.app", protocol: "https")) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         (if store

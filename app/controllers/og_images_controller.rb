@@ -20,6 +20,13 @@ class OgImagesController < ApplicationController
       filename: "snowway-#{[params[:kind], params[:slug]].compact.join("-")}-#{format}.png"
   end
 
+  # Link preview for /app: the pitch plus this week's live top three, so a texted link always shows real snow.
+  def app
+    png = Rails.cache.fetch([ "app_card", Date.current ], expires_in: 1.day) { AppCard.new.to_png }
+    expires_in 6.hours, public: true
+    send_data png, type: "image/png", disposition: "inline"
+  end
+
   # Fun images to send friends. /share/resorts/vail.png?size=story|square&d=20261129 (d keys the day's forecast, so
   # shared links show that day's number and caches turn over daily). Rendered once per resort, size and day.
   def share_resort

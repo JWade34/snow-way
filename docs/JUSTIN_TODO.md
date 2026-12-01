@@ -28,6 +28,7 @@ Last updated: 2026-11-28
 - [ ] **REI (via Impact): application in review (submitted 2026-11-05).** When approved: create a link, add it on Railway as `REI_IMPACT_LINK` (or send it to Claude). If declined, reapply once Search Console shows traffic.
 
 ## When you have time
+- **Before April 2027:** update Xcode to version 27 (Mac App Store) before uploading any iOS build. Apple will refuse builds made with the older Xcode after that. 1.0.1 (build 2) uploaded fine on 11/30.
 - **Bike parks (live 11/29):** write 3 short "my take" notes from your bike shop years (what to rent vs bring, first bike park day mistakes, sizing). Only what you write goes on the site.
 - **Bike affiliate programs:** apply in AvantLink to bike merchants (Trek, Competitive Cyclist, Backcountry) so bike gear links can earn more than the REI/Amazon search links do now. Claude can switch the links over once you're approved.
 - **Bike parks to check by hand** (their sites blocked our checks, so they have no page yet): Jiminy Peak, Whiteface, Snow King, Apex. Also confirm Gore, Canaan Valley and Tremblant really have no lift-served biking. Tell Claude what you find.

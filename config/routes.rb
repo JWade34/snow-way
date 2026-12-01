@@ -111,6 +111,7 @@ Rails.application.routes.draw do
   get "embed/resorts/:id" => "embeds#resort", as: :embed_resort
   get "og/resorts/:id.png" => "og_images#resort", as: :resort_og_image
   get "og/page.png" => "og_images#page", as: :page_og_image
+  get "og/app.png" => "og_images#app", as: :app_og_image
   get "share/resorts/:id.png" => "og_images#share_resort", as: :resort_share_image
   get "share/crew/:token.png" => "og_images#share_crew", as: :crew_share_image, constraints: { token: /[a-z0-9]{8}/ }
   # The same square crew picture as the group-chat link preview (/og/ is open in robots.txt, so X and Facebook fetch it).
