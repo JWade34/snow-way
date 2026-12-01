@@ -152,15 +152,7 @@ const slides = [
   { file: "5-resort", h: `Every resort, <em>every inch</em>`, s: "7 and 14-day snow, summit totals, hourly weather.", body: appScreen("resort") },
   { file: "6-siri-watch", iosOnly: true, h: `Ask Siri. <em>Glance</em> at your Watch.`, s: "“Where's the powder in Snow Way?”", body: siri + watch },
   { file: "7-trip", h: `Plan the trip <em>anywhere</em>`, s: "Resorts near you, or near Vail, Denver or Tahoe.", body: appScreen("near") },
-  { file: "8-free", h: `<em>Free.</em> No account. No paywall.`, s: "Built by a skier who wanted one simple answer.", body: `
-    <img class="bigicon" src="${icon}" style="position:relative;z-index:2;margin-top:34px">
-    <div class="free">
-      <div><span>❄️</span><span>214 resorts<small>North America, Japan, Europe, Southern Hemisphere</small></span></div>
-      <div><span>🎟️</span><span>Epic, Ikon, Indy, Mountain Collective<small>See the powder on your pass</small></span></div>
-      <div><span>🔔</span><span>Powder alerts<small>Only when a big storm lines up</small></span></div>
-      <div class="ios"><span>⌚</span><span>Widgets, Siri and Apple Watch<small>Snow at a glance, anywhere</small></span></div>
-      <div class="play"><span>👥</span><span>Ski crews<small>One link shows where your whole group can ski</small></span></div>
-    </div>` },
+  // No "Free" slide: Apple rejects price words in screenshots (guideline 2.3.7, 1.0.1 rejection 2026-12-01).
 ]
 
 const formats = [
@@ -223,7 +215,7 @@ const side = (name, style) => `<div class="side" style="${style}"><div class="sc
         ${x.outerOnly ? "" : side("resort", `right:${edge + x.phoneW * 0.95}px;top:calc(var(--pt) + 60px);${tilt(2)}`)}${side("near", `right:${edge}px;${tilt(6)}`)}
         <div class="glow"></div>
         <div class="safe"><img src="${icon}"><h1>Where's the <em>powder</em> this week?</h1>
-          <p class="sub">214 ski resorts ranked by the snow coming in the next 7 days. Free, no account.</p></div>
+          <p class="sub">214 ski resorts ranked by the snow coming in the next 7 days. Alerts before your mountain gets hit.</p></div>
       </div></body></html>`, { waitUntil: "load" })
     await pg.evaluate(() => document.fonts.ready)
     await pg.screenshot({ path: path.join(out, x.file) })
