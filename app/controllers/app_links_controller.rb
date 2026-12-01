@@ -11,12 +11,15 @@ class AppLinksController < ApplicationController
     render json: statements
   end
 
-  # Universal links for the iPhone app: tapping a crew or resort link in Messages opens the app (when it's
-  # installed) instead of Safari, so friends join a crew inside the app. Needs app build 1.0.2 or later.
+  # Universal links for the iPhone app: any snowway.app page opens in the app when it's installed (the app shows the
+  # site), so crew links, In-App Event links and custom product page links all land in the app. Needs build 1.0.2+.
+  # Files, feeds, admin, the app API and email links (unsubscribe, weekly settings) stay in the browser.
   IOS_APP_ID = "K36P898K34.app.snowway"
+  WEB_ONLY = %w[/admin* /api/* /og/* /share/* /.well-known/* /unsubscribe/* /weekly/* /push_subscriptions* /sitemap.xml /feed.xml /llms.txt /robots.txt *.png *.pdf *.xml *.txt].freeze
 
   def apple_app_site_association
+    components = WEB_ONLY.map { |path| { "/" => path, "exclude" => true } } + [ { "/" => "/*" } ]
     expires_in 1.hour, public: true
-    render json: { applinks: { details: [ { appIDs: [ IOS_APP_ID ], components: [ { "/" => "/crew/*" }, { "/" => "/resorts/*" } ] } ] } }
+    render json: { applinks: { details: [ { appIDs: [ IOS_APP_ID ], components: components } ] } }
   end
 end

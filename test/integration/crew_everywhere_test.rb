@@ -38,11 +38,13 @@ class CrewEverywhereTest < ActionDispatch::IntegrationTest
     assert_select "li", text: /Justin.*\(you\)/
   end
 
-  test "the iPhone app claims crew and resort links" do
+  test "the iPhone app claims every page link, but not files, feeds, admin or email links" do
     get "/.well-known/apple-app-site-association"
     details = JSON.parse(response.body).dig("applinks", "details").first
     assert_equal [ "K36P898K34.app.snowway" ], details["appIDs"]
-    assert_includes details["components"], { "/" => "/crew/*" }
+    assert_equal({ "/" => "/*" }, details["components"].last) # crews, resorts, event and custom page links
+    excluded = details["components"].select { |c| c["exclude"] }.map { |c| c["/"] }
+    %w[/admin* /unsubscribe/* /share/* *.png].each { |path| assert_includes excluded, path }
   end
 
   test "a member in iPhone Safari is offered the app (copying the crew link), and the app's Crew tab can paste it" do
