@@ -259,14 +259,17 @@ class AppGrowthFeaturesTest < ActionDispatch::IntegrationTest
     assert_equal 0, crew.members.count
   end
 
-  test "setting APP_STORE_ID turns on the Smart App Banner and the App Store button" do
+  test "setting APP_STORE_ID turns on the Smart App Banner and the App Store button, each tagged with its campaign" do
     get "/app"
     assert_select "meta[name=apple-itunes-app]", count: 0
     assert_select "a[href^='https://apps.apple.com']", count: 0
     ENV["APP_STORE_ID"] = "6740000000"
     get "/app"
-    assert_select "meta[name=apple-itunes-app][content='app-id=6740000000']"
-    assert_select "a[href='https://apps.apple.com/app/id6740000000']", text: /App Store/
+    assert_select "meta[name=apple-itunes-app][content='app-id=6740000000, affiliate-data=ct=web-banner&pt=#{AppLinks::PROVIDER_TOKEN}']"
+    assert_select "a[href='https://apps.apple.com/app/apple-store/id6740000000?pt=#{AppLinks::PROVIDER_TOKEN}&ct=web-apppage&mt=8']", text: /App Store/
+    assert_select "header[data-install-app-store-value*='ct=web-header']"
+    get "/app", params: { utm_source: "email", utm_medium: "new_england", utm_campaign: "app-launch" }
+    assert_select "a[data-placement=app_page_store][href*='ct=em-new-england']"
     get "/", headers: { "User-Agent" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS)" }
     assert_select "meta[name=apple-itunes-app]", count: 0 # not inside the app itself
   ensure

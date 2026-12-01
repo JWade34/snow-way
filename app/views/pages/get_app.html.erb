@@ -1,5 +1,7 @@
 <% n = Resort.count %>
-<% store = AppLinks.app_store_url %>
+<%# Campaign for App Store Connect: email visitors keep their email's name (em-weekly), everyone else is web-apppage. %>
+<% email = params[:utm_source] == "email" && params[:utm_medium].to_s[/\A[a-z_]{1,20}\z/] %>
+<% store = AppLinks.app_store_url(email ? "em-#{email.tr("_", "-")}" : "web-apppage") %>
 <% rated = (a = SkiApp.snowway) && a.rating && a.ratings_count.to_i >= 5 ? a : nil %>
 <% faqs = [
      { question: "Is there a SnowWay app?",
@@ -22,7 +24,7 @@
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         (if store
           { "@type" => "MobileApplication", "@id" => "https://snowway.app/app#ios", "name" => "SnowWay: Ski Snow Forecasts", "alternateName" => [ "SnowWay", "Snow Way" ],
-            "operatingSystem" => "iOS", "applicationCategory" => "WeatherApplication", "installUrl" => store, "downloadUrl" => store, "url" => absolute_url(get_app_path),
+            "operatingSystem" => "iOS", "applicationCategory" => "WeatherApplication", "installUrl" => AppLinks.app_store_url, "downloadUrl" => AppLinks.app_store_url, "url" => absolute_url(get_app_path),
             "description" => "Ski resorts ranked by the next 7 days of snow, with powder alerts, widgets, Siri and Apple Watch. Free, no account.",
             "offers" => { "@type" => "Offer", "price" => "0", "priceCurrency" => "USD" }, "publisher" => { "@id" => "https://snowway.app/#organization" } }
             .merge(rated ? { "aggregateRating" => { "@type" => "AggregateRating", "ratingValue" => rated.rating, "ratingCount" => rated.ratings_count } } : {})
@@ -38,7 +40,7 @@
 
 <div class="min-h-screen">
   <%= render "shared/header" %>
-  <main id="main" class="max-w-3xl mx-auto px-4 sm:px-6 py-8" data-controller="install" data-install-placement-value="app_page" data-install-app-store-value="<%= AppLinks.app_store_url %>">
+  <main id="main" class="max-w-3xl mx-auto px-4 sm:px-6 py-8" data-controller="install" data-install-placement-value="app_page" data-install-app-store-value="<%= store %>">
     <div class="flex items-center gap-4 mb-6">
       <img src="/icons/icon-192.png" alt="" width="72" height="72" class="w-[72px] h-[72px] rounded-2xl shrink-0">
       <div>
@@ -53,7 +55,7 @@
       <section class="mb-8 bg-slate-800/60 border border-slate-700 rounded-2xl p-5">
         <h2 class="text-xl font-bold mb-1">iPhone app</h2>
         <p class="text-slate-300 mb-4">Powder alerts, Home Screen and Lock Screen widgets, Siri, Apple Watch, and ski crews. Free on the App Store.</p>
-        <a href="<%= AppLinks.app_store_url %>" data-placement="app_page_store" class="inline-flex items-center gap-2 bg-white text-slate-900 font-bold text-lg rounded-xl px-6 py-3 no-underline">
+        <a href="<%= store %>" data-placement="app_page_store" class="inline-flex items-center gap-2 bg-white text-slate-900 font-bold text-lg rounded-xl px-6 py-3 no-underline">
           <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.7c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.94c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
           Download on the App Store
         </a>
