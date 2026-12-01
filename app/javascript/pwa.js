@@ -87,6 +87,17 @@ document.addEventListener("click", (e) => {
   const tracked = e.target.closest?.("[data-capture]") // simple one-off events, e.g. a crew's "Who's in?" answer
   if (tracked) capture(tracked.dataset.capture, { value: tracked.value || tracked.dataset.value || null })
 })
+// iPhone app 1.0.2+: links to other sites open in an in-app browser sheet (with Done), so you never get dropped
+// into Safari. App Store, Messages, phone and mail links still go to their own apps.
+document.addEventListener("click", (e) => {
+  const browser = window.Capacitor?.Plugins?.Browser
+  if (!browser || !window.Capacitor?.PluginHeaders?.some((h) => h.name === "Browser")) return
+  const a = e.target.closest?.("a[href]")
+  if (!a || e.defaultPrevented || !/^https?:$/.test(a.protocol)) return
+  if (a.hostname === location.hostname || a.hostname.endsWith("snowway.app") || /(^|\.)apple\.com$/.test(a.hostname)) return
+  e.preventDefault()
+  browser.open({ url: a.href, presentationStyle: "popover" }).catch(() => { location.href = a.href })
+})
 if (nativeApp()) {
   document.documentElement.classList.add("native-app") // CSS hides [data-tip-jar] until .tips-ok
   Promise.resolve(window.snowwayApp.native("storefront")).then((r) => {
