@@ -26,7 +26,30 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         }
         if #available(iOS 16.0, *) { SnowWayShortcuts.updateAppShortcutParameters() }
         StormActivityManager.start()
+        // Long-press the app icon: quick actions. A cold launch from one opens its page once the web view is up.
+        application.shortcutItems = Self.quickActions
+        if let item = launchOptions?[.shortcutItem] as? UIApplicationShortcutItem, let path = item.userInfo?["path"] as? String {
+            SnowWayViewController.open(path: path)
+            return false
+        }
         return true
+    }
+
+    static let quickActions: [UIApplicationShortcutItem] = [
+        ("Where's the powder", "/", "snowflake"),
+        ("My mountains", "/#my-mountains", "star"),
+        ("Near me", "/ski-resorts-near-me", "location"),
+        ("My crew", "/crew", "person.3")
+    ].map { title, path, icon in
+        UIApplicationShortcutItem(type: "app.snowway.\(icon)", localizedTitle: title, localizedSubtitle: nil,
+                                  icon: UIApplicationShortcutIcon(systemImageName: icon), userInfo: ["path": path as NSString])
+    }
+
+    func application(_ application: UIApplication, performActionFor shortcutItem: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
+        guard let path = shortcutItem.userInfo?["path"] as? String else { return completionHandler(false) }
+        SnowWayViewController.open(path: path)
+        NotificationCenter.default.post(name: .snowWayOpenPath, object: path)
+        completionHandler(true)
     }
 
     func applicationWillResignActive(_ application: UIApplication) {

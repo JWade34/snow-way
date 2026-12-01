@@ -107,3 +107,12 @@ a[href$="/affiliate-disclosure"]:hover { opacity: 0.8; }
   vertical-align: middle; font-size: 1.05rem; line-height: 1; color: #64748b; border-radius: 9999px; cursor: pointer; }
 .fav-star.is-on { color: #fbbf24; }
 .fav-star:active { transform: scale(0.85); }
+
+/* Page loading bar (Turbo), cyan, below the iPhone status bar in the app. */
+.turbo-progress-bar { height: 3px; background-color: #22d3ee; }
+.native-app .turbo-progress-bar { top: env(safe-area-inset-top); }
+/* App: a quick press feel on links and buttons, like native rows. */
+.native-app a:active, .native-app button:active { opacity: 0.7; }
+#app-loading { position: fixed; left: 0; top: env(safe-area-inset-top); height: 3px; width: 100%; z-index: 9999; background: #22d3ee;
+  transform-origin: left; animation: app-loading 2.5s ease-out forwards; }
+@keyframes app-loading { from { transform: scaleX(0.05); } to { transform: scaleX(0.85); } }

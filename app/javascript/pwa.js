@@ -99,6 +99,36 @@ document.addEventListener("click", (e) => {
   browser.open({ url: a.href, presentationStyle: "popover" }).catch(() => { location.href = a.href })
 })
 if (nativeApp()) {
+  // Tab bar, the iPhone way: tapping the tab you're on scrolls to the top; switching tabs returns you to where
+  // you were on that tab. A thin cyan bar shows a page is loading (on slow mountain signal).
+  window.Turbo?.setProgressBarDelay?.(150)
+  const spots = JSON.parse(sessionStorage.getItem("snowway_tab_spots") || "{}")
+  document.addEventListener("click", (e) => {
+    const tab = e.target.closest?.("a[data-tab]")
+    if (!tab) return
+    const to = new URL(tab.href).pathname
+    if (to === location.pathname) {
+      e.preventDefault(); e.stopImmediatePropagation()
+      window.scrollTo({ top: 0, behavior: "smooth" })
+      return
+    }
+    spots[location.pathname] = window.scrollY
+    sessionStorage.setItem("snowway_tab_spots", JSON.stringify(spots))
+    sessionStorage.setItem("snowway_tab_return", to)
+  }, true)
+  document.addEventListener("turbo:load", () => {
+    const back = sessionStorage.getItem("snowway_tab_return") === location.pathname && spots[location.pathname]
+    sessionStorage.removeItem("snowway_tab_return")
+    if (back) requestAnimationFrame(() => window.scrollTo(0, back))
+  })
+  // Full page loads: show the same thin bar while the next page comes in.
+  window.addEventListener("beforeunload", () => {
+    if (document.getElementById("app-loading")) return
+    const bar = document.createElement("div")
+    bar.id = "app-loading"
+    document.body.append(bar)
+  })
+  window.addEventListener("pageshow", () => document.getElementById("app-loading")?.remove()) // back-swipe from cache
   document.documentElement.classList.add("native-app") // CSS hides [data-tip-jar] until .tips-ok
   Promise.resolve(window.snowwayApp.native("storefront")).then((r) => {
     window.snowwayApp.storefront = r?.countryCode || null

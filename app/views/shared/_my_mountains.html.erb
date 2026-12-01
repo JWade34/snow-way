@@ -5,7 +5,7 @@
 <% pool = Resort.north_america.to_a.sort_by { |r| -week[r.id].to_f } %>
 <% pick = ->(list) { list.first(4).map { |r| { slug: r.slug, name: r.name } } } %>
 <% suggestions = Resort::PICKABLE_PASSES.keys.to_h { |p| [ p, pick.(pool.select { |r| r.on_pass?(p) }) ] }.merge("none" => pick.(pool)) %>
-<section data-controller="my-mountains" data-my-mountains-mode-value="list" data-my-mountains-suggestions-value="<%= suggestions.to_json %>"
+<section id="my-mountains" data-controller="my-mountains" data-my-mountains-mode-value="list" data-my-mountains-suggestions-value="<%= suggestions.to_json %>"
          class="hidden mb-5 bg-slate-800/60 border border-slate-700 rounded-2xl px-4 pt-3 pb-2 text-left" aria-labelledby="my-mountains-title">
   <div class="flex items-center justify-between gap-3">
     <h2 id="my-mountains-title" class="text-base font-bold">My mountains</h2>

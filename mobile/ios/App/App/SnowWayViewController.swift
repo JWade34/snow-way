@@ -5,8 +5,20 @@ import Capacitor
 class SnowWayViewController: CAPBridgeViewController {
     private static var pendingPath: String?
 
+    private var loadingObserver: NSKeyValueObservation?
+
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(SnowWayPlugin())
+        // Swipe from the left edge to go back, like every iPhone app.
+        webView?.allowsBackForwardNavigationGestures = true
+        // Pull down to refresh the forecast.
+        let refresh = UIRefreshControl()
+        refresh.tintColor = UIColor(red: 0.4, green: 0.91, blue: 0.98, alpha: 1) // cyan-300
+        refresh.addTarget(self, action: #selector(pullToRefresh), for: .valueChanged)
+        webView?.scrollView.refreshControl = refresh
+        loadingObserver = webView?.observe(\.isLoading, options: [.new]) { view, _ in
+            if !view.isLoading { DispatchQueue.main.async { view.scrollView.refreshControl?.endRefreshing() } }
+        }
         NotificationCenter.default.addObserver(forName: .snowWayOpenPath, object: nil, queue: .main) { [weak self] note in
             if let path = note.object as? String { PendingOpen.path = nil; Self.pendingPath = nil; self?.load(path: path) }
         }
@@ -30,13 +42,20 @@ class SnowWayViewController: CAPBridgeViewController {
         }
     }
 
+    @objc private func pullToRefresh() {
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        if webView?.url?.host?.hasSuffix("snowway.app") == true { webView?.reload() } else { load(path: "/") }
+        // Never leave the spinner stuck if the page can't load.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 15) { [weak self] in self?.webView?.scrollView.refreshControl?.endRefreshing() }
+    }
+
     private func load(path: String) {
-        // Paths can carry a query (?from=12, a crew hand-off key): keep it and add the app's utm tags.
-        if let q = path.firstIndex(of: "?"), let url = URL(string: "https://snowway.app" + path[..<q] + "?" + path[path.index(after: q)...] + "&utm_source=ios_app&utm_medium=app") {
-            webView?.load(URLRequest(url: url))
-        } else {
-            webView?.load(URLRequest(url: SnowWayAPI.pageURL(path)))
+        // Paths can carry a query (?from=12, a crew hand-off key) or a #section: keep both and add the app's utm tags.
+        guard var parts = URLComponents(string: "https://snowway.app" + path) else {
+            webView?.load(URLRequest(url: SnowWayAPI.pageURL(path))); return
         }
+        parts.queryItems = (parts.queryItems ?? []) + [URLQueryItem(name: "utm_source", value: "ios_app"), URLQueryItem(name: "utm_medium", value: "app")]
+        if let url = parts.url { webView?.load(URLRequest(url: url)) }
     }
 }
 
