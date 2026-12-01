@@ -94,7 +94,7 @@
         ;['click', 'auxclick', 'mousedown', 'pointerdown', 'touchstart', 'touchend', 'pointerup', 'mouseup'].forEach(function (evt) {
           window.addEventListener(evt, function (e) {
             var a = e.target && e.target.closest && e.target.closest('a[href]')
-            if (!a || a.closest('[data-booking]')) return
+            if (!a || a.closest('[data-booking]') || e.target.closest('.fav-star')) return // the favorite star handles its own taps
             var href = a.getAttribute('href') || ''
             if (href.charAt(0) === '/' || href.charAt(0) === '#' || a.origin === location.origin) e.stopImmediatePropagation()
           }, true)

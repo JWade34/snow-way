@@ -15,14 +15,14 @@
 <div class="min-h-screen">
   <%= render "shared/header" %>
   <main id="main" class="max-w-3xl mx-auto px-4 sm:px-6 py-8" data-controller="nearby" data-nearby-resorts-value="<%= @resorts.to_json %>" data-nearby-hubs-value="<%= @hubs.map { |h| { n: h.city, la: h.lat, lo: h.lon } }.to_json %>">
-    <%= render "shared/breadcrumbs", crumbs: [ [ "Ski Resorts by State", regions_path ], [ "Near Me", nil ] ] %>
+    <div class="web-only"><%= render "shared/breadcrumbs", crumbs: [ [ "Ski Resorts by State", regions_path ], [ "Near Me", nil ] ] %></div>
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Ski resorts near me</h1>
     <section class="mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5" data-nearby-target="prompt">
       <p class="text-slate-200 leading-relaxed">See the closest of the <%= @resorts.size %> ski resorts SnowWay tracks (North America, Japan, the Alps, South America, Australia, and New Zealand), with this week's snow forecast for each. Your location is only used in your browser and never sent to SnowWay.</p>
       <button type="button" data-action="nearby#locate" class="mt-4 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-5 py-3 transition">📍 Use my location</button>
     </section>
-    <p class="text-slate-300 text-sm mb-3" aria-live="polite"><span data-nearby-target="status"></span>
-      <button type="button" data-action="nearby#locate" data-refresh="1" data-nearby-target="again" class="hidden ml-1 text-cyan-300 underline underline-offset-2 cursor-pointer py-2">Use my location</button></p>
+    <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-slate-400 text-sm mb-4" aria-live="polite"><span data-nearby-target="status"></span>
+      <button type="button" data-action="nearby#locate" data-refresh="1" data-nearby-target="again" class="hidden rounded-full border border-cyan-500/50 px-3 py-1.5 text-cyan-300 font-semibold cursor-pointer">📍 Use my location</button></p>
     <form data-action="submit->nearby#search" class="mb-4" role="search">
       <label for="near-place" class="block text-sm font-semibold text-slate-300 mb-2">Planning a trip somewhere else?</label>
       <div class="flex gap-2">

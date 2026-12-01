@@ -62,16 +62,24 @@ export default class extends Controller {
       .map((r) => ({ ...r, mi: this.miles(lat, lon, r.la, r.lo) }))
       .sort((a, b) => a.mi - b.mi)
       .slice(0, 12)
-    const line = `the ${nearest.length} closest resorts SnowWay tracks (straight-line miles).`
+    const line = `the ${nearest.length} closest resorts (straight-line miles).`
     const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1)
     this.statusTarget.textContent = note.endsWith(": ") ? note + line : note + cap(line)
     if (this.hasPromptTarget) this.promptTarget.classList.add("hidden")
     if (this.hasAgainTarget) this.againTarget.classList.remove("hidden")
     this.resultsTarget.innerHTML = nearest.map((r) => `
       <li><a href="/resorts/${r.s}" class="flex justify-between gap-3 bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 hover:border-cyan-500 rounded-lg px-4 py-3 transition">
-        <span><span class="font-semibold">${this.escape(r.n)}</span><span class="block text-xs text-slate-400">${this.escape(r.r)} · ~${r.mi} mi${r.p ? " · " + this.escape(r.p) : ""}</span></span>
+        <span><span class="font-semibold">${this.escape(r.n)}</span>${this.star(r)}<span class="block text-xs text-slate-400">${this.escape(r.r)} · ~${r.mi} mi${r.p ? " · " + this.escape(r.p) : ""}</span></span>
         <span class="text-cyan-300 font-bold self-center">${r.t}" <span class="text-xs text-slate-400 font-normal">7-day</span></span>
       </a></li>`).join("")
+  }
+
+  // Same star as shared/_fav_star (phone apps only; CSS hides it on the website).
+  star(r) {
+    const n = this.escape(r.n), s = this.escape(r.s)
+    return `<span data-controller="favorite" data-favorite-slug-value="${s}" data-favorite-name-value="${n}"
+      
+      role="button" tabindex="0" aria-pressed="false" aria-label="Add ${n} to my mountains" class="fav-star hidden"><span aria-hidden="true">☆</span></span>`
   }
 
   miles(lat1, lon1, lat2, lon2) {

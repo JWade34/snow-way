@@ -1,0 +1,7 @@
+<%# locals: (resort:) -%>
+<%# Phone apps only: a small star after a resort name that adds it to My mountains (favorite_controller.js). It sits
+    inside the row's link, so it stops the tap from opening the resort. Hidden on the website. -%>
+<span data-controller="favorite" data-favorite-slug-value="<%= resort.slug %>" data-favorite-name-value="<%= resort.name %>"
+      
+      role="button" tabindex="0" aria-pressed="false" aria-label="Add <%= resort.name %> to my mountains"
+      class="fav-star hidden"><span aria-hidden="true">☆</span></span>

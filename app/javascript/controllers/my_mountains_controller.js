@@ -109,8 +109,9 @@ export default class extends Controller {
     this.suggestionsTarget.replaceChildren(...picks.map((p) => {
       const b = document.createElement("button")
       b.type = "button"
-      b.className = "rounded-full border border-slate-600 hover:border-cyan-400 px-3.5 py-2 text-sm font-semibold text-slate-200 cursor-pointer"
-      b.textContent = `+ ${p.name}`
+      b.className = "inline-flex items-center gap-1.5 rounded-full border border-slate-600 bg-slate-900/40 hover:border-cyan-400 px-4 py-2.5 text-sm font-semibold text-slate-100 cursor-pointer"
+      const plus = document.createElement("span"); plus.className = "text-cyan-300 text-base leading-none"; plus.textContent = "+"; plus.setAttribute("aria-hidden", "true")
+      b.append(plus, document.createTextNode(p.name)); b.setAttribute("aria-label", `Add ${p.name} to my mountains`)
       b.addEventListener("click", () => {
         this.save([ ...mountains(), p.slug ], home())
         window.snowwayApp?.haptic?.("light")

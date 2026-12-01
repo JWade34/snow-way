@@ -41,7 +41,7 @@
 
             <!-- Resort Info -->
             <div class="flex-1 min-w-0">
-              <h2 class="font-bold text-lg break-words"><%= resort.name %></h2>
+              <h2 class="font-bold text-lg break-words"><%= resort.name %><%= render "shared/fav_star", resort: resort if native_app? %></h2>
               <p class="text-slate-400 text-sm"><%= resort.state_province %>, <%= resort.country %></p>
             </div>
 

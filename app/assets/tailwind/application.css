@@ -100,3 +100,10 @@ a[href$="/affiliate-disclosure"]:hover { opacity: 0.8; }
 .native-app .web-only { display: none !important; }
 /* A sideways scroller must contain its absolutely positioned children (sr-only labels), or the page scrolls sideways. */
 .overflow-x-auto { position: relative; }
+
+/* Favorite star after resort names (shared/_fav_star): phone apps only. Small glyph, 36px tap area. */
+.native-app .fav-star.hidden { display: inline-flex; }
+.fav-star { align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; margin: -0.5rem -0.5rem -0.5rem -0.125rem;
+  vertical-align: middle; font-size: 1.05rem; line-height: 1; color: #64748b; border-radius: 9999px; cursor: pointer; }
+.fav-star.is-on { color: #fbbf24; }
+.fav-star:active { transform: scale(0.85); }

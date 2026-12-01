@@ -11,7 +11,9 @@
 <% content_for(:title, @inviter ? "#{@inviter.display_name} invited you to the #{crew_title}" : "Join the #{crew_title} on SnowWay") %>
 <% content_for(:description, [ (home && lead ? "#{home.name}: #{lead[1]}\" of snow in the next 7 days." : lead && lead[1].to_i.positive? ? "This week's pick: #{lead[0].name}, #{lead[1]}\" of snow in the next 7 days." : nil),
                                "#{in_count} #{in_count == 1 ? "person is" : "people are"} in. Tap to add your pass and say if you're going." ].compact.join(" ")) %>
-<% content_for(:og_image, crew_og_image_url(@crew.token, d: Date.current.strftime("%Y%m%d"), host: "snowway.app", protocol: "https")) %>
+<%# The picture URL changes when the crew does (new mountain, new member), so phones and chat apps never show a stale one. %>
+<% pic_v = "#{Date.current.strftime("%Y%m%d")}-#{[ @crew.updated_at.to_i, @crew.members.maximum(:updated_at).to_i ].max}" %>
+<% content_for(:og_image, crew_og_image_url(@crew.token, d: pic_v, host: "snowway.app", protocol: "https")) %>
 <% content_for(:og_image_size, "1080x1080") %>
 <% content_for(:head) do %><meta name="robots" content="noindex, nofollow"><% end %>
 <div class="min-h-screen">
@@ -100,7 +102,7 @@
         <p class="text-slate-400 text-sm mt-4 mb-1 text-center"><%= home ? "Or send the crew #{home.name}'s forecast as a picture:" : "Or send the crew's powder pick as a picture:" %></p>
         <%= render "shared/share_storm", placement: "crew_card", url: url, label: home ? "Share #{home.name}" : "Share powder pick", crew: false, copy: false,
                    text: home ? "#{home.name} this week: #{lead[1]}\" of snow in the next 7 days. Who's in?" : "#{@crew.name} powder pick this week: #{lead[0].name}, #{lead[1]}\" in the next 7 days. Who's in?",
-                   image: crew_share_image_path(@crew.token, size: "square", d: Date.current.strftime("%Y%m%d")) %>
+                   image: crew_share_image_path(@crew.token, size: "square", d: pic_v) %>
       <% end %>
     </section>
 
