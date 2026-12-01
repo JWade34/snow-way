@@ -24,6 +24,15 @@ class TripsController < ApplicationController
     redirect_to trip_page_path(@trip.token, joined: (status == "in" ? 1 : nil))
   end
 
+  # Only the person who made the trip can cancel it. The crew stays.
+  def destroy
+    me = crew_member_for(@trip.crew)
+    return redirect_to(trip_page_path(@trip.token)) unless me && @trip.created_by_id == me.id
+    name = @trip.resort.name
+    @trip.destroy
+    redirect_to crew_page_path(@trip.crew.token), notice: "Your #{name} trip is cancelled. The crew is still here."
+  end
+
   # "Flying from?": this person's home airport, so their flight link is their real round trip.
   def airport
     me = crew_member_for(@trip.crew)

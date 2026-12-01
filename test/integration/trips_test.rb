@@ -75,4 +75,21 @@ class TripsTest < ActionDispatch::IntegrationTest
     post trip_airport_path(@trip.token), params: { home_airport: "not an airport" }
     assert_nil @host.reload.home_airport
   end
+
+  test "only the person who made a trip can cancel it, and the crew stays" do
+    post plan_trip_path, params: { resort: resorts(:vail).slug, starts_on: Date.current + 10, ends_on: Date.current + 12, member_name: "Justin" }
+    trip = Trip.last
+    friend = open_session
+    friend.post trip_rsvp_path(trip.token), params: { status: "in", member_name: "Jay" }
+    friend.get trip_page_path(trip.token)
+    assert_no_match(/Cancel this trip/, friend.response.body)
+    friend.delete trip_cancel_path(trip.token)
+    assert Trip.exists?(trip.id), "a friend can't cancel"
+    get trip_page_path(trip.token)
+    assert_select "summary", "Cancel this trip"
+    delete trip_cancel_path(trip.token)
+    assert_redirected_to crew_page_path(trip.crew.token)
+    refute Trip.exists?(trip.id)
+    assert Crew.exists?(trip.crew_id)
+  end
 end
