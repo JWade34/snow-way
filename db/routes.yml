@@ -216,9 +216,10 @@ denver-to-winter-park:
   - name: Amtrak Winter Park Express
     kind: train
     note: Ski train from Denver Union Station right to Winter Park Resort, about 3
-      hours each way. Amtrak says it returns for 2026-27; last season it ran weekends
-      from mid-December, then Thursday to Sunday through late March. New dates aren't
-      posted yet.
+      hours each way. Amtrak says the 2026-27 season runs December 10, 2026 to April
+      4, 2027, Thursday to Sunday, with 68 round trips. Fares start at $9 ($4.50 kids),
+      as listed on 2026-12-01. The train leaves Denver Union Station at 7:00 am and
+      returns from Winter Park Resort at 4:35 pm.
     url: https://www.amtrak.com/winter-park-express
   - name: Bustang Outrider (Craig to Denver)
     kind: bus
