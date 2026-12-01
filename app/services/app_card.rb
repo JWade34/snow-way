@@ -34,9 +34,9 @@ class AppCard < ShareCard
     paste(render("WAY", 46, "ExtraBold"), x + 104 + snow.width, 88, CYAN)
 
     text("FREE IPHONE APP", 196, size: 26, weight: "ExtraBold", color: AMBER, x: x, spacing: 5)
-    text("Know where the\npowder is. Ski it\nwith your crew.", 238, size: 54, weight: "ExtraBold", color: WHITE, x: x)
-    text("Powder alerts, crews with friends,\nwidgets and Apple Watch.", 440, size: 26, weight: "SemiBold", color: MUTED, x: x)
-    badge("Get it free on the App Store", x, 528)
+    text("Know where the\npowder is. Ski it\nwith your crew.", 230, size: 52, weight: "ExtraBold", color: WHITE, x: x)
+    text("Powder alerts, crews with friends,\nwidgets and Apple Watch.", 452, size: 25, weight: "SemiBold", color: MUTED, x: x)
+    badge("Get it free on the App Store", x, 536)
   end
 
   # A white rounded button, like a store badge but in our own words.
