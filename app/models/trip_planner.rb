@@ -30,8 +30,17 @@ class TripPlanner
 
   attr_reader :starts_on, :ends_on
 
-  def initialize(starts_on:, ends_on:, crew: nil, pass: nil)
-    @starts_on, @ends_on, @crew, @pass = starts_on, ends_on, crew, pass
+  # where: a resort (it leads, with the best others in its state after it) or a state/province (ranks only there).
+  def initialize(starts_on:, ends_on:, crew: nil, pass: nil, resort: nil, state: nil)
+    @starts_on, @ends_on, @crew, @pass, @resort, @state = starts_on, ends_on, crew, pass, resort, state
+  end
+
+  # What someone typed in "Where": [resort, nil], [nil, state] or [nil, nil] for anywhere.
+  def self.resolve_where(typed)
+    q = typed.to_s.squish
+    return [ nil, nil ] if q.blank? || q.casecmp?("anywhere")
+    state = Resort.distinct.pluck(:state_province).compact.find { |s| s.casecmp?(q) }
+    state ? [ nil, state ] : [ Resort.match_name(q), nil ]
   end
 
   def forecast? = ends_on <= Date.current + (Trip::FORECAST_DAYS - 1)
@@ -42,14 +51,21 @@ class TripPlanner
   end
 
   def picks(limit: 3)
-    snow = forecast? ? forecast_totals : nil
-    Resort.all.filter_map { |r|
-      value = forecast? ? snow[r.id].to_f.round : PowderOdds.best(r)&.first&.dig(starts_on.month)
-      next if value.nil? || (!forecast? && value.zero?)
-      covered = group_passes.count { |p| p.nil? || r.on_pass?(p) }
-      next if covered.zero? && group_passes.compact.any?
-      Pick.new(resort: r, kind: forecast? ? :forecast : :odds, value: value, covered: covered, group_size: group_passes.size)
-    }.sort_by { |p| [ p.everyone? ? 0 : 1, -p.value, p.resort.name ] }.first(limit)
+    state = @state || @resort&.state_province
+    ranked = (state ? Resort.where(state_province: state) : Resort.all).where.not(id: @resort&.id).filter_map { |r|
+      pick = pick_for(r)
+      next if pick.value.nil? || (!forecast? && pick.value.zero?)
+      next if pick.covered.zero? && group_passes.compact.any?
+      pick
+    }.sort_by { |p| [ p.everyone? ? 0 : 1, -p.value, p.resort.name ] }
+    ([ (pick_for(@resort) if @resort) ].compact + ranked).first(limit)
+  end
+
+  def pick_for(r)
+    @snow ||= forecast? ? forecast_totals : {}
+    value = forecast? ? @snow[r.id].to_f.round : PowderOdds.best(r)&.first&.dig(starts_on.month)
+    Pick.new(resort: r, kind: forecast? ? :forecast : :odds, value: value,
+             covered: group_passes.count { |p| p.nil? || r.on_pass?(p) }, group_size: group_passes.size)
   end
 
   private

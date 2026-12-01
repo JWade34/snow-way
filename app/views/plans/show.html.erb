@@ -3,24 +3,52 @@
 <% content_for(:head) do %><meta name="robots" content="noindex, follow"><% end %>
 <% chip = "shrink-0 inline-flex items-center min-h-[40px] px-3.5 rounded-full border text-sm font-bold no-underline whitespace-nowrap" %>
 <% on, off = "border-cyan-400 bg-cyan-400 text-slate-900", "border-slate-600 bg-slate-800 text-slate-200 hover:border-cyan-400" %>
-<% q = ->(changes) { plan_path({ when: @when.key, crew: (@crew&.token || (params[:crew] == "none" ? "none" : nil)), pass: @pass }.merge(changes).compact) } %>
+<% q = ->(changes) { plan_path({ when: (@when.key unless @when.key == "custom"), starts_on: (@when.starts_on.iso8601 if @when.key == "custom"), ends_on: (@when.ends_on.iso8601 if @when.key == "custom"), where: @where.presence, crew: (@crew&.token || (params[:crew] == "none" ? "none" : nil)), pass: @pass }.merge(changes).compact) } %>
 <div class="min-h-screen">
   <%= render "shared/header" %>
   <main id="main" class="max-w-xl mx-auto px-4 py-6 space-y-5">
     <div>
       <h1 class="text-3xl font-extrabold text-white mb-1">Plan a trip</h1>
-      <p class="text-slate-300">Pick when and who. We'll rank where to go by the snow and your passes.</p>
+      <p class="text-slate-300">Already know where and when? Put it in. Not sure yet? Leave it open and we'll rank the best spots by the snow and your passes.</p>
     </div>
     <% if flash[:alert] %><p role="status" class="rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 px-4 py-3"><%= flash[:alert] %></p><% end %>
 
-    <nav aria-label="When" class="space-y-2">
-      <p class="text-xs font-extrabold tracking-widest text-slate-400">WHEN</p>
-      <div class="flex gap-2 overflow-x-auto -mx-4 px-4 pb-1 [scrollbar-width:none]">
-        <% @date_options.each do |o| %>
-          <%= link_to "#{o.label} · #{o.starts_on.strftime('%b %-d')}", q.(when: o.key), class: "#{chip} #{o.key == @when.key ? on : off}", aria: { current: (o.key == @when.key ? "true" : nil) } %>
-        <% end %>
+    <%= form_with url: plan_path, method: :get, class: "space-y-4", data: { turbo: false } do %>
+      <% if @crew %><input type="hidden" name="crew" value="<%= @crew.token %>"><% elsif params[:crew] == "none" %><input type="hidden" name="crew" value="none"><% end %>
+      <% if @pass %><input type="hidden" name="pass" value="<%= @pass %>"><% end %>
+      <% unless @when.key == "custom" %><input type="hidden" name="when" value="<%= @when.key %>"><% end %>
+      <div class="space-y-2">
+        <label for="where" class="block text-xs font-extrabold tracking-widest text-slate-400">WHERE</label>
+        <div class="flex gap-2">
+          <input id="where" name="where" value="<%= @where %>" list="where-options" placeholder="Anywhere, or a resort or state" autocomplete="off" autocorrect="off" spellcheck="false"
+                 class="flex-1 min-w-0 rounded-xl bg-slate-900 border border-slate-600 px-4 py-3 text-white placeholder-slate-500">
+          <button type="submit" class="shrink-0 rounded-xl bg-slate-700 hover:bg-slate-600 px-4 font-bold text-white cursor-pointer">Go</button>
+        </div>
+        <datalist id="where-options">
+          <% (Resort.distinct.order(:state_province).pluck(:state_province).compact + Resort.order(:name).pluck(:name)).each do |o| %><option value="<%= o %>"></option><% end %>
+        </datalist>
+        <% if @where_missed %><p class="text-sm text-amber-300">We couldn't find "<%= @where %>". Showing the best picks anywhere.</p><% end %>
       </div>
-    </nav>
+
+      <div class="space-y-2">
+        <p class="text-xs font-extrabold tracking-widest text-slate-400">WHEN</p>
+        <div class="flex gap-2 overflow-x-auto -mx-4 px-4 pb-1 [scrollbar-width:none]">
+          <% @date_options.each do |o| %>
+            <%= link_to "#{o.label} · #{o.starts_on.strftime('%b %-d')}", q.(when: o.key, starts_on: nil, ends_on: nil), class: "#{chip} #{o.key == @when.key ? on : off}", aria: { current: (o.key == @when.key ? "true" : nil) } %>
+          <% end %>
+        </div>
+        <details class="group rounded-xl border <%= @when.key == "custom" ? "border-cyan-400" : "border-slate-700" %> bg-slate-800/40" <%= "open" if @when.key == "custom" %>>
+          <summary class="cursor-pointer list-none px-4 py-3 font-bold text-white"><%= @when.key == "custom" ? "Your dates: #{@when.starts_on.strftime('%b %-d')} to #{@when.ends_on.strftime('%b %-d')}" : "Pick your own dates" %></summary>
+          <div class="px-4 pb-4 grid grid-cols-2 gap-3">
+            <div><label for="starts_on" class="block text-sm font-semibold text-slate-300 mb-1">First day</label>
+              <input id="starts_on" name="starts_on" type="date" min="<%= Date.current.iso8601 %>" value="<%= @when.starts_on.iso8601 if @when.key == "custom" %>" class="w-full rounded-lg bg-slate-900 border border-slate-600 px-3 py-2.5 text-white"></div>
+            <div><label for="ends_on" class="block text-sm font-semibold text-slate-300 mb-1">Last day</label>
+              <input id="ends_on" name="ends_on" type="date" min="<%= Date.current.iso8601 %>" value="<%= @when.ends_on.iso8601 if @when.key == "custom" %>" class="w-full rounded-lg bg-slate-900 border border-slate-600 px-3 py-2.5 text-white"></div>
+            <button type="submit" class="col-span-2 min-h-[48px] rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-extrabold cursor-pointer">Show picks for these dates</button>
+          </div>
+        </details>
+      </div>
+    <% end %>
 
     <nav aria-label="Who's going" class="space-y-2">
       <p class="text-xs font-extrabold tracking-widest text-slate-400">WHO'S GOING</p>
@@ -44,11 +72,14 @@
       <p class="rounded-xl bg-slate-800/60 border border-slate-700 px-4 py-4 text-slate-300">No resorts to rank for those dates yet. Try another weekend or another pass.</p>
     <% else %>
       <% top, *rest = @picks %>
-      <% snow = ->(pick) { pick.kind == :forecast ? [ "#{pick.value}\"", "forecast for those dates" ] : [ "#{pick.value}%", "of #{Date::MONTHNAMES[@when.starts_on.month]} days get 1\"+ of new snow" ] } %>
+      <% snow = ->(pick) {
+           if pick.value.nil? then [ "?", "no measured snow data for #{Date::MONTHNAMES[@when.starts_on.month]} yet" ]
+           elsif pick.kind == :forecast then [ "#{pick.value}\"", "forecast for those dates" ]
+           else [ "#{pick.value}%", "of #{Date::MONTHNAMES[@when.starts_on.month]} days get 1\"+ of new snow" ] end } %>
 
       <article class="rounded-2xl overflow-hidden border border-cyan-400 bg-slate-900">
         <div class="relative h-40 bg-cover bg-center" style="background-image: url(<%= image_path("trip-hero.jpg") %>)">
-          <span class="absolute top-3 left-3 rounded-full bg-amber-400 text-slate-900 px-2.5 py-1 text-xs font-extrabold">Best pick</span>
+          <span class="absolute top-3 left-3 rounded-full bg-amber-400 text-slate-900 px-2.5 py-1 text-xs font-extrabold"><%= @where_label == top.resort.name ? "Your pick" : "Best pick" %></span>
           <div class="absolute right-3 bottom-3 rounded-xl bg-slate-900/90 px-3 py-2 text-right">
             <div class="text-4xl font-extrabold text-white leading-none"><%= snow.(top)[0] %></div>
             <div class="text-xs font-bold text-cyan-100 max-w-[11rem]"><%= snow.(top)[1] %></div>
@@ -65,7 +96,7 @@
 
       <% if rest.any? %>
         <section aria-label="Also great" class="space-y-2">
-          <p class="text-xs font-extrabold tracking-widest text-slate-400">ALSO GREAT</p>
+          <p class="text-xs font-extrabold tracking-widest text-slate-400"><%= @where_label == top.resort.name ? "ALSO IN #{top.resort.state_province.to_s.upcase}" : "ALSO GREAT" %></p>
           <% rest.each do |pick| %>
             <div class="flex items-center gap-3 rounded-xl bg-slate-800/60 border border-slate-700 px-4 py-3">
               <div class="flex-1 min-w-0">

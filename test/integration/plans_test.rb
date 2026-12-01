@@ -12,7 +12,8 @@ class PlansTest < ActionDispatch::IntegrationTest
     get plan_path
     assert_response :success
     assert_select "h1", "Plan a trip"
-    assert_select "nav[aria-label=When] a", minimum: 2
+    assert_select "a", text: /Next weekend · /
+    assert_select "input#where[list=where-options]"
     assert_select "nav[aria-label=?] a", "Who's going", text: "Just me"
   end
 
@@ -62,5 +63,25 @@ class PlansTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", plan_path, text: /Plan a trip/
     get plan_path, headers: app
     assert_select "nav[aria-label=App] a[aria-current=page]", text: /Plan/
+  end
+
+  test "your own dates and a resort or state you already have in mind" do
+    from, to = Date.current + 20, Date.current + 23
+    get plan_path(where: "Vail", starts_on: from, ends_on: to)
+    assert_response :success
+    assert_select "summary", /Your dates: #{from.strftime('%b %-d')} to #{to.strftime('%b %-d')}/
+    assert_select "article h2", /Vail/
+    assert_select "article span", "Your pick"
+    assert_select "input[name=starts_on][value=?]", from.iso8601
+    get plan_path(where: "Colorado", when: "next-weekend")
+    assert_response :success
+    colorado = Resort.where(state_province: "Colorado").pluck(:name)
+    assert_select "article h2" do |els|
+      assert colorado.any? { |n| els.first.text.include?(n) }, "top pick should be in Colorado: #{els.first.text}"
+    end
+    get plan_path(where: "Narnia")
+    assert_select "p.text-amber-300", /couldn't find "Narnia"/
+    get plan_path(starts_on: Date.current - 3, ends_on: Date.current + 30)
+    assert_select "summary", "Pick your own dates" # bad dates fall back to a weekend
   end
 end

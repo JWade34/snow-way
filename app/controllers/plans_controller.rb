@@ -6,11 +6,15 @@ class PlansController < ApplicationController
 
   def show
     @date_options = TripPlanner.date_options
-    @when = @date_options.find { |o| o.key == params[:when] } || @date_options.first
+    @when = custom_dates || @date_options.find { |o| o.key == params[:when] } || @date_options.first
+    @where = params[:where].to_s.squish.truncate(60, omission: "")
+    resort, state = TripPlanner.resolve_where(@where)
+    @where_label = resort&.name || state
     @crews = my_crews
     @crew = @crews.find { |c| c.token == params[:crew] } || (params[:crew] == "none" ? nil : @crews.first)
     @pass = params[:pass].presence_in(Resort::PICKABLE_PASSES.keys)
-    @planner = TripPlanner.new(starts_on: @when.starts_on, ends_on: @when.ends_on, crew: @crew, pass: @pass)
+    @where_missed = @where.present? && !@where.casecmp?("anywhere") && @where_label.nil?
+    @planner = TripPlanner.new(starts_on: @when.starts_on, ends_on: @when.ends_on, crew: @crew, pass: @pass, resort: resort, state: state)
     @picks = @planner.picks
   end
 
@@ -26,5 +30,15 @@ class PlansController < ApplicationController
     redirect_to trip_page_path(trip.token, created: 1)
   rescue Date::Error, ActiveRecord::RecordInvalid
     redirect_to plan_path, alert: "Those dates didn't work. Pick a weekend and try again."
+  end
+  private
+
+  # Dates someone picked: today or later, at most Trip::MAX_DAYS long.
+  def custom_dates
+    from, to = Date.parse(params[:starts_on].to_s), Date.parse(params[:ends_on].to_s)
+    return unless from >= Date.current && to >= from && (to - from).to_i < Trip::MAX_DAYS
+    TripPlanner::DateOption.new(key: "custom", label: "Your dates", starts_on: from, ends_on: to)
+  rescue Date::Error
+    nil
   end
 end
