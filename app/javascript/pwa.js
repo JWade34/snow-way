@@ -92,6 +92,7 @@ document.addEventListener("click", (e) => {
   if (!browser || !window.Capacitor?.PluginHeaders?.some((h) => h.name === "Browser")) return
   const a = e.target.closest?.("a[href]")
   if (!a || e.defaultPrevented || !/^https?:$/.test(a.protocol)) return
+  if (a.dataset.tip) return // tips open Stripe in Safari, as the App Review notes say (US guideline 3.1.1(a))
   if (a.hostname === location.hostname || a.hostname.endsWith("snowway.app") || /(^|\.)apple\.com$/.test(a.hostname)) return
   e.preventDefault()
   browser.open({ url: a.href, presentationStyle: "popover" }).catch(() => { location.href = a.href })

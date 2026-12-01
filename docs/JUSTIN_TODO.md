@@ -29,7 +29,7 @@ Last updated: 2026-11-28
 - [ ] **REI (via Impact): application in review (submitted 2026-11-05).** When approved: create a link, add it on Railway as `REI_IMPACT_LINK` (or send it to Claude). If declined, reapply once Search Console shows traffic.
 
 ## When you have time
-- **Before April 2027:** update Xcode to version 27 (Mac App Store) before uploading any iOS build. Apple will refuse builds made with the older Xcode after that. 1.0.1 (build 2) uploaded fine on 11/30.
+- **Before the next iOS build (and by April 2027 at the latest): update macOS to Tahoe 26.6 or newer, then install Xcode 27 from the Mac App Store.** Your Mac is on macOS 15.8, and Xcode 27 needs Tahoe. Every upload made with the older Xcode gets the ITMS-90725 warning email, and from April 2027 Apple refuses them. 1.0.2 (build 3) is fine as is.
 - **Bike parks (live 11/29):** write 3 short "my take" notes from your bike shop years (what to rent vs bring, first bike park day mistakes, sizing). Only what you write goes on the site.
 - **Bike affiliate programs:** apply in AvantLink to bike merchants (Trek, Competitive Cyclist, Backcountry) so bike gear links can earn more than the REI/Amazon search links do now. Claude can switch the links over once you're approved.
 - **Bike parks to check by hand** (their sites blocked our checks, so they have no page yet): Jiminy Peak, Whiteface, Snow King, Apex. Also confirm Gore, Canaan Valley and Tremblant really have no lift-served biking. Tell Claude what you find.
