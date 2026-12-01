@@ -48,15 +48,15 @@ export default class extends Controller {
   async share() {
     window.snowwayApp?.haptic?.("light")
     const file = this.file ? await this.file : null
-    try {
-      if (file) {
-        this.capture("image")
-        await navigator.share({ files: [file], text: `${this.textValue} ${this.urlValue}` })
-      } else {
-        this.capture("share_sheet")
-        await navigator.share({ title: document.title, text: this.textValue, url: this.urlValue })
+    if (file) {
+      this.capture("image")
+      try { return await navigator.share({ files: [file], text: `${this.textValue} ${this.urlValue}` }) } catch (e) {
+        if (e?.name === "AbortError") return // they closed the sheet
+        window.posthog?.capture?.("share_failed", { error: e?.name, placement: this.placementValue }) // picture refused: send the link instead
       }
-    } catch (_) {}
+    }
+    this.capture("share_sheet")
+    try { await navigator.share({ title: document.title, text: this.textValue, url: this.urlValue }) } catch (_) {}
   }
 
   async copy() {

@@ -22,6 +22,18 @@ class MyMountainsTest < ActionDispatch::IntegrationTest
     assert_select "[data-controller=my-mountains]", 0
   end
 
+  test "share pictures never link out to Safari in the app" do
+    Resort.alias_method :real_snowfall_7_day, :projected_snowfall_7_day
+    Resort.define_method(:projected_snowfall_7_day) { 12.0 } # a storm, so the page offers the picture
+    get resort_url(resorts(:vail)), headers: { "User-Agent" => APP_UA }
+    assert_select "[data-share-image-value]"
+    assert_select "a[data-method=save_image]", 0
+    get resort_url(resorts(:vail))
+    assert_select "a[data-method=save_image]"
+  ensure
+    Resort.alias_method :projected_snowfall_7_day, :real_snowfall_7_day
+  end
+
   test "app home has the My mountains card" do
     get root_url, headers: { "User-Agent" => APP_UA }
     assert_select "section[data-my-mountains-mode-value=list]"
