@@ -1,9 +1,16 @@
 <%= turbo_stream.update(@magnet ? "#{@magnet}-form" : "alert-form") do %>
   <% if @saved && @magnet %>
     <% label = LeadMagnetsController::MAGNETS[@magnet][:label] %>
-    <p class="text-lg font-bold mb-2">Your <%= label %> is ready ❄️</p>
-    <%= link_to "Download the #{label} (PDF)", @magnet == "powder-calendar" ? powder_calendar_download_path(@subscriber.token) : lead_magnet_download_path(@magnet, @subscriber.token), class: "inline-block bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-5 py-3 transition", data: { turbo: false } %>
-    <p class="text-slate-300 text-sm mt-3">You're also on the powder alert list for big storms. Unsubscribe anytime.</p>
+    <%# One column whatever the form's layout was (some forms are side-by-side rows). %>
+    <div class="w-full basis-full col-span-full text-left">
+      <p class="text-lg font-bold mb-3">Your <%= label %> is ready ❄️</p>
+      <%= link_to (@magnet == "powder-calendar" ? powder_calendar_download_path(@subscriber.token) : lead_magnet_download_path(@magnet, @subscriber.token)),
+            class: "inline-flex w-full sm:w-auto items-center justify-center gap-2 whitespace-nowrap bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-xl px-6 py-3.5 transition no-underline", data: { turbo: false } do %>
+        <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Download the PDF
+      <% end %>
+      <p class="text-slate-300 text-sm mt-3">You're also on the powder alert list for big storms. Unsubscribe anytime.</p>
+    </div>
   <% elsif @saved %>
     <p class="text-lg font-bold mb-1">You're on the list ❄️</p>
     <p class="text-slate-300 text-sm">We'll email <%= @subscriber.email %> when <%= @subscriber.resort ? "#{@subscriber.resort.name} is forecast #{@subscriber.threshold_inches}\"+" : "a big storm lines up" %>.</p>
