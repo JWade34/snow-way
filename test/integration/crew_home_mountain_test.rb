@@ -71,4 +71,14 @@ class CrewHomeMountainTest < ActionDispatch::IntegrationTest
     get my_crews_path
     assert_select "li", text: /Vail Gang.*#{Regexp.escape(@vail.name)}/m
   end
+
+  test "crew name fields remember this phone's first name, so a new invite is one tap" do
+    get new_crew_path
+    assert_select "input#member_name[data-controller=saved-name]"
+    post "/crew", params: { name: "Tap Test", member_name: "Jo", pass: "epic" }
+    crew = Crew.last
+    cookies.delete("crew_#{crew.token}")
+    get crew_page_path(crew.token)
+    assert_select "input#member_name[data-controller=saved-name]"
+  end
 end

@@ -99,7 +99,7 @@
         <% if @inviter %><input type="hidden" name="from" value="<%= @inviter.id %>"><% end %>
         <div>
           <label for="member_name" class="block text-sm font-semibold text-slate-300 mb-2">Your first name</label>
-          <input id="member_name" name="member_name" maxlength="30" autocomplete="given-name" class="w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-3 text-white">
+          <input id="member_name" name="member_name" maxlength="30" autocomplete="given-name" data-controller="saved-name" data-action="change->saved-name#save" class="w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-3 text-white">
         </div>
         <%= render "crews/pass_picker" %>
         <button type="submit" class="w-full bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-3 cursor-pointer transition" data-haptic="success">I'm in</button>
