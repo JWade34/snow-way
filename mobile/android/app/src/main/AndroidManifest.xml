@@ -31,6 +31,7 @@
                 <data android:scheme="https" android:host="snowway.app" />
             </intent-filter>
 
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
 
         <!-- Firebase notifications: the snowflake icon, accent color, and the channel for pushes that name none.

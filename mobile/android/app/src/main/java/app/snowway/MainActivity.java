@@ -6,16 +6,24 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.ViewGroup;
 import android.webkit.WebView;
 import androidx.activity.OnBackPressedCallback;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.WebViewListener;
 
 public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(SnowWayPlugin.class);
         super.onCreate(savedInstanceState);
         createNotificationChannels();
+        addPullToRefresh();
         // Android's Back gesture goes to the previous page, like a browser. On the first page it leaves the app.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -37,6 +45,44 @@ public class MainActivity extends BridgeActivity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         openSnowWayLink(intent);
+    }
+
+    // Pull down at the top of a page to reload the forecast, like other Android apps.
+    private void addPullToRefresh() {
+        WebView web = bridge == null ? null : bridge.getWebView();
+        if (web == null || !(web.getParent() instanceof ViewGroup)) return;
+        ViewGroup parent = (ViewGroup) web.getParent();
+        int index = parent.indexOfChild(web);
+        ViewGroup.LayoutParams params = web.getLayoutParams();
+        parent.removeView(web);
+        SwipeRefreshLayout refresh = new SwipeRefreshLayout(this);
+        refresh.setColorSchemeColors(0xFF67E8F9); // cyan-300
+        refresh.setProgressBackgroundColorSchemeColor(0xFF0F172A);
+        refresh.addView(web, new ViewGroup.MarginLayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)); // Capacitor sets edge-to-edge margins on it
+        parent.addView(refresh, index, params);
+        // Keep the page clear of the status bar and gesture bar (Capacitor did this on the web view itself).
+        ViewCompat.setOnApplyWindowInsetsListener(refresh, (v, windowInsets) -> {
+            Insets bars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            if (v.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+                ViewGroup.MarginLayoutParams mlp = (ViewGroup.MarginLayoutParams) v.getLayoutParams();
+                mlp.setMargins(bars.left, bars.top, bars.right, bars.bottom);
+                v.setLayoutParams(mlp);
+            } else {
+                v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            }
+            return WindowInsetsCompat.CONSUMED;
+        });
+        // Only when the page is scrolled to the top, so scrolling up inside a page never triggers it.
+        refresh.setOnChildScrollUpCallback((p, child) -> web.getScrollY() > 0);
+        refresh.setOnRefreshListener(() -> {
+            String url = web.getUrl();
+            if (url != null && url.startsWith("https://snowway.app")) web.reload(); else web.loadUrl("https://snowway.app/?utm_source=android_app&utm_medium=app");
+            web.postDelayed(() -> refresh.setRefreshing(false), 15000); // never leave the spinner stuck
+        });
+        bridge.addWebViewListener(new WebViewListener() {
+            @Override
+            public void onPageLoaded(WebView webView) { refresh.setRefreshing(false); }
+        });
     }
 
     // Notification channels: people can mute or change each kind in Android settings. Fcm::CHANNELS (server) names them.

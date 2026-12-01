@@ -4,4 +4,12 @@
     <string name="title_activity_main">SnowWay</string>
     <string name="package_name">app.snowway</string>
     <string name="custom_url_scheme">app.snowway</string>
+    <string name="shortcut_powder_short">Powder</string>
+    <string name="shortcut_powder_long">Where\'s the powder</string>
+    <string name="shortcut_star_short">My mountains</string>
+    <string name="shortcut_star_long">My mountains</string>
+    <string name="shortcut_near_short">Near me</string>
+    <string name="shortcut_near_long">Near me</string>
+    <string name="shortcut_crew_short">My crew</string>
+    <string name="shortcut_crew_long">My crew</string>
 </resources>

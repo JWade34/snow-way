@@ -45,6 +45,13 @@ class ShareCard < SocialCard
 
   def story? = @h > 1400
 
+  # Long names (Arizona Snowbowl, Jackson Hole Mountain Resort) get a smaller font before they'd need "…".
+  def shrink_to_fit(str, size, max_width)
+    min = (size * 0.62).round
+    size -= 4 while size > min && render(ERB::Util.h(str.to_s), size, "ExtraBold").width > max_width
+    size
+  end
+
   def draw_storm
     d = @data
     snow = d[:inches].positive?
@@ -53,7 +60,7 @@ class ShareCard < SocialCard
     y += story? ? 170 : 120
     text(snow ? "SNOW ALERT" : "SNOW FORECAST", y, size: story? ? 40 : 34, weight: "ExtraBold", color: AMBER, align: :center, spacing: 8)
     y += story? ? 80 : 62
-    name_size = story? ? 104 : 84
+    name_size = shrink_to_fit(d[:name], story? ? 104 : 84, @w - 2 * PAD)
     text(fit(d[:name], name_size, "ExtraBold", @w - 2 * PAD), y, size: name_size, weight: "ExtraBold", color: WHITE, align: :center)
     y += name_size + (story? ? 34 : 22)
     text(d[:place].to_s, y, size: story? ? 40 : 34, weight: "SemiBold", color: MUTED, align: :center) if d[:place].present?
@@ -80,7 +87,7 @@ class ShareCard < SocialCard
     text(d[:home] ? "Our mountain\nthis week" : "Our powder pick\nthis week", y, size: story? ? 92 : 72, weight: "ExtraBold", color: WHITE, align: :center)
     y += story? ? 260 : 190
     if d[:name]
-      name_size = story? ? 84 : 66
+      name_size = shrink_to_fit(d[:name], story? ? 84 : 66, @w - 2 * PAD)
       text(fit(d[:name], name_size, "ExtraBold", @w - 2 * PAD), y, size: name_size, weight: "ExtraBold", color: CYAN, align: :center)
       y += name_size + (story? ? 30 : 18)
       big = story? ? 300 : 190

@@ -65,4 +65,10 @@ class CrewHomeMountainTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_equal "image/png", response.media_type
   end
+
+  test "the crew list shows each crew's home mountain, like the crew page" do
+    post "/crew", params: { name: "Vail Gang", member_name: "Jo", pass: "ikon", resort_slug: @vail.slug }
+    get my_crews_path
+    assert_select "li", text: /Vail Gang.*#{Regexp.escape(@vail.name)}/m
+  end
 end

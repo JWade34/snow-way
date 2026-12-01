@@ -7,7 +7,7 @@
     <p class="text-slate-400 mb-6">Each crew shows where everyone can ski on their own pass. Make one for each group you ski with.</p>
     <ul class="space-y-3 mb-6">
       <% @crews.each do |crew| %>
-        <% top = crew.ranking(limit: 1).first %>
+        <% top = crew.lead %><%# the home mountain when set, else the snowiest shared resort (same pick as the crew page) %>
         <li>
           <%= link_to crew_page_path(crew.token), class: "block rounded-2xl bg-slate-800/60 border border-slate-700 hover:border-cyan-400 p-4 no-underline text-white" do %>
             <span class="flex items-center justify-between gap-3">

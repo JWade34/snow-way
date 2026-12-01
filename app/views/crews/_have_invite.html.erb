@@ -1,7 +1,7 @@
 <%# Crew tab: joined a crew from a text (Safari or another phone)? Paste the link to bring it here. crews#find -%>
 <%= form_with url: find_crew_path, method: :get, data: { controller: "crew-paste" }, class: "bg-slate-800/40 border border-slate-700 rounded-xl p-4 #{local_assigns[:css]}" do %>
   <label for="crew_link" class="block font-bold mb-1">Got a crew invite?</label>
-  <p class="text-slate-400 text-sm mb-3">Joined in Messages or Safari? Paste the crew link here, then tap your name. It's the same crew everywhere.</p>
+  <p class="text-slate-400 text-sm mb-3">Joined from a text or your browser? Paste the crew link here, then tap your name. It's the same crew everywhere.</p>
   <% if flash[:find_alert] %><p role="status" class="text-amber-300 text-sm mb-2"><%= flash[:find_alert] %></p><% end %>
   <p data-crew-paste-target="status" role="status" hidden class="text-amber-300 text-sm mb-2"></p>
   <% if native_app? %>

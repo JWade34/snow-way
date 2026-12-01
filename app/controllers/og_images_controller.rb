@@ -32,7 +32,9 @@ class OgImagesController < ApplicationController
   def share_resort
     resort = Resort.find_by!(slug: params[:id])
     size = share_size
-    png = Rails.cache.fetch([ "share_card", "resort", resort.id, size, Date.current ], expires_in: 1.day) { ShareCard.storm(resort, format: size).to_png }
+    # Keyed on the forecast number too: forecasts update every 6 hours, so a day-only key froze the morning's number.
+    inches = resort.projected_snowfall_7_day.round
+    png = Rails.cache.fetch([ "share_card", "resort", resort.id, size, Date.current, inches ], expires_in: 1.day) { ShareCard.storm(resort, format: size).to_png }
     send_share(png, "snowway-#{resort.slug}-#{size}.png")
   end
 
@@ -51,7 +53,7 @@ class OgImagesController < ApplicationController
   def share_size = ShareCard::FORMATS.key?(params[:size]&.to_sym) ? params[:size].to_sym : :story
 
   def send_share(png, filename)
-    expires_in 6.hours, public: true
+    expires_in 1.hour, public: true
     send_data png, type: "image/png", disposition: "inline", filename: filename
   end
 end
