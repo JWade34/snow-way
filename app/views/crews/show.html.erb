@@ -2,7 +2,7 @@
 <% home = @crew.home_resort %>
 <%# Members' invite links carry ?from=<their id>, so the crew page can say who brought whom. %>
 <% url = "https://snowway.app/crew/#{@crew.token}#{"?from=#{@me.id}" if @me}" %>
-<% invite = @crew.invite_text(url, lead) %>
+<% invite = @crew.invite_text(url, lead, from: @me) %>
 <% invited = @crew.members.where.not(invited_by_id: nil).group(:invited_by_id).count %>
 <% brought = @me ? invited[@me.id].to_i : 0 %>
 <% crew_title = @crew.name.match?(/crew\z/i) ? @crew.name : "#{@crew.name} crew" %>
@@ -59,6 +59,15 @@
         </details>
       <% end %>
     </header>
+
+    <%# Joined in Safari on an iPhone: point them to the app, carrying the crew along (crew_paste_controller.js). %>
+    <% if @me && !native_app? && AppLinks.app_store_url && request.user_agent.to_s.match?(/iPhone/) %>
+      <div data-controller="crew-paste" data-crew-paste-url-value="https://snowway.app/crew/<%= @crew.token %>" class="flex items-center gap-3 rounded-2xl bg-slate-800/60 border border-slate-700 p-4 mb-6">
+        <span aria-hidden="true" class="text-3xl">📲</span>
+        <span class="flex-1 min-w-0 text-sm"><span class="block font-bold text-white">Get <%= @crew.name %> in the app</span><span class="block text-slate-400">Crew powder alerts, free. After it installs, open Crew and tap Paste crew link.</span></span>
+        <a href="<%= AppLinks.app_store_url %>" data-action="crew-paste#copy" class="shrink-0 rounded-full bg-cyan-400 text-slate-900 font-bold text-sm px-4 py-2 no-underline">Get it</a>
+      </div>
+    <% end %>
 
     <% if lead && (home || lead[1].to_i.positive?) %>
       <%= link_to resort_path(lead[0]), class: "block text-center rounded-2xl bg-slate-800/60 border border-cyan-500/40 hover:border-cyan-400 p-5 mb-8 no-underline transition" do %>

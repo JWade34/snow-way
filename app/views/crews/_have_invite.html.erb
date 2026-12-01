@@ -1,10 +1,14 @@
 <%# Crew tab: joined a crew from a text (Safari or another phone)? Paste the link to bring it here. crews#find -%>
-<%= form_with url: find_crew_path, method: :get, class: "bg-slate-800/40 border border-slate-700 rounded-xl p-4 #{local_assigns[:css]}" do %>
+<%= form_with url: find_crew_path, method: :get, data: { controller: "crew-paste" }, class: "bg-slate-800/40 border border-slate-700 rounded-xl p-4 #{local_assigns[:css]}" do %>
   <label for="crew_link" class="block font-bold mb-1">Got a crew invite?</label>
   <p class="text-slate-400 text-sm mb-3">Joined in Messages or Safari? Paste the crew link here, then tap your name. It's the same crew everywhere.</p>
   <% if flash[:find_alert] %><p role="status" class="text-amber-300 text-sm mb-2"><%= flash[:find_alert] %></p><% end %>
+  <p data-crew-paste-target="status" role="status" hidden class="text-amber-300 text-sm mb-2"></p>
+  <% if native_app? %>
+    <button type="button" data-action="crew-paste#paste" class="w-full mb-2 bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-3 cursor-pointer">📋 Paste crew link</button>
+  <% end %>
   <div class="flex gap-2">
-    <input id="crew_link" name="link" type="url" inputmode="url" required placeholder="snowway.app/crew/…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+    <input id="crew_link" name="link" data-crew-paste-target="input" type="url" inputmode="url" required placeholder="snowway.app/crew/…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
            class="flex-1 min-w-0 rounded-lg bg-slate-900 border border-slate-600 px-3 py-2.5 text-white placeholder-slate-500">
     <button type="submit" class="shrink-0 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg px-4 cursor-pointer">Open</button>
   </div>

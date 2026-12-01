@@ -2,8 +2,8 @@
 <% tabs = [
      [ "Powder", root_path, request.path == "/" || request.path.start_with?("/resorts"), %(<path d="M12 2v20M4.9 6l14.2 12M4.9 18L19.1 6"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/>) ],
      [ "Near me", near_me_path, request.path == near_me_path, %(<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>) ],
-     [ "Plan", guides_path, request.path.start_with?("/guides"), %(<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>) ],
      [ "Crew", my_crews_path, request.path.start_with?("/crew"), %(<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/>) ],
+     [ "Plan", guides_path, request.path.start_with?("/guides"), %(<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>) ],
      [ "Alerts", notification_settings_path, request.path == notification_settings_path, %(<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>) ]
    ] %>
 <nav aria-label="App" class="app-tabs fixed bottom-0 inset-x-0 z-50 bg-slate-950/90 backdrop-blur-xl border-t border-slate-800">

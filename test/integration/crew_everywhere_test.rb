@@ -1,4 +1,5 @@
 require "test_helper"
+require "minitest/mock"
 
 # One crew across Safari, the app and a new phone (each keeps its own cookies).
 class CrewEverywhereTest < ActionDispatch::IntegrationTest
@@ -42,5 +43,20 @@ class CrewEverywhereTest < ActionDispatch::IntegrationTest
     details = JSON.parse(response.body).dig("applinks", "details").first
     assert_equal [ "K36P898K34.app.snowway" ], details["appIDs"]
     assert_includes details["components"], { "/" => "/crew/*" }
+  end
+
+  test "a member in iPhone Safari is offered the app (copying the crew link), and the app's Crew tab can paste it" do
+    post crew_join_path(@crew.token), params: { member_id: @justin.id }
+    AppLinks.stub(:app_store_url, "https://apps.apple.com/app/id6840412790") do
+      get crew_page_path(@crew.token), headers: { "User-Agent" => "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7) Safari" }
+      assert_select "[data-controller=crew-paste][data-crew-paste-url-value=?] a[data-action='crew-paste#copy']", "https://snowway.app/crew/#{@crew.token}"
+    end
+    get new_crew_path, headers: { "User-Agent" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS)" }
+    assert_select "button[data-action='crew-paste#paste']", text: /Paste crew link/
+  end
+
+  test "the app's middle tab is Crew" do
+    get root_path, headers: { "User-Agent" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS)" }
+    assert_equal %w[powder near-me crew plan alerts], css_select("nav.app-tabs a[data-tab]").map { |a| a["data-tab"] }
   end
 end

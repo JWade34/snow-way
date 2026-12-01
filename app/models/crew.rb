@@ -49,13 +49,15 @@ class Crew < ApplicationRecord
   def overlap? = @overlap.nil? ? (ranking && @overlap) : @overlap
 
   # Invite text for the group chat. Names the crew's snowiest resort when snow is coming.
-  def invite_text(url, lead = nil)
+  # The group-chat message. from is who's sending it, so friends see who invited them before they tap.
+  def invite_text(url, lead = nil, from: nil)
+    who = from&.name.present? ? "#{from.display_name} invited you to the #{name} crew on SnowWay." : "Join our #{name} crew on SnowWay."
     if home_resort
-      snow = lead && lead[1].to_i.positive? ? " #{home_resort.name} has #{lead[1]}\" coming in the next 7 days." : ""
-      return "Join our #{name} crew on SnowWay.#{snow} Add your pass and say if you're in for #{home_resort.name}: #{url}"
+      snow = lead && lead[1].to_i.positive? ? " #{home_resort.name} has #{lead[1]}\" coming this week." : ""
+      return "#{who}#{snow} Tap to join, pick your pass, and say if you're in: #{url}"
     end
-    pitch = lead && lead[1].to_i.positive? ? " Right now #{lead[0].name} leads with #{lead[1]}\" in the next 7 days." : ""
-    "Join our #{name} ski crew on SnowWay.#{pitch} Add your pass and we'll see where we can all ski: #{url}"
+    pitch = lead && lead[1].to_i.positive? ? " #{lead[0].name} leads with #{lead[1]}\" this week." : ""
+    "#{who}#{pitch} Tap to join and pick your pass, and we'll see where we can all ski: #{url}"
   end
 
   # {"in" => [members], "maybe" => [...], "out" => [...]} for the crew's top resort this week.

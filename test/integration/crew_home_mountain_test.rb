@@ -19,7 +19,7 @@ class CrewHomeMountainTest < ActionDispatch::IntegrationTest
     assert_equal @vail.name, crew.name # blank name falls back to the mountain
     follow_redirect!
     assert_select "p", text: "Our mountain"
-    assert_match "Join our #{crew.name} crew on SnowWay", crew.invite_text("https://snowway.app/crew/x", crew.lead)
+    assert_match "Jo invited you to the #{crew.name} crew on SnowWay", crew.invite_text("https://snowway.app/crew/x", crew.lead, from: crew.members.first)
   end
 
   test "only the crew's creator can change or remove the home mountain" do
