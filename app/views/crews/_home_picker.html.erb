@@ -1,4 +1,4 @@
-<%# locals: (resort: nil, names:, field_id: "resort_name") -%>
+<%# locals: (resort: nil, names:, field_id: "resort_name", current: nil) -%>
 <%# Optional home mountain for a crew. Coming from a resort page it's already picked; otherwise type to search. -%>
 <div>
   <% if resort %>
@@ -10,9 +10,9 @@
     </div>
     <p class="text-slate-500 text-xs mt-2">It leads your crew page, the picture you send the group, and Who's in, every week.</p>
   <% else %>
-    <label for="<%= field_id %>" class="block text-sm font-semibold text-slate-300 mb-2">Got a home mountain? <span class="font-normal text-slate-500">(optional)</span></label>
-    <input id="<%= field_id %>" name="resort_name" list="<%= field_id %>-options" autocomplete="off" placeholder="Telluride, Vail, Alta..." class="w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-3 text-white placeholder-slate-500">
+    <label for="<%= field_id %>" class="block text-sm font-semibold text-slate-300 mb-2"><% if current %>Home mountain<% else %>Got a home mountain? <span class="font-normal text-slate-500">(optional)</span><% end %></label>
+    <input id="<%= field_id %>" name="resort_name" list="<%= field_id %>-options" autocomplete="off" placeholder="Telluride, Vail, Alta..."<% if current %> value="<%= current.name %>"<% end %> class="w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-3 text-white placeholder-slate-500">
     <datalist id="<%= field_id %>-options"><% names.each do |n| %><option value="<%= n %>"></option><% end %></datalist>
-    <p class="text-slate-500 text-xs mt-2">Pick one if your crew always skis the same place. Leave it blank and we'll find the best snow you can all ski.</p>
+    <p class="text-slate-500 text-xs mt-2"><%= current ? "Type a different resort to switch." : "Pick one if your crew always skis the same place. Leave it blank and we'll find the best snow you can all ski." %></p>
   <% end %>
 </div>

@@ -12,36 +12,40 @@
 <div class="min-h-screen">
   <%= render "shared/header" %>
   <main id="main" class="max-w-2xl mx-auto px-4 sm:px-6 py-8">
-    <p class="text-cyan-300 text-sm font-semibold uppercase tracking-wider mb-1">Ski crew</p>
-    <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= @crew.name %></h1>
-    <% if @me && @me == @crew.creator %>
-      <details class="-mt-2 mb-4">
-        <summary class="inline-block text-xs text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer py-2 list-none [&::-webkit-details-marker]:hidden">Rename crew</summary>
-        <%= form_with url: crew_rename_path(@crew.token), class: "flex gap-2 mt-1" do %>
-          <label for="crew_rename" class="sr-only">Crew name</label>
-          <input id="crew_rename" name="name" value="<%= @crew.name %>" maxlength="40" required class="flex-1 min-w-0 rounded-lg bg-slate-900 border border-slate-600 px-3 py-2.5 text-white">
-          <button type="submit" class="shrink-0 bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 cursor-pointer">Save</button>
+    <%# Centered header: crew name and who's in. Rename, home mountain and Leave live under one "Crew settings" toggle. %>
+    <header class="text-center mb-6">
+      <p class="text-cyan-300 text-xs font-bold uppercase tracking-widest mb-1">Ski crew</p>
+      <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= @crew.name %></h1>
+      <ul class="flex flex-wrap justify-center gap-2" aria-label="Crew members">
+        <% @crew.members.order(:created_at).each do |m| %>
+          <li class="rounded-full bg-slate-800 border border-slate-700 px-3 py-1.5 text-sm"><span class="text-white font-semibold"><%= m.display_name %></span> <span class="text-slate-400"><%= m.pass_label %></span><%= " (you)" if m == @me %><% if (n = invited[m.id].to_i).positive? %> <span class="text-cyan-300" title="Friends who joined from <%= m.display_name %>'s link">+<%= n %></span><% end %></li>
         <% end %>
-      </details>
-      <details class="-mt-2 mb-4">
-        <summary class="inline-block text-xs text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer py-2 list-none [&::-webkit-details-marker]:hidden"><%= home ? "Change home mountain" : "Set a home mountain" %></summary>
-        <%= form_with url: crew_home_path(@crew.token), class: "mt-1 space-y-2" do %>
-          <%= render "crews/home_picker", names: @resort_names, field_id: "crew_home" %>
-          <div class="flex gap-2">
-            <button type="submit" class="bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-2.5 cursor-pointer">Save</button>
-            <% if home %><button type="submit" name="remove" value="1" class="text-sm text-slate-400 hover:text-white underline underline-offset-2 px-2 cursor-pointer">No home mountain</button><% end %>
+      </ul>
+      <% if @me %>
+        <details class="mt-2">
+          <summary class="inline-block text-xs text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer py-2 px-2 list-none [&::-webkit-details-marker]:hidden">Crew settings</summary>
+          <div class="mt-2 text-left bg-slate-800/40 border border-slate-700 rounded-xl p-4 space-y-5">
+            <% if @me == @crew.creator %>
+              <%= form_with url: crew_rename_path(@crew.token) do %>
+                <label for="crew_rename" class="block text-sm font-semibold text-slate-300 mb-2">Crew name</label>
+                <div class="flex gap-2">
+                  <input id="crew_rename" name="name" value="<%= @crew.name %>" maxlength="40" required class="flex-1 min-w-0 rounded-lg bg-slate-900 border border-slate-600 px-3 py-2.5 text-white">
+                  <button type="submit" class="shrink-0 bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 cursor-pointer">Save</button>
+                </div>
+              <% end %>
+              <%= form_with url: crew_home_path(@crew.token), class: "space-y-2" do %>
+                <%= render "crews/home_picker", names: @resort_names, field_id: "crew_home", current: home %>
+                <div class="flex gap-2">
+                  <button type="submit" class="bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-2.5 cursor-pointer">Save</button>
+                  <% if home %><button type="submit" name="remove" value="1" class="text-sm text-slate-400 hover:text-white underline underline-offset-2 px-2 cursor-pointer">No home mountain</button><% end %>
+                </div>
+              <% end %>
+            <% end %>
+            <%= button_to "Leave this crew", crew_leave_path(@crew.token), class: "text-sm text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer py-2", form: { data: { turbo_confirm: "Leave the #{@crew.name} crew on this device?" } } %>
           </div>
-        <% end %>
-      </details>
-    <% end %>
-    <ul class="flex flex-wrap gap-2 mb-6" aria-label="Crew members">
-      <% @crew.members.order(:created_at).each do |m| %>
-        <li class="rounded-full bg-slate-800 border border-slate-700 px-3 py-1.5 text-sm"><span class="text-white font-semibold"><%= m.display_name %></span> <span class="text-slate-400"><%= m.pass_label %></span><%= " (you)" if m == @me %><% if (n = invited[m.id].to_i).positive? %> <span class="text-cyan-300" title="Friends who joined from <%= m.display_name %>'s link">+<%= n %></span><% end %></li>
+        </details>
       <% end %>
-    </ul>
-    <% if @me %>
-      <%= button_to "Not in this crew? Leave", crew_leave_path(@crew.token), class: "-mt-4 mb-6 text-xs text-slate-400 hover:text-white underline underline-offset-2 cursor-pointer py-2", form: { data: { turbo_confirm: "Leave the #{@crew.name} crew on this device?" } } %>
-    <% end %>
+    </header>
 
     <% unless @me %>
       <%= form_with url: crew_join_path(@crew.token), class: "bg-cyan-400/10 border border-cyan-400/40 rounded-xl p-5 mb-8 space-y-4" do %>
