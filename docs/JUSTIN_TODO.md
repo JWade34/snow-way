@@ -4,7 +4,7 @@ Claude keeps this file current. Newest items at the top of each section. Check t
 Last updated: 2026-11-28
 
 ## Do now (highest payoff first)
-- **After Apple approves 1.0.1: build 1.0.2 (build 3) in Xcode** (Product > Archive > Distribute, same as tonight). It adds: crew and resort links open the app, native picture sharing. If Xcode asks about "Associated Domains", let it add the capability. Then tell Claude, who submits it and turns on the "Open in the SnowWay app" button once it is live.
+- **After Apple approves 1.0.1: build 1.0.2 (build 3) in Xcode** (Product > Archive > Distribute, same as tonight). It adds: crew and resort links open the app, native picture sharing, and outside links open in an in-app browser instead of Safari. If Xcode asks about "Associated Domains", let it add the capability. Then tell Claude, who submits it and turns on the "Open in the SnowWay app" button once it is live.
 
 - [ ] **Brand is now SnowWay (one word, 2026-11-30).** 1) Wikidata Q142069934: log in as Powderchaserrr (then tell Claude, or do it yourself): English label to `SnowWay`, keep `Snow Way` and `snowway.app` under Also known as. 2) Instagram @snowway.app display name to SnowWay. 3) App Store name becomes "SnowWay: Ski Snow Forecasts" with version 1.0.1 (the app shells in mobile/ already say SnowWay).
 - [ ] **iPhone app is LIVE (approved 2026-11-30, apps.apple.com/app/id6840412790).** Run on Railway: set `APP_STORE_ID=6840412790` (turns on the Safari app banner and sends "Get the app" on iPhones to the store) and delete `APNS_ENV` if it is set (live app push uses production). Then tell Claude to check the banner and a real push.
