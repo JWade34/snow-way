@@ -113,6 +113,8 @@ Rails.application.routes.draw do
   get "og/page.png" => "og_images#page", as: :page_og_image
   get "share/resorts/:id.png" => "og_images#share_resort", as: :resort_share_image
   get "share/crew/:token.png" => "og_images#share_crew", as: :crew_share_image, constraints: { token: /[a-z0-9]{8}/ }
+  # The same square crew picture as the group-chat link preview (/og/ is open in robots.txt, so X and Facebook fetch it).
+  get "og/crews/:token.png" => "og_images#share_crew", as: :crew_og_image, defaults: { size: "square" }, constraints: { token: /[a-z0-9]{8}/ }
   get "social/:kind.png" => "og_images#social", as: :social_card, constraints: { kind: /report|brand|calendar|tip/ }
 
   get "sitemap.xml" => "sitemaps#index", defaults: { format: :xml }

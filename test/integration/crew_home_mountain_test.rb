@@ -33,4 +33,20 @@ class CrewHomeMountainTest < ActionDispatch::IntegrationTest
     post crew_home_path(crew.token), params: { resort_slug: @vail.slug }
     assert_nil crew.reload.home_resort
   end
+
+  test "an invite link previews as the crew picture and greets the friend by who invited them" do
+    post "/crew", params: { name: "", member_name: "Jo", pass: "epic", resort_slug: @vail.slug }
+    crew = Crew.last
+    jo = crew.members.first
+    cookies.delete("crew_#{crew.token}") # a friend opening the link
+    get crew_page_path(crew.token, from: jo.id)
+    assert_select "meta[property=?][content*=?]", "og:image", "/og/crews/#{crew.token}.png"
+    assert_select "meta[property=?][content=?]", "og:image:width", "1080"
+    assert_select "title", /Jo invited you to the Vail crew/
+    assert_select "h1", "Vail crew"
+    assert_select "p", text: "Our mountain"
+    get crew_og_image_path(crew.token)
+    assert_response :success
+    assert_equal "image/png", response.media_type
+  end
 end

@@ -5,17 +5,22 @@
 <% invite = @crew.invite_text(url, lead) %>
 <% invited = @crew.members.where.not(invited_by_id: nil).group(:invited_by_id).count %>
 <% brought = @me ? invited[@me.id].to_i : 0 %>
-<% content_for(:title, "Join the #{@crew.name} crew on SnowWay") %>
-<% content_for(:description, lead ? "Where can we all ski this week? #{lead[0].name} leads with #{lead[1]}\" in the next 7 days. Add your pass." : "Add your pass and see where the powder is for everyone in the crew.") %>
-<% content_for(:og_image, "https://snowway.app/og/resorts/#{lead[0].slug}.png?v=#{Date.current.strftime("%Y%m%d")}") if lead %>
+<% crew_title = @crew.name.match?(/crew\z/i) ? @crew.name : "#{@crew.name} crew" %>
+<% in_count = @crew.members.size %>
+<%# The link preview in a group chat is the first impression: who invited you, the crew's picture, the snow. %>
+<% content_for(:title, @inviter ? "#{@inviter.display_name} invited you to the #{crew_title}" : "Join the #{crew_title} on SnowWay") %>
+<% content_for(:description, [ (home && lead ? "#{home.name}: #{lead[1]}\" of snow in the next 7 days." : lead && lead[1].to_i.positive? ? "This week's pick: #{lead[0].name}, #{lead[1]}\" of snow in the next 7 days." : nil),
+                               "#{in_count} #{in_count == 1 ? "person is" : "people are"} in. Tap to add your pass and say if you're going." ].compact.join(" ")) %>
+<% content_for(:og_image, crew_og_image_url(@crew.token, d: Date.current.strftime("%Y%m%d"), host: "snowway.app", protocol: "https")) %>
+<% content_for(:og_image_size, "1080x1080") %>
 <% content_for(:head) do %><meta name="robots" content="noindex, nofollow"><% end %>
 <div class="min-h-screen">
   <%= render "shared/header" %>
   <main id="main" class="max-w-2xl mx-auto px-4 sm:px-6 py-8">
     <%# Centered header: crew name and who's in. Rename, home mountain and Leave live under one "Crew settings" toggle. %>
     <header class="text-center mb-6">
-      <p class="text-cyan-300 text-xs font-bold uppercase tracking-widest mb-1">Ski crew</p>
-      <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= @crew.name %></h1>
+      <p class="text-cyan-300 text-xs font-bold uppercase tracking-widest mb-1"><%= @inviter && !@me ? "#{@inviter.display_name} invited you to the" : "Ski crew" %></p>
+      <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= @inviter && !@me ? crew_title : @crew.name %></h1>
       <ul class="flex flex-wrap justify-center gap-2" aria-label="Crew members">
         <% @crew.members.order(:created_at).each do |m| %>
           <li class="rounded-full bg-slate-800 border border-slate-700 px-3 py-1.5 text-sm"><span class="text-white font-semibold"><%= m.display_name %></span> <span class="text-slate-400"><%= m.pass_label %></span><%= " (you)" if m == @me %><% if (n = invited[m.id].to_i).positive? %> <span class="text-cyan-300" title="Friends who joined from <%= m.display_name %>'s link">+<%= n %></span><% end %></li>
@@ -47,37 +52,37 @@
       <% end %>
     </header>
 
+    <% if lead && (home || lead[1].to_i.positive?) %>
+      <%= link_to resort_path(lead[0]), class: "block text-center rounded-2xl bg-slate-800/60 border border-cyan-500/40 hover:border-cyan-400 p-5 mb-8 no-underline transition" do %>
+        <p class="text-amber-300 text-xs font-bold uppercase tracking-widest mb-1"><%= home ? "Our mountain" : "This week's powder pick" %></p>
+        <p class="text-2xl font-extrabold text-white"><%= lead[0].name %></p>
+        <p class="text-6xl font-extrabold text-cyan-300 my-1"><%= lead[1] %>"</p>
+        <p class="text-slate-400 text-sm">snow in the next 7 days · <%= lead[2] %>" in the next 3<% if lead[0].current_temp_f %> · <%= lead[0].current_temp_f %>°F now<% end %></p>
+      <% end %>
+    <% end %>
+
     <% unless @me %>
       <%= form_with url: crew_join_path(@crew.token), class: "bg-cyan-400/10 border border-cyan-400/40 rounded-xl p-5 mb-8 space-y-4" do %>
-        <h2 class="text-xl font-bold"><%= @inviter ? "#{@inviter.display_name} invited you. Join the crew" : "Join the crew" %></h2>
+        <h2 class="text-xl font-bold">Join the crew</h2>
+        <p class="-mt-2 text-sm text-slate-400">Add your name and pass. No app or account needed.</p>
         <% if @inviter %><input type="hidden" name="from" value="<%= @inviter.id %>"><% end %>
-        <% if @crew.members.any? %>
-          <div>
-            <p class="text-sm font-semibold text-slate-300 mb-2">Already in? Tap your name</p>
-            <div class="flex flex-wrap gap-2">
-              <% @crew.members.order(:created_at).each do |m| %>
-                <button type="submit" name="member_id" value="<%= m.id %>" formnovalidate data-haptic="success"
-                        class="rounded-full border border-slate-600 hover:border-cyan-400 px-4 py-2 text-sm font-semibold text-white cursor-pointer transition"><%= m.display_name %></button>
-              <% end %>
-            </div>
-            <p class="text-slate-400 text-sm mt-4">New here? Add your name and pass.</p>
-          </div>
-        <% end %>
         <div>
           <label for="member_name" class="block text-sm font-semibold text-slate-300 mb-2">Your first name</label>
           <input id="member_name" name="member_name" maxlength="30" autocomplete="given-name" class="w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-3 text-white">
         </div>
         <%= render "crews/pass_picker" %>
         <button type="submit" class="w-full bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-3 cursor-pointer transition" data-haptic="success">I'm in</button>
-      <% end %>
-    <% end %>
-
-    <% if home && lead %>
-      <%= link_to resort_path(home), class: "block text-center rounded-2xl bg-slate-800/60 border border-cyan-500/40 hover:border-cyan-400 p-5 mb-8 no-underline transition" do %>
-        <p class="text-amber-300 text-xs font-bold uppercase tracking-widest mb-1">Our mountain</p>
-        <p class="text-2xl font-extrabold text-white"><%= home.name %></p>
-        <p class="text-6xl font-extrabold text-cyan-300 my-1"><%= lead[1] %>"</p>
-        <p class="text-slate-400 text-sm">snow in the next 7 days · <%= lead[2] %>" in the next 3<% if home.current_temp_f %> · <%= home.current_temp_f %>°F now<% end %></p>
+        <% if @crew.members.any? %>
+          <div class="pt-3 border-t border-slate-700/60">
+            <p class="text-sm text-slate-400 mb-2">Already in this crew on another phone? Tap your name:</p>
+            <div class="flex flex-wrap gap-2">
+              <% @crew.members.order(:created_at).each do |m| %>
+                <button type="submit" name="member_id" value="<%= m.id %>" formnovalidate data-haptic="success"
+                        class="rounded-full border border-slate-600 hover:border-cyan-400 px-4 py-2 text-sm font-semibold text-white cursor-pointer transition"><%= m.display_name %></button>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
       <% end %>
     <% end %>
 

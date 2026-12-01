@@ -34,7 +34,7 @@ class SharingTest < ActionDispatch::IntegrationTest
 
     friend = open_session
     friend.get "/crew/#{crew.token}?from=#{jo.id}"
-    friend.assert_select "h2", text: "Jo invited you. Join the crew"
+    friend.assert_select "header p", text: "Jo invited you to the"
     friend.post "/crew/#{crew.token}/join", params: { member_name: "Sam", pass: "epic", from: jo.id }
     assert_equal jo, crew.members.find_by(name: "Sam").invited_by
 
