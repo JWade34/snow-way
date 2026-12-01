@@ -13,7 +13,8 @@ export default class extends Controller {
     if (localStorage.getItem(SEEN)) { this.element.remove(); return }
     this.element.classList.remove("hidden")
     document.documentElement.classList.add("overflow-hidden")
-    this.onPush = () => { if (localStorage.getItem("snowway_push:all")) this.afterAlerts() }
+    // Whatever they answer in the iPhone's prompt (allow or don't), move on to the next step.
+    this.onPush = () => { if (this.stepTargets.find((s) => !s.classList.contains("hidden"))?.dataset.step === "alerts") this.afterAlerts() }
     window.addEventListener("snowway:push-changed", this.onPush)
     window.posthog?.capture?.("welcome_shown")
   }

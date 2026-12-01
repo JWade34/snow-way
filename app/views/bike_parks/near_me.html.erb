@@ -18,7 +18,7 @@
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Bike parks near me</h1>
     <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5" data-bike-nearby-target="prompt">
       <p class="text-slate-200 leading-relaxed">See the closest of the <%= @parks.size %> lift-served mountain bike parks in the US and Canada, with trail counts and day ticket prices. Your location is only used in your browser and never sent to SnowWay.</p>
-      <button type="button" data-action="bike-nearby#locate" class="mt-4 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-5 py-3 transition">📍 Use my location</button>
+      <button type="button" data-action="bike-nearby#locate" class="web-only mt-4 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-5 py-3 transition">📍 Use my location</button>
     </section>
     <p class="text-slate-300 text-sm mb-3" aria-live="polite" data-bike-nearby-target="status"></p>
     <ul class="space-y-2 mb-10" data-bike-nearby-target="results"></ul>

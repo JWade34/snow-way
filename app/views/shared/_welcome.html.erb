@@ -1,6 +1,6 @@
 <%# Phone apps only, first launch: a thank-you, the pass picker, then soft asks before the phone's notification and
     location prompts (people who say yes here are far more likely to allow them, and the phone only lets an app ask
-    once). Each is one tap and skippable. Shown once per install. -%>
+    once). Each is one Continue tap that leads straight to the iPhone's own prompt, where people can say no (Apple 5.1.1). Shown once per install. -%>
 <% steps = native_push? ? 4 : 3 %>
 <div data-controller="welcome" class="hidden fixed inset-0 z-[60] overflow-hidden bg-gradient-to-b from-[#12385a] via-slate-900 to-slate-950 text-white" role="dialog" aria-modal="true" aria-label="Welcome to SnowWay">
   <div class="absolute inset-0 pointer-events-none opacity-60" aria-hidden="true">
@@ -33,8 +33,8 @@
       <div class="text-6xl mb-4" aria-hidden="true">🔔</div>
       <h2 class="text-3xl font-extrabold leading-tight mb-3">Want a heads-up before big storms?</h2>
       <p class="text-slate-300 text-lg leading-relaxed mb-8">We only ping you when a big storm lines up. A few times a season, never spam.</p>
-      <div data-welcome-target="push"><%= render "shared/push_alert", placement: "welcome", hero: true, label: "Yes, alert me" %></div>
-      <button type="button" data-action="welcome#afterAlerts" class="mt-5 text-slate-400 underline underline-offset-4 py-3 cursor-pointer">Not now</button>
+      <%# Apple 5.1.1(iv): the button says Continue and always leads to the iPhone's own prompt (no skip here). %>
+      <div data-welcome-target="push"><%= render "shared/push_alert", placement: "welcome", hero: true, label: "Continue" %></div>
     </section>
     <% end %>
 
@@ -43,8 +43,7 @@
       <div class="text-6xl mb-4" aria-hidden="true">📍</div>
       <h2 class="text-3xl font-extrabold leading-tight mb-3">See the powder near you?</h2>
       <p class="text-slate-300 text-lg leading-relaxed mb-8">We'll sort resorts by how close they are. Your location stays on your phone.</p>
-      <button type="button" data-action="welcome#locate" data-welcome-target="locate" class="w-full bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-extrabold text-lg rounded-2xl py-4 cursor-pointer disabled:opacity-60">Use my location</button>
-      <button type="button" data-action="welcome#goal" class="mt-5 text-slate-400 underline underline-offset-4 py-3 cursor-pointer">Not now</button>
+      <button type="button" data-action="welcome#locate" data-welcome-target="locate" class="w-full bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-extrabold text-lg rounded-2xl py-4 cursor-pointer disabled:opacity-60">Continue</button>
     </section>
 
     <%# Last step: what they came for decides where they land, instead of one page for everyone. %>

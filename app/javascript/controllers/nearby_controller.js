@@ -11,8 +11,10 @@ export default class extends Controller {
   connect() {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) || "null")
-      if (saved && Date.now() - saved.at < 7 * 864e5) this.render(saved.lat, saved.lon, saved.label ? `Near ${saved.label}: ` : "")
+      if (saved && Date.now() - saved.at < 7 * 864e5) return this.render(saved.lat, saved.lon, saved.label ? `Near ${saved.label}: ` : "")
     } catch (e) {}
+    // iPhone app: opening Near me is the ask, so go straight to the phone's own location prompt (Apple 5.1.1).
+    if (window.Capacitor?.isNativePlatform?.()) this.locate()
   }
 
   // First tap: may use a recent location. "Update location": always asks the phone for a fresh one.
