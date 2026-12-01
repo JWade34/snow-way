@@ -17,6 +17,33 @@ Two things to fix in the listing itself:
 
 ---
 
+## Status (updated 2026-12-01)
+
+Done 2026-12-01:
+- Campaign tokens on every snowway.app App Store link (pt=128066961): web-header, web-apppage, web-crew, web-banner,
+  ai-llms, em-<email> through /app. Report: App Store Connect > Analytics > Campaigns (needs 5+ downloads per token).
+- Universal links cover the whole site (AASA "/*" minus admin, API, images, feeds, email links).
+- Promotional text: holiday version (rotate Jan 4 to the MLK line).
+- Submitted for review (one submission, 6 items): In-App Event "Christmas Week Powder Watch" (Dec 19 to Jan 3,
+  publishes Dec 5, High priority, Special Event); Asset Library header (snowway-header-winter.png) and search results
+  (snowway-search-winter.png), both without "Free"; custom product pages Ikon Pass, Epic Pass, Ski Crews.
+- Featuring nominations submitted: App Launch ("SnowWay launch", Dec 1) and New Content ("Christmas Week Powder
+  Watch", Dec 19), both with the event attached.
+
+Correction to section 2: "ikon" and "epic" are NOT in the current keyword field (it has resort, conditions, weather,
+snowboard, totals, storm, mountain, widget, crew, trip, near, snowfall, skiing, lift). So only Ski Crews got keywords
+(crew, trip). Ikon and Epic pages get their keywords after 1.0.3 ships the new keyword string (section 9).
+
+Next:
+1. When the 6 items are approved: attach the header and search assets to the main product page (and the 3 CPPs);
+   copy each CPP URL and point the matching snowway.app "Get the app" links at it (pass pages, crew pages), keeping
+   the ct token.
+2. 1.0.3: new keyword string; then assign ikon / epic to the two CPPs.
+3. MLK Weekend Powder Watch event + New Content nomination by Dec 18 (calendar row 3).
+4. Weekly: check Campaigns, Product Pages and In-App Events analytics in the growth loop.
+
+---
+
 ## (a) Do this week, ranked by impact per hour
 
 | # | Action | Time | Why it ranks here |
