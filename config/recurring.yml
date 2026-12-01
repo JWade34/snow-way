@@ -23,6 +23,10 @@ production:
     class: RefreshSnowForecastsJob
     queue: default
     schedule: every 6 hours
+  trip_alerts:
+    class: TripAlertJob
+    queue: default
+    schedule: every day at 4pm America/Denver
   search_stats_sync:
     class: SearchStatsSyncJob
     queue: default

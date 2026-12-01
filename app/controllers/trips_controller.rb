@@ -18,7 +18,9 @@ class TripsController < ApplicationController
     me = join_crew(@trip.crew, from: @trip.crew.members.find_by(id: params[:from]))
     return redirect_to(trip_page_path(@trip.token), alert: "This crew is full.") unless me&.persisted?
     rsvp = @trip.rsvps.find_or_initialize_by(crew_member: me)
+    newly_in = status == "in" && rsvp.status != "in"
     rsvp.update!(status: status)
+    TripAlerts.friend_joined(@trip.reload, me) if newly_in && @trip.created_by_id != me.id
     redirect_to trip_page_path(@trip.token, joined: (status == "in" ? 1 : nil))
   end
 
