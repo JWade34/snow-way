@@ -30,7 +30,7 @@
       </ul>
       <% if @me %>
         <% if AppLinks::UNIVERSAL_LINKS_LIVE && !native_app? && request.user_agent.to_s.match?(/iPhone|iPad/) %>
-          <p class="mt-3"><a href="<%= crew_claim_link(@crew, @me) %>" onclick="var s=<%= (AppLinks.app_store_url("web-crew") || get_app_url).to_json %>;setTimeout(function(){if(!document.hidden)location.href=s},1500)" class="inline-flex items-center gap-2 rounded-full bg-slate-800 border border-slate-600 hover:border-cyan-400 px-4 py-2 text-sm font-semibold text-white no-underline">📱 Open in the SnowWay app</a></p>
+          <p class="mt-3"><a href="<%= crew_claim_link(@crew, @me) %>" onclick="var s=<%= (AppLinks.app_store_url("web-crew", page: :crews) || get_app_url).to_json %>;setTimeout(function(){if(!document.hidden)location.href=s},1500)" class="inline-flex items-center gap-2 rounded-full bg-slate-800 border border-slate-600 hover:border-cyan-400 px-4 py-2 text-sm font-semibold text-white no-underline">📱 Open in the SnowWay app</a></p>
         <% end %>
         <% if flash[:alert] || flash[:notice] %>
           <p role="status" class="mt-3 inline-block rounded-lg px-3 py-2 text-sm <%= flash[:alert] ? "bg-amber-500/15 text-amber-200 border border-amber-500/40" : "bg-cyan-500/10 text-cyan-200 border border-cyan-500/30" %>"><%= flash[:alert] || flash[:notice] %></p>
@@ -65,7 +65,7 @@
       <div data-controller="crew-paste" data-crew-paste-url-value="https://snowway.app/crew/<%= @crew.token %>" class="flex items-center gap-3 rounded-2xl bg-slate-800/60 border border-slate-700 p-4 mb-6">
         <span aria-hidden="true" class="text-3xl">📲</span>
         <span class="flex-1 min-w-0 text-sm"><span class="block font-bold text-white">Get <%= @crew.name %> in the app</span><span class="block text-slate-400">Crew powder alerts, free. After it installs, open Crew and tap Paste crew link.</span></span>
-        <a href="<%= AppLinks.app_store_url("web-crew") %>" data-action="crew-paste#copy" class="shrink-0 rounded-full bg-cyan-400 text-slate-900 font-bold text-sm px-4 py-2 no-underline">Get it</a>
+        <a href="<%= AppLinks.app_store_url("web-crew", page: :crews) %>" data-action="crew-paste#copy" class="shrink-0 rounded-full bg-cyan-400 text-slate-900 font-bold text-sm px-4 py-2 no-underline">Get it</a>
       </div>
     <% end %>
 

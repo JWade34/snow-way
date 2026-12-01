@@ -35,6 +35,7 @@ snowboard, totals, storm, mountain, widget, crew, trip, near, snowfall, skiing, 
 (crew, trip). Ikon and Epic pages get their keywords after 1.0.3 ships the new keyword string (section 9).
 
 Next:
+0. 2026-12-01: all 6 items approved (submission 3a401a18). snowway.app now links pass pages to the Epic/Ikon CPPs and crew/plan/trip pages to Ski Crews (AppLinks::PRODUCT_PAGES, ppid on every link, campaign tokens kept). Event publishes on its own Dec 5. Still to do: attach header/search assets in App Store Connect.
 1. When the 6 items are approved: attach the header and search assets to the main product page (and the 3 CPPs);
    copy each CPP URL and point the matching snowway.app "Get the app" links at it (pass pages, crew pages), keeping
    the ct token.

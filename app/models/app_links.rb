@@ -8,10 +8,31 @@ module AppLinks
   # lowercase channel-placement, 30 chars max (docs/app-store-growth-plan.md, section d).
   PROVIDER_TOKEN = "128066961"
 
-  def self.app_store_url(ct = nil)
+  # Custom product pages (App Store Connect > Custom Product Pages), approved 2026-12-01. ppid opens that version of
+  # the store page (its own screenshots and promo text), and its installs are counted per page.
+  PRODUCT_PAGES = {
+    epic: "c0cb2018-edcd-4513-8c46-24d46ce826ad",
+    ikon: "2cb71e43-a2a0-4cba-b750-4f3872aac4ab",
+    crews: "b9122c01-f859-48aa-aedf-54c246d2ffb4"
+  }.freeze
+
+  # The product page that fits a site path: pass pages get their pass, crew/plan/trip pages get Ski Crews.
+  def self.product_page_for(path)
+    case path.to_s
+    when %r{\A/epic} then :epic
+    when %r{\A/ikon} then :ikon
+    when %r{\A/(crew|plan|trip)(/|\z|\?)} then :crews
+    end
+  end
+
+  def self.app_store_url(ct = nil, page: nil)
     return unless app_store_id
-    return "https://apps.apple.com/app/id#{app_store_id}" unless ct
-    "https://apps.apple.com/app/apple-store/id#{app_store_id}?pt=#{PROVIDER_TOKEN}&ct=#{ERB::Util.url_encode(ct.to_s[0, 30])}&mt=8"
+    ppid = PRODUCT_PAGES[page&.to_sym]
+    params = []
+    params += [ "pt=#{PROVIDER_TOKEN}", "ct=#{ERB::Util.url_encode(ct.to_s[0, 30])}", "mt=8" ] if ct
+    params << "ppid=#{ppid}" if ppid
+    base = ct ? "https://apps.apple.com/app/apple-store/id#{app_store_id}" : "https://apps.apple.com/app/id#{app_store_id}"
+    params.any? ? "#{base}?#{params.join("&")}" : base
   end
 
   # Safari's Smart App Banner tags its installs too.
