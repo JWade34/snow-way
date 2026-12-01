@@ -29,6 +29,11 @@ window.addEventListener("appinstalled", () => {
   document.dispatchEvent(new CustomEvent("snowway:installed"))
 })
 
+// Android app: its web view has no Web Share, so every Share button uses the app's native share sheet instead.
+if (!navigator.share && window.Capacitor?.PluginHeaders?.find((h) => h.name === "SnowWay")?.methods?.some((m) => m.name === "shareText")) {
+  navigator.share = ({ text, url } = {}) => window.Capacitor.Plugins.SnowWay.shareText({ text: [ text, url ].filter(Boolean).join(" ") })
+}
+
 // iPhone app only: native features through Capacitor (Haptics plugin and the app's own SnowWay plugin).
 // Both helpers do nothing on the website.
 const plugins = () => (nativeApp() ? window.Capacitor.Plugins : {})

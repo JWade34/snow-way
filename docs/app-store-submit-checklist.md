@@ -1,4 +1,4 @@
-# App Store submit checklist (iOS)
+# App store submit checklist (App Store and Google Play)
 
 Claude runs every item before an archive and again before pressing Submit. Any miss blocks the submission.
 Written 2026-12-01 after 1.0.1 was rejected (5.1.1(iv) and 2.3.7).
@@ -27,6 +27,17 @@ Written 2026-12-01 after 1.0.1 was rejected (5.1.1(iv) and 2.3.7).
       the submission.
 - [ ] What's New only lists things live in this build or on the site.
 - [ ] App Review notes match how the app behaves now (permission flow, tip jar, links).
+
+## Maximize reach (every submission, both stores)
+Justin's rule (2026-12-01): use every marketing slot each store offers.
+- [ ] App Store: header asset (5244x2950 or 3840x1646) and search results asset filled, all screenshot sizes filled
+      (6.9", 6.3", Duo, iPad if supported, Watch), app preview video when one exists, promotional text current with
+      the season, keywords use all 100 characters with no repeats of words already in the name or subtitle.
+- [ ] App Store: In-App Events for big moments (opening day, first big storm, holiday weeks), Custom Product Pages
+      for distinct audiences (Ikon, Epic, crews), Product Page Optimization tests when there is traffic.
+- [ ] Google Play: feature graphic (1024x500), all phone and tablet screenshots, short description (80 chars) and full
+      description with the target keywords, promo video if one exists, Play LiveOps/Promotional content for events.
+- [ ] Both: What's New reads as a reason to update, and the store listing links back to snowway.app.
 
 ## After submitting
 - [ ] Submission page shows "Waiting for Review" with the right version, build and items.
