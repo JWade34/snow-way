@@ -94,7 +94,10 @@
         ;['click', 'auxclick', 'mousedown', 'pointerdown', 'touchstart', 'touchend', 'pointerup', 'mouseup'].forEach(function (evt) {
           window.addEventListener(evt, function (e) {
             var a = e.target && e.target.closest && e.target.closest('a[href]')
-            if (!a || a.closest('[data-booking]') || e.target.closest('.fav-star') || a.hasAttribute('data-tab')) return // the star and the app tab bar handle their own taps
+            if (!a || a.closest('[data-booking]') || e.target.closest('.fav-star')) return // the star handles its own taps
+            // The app tab bar: run its handler here (scroll to top, remember your spot), then hide the tap from Stay22 too.
+            // Left visible, Stay22 turned a tab tap into a new window, which the iPhone app opens in Safari.
+            if (evt === 'click' && a.hasAttribute('data-tab') && window.snowwayTab) window.snowwayTab(e, a)
             var href = a.getAttribute('href') || ''
             if (href.charAt(0) === '/' || href.charAt(0) === '#' || a.origin === location.origin) e.stopImmediatePropagation()
           }, true)

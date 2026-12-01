@@ -82,8 +82,6 @@ if (nativeApp() && !window.snowwayApp.listening) {
 document.addEventListener("click", (e) => {
   const tip = e.target.closest?.("a[data-tip]")
   if (tip) capture("tip_click", { option: tip.dataset.tip, placement: tip.dataset.placement })
-  const tab = e.target.closest?.("a[data-tab]") // iPhone app tab bar
-  if (tab) capture("tab_tap", { tab: tab.dataset.tab, from: window.location.pathname })
   const tracked = e.target.closest?.("[data-capture]") // simple one-off events, e.g. a crew's "Who's in?" answer
   if (tracked) capture(tracked.dataset.capture, { value: tracked.value || tracked.dataset.value || null })
 })
@@ -103,19 +101,17 @@ if (nativeApp()) {
   // you were on that tab. A thin cyan bar shows a page is loading (on slow mountain signal).
   window.Turbo?.setProgressBarDelay?.(150)
   const spots = JSON.parse(sessionStorage.getItem("snowway_tab_spots") || "{}")
-  document.addEventListener("click", (e) => {
-    const tab = e.target.closest?.("a[data-tab]")
-    if (!tab) return
+  // Called by the layout's click guard (which keeps Stay22 from ever seeing a tab tap), so this owns the navigation.
+  window.snowwayTab = (e, tab) => {
+    capture("tab_tap", { tab: tab.dataset.tab, from: window.location.pathname })
     const to = new URL(tab.href).pathname
-    if (to === location.pathname) {
-      e.preventDefault(); e.stopImmediatePropagation()
-      window.scrollTo({ top: 0, behavior: "smooth" })
-      return
-    }
+    e.preventDefault()
+    if (to === location.pathname) { window.scrollTo({ top: 0, behavior: "smooth" }); return }
     spots[location.pathname] = window.scrollY
     sessionStorage.setItem("snowway_tab_spots", JSON.stringify(spots))
     sessionStorage.setItem("snowway_tab_return", to)
-  }, true)
+    window.Turbo ? window.Turbo.visit(tab.href) : (location.href = tab.href)
+  }
   document.addEventListener("turbo:load", () => {
     const back = sessionStorage.getItem("snowway_tab_return") === location.pathname && spots[location.pathname]
     sessionStorage.removeItem("snowway_tab_return")
