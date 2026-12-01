@@ -69,9 +69,15 @@ export default class extends Controller {
     if (this.hasAgainTarget) this.againTarget.classList.remove("hidden")
     this.resultsTarget.innerHTML = nearest.map((r) => `
       <li><a href="/resorts/${r.s}" class="flex justify-between gap-3 bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 hover:border-cyan-500 rounded-lg px-4 py-3 transition">
-        <span><span class="font-semibold">${this.escape(r.n)}</span>${this.star(r)}<span class="block text-xs text-slate-400">${this.escape(r.r)} · ~${r.mi} mi${r.p ? " · " + this.escape(r.p) : ""}</span></span>
+        <span><span class="font-semibold">${this.nameWithStar(r)}</span><span class="block text-xs text-slate-400">${this.escape(r.r)} · ~${r.mi} mi${r.p ? " · " + this.escape(r.p) : ""}</span></span>
         <span class="text-cyan-300 font-bold self-center">${r.t}" <span class="text-xs text-slate-400 font-normal">7-day</span></span>
       </a></li>`).join("")
+  }
+
+  // The name with the star glued to its last word, so the star never wraps onto its own line (like name_with_star).
+  nameWithStar(r) {
+    const words = String(r.n).split(" "), last = words.pop()
+    return `${words.length ? this.escape(words.join(" ")) + " " : ""}<span class="whitespace-nowrap">${this.escape(last)}${this.star(r)}</span>`
   }
 
   // Same star as shared/_fav_star (phone apps only; CSS hides it on the website).

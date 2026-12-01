@@ -41,7 +41,7 @@
 
             <!-- Resort Info -->
             <div class="flex-1 min-w-0">
-              <h2 class="font-bold text-lg break-words"><%= resort.name %><%= render "shared/fav_star", resort: resort if native_app? %></h2>
+              <h2 class="font-bold text-lg break-words"><%= name_with_star(resort) %></h2>
               <p class="text-slate-400 text-sm"><%= resort.state_province %>, <%= resort.country %></p>
             </div>
 
@@ -51,7 +51,7 @@
                 <p class="text-sm font-bold text-amber-400"><%= resort.recent_snowfall_48h %>" <span class="text-slate-400 font-normal">48h</span></p>
               <% end %>
               <p class="text-2xl font-bold text-cyan-400"><%= resort.projected_snowfall_7_day %>"</p>
-              <p class="text-slate-400 text-xs">7-day forecast</p>
+              <p class="text-slate-400 text-xs">7-day<span class="hidden sm:inline"> forecast</span></p>
             </div>
 
             <!-- Arrow -->
