@@ -3,6 +3,7 @@
 <%# Members' invite links carry ?from=<their id>, so the crew page can say who brought whom. %>
 <% url = "https://snowway.app/crew/#{@crew.token}#{"?from=#{@me.id}" if @me}" %>
 <% invite = @crew.invite_text(url, lead, from: @me) %>
+<% phone = native_app? || request.user_agent.to_s.match?(/iPhone|iPad|iPod|Android/) %>
 <% invited = @crew.members.where.not(invited_by_id: nil).group(:invited_by_id).count %>
 <% brought = @me ? invited[@me.id].to_i : 0 %>
 <% crew_title = @crew.name.match?(/crew\z/i) ? @crew.name : "#{@crew.name} crew" %>
@@ -122,11 +123,25 @@
       <h2 class="text-xl font-bold mb-1"><%= params[:created] ? "Your crew link is ready. Send it to the group chat." : "Invite your crew" %></h2>
       <p class="text-slate-400 text-sm mb-3">Anyone with the link can join. They don't need the app or an account. Each friend adds their pass, so the list below shows where you can all ski.</p>
       <% if brought.positive? %><p class="text-cyan-300 text-sm font-semibold mb-3"><%= brought == 1 ? "1 friend has" : "#{brought} friends have" %> joined from your link.</p><% end %>
-      <a href="sms:&body=<%= ERB::Util.url_encode(invite) %>" data-action="crew-invite#track" data-method="sms" class="flex w-full items-center justify-center bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-3 no-underline transition">Text the group</a>
-      <div class="flex gap-2 mt-2">
-        <button type="button" data-action="crew-invite#share" data-crew-invite-target="share" class="hidden flex-1 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg px-4 py-3 cursor-pointer transition">Share…</button>
-        <button type="button" data-action="crew-invite#copy" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg px-4 py-3 cursor-pointer transition"><span data-crew-invite-target="copyLabel">Copy link</span></button>
-      </div>
+      <% if phone %>
+        <a href="sms:&body=<%= ERB::Util.url_encode(invite) %>" data-action="crew-invite#track" data-method="sms" class="flex w-full items-center justify-center bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-3 no-underline transition">Text the group</a>
+        <div class="flex gap-2 mt-2">
+          <button type="button" data-action="crew-invite#share" data-crew-invite-target="share" class="hidden flex-1 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg px-4 py-3 cursor-pointer transition">Share…</button>
+          <button type="button" data-action="crew-invite#copy" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg px-4 py-3 cursor-pointer transition"><span data-crew-invite-target="copyLabel">Copy link</span></button>
+        </div>
+      <% else %>
+        <%# Desktop: copy and paste into any chat or email. Share… shows where the browser has a share sheet (Mac Safari). %>
+        <div class="flex gap-2">
+          <button type="button" data-action="crew-invite#copy" class="flex-1 bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-3 cursor-pointer transition"><span data-crew-invite-target="copyLabel">Copy invite link</span></button>
+          <button type="button" data-action="crew-invite#share" data-crew-invite-target="share" class="hidden flex-1 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-lg px-4 py-3 cursor-pointer transition">Share…</button>
+        </div>
+        <p class="text-xs text-slate-500 mt-2">Paste it in your group chat, email or Slack.</p>
+        <% if @me %>
+          <p class="text-xs text-slate-500 mt-3" data-controller="crew-invite" data-crew-invite-url-value="<%= crew_claim_url(@crew.token, key: Rails.application.message_verifier(:crew_claim).generate(@me.id, purpose: @crew.token, expires_in: 1.hour), host: "snowway.app", protocol: "https") %>">
+            Want this crew on your phone too? <button type="button" data-action="crew-invite#copy" class="text-cyan-300 underline underline-offset-2 cursor-pointer"><span data-crew-invite-target="copyLabel">Copy your phone link</span></button>, send it to yourself, and open it on your phone.
+          </p>
+        <% end %>
+      <% end %>
       <% if lead && (home || lead[1].to_i.positive?) %>
         <p class="text-slate-400 text-sm mt-4 mb-1 text-center"><%= home ? "Or send the crew #{home.name}'s forecast as a picture:" : "Or send the crew's powder pick as a picture:" %></p>
         <%= render "shared/share_storm", placement: "crew_card", url: url, label: home ? "Share #{home.name}" : "Share powder pick", crew: false, copy: false, with_link: false,

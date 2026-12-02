@@ -20,11 +20,12 @@ export default class extends Controller {
 
   async copy() {
     this.capture("copy")
+    const label = this.copyLabelTarget.textContent
     try {
       await navigator.clipboard.writeText(this.urlValue)
       this.copyLabelTarget.textContent = "Copied"
       window.snowwayApp?.haptic?.("success")
-      setTimeout(() => { this.copyLabelTarget.textContent = "Copy link" }, 2000)
+      setTimeout(() => { this.copyLabelTarget.textContent = label }, 2000)
     } catch (_) { this.copyLabelTarget.textContent = this.urlValue }
   }
 }

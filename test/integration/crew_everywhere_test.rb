@@ -61,4 +61,19 @@ class CrewEverywhereTest < ActionDispatch::IntegrationTest
     get root_path, headers: { "User-Agent" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS)" }
     assert_equal %w[powder near-me crew plan alerts], css_select("nav.app-tabs a[data-tab]").map { |a| a["data-tab"] }
   end
+
+  test "desktop invites copy the link, and the phone link opens the crew as you on another device" do
+    post "/crew", params: { name: "Desk Crew", member_name: "Justin", pass: "ikon" }
+    crew = Crew.find_by(name: "Desk Crew")
+    get crew_page_path(crew.token), headers: { "User-Agent" => "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" }
+    assert_select "button span", "Copy invite link"
+    assert_select "a[href^='sms:']", false
+    link = css_select("[data-crew-invite-url-value*='/claim?key=']").first["data-crew-invite-url-value"]
+    phone = open_session
+    phone.get link.sub("https://snowway.app", "")
+    phone.follow_redirect!
+    assert_match(/\(you\)/, phone.response.body)
+    phone.get crew_page_path(crew.token), headers: { "User-Agent" => "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)" }
+    phone.assert_select "a[href^='sms:']", "Text the group"
+  end
 end
