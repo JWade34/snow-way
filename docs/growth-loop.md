@@ -69,9 +69,10 @@ what already works, and every change must look solid on a phone and a desktop (`
 
 - **Daily 13:00 UTC (6am Mountain): content.** One new answer-first page or section a day for a real query gap, AI
   citation gap or upcoming seasonal search, sourced and gated, logged in `docs/growth/content-log.md`. Skips the day
-  when nothing clears the bar. Replaces the Thursday add-only run.
+  when nothing clears the bar. The Thursday add-only run overlaps with it; Justin can turn Thursday off in claude.ai/code/routines.
 
 ## Routine IDs
-- Monday loop: trig_01TNEf8zpaYbCiH79Ph4v9ru · Thursday (Dec–Feb): trig_01TDn5xU3nK2f8EGKGe2tH8V
+- Monday loop: trig_01TNEf8zpaYbCiH79Ph4v9ru (Opus since 2026-12-02) · Thursday (Dec–Feb): trig_01TDn5xU3nK2f8EGKGe2tH8V
+- Daily content (13:00 UTC, Opus, no connectors): trig_01GDXjDgNJ5QSBvVyPiFPQXt
 - One-off pass price + opening status recheck, 2026-11-16: trig_01WwRgiDJ5qhUJHRLAwtX3QT
 - All run in the Default environment with no connectors. Check a run: RemoteTrigger list_runs → get_run_log.
