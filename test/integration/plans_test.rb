@@ -84,4 +84,12 @@ class PlansTest < ActionDispatch::IntegrationTest
     get plan_path(starts_on: Date.current - 3, ends_on: Date.current + 30)
     assert_select "summary", "Pick your own dates" # bad dates fall back to a weekend
   end
+
+  test "holiday weekends stay pickable through the holiday Monday" do
+    mlk = ->(day) { TripPlanner.date_options(day).find { |o| o.key == "mlk" } }
+    assert_equal [ Date.new(2027, 1, 16), Date.new(2027, 1, 18) ], [ mlk.(Date.new(2027, 1, 8)).starts_on, mlk.(Date.new(2027, 1, 8)).ends_on ]
+    assert_equal Date.new(2027, 1, 17), mlk.(Date.new(2027, 1, 17)).starts_on
+    assert_equal Date.new(2027, 1, 18), mlk.(Date.new(2027, 1, 18)).ends_on
+    assert_nil mlk.(Date.new(2027, 1, 19))
+  end
 end

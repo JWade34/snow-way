@@ -1,14 +1,17 @@
 // In-App Event art for the App Store: a powder night over layered peaks, flat colors (Apple: no text, logos,
 // borders or gradients in event media). Card 16:9 (3840x2160) and detail 9:16 (2160x3840).
-//   node script/store_shots/event_art.cjs docs/store-assets/app/events
+//   node script/store_shots/event_art.cjs docs/store-assets/app/events            (Christmas, seed 7)
+//   node script/store_shots/event_art.cjs docs/store-assets/app/events mlk 23 dawn  (MLK: other peaks, dawn sky)
 const fs = require("fs")
 const path = require("path")
 const { chromium } = require(process.cwd() + "/tmp/ux-tools/node_modules/playwright")
 const out = process.argv[2] || "docs/store-assets/app/events"
+const prefix = process.argv[3] ? `${process.argv[3]}-` : ""
+const sky = process.argv[5] === "dawn" ? { bg: "#13203d", moon: "#fde68a" } : { bg: "#0b1324", moon: "#e0f2fe" }
 fs.mkdirSync(out, { recursive: true })
 
 // Deterministic random so reruns make the same picture.
-let seed = 7
+let seed = Number(process.argv[4] || 7)
 const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
 
 function scene(w, h) {
@@ -39,8 +42,8 @@ function scene(w, h) {
   }).join("")
   const u = Math.min(w, h)
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
-    <rect width="${w}" height="${h}" fill="#0b1324"/>
-    <circle cx="${w * 0.78}" cy="${h * 0.2}" r="${u * 0.07}" fill="#e0f2fe" opacity="0.9"/>
+    <rect width="${w}" height="${h}" fill="${sky.bg}"/>
+    <circle cx="${w * 0.78}" cy="${h * 0.2}" r="${u * 0.07}" fill="${sky.moon}" opacity="0.9"/>
     ${ridge(h * 0.56, Math.min(w, h) * 0.32, w > h ? 4 : 2, "#1e3a5f", true)}
     ${ridge(h * 0.7, Math.min(w, h) * 0.22, w > h ? 6 : 3, "#164e63", true)}
     ${ridge(h * 0.84, Math.min(w, h) * 0.12, w > h ? 9 : 5, "#0e7490", false)}
@@ -54,7 +57,7 @@ function scene(w, h) {
   for (const [name, w, h] of [ [ "event-card", 3840, 2160 ], [ "event-detail", 2160, 3840 ] ]) {
     const page = await browser.newPage({ viewport: { width: w / 2, height: h / 2 }, deviceScaleFactor: 2 })
     await page.setContent(`<html><body style="margin:0">${scene(w / 2, h / 2)}</body></html>`)
-    await page.screenshot({ path: path.join(out, `${name}.png`) })
+    await page.screenshot({ path: path.join(out, `${prefix}${name}.png`) })
     await page.close()
   }
   await browser.close()

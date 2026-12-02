@@ -18,9 +18,10 @@ class TripPlanner
     season = today.month >= 7 ? today.year + 1 : today.year
     { "mlk" => [ "MLK weekend", 1 ], "presidents" => [ "Presidents' Day", 2 ] }.each do |key, (label, month)|
       monday = nth_monday(season, month, 3)
-      options << DateOption.new(key: key, label: label, starts_on: monday - 2, ends_on: monday) if monday - 2 > today
+      # Kept through the holiday Monday itself (the App Store event links here until then), starting from today.
+      options << DateOption.new(key: key, label: label, starts_on: [ monday - 2, today ].max, ends_on: monday) if monday >= today
     end
-    options.uniq { |o| o.starts_on }
+    options.uniq { |o| [ o.starts_on, o.ends_on ] }
   end
 
   def self.nth_monday(year, month, n)
