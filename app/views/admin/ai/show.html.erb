@@ -14,10 +14,61 @@
   <% end %>
 </section>
 
+<section class="mb-10">
+  <h2 class="text-lg font-bold mb-1">Pages moving in AI traffic</h2>
+  <p class="text-slate-400 text-sm mb-3">AI assistant visits, last 7 days vs the 7 before. "Cited" is how many answers cited the page in the latest check.</p>
+  <% if @page_trends.any? %>
+    <table class="w-full text-sm"><thead class="text-left text-slate-400"><tr><th class="py-1">Page</th><th class="py-1">This week</th><th class="py-1">Last week</th><th class="py-1">Change</th><th class="py-1">Cited</th></tr></thead>
+      <tbody><% @page_trends.each do |t| %>
+        <tr class="border-t border-slate-800"><td class="py-1 pr-3"><%= link_to t.path, t.path, class: "hover:text-cyan-300" %></td><td class="py-1"><%= t.this_week %></td><td class="py-1 text-slate-400"><%= t.last_week %></td>
+          <td class="py-1 font-bold <%= t.delta.positive? ? "text-emerald-300" : (t.delta.negative? ? "text-red-300" : "text-slate-400") %>"><%= t.delta.positive? ? "+#{t.delta}" : t.delta %></td><td class="py-1 text-slate-400"><%= t.cited_in.positive? ? t.cited_in : "" %></td></tr>
+      <% end %></tbody>
+    </table>
+  <% else %>
+    <p class="text-slate-400 text-sm">No AI visits in the last two weeks yet.</p>
+  <% end %>
+</section>
+
+<section class="mb-10">
+  <h2 class="text-lg font-bold mb-1">Wins and losses</h2>
+  <p class="text-slate-400 text-sm mb-3">Each time a question started or stopped citing SnowWay on an engine. Wins list the logged changes made to that page in the 60 days before.</p>
+  <% if @events.any? %>
+    <ul class="space-y-2 text-sm">
+      <% @events.each do |e| %>
+        <li class="border-t border-slate-800 pt-2">
+          <span class="font-bold <%= e.kind == :gained ? "text-emerald-300" : "text-red-300" %>"><%= e.kind == :gained ? "Won" : "Lost" %></span>
+          <span class="text-slate-400"><%= e.on.strftime("%b %-d") %> · <%= e.engine %></span> · <%= e.query %>
+          <% if e.path %><span class="text-slate-400"> · <%= link_to e.path, e.path, class: "hover:text-cyan-300" %></span><% end %>
+          <% e.changes.each do |c| %>
+            <div class="ml-4 text-xs text-slate-400">Changed <%= c.applied_at.to_date.strftime("%b %-d") %>: <%= c.kind %><%= " (#{c.reason.truncate(90)})" if c.reason.present? %></div>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="text-slate-400 text-sm">No wins or losses yet. This fills in from the second weekly check on.</p>
+  <% end %>
+</section>
+
+<section class="mb-10">
+  <h2 class="text-lg font-bold mb-1">Where each question stands</h2>
+  <% if @standings.any? %>
+    <table class="w-full text-sm"><thead class="text-left text-slate-400"><tr><th class="py-1">Question</th><th class="py-1">Cited by</th><th class="py-1">Since</th></tr></thead>
+      <tbody><% @standings.each do |s| %>
+        <tr class="border-t border-slate-800 align-top"><td class="py-1 pr-3"><%= s[:query] %></td>
+          <td class="py-1 pr-3 <%= s[:cited].any? ? "text-emerald-300" : "text-slate-500" %>"><%= s[:cited].any? ? "#{s[:cited].join(", ")} (#{s[:cited].size} of #{s[:of]})" : "none of #{s[:of]}" %></td>
+          <td class="py-1 text-slate-400"><%= s[:since]&.strftime("%b %-d") %></td></tr>
+      <% end %></tbody>
+    </table>
+  <% else %>
+    <p class="text-slate-400 text-sm">Fills in after the first weekly check.</p>
+  <% end %>
+</section>
+
 <section>
-  <h2 class="text-lg font-bold mb-2">Do AI answers cite SnowWay?</h2>
+  <h2 class="text-lg font-bold mb-2">Latest check, every answer</h2>
   <% if !AiCitations.configured? %>
-    <p class="text-slate-400 text-sm mb-4">Weekly check is off. Set <code>PERPLEXITY_API_KEY</code> and/or <code>OPENAI_API_KEY</code> on Railway to turn it on (runs Sunday nights, about 25 questions per engine, a few cents a week).</p>
+    <p class="text-slate-400 text-sm mb-4">Weekly check is off. Set <code>DATAFORSEO_LOGIN</code>/<code>DATAFORSEO_PASSWORD</code> (Claude, Gemini, Google AI Overviews), <code>PERPLEXITY_API_KEY</code> or <code>OPENAI_API_KEY</code> on Railway to turn it on (runs Sunday nights, <%= AiCitations.queries.size %> questions per engine).</p>
   <% end %>
   <% if @history.any? %>
     <p class="text-sm text-slate-300 mb-4">Citation rate by week: <%= safe_join(@history.map { |d, e, cited, total| "#{d.strftime("%b %-d")} #{e} #{cited}/#{total}" }, " · ") %></p>
