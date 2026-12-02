@@ -6,7 +6,7 @@ import { Controller } from "@hotwired/stimulus"
 // copy the link everywhere. Nothing is sent automatically.
 export default class extends Controller {
   static targets = ["native", "sms", "copyLabel", "save"]
-  static values = { url: String, text: String, placement: String, image: String }
+  static values = { url: String, text: String, placement: String, image: String, withLink: { type: Boolean, default: true } }
 
   connect() {
     const sheet = !!navigator.share || !!this.nativeImageShare
@@ -50,17 +50,20 @@ export default class extends Controller {
     return this.imageValue && window.Capacitor?.PluginHeaders?.find((h) => h.name === "SnowWay")?.methods?.some((m) => m.name === "shareImage")
   }
 
+  // The words that go with the picture. Without the link when the link's preview would be the same picture again.
+  get pictureText() { return this.withLinkValue ? `${this.textValue} ${this.urlValue}` : this.textValue }
+
   async share() {
     window.snowwayApp?.haptic?.("light")
     if (this.nativeImageShare) {
       this.capture("image_native")
       const plugin = window.Capacitor?.Plugins?.SnowWay
-      try { return await plugin.shareImage({ url: this.imageValue, text: `${this.textValue} ${this.urlValue}` }) } catch (_) {}
+      try { return await plugin.shareImage({ url: this.imageValue, text: this.pictureText }) } catch (_) {}
     }
     const file = this.file ? await this.file : null
     if (file) {
       this.capture("image")
-      try { return await navigator.share({ files: [file], text: `${this.textValue} ${this.urlValue}` }) } catch (e) {
+      try { return await navigator.share({ files: [file], text: this.pictureText }) } catch (e) {
         if (e?.name === "AbortError") return // they closed the sheet
         window.posthog?.capture?.("share_failed", { error: e?.name, placement: this.placementValue }) // picture refused: send the link instead
       }

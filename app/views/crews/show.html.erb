@@ -129,8 +129,8 @@
       </div>
       <% if lead && (home || lead[1].to_i.positive?) %>
         <p class="text-slate-400 text-sm mt-4 mb-1 text-center"><%= home ? "Or send the crew #{home.name}'s forecast as a picture:" : "Or send the crew's powder pick as a picture:" %></p>
-        <%= render "shared/share_storm", placement: "crew_card", url: url, label: home ? "Share #{home.name}" : "Share powder pick", crew: false, copy: false,
-                   text: home ? "#{home.name} this week: #{lead[1]}\" of snow in the next 7 days. Who's in?" : "#{@crew.name} powder pick this week: #{lead[0].name}, #{lead[1]}\" in the next 7 days. Who's in?",
+        <%= render "shared/share_storm", placement: "crew_card", url: url, label: home ? "Share #{home.name}" : "Share powder pick", crew: false, copy: false, with_link: false,
+                   text: home ? (lead[1].to_i.positive? ? "#{home.name} this week: #{lead[1]}\" of snow in the next 7 days. Who's in?" : "Watching #{home.name} for the next storm. Who's in?") : "#{@crew.name} powder pick this week: #{lead[0].name}, #{lead[1]}\" in the next 7 days. Who's in?",
                    image: crew_share_image_path(@crew.token, size: "square", d: pic_v) %>
       <% end %>
     </section>
