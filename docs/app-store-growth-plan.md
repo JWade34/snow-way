@@ -40,7 +40,7 @@ Next:
    copy each CPP URL and point the matching snowway.app "Get the app" links at it (pass pages, crew pages), keeping
    the ct token.
 2. 1.0.3: new keyword string; then assign ikon / epic to the two CPPs.
-3. DONE 2026-12-02: MLK Weekend Powder Watch event submitted (Waiting for Review; publishes Dec 25, runs Jan 8 9am to Jan 18 9pm CST, High, Special Event, deep link https://snowway.app/plan?when=mlk, art docs/store-assets/app/events/mlk-*.png) and New Content nomination submitted (publish Jan 8, event attached). Next: Presidents' Day event + nomination by Jan 15 (calendar row 4).
+3. DONE 2026-12-02: MLK Weekend Powder Watch event APPROVED 2026-12-02 (submission 3b2897b2; publishes Dec 25, runs Jan 8 9am to Jan 18 9pm CST, High, Special Event, deep link https://snowway.app/plan?when=mlk, art docs/store-assets/app/events/mlk-*.png) and New Content nomination submitted (publish Jan 8, event attached). Next: Presidents' Day event + nomination by Jan 15 (calendar row 4).
 4. Weekly: check Campaigns, Product Pages and In-App Events analytics in the growth loop.
 
 ---
