@@ -93,7 +93,7 @@
         // handlers never see them. The browser (or Turbo) then navigates normally. Outbound links are untouched.
         ;['click', 'auxclick', 'mousedown', 'pointerdown', 'touchstart', 'touchend', 'pointerup', 'mouseup'].forEach(function (evt) {
           window.addEventListener(evt, function (e) {
-            // Open/close rows (<summary>, like "Cancel this trip") get hidden too: Stay22 opened Safari on those taps in the app.
+            // Open/close rows (<summary>) get hidden too: Stay22 opened Safari on those taps in the app.
             var sum = e.target && e.target.closest && e.target.closest('summary')
             if (sum && !sum.closest('[data-booking]')) { e.stopImmediatePropagation(); return }
             var a = e.target && e.target.closest && e.target.closest('a[href]')

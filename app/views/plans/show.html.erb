@@ -3,7 +3,7 @@
 <% content_for(:head) do %><meta name="robots" content="noindex, follow"><% end %>
 <% chip = "shrink-0 inline-flex items-center min-h-[40px] px-3.5 rounded-full border text-sm font-bold no-underline whitespace-nowrap" %>
 <% on, off = "border-cyan-400 bg-cyan-400 text-slate-900", "border-slate-600 bg-slate-800 text-slate-200 hover:border-cyan-400" %>
-<% q = ->(changes) { plan_path({ when: (@when.key unless @when.key == "custom"), starts_on: (@when.starts_on.iso8601 if @when.key == "custom"), ends_on: (@when.ends_on.iso8601 if @when.key == "custom"), where: @where.presence, crew: (@crew&.token || (params[:crew] == "none" ? "none" : nil)), pass: @pass }.merge(changes).compact) } %>
+<% q = ->(changes) { plan_path({ when: (@when.key unless @when.key == "custom"), starts_on: (@when.starts_on.iso8601 if @when.key == "custom"), ends_on: (@when.ends_on.iso8601 if @when.key == "custom"), where: @where.presence, crew: (@crew&.token || (params[:crew] == "none" ? "none" : nil)), pass: @pass, anchor: "picks" }.merge(changes).compact) } %>
 <div class="min-h-screen">
   <%= render "shared/header" %>
   <main id="main" class="max-w-xl mx-auto px-4 py-6 space-y-5">
@@ -13,7 +13,7 @@
     </div>
     <% if flash[:alert] %><p role="status" class="rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 px-4 py-3"><%= flash[:alert] %></p><% end %>
 
-    <%= form_with url: plan_path, method: :get, class: "space-y-4", data: { turbo: false } do %>
+    <%= form_with url: plan_path(anchor: "picks"), method: :get, id: "plan-form", class: "space-y-4 scroll-mt-20", data: { turbo: false } do %>
       <% if @crew %><input type="hidden" name="crew" value="<%= @crew.token %>"><% elsif params[:crew] == "none" %><input type="hidden" name="crew" value="none"><% end %>
       <% if @pass %><input type="hidden" name="pass" value="<%= @pass %>"><% end %>
       <% unless @when.key == "custom" %><input type="hidden" name="when" value="<%= @when.key %>"><% end %>
@@ -37,8 +37,8 @@
             <%= link_to "#{o.label} · #{o.starts_on.strftime('%b %-d')}", q.(when: o.key, starts_on: nil, ends_on: nil), class: "#{chip} #{o.key == @when.key ? on : off}", aria: { current: (o.key == @when.key ? "true" : nil) } %>
           <% end %>
         </div>
-        <details class="group rounded-xl border <%= @when.key == "custom" ? "border-cyan-400" : "border-slate-700" %> bg-slate-800/40" <%= "open" if @when.key == "custom" %>>
-          <summary class="cursor-pointer list-none px-4 py-3 font-bold text-white"><%= @when.key == "custom" ? "Your dates: #{@when.starts_on.strftime('%b %-d')} to #{@when.ends_on.strftime('%b %-d')}" : "Pick your own dates" %></summary>
+        <details class="group rounded-xl border <%= @when.key == "custom" ? "border-cyan-400" : "border-slate-700" %> bg-slate-800/40">
+          <summary class="cursor-pointer list-none px-4 py-3 font-bold text-white"><% if @when.key == "custom" %>Your dates: <%= @when.starts_on.strftime('%b %-d') %> to <%= @when.ends_on.strftime('%b %-d') %> <span class="font-semibold text-cyan-300">· Change</span><% else %>Pick your own dates<% end %></summary>
           <div class="px-4 pb-4 space-y-3" data-controller="range-calendar" data-range-calendar-min-value="<%= Date.current.iso8601 %>" data-range-calendar-max-value="<%= Trip::MAX_DAYS - 1 %>">
             <input type="hidden" name="starts_on" value="<%= @when.starts_on.iso8601 if @when.key == "custom" %>" data-range-calendar-target="start">
             <input type="hidden" name="ends_on" value="<%= @when.ends_on.iso8601 if @when.key == "custom" %>" data-range-calendar-target="end">
@@ -49,7 +49,6 @@
             </div>
             <div class="grid grid-cols-7 gap-1" data-range-calendar-target="grid"></div>
             <p class="text-sm text-slate-300 text-center" data-range-calendar-target="label" aria-live="polite"></p>
-            <button type="submit" data-range-calendar-target="submit" class="w-full min-h-[48px] rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-extrabold cursor-pointer disabled:opacity-40 disabled:cursor-default">Show picks for these dates</button>
           </div>
         </details>
       </div>
@@ -72,6 +71,11 @@
         </div>
       <% end %>
     </nav>
+
+    <div id="picks" class="scroll-mt-20 flex items-center gap-3 rounded-xl bg-slate-800/60 border border-slate-700 px-4 py-3">
+      <p class="flex-1 min-w-0 text-sm font-bold text-white truncate"><%= [ @where_label || "Anywhere", "#{@when.starts_on.strftime('%b %-d')} to #{@when.ends_on.strftime('%b %-d')}", (@crew ? @crew.name : (@pass ? Resort::PICKABLE_PASSES[@pass] : "Just me")) ].join(" · ") %></p>
+      <a href="#plan-form" class="shrink-0 text-sm font-bold text-cyan-300 no-underline py-2">Change</a>
+    </div>
 
     <% if @picks.empty? %>
       <p class="rounded-xl bg-slate-800/60 border border-slate-700 px-4 py-4 text-slate-300">No resorts to rank for those dates yet. Try another weekend or another pass.</p>

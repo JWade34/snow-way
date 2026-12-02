@@ -1,9 +1,9 @@
 import { Controller } from "@hotwired/stimulus"
 
 // Trip dates on one calendar: tap the first day, then the last. Past days and trips over `max` days are off.
-// Writes ISO dates into the starts_on / ends_on inputs the form submits.
+// Writes ISO dates into the starts_on / ends_on inputs and submits the form once both days are picked.
 export default class extends Controller {
-  static targets = ["grid", "month", "start", "end", "label", "submit"]
+  static targets = ["grid", "month", "start", "end", "label"]
   static values = { min: String, max: { type: Number, default: 14 } }
 
   connect() {
@@ -24,6 +24,7 @@ export default class extends Controller {
     else if (this.days(this.from, day) > this.maxValue) { this.from = day; this.to = null }
     else { this.to = day }
     this.render()
+    if (this.to) this.element.closest("form")?.requestSubmit() // both days picked: show the picks
   }
 
   render() {
@@ -48,8 +49,7 @@ export default class extends Controller {
     this.startTarget.value = this.from ? this.iso(this.from) : ""
     this.endTarget.value = this.to ? this.iso(this.to) : ""
     const fmt = (d) => d.toLocaleDateString("en-US", { month: "short", day: "numeric" })
-    this.labelTarget.textContent = !this.from ? "Tap your first day" : !this.to ? `${fmt(this.from)} to ... tap your last day` : `${fmt(this.from)} to ${fmt(this.to)} · ${this.days(this.from, this.to) + 1} days`
-    this.submitTarget.disabled = !this.to
+    this.labelTarget.textContent = !this.from ? "Tap your first day" : !this.to ? `${fmt(this.from)} to ... tap your last day` : `${fmt(this.from)} to ${fmt(this.to)} · ${this.days(this.from, this.to) + 1} days. Finding picks...`
   }
 
   parse(s) { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d) }

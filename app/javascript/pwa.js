@@ -103,6 +103,20 @@ document.addEventListener("click", (e) => {
   browser.open({ url: a.href, presentationStyle: "popover" }).catch(() => { location.href = a.href })
 })
 if (nativeApp()) {
+  // Stay in the app, always. Scripts (Stay22's affiliate script) open new windows, which the app hands to Safari.
+  // A new window after a tap on a real link opens in the in-app browser sheet; after any other tap it's dropped.
+  let lastTap = null
+  window.addEventListener("pointerdown", (e) => { lastTap = e.target }, true)
+  const openWindow = window.open.bind(window)
+  window.open = (url, ...rest) => {
+    const href = url ? new URL(String(url), location.href) : null
+    if (!href || !/^https?:$/.test(href.protocol)) return openWindow(url, ...rest)
+    if (href.hostname === location.hostname) { location.href = href.href; return null }
+    if (!lastTap?.closest?.("a[href], [data-booking]")) return null
+    const browser = window.Capacitor?.Plugins?.Browser
+    if (browser) { browser.open({ url: href.href, presentationStyle: "popover" }).catch(() => {}); return null }
+    return openWindow(url, ...rest)
+  }
   // Tab bar, the iPhone way: tapping the tab you're on scrolls to the top; switching tabs returns you to where
   // you were on that tab. A thin cyan bar shows a page is loading (on slow mountain signal).
   window.Turbo?.setProgressBarDelay?.(150)
