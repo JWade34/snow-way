@@ -67,6 +67,10 @@ what already works, and every change must look solid on a phone and a desktop (`
   The UX gate (step 7) applies.
 - Both need `LOOP_API_TOKEN` in the routine's cloud environment (Default). Without it they stop and change nothing.
 
+- **Daily 13:00 UTC (6am Mountain): content.** One new answer-first page or section a day for a real query gap, AI
+  citation gap or upcoming seasonal search, sourced and gated, logged in `docs/growth/content-log.md`. Skips the day
+  when nothing clears the bar. Replaces the Thursday add-only run.
+
 ## Routine IDs
 - Monday loop: trig_01TNEf8zpaYbCiH79Ph4v9ru · Thursday (Dec–Feb): trig_01TDn5xU3nK2f8EGKGe2tH8V
 - One-off pass price + opening status recheck, 2026-11-16: trig_01WwRgiDJ5qhUJHRLAwtX3QT
