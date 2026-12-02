@@ -8,4 +8,26 @@ class Subscriber < ApplicationRecord
   validates :threshold_inches, numericality: { only_integer: true, in: 1..48 }, allow_nil: true
 
   has_secure_token :token
+
+  # Bot guard. Each page carries a signed key with the time it was rendered; the browser copies it into the
+  # form on submit (JavaScript only). Scripts that post straight to /subscribers have no key, and real people
+  # take more than a couple of seconds to type an email. Stops strangers' addresses being signed up in bulk.
+  MIN_FORM_SECONDS = 2
+  # Circuit breaker: at most this many welcome emails an hour, so a flood can't burn the daily email quota.
+  WELCOMES_PER_HOUR = 30
+
+  def self.form_key(at = Time.current)
+    Rails.application.message_verifier(:signup_form).generate(at.to_i, expires_in: 2.days)
+  end
+
+  def self.human_form?(key)
+    at = Rails.application.message_verifier(:signup_form).verified(key.to_s)
+    at.is_a?(Integer) && Time.current.to_i - at >= MIN_FORM_SECONDS
+  rescue ActiveSupport::MessageVerifier::InvalidSignature
+    false
+  end
+
+  def self.welcome_allowed?
+    where(welcomed_at: 1.hour.ago..).count < WELCOMES_PER_HOUR
+  end
 end

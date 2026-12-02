@@ -19,6 +19,15 @@ document.addEventListener("click", (event) => {
 document.addEventListener("submit", (event) => {
   const form = event.target
   if (!form || !form.action || !/\/subscribers/.test(form.action)) return
+  // Bot guard: copy the page's signup key into the form (scripts posting directly never have it).
+  const meta = document.querySelector('meta[name="signup-key"]')
+  if (meta && !form.querySelector('[name="subscriber[key]"]')) {
+    const input = document.createElement("input")
+    input.type = "hidden"
+    input.name = "subscriber[key]"
+    input.value = meta.content
+    form.appendChild(input)
+  }
   if (!(window.posthog && window.posthog.capture)) return
   const magnet = form.querySelector('[name="subscriber[magnet]"]')
   const resort = form.querySelector('[name="subscriber[resort_id]"]')

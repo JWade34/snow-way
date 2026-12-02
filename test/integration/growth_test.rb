@@ -23,7 +23,7 @@ class GrowthTest < ActionDispatch::IntegrationTest
   end
 
   test "signups remember the page they came from" do
-    post "/subscribers", params: { subscriber: { email: "a@example.com" } }, headers: { "Referer" => "https://www.example.com/resorts/vail" }
+    post "/subscribers", params: { subscriber: { email: "a@example.com", key: Subscriber.form_key(10.seconds.ago) } }, headers: { "Referer" => "https://www.example.com/resorts/vail" }
     assert_equal "/resorts/vail", Subscriber.find_by(email: "a@example.com").page_path
   end
 

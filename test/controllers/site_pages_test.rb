@@ -58,18 +58,18 @@ class SitePagesTest < ActionDispatch::IntegrationTest
 
   test "powder alert signup stores a subscriber once per email and resort" do
     assert_difference "Subscriber.count", 1 do
-      post subscribers_path, params: { subscriber: { email: " Skier@Example.com ", resort_id: resorts(:vail).id, threshold_inches: 12 } }, as: :turbo_stream
+      post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: " Skier@Example.com ", resort_id: resorts(:vail).id, threshold_inches: 12 } }, as: :turbo_stream
     end
     assert_response :success
     assert_equal "skier@example.com", Subscriber.last.email
     assert_no_difference "Subscriber.count" do
-      post subscribers_path, params: { subscriber: { email: "skier@example.com", resort_id: resorts(:vail).id } }, as: :turbo_stream
+      post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "skier@example.com", resort_id: resorts(:vail).id } }, as: :turbo_stream
     end
   end
 
   test "invalid email is rejected" do
     assert_no_difference "Subscriber.count" do
-      post subscribers_path, params: { subscriber: { email: "not-an-email" } }, as: :turbo_stream
+      post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "not-an-email" } }, as: :turbo_stream
     end
   end
 
@@ -83,7 +83,7 @@ class SitePagesTest < ActionDispatch::IntegrationTest
   end
 
   test "powder calendar signup returns a working PDF download" do
-    post subscribers_path, params: { subscriber: { email: "cal@example.com", magnet: "powder-calendar" } }, as: :turbo_stream
+    post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "cal@example.com", magnet: "powder-calendar" } }, as: :turbo_stream
     subscriber = Subscriber.find_by!(email: "cal@example.com")
     assert_equal "powder-calendar", subscriber.source
     assert_includes response.body, powder_calendar_download_path(subscriber.token)
@@ -99,7 +99,7 @@ class SitePagesTest < ActionDispatch::IntegrationTest
   end
 
   test "packing checklist signup returns a PDF" do
-    post subscribers_path, params: { subscriber: { email: "pack@example.com", magnet: "packing-checklist" } }, as: :turbo_stream
+    post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "pack@example.com", magnet: "packing-checklist" } }, as: :turbo_stream
     subscriber = Subscriber.find_by!(email: "pack@example.com")
     assert_includes response.body, lead_magnet_download_path("packing-checklist", subscriber.token)
     get lead_magnet_download_path("packing-checklist", subscriber.token)
@@ -109,7 +109,7 @@ class SitePagesTest < ActionDispatch::IntegrationTest
   end
 
   test "trip planner signup returns a PDF" do
-    post subscribers_path, params: { subscriber: { email: "plan@example.com", magnet: "ski-trip-planner" } }, as: :turbo_stream
+    post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "plan@example.com", magnet: "ski-trip-planner" } }, as: :turbo_stream
     subscriber = Subscriber.find_by!(email: "plan@example.com")
     assert_includes response.body, "ski-trip-planner-form"
     get lead_magnet_download_path("ski-trip-planner", subscriber.token)
@@ -117,7 +117,7 @@ class SitePagesTest < ActionDispatch::IntegrationTest
   end
 
   test "new signups get the weekly report and can turn it off and on with their link" do
-    post subscribers_path, params: { subscriber: { email: "weekly-toggle@example.com" } }
+    post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "weekly-toggle@example.com" } }
     subscriber = Subscriber.find_by!(email: "weekly-toggle@example.com")
     assert subscriber.weekly_report
     get weekly_report_path(subscriber.token)
@@ -131,7 +131,7 @@ class SitePagesTest < ActionDispatch::IntegrationTest
 
   test "signup sends a welcome email and unsubscribe works by GET and one-click POST" do
     assert_enqueued_emails 1 do
-      post subscribers_path, params: { subscriber: { email: "welcome@example.com" } }, as: :turbo_stream
+      post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "welcome@example.com" } }, as: :turbo_stream
     end
     subscriber = Subscriber.find_by!(email: "welcome@example.com")
     get unsubscribe_path(subscriber.token)
@@ -141,5 +141,26 @@ class SitePagesTest < ActionDispatch::IntegrationTest
     post unsubscribe_path(subscriber.token)
     assert_response :success
     assert subscriber.reload.unsubscribed_at
+  end
+
+  test "signup without the page key (a script) is answered normally but saves and sends nothing" do
+    assert_no_difference -> { Subscriber.count } do
+      assert_no_enqueued_emails do
+        post subscribers_path, params: { subscriber: { email: "stranger@example.com" } }, as: :turbo_stream
+      end
+    end
+    assert_response :success
+    assert_no_difference -> { Subscriber.count } do
+      post subscribers_path, params: { subscriber: { email: "fast@example.com", key: Subscriber.form_key } }, as: :turbo_stream
+    end
+  end
+
+  test "welcome emails stop at the hourly cap" do
+    Subscriber::WELCOMES_PER_HOUR.times { |i| Subscriber.create!(email: "w#{i}@example.com", welcomed_at: Time.current) }
+    assert_difference -> { Subscriber.count }, 1 do
+      assert_no_enqueued_emails do
+        post subscribers_path, params: { subscriber: { email: "late@example.com", key: Subscriber.form_key(10.seconds.ago) } }, as: :turbo_stream
+      end
+    end
   end
 end

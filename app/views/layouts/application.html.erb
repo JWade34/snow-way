@@ -16,6 +16,7 @@
     <% end %>
     <meta name="description" content="<%= meta_description %>">
     <%= csrf_meta_tags %>
+    <meta name="signup-key" content="<%= Subscriber.form_key %>">
     <% if PushSubscription.web_enabled? %><meta name="vapid-public-key" content="<%= PushSubscription.vapid_public_key %>"><% end %>
     <% if native_push? %><meta name="native-push" content="<%= android_app? ? "android" : "ios" %>"><% end %>
     <%# Safari's Smart App Banner ("SnowWay: Open / Get") once the iPhone app is in the App Store. Not inside the app itself. %>

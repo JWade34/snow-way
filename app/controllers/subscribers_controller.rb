@@ -3,6 +3,17 @@ class SubscribersController < ApplicationController
   skip_forgery_protection only: [ :unsubscribe, :weekly ] # one-click unsubscribe POSTs from mail clients
 
   def create
+    # A bot (no page key, or submitted instantly): answer like a normal signup but save and send nothing.
+    unless Subscriber.human_form?(params.dig(:subscriber, :key))
+      Rails.logger.warn("[signup] blocked bot signup from #{request.remote_ip}")
+      @subscriber = Subscriber.new(email: params.dig(:subscriber, :email).to_s)
+      @saved = true
+      return respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_back fallback_location: root_path, notice: "You're on the powder alert list." }
+      end
+    end
+
     @subscriber = Subscriber.find_or_initialize_by(email: params.dig(:subscriber, :email).to_s.strip.downcase,
                                                    resort_id: params.dig(:subscriber, :resort_id).presence)
     @magnet = params.dig(:subscriber, :magnet).presence_in(LeadMagnetsController::MAGNETS.keys)
@@ -12,8 +23,13 @@ class SubscribersController < ApplicationController
     newly_created = @subscriber.new_record?
     @saved = @subscriber.save
     if @saved && (newly_created || @magnet)
-      @subscriber.update_columns(unsubscribed_at: nil, welcomed_at: Time.current)
-      SubscriberMailer.welcome(@subscriber, @magnet).deliver_later
+      @subscriber.update_columns(unsubscribed_at: nil)
+      if Subscriber.welcome_allowed?
+        @subscriber.update_columns(welcomed_at: Time.current)
+        SubscriberMailer.welcome(@subscriber, @magnet).deliver_later
+      else
+        Rails.logger.warn("[signup] welcome email skipped: hourly cap reached")
+      end
     end
     respond_to do |format|
       format.turbo_stream
