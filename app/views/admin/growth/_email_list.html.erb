@@ -1,0 +1,27 @@
+<% active = Subscriber.where(unsubscribed_at: nil) %>
+<% total = active.distinct.count(:email) %>
+<% weekly = active.where(weekly_report: true).distinct.count(:email) %>
+<% new_in_range = active.where(created_at: report.range.first.beginning_of_day..report.range.last.end_of_day).distinct.count(:email) %>
+<% today = active.where(created_at: Date.current.all_day).distinct.count(:email) %>
+<% tracked = active.where.not(channel: nil) %>
+<% channels = tracked.group(:channel).distinct.count(:email).sort_by { -_2 } %>
+<% platforms = tracked.group(:platform).distinct.count(:email).sort_by { -_2 } %>
+<h2 class="text-lg font-bold mb-1">Email list</h2>
+<p class="text-slate-400 text-xs mb-3">Real, subscribed people (each email counted once). The "Email signups" box above counts only new signups in the window, through yesterday.</p>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+  <% [ [ "On the list", total ], [ "Get the Thursday report", weekly ], [ "New in this window", new_in_range ], [ "New today", today ] ].each do |label, n| %>
+    <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
+      <span class="block text-xs text-slate-400"><%= label %></span>
+      <span class="block text-2xl font-bold mt-1"><%= number_with_delimiter(n) %></span>
+    </div>
+  <% end %>
+</div>
+<p class="text-slate-300 text-sm mb-8">
+  <% if channels.any? %>
+    <span class="text-slate-400">Came from:</span> <%= channels.map { |c, n| "#{c} #{n}" }.join(" · ") %><br>
+    <span class="text-slate-400">Signed up on:</span> <%= platforms.map { |c, n| "#{c} #{n}" }.join(" · ") %>
+  <% else %>
+    <span class="text-slate-400">Where signups came from is tracked from Dec 3 on; it shows here after the next signup.</span>
+  <% end %>
+  · <%= link_to "All subscribers", admin_subscribers_path, class: "text-cyan-300 hover:underline" %>
+</p>

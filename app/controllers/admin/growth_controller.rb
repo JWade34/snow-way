@@ -6,4 +6,10 @@ class Admin::GrowthController < Admin::BaseController
     @prev = @report.previous_totals
     @series = @report.weekly_series
   end
+
+  # Runs the App Store sync now instead of waiting for 5:30am (checks the key works).
+  def app_store_sync
+    AppStoreSyncJob.perform_later
+    redirect_to admin_growth_path(days: params[:days]), notice: "App Store sync started. Reload in a minute to see the result."
+  end
 end

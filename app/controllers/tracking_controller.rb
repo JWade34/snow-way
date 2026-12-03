@@ -12,4 +12,11 @@ class TrackingController < ApplicationController
     end
     head :no_content
   end
+
+  # Website taps on App Store links (the first step of the path into the app).
+  def app_store
+    page = params[:page].to_s
+    AppStoreClick.create!(page_path: page.truncate(255, omission: "")) if page.start_with?("/") && !request.user_agent.to_s.match?(BOT)
+    head :no_content
+  end
 end

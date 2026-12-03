@@ -138,6 +138,7 @@ Rails.application.routes.draw do
 
   get "what-i-ride" => "pages#gear", as: :gear
   post "t/a" => "tracking#affiliate", as: :track_affiliate
+  post "t/app" => "tracking#app_store", as: :track_app_store
 
   namespace :admin do
     root "dashboard#show"
@@ -145,6 +146,7 @@ Rails.application.routes.draw do
     post "login" => "sessions#create"
     delete "logout" => "sessions#destroy", as: :logout
     get "growth" => "growth#show", as: :growth
+    post "growth/app_store_sync" => "growth#app_store_sync", as: :app_store_sync
     get "ai" => "ai#show", as: :ai
     get "loop.json" => "loop#show", as: :loop, defaults: { format: :json }
     resources :changes, only: [ :index ] do

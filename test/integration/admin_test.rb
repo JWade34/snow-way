@@ -93,4 +93,20 @@ class AdminTest < ActionDispatch::IntegrationTest
     assert_not_includes response.body, "paid $200"
     assert_includes SitePages.all_paths, "/what-i-ride"
   end
+
+  test "growth shows the email list, the app path and a sync button; App Store taps are counted" do
+    post "/t/app", params: { page: "/app" }
+    post "/t/app", params: { page: "nope" }
+    assert_equal 1, AppStoreClick.count
+    ENV["ASC_KEY_ID"], ENV["ASC_ISSUER_ID"], ENV["ASC_PRIVATE_KEY"] = "k", "i", "p"
+    get "/admin/growth", headers: @auth
+    assert_response :success
+    assert_includes response.body, "Email list"
+    assert_includes response.body, "Path into the app"
+    assert_includes response.body, "Sync now"
+    assert_enqueued_with(job: AppStoreSyncJob) { post "/admin/growth/app_store_sync", headers: @auth }
+    assert_redirected_to "/admin/growth"
+  ensure
+    %w[ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY].each { |k| ENV.delete(k) }
+  end
 end

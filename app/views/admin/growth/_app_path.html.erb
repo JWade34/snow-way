@@ -1,0 +1,20 @@
+<% time = report.range.first.beginning_of_day..report.range.last.end_of_day %>
+<% taps = AppStoreClick.where(created_at: time).count %>
+<% app = AppStoreStat.sums(report.range) %>
+<% push_on = PushSubscription.where(platform: %w[ios android], created_at: time).distinct.count(:endpoint) %>
+<% steps = [ [ "Website taps on App Store links", taps ], [ "App Store product page views", app["page_views"].to_i ],
+             [ "First-time downloads", app["first_downloads"].to_i ], [ "Phones that turned on notifications", push_on ] ] %>
+<h2 class="text-lg font-bold mb-1">Path into the app</h2>
+<p class="text-slate-400 text-xs mb-3">Each step in this window. App Store page views include people who found the app in the App Store, not only website visitors. Website taps are counted from Dec 3 on.</p>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+  <% steps.each_with_index do |(label, n), i| %>
+    <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
+      <span class="block text-xs text-slate-400"><%= i + 1 %>. <%= label %></span>
+      <span class="block text-2xl font-bold mt-1"><%= number_with_delimiter(n) %></span>
+      <% prior = i.zero? ? nil : steps[i - 1][1] %>
+      <% if prior.to_i.positive? %><span class="block text-xs text-slate-400"><%= (n * 100.0 / prior).round %>% of step <%= i %></span><% end %>
+    </div>
+  <% end %>
+</div>
+<% pages = AppStoreClick.by_page(report.range).first(6) %>
+<p class="text-slate-300 text-sm mb-8"><% if pages.any? %><span class="text-slate-400">Pages sending App Store taps:</span> <%= pages.map { |pg, n| "#{pg} #{n}" }.join(" · ") %><% end %></p>

@@ -14,6 +14,15 @@ document.addEventListener("click", (event) => {
   }
 }, { capture: true })
 
+// Website taps on App Store links: the first step of the path into the app (admin Growth tab). Not counted inside the apps.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest && event.target.closest('a[href*="apps.apple.com"]')
+  if (!link || window.Capacitor?.isNativePlatform?.() || !navigator.sendBeacon) return
+  const data = new FormData()
+  data.append("page", window.location.pathname)
+  navigator.sendBeacon("/t/app", data)
+}, { capture: true })
+
 // Where this browser first came from, saved once on its first visit (outside referrer, UTM tags, landing page).
 // It stays on the device and is only sent with a signup form, so each subscriber shows where they came from.
 const FIRST_TOUCH = "snowway_first_touch"
