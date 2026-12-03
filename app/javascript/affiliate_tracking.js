@@ -14,6 +14,21 @@ document.addEventListener("click", (event) => {
   }
 }, { capture: true })
 
+// Where this browser first came from, saved once on its first visit (outside referrer, UTM tags, landing page).
+// It stays on the device and is only sent with a signup form, so each subscriber shows where they came from.
+const FIRST_TOUCH = "snowway_first_touch"
+const saveFirstTouch = () => {
+  try {
+    if (localStorage.getItem(FIRST_TOUCH)) return
+    const q = new URLSearchParams(window.location.search)
+    let ref = ""
+    try { const r = new URL(document.referrer); if (r.hostname !== window.location.hostname && !r.hostname.endsWith("snowway.app")) ref = r.hostname } catch (e) {}
+    localStorage.setItem(FIRST_TOUCH, JSON.stringify({ ref, utm_source: q.get("utm_source") || "", utm_medium: q.get("utm_medium") || "",
+      utm_campaign: q.get("utm_campaign") || "", landing: window.location.pathname }))
+  } catch (e) {}
+}
+saveFirstTouch()
+
 // Records email signups in PostHog (which page and which form), never the email address itself,
 // so we can see which pages and offers turn visitors into subscribers.
 document.addEventListener("submit", (event) => {
@@ -28,6 +43,17 @@ document.addEventListener("submit", (event) => {
     input.value = meta.content
     form.appendChild(input)
   }
+  try {
+    const touch = JSON.parse(localStorage.getItem(FIRST_TOUCH) || "{}")
+    for (const [ k, v ] of Object.entries(touch)) {
+      if (!v || form.querySelector(`[name="subscriber[first_touch][${k}]"]`)) continue
+      const input = document.createElement("input")
+      input.type = "hidden"
+      input.name = `subscriber[first_touch][${k}]`
+      input.value = String(v).slice(0, 255)
+      form.appendChild(input)
+    }
+  } catch (e) {}
   if (!(window.posthog && window.posthog.capture)) return
   const magnet = form.querySelector('[name="subscriber[magnet]"]')
   const resort = form.querySelector('[name="subscriber[resort_id]"]')

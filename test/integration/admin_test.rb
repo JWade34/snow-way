@@ -19,6 +19,8 @@ class AdminTest < ActionDispatch::IntegrationTest
 
     ENV["ADMIN_PASSWORD"] = PASSWORD
     get "/admin"
+    assert_redirected_to "/admin/login"
+    get "/admin.json"
     assert_response :unauthorized
     get "/admin", headers: { "HTTP_AUTHORIZATION" => ActionController::HttpAuthentication::Basic.encode_credentials("justin", "wrong") }
     assert_response :unauthorized
@@ -28,6 +30,28 @@ class AdminTest < ActionDispatch::IntegrationTest
       assert_response :success, path
       assert_equal "noindex, nofollow", response.headers["X-Robots-Tag"], path
     end
+  end
+
+  test "the sign-in form logs in, returns to the page asked for, and logs out" do
+    get "/admin/subscribers"
+    assert_redirected_to "/admin/login"
+    get "/admin/login"
+    assert_response :success
+    post "/admin/login", params: { password: "wrong-password-here" }
+    assert_response :unauthorized
+    post "/admin/login", params: { password: PASSWORD }
+    assert_redirected_to "/admin/subscribers"
+    get "/admin/subscribers"
+    assert_response :success
+    ENV["ADMIN_PASSWORD"] = "a-new-admin-password-456"
+    get "/admin/subscribers"
+    assert_redirected_to "/admin/login", "changing the password signs browsers out"
+    ENV["ADMIN_PASSWORD"] = PASSWORD
+    get "/admin/subscribers"
+    assert_response :success
+    delete "/admin/logout"
+    get "/admin/subscribers"
+    assert_redirected_to "/admin/login"
   end
 
   test "pasted notes mark resorts ridden and save draft takes and tips" do

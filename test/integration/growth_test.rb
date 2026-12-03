@@ -288,4 +288,20 @@ class GrowthTest < ActionDispatch::IntegrationTest
     assert_match "/sliding: 3 → 3 clicks, 900 → 400 impressions", body
     assert_match "/gone: 30 → 0 clicks", body
   end
+
+  test "a signup stores where that browser first came from" do
+    post "/subscribers", params: { subscriber: { email: "touch@snowfan.net", key: Subscriber.form_key(10.seconds.ago),
+      first_touch: { ref: "chatgpt.com", utm_source: "chatgpt.com", landing: "/resorts/vail" } } }
+    s = Subscriber.find_by(email: "touch@snowfan.net")
+    assert_equal "ChatGPT", s.channel
+    assert_equal "/resorts/vail", s.landing_path
+    post "/subscribers", params: { subscriber: { email: "goog@snowfan.net", key: Subscriber.form_key(10.seconds.ago), first_touch: { ref: "www.google.com", landing: "javascript:x" } } }
+    s = Subscriber.find_by(email: "goog@snowfan.net")
+    assert_equal "Google", s.channel
+    assert_nil s.landing_path
+    post "/subscribers", params: { subscriber: { email: "direct@snowfan.net", key: Subscriber.form_key(10.seconds.ago) } }
+    assert_equal "Direct", Subscriber.find_by(email: "direct@snowfan.net").channel
+    assert_equal "Reddit", SignupChannel.for(referrer_host: "old.reddit.com", utm_source: nil, utm_medium: nil)
+    assert_equal "Email", SignupChannel.for(referrer_host: nil, utm_source: "email", utm_medium: "weekly")
+  end
 end

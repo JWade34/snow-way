@@ -5,13 +5,18 @@
   <%= link_to "Download CSV", admin_subscribers_path(format: :csv), class: "bg-slate-700 font-bold rounded-lg px-4 py-2 text-sm" %>
 </div>
 <p class="text-slate-400 text-sm mb-6"><%= active.map(&:email).uniq.size %> active emails · <%= @subscribers.count { |s| s.unsubscribed_at } %> unsubscribed · <%= @subscribers.count { |s| s.created_at > 7.days.ago } %> signups this week</p>
+<% channels = active.select(&:channel).group_by(&:channel).transform_values { |r| r.map(&:email).uniq.size }.sort_by { -_2 } %>
+<% if channels.any? %>
+  <p class="text-slate-300 text-sm mb-6"><span class="text-slate-400">Came from (active, tracked since Dec 3):</span> <%= channels.map { |c, n| "#{c} #{n}" }.join(" · ") %></p>
+<% end %>
 <div class="overflow-x-auto border border-slate-800 rounded-xl">
   <table class="w-full text-sm">
-    <thead class="text-left text-slate-400 bg-slate-800/50"><tr><th class="px-3 py-2">Email</th><th class="px-3 py-2">Signed up for</th><th class="px-3 py-2">Date</th><th class="px-3 py-2">Status</th></tr></thead>
+    <thead class="text-left text-slate-400 bg-slate-800/50"><tr><th class="px-3 py-2">Email</th><th class="px-3 py-2">Came from</th><th class="px-3 py-2">Signed up for</th><th class="px-3 py-2">Date</th><th class="px-3 py-2">Status</th></tr></thead>
     <tbody class="divide-y divide-slate-800">
       <% @subscribers.each do |s| %>
         <tr>
           <td class="px-3 py-2"><%= s.email %></td>
+          <td class="px-3 py-2 text-slate-300"><%= s.channel || "Not tracked" %><% if s.landing_path || s.utm_campaign %><span class="block text-xs text-slate-500"><%= [ s.landing_path, s.utm_campaign ].compact.join(" · ") %></span><% end %></td>
           <td class="px-3 py-2 text-slate-300"><%= [ s.source&.humanize, s.resort&.name, (s.threshold_inches && "#{s.threshold_inches}\"+ alerts") ].compact_blank.join(" · ") %></td>
           <td class="px-3 py-2 text-slate-400 whitespace-nowrap"><%= s.created_at.to_date.strftime("%b %-d, %Y") %></td>
           <td class="px-3 py-2"><%= s.unsubscribed_at ? "Unsubscribed" : s.welcomed_at ? "Active" : "Signed up" %></td>

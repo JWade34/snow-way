@@ -141,6 +141,9 @@ Rails.application.routes.draw do
 
   namespace :admin do
     root "dashboard#show"
+    get "login" => "sessions#new", as: :login
+    post "login" => "sessions#create"
+    delete "logout" => "sessions#destroy", as: :logout
     get "growth" => "growth#show", as: :growth
     get "ai" => "ai#show", as: :ai
     get "loop.json" => "loop#show", as: :loop, defaults: { format: :json }

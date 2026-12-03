@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_03_010000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_03_220100) do
   create_table "affiliate_clicks", force: :cascade do |t|
     t.string "page_path", null: false
     t.string "merchant", null: false
@@ -273,6 +273,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_03_010000) do
     t.boolean "weekly_report", default: false, null: false
     t.datetime "weekly_sent_at"
     t.datetime "follow_up_sent_at"
+    t.string "channel"
+    t.string "referrer_host"
+    t.string "utm_source"
+    t.string "utm_medium"
+    t.string "utm_campaign"
+    t.string "landing_path"
     t.index ["email", "resort_id"], name: "index_subscribers_on_email_and_resort_id", unique: true
     t.index ["resort_id"], name: "index_subscribers_on_resort_id"
     t.index ["token"], name: "index_subscribers_on_token", unique: true
