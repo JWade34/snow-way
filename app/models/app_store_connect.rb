@@ -97,6 +97,7 @@ class AppStoreConnect
   def token
     key = self.class.private_key(ENV["ASC_PRIVATE_KEY"])
     now = Time.current.to_i
-    JWT.encode({ iss: ENV["ASC_ISSUER_ID"], iat: now, exp: now + 15.minutes, aud: "appstoreconnect-v1" }, key, "ES256", { kid: ENV["ASC_KEY_ID"], typ: "JWT" })
+    JWT.encode({ iss: ENV["ASC_ISSUER_ID"].to_s.strip, iat: now - 30, exp: now + 15.minutes, aud: "appstoreconnect-v1" }, key, "ES256",
+               { kid: ENV["ASC_KEY_ID"].to_s.strip, typ: "JWT" })
   end
 end
