@@ -1,0 +1,18 @@
+SnowWay signups, last 24 hours
+
+New signups: <%= @digest.new_signups %>
+<% @digest.pages.each do |page, n| -%>
+  <%= n %>  <%= page %>
+<% end -%>
+Bots blocked: <%= @digest.bots_blocked %>
+
+On the lists now: <%= @digest.active_total %> people (<%= @digest.weekly_list %> get the Thursday report)
+<% if @digest.warnings.any? -%>
+
+Needs a look:
+<% @digest.warnings.each do |w| -%>
+- <%= w %>
+<% end -%>
+<% end -%>
+
+Everyone: https://snowway.app/admin/subscribers

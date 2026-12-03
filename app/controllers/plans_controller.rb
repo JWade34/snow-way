@@ -2,7 +2,6 @@
 class PlansController < ApplicationController
   include CrewCookies
 
-  rate_limit to: 20, within: 1.hour, only: [ :create ], with: -> { head :too_many_requests }
 
   def show
     @date_options = TripPlanner.date_options

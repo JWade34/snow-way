@@ -1,6 +1,5 @@
 # Saves or removes a browser's powder alert notifications. Called from push_controller.js.
 class PushSubscriptionsController < ApplicationController
-  rate_limit to: 20, within: 1.hour, with: -> { head :too_many_requests }
   # The iPhone app posts these from native code (no page, so no CSRF token). They only attach tokens to a known device.
   skip_forgery_protection only: [ :live_start, :live_activity ]
 

@@ -3,7 +3,6 @@
 class TripsController < ApplicationController
   include CrewCookies
 
-  rate_limit to: 30, within: 1.hour, only: [ :rsvp ], with: -> { head :too_many_requests }
   before_action :find_trip
 
   def show

@@ -1,0 +1,11 @@
+<% if @kind == "bots" -%>
+<%= @number %> signups were blocked as bots in the last hour on snowway.app.
+
+Nothing was saved and no emails went out. The form guard and rate limits are doing their job. This is only so you know an attack is happening.
+
+If it keeps going, the IP addresses are in the Railway logs (search "[signup] blocked"). Add any to the BLOCKED_IPS variable on Railway to shut them out completely.
+<% else -%>
+The signup form hit its cap of <%= @number %> welcome emails this hour.
+
+New signups are still being saved, but they won't get a welcome email until the hour is up. If this wasn't a busy hour for real visitors, it's probably bots that got past the form guard. Check snowway.app/admin/subscribers for addresses that don't look like skiers.
+<% end -%>

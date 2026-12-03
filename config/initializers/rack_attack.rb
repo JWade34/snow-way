@@ -55,9 +55,18 @@ class Rack::Attack
 
   # Everything else that writes: generous for real people, stops a script hammering crews and trips.
   throttle("writes/ip",       limit: 120, period: 10.minutes) { |r| r.client_ip if r.app_write? }
+  # Background app calls and click tracking: very loose (a carrier IP can hold many phones), just a ceiling.
+  throttle("background/ip",   limit: 600, period: 10.minutes) { |r| r.client_ip if r.write? && !r.app_write? && !r.email_form_post? && !r.admin_request? }
 
-  # Admin is behind a password; this slows anyone guessing it.
+  # Admin is behind a password: 60 requests a minute, and 10 wrong passwords in 10 minutes bans the IP for an hour
+  # (failures are counted by Admin::BaseController via record_failed_admin_login).
   throttle("admin/ip",        limit: 60, period: 1.minute)   { |r| r.client_ip if r.admin_request? }
+  blocklist("admin password ban") { |req| req.admin_request? && Fail2Ban.banned?("admin:#{req.client_ip}") }
+
+  def self.record_failed_admin_login(request)
+    ip = Request.new(request.env).client_ip
+    Fail2Ban.filter("admin:#{ip}", maxretry: 10, findtime: 10.minutes, bantime: 1.hour) { true }
+  end
 
   self.blocklisted_responder = ->(_request) { [ 403, { "content-type" => "text/plain" }, [ "Forbidden\n" ] ] }
   self.throttled_responder = lambda do |request|

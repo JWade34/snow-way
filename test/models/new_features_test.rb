@@ -34,8 +34,8 @@ class NewFeaturesTest < ActiveSupport::TestCase
   test "New England subscribers get the New England email, not the national one" do
     ne = Subscriber.create!(email: "ne@example.com", page_path: "/new-england", weekly_report: true)
     other = Subscriber.create!(email: "west@example.com", page_path: "/resorts/alta", weekly_report: true)
-    assert_enqueued_emails 1 do
-      WeeklyReportJob.new.send(:send_new_england)
+    assert_emails 1 do
+      perform_enqueued_jobs { WeeklyReportJob.new.send(:send_new_england) }
     end
     assert ne.reload.weekly_sent_at
     assert_nil other.reload.weekly_sent_at

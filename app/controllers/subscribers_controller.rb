@@ -1,12 +1,14 @@
 class SubscribersController < ApplicationController
-  rate_limit to: 10, within: 1.hour, only: :create, with: -> { head :too_many_requests }
   skip_forgery_protection only: [ :unsubscribe, :weekly ] # one-click unsubscribe POSTs from mail clients
 
   def create
     # A bot (no page key, submitted instantly, or filled the hidden honeypot): answer like a normal signup but save
     # and send nothing. Throttles per visitor and per address live in config/initializers/rack_attack.rb.
-    if !Subscriber.human_form?(params.dig(:subscriber, :key)) || params.dig(:subscriber, :website_url).present?
-      Rails.logger.warn("[signup] blocked bot signup from #{request.headers['X-Forwarded-For'].to_s.split(',').first || request.remote_ip}")
+    reason = params.dig(:subscriber, :website_url).present? ? "honeypot" : Subscriber.form_problem(params.dig(:subscriber, :key))
+    if reason
+      Rails.logger.warn("[signup] blocked bot signup (#{reason}) from #{request.headers['X-Forwarded-For'].to_s.split(',').first || request.remote_ip}")
+      SignupWatch.blocked!
+      PosthogCaptureJob.perform_later("signup_blocked", "signup-bot", { "reason" => reason, "$process_person_profile" => false })
       @subscriber = Subscriber.new(email: params.dig(:subscriber, :email).to_s)
       @saved = true
       return respond_to do |format|
@@ -23,7 +25,8 @@ class SubscribersController < ApplicationController
                                   page_path: referer_path, weekly_report: true) # the form's consent text names the weekly report
     newly_created = @subscriber.new_record?
     # Reserved, probe and throwaway domains could be a typo, so say so instead of faking success.
-    @saved = EmailPolicy.acceptable?(@subscriber.email) && @subscriber.save
+    junk = !EmailPolicy.acceptable?(@subscriber.email)
+    @saved = !junk && @subscriber.save
     if @saved && (newly_created || @magnet)
       @subscriber.update_columns(unsubscribed_at: nil)
       if Subscriber.welcome_allowed?
@@ -31,8 +34,10 @@ class SubscribersController < ApplicationController
         SubscriberMailer.welcome(@subscriber, @magnet).deliver_later
       else
         Rails.logger.warn("[signup] welcome email skipped: hourly cap reached")
+        SignupWatch.welcome_capped!
       end
     end
+    track_signup(newly_created, junk)
     respond_to do |format|
       format.turbo_stream
       format.html { redirect_back fallback_location: root_path, notice: @saved ? "You're on the powder alert list." : "Please enter a valid email." }
@@ -56,6 +61,15 @@ class SubscribersController < ApplicationController
   end
 
   private
+
+  # Server-side signup event: counts everyone (ad blockers too) and joins the visitor's browser events. No email address.
+  def track_signup(newly_created, junk)
+    event = @saved ? "signup_saved" : (junk ? "signup_blocked" : "signup_invalid")
+    props = { "form" => @magnet || (@subscriber.resort_id ? "resort_alert" : "storm_alert"), "page" => referer_path,
+              "resort" => @subscriber.resort&.slug, "new" => newly_created }.compact
+    props["reason"] = "junk_email" if junk
+    PosthogCaptureJob.perform_later(event, PosthogCaptureJob.distinct_id_from(cookies) || "subscriber-#{@subscriber.id || SecureRandom.hex(4)}", props)
+  end
 
   def referer_path
     uri = URI.parse(request.referer.to_s)

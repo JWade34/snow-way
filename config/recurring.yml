@@ -59,6 +59,16 @@ production:
     class: WeeklyReportJob
     queue: default
     schedule: every thursday at 7:30am America/Denver
+  weekly_snow_report_catch_up:
+    # Resends anyone the 7:30 run couldn't reach (Resend refused); no second round of phone notifications.
+    class: WeeklyReportJob
+    queue: default
+    args: [ true ]
+    schedule: every thursday at 1pm America/Denver
+  signup_digest:
+    class: SignupDigestJob
+    queue: default
+    schedule: every day at 7am America/Denver
   thursday_reddit_post_email:
     command: "GrowthMailer.thursday_post.deliver_now"
     queue: default

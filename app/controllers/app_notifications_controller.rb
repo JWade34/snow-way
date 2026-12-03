@@ -2,7 +2,6 @@
 #   POST /app_notifications        { endpoint }            -> { unseen: 2, items: [...] }  (last 14 days)
 #   POST /app_notifications/seen   { endpoint, ids: [] }   -> marks those seen (no ids: all of them)
 class AppNotificationsController < ApplicationController
-  rate_limit to: 120, within: 1.hour, with: -> { head :too_many_requests }
 
   def index
     items = scope.recent.limit(20).to_a

@@ -17,8 +17,7 @@ class PowderAlertJob < ApplicationJob
       alerts = alerts_for(subscriber, totals, resorts, ranked)
       next if alerts.blank?
 
-      SubscriberMailer.powder_alert(subscriber, alerts).deliver_later
-      subscriber.update_column(:last_alerted_at, Time.current)
+      SubscriberEmailJob.perform_later("powder_alert", [ subscriber.id ], subscriber, alerts) # marks last_alerted_at once sent
     end
 
     return unless PushSubscription.enabled? # deliver skips a platform whose keys aren't set

@@ -20,11 +20,15 @@ class Subscriber < ApplicationRecord
     Rails.application.message_verifier(:signup_form).generate(at.to_i, expires_in: 2.days)
   end
 
-  def self.human_form?(key)
+  def self.human_form?(key) = form_problem(key).nil?
+
+  # Why a signup looks like a bot: "no_key" (missing, forged or expired) or "too_fast". nil when it looks human.
+  def self.form_problem(key)
     at = Rails.application.message_verifier(:signup_form).verified(key.to_s)
-    at.is_a?(Integer) && Time.current.to_i - at >= MIN_FORM_SECONDS
+    return "no_key" unless at.is_a?(Integer)
+    "too_fast" if Time.current.to_i - at < MIN_FORM_SECONDS
   rescue ActiveSupport::MessageVerifier::InvalidSignature
-    false
+    "no_key"
   end
 
   def self.welcome_allowed?

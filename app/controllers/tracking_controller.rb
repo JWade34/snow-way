@@ -1,7 +1,6 @@
 # Receives navigator.sendBeacon pings for affiliate clicks. No cookies, no personal data: page, merchant, link label.
 class TrackingController < ApplicationController
   skip_forgery_protection
-  rate_limit to: 120, within: 1.minute, with: -> { head :too_many_requests }
 
   BOT = /bot|crawl|spider|slurp|headless|preview/i
 

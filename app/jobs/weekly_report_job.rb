@@ -1,5 +1,7 @@
 # Thursday "where it's snowing this week" email. Goes only to subscribers who agreed to it
-# (weekly_report), once per email address per week, skipping weeks with no meaningful snow.
+# (weekly_report), once per email address per week, skipping weeks with no meaningful snow. Each email is marked sent
+# only once Resend accepts it (SubscriberEmailJob); a catch-up run at 1pm (catch_up = true) resends anyone missed,
+# without a second round of phone notifications.
 class WeeklyReportJob < ApplicationJob
   queue_as :default
 
@@ -7,14 +9,14 @@ class WeeklyReportJob < ApplicationJob
 
   NEW_ENGLAND_PATH = "/new-england"
 
-  def perform
+  def perform(catch_up = false)
     send_new_england
     totals = Resort.projected_totals.slice(*Resort.north_america.ids)
     resorts = Resort.where(id: totals.keys).index_by(&:id)
     ranked = totals.sort_by { |_, v| -v }.filter_map { |id, v| [ resorts[id], v ] if resorts[id] }.first(8)
     return if ranked.empty? || (ranked.first.last < MIN_TOP_INCHES && !AppLaunch.launch_week?)
 
-    send_push(ranked) if ranked.first.last >= MIN_TOP_INCHES
+    send_push(ranked) if ranked.first.last >= MIN_TOP_INCHES && !catch_up
 
     Subscriber.where(weekly_report: true, unsubscribed_at: nil)
       .where("weekly_sent_at IS NULL OR weekly_sent_at < ?", 6.days.ago)
@@ -22,8 +24,7 @@ class WeeklyReportJob < ApplicationJob
       .order(:created_at).group_by(&:email).each_value do |rows|
         subscriber = rows.first
         mine = rows.filter_map { |r| r.resort && [ r.resort, totals[r.resort_id].to_f ] }.uniq
-        SubscriberMailer.weekly_report(subscriber, ranked, mine).deliver_later
-        Subscriber.where(id: rows.map(&:id)).update_all(weekly_sent_at: Time.current)
+        SubscriberEmailJob.perform_later("weekly_report", rows.map(&:id), subscriber, ranked, mine)
       end
   end
 
@@ -45,8 +46,7 @@ class WeeklyReportJob < ApplicationJob
   # national report, even in a dry week: the Globe column runs every week and so does this.
   def send_new_england
     due.where(email: new_england_emails).order(:created_at).group_by(&:email).each_value do |rows|
-      SubscriberMailer.new_england_report(rows.first).deliver_later
-      Subscriber.where(id: rows.map(&:id)).update_all(weekly_sent_at: Time.current)
+      SubscriberEmailJob.perform_later("new_england_report", rows.map(&:id), rows.first)
     end
   end
 

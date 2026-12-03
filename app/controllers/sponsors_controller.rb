@@ -1,6 +1,5 @@
 # "Sponsor SnowWay": what's available and a short inquiry form that emails Justin (reply goes to the sender).
 class SponsorsController < ApplicationController
-  rate_limit to: 5, within: 1.hour, only: :create, with: -> { head :too_many_requests }
 
   def show
   end

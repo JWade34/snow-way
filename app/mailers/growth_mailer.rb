@@ -37,4 +37,18 @@ class GrowthMailer < ApplicationMailer
     mail to: ENV.fetch("REPORT_EMAIL", "justin@superdupr.com"),
          subject: lead && lead["inches"].to_f > 0 ? "Reddit post ready: #{lead["name"]} leads with #{lead["inches"].round}\"" : "Reddit post: quiet snow week"
   end
+
+  # The moment bots pile up or the welcome cap trips (SignupWatch), so Justin hears it from SnowWay first.
+  def signup_alert(kind, number)
+    @kind, @number = kind, number
+    mail to: ENV.fetch("REPORT_EMAIL", "justin@superdupr.com"),
+         subject: kind == "bots" ? "SnowWay: #{number}+ bot signups blocked this hour" : "SnowWay: welcome email cap hit (#{number} this hour)"
+  end
+
+  # Morning signup summary (SignupDigestJob). Only sent when there's something in it.
+  def signup_digest(digest = SignupDigest.new)
+    @digest = digest
+    mail to: ENV.fetch("REPORT_EMAIL", "justin@superdupr.com"),
+         subject: "SnowWay signups: #{digest.new_signups} new#{", #{digest.bots_blocked} bots blocked" if digest.bots_blocked.positive?}#{" (needs a look)" if digest.warnings.any?}"
+  end
 end

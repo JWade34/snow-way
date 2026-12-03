@@ -2,7 +2,6 @@
 # No accounts. Each member is remembered by a signed cookie on their own device.
 class CrewsController < ApplicationController
   include CrewCookies
-  rate_limit to: 20, within: 1.hour, only: [ :create, :join, :rsvp ], with: -> { head :too_many_requests }
   before_action :find_crew, only: [ :show, :join, :leave, :rename, :rsvp, :home, :claim ]
   before_action :resort_names, only: [ :new, :show ]
 
