@@ -19,36 +19,36 @@ Research date: 2026-11-07. Every contact below was read off the business's or ou
 
 | Date sent | Name / outlet | Section (widget, press, podcast, directory) | Contact used | Draft used | Follow-up sent | Reply? | Result (embedded, linked, story, booked, no) | Notes |
 |---|---|---|---|---|---|---|---|---|
-| Drafted 2026-12-03 (jm inbox) | Tahoe Daily Tribune, Victoria Mastrocola | press | Vmastrocola@swiftcom.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Not sent yet. Tahoe storm stories. Email seen on outlet staff/contact page 12/3 |
-| Drafted 2026-12-03 (jm inbox) | Sierra Sun, Petra Molina | press | pmolina@sierrasun.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Not sent yet. Truckee angle. Email seen on outlet staff/contact page 12/3 |
-| Drafted 2026-12-03 (jm inbox) | Moonshine Ink, Alex Hoeft | press | alex@moonshineink.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Not sent yet. El Niño piece. Email seen on outlet staff/contact page 12/3 |
-| Drafted 2026-12-03 (jm inbox) | Tahoe Guide, Katherine Hill | press | publisher@yourtahoeguide.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Not sent yet. by-month chart for the guide. Email seen on outlet staff/contact page 12/3 |
-| Drafted 2026-12-03 (jm inbox) | KOLO 8 Reno, Jeff Thompson | TV weather | jeff.thompson@gray.tv | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Not sent yet. water-not-depth note. Email seen on outlet staff/contact page 12/3 |
-| Drafted 2026-12-03 (jm inbox) | KTVN 2 News, Chris Larson | TV weather | clarson@ktvn.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Not sent yet. water-not-depth note. Email seen on outlet staff/contact page 12/3 |
-| Drafted 2026-12-03 (jm inbox) | Summit Daily/Vail Daily/Aspen Times, Ryan Spencer | press | rspencer@summitdaily.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Not sent yet. Summit County split: A-Basin Mar, Loveland Apr, Copper Dec. Email seen on outlet staff/contact page 12/3 |
-| Drafted 2026-12-03 (jm inbox) | Vail Daily, Ali Longwell | press | alongwell@vaildaily.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Not sent yet. Vail peaks January. Email seen on outlet staff/contact page 12/3 |
-| Drafted 2026-12-03 (jm inbox) | Colorado Sun, Jason Blevins | press | jason@coloradosun.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Not sent yet. statewide. Email seen on outlet staff/contact page 12/3 |
-| Drafted 2026-12-03 (jm inbox) | Denver Post, Lauren Penington | press | lpenington@denverpost.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Not sent yet. mountain side of storm stories. Email seen on outlet staff/contact page 12/3 |
-| Drafted 2026-12-03 (jm inbox) | Denver7, Stacey Donaldson | TV weather | Stacey.Donaldson@denver7.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Not sent yet. water-not-depth note. Email seen on outlet staff/contact page 12/3 |
-| Drafted 2026-12-03 (jm inbox) | 9NEWS, Chris Bianchi | TV weather | chris.bianchi@9news.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Not sent yet. water-not-depth note. Email seen on outlet staff/contact page 12/3 |
+| 2026-12-03 | Tahoe Daily Tribune, Victoria Mastrocola | press | Vmastrocola@swiftcom.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Sent by Justin. Tahoe storm stories. Email seen on outlet staff/contact page 12/3 |
+| 2026-12-03 | Sierra Sun, Petra Molina | press | pmolina@sierrasun.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Sent by Justin. Truckee angle. Email seen on outlet staff/contact page 12/3 |
+| 2026-12-03 | Moonshine Ink, Alex Hoeft | press | alex@moonshineink.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Sent by Justin. El Niño piece. Email seen on outlet staff/contact page 12/3 |
+| 2026-12-03 | Tahoe Guide, Katherine Hill | press | publisher@yourtahoeguide.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Sent by Justin. by-month chart for the guide. Email seen on outlet staff/contact page 12/3 |
+| 2026-12-03 | KOLO 8 Reno, Jeff Thompson | TV weather | jeff.thompson@gray.tv | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Sent by Justin. water-not-depth note. Email seen on outlet staff/contact page 12/3 |
+| 2026-12-03 | KTVN 2 News, Chris Larson | TV weather | clarson@ktvn.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Sent by Justin. water-not-depth note. Email seen on outlet staff/contact page 12/3 |
+| 2026-12-03 | Summit Daily/Vail Daily/Aspen Times, Ryan Spencer | press | rspencer@summitdaily.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Sent by Justin. Summit County split: A-Basin Mar, Loveland Apr, Copper Dec. Email seen on outlet staff/contact page 12/3 |
+| 2026-12-03 | Vail Daily, Ali Longwell | press | alongwell@vaildaily.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Sent by Justin. Vail peaks January. Email seen on outlet staff/contact page 12/3 |
+| 2026-12-03 | Colorado Sun, Jason Blevins | press | jason@coloradosun.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Sent by Justin. statewide. Email seen on outlet staff/contact page 12/3 |
+| 2026-12-03 | Denver Post, Lauren Penington | press | lpenington@denverpost.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Sent by Justin. mountain side of storm stories. Email seen on outlet staff/contact page 12/3 |
+| 2026-12-03 | Denver7, Stacey Donaldson | TV weather | Stacey.Donaldson@denver7.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Sent by Justin. water-not-depth note. Email seen on outlet staff/contact page 12/3 |
+| 2026-12-03 | 9NEWS, Chris Bianchi | TV weather | chris.bianchi@9news.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Sent by Justin. water-not-depth note. Email seen on outlet staff/contact page 12/3 |
 | Drafted 2026-11-08 (jm inbox) | Broski (6a #1) | directory / roundup | hello@broski.app | 6d (a) | | | | Not sent yet. Justin reviews and sends |
 | Drafted 2026-11-08 (jm inbox) | Cardmunch, Paul Warren (6a #4) | directory / roundup | info@cardmunch.com | 6d (a) | | | | Not sent yet |
 | Drafted 2026-11-08 (jm inbox) | FlowTrip (6a #5) | directory / roundup | support@flowtrip.app (from /contact) | 6d (a) | | | | Not sent yet. Send before their December review |
-| Drafted 2026-11-08 (jm inbox) | SnowBrains, Greg Wedow (6a #9 to #11) | press | contact@snowbrains.com | Feature pitch, Snowiest-style | | | | Not sent yet. One combined note |
+| 2026-11-24 | SnowBrains, Greg Wedow (6a #9 to #11) | press | contact@snowbrains.com | Feature pitch, Snowiest-style | | | | Sent (confirmed in jm Sent 12/3). One combined note |
 | Drafted 2026-11-08 (jm inbox) | PeakRankings, Sam Weintraub (6a #13, 6c #1) | directory / roundup | admin@peakrankings.com | 6d (a), companion angle | | | | Not sent yet |
 | Drafted 2026-11-08 (jm inbox) | SRG Skiing (6c #2) | directory / roundup | outreach@srgskiing.com | 6d (a), no-app angle | | | | Not sent yet |
 | Drafted 2026-11-08 (jm inbox) | Ski Basics (6a #6) | directory / roundup | info@skibasics.co.uk | 6d (a) | | | | Not sent yet. Replaced App Savvy Traveller (contact form only) |
 | Drafted 2026-11-08 (jm inbox) | Olympic Valley Ski & Bike (1 #33) | widget | olympicvalleyskibike@gmail.com | 5 (a) | | | | Not sent yet. Palisades widget |
 | Drafted 2026-11-08 (jm inbox) | Fast Ski Sports (1 #17) | widget | info@fastskisports.com | 5 (a) | | | | Not sent yet. Mammoth widget |
-| Drafted 2026-11-08 (jm inbox) | Powder House (1 #45) | widget | info@powderhousebend.com | 5 (a) | | | | Not sent yet. Mt. Bachelor widget. Replaced Start Haus (form only) |
-| Drafted 2026-11-10 (jm inbox) | Steamboat Pilot & Today (2 #3) | press | news@steamboatpilot.com | Powder study round 2 (measured SNOTEL) | | | | Not sent yet. Angle: Steamboat leads Colorado, 63 measured snow days |
-| Drafted 2026-11-10 (jm inbox) | Crested Butte News (2 #11) | press | editorial@crestedbuttenews.com | Powder study round 2 (measured SNOTEL) | | | | Not sent yet. Angle: CB peaks in December (33%), unlike Steamboat and Vail |
-| Drafted 2026-11-10 (jm inbox) | Jackson Hole News&Guide (2 #7) | press | editor@jhnewsandguide.com | Powder study round 2 (measured SNOTEL) | | | | Not sent yet. Angle: Grand Targhee 87 days, 1st in Wyoming; JHMR left out (no close station) |
-| Drafted 2026-11-10 (jm inbox) | The Bulletin, Mark Morical (2 #14) | press | mmorical@bendbulletin.com | Powder study round 2 (measured SNOTEL) | | | | Not sent yet. Angle: Mt. Hood Meadows best December odds (57%); asks about a Bachelor station |
-| Drafted 2026-11-10 (jm inbox) | Unofficial Networks, Mike (2 #27) | press | Mike@unofficialnetworks.com | Powder study round 2 (measured SNOTEL) | | | | Not sent yet. Angle: National: White Pass 101 days, February snowiest, PNW vs Southwest |
-| Drafted 2026-11-10 (jm inbox) | The Whiteout Ski Podcast (3 #2) | podcast | hello@inthesnow.com | Powder study round 2 (measured SNOTEL) | | | | Not sent yet. Angle: Trip-planning data for skiers heading west; guest offer |
-| Drafted 2026-11-10 (jm inbox) | Visit Big Sky (1 #26) | directory / resource | info@visitbigskymt.com | Powder study round 2 (measured SNOTEL) | | | | Not sent yet. Angle: Big Sky 70 days; April snow 43% of days; link best-time page |
-| Drafted 2026-11-10 (jm inbox) | GetSkiTickets (6a #23) | directory / resource | info@getskitickets.com | Powder study round 2 (measured SNOTEL) | | | | Not sent yet. Angle: Colorado ranking: Steamboat, Loveland, Vail |
+| 2026-11-24 | Powder House (1 #45) | widget | info@powderhousebend.com | 5 (a) | | | | Sent (confirmed in jm Sent 12/3). Mt. Bachelor widget. Replaced Start Haus (form only) |
+| 2026-11-10 | Steamboat Pilot & Today (2 #3) | press | news@steamboatpilot.com | Powder study round 2 (measured SNOTEL) | | | | Sent (confirmed in jm Sent 12/3). Angle: Steamboat leads Colorado, 63 measured snow days |
+| 2026-11-10 | Crested Butte News (2 #11) | press | editorial@crestedbuttenews.com | Powder study round 2 (measured SNOTEL) | | | | Sent (confirmed in jm Sent 12/3). Angle: CB peaks in December (33%), unlike Steamboat and Vail |
+| 2026-11-10 | Jackson Hole News&Guide (2 #7) | press | editor@jhnewsandguide.com | Powder study round 2 (measured SNOTEL) | | | | Sent (confirmed in jm Sent 12/3). Angle: Grand Targhee 87 days, 1st in Wyoming; JHMR left out (no close station) |
+| 2026-11-10 | The Bulletin, Mark Morical (2 #14) | press | mmorical@bendbulletin.com | Powder study round 2 (measured SNOTEL) | | | | Sent (confirmed in jm Sent 12/3). Angle: Mt. Hood Meadows best December odds (57%); asks about a Bachelor station |
+| 2026-11-10 | Unofficial Networks, Mike (2 #27) | press | Mike@unofficialnetworks.com | Powder study round 2 (measured SNOTEL) | | | | Sent (confirmed in jm Sent 12/3). Angle: National: White Pass 101 days, February snowiest, PNW vs Southwest |
+| 2026-11-10 | The Whiteout Ski Podcast (3 #2) | podcast | hello@inthesnow.com | Powder study round 2 (measured SNOTEL) | | | | Sent (confirmed in jm Sent 12/3). Angle: Trip-planning data for skiers heading west; guest offer |
+| 2026-11-10 | Visit Big Sky (1 #26) | directory / resource | info@visitbigskymt.com | Powder study round 2 (measured SNOTEL) | | | | Sent (confirmed in jm Sent 12/3). Angle: Big Sky 70 days; April snow 43% of days; link best-time page |
+| 2026-11-10 | GetSkiTickets (6a #23) | directory / resource | info@getskitickets.com | Powder study round 2 (measured SNOTEL) | | | | Sent (confirmed in jm Sent 12/3). Angle: Colorado ranking: Steamboat, Loveland, Vail |
 | Skipped 2026-11-08 | App Savvy Traveller (6a #3) | directory / roundup | https://appsavvytraveller.com/contact-us/ | | | | | Contact form only, site blocks our reader. Use the form by hand |
 | Skipped 2026-11-08 | Start Haus (1 #34) | widget | https://www.starthaus.com/pages/contact | | | | | No email printed, form only |
 | Skipped 2026-11-08 | Alpenhof Lodge Teton Village (1 #22) | widget | https://alpenhoflodge.com/#contact-section | | | | | No email printed, form and phone only |
@@ -578,3 +578,8 @@ Lindsey Matherly (lindsey.matherly@gray.tv), Danielle Grant (danielle.grant@denv
 (cory.reppenhagen@9news.com), Andrea Teres-Martinez (ateres-martinez@summitdaily.com). No verified contact: Reno
 Gazette-Journal, KRNV (general inbox only), CBS Colorado (KCNCNews@cbs.com only), FOX31. Expect comparisons with OpenSnow:
 both regions' papers run OpenSnow forecaster content. Next: white Christmas study (~Dec 10) to the same list plus round 1-2.
+
+Sent check 2026-12-03 (jm Sent folder): round 2 went out 11/10; the widget batch (Tahoe Dave's, Ski Haus, Ute Mountaineer,
+Onion River, Powder7, Alpenglow, Powder House, Pine Needle, Rodgers, Hoback) and SnowBrains went out 11/24. Ryan Spencer
+(Summit Daily) already had a thread from 11/9 (he replied 11/10 "pretty interesting", Justin followed up 11/12), so
+round 3 reached him as a second cold email. Before any new round, search jm Sent for each address first.
