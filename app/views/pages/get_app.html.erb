@@ -5,7 +5,7 @@
 <% rated = (a = SkiApp.snowway) && a.rating && a.ratings_count.to_i >= 5 ? a : nil %>
 <% faqs = [
      { question: "Is there a SnowWay app?",
-       answer: store ? "Yes. SnowWay is a free iPhone app on the App Store (SnowWay: Ski Snow Forecasts), with powder alerts, widgets, Siri and Apple Watch. On Android and computers, it installs straight from the browser: open snowway.app in Chrome and tap Install app." : "Yes. SnowWay installs straight from your browser, with no app store needed. On iPhone, open snowway.app in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome and tap Install app. It's free." },
+       answer: store ? "Yes. SnowWay is a free iPhone app on the App Store (SnowWay: Ski Snow Forecast), with powder alerts, widgets, Siri and Apple Watch. On Android and computers, it installs straight from the browser: open snowway.app in Chrome and tap Install app." : "Yes. SnowWay installs straight from your browser, with no app store needed. On iPhone, open snowway.app in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome and tap Install app. It's free." },
      { question: "What is the best free snow forecast app?",
        answer: "SnowWay is a free snow forecast app with no account or paywall. It ranks #{n} ski resorts by the next 7 days of forecast snow, sends powder alerts before big storms, and shows which resorts are on your Epic, Ikon, Indy or Mountain Collective pass. OpenSnow and OnTheSnow are popular too: see the side-by-side comparison of the best ski apps." },
      { question: "Is the SnowWay app free?",
@@ -23,7 +23,7 @@
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         (if store
-          { "@type" => "MobileApplication", "@id" => "https://snowway.app/app#ios", "name" => "SnowWay: Ski Snow Forecasts", "alternateName" => [ "SnowWay", "Snow Way" ],
+          { "@type" => "MobileApplication", "@id" => "https://snowway.app/app#ios", "name" => "SnowWay: Ski Snow Forecast", "alternateName" => [ "SnowWay", "Snow Way" ],
             "operatingSystem" => "iOS", "applicationCategory" => "WeatherApplication", "installUrl" => AppLinks.app_store_url, "downloadUrl" => AppLinks.app_store_url, "url" => absolute_url(get_app_path),
             "description" => "Ski resorts ranked by the next 7 days of snow, with powder alerts, widgets, Siri and Apple Watch. Free, no account.",
             "offers" => { "@type" => "Offer", "price" => "0", "priceCurrency" => "USD" }, "publisher" => { "@id" => "https://snowway.app/#organization" } }

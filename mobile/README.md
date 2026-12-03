@@ -18,8 +18,8 @@ work: inside the app, `pwa.js` and `push_controller.js` detect `window.Capacitor
 - **Widgets** (`SnowWayWidget`, bundle `app.snowway.widget`): Powder Now and My Resort, on the Home Screen and
   Lock Screen. They read `/api/app/...` on snowway.app.
 - **Spotlight and Siri Suggestions** (`SnowWayPlugin.viewedResort`): resorts you open show up in iPhone search.
-- **App Store rating prompt** (`SnowWayPlugin.requestReview`): after a signup or turning on alerts, from the 3rd
-  session on, at most once every 4 months. Apple decides whether it actually shows.
+- **App Store rating prompt** (`SnowWayPlugin.requestReview`): after a signup, turning on alerts, starting or
+  joining a crew, or ~10 seconds after opening a powder alert (pwa.js), from the 3rd session on, at most once every 4 months. Apple decides whether it actually shows.
 
 ## Build and run
 1. `cd mobile && npm install && npx cap sync ios`

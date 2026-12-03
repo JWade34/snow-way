@@ -1,9 +1,10 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-11-28
+Last updated: 2026-12-03
 
 ## Do now (highest payoff first)
+- [ ] **Ship iOS 1.0.3 for the new App Store keywords (about 20 minutes).** Keywords only change with a new version. The Xcode project is already 1.0.3 (build 4); nothing else in the app changed. 1) Run docs/app-store-submit-checklist.md. 2) Archive and upload in Xcode. 3) In App Store Connect, add version 1.0.3, pick build 4, paste the keywords from docs/app-store-listing.md (99 characters, starts `epic,ikon,indy`), What's New: "Small updates and fixes.", Add for Review. Or archive and upload, then say "submit 1.0.3" and Claude does the App Store Connect part in Chrome.
 - **iOS 1.0.2 approved and released 2026-12-01.** App growth work is tracked in docs/app-store-growth-plan.md (Status section): event, header/search images, 3 custom pages and 2 featuring nominations went to Apple today. Old note: It replaced 1.0.1 (pulled from review) and includes the Apple permission fix, Duo screenshots (7, no "free" slide) and the native updates. When Apple approves it, tell Claude: it turns on the "Open in the SnowWay app" button (universal links). If rejected, paste the message to Claude.
 
 - [ ] **Brand is now SnowWay (one word, 2026-11-30).** 1) Wikidata Q142069934: log in as Powderchaserrr (then tell Claude, or do it yourself): English label to `SnowWay`, keep `Snow Way` and `snowway.app` under Also known as. 2) Instagram @snowway.app display name to SnowWay. 3) App Store name becomes "SnowWay: Ski Snow Forecasts" with version 1.0.1 (the app shells in mobile/ already say SnowWay).

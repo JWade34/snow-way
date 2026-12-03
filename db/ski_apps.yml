@@ -20,7 +20,7 @@ apps:
     app_store:
       id: 6840412790
       url: https://apps.apple.com/us/app/snow-way-ski-snow-forecasts/id6840412790
-      name: 'SnowWay: Ski Snow Forecasts'
+      name: 'SnowWay: Ski Snow Forecast'
       rating:
       ratings_count: 0
       price: Free

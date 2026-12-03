@@ -39,7 +39,11 @@ Next:
 1. When the 6 items are approved: attach the header and search assets to the main product page (and the 3 CPPs);
    copy each CPP URL and point the matching snowway.app "Get the app" links at it (pass pages, crew pages), keeping
    the ct token.
-2. 1.0.3: new keyword string; then assign ikon / epic to the two CPPs.
+2. 1.0.3 (build 4) prepared 2026-12-03: version bumped in Xcode, keyword string in `docs/app-store-listing.md`
+   (99 characters, adds epic, ikon, indy, pass, colorado, utah, tahoe). Justin: run the submit checklist, archive and
+   upload, create version 1.0.3 in App Store Connect, paste the keywords, Add for Review. After approval: assign
+   ikon / epic to the two CPPs. Review prompt now also asks ~10 seconds after a powder alert tap (web change, live
+   without the build).
 3. DONE 2026-12-02: MLK Weekend Powder Watch event APPROVED 2026-12-02 (submission 3b2897b2; publishes Dec 25, runs Jan 8 9am to Jan 18 9pm CST, High, Special Event, deep link https://snowway.app/plan?when=mlk, art docs/store-assets/app/events/mlk-*.png) and New Content nomination submitted (publish Jan 8, event attached). Next: Presidents' Day event + nomination by Jan 15 (calendar row 4).
 4. Weekly: check Campaigns, Product Pages and In-App Events analytics in the growth loop.
 
@@ -275,10 +279,11 @@ reports inside its own dashboard.
 "powder", "alerts", "resort" and "report" are in the subtitle "Powder alerts & resort reports". "weather" is the
 primary category.
 
-**Proposed for 1.0.3 (97 characters):**
-`snowboard,epic,ikon,indy,conditions,widget,crew,trip,snowfall,storm,colorado,utah,tahoe,pass,lift`
-This adds snowfall, storm, pass, lift and the three biggest US ski regions (which also opens up regional CPPs). It
-drops "mountain", which is lower intent. **Judgment:** after 4 weeks, check Search-source downloads before tuning further.
+**Final for 1.0.3 (99 characters, 2026-12-03; replaces the earlier proposal):**
+`epic,ikon,indy,pass,resort,conditions,snowboard,snowfall,storm,colorado,utah,tahoe,crew,trip,skiing`
+The live subtitle is now "Snow Report & Powder Alerts", so powder, alerts and report are already covered. This adds the
+pass names and the three biggest US ski regions (which also opens up regional CPPs). It drops weather (category),
+mountain, widget, totals, near and lift. **Judgment:** after 4 weeks, check Search-source downloads before tuning further.
 
 ---
 

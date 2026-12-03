@@ -84,17 +84,22 @@ No to all.
 
 ## Apple App Store
 
-Updated 2026-11-28. Apple searches the app name, subtitle and keyword field together, so no word repeats across them
-("ski", "snow" and "forecasts" are already in the name).
+Updated 2026-12-03. Apple searches the app name, subtitle and keyword field together, so no word repeats across them,
+or repeats the category (Weather). Live values checked on apps.apple.com 2026-12-03.
 
-**App name** (30 max): SnowWay: Ski Snow Forecasts
-**Subtitle** (30 max): Powder alerts & resort reports (30)
-**Promotional text** (170 max, can change anytime without review):
-> Big storm coming? SnowWay ranks 214 ski resorts by the snow in the next 7 days and pings you before your mountain gets hit. Free, no account.
+**App name** (30 max): SnowWay: Ski Snow Forecast (live since 1.0.1)
+**Subtitle** (30 max): Snow Report & Powder Alerts (27, live)
+**Promotional text** (170 max, can change anytime without review): see the Status section of
+`docs/app-store-growth-plan.md` (holiday version now, MLK version from Jan 4).
 
 **Keywords** (100 max, commas, no spaces; check the count in App Store Connect):
-`powder,resort,report,snowboard,epic,ikon,indy,alerts,weather,mountain,conditions,widget,crew,trip`
-(Leave out competitor names such as OpenSnow; Apple can reject them.)
+- Live in 1.0.2: `resort,conditions,weather,snowboard,totals,storm,mountain,widget,crew,trip,near,snowfall,skiing,lift`
+- **For 1.0.3 (99 characters):** `epic,ikon,indy,pass,resort,conditions,snowboard,snowfall,storm,colorado,utah,tahoe,crew,trip,skiing`
+  Adds the pass names (so the Ikon and Epic custom product pages can get their own keywords) and the three biggest US
+  ski regions (for regional custom pages later). Drops "weather" (the category already counts), and the
+  lower-intent mountain, widget, totals, near and lift.
+(Leave out competitor names such as OpenSnow; Apple can reject them. Epic, Ikon and Indy are pass names the app
+really filters by, and were approved in 1.0.)
 
 **Description:**
 > Find the ski resort getting the most snow. SnowWay ranks 214 ski resorts in North America, Japan, Europe and the Southern Hemisphere by the next 7 days of forecast snow, so you know where the powder is before you book.

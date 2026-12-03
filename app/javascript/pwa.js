@@ -54,6 +54,9 @@ if (nativeApp() && !window.snowwayApp.listening) {
     const data = action?.notification?.data || {}
     const url = action.actionId === "stay" && data.stay_url ? data.stay_url : data.url
     capture("push_opened", { action: action.actionId, url })
+    // Tapping a powder alert to read the forecast is a happy moment: ask for a rating after ~10 seconds on the
+    // resort page (see visit below). The app still waits for the 3rd session and 4 months between asks.
+    if (action.actionId !== "stay" && data.url?.includes("utm_campaign=powder_alert")) sessionStorage.setItem("snowway.reviewAfterAlert", "1")
     if (url && url.startsWith("/")) window.location.href = url
   })
   // Light taps on buttons and toggles, the way native iPhone apps feel. Links stay silent.
@@ -76,6 +79,13 @@ if (nativeApp() && !window.snowwayApp.listening) {
     const m = window.location.pathname.match(/^\/resorts\/([a-z0-9-]+)\/?$/)
     const name = document.querySelector("h1")?.firstChild?.textContent?.trim() // "Vail" (the subtitle is a child span)
     if (m && name) window.snowwayApp.native("viewedResort", { slug: m[1], name: name.slice(0, 60) })
+    if (m && sessionStorage.getItem("snowway.reviewAfterAlert")) {
+      sessionStorage.removeItem("snowway.reviewAfterAlert")
+      const path = window.location.pathname
+      setTimeout(() => {
+        if (document.visibilityState === "visible" && window.location.pathname === path) window.snowwayApp.native("requestReview")
+      }, 10000)
+    }
   }
   document.addEventListener("turbo:load", visit)
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") window.snowwayApp.native("clearBadge") })
