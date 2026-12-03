@@ -14,6 +14,6 @@ class AppStoreSyncJob < ApplicationJob
     Rails.cache.write(STATUS_KEY, { "at" => Time.current, "ok" => true, "message" => message })
   rescue StandardError => e
     Rails.logger.error "[AppStoreSync] failed: #{e.class}: #{e.message}"
-    Rails.cache.write(STATUS_KEY, { "at" => Time.current, "ok" => false, "message" => "#{e.class}: #{e.message.truncate(200)}" })
+    Rails.cache.write(STATUS_KEY, { "at" => Time.current, "ok" => false, "message" => "#{e.class}: #{e.message.truncate(600)}" })
   end
 end

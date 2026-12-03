@@ -18,6 +18,14 @@ class AppStoreConnect
     OpenSSL::PKey.read(Base64.decode64(body))
   end
 
+  # A non-secret description of the pasted key, for the 401 message: its type and the length of the text.
+  def self.key_summary
+    key = private_key(ENV["ASC_PRIVATE_KEY"])
+    "#{key.class.name.demodulize} #{key.respond_to?(:group) ? key.group.curve_name : "?"} (#{ENV["ASC_PRIVATE_KEY"].to_s.strip.length} characters pasted)"
+  rescue StandardError => e
+    "unreadable (#{e.class})"
+  end
+
   def self.configured? = %w[ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY].all? { |k| ENV[k].present? }
 
   # Rows for AppStoreStat.store!, from the daily report files Apple has made (last `instances` days).
@@ -82,6 +90,11 @@ class AppStoreConnect
     req = klass.new(uri, "Authorization" => "Bearer #{token}", "Content-Type" => "application/json")
     req.body = body.to_json if body
     res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 60) { |http| http.request(req) }
+    if res.code == "401"
+      raise "Apple rejected the key (401). The site is sending Key ID #{ENV["ASC_KEY_ID"].to_s.strip.inspect} and Issuer ID " \
+            "#{ENV["ASC_ISSUER_ID"].to_s.strip.inspect}, signed with a key that reads as #{self.class.key_summary}. All three must belong to " \
+            "one active team key (App Store Connect > Users and Access > Integrations > Team Keys)"
+    end
     raise "App Store Connect #{res.code} on #{path}: #{res.body.to_s.truncate(300)}" unless res.is_a?(Net::HTTPSuccess)
     JSON.parse(res.body.presence || "{}")
   end
