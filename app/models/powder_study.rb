@@ -15,6 +15,10 @@ module PowderStudy
 
   def months = SkiMonth.all
 
+  # Resorts with 10 winters of measured snow history (USDA snow station or NOAA weather station). Used in the
+  # site-wide "what SnowWay does" line.
+  def measured_count = season(:measured).size + season(:weather).size
+
   # [[resort, season_days, {month_number => odds}], ...] most snow days first.
   def season(source = :measured)
     @season = nil if Rails.env.development?

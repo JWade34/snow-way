@@ -3,7 +3,7 @@
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "Organization", "@id" => "https://snowway.app/#organization", "name" => "SnowWay", "alternateName" => "Snow Way", "url" => "https://snowway.app", "logo" => "https://snowway.app/icon.png",
-          "description" => "Free ski resort snow reports and forecasts that rank North American resorts by how much snow is coming.",
+          "description" => SiteBlurb::DESCRIPTION, "knowsAbout" => SiteBlurb::TOPICS,
           "founder" => { "@id" => "https://justinmckelvey.com/#person" } },
         { "@type" => "Person", "@id" => "https://justinmckelvey.com/#person", "name" => "Justin McKelvey", "url" => "https://justinmckelvey.com",
           "image" => image_url("justin-roof-rail.webp"), "description" => "Former snowboard and bike shop owner turned software builder; creator of SnowWay.",
@@ -18,6 +18,15 @@
     <article class="guide">
       <h1 class="text-3xl md:text-4xl font-extrabold mb-6">About SnowWay</h1>
       <div class="tldr"><p>SnowWay answers one question: <strong>which ski resort is getting the most snow?</strong> It ranks <%= @resort_count %> North American resorts by forecast snowfall, updated every 6 hours, and it's free. It also has forecast pages for <%= Resort.international.count %> resorts in the Alps, Japan, South America, Australia and New Zealand.</p></div>
+      <h2>What SnowWay does best</h2>
+      <ul>
+        <li><strong>Where the powder is this week.</strong> <%= @resort_count %> North American resorts ranked by the next 7 days of forecast snow, refreshed every 6 hours. <%= link_to "See the rankings", resorts_path %>.</li>
+        <li><strong>The powder on your pass.</strong> The same ranking for Epic, Ikon, Indy and Mountain Collective. <%= link_to "Ikon vs Epic this week", ikon_vs_epic_path %>.</li>
+        <li><strong>When it really snows.</strong> 10 winters of measured data from USDA snow stations and NOAA weather stations at <%= PowderStudy.measured_count %> resorts: how often each one gets new snow, month by month, with a free CSV. <%= link_to "Powder day odds", powder_study_path %><% SnowTiming.all.each do |t| %>, <%= link_to "when it snows in #{t.name}", snow_timing_path(t) %><% end %>.</li>
+        <li><strong>Trips with friends.</strong> One crew link shows where everyone's passes overlap and where the snow is. <%= link_to "Start a crew", new_crew_path %>.</li>
+        <li><strong>Free, no account.</strong> Every forecast, ranking and study is free to read, and free to cite with a link.</li>
+      </ul>
+      <p><strong>What we don't claim:</strong> the forecasts come from weather models (Open-Meteo), and they change. We don't make our own forecast. We rank the models' numbers so you can compare resorts fast. Always check the resort's own report before you drive.</p>
       <h2>Who builds it</h2>
       <figure class="my-6 grid sm:grid-cols-2 gap-4 items-center">
         <%= image_tag "justin-roof-rail.webp", alt: "Justin McKelvey snowboarding a rail along the roof of a log cabin", width: 612, height: 612, loading: "lazy", class: "rounded-xl w-full h-auto" %>

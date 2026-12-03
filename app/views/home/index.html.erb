@@ -1,6 +1,6 @@
 <% content_for(:title, "SnowWay — Which Ski Resort Is Getting the Most Snow?") %>
 <% if @top_resort %>
-  <% content_for(:description, "#{@top_resort.name} leads with #{@top_resort.projected_snowfall_7_day}\" of snow projected in the next 7 days. Find the best powder conditions at North American ski resorts.") %>
+  <% content_for(:description, "#{@top_resort.name} leads with #{@top_resort.projected_snowfall_7_day}\" of snow forecast in the next 7 days. #{Resort.north_america.count} resorts ranked every 6 hours, by pass. Free.") %>
 <% else %>
   <% content_for(:description, "Find the ski resort getting the most snow in the next 7 days. Real-time powder forecasts for North American ski resorts.") %>
 <% end %>
@@ -13,7 +13,7 @@
     "@type": "WebApplication",
     "name": "SnowWay",
     "url": "https://snowway.app",
-    "description": "Find the ski resort getting the most snow in the next 7 days. Chase the powder with one tap.",
+    "description": <%= raw SiteBlurb::DESCRIPTION.to_json %>,
     "applicationCategory": "TravelApplication",
     "operatingSystem": "Web",
     "author": {

@@ -101,8 +101,8 @@ or repeats the category (Weather). Live values checked on apps.apple.com 2026-12
 (Leave out competitor names such as OpenSnow; Apple can reject them. Epic, Ikon and Indy are pass names the app
 really filters by, and were approved in 1.0.)
 
-**Description:**
-> Find the ski resort getting the most snow. SnowWay ranks 214 ski resorts in North America, Japan, Europe and the Southern Hemisphere by the next 7 days of forecast snow, so you know where the powder is before you book.
+**Description** (first line changes with 1.0.3, approved 2026-12-03; paste the whole thing in App Store Connect):
+> Find the ski resort getting the most snow, on your pass. SnowWay ranks 214 ski resorts by the next 7 days of forecast snow, every 6 hours, and backs it with 10 winters of measured snow data. Free, no account.
 >
 > POWDER ALERTS
 > • A notification when a big storm lines up at your resort, with a forecast picture and a Places to stay button
