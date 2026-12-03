@@ -295,6 +295,7 @@ class GrowthTest < ActionDispatch::IntegrationTest
     s = Subscriber.find_by(email: "touch@snowfan.net")
     assert_equal "ChatGPT", s.channel
     assert_equal "/resorts/vail", s.landing_path
+    assert_equal "Website", s.platform
     post "/subscribers", params: { subscriber: { email: "goog@snowfan.net", key: Subscriber.form_key(10.seconds.ago), first_touch: { ref: "www.google.com", landing: "javascript:x" } } }
     s = Subscriber.find_by(email: "goog@snowfan.net")
     assert_equal "Google", s.channel

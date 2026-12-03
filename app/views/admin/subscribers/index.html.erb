@@ -6,6 +6,10 @@
 </div>
 <p class="text-slate-400 text-sm mb-6"><%= active.map(&:email).uniq.size %> active emails · <%= @subscribers.count { |s| s.unsubscribed_at } %> unsubscribed · <%= @subscribers.count { |s| s.created_at > 7.days.ago } %> signups this week</p>
 <% channels = active.select(&:channel).group_by(&:channel).transform_values { |r| r.map(&:email).uniq.size }.sort_by { -_2 } %>
+<% platforms = active.select(&:platform).group_by(&:platform).transform_values { |r| r.map(&:email).uniq.size }.sort_by { -_2 } %>
+<% if platforms.any? %>
+  <p class="text-slate-300 text-sm mb-2"><span class="text-slate-400">Signed up on:</span> <%= platforms.map { |c, n| "#{c} #{n}" }.join(" · ") %></p>
+<% end %>
 <% if channels.any? %>
   <p class="text-slate-300 text-sm mb-6"><span class="text-slate-400">Came from (active, tracked since Dec 3):</span> <%= channels.map { |c, n| "#{c} #{n}" }.join(" · ") %></p>
 <% end %>
@@ -16,7 +20,7 @@
       <% @subscribers.each do |s| %>
         <tr>
           <td class="px-3 py-2"><%= s.email %></td>
-          <td class="px-3 py-2 text-slate-300"><%= s.channel || "Not tracked" %><% if s.landing_path || s.utm_campaign %><span class="block text-xs text-slate-500"><%= [ s.landing_path, s.utm_campaign ].compact.join(" · ") %></span><% end %></td>
+          <td class="px-3 py-2 text-slate-300"><%= s.channel || "Not tracked" %><% if s.platform %><span class="block text-xs text-slate-400"><%= s.platform %></span><% end %><% if s.landing_path || s.utm_campaign %><span class="block text-xs text-slate-500"><%= [ s.landing_path, s.utm_campaign ].compact.join(" · ") %></span><% end %></td>
           <td class="px-3 py-2 text-slate-300"><%= [ s.source&.humanize, s.resort&.name, (s.threshold_inches && "#{s.threshold_inches}\"+ alerts") ].compact_blank.join(" · ") %></td>
           <td class="px-3 py-2 text-slate-400 whitespace-nowrap"><%= s.created_at.to_date.strftime("%b %-d, %Y") %></td>
           <td class="px-3 py-2"><%= s.unsubscribed_at ? "Unsubscribed" : s.welcomed_at ? "Active" : "Signed up" %></td>

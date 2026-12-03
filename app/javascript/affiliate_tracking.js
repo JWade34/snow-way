@@ -45,6 +45,7 @@ document.addEventListener("submit", (event) => {
   }
   try {
     const touch = JSON.parse(localStorage.getItem(FIRST_TOUCH) || "{}")
+    touch.standalone = window.snowwayApp?.standalone?.() ? "1" : "" // installed to the home screen (the apps are detected on the server)
     for (const [ k, v ] of Object.entries(touch)) {
       if (!v || form.querySelector(`[name="subscriber[first_touch][${k}]"]`)) continue
       const input = document.createElement("input")

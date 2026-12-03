@@ -67,7 +67,7 @@ class SubscribersController < ApplicationController
   def track_signup(newly_created, junk)
     event = @saved ? "signup_saved" : (junk ? "signup_blocked" : "signup_invalid")
     props = { "form" => @magnet || (@subscriber.resort_id ? "resort_alert" : "storm_alert"), "page" => referer_path,
-              "resort" => @subscriber.resort&.slug, "new" => newly_created, "channel" => @subscriber.channel }.compact
+              "resort" => @subscriber.resort&.slug, "new" => newly_created, "channel" => @subscriber.channel, "platform" => @subscriber.platform }.compact
     props["reason"] = "junk_email" if junk
     PosthogCaptureJob.perform_later(event, PosthogCaptureJob.distinct_id_from(cookies) || "subscriber-#{@subscriber.id || SecureRandom.hex(4)}", props)
   end
@@ -75,10 +75,11 @@ class SubscribersController < ApplicationController
   # Where this browser first came from (saved by affiliate_tracking.js on the first visit). Stored on new rows only.
   def assign_first_touch
     t = params.dig(:subscriber, :first_touch)
-    t = t.respond_to?(:permit) ? t.permit(:ref, :utm_source, :utm_medium, :utm_campaign, :landing) : {}
+    t = t.respond_to?(:permit) ? t.permit(:ref, :utm_source, :utm_medium, :utm_campaign, :landing, :standalone) : {}
     clean = ->(v) { v.to_s.strip.first(255).presence }
     host = (URI.parse(t[:ref].to_s).host rescue nil) || clean.(t[:ref])&.split("/")&.first
     app = (android_app? ? "Android app" : "iPhone app") if native_app?
+    @subscriber.platform = app || (params.dig(:subscriber, :first_touch, :standalone) == "1" ? "Installed web app" : "Website")
     @subscriber.assign_attributes(referrer_host: host&.downcase&.first(255), utm_source: clean.(t[:utm_source]), utm_medium: clean.(t[:utm_medium]),
                                   utm_campaign: clean.(t[:utm_campaign]), landing_path: clean.(t[:landing])&.then { |l| l.start_with?("/") ? l : nil })
     @subscriber.channel = SignupChannel.for(referrer_host: @subscriber.referrer_host, utm_source: @subscriber.utm_source, utm_medium: @subscriber.utm_medium, app: app)
