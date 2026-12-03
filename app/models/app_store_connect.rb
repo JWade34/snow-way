@@ -1,0 +1,95 @@
+require "net/http"
+require "zlib"
+require "csv"
+
+# Reads the iPhone app's App Store numbers through the App Store Connect API (team key in ASC_KEY_ID,
+# ASC_ISSUER_ID, ASC_PRIVATE_KEY on Railway). Uses Analytics Reports: one ongoing report request for the app, then
+# Apple's daily "App Downloads Standard" and "App Store Discovery and Engagement Standard" files. Apple starts
+# making these a day or two after the first request, so the first syncs find nothing.
+class AppStoreConnect
+  APP_ID = "6840412790".freeze
+  HOST = "https://api.appstoreconnect.apple.com".freeze
+  REPORTS = { downloads: "App Downloads Standard", engagement: "App Store Discovery and Engagement Standard" }.freeze
+
+  def self.configured? = %w[ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY].all? { |k| ENV[k].present? }
+
+  # Rows for AppStoreStat.store!, from the daily report files Apple has made (last `instances` days).
+  def daily_rows(instances: 14)
+    request_id = report_request_id
+    rows = Hash.new(0)
+    REPORTS.each do |kind, name|
+      report = get("/v1/analyticsReportRequests/#{request_id}/reports", "filter[name]" => name)["data"]&.first or next
+      get("/v1/analyticsReports/#{report["id"]}/instances", "filter[granularity]" => "DAILY", "limit" => instances)["data"].to_a.each do |instance|
+        get("/v1/analyticsReportInstances/#{instance["id"]}/segments")["data"].to_a.each do |segment|
+          self.class.public_send(:"tally_#{kind}", download(segment.dig("attributes", "url")), rows)
+        end
+      end
+    end
+    rows.map { |(date, metric, dimension), value| { date:, metric:, dimension:, value: } }
+  end
+
+  # Apple file rows (tab separated, with a header) into { [date, metric, dimension] => count }.
+  def self.tally_downloads(tsv, rows)
+    each_row(tsv) do |r, date, count|
+      metric = r["download type"].to_s.downcase.include?("redownload") ? "redownloads" : "first_downloads"
+      add(rows, date, metric, count, r)
+    end
+  end
+
+  def self.tally_engagement(tsv, rows)
+    each_row(tsv) do |r, date, count|
+      metric = { "impression" => "impressions", "page view" => "page_views" }[r["event"].to_s.downcase] or next
+      add(rows, date, metric, count, r)
+    end
+  end
+
+  def self.each_row(tsv)
+    CSV.parse(tsv.to_s, col_sep: "\t", headers: true, liberal_parsing: true, header_converters: ->(h) { h.to_s.strip.downcase }).each do |r|
+      date = Date.parse(r["date"].to_s) rescue next
+      yield r, date, r["counts"].to_i
+    end
+  end
+
+  def self.add(rows, date, metric, count, r)
+    rows[[ date, metric, "" ]] += count
+    rows[[ date, metric, "source:#{r["source type"]}" ]] += count if r["source type"].present?
+    rows[[ date, metric, "campaign:#{r["campaign"]}" ]] += count if r["campaign"].present? && r["campaign"] != "-"
+  end
+
+  private
+
+  # The app's ongoing analytics request, created once (needs an Admin key).
+  def report_request_id
+    existing = get("/v1/apps/#{APP_ID}/analyticsReportRequests", "filter[accessType]" => "ONGOING")["data"]&.first
+    return existing["id"] if existing
+    body = { data: { type: "analyticsReportRequests", attributes: { accessType: "ONGOING" },
+                     relationships: { app: { data: { type: "apps", id: APP_ID } } } } }
+    request(Net::HTTP::Post, "/v1/analyticsReportRequests", body: body)["data"]["id"]
+  end
+
+  def get(path, params = {}) = request(Net::HTTP::Get, path, params:)
+
+  def request(klass, path, params: {}, body: nil)
+    uri = URI("#{HOST}#{path}")
+    uri.query = URI.encode_www_form(params) if params.any?
+    req = klass.new(uri, "Authorization" => "Bearer #{token}", "Content-Type" => "application/json")
+    req.body = body.to_json if body
+    res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 60) { |http| http.request(req) }
+    raise "App Store Connect #{res.code} on #{path}: #{res.body.to_s.truncate(300)}" unless res.is_a?(Net::HTTPSuccess)
+    JSON.parse(res.body.presence || "{}")
+  end
+
+  def download(url)
+    return "" if url.blank?
+    res = Net::HTTP.get_response(URI(url))
+    raise "App Store report download #{res.code}" unless res.is_a?(Net::HTTPSuccess)
+    data = res.body
+    data.byteslice(0, 2) == "\x1F\x8B".b ? Zlib::GzipReader.new(StringIO.new(data)).read : data
+  end
+
+  def token
+    key = OpenSSL::PKey::EC.new(ENV["ASC_PRIVATE_KEY"].to_s.gsub("\\n", "\n"))
+    now = Time.current.to_i
+    JWT.encode({ iss: ENV["ASC_ISSUER_ID"], iat: now, exp: now + 15.minutes, aud: "appstoreconnect-v1" }, key, "ES256", { kid: ENV["ASC_KEY_ID"], typ: "JWT" })
+  end
+end

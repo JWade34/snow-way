@@ -65,6 +65,10 @@ production:
     queue: default
     args: [ true ]
     schedule: every thursday at 1pm America/Denver
+  app_store_sync:
+    class: AppStoreSyncJob
+    queue: default
+    schedule: every day at 5:30am America/Denver
   follow_up_email:
     class: FollowUpEmailJob
     queue: default

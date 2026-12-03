@@ -41,6 +41,15 @@ Changes: <%= live %> being measured<%= ", #{waiting} waiting for your OK" if wai
 <% if waiting.positive? %>  Approve or decline: https://snowway.app/admin/changes
 <% end -%>
 <% end -%>
+<% if AppStoreConnect.configured? -%>
+<% app = AppStoreStat.sums(@report.range); app_prev = AppStoreStat.sums((@report.range.first - @report.range.count)..(@report.range.first - 1)) -%>
+
+iPhone app (App Store, data through <%= AppStoreStat.last_date&.strftime("%b %-d") || "not in yet" %>):
+  Impressions <%= app["impressions"].to_i %> (was <%= app_prev["impressions"].to_i %>) · Page views <%= app["page_views"].to_i %> (was <%= app_prev["page_views"].to_i %>) · Downloads <%= app["first_downloads"].to_i %> (was <%= app_prev["first_downloads"].to_i %>)
+<% src = AppStoreStat.breakdown(@report.range, "first_downloads", "source", limit: 4) -%>
+<% if src.any? %>  From: <%= src.map { |s, n| "#{s} #{n}" }.join(", ") %>
+<% end -%>
+<% end -%>
 <% ai = AiReferral.totals_by_source(since: 7.days.ago.to_date) -%>
 <% checks = AiCitationCheck.latest_run.to_a -%>
 

@@ -1,0 +1,37 @@
+<% range = report.range %>
+<% prev_range = (range.first - range.count)..(range.first - 1) %>
+<% cur = AppStoreStat.sums(range) %>
+<% prev = AppStoreStat.sums(prev_range) %>
+<% status = AppStoreSyncJob.status %>
+<h2 class="text-lg font-bold mb-1">iPhone app (App Store)</h2>
+<p class="text-slate-400 text-xs mb-3">
+  <% if !AppStoreConnect.configured? %><span class="text-amber-300">App Store Connect not connected.</span>
+  <% elsif status %><span class="<%= status["ok"] ? "" : "text-red-300" %>">Sync <%= time_ago_in_words(status["at"]) %> ago: <%= status["message"] %>.</span>
+  <% else %>Connected. First sync runs at 5:30am.<% end %>
+  <% if (last = AppStoreStat.last_date) %> Data through <%= last.strftime("%b %-d") %>; Apple reports 1 to 2 days behind.<% end %>
+</p>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+  <% views = cur["page_views"].to_i; downloads = cur["first_downloads"].to_i %>
+  <% [ [ "App Store impressions", "impressions" ], [ "Product page views", "page_views" ], [ "First-time downloads", "first_downloads" ] ].each do |label, key| %>
+    <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
+      <span class="block text-xs text-slate-400"><%= label %></span>
+      <span class="block text-2xl font-bold mt-1"><%= number_with_delimiter(cur[key].to_i) %></span>
+      <span class="block text-xs <%= cur[key].to_i >= prev[key].to_i ? "text-emerald-300" : "text-red-300" %>"><%= delta.(cur[key].to_i, prev[key].to_i) %></span>
+    </div>
+  <% end %>
+  <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
+    <span class="block text-xs text-slate-400">Page view to download</span>
+    <span class="block text-2xl font-bold mt-1"><%= views.zero? ? "—" : "#{(downloads * 100.0 / views).round}%" %></span>
+    <span class="block text-xs text-slate-400"><%= number_with_delimiter(cur["redownloads"].to_i) %> redownloads</span>
+  </div>
+</div>
+<% sources = AppStoreStat.breakdown(range, "first_downloads", "source") %>
+<% campaigns = AppStoreStat.breakdown(range, "first_downloads", "campaign") %>
+<% if sources.any? || campaigns.any? %>
+  <p class="text-slate-300 text-sm mb-8">
+    <% if sources.any? %><span class="text-slate-400">Downloads from:</span> <%= sources.map { |s, n| "#{s} #{n}" }.join(" · ") %><br><% end %>
+    <% if campaigns.any? %><span class="text-slate-400">Website campaigns:</span> <%= campaigns.map { |s, n| "#{s} #{n}" }.join(" · ") %><% end %>
+  </p>
+<% else %>
+  <div class="mb-8"></div>
+<% end %>
