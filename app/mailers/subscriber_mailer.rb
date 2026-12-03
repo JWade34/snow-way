@@ -10,6 +10,17 @@ class SubscriberMailer < ApplicationMailer
     mail to: subscriber.email, subject: @magnet ? "Your #{LeadMagnetsController::MAGNETS[@magnet][:label]} is here ❄️" : "You're on the SnowWay powder alert list ❄️"
   end
 
+  # Once, a few days after signup (FollowUpEmailJob): when to go and where to stay for their resort (or the best places
+  # to ski this month), then the app and crews. Approved by Justin 12/2/2026.
+  def follow_up(subscriber)
+    @subscriber = subscriber
+    @resort = subscriber.resort
+    @month = SkiMonth.current
+    @utm = "utm_source=email&utm_medium=follow_up&utm_campaign=follow-up"
+    unsubscribe_headers
+    mail to: subscriber.email, subject: @resort ? "When to ski #{@resort.name}" : "Where to ski this month"
+  end
+
   # alerts: [[resort, inches_next_3_days], ...] — first entry is the headline.
   def powder_alert(subscriber, alerts)
     @subscriber = subscriber

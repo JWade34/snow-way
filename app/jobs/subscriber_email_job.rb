@@ -5,7 +5,8 @@
 class SubscriberEmailJob < ApplicationJob
   queue_as :default
 
-  MARKS = { "weekly_report" => :weekly_sent_at, "new_england_report" => :weekly_sent_at, "powder_alert" => :last_alerted_at }.freeze
+  MARKS = { "weekly_report" => :weekly_sent_at, "new_england_report" => :weekly_sent_at, "powder_alert" => :last_alerted_at,
+            "follow_up" => :follow_up_sent_at }.freeze
 
   retry_on StandardError, wait: :polynomially_longer, attempts: 6 do |job, error|
     Rails.logger.error("[email] #{job.arguments.first} to subscriber(s) #{job.arguments.second.inspect} gave up: #{error.class}: #{error.message}")

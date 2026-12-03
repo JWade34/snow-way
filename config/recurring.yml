@@ -65,6 +65,10 @@ production:
     queue: default
     args: [ true ]
     schedule: every thursday at 1pm America/Denver
+  follow_up_email:
+    class: FollowUpEmailJob
+    queue: default
+    schedule: every day at 10am America/Denver
   signup_digest:
     class: SignupDigestJob
     queue: default

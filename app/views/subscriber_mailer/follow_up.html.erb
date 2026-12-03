@@ -1,0 +1,16 @@
+<% link = "color:#0891b2;font-weight:600;" %>
+<p style="margin:0 0 16px;">Hi, it's Justin from SnowWay. Thanks so much for signing up<%= " for #{@resort.name} alerts" if @resort %>!</p>
+<% if @resort %>
+  <p style="margin:0 0 12px;">Here's <a href="https://snowway.app/resorts/<%= @resort.slug %>/best-time-to-ski?<%= @utm %>" style="<%= link %>">when <%= @resort.name %> usually gets the most snow</a>, month by month, from nearby snow stations.</p>
+  <p style="margin:0 0 20px;">And <a href="https://snowway.app/resorts/<%= @resort.slug %>/where-to-stay?<%= @utm %>" style="<%= link %>">places to stay near <%= @resort.name %></a> for your dates.</p>
+<% else %>
+  <p style="margin:0 0 20px;">If you're still picking a spot, here are <a href="https://snowway.app/best-places-to-ski-in-<%= @month.slug %>?<%= @utm %>" style="<%= link %>">the best places to ski in <%= @month.name %></a>.</p>
+<% end %>
+<p style="margin:0 0 12px;">Two more things that make SnowWay way more useful:</p>
+<p style="margin:0 0 12px;"><strong>The free iPhone app.</strong> Powder alerts on your phone and your mountains on your Home Screen. No account needed. <a href="https://snowway.app/app?<%= @utm %>" style="<%= link %>">Get the app</a><br>
+<span style="font-size:14px;color:#475569;">On Android, open snowway.app in Chrome and tap Install app.</span></p>
+<p style="margin:0 0 20px;"><strong>Crews.</strong> Planning a trip with friends or family? Send one link. Everyone adds their pass, and you see which resorts you can all ski, ranked by the snow coming. <a href="https://snowway.app/crew?<%= @utm %>" style="<%= link %>">Start a crew</a></p>
+<p style="margin:0 0 20px;">Where are you skiing this season? Hit reply, I'd love to hear. Vail, Brighton and Tahoe are my usual spots.</p>
+<p style="margin:0 0 4px;">See you on the chair,</p>
+<p style="margin:0 0 24px;">Justin</p>
+<%= render "subscriber_mailer/footer" %>

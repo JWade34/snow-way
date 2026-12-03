@@ -1,0 +1,29 @@
+Hi, it's Justin from SnowWay. Thanks so much for signing up<%= " for #{@resort.name} alerts" if @resort %>!
+
+<% if @resort -%>
+Here's when <%= @resort.name %> usually gets the most snow, month by month, from nearby snow stations:
+https://snowway.app/resorts/<%= @resort.slug %>/best-time-to-ski?<%= @utm %>
+
+And places to stay near <%= @resort.name %> for your dates:
+https://snowway.app/resorts/<%= @resort.slug %>/where-to-stay?<%= @utm %>
+<% else -%>
+If you're still picking a spot, here are the best places to ski in <%= @month.name %>:
+https://snowway.app/best-places-to-ski-in-<%= @month.slug %>?<%= @utm %>
+<% end -%>
+
+Two more things that make SnowWay way more useful:
+
+The free iPhone app. Powder alerts on your phone and your mountains on your Home Screen. No account needed.
+https://snowway.app/app?<%= @utm %>
+On Android, open snowway.app in Chrome and tap Install app.
+
+Crews. Planning a trip with friends or family? Send one link. Everyone adds their pass, and you see which resorts you can all ski, ranked by the snow coming.
+https://snowway.app/crew?<%= @utm %>
+
+Where are you skiing this season? Hit reply, I'd love to hear. Vail, Brighton and Tahoe are my usual spots.
+
+See you on the chair,
+Justin
+
+Unsubscribe: <%= @unsubscribe_url %>
+<%= ENV.fetch("MAIL_POSTAL_ADDRESS", "Fast City LLC, 6705 W Highway 290, Suite 607 PMB 1096, Austin, TX 78735-8407") %>
