@@ -7,7 +7,7 @@ Email signups:      <%= @totals[:signups] %> (<%= delta.(:signups) %>)
 Affiliate clicks:   <%= @totals[:affiliate_clicks] %> (<%= delta.(:affiliate_clicks) %>)
 
 <% gainers = @pages.select { |p| p.clicks > p.prev_clicks }.sort_by { |p| p.prev_clicks - p.clicks }.first(5) -%>
-<% losers = @pages.select { |p| p.decaying? }.first(5) -%>
+<% losers = @pages.select { |p| p.decaying? }.sort_by { |p| (p.impressions - p.prev_impressions.to_i) }.first(8) -%>
 <% opportunities = @pages.select(&:striking_distance?).sort_by { |p| -p.impressions }.first(5) -%>
 <% if gainers.any? -%>
 Growing:
@@ -17,7 +17,7 @@ Growing:
 <% if losers.any? -%>
 
 Slipping (worth a look):
-<% losers.each do |p| %>  <%= p.path %>: <%= p.prev_clicks %> → <%= p.clicks %> clicks
+<% losers.each do |p| %>  <%= p.path %>: <%= p.prev_clicks %> → <%= p.clicks %> clicks, <%= p.prev_impressions %> → <%= p.impressions %> impressions
 <% end -%>
 <% end -%>
 <% if opportunities.any? -%>

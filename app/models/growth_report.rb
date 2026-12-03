@@ -1,11 +1,14 @@
 # The funnel SnowWay optimizes: search impressions → clicks (Google + Bing) → email signups → affiliate clicks.
 # Powers the admin Growth tab, the Monday email, and (later) the improvement loops.
 class GrowthReport
-  PageRow = Struct.new(:path, :impressions, :clicks, :position, :prev_clicks, :signups, :affiliate_clicks, keyword_init: true) do
+  PageRow = Struct.new(:path, :impressions, :clicks, :position, :prev_clicks, :prev_impressions, :signups, :affiliate_clicks, keyword_init: true) do
     def ctr = impressions.positive? ? (clicks * 100.0 / impressions).round(1) : 0.0
     def striking_distance? = position && position.between?(4, 15) && impressions >= 50 && ctr < 3
     def winner? = (position && position <= 3 && clicks >= 5) || (prev_clicks.to_i >= 5 && clicks > prev_clicks * 1.2)
-    def decaying? = prev_clicks.to_i >= 20 && clicks < prev_clicks * 0.7
+    # Clicks down 30%+, or impressions down 30%+ on a page with real reach (the JM hub's Monday alert rule: impressions
+    # fall before clicks do, so this flags a slide a week or two earlier).
+    def decaying? = (prev_clicks.to_i >= 20 && clicks < prev_clicks * 0.7) || impressions_slipping?
+    def impressions_slipping? = prev_impressions.to_i >= 500 && impressions < prev_impressions * 0.7
   end
 
   attr_reader :range, :prev_range
@@ -46,10 +49,10 @@ class GrowthReport
       time = range.first.beginning_of_day..range.last.end_of_day
       signups = Subscriber.where(created_at: time).where.not(page_path: nil).group(:page_path).count
       clicks = AffiliateClick.where(created_at: time).group(:page_path).count
-      (cur.keys | signups.keys | clicks.keys).map do |path|
+      (cur.keys | prev.keys | signups.keys | clicks.keys).map do |path| # prev too: a page that fell out of search entirely
         s = cur[path] || {}
         PageRow.new(path: path, impressions: s[:impressions].to_i, clicks: s[:clicks].to_i, position: s[:position],
-                    prev_clicks: prev.dig(path, :clicks).to_i, signups: signups[path].to_i, affiliate_clicks: clicks[path].to_i)
+                    prev_clicks: prev.dig(path, :clicks).to_i, prev_impressions: prev.dig(path, :impressions).to_i, signups: signups[path].to_i, affiliate_clicks: clicks[path].to_i)
       end.sort_by { |p| [ -p.clicks, -p.impressions ] }
     end
   end

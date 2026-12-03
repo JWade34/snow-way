@@ -273,4 +273,19 @@ class GrowthTest < ActionDispatch::IntegrationTest
   ensure
     ENV.delete("ANDROID_CERT_SHA256")
   end
+
+  test "Monday email flags a page whose impressions fell 30%+ before its clicks did, and a page that vanished from search" do
+    report = GrowthReport.new(Date.new(2026, 11, 23)..Date.new(2026, 11, 29))
+    SearchStat.store!([
+      { date: Date.new(2026, 11, 18), source: "google", page: "/sliding", query: "", clicks: 3, impressions: 900, position: 8 },
+      { date: Date.new(2026, 11, 25), source: "google", page: "/sliding", query: "", clicks: 3, impressions: 400, position: 12 },
+      { date: Date.new(2026, 11, 18), source: "google", page: "/gone", query: "", clicks: 30, impressions: 1200, position: 4 },
+      { date: Date.new(2026, 11, 25), source: "google", page: "/steady", query: "", clicks: 3, impressions: 900, position: 8 }
+    ])
+    slipping = report.pages.select(&:decaying?).map(&:path)
+    assert_equal %w[/gone /sliding], slipping.sort
+    body = GrowthMailer.weekly(report).body.to_s
+    assert_match "/sliding: 3 → 3 clicks, 900 → 400 impressions", body
+    assert_match "/gone: 30 → 0 clicks", body
+  end
 end
