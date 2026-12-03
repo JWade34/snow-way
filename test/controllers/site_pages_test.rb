@@ -58,12 +58,12 @@ class SitePagesTest < ActionDispatch::IntegrationTest
 
   test "powder alert signup stores a subscriber once per email and resort" do
     assert_difference "Subscriber.count", 1 do
-      post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: " Skier@Example.com ", resort_id: resorts(:vail).id, threshold_inches: 12 } }, as: :turbo_stream
+      post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: " Skier@Snowfan.net ", resort_id: resorts(:vail).id, threshold_inches: 12 } }, as: :turbo_stream
     end
     assert_response :success
-    assert_equal "skier@example.com", Subscriber.last.email
+    assert_equal "skier@snowfan.net", Subscriber.last.email
     assert_no_difference "Subscriber.count" do
-      post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "skier@example.com", resort_id: resorts(:vail).id } }, as: :turbo_stream
+      post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "skier@snowfan.net", resort_id: resorts(:vail).id } }, as: :turbo_stream
     end
   end
 
@@ -83,8 +83,8 @@ class SitePagesTest < ActionDispatch::IntegrationTest
   end
 
   test "powder calendar signup returns a working PDF download" do
-    post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "cal@example.com", magnet: "powder-calendar" } }, as: :turbo_stream
-    subscriber = Subscriber.find_by!(email: "cal@example.com")
+    post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "cal@snowfan.net", magnet: "powder-calendar" } }, as: :turbo_stream
+    subscriber = Subscriber.find_by!(email: "cal@snowfan.net")
     assert_equal "powder-calendar", subscriber.source
     assert_includes response.body, powder_calendar_download_path(subscriber.token)
     get powder_calendar_download_path(subscriber.token)
@@ -99,8 +99,8 @@ class SitePagesTest < ActionDispatch::IntegrationTest
   end
 
   test "packing checklist signup returns a PDF" do
-    post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "pack@example.com", magnet: "packing-checklist" } }, as: :turbo_stream
-    subscriber = Subscriber.find_by!(email: "pack@example.com")
+    post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "pack@snowfan.net", magnet: "packing-checklist" } }, as: :turbo_stream
+    subscriber = Subscriber.find_by!(email: "pack@snowfan.net")
     assert_includes response.body, lead_magnet_download_path("packing-checklist", subscriber.token)
     get lead_magnet_download_path("packing-checklist", subscriber.token)
     assert_equal "application/pdf", response.media_type
@@ -109,16 +109,16 @@ class SitePagesTest < ActionDispatch::IntegrationTest
   end
 
   test "trip planner signup returns a PDF" do
-    post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "plan@example.com", magnet: "ski-trip-planner" } }, as: :turbo_stream
-    subscriber = Subscriber.find_by!(email: "plan@example.com")
+    post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "plan@snowfan.net", magnet: "ski-trip-planner" } }, as: :turbo_stream
+    subscriber = Subscriber.find_by!(email: "plan@snowfan.net")
     assert_includes response.body, "ski-trip-planner-form"
     get lead_magnet_download_path("ski-trip-planner", subscriber.token)
     assert_equal "application/pdf", response.media_type
   end
 
   test "new signups get the weekly report and can turn it off and on with their link" do
-    post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "weekly-toggle@example.com" } }
-    subscriber = Subscriber.find_by!(email: "weekly-toggle@example.com")
+    post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "weekly-toggle@snowfan.net" } }
+    subscriber = Subscriber.find_by!(email: "weekly-toggle@snowfan.net")
     assert subscriber.weekly_report
     get weekly_report_path(subscriber.token)
     assert_response :success
@@ -131,9 +131,9 @@ class SitePagesTest < ActionDispatch::IntegrationTest
 
   test "signup sends a welcome email and unsubscribe works by GET and one-click POST" do
     assert_enqueued_emails 1 do
-      post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "welcome@example.com" } }, as: :turbo_stream
+      post subscribers_path, params: { subscriber: { key: Subscriber.form_key(10.seconds.ago), email: "welcome@snowfan.net" } }, as: :turbo_stream
     end
-    subscriber = Subscriber.find_by!(email: "welcome@example.com")
+    subscriber = Subscriber.find_by!(email: "welcome@snowfan.net")
     get unsubscribe_path(subscriber.token)
     assert_response :success
     assert subscriber.reload.unsubscribed_at
@@ -146,20 +146,43 @@ class SitePagesTest < ActionDispatch::IntegrationTest
   test "signup without the page key (a script) is answered normally but saves and sends nothing" do
     assert_no_difference -> { Subscriber.count } do
       assert_no_enqueued_emails do
-        post subscribers_path, params: { subscriber: { email: "stranger@example.com" } }, as: :turbo_stream
+        post subscribers_path, params: { subscriber: { email: "stranger@snowfan.net" } }, as: :turbo_stream
       end
     end
     assert_response :success
     assert_no_difference -> { Subscriber.count } do
-      post subscribers_path, params: { subscriber: { email: "fast@example.com", key: Subscriber.form_key } }, as: :turbo_stream
+      post subscribers_path, params: { subscriber: { email: "fast@snowfan.net", key: Subscriber.form_key } }, as: :turbo_stream
     end
   end
 
+  test "signup that fills the hidden honeypot saves nothing; junk domains get a visible error" do
+    key = Subscriber.form_key(10.seconds.ago)
+    assert_no_difference -> { Subscriber.count } do
+      post subscribers_path, params: { subscriber: { email: "pot@snowfan.net", website_url: "http://spam.biz", key: key } }, as: :turbo_stream
+      post subscribers_path, params: { subscriber: { email: "x@mailinator.com", key: key } }, as: :turbo_stream
+      post subscribers_path, params: { subscriber: { email: "b@b.com", key: key } }
+    end
+    assert_match "valid email", flash[:notice]
+  end
+
+  test "rack attack caps signups per address and per visitor, using the real IP behind Railway's proxies" do
+    Rack::Attack.cache.store = ActiveSupport::Cache::MemoryStore.new
+    key = Subscriber.form_key(10.seconds.ago)
+    3.times { |i| post subscribers_path, params: { subscriber: { email: "victim@snowfan.net", key: key } }, headers: { "X-Forwarded-For" => "1.2.3.#{i}, 9.9.9.9" } }
+    post subscribers_path, params: { subscriber: { email: "victim@snowfan.net", key: key } }, headers: { "X-Forwarded-For" => "1.2.3.99, 9.9.9.9" }
+    assert_response :too_many_requests
+    5.times { |i| post subscribers_path, params: { subscriber: { email: "p#{i}@snowfan.net", key: key } }, headers: { "X-Forwarded-For" => "5.5.5.5, 9.9.9.#{i}" }, env: { "REMOTE_ADDR" => "100.64.0.#{i}" } }
+    post subscribers_path, params: { subscriber: { email: "p9@snowfan.net", key: key } }, headers: { "X-Forwarded-For" => "5.5.5.5, 9.9.9.9" }
+    assert_response :too_many_requests
+  ensure
+    Rack::Attack.cache.store = Rails.cache
+  end
+
   test "welcome emails stop at the hourly cap" do
-    Subscriber::WELCOMES_PER_HOUR.times { |i| Subscriber.create!(email: "w#{i}@example.com", welcomed_at: Time.current) }
+    Subscriber::WELCOMES_PER_HOUR.times { |i| Subscriber.create!(email: "w#{i}@snowfan.net", welcomed_at: Time.current) }
     assert_difference -> { Subscriber.count }, 1 do
       assert_no_enqueued_emails do
-        post subscribers_path, params: { subscriber: { email: "late@example.com", key: Subscriber.form_key(10.seconds.ago) } }, as: :turbo_stream
+        post subscribers_path, params: { subscriber: { email: "late@snowfan.net", key: Subscriber.form_key(10.seconds.ago) } }, as: :turbo_stream
       end
     end
   end

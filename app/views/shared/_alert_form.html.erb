@@ -4,6 +4,7 @@
   <p class="alert-on-blurb text-slate-300 text-sm mb-4">Notifications are on. Want the free Thursday Powder Report by email too?</p>
   <p class="alert-blurb text-slate-300 text-sm mb-4"><% if blurb %><%= blurb %><% else %><%= resort ? "We'll email you when #{resort.name}'s forecast calls for a big dump." : "We'll email you when a big storm lines up anywhere SnowWay tracks." %> You'll also get our free weekly snow report on Thursdays. No spam, unsubscribe anytime.<% end %></p>
   <%= form_with model: Subscriber.new, url: subscribers_path, class: "flex flex-col sm:flex-row gap-2" do |f| %>
+    <%= render "shared/signup_trap" %>
     <%= f.hidden_field :resort_id, value: resort&.id %>
     <%= f.label :email, "Email address", class: "sr-only" %>
     <%= f.email_field :email, required: true, placeholder: "you@example.com", autocomplete: "email", class: "flex-1 bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400" %>

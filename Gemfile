@@ -85,3 +85,5 @@ gem "googleauth", "~> 1.17"
 gem "web-push", "~> 3.1"
 
 gem "apnotic", "~> 1.8"
+
+gem "rack-attack", "~> 6.7"

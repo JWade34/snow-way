@@ -3,9 +3,10 @@ class SubscribersController < ApplicationController
   skip_forgery_protection only: [ :unsubscribe, :weekly ] # one-click unsubscribe POSTs from mail clients
 
   def create
-    # A bot (no page key, or submitted instantly): answer like a normal signup but save and send nothing.
-    unless Subscriber.human_form?(params.dig(:subscriber, :key))
-      Rails.logger.warn("[signup] blocked bot signup from #{request.remote_ip}")
+    # A bot (no page key, submitted instantly, or filled the hidden honeypot): answer like a normal signup but save
+    # and send nothing. Throttles per visitor and per address live in config/initializers/rack_attack.rb.
+    if !Subscriber.human_form?(params.dig(:subscriber, :key)) || params.dig(:subscriber, :website_url).present?
+      Rails.logger.warn("[signup] blocked bot signup from #{request.headers['X-Forwarded-For'].to_s.split(',').first || request.remote_ip}")
       @subscriber = Subscriber.new(email: params.dig(:subscriber, :email).to_s)
       @saved = true
       return respond_to do |format|
@@ -21,7 +22,8 @@ class SubscribersController < ApplicationController
                                   source: (@magnet || request.referer.to_s).truncate(255),
                                   page_path: referer_path, weekly_report: true) # the form's consent text names the weekly report
     newly_created = @subscriber.new_record?
-    @saved = @subscriber.save
+    # Reserved, probe and throwaway domains could be a typo, so say so instead of faking success.
+    @saved = EmailPolicy.acceptable?(@subscriber.email) && @subscriber.save
     if @saved && (newly_created || @magnet)
       @subscriber.update_columns(unsubscribed_at: nil)
       if Subscriber.welcome_allowed?

@@ -8,6 +8,7 @@
   <p id="<%= id %>-signup-heading" class="font-bold text-white leading-snug"><%= offer[:heading] %></p>
   <p class="text-slate-300 text-sm mb-3"><%= offer[:sub] %></p>
   <%= form_with model: Subscriber.new, url: subscribers_path, class: "flex flex-col sm:flex-row gap-2" do |f| %>
+    <%= render "shared/signup_trap" %>
     <%= f.hidden_field :magnet, value: magnet %>
     <%= f.label :email, "Email address", class: "sr-only", for: "#{id}_signup_email" %>
     <%= f.email_field :email, id: "#{id}_signup_email", required: true, placeholder: "you@example.com", autocomplete: "email", class: "flex-1 bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400" %>

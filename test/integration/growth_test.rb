@@ -23,8 +23,8 @@ class GrowthTest < ActionDispatch::IntegrationTest
   end
 
   test "signups remember the page they came from" do
-    post "/subscribers", params: { subscriber: { email: "a@example.com", key: Subscriber.form_key(10.seconds.ago) } }, headers: { "Referer" => "https://www.example.com/resorts/vail" }
-    assert_equal "/resorts/vail", Subscriber.find_by(email: "a@example.com").page_path
+    post "/subscribers", params: { subscriber: { email: "a@snowfan.net", key: Subscriber.form_key(10.seconds.ago) } }, headers: { "Referer" => "https://www.example.com/resorts/vail" }
+    assert_equal "/resorts/vail", Subscriber.find_by(email: "a@snowfan.net").page_path
   end
 
   test "growth tab and weekly email show the funnel by page" do
@@ -91,7 +91,7 @@ class GrowthTest < ActionDispatch::IntegrationTest
       { date: day, source: "google", page: "/guides/b", query: "", clicks: 100, impressions: 2000, position: 5.0 },
       { date: day, source: "google", page: "/guides/tiny", query: "", clicks: 3, impressions: 90, position: 9.0 }
     ])
-    4.times { |i| Subscriber.create!(email: "s#{i}@example.com", page_path: "/guides/a", created_at: day.noon) }
+    4.times { |i| Subscriber.create!(email: "s#{i}@snowfan.net", page_path: "/guides/a", created_at: day.noon) }
     6.times { AffiliateClick.create!(page_path: "/guides/a", merchant: "rei", created_at: day.noon) }
     AiCitationCheck.create!(checked_on: day, engine: "chatgpt-search", query: "aspen vs vail", cited: false,
                             sources: [ "https://www.onthesnow.com/x", "https://onthesnow.com/y" ])
