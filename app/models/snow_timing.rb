@@ -7,7 +7,9 @@ class SnowTiming
   FILE = Rails.root.join("db/station_monthly_snow.yml")
   MONTHS = [ 11, 12, 1, 2, 3, 4, 5 ].freeze
   DAYS = { 11 => 30, 12 => 31, 1 => 31, 2 => 28, 3 => 31, 4 => 30, 5 => 31 }.freeze
-  PUBLISHED = %w[Colorado].freeze # add a state once its page has been reviewed (docs/growth/data-studies.md)
+  PUBLISHED = [ "Colorado", "Lake Tahoe" ].freeze # add a state or area once its page has been reviewed (docs/growth/data-studies.md)
+  # Areas that cross state lines use the resort list of the matching Region group instead of a state.
+  AREAS = [ "Lake Tahoe" ].freeze
   MIN_RESORTS = 5
 
   attr_reader :name, :resorts
@@ -22,8 +24,9 @@ class SnowTiming
   def self.all
     @all = nil if Rails.env.development?
     @all ||= PUBLISHED.filter_map do |state|
-      st = StateBestTime.for_state(state) or next
-      rs = st.resorts.select { |r| water(r) && MONTHS.all? { |m| water(r)[m] && PowderOdds.measured(r)&.dig(m) } }
+      candidates = AREAS.include?(state) ? Resort.all.select(&Region::GROUPS.fetch(state)) : StateBestTime.for_state(state)&.resorts
+      next unless candidates
+      rs = candidates.select { |r| water(r) && MONTHS.all? { |m| water(r)[m] && PowderOdds.measured(r)&.dig(m) } }
       new(state, rs) if rs.size >= MIN_RESORTS
     end
   end
@@ -41,7 +44,11 @@ class SnowTiming
   def to_param = slug
   def path = "/when-does-it-snow-in-#{slug}"
   def month_name(m) = Date::MONTHNAMES[m]
-  def state_best_time = StateBestTime.for_state(name)
+  def area? = AREAS.include?(name)
+  def state_best_time = area? ? nil : StateBestTime.for_state(name)
+
+  # The region page that ranks this week's snow: the group page for an area, the state page otherwise.
+  def hub = area? ? slug : resorts.first.region_slug
 
   # One resort per SNOTEL station, so a shared station isn't counted twice.
   def stations = @stations ||= resorts.uniq { |r| PowderOdds.station(r)&.dig("triplet") || r.slug }
@@ -83,8 +90,17 @@ class SnowTiming
     s, core = snowiest_month, core_months
     "At #{name} ski areas, snow falls in every month from November through May, and #{month_name(s)} is the snowiest month. " \
       "Across #{stations.size} #{name} ski resorts with USDA snow stations, #{month_name(s)} brings #{share[s]}% of the season's new snow " \
-      "and new snow on #{odds[s]}% of days. #{months_range(core)} #{core.size > 1 ? "each get" : "gets"} new snow on about " \
-      "#{core.map { |m| odds[m] }.min}-#{core.map { |m| odds[m] }.max}% of days; November starts at #{odds[11]}% and May still sees new snow on #{odds[5]}% of days."
+      "and new snow on #{odds[s]}% of days. #{core_sentence} November starts at #{odds[11]}% and May still sees new snow on #{odds[5]}% of days."
+  end
+
+  # Several midwinter months at about the same frequency, or (when one month stands out) the December-March total.
+  def core_sentence
+    core = core_months
+    if core.size > 1
+      "#{months_range(core)} each get new snow on about #{core.map { |m| odds[m] }.min}-#{core.map { |m| odds[m] }.max}% of days;"
+    else
+      "December through March bring #{[ 12, 1, 2, 3 ].sum { |m| share[m] }}% of the season's new snow, with new snow on #{[ 12, 1, 2, 3 ].map { |m| odds[m] }.minmax.join("-")}% of days."
+    end
   end
 
   def faqs

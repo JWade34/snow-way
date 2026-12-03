@@ -73,7 +73,7 @@
       </table>
     </div>
 
-    <% if WhiteChristmas.rows.any? %><p class="text-slate-400 text-sm -mt-5 mb-8">How often is Christmas Day snowy on the mountain? See the <%= link_to "white Christmas odds at ski resorts", white_christmas_path, class: "text-cyan-300 underline underline-offset-2" %>, measured every Christmas since <%= WhiteChristmas.first_year %>.</p><% end %>
+    <% if WhiteChristmas.rows.any? %><p class="text-slate-400 text-sm -mt-5 mb-8">How often is Christmas Day snowy on the mountain? See the <%= link_to "white Christmas odds at ski resorts", white_christmas_path, class: "text-cyan-300 underline underline-offset-2" %>, measured every Christmas since <%= WhiteChristmas.first_year %>.<% if (timing = SnowTiming.all.find { |x| x.slug == t.slug }) %> For the rest of the winter, see <%= link_to "when it snows at #{timing.name}", snow_timing_path(timing), class: "text-cyan-300 underline underline-offset-2" %>, month by month.<% end %></p><% end %>
 
     <% if t.resort_notes.any? %>
       <h2 class="text-xl font-bold mb-3">Know before you go</h2>

@@ -143,6 +143,8 @@
     <% end %>
     <% if (state_time = StateBestTime.for_state(@region.name)) %>
       <p class="mb-8 text-sm text-slate-300">When to go: the <%= link_to "best time to ski in #{@region.name} for powder", state_best_time_path(state_time), class: "text-cyan-300 underline underline-offset-2" %> (<%= state_time.month_name(state_time.best_month) %>, from 10 seasons of measured snow)<% if (timing = SnowTiming.for_state(@region.name)) %>, and <%= link_to "when it snows in #{@region.name}", snow_timing_path(timing), class: "text-cyan-300 underline underline-offset-2" %> month by month<% end %>.</p>
+    <% elsif (timing = SnowTiming.for_state(@region.name)) %>
+      <p class="mb-8 text-sm text-slate-300">When to go: <%= link_to "when it snows at #{@region.name}", snow_timing_path(timing), class: "text-cyan-300 underline underline-offset-2" %> month by month (<%= timing.month_name(timing.snowiest_month) %> is snowiest, from 10 seasons of measured snow).</p>
     <% end %>
     <%# Trip pages for this region's resorts: head-to-heads, drives from nearby cities, Christmas towns. %>
     <% ids = @resorts.map(&:id).to_set %>

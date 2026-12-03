@@ -6,6 +6,7 @@ namespace :resorts do
     require "net/http"
     stations = YAML.load_file(Rails.root.join("db/snow_stations.yml"))
     only = ENV["STATES"].to_s.split(",").map(&:strip)
+    slugs = ENV["SLUGS"].to_s.split(",").map(&:strip)
     file = Rails.root.join("db/station_monthly_snow.yml")
     out = File.exist?(file) ? YAML.load_file(file) : { "resorts" => {} }
     out["source"] = "USDA NRCS SNOTEL station measurements, July 2015 to June 2025. New-snow water is the daily rise in the snow " \
@@ -15,6 +16,7 @@ namespace :resorts do
     stations["resorts"].each do |slug, st|
       r = Resort.find_by(slug: slug) or next
       next if only.any? && !only.include?(r.state_province)
+      next if slugs.any? && !slugs.include?(slug)
       next unless PowderOdds.measured(r) # only stations the site already uses
       uri = URI("https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?" + { stationTriplets: st["triplet"], elements: "WTEQ,TAVG",
         duration: "DAILY", beginDate: "2015-06-30", endDate: "2025-06-30" }.to_query)

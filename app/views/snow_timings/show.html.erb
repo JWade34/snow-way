@@ -1,7 +1,7 @@
 <% t = @timing %>
 <% s = t.snowiest_month %>
 <% faqs = t.faqs %>
-<% hub = t.resorts.first.region_slug %>
+<% hub = t.hub %>
 <% best = t.state_best_time %>
 <% lo, hi = t.elevations.minmax %>
 <% content_for(:title, fit_title("When Does It Snow in #{t.name}? Month-by-Month Snow Data | SnowWay", "When Does It Snow in #{t.name}? Snow by Month | SnowWay", "When Does It Snow in #{t.name}? | SnowWay")) %>
@@ -86,6 +86,6 @@
 
     <%= render "shared/faq", faqs: faqs, heading: "When does it snow in #{t.name}: quick answers" %>
 
-    <p id="how-we-count" class="text-slate-400 text-sm mb-6 scroll-mt-20">How we count: <%= SnowTiming.data["source"] %> Each resort is matched by hand to one USDA SNOTEL station on the mountain or in the same drainage. The state averages use <%= t.stations.size %> stations, one per resort: <%= t.stations.map(&:name).to_sentence %>. "Days with new snow" uses the same rule as the <%= link_to "powder day odds study", powder_study_path, class: "underline underline-offset-2" %>. Data: <a href="https://wcc.sc.egov.usda.gov" rel="nofollow noopener" class="underline underline-offset-2">USDA NRCS Snow Survey</a>.</p>
+    <p id="how-we-count" class="text-slate-400 text-sm mb-6 scroll-mt-20">How we count: <%= SnowTiming.data["source"] %> Each resort is matched by hand to one USDA SNOTEL station on the mountain or in the same drainage. The averages use <%= t.stations.size %> stations, one per resort: <%= t.stations.map(&:name).to_sentence %>. "Days with new snow" uses the same rule as the <%= link_to "powder day odds study", powder_study_path, class: "underline underline-offset-2" %>. Data: <a href="https://wcc.sc.egov.usda.gov" rel="nofollow noopener" class="underline underline-offset-2">USDA NRCS Snow Survey</a>.</p>
   </main>
 </div>
