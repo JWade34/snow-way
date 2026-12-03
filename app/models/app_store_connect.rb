@@ -11,6 +11,13 @@ class AppStoreConnect
   HOST = "https://api.appstoreconnect.apple.com".freeze
   REPORTS = { downloads: "App Downloads Standard", engagement: "App Store Discovery and Engagement Standard" }.freeze
 
+  # The .p8 key as pasted on Railway, which often turns its line breaks into spaces or "\n": keep only the base64
+  # body between the BEGIN and END lines (or the whole value if those were left off) and read that.
+  def self.private_key(value)
+    body = value.to_s.gsub("\\n", "\n").sub(/-----BEGIN [A-Z ]+-----/, "").sub(/-----END [A-Z ]+-----/, "").gsub(/\s+/, "")
+    OpenSSL::PKey.read(Base64.decode64(body))
+  end
+
   def self.configured? = %w[ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY].all? { |k| ENV[k].present? }
 
   # Rows for AppStoreStat.store!, from the daily report files Apple has made (last `instances` days).
@@ -88,7 +95,7 @@ class AppStoreConnect
   end
 
   def token
-    key = OpenSSL::PKey::EC.new(ENV["ASC_PRIVATE_KEY"].to_s.gsub("\\n", "\n"))
+    key = self.class.private_key(ENV["ASC_PRIVATE_KEY"])
     now = Time.current.to_i
     JWT.encode({ iss: ENV["ASC_ISSUER_ID"], iat: now, exp: now + 15.minutes, aud: "appstoreconnect-v1" }, key, "ES256", { kid: ENV["ASC_KEY_ID"], typ: "JWT" })
   end

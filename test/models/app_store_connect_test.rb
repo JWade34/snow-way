@@ -32,4 +32,11 @@ class AppStoreConnectTest < ActiveSupport::TestCase
     assert_not AppStoreConnect.configured?
     assert_nothing_raised { AppStoreSyncJob.perform_now }
   end
+
+  test "the key reads however Railway kept its line breaks" do
+    pem = OpenSSL::PKey::EC.generate("prime256v1").private_to_pem
+    [ pem, pem.gsub("\n", " "), pem.gsub("\n", "\\n"), pem.lines[1..-2].join ].each do |pasted|
+      assert_equal "prime256v1", AppStoreConnect.private_key(pasted).group.curve_name
+    end
+  end
 end
