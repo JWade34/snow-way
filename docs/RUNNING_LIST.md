@@ -13,7 +13,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 | 1 | Founding membership in Stripe: Payment Link, webhook, 3 Railway variables. Confirm the terms ($19, Pro free for 2027-28 and 2028-29) | J | Built and live, hidden until set up |
 | 2 | Resend Pro upgrade ($20/mo). The free cap blocks list growth | J | Waiting |
 | 3 | Send the welcome note to subscribers (/admin/subscribers) | J | Waiting, after #2 |
-| 4 | Send the forecaster pitches: 3 email drafts in jm Drafts, 2 paste-ready messages in `docs/outreach/2026-12-forecaster-pitches.md` | J | Drafts ready 12/4 |
+| 4 | Forecaster pitches round 1: 3 emails sent 12/4 (Josh Fox, Errol Kerr, Mammoth Snowman). Still to paste: Gorge Is My Gym DM and Seth's Weather form (`docs/outreach/2026-12-forecaster-pitches.md`) | J | Emails sent 12/4. Follow up Dec 11 if no reply |
 | 5 | Post the storm call card on the next storm day and the weekend card Thursday (/admin, Share cards: image, caption, tagged link) | J | Cards live 12/4 |
 | 6 | Build the "forecaster's take" block on resort and region pages | C | Starts when the first forecaster says yes |
 | 7 | Add short "Is OpenSnow worth it / free / cost" answers to /snowway-vs-opensnow with sourced prices (check its guard first) | C | Next |
