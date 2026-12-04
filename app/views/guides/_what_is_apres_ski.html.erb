@@ -30,6 +30,14 @@
     <tr><th scope="row"><%= link_to "Breckenridge", winter_town_path("breckenridge") %></th><td><a href="https://breckenridgedistillery.com/tours/" rel="nofollow noopener">Breckenridge Distillery</a></td><td>Tours end with a bourbon tasting (21+), plus a tasting room on Main Street.</td></tr>
   </tbody>
 </table>
+<h3 id="famous">Famous après-ski bars</h3>
+<ul>
+  <li><strong><a href="https://www.mangymoose.com" rel="nofollow noopener">Mangy Moose</a>, Teton Village (Jackson Hole):</strong> open in Teton Village since 1967, with a saloon that doubles as a live music venue.</li>
+  <li><strong><a href="https://www.milliondollarcowboybar.com" rel="nofollow noopener">Million Dollar Cowboy Bar</a>, Jackson:</strong> on Cache Street in the middle of town, billed as "The Legendary Wyoming Watering Hole," with live music.</li>
+  <li><strong><a href="https://www.thelittlenell.com/dine/ajax-tavern" rel="nofollow noopener">Ajax Tavern</a>, Aspen:</strong> at the base of Aspen Mountain next to the Silver Queen Gondola, so you can ski right to it.</li>
+  <li><strong><a href="https://www.aspensnowmass.com/our-mountains/aspen-highlands" rel="nofollow noopener">Cloud Nine Alpine Bistro</a>, Aspen Highlands:</strong> an alpine bistro known for fondue and views of the Maroon Bells.</li>
+  <li><strong><a href="https://www.mooserwirt.at" rel="nofollow noopener">MooserWirt</a>, St. Anton, Austria:</strong> a famous Alps après bar since 1989. Two DJs start at 3:30 pm and it closes at 8 pm.</li>
+</ul>
 <p>Not into bars? Hot springs make the best après there is. See <%= link_to "hot springs in Colorado", colorado_hot_springs_path %>, many of them close to ski resorts, and the <%= link_to "best ski towns in the US", ski_towns_path %> for towns where après spills onto a real main street.</p>
 
 <h2>What to wear to après-ski (and the après-ski look)</h2>
@@ -74,9 +82,10 @@
 <ul>
   <li><a href="https://www.merriam-webster.com/dictionary/apr%C3%A8s-ski" rel="nofollow noopener">Merriam-Webster: après-ski</a></li>
   <li><a href="https://en.wikipedia.org/wiki/Apr%C3%A8s-ski" rel="nofollow noopener">Wikipedia: Après-ski</a></li>
-  <li>Spot details come from each business's official page (linked above), checked 2026-11-08.</li>
+  <li>Spot details come from each business's official page (linked above), checked 2026-11-08. Famous bars checked 2026-12-04.</li>
 </ul>
 <% faqs.unshift({ question: "Where are the best après-ski spots?", answer: "Close to the lifts or a short walk into town. Examples SnowWay has checked: High West Saloon in Park City, von Trapp Bierhall and The Alchemist in Stowe, Mammoth Brewing in Mammoth Lakes, Whistler Brewing and Scandinave Spa in Whistler, and Breckenridge Distillery's Main Street tasting room." }) %>
+<% faqs << { question: "What are the most famous après-ski bars?", answer: "In North America, the Mangy Moose in Teton Village (open since 1967), the Million Dollar Cowboy Bar in Jackson, and Ajax Tavern at the base of Aspen Mountain are classics. In the Alps, MooserWirt in St. Anton, Austria has run its DJ après since 1989." } %>
 <% faqs << { question: "What does après-ski mean?", answer: "Après-ski is French for \"after ski.\" It refers to the social time after the lifts close, when skiers and snowboarders relax with food, drinks, music, or a hot tub." } %>
 <% faqs << { question: "What time does après-ski start?", answer: "Usually mid-to-late afternoon, as the lifts begin to close, and it typically winds down by early evening." } %>
 <% faqs << { question: "What do you wear to après-ski?", answer: "Most people wear their ski clothes. Changing out of ski boots into warm winter boots, unzipping layers, and adding a beanie makes it more comfortable." } %>
