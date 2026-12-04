@@ -110,7 +110,7 @@ class PushAlertsTest < ActionDispatch::IntegrationTest
     assert_equal "POWDER_ALERT", small[:category]
     assert_equal "active", small[:level]
     assert_match %r{\Ahttps://snowway.app/og/resorts/#{vail.slug}.png}, small[:image]
-    assert_match %r{/resorts/#{vail.slug}/where-to-stay\?utm_source=push}, small[:stay_url]
+    assert_match %r{/resorts/#{vail.slug}/stay\?utm_source=push}, small[:stay_url]
     assert_equal "time-sensitive", PowderAlertJob.push_message([ [ vail, 20.0 ] ])[:level]
 
     sub = PushSubscription.create!(platform: "ios", endpoint: "b" * 64, p256dh: "", auth: "", resort: vail)

@@ -1,0 +1,49 @@
+<% name = @resort.name %>
+<% dates = "#{@checkin.strftime("%a %b %-d")} to #{@checkout.strftime("%a %b %-d")}" %>
+<% nights = (@checkout - @checkin).to_i %>
+<% content_for(:title, "Places to Stay Near #{name}, #{@checkin.strftime("%b %-d")} to #{@checkout.strftime("%b %-d")} | SnowWay") %>
+<% content_for(:description, "Hotels, condos and rentals near #{name} for #{dates}.") %>
+<% content_for(:robots, "noindex, nofollow") %>
+<% content_for(:stay22_now, "1") %>
+
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-2xl mx-auto px-4 sm:px-6 py-8">
+    <p class="text-cyan-300 text-xs font-bold uppercase tracking-widest mb-2"><%= @storm ? "Powder trip" : "Places to stay" %></p>
+    <h1 class="text-3xl font-extrabold leading-tight mb-3">Places to stay near <%= name %></h1>
+    <p class="text-slate-300 mb-1"><strong class="text-white"><%= dates %></strong> · <%= pluralize(nights, "night") %> · <%= pluralize(@adults, "adult") %></p>
+    <% if @storm %>
+      <p class="text-slate-300 mb-6">❄️ <strong class="text-cyan-300"><%= inches(@storm[:total]) %></strong> of snow is forecast for <%= name %> in the next 7 days, heaviest <%= @storm[:peak] == Date.current ? "today" : @storm[:peak].strftime("%A") %>. Rooms go fast on powder weeks, so book something you can cancel.</p>
+    <% elsif @summary.has_forecast? %>
+      <p class="text-slate-300 mb-6"><%= inches(@summary.total) %> of snow is forecast for <%= name %> in the next 7 days. Book something you can cancel, then watch the forecast.</p>
+    <% else %>
+      <p class="text-slate-300 mb-6">Book something you can cancel, then watch the <%= name %> forecast.</p>
+    <% end %>
+
+    <div data-booking data-placement="stay_page" class="grid gap-3 mb-6">
+      <a href="<%= Affiliate.hotels_url(@resort, checkin: @checkin, checkout: @checkout, adults: @adults) %>" target="_blank" rel="sponsored nofollow noopener" data-label="stay_hotels"
+         class="block bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-extrabold text-lg rounded-2xl py-4 text-center transition">Hotels near <%= name %> ↗</a>
+      <a href="<%= Affiliate.vrbo_url(@resort, checkin: @checkin, checkout: @checkout, adults: @adults) %>" target="_blank" rel="sponsored nofollow noopener" data-label="stay_vrbo"
+         class="block border border-slate-600 hover:border-cyan-400 font-bold rounded-2xl py-4 text-center transition">Condos and houses on Vrbo ↗</a>
+      <% if @resort.nearest_airport_code.present? %>
+        <a href="<%= Affiliate.flights_url(@resort.nearest_airport_code, checkin: @checkin, checkout: @checkout) %>" target="_blank" rel="sponsored nofollow noopener" data-label="stay_flights"
+           class="block text-center text-cyan-300 underline underline-offset-4 py-2">Flights to <%= @resort.nearest_airport_code %> for these dates ↗</a>
+      <% end %>
+    </div>
+
+    <% if (map_url = Affiliate.stay22_map_url(@resort, checkin: @checkin, checkout: @checkout)) %>
+      <h2 class="text-xl font-bold mb-3">Map of places to stay</h2>
+      <div data-booking data-placement="stay_page_map" class="relative rounded-xl border border-slate-700 bg-slate-800/40 overflow-hidden" style="height:420px">
+        <div class="absolute inset-0 flex items-center justify-center text-center p-6 text-slate-400 text-sm"><p>Hotels and rentals near <%= name %> load here.</p></div>
+        <iframe src="<%= map_url %>" title="Places to stay near <%= name %>" width="100%" height="420" class="relative block" style="background:transparent" loading="lazy"></iframe>
+      </div>
+    <% end %>
+    <%= affiliate_disclosure("Prices are for #{dates}; change dates on the next page. Bookings may earn SnowWay a commission at no extra cost to you.", css: "mt-2 mb-8") %>
+
+    <ul class="space-y-2 text-slate-300 mb-10">
+      <li><%= link_to "#{name} snow forecast", resort_path(@resort), class: "text-cyan-300 underline underline-offset-2" %>, updated every 6 hours</li>
+      <% if @lodging %><li><%= link_to "Where to stay in #{name}", where_to_stay_resort_path(@resort), class: "text-cyan-300 underline underline-offset-2" %>: the best areas, compared</li><% end %>
+      <li><%= link_to "Plan the trip with friends", new_crew_path, class: "text-cyan-300 underline underline-offset-2" %>: one link for the group chat</li>
+    </ul>
+  </main>
+</div>

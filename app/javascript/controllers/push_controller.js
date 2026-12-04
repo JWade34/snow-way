@@ -6,7 +6,7 @@ import { Controller } from "@hotwired/stimulus"
 // iPhone, Firebase Cloud Messaging on Android. The layout's native-push meta says the server can send to this app.
 // One device can follow several resorts; each alert is remembered in localStorage so the button shows "on".
 export default class extends Controller {
-  static targets = ["offer", "on", "blocked", "ios", "error", "button", "deals", "weekly", "weeklyNote"]
+  static targets = ["offer", "on", "blocked", "ios", "error", "button", "deals", "weekly", "weeklyNote", "settings"]
   static values = { resortId: String, placement: String, crewToken: String }
 
   connect() {
@@ -96,6 +96,8 @@ export default class extends Controller {
     const map = { offer: this.offerTargets, on: this.onTargets, blocked: this.blockedTargets, ios: this.iosTargets }
     Object.entries(map).forEach(([name, els]) => els.forEach((el) => el.classList.toggle("hidden", name !== state)))
     this.element.classList.toggle("hidden", state === "none")
+    // iPhone app: Apple only shows its prompt once, so after a "Don't Allow" the way back is the Settings app.
+    this.settingsTargets.forEach((b) => b.classList.toggle("hidden", !(state === "blocked" && this.native && this.platform === "ios")))
     this.element.closest("#alert-form")?.setAttribute("data-push-state", state) // app CSS: notifications before email
   }
 
@@ -183,6 +185,12 @@ export default class extends Controller {
       this.refresh()
       window.dispatchEvent(new CustomEvent("snowway:push-changed"))
     }
+  }
+
+  // Opens SnowWay's page in the iPhone Settings app (the app-settings: link, handed to iOS by the app's web view).
+  openSettings() {
+    this.capture("push_open_settings")
+    window.location.href = "app-settings:"
   }
 
   async disable() {

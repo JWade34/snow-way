@@ -10,7 +10,7 @@ class FollowUpEmailJobTest < ActiveJob::TestCase
     text = mail.text_part.body.to_s
     assert_match "Thanks so much for signing up for #{resorts(:vail).name} alerts!", text
     assert_match "/resorts/#{resorts(:vail).slug}/best-time-to-ski?utm_source=email", text
-    assert_match "/resorts/#{resorts(:vail).slug}/where-to-stay", text
+    assert_match "/resorts/#{resorts(:vail).slug}/stay", text
     assert_match "snowway.app/crew?", text
     assert_no_match "—", text + mail.html_part.body.to_s
 

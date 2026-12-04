@@ -13,7 +13,7 @@
   </table>
 <% end %>
 <% if r.picks.any? %>
-  <p style="margin:0 0 20px;"><strong>Heading up <%= r.weekend_label %>?</strong> <%= r.picks.map { |x| "<a href=\"#{Affiliate.hotels_url(x.resort, checkin: r.weekend[:checkin], checkout: r.weekend[:checkout])}\" style=\"color:#0891b2;\">rooms near #{ERB::Util.html_escape(x.resort.name)}</a>" }.join(" · ").html_safe %></p>
+  <p style="margin:0 0 20px;"><strong>Heading up <%= r.weekend_label %>?</strong> <%= r.picks.map { |x| "<a href=\"#{Affiliate.stay_link(x.resort, checkin: r.weekend[:checkin], checkout: r.weekend[:checkout], utm: "utm_source=email&utm_medium=new_england_report&utm_campaign=weekend_rooms")}\" style=\"color:#0891b2;\">rooms near #{ERB::Util.html_escape(x.resort.name)}</a>" }.join(" · ").html_safe %></p>
 <% end %>
 <p style="margin:0 0 20px;"><a href="https://snowway.app/new-england" style="display:inline-block;background:#06b6d4;color:#0f172a;font-weight:bold;text-decoration:none;padding:12px 20px;border-radius:8px;">Every New England resort, updated every 6 hours</a></p>
 <p style="margin:0 0 20px;color:#64748b;font-size:13px;">Forecasts are weather-model estimates from Open-Meteo. Beyond 3 days they shift, so check again the day before you drive up. Room links may earn SnowWay a commission.</p>

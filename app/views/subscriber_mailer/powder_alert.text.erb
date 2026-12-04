@@ -1,6 +1,7 @@
 <% resort, inches = @alerts.first %>
 POWDER ALERT: <%= resort.name %> is forecast <%= inches.round(1) %>" in the next 3 days.
 Snow report: https://snowway.app/resorts/<%= resort.slug %>
+Places to stay for the storm: <%= Affiliate.stay_link(resort, utm: "utm_source=email&utm_medium=powder_alert&utm_campaign=storm_stay") %>
 <% if @alerts.size > 1 %>
 Also getting snow:
 <% @alerts.drop(1).each do |r, amount| %>- <%= r.name %> (<%= r.state_province %>): <%= amount.round(1) %>"

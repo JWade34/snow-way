@@ -30,9 +30,16 @@
     <% if native_push? %>
     <section data-welcome-target="step" data-step="alerts" class="hidden text-center">
       <p class="text-cyan-300 text-sm font-bold uppercase tracking-widest mb-2">Step 2 of 4</p>
-      <div class="text-6xl mb-4" aria-hidden="true">🔔</div>
       <h2 class="text-3xl font-extrabold leading-tight mb-3">Want a heads-up before big storms?</h2>
-      <p class="text-slate-300 text-lg leading-relaxed mb-8">We only ping you when a big storm lines up. A few times a season, never spam.</p>
+      <p class="text-slate-300 text-lg leading-relaxed mb-5">We'll tell you when a big storm is coming to <span data-welcome-target="passName">a mountain you can ski</span>, in time to plan the trip. Never spam.</p>
+      <%# A real-looking notification built from this week's forecast on their pass (welcome#preview). People say yes
+          more often when they can see exactly what they'll get. %>
+      <div data-welcome-target="sample" class="text-left rounded-2xl bg-white/10 backdrop-blur border border-white/15 px-4 py-3 mb-2 shadow-xl" aria-label="Example notification">
+        <div class="flex items-center gap-2 text-xs text-slate-300 mb-1"><img src="/icon.png" alt="" width="18" height="18" class="w-[18px] h-[18px] rounded-[5px]"><span class="font-semibold uppercase tracking-wide">SnowWay</span><span class="ml-auto">now</span></div>
+        <p class="font-bold text-white" data-welcome-target="sampleTitle">Big storm coming to a resort near you</p>
+        <p class="text-sm text-slate-300" data-welcome-target="sampleBody">Tap for the forecast and places to stay.</p>
+      </div>
+      <p class="text-xs text-slate-400 mb-6">Example, from this week's forecast</p>
       <%# Apple 5.1.1(iv): the button says Continue and always leads to the iPhone's own prompt (no skip here). %>
       <div data-welcome-target="push"><%= render "shared/push_alert", placement: "welcome", hero: true, label: "Continue" %></div>
     </section>

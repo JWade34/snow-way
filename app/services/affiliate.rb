@@ -107,6 +107,14 @@ module Affiliate
     { total: summary.total, peak: peak.forecast_date, checkin: checkin, checkout: checkin + 3 }
   end
 
+  # SnowWay's own dated "places to stay" page (resorts#stay). Emails and notifications link here, not to Booking.com:
+  # Stay22's Let Me Allez only converts booking links into commission links on snowway.app pages.
+  def stay_link(resort, checkin: nil, checkout: nil, adults: nil, utm: nil, absolute: true)
+    query = { checkin: checkin&.iso8601, checkout: checkout&.iso8601, adults: adults }.compact.to_query
+    query = [ query.presence, utm.presence ].compact.join("&")
+    "#{"https://snowway.app" if absolute}/resorts/#{resort.slug}/stay#{"?#{query}" if query.present?}"
+  end
+
   # Stay22 lodging map centered on a resort; nil until STAY22_AID is configured.
   def stay22_map_url(resort, checkin: Date.current + 2, checkout: Date.current + 5)
     return unless stay22_aid

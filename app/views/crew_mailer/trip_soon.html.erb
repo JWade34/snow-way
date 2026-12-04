@@ -9,7 +9,7 @@
 <p style="margin:0 0 20px;"><a href="https://snowway.app/trip/<%= @trip.token %>?<%= @utm %>" style="display:inline-block;background:#06b6d4;color:#0f172a;font-weight:bold;text-decoration:none;padding:12px 20px;border-radius:8px;">See the trip plan</a></p>
 <p style="margin:0 0 8px;font-weight:bold;">Before you go</p>
 <ul style="margin:0 0 20px;padding-left:20px;">
-  <li style="margin-bottom:6px;"><a href="<%= Affiliate.hotels_url(@resort, checkin: @trip.starts_on, checkout: @trip.ends_on + 1, adults: @trip.adults) %>" style="<%= link %>">Places to stay near <%= @resort.name %></a> for your dates</li>
+  <li style="margin-bottom:6px;"><a href="<%= Affiliate.stay_link(@resort, checkin: @trip.starts_on, checkout: @trip.ends_on + 1, adults: @trip.adults, utm: @utm) %>" style="<%= link %>">Places to stay near <%= @resort.name %></a> for your dates</li>
   <li style="margin-bottom:6px;"><a href="https://snowway.app/resorts/<%= @resort.slug %>?<%= @utm %>" style="<%= link %>"><%= @resort.name %> snow report</a>, updated every 6 hours</li>
   <li style="margin-bottom:6px;"><a href="https://snowway.app/guides/ski-trip-packing-list?<%= @utm %>" style="<%= link %>">Ski trip packing list</a></li>
 </ul>

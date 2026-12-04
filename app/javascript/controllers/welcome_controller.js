@@ -7,7 +7,7 @@ const SEEN = "snowway_welcomed"
 const NEAR = "snowway_near_me"
 
 export default class extends Controller {
-  static targets = ["step", "push", "locate", "homeForm", "homeInput"]
+  static targets = ["step", "push", "locate", "homeForm", "homeInput", "passName", "sample", "sampleTitle", "sampleBody"]
 
   connect() {
     if (localStorage.getItem(SEEN)) { this.element.remove(); return }
@@ -40,7 +40,23 @@ export default class extends Controller {
     // Skip the alerts step if notifications aren't available or are already on.
     const push = this.hasPushTarget && this.pushTarget.querySelector("[data-controller=push]")
     const offered = push && !push.classList.contains("hidden") && !push.querySelector("[data-push-target=offer]")?.classList.contains("hidden")
-    offered ? this.show("alerts") : this.afterAlerts()
+    if (offered) { this.preview(pass); this.show("alerts") } else this.afterAlerts()
+  }
+
+  // Fills the alerts step's example notification with this week's snowiest resort on their pass, so they see the
+  // real thing before the iPhone's own prompt. Keeps the generic text if the forecast can't load.
+  async preview(pass) {
+    const names = { epic: "Epic", ikon: "Ikon", indy: "Indy", mountain_collective: "Mountain Collective" }
+    if (names[pass] && this.hasPassNameTarget) this.passNameTarget.textContent = `a mountain on your ${names[pass]} pass`
+    const query = names[pass] ? `&pass=${pass}` : ""
+    const data = await fetch(`/api/app/powder?limit=3${query}`).then((r) => r.json()).catch(() => null)
+    const [top, ...rest] = data?.resorts || []
+    if (!top || !this.hasSampleTitleTarget) return
+    const inches = Math.round(Number(top.next_7_days_in) || 0)
+    if (inches < 2) return
+    this.sampleTitleTarget.textContent = `${top.name}: ${inches}" of snow this week`
+    const also = rest.filter((r) => Number(r.next_7_days_in) >= 2).map((r) => `${r.name} ${Math.round(Number(r.next_7_days_in))}"`)
+    this.sampleBodyTarget.textContent = also.length ? `Also: ${also.join(", ")}. Tap for places to stay.` : "Tap for the forecast and places to stay."
   }
 
   afterAlerts() {

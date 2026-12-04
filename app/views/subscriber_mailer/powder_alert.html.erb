@@ -3,6 +3,7 @@
 <h1 style="font-size:22px;margin:0 0 12px;color:#0f172a;"><%= resort.name %>: <%= inches.round(1) %>" in the next 3 days</h1>
 <p style="margin:0 0 16px;">The mid-mountain forecast at <%= resort.name %> (<%= resort.location %>) calls for about <strong><%= inches.round(1) %>"</strong> of new snow over the next 3 days.</p>
 <p style="margin:0 0 20px;"><a href="https://snowway.app/resorts/<%= resort.slug %>" style="display:inline-block;background:#06b6d4;color:#0f172a;font-weight:bold;text-decoration:none;padding:12px 20px;border-radius:8px;">See the <%= resort.name %> snow report</a></p>
+<p style="margin:0 0 20px;">Thinking about going? <a href="<%= Affiliate.stay_link(resort, utm: "utm_source=email&utm_medium=powder_alert&utm_campaign=storm_stay") %>" style="color:#0891b2;font-weight:600;">Places to stay near <%= resort.name %> for the storm</a>. Book something you can cancel. (SnowWay may earn a commission.)</p>
 <% if @alerts.size > 1 %>
   <p style="margin:0 0 8px;font-weight:bold;">Also getting snow:</p>
   <table cellpadding="6" cellspacing="0" style="border-collapse:collapse;margin:0 0 20px;">

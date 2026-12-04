@@ -15,6 +15,7 @@ Rails.application.routes.draw do
   resources :resorts, only: [ :index, :show ] do
     get "best-time-to-ski", on: :member, to: "resorts#best_time", as: :best_time
     get "where-to-stay", on: :member, to: "resorts#where_to_stay", as: :where_to_stay
+    get "stay", on: :member, to: "resorts#stay", as: :stay # dated landing page for alert and email lodging links (noindex)
     get "lift-tickets", on: :member, to: "resorts#lift_tickets", as: :lift_tickets
     get "weather", on: :member, to: "resorts#weather", as: :weather
     get "webcams", on: :member, to: "resorts#webcams", as: :webcams

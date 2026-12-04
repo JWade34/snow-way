@@ -2,7 +2,7 @@
 <p style="margin:0 0 16px;">Hi, it's Justin from SnowWay. Thanks so much for signing up<%= " for #{@resort.name} alerts" if @resort %>!</p>
 <% if @resort %>
   <p style="margin:0 0 12px;">Here's <a href="https://snowway.app/resorts/<%= @resort.slug %>/best-time-to-ski?<%= @utm %>" style="<%= link %>">when <%= @resort.name %> usually gets the most snow</a>, month by month, from nearby snow stations.</p>
-  <p style="margin:0 0 20px;">And <a href="https://snowway.app/resorts/<%= @resort.slug %>/where-to-stay?<%= @utm %>" style="<%= link %>">places to stay near <%= @resort.name %></a> for your dates.</p>
+  <p style="margin:0 0 20px;">And <a href="<%= Affiliate.stay_link(@resort, utm: @utm) %>" style="<%= link %>">places to stay near <%= @resort.name %></a> for your dates.</p>
 <% else %>
   <p style="margin:0 0 20px;">If you're still picking a spot, here are <a href="https://snowway.app/best-places-to-ski-in-<%= @month.slug %>?<%= @utm %>" style="<%= link %>">the best places to ski in <%= @month.name %></a>.</p>
 <% end %>

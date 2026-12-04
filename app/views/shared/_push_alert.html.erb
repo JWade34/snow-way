@@ -32,7 +32,8 @@
     <%= render "shared/tip_jar", placement: "push_on" %>
     <% end %>
   </div>
-  <p data-push-target="blocked" class="hidden text-slate-400">Notifications are blocked for snowway.app. To get alerts here, allow them in your browser's site settings.</p>
+  <p data-push-target="blocked" class="hidden text-slate-400"><span class="web-only">Notifications are blocked for snowway.app. To get alerts here, allow them in your browser's site settings.</span><span class="app-only">Notifications are off for SnowWay. To get <%= what %>, turn them on in your phone's Settings under SnowWay, then Notifications.
+    <button type="button" data-push-target="settings" data-action="push#openSettings" class="hidden text-cyan-300 hover:text-cyan-200 font-semibold underline underline-offset-2 cursor-pointer py-2.5 -my-2.5">Open Settings</button></span></p>
   <p data-push-target="ios" class="hidden text-slate-300">On iPhone? <%= link_to "Add SnowWay to your Home Screen", "/app#install-steps", class: "text-cyan-300 underline underline-offset-2" %> to get <%= what %> as notifications.</p>
   <p data-push-target="error" class="hidden text-amber-300 mt-1">That didn't work. Please try again.</p>
 </div>

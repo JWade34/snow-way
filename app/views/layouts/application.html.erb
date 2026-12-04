@@ -148,6 +148,9 @@
         ;['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (evt) {
           window.addEventListener(evt, stay22, { once: true, passive: true })
         })
+        <% if content_for?(:stay22_now) %>// Booking landing pages (resorts#stay): the visitor came to book, so convert the links right away.
+        document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', stay22, { once: true }) : stay22()
+        <% end %>
         var whenIdle = function () { 'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 3000 }) : setTimeout(start, 1500) }
         document.readyState === 'complete' ? whenIdle() : window.addEventListener('load', whenIdle, { once: true })
       })()

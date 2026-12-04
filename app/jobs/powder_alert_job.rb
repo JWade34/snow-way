@@ -47,7 +47,7 @@ class PowderAlertJob < ApplicationJob
       category: "POWDER_ALERT", level: inches >= TIME_SENSITIVE_INCHES ? "time-sensitive" : "active",
       relevance: (inches / 24.0).clamp(0.3, 1.0).round(2),
       image: "https://snowway.app/og/resorts/#{resort.slug}.png?v=#{Date.current.strftime("%Y%m%d")}",
-      stay_url: "/resorts/#{resort.slug}/where-to-stay?#{utm}" }
+      stay_url: Affiliate.stay_link(resort, utm: utm, absolute: false) }
   end
 
   private

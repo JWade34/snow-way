@@ -25,6 +25,19 @@ class ResortsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "What is the snow report for Vail today?", faq["mainEntity"].first["name"]
   end
 
+  test "stay page: dated booking links for any resort, noindex, bad dates fall back" do
+    get stay_resort_url(resorts(:alyeska), checkin: (Date.current + 10).iso8601, checkout: (Date.current + 13).iso8601, adults: 4)
+    assert_response :success
+    assert_select "meta[name=robots][content=?]", "noindex, nofollow"
+    assert_select "h1", /Places to stay near/
+    assert_select "[data-placement=stay_page] a[rel~=sponsored]", minimum: 2
+    assert_includes response.body, "checkin=#{(Date.current + 10).iso8601}"
+    assert_includes response.body, "group_adults=4"
+    get stay_resort_url(resorts(:vail), checkin: "1999-01-01", checkout: "nope")
+    assert_response :success
+    assert_select "[data-placement=stay_page] a[href*=?]", "checkin="
+  end
+
   test "local's take box renders when Justin has notes for a resort" do
     LocalTake.stub(:for_resort, { take: "Test note.", tips: [ "Test tip." ] }.with_indifferent_access) do
       get resort_url(resorts(:vail))
