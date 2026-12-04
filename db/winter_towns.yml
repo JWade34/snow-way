@@ -1450,3 +1450,1080 @@ stowe:
     url: https://www.vtssm.org/
   - title: 'Wikipedia: Stowe, Vermont'
     url: https://en.wikipedia.org/wiki/Stowe,_Vermont
+banff:
+  name: Banff
+  state: Alberta
+  resorts:
+  - banff-sunshine
+  - lake-louise
+  intro: Banff is a mountain town inside Banff National Park. Lake Louise, a separate
+    village also in the park, has its own winter activities. Winter here mixes hot
+    springs, a gondola up Sulphur Mountain, dog sledding and sleigh rides at Lake
+    Louise, and the SnowDays festival from late January. All prices below are in
+    Canadian dollars (CAD).
+  activities:
+  - name: Banff Upper Hot Springs
+    category: hot-springs
+    what: A Parks Canada hot pool among the Rundle and Cascade mountains, open to
+      visitors since 1886. The water is kept between 37 and 40 C (98 to 104 F). Entry
+      is first come, first served, and tickets are sold only in person. Roam Route
+      1 runs there from downtown.
+    where: Banff Upper Hot Springs, Sulphur Mountain
+    price: CAD $19.75 per adult, CAD $17.25 seniors and ages 3 to 17, as listed on
+      2026-12-04
+    url: https://parks.canada.ca/voyage-travel/promotion/sources-springs/banff
+    tour_query:
+  - name: Banff Gondola
+    category: scenic
+    what: An 8-minute ride up Sulphur Mountain to a summit at 2,281 m (7,486 ft),
+      with observation decks, boardwalks and places to eat. It closes January 4 to
+      15, 2027 for maintenance. From January 16 it runs 10 am to 9 pm Sunday to Thursday,
+      and to 9:30 pm Friday and Saturday.
+    where: Banff Gondola, 100 Mountain Ave
+    price:
+    url: https://www.pursuit.com/experiences/banff-gondola/
+    tour_query:
+  - name: Kingmik Dog Sled Tours
+    category: dog-sled
+    what: Dog sled tours near Lake Louise. Kingmik calls itself the only dogsledding
+      experience in Banff National Park. Tours include the short introductory Narnia
+      Tour (from January) and the 2-hour Great Divide Tour.
+    where: Kingmik Dog Sled Tours, 16430 Hwy 1A, Lake Louise
+    price:
+    url: https://www.kingmikdogsledtours.com
+    tour_query: dog sledding Banff
+  - name: Lake Louise sleigh rides
+    category: sleigh-ride
+    what: Horse-drawn sleigh rides of about 45 to 60 minutes on the lakeside trail
+      at Lake Louise, leaving on the hour. The season runs mid-December to early April,
+      snow permitting. Check in at the sleigh desk 30 minutes before.
+    where: Brewster Adventures sleigh desk, Fairmont Chateau Lake Louise
+    price: CAD $85 per adult, CAD $75 ages 4 to 12 (CAD $95 / $85 on holiday dates),
+      free for 3 and under, as listed on 2026-12-04
+    url: https://www.brewsteradventures.com/winter-sleigh-rides
+    tour_query: sleigh ride Lake Louise
+  - name: Skating on Lake Louise
+    category: ice-skating
+    what: A maintained rink on the frozen lake. It usually opens sometime in December
+      once conditions allow and stays open through March. Skate rentals are at the
+      Fairmont Chateau Lake Louise.
+    where: Lake Louise
+    price:
+    url: https://www.banfflakelouise.com/experiences/ice-skating-lake-louise
+    tour_query:
+  - name: Norquay Tubing
+    category: tubing
+    what: Alberta's longest tube lanes, with a magic carpet back to the top. Daily
+      sessions start December 19 and run to March 14, 2027, with night tubing on Fridays
+      and Saturdays. Riders must be at least 4 years old and 42 inches tall.
+    where: Mt Norquay
+    price: From CAD $52 per adult, CAD $32 ages 4 to 12, per session, as listed on
+      2026-12-04
+    url: https://banffnorquay.com/tubing/
+    tour_query:
+  - name: Johnston Canyon Icewalk
+    category: other
+    what: A 4-hour guided walk of 5.4 km to the frozen Lower and Upper Falls. Ice
+      cleats, poles, hot chocolate and hotel pickup are included, for ages 8 and up.
+      Parks Canada closed the canyon for construction this fall, and the operator
+      lists the closure ending December 16, 2026.
+    where: Discover Banff Tours, pickup from most Banff hotels
+    price: From CAD $110 per person, as listed on 2026-12-04
+    url: https://www.banfftours.com/activities/johnston-canyon-icewalk/
+    tour_query: Johnston Canyon icewalk Banff
+  - name: Cross-country skiing in Banff National Park
+    category: nordic
+    what: Trackset classic and skate trails around Banff, Lake Louise and Castle Junction.
+      The season runs mid-November through April, and Lake Louise has the best early
+      and late snow.
+    where: Banff, Lake Louise and Castle Junction areas
+    price:
+    url: https://parks.canada.ca/pn-np/ab/banff/activ/skidefond-xcski
+    tour_query:
+  - name: Snowshoeing in Banff National Park
+    category: snowshoe
+    what: Designated winter trails around Banff and Lake Louise. Conditions are best
+      from late December to early April. Some trails cross avalanche terrain and are
+      marked with an avalanche symbol.
+    where: Banff and Lake Louise areas
+    price:
+    url: https://parks.canada.ca/pn-np/ab/banff/activ/raquette-snowshoeing
+    tour_query:
+  - name: Whyte Museum of the Canadian Rockies
+    category: museum
+    what: An art and heritage museum with exhibitions and archives, named for Peter
+      and Catharine Whyte. Open daily 10 am to 5 pm, closed December 24 to 26 and
+      January 1.
+    where: Whyte Museum, 111 Bear Street
+    price: CAD $15 per adult, free for youth under 17, as listed on 2026-12-04
+    url: https://www.whyte.org/visit
+    tour_query:
+  - name: Cave and Basin National Historic Site
+    category: museum
+    what: A Parks Canada historic site with the cave, the basin, boardwalks and a
+      gift shop. Allow 2 to 3 hours. Open Thursday to Monday, 11 am to 5 pm. Closed
+      December 14 to 17 and December 25, 2026, and January 11 to 15, 2027.
+    where: Cave and Basin, 311 Cave Ave
+    price: CAD $10 per adult, free for ages 17 and under, as listed on 2026-12-04
+    url: https://parks.canada.ca/lhn-nhs/ab/caveandbasin/visit/tarifs-fees
+    tour_query:
+  - name: Hot Chocolate Trail
+    category: food-drink
+    what: Limited-time hot chocolates at about 44 cafes, restaurants, bars and lodges
+      in Banff and Lake Louise. It runs November 12, 2026 to February 7, 2027.
+    where: Cafes and restaurants in Banff and Lake Louise
+    price: From CAD $5.49 per drink, plus taxes and gratuity, as listed on 2026-12-04
+    url: https://www.banfflakelouise.com/hot-chocolate-trail
+    tour_query:
+  free:
+  - 'SnowDays Play Zone: free family games and activities in Banff Central Park,
+    Thursday to Sunday, January 21 to February 7, 2027.'
+  - 'SnowDays snow sculptures: free to see around Banff, January 21 to February 3,
+    2027.'
+  - 'Art of Ice carving competition: free on Bear Street, February 5 to 7, 2027.'
+  - 'Cave and Basin: free for ages 17 and under. The Whyte Museum is free for youth
+    under 17.'
+  events:
+  - name: SnowDays
+    when: January 21 to February 7, 2027
+    url: https://www.banfflakelouise.com/events/snowdays
+  - name: Ice Magic at Lake Louise
+    when: February 3 to 7, 2027
+    url: https://www.banfflakelouise.com/events/snowdays%2Fice-magic
+  - name: 'Art of Ice: Carving Competition'
+    when: February 5 to 7, 2027
+    url: https://www.banfflakelouise.com/events/art-of-ice-carving-competition
+  non_skier_tip: Spend a morning at Cave and Basin, then soak at the Upper Hot Springs
+    in the afternoon. Buy Norquay tubing tickets online 48 or more hours ahead for
+    5% off.
+  sources:
+  - title: 'Parks Canada: Banff Upper Hot Springs'
+    url: https://parks.canada.ca/voyage-travel/promotion/sources-springs/banff
+  - title: 'Parks Canada: Banff Upper Hot Springs fees'
+    url: https://www.parks.canada.ca/pn-np/ab/banff/sources-banff-springs/tarifs-fees
+  - title: 'Pursuit: Banff Gondola'
+    url: https://www.pursuit.com/experiences/banff-gondola/
+  - title: Kingmik Dog Sled Tours
+    url: https://www.kingmikdogsledtours.com
+  - title: 'Banff & Lake Louise Tourism: Kingmik Dog Sled Tours'
+    url: https://www.banfflakelouise.com/outdoor-recreation/kingmik-dog-sled-tours
+  - title: 'Brewster Adventures: Winter sleigh rides'
+    url: https://www.brewsteradventures.com/winter-sleigh-rides
+  - title: 'Banff & Lake Louise Tourism: Ice skating on Lake Louise'
+    url: https://www.banfflakelouise.com/experiences/ice-skating-lake-louise
+  - title: 'Mt Norquay: Tubing'
+    url: https://banffnorquay.com/tubing/
+  - title: 'Discover Banff Tours: Johnston Canyon Icewalk'
+    url: https://www.banfftours.com/activities/johnston-canyon-icewalk/
+  - title: 'Parks Canada: Cross-country skiing in Banff'
+    url: https://parks.canada.ca/pn-np/ab/banff/activ/skidefond-xcski
+  - title: 'Parks Canada: Snowshoeing in Banff'
+    url: https://parks.canada.ca/pn-np/ab/banff/activ/raquette-snowshoeing
+  - title: 'Whyte Museum: Visit'
+    url: https://www.whyte.org/visit
+  - title: 'Parks Canada: Cave and Basin fees'
+    url: https://parks.canada.ca/lhn-nhs/ab/caveandbasin/visit/tarifs-fees
+  - title: 'Parks Canada: Cave and Basin hours'
+    url: https://parks.canada.ca/lhn-nhs/ab/caveandbasin/visit/heures-hours
+  - title: 'Banff & Lake Louise Tourism: Hot Chocolate Trail'
+    url: https://www.banfflakelouise.com/hot-chocolate-trail
+  - title: 'Banff & Lake Louise Tourism: SnowDays'
+    url: https://www.banfflakelouise.com/events/snowdays
+  - title: 'Banff & Lake Louise Tourism: SnowDays Play Zone'
+    url: https://www.banfflakelouise.com/snowdays/play-zone
+  - title: 'Banff & Lake Louise Tourism: Snow Sculptures'
+    url: https://www.banfflakelouise.com/events/snowdays/snow-sculptures
+telluride:
+  name: Telluride
+  state: Colorado
+  resorts:
+  - telluride
+  intro: Telluride sits below the ski resort, and a free gondola links the town with
+    Mountain Village in about 12 minutes. The Telluride Nordic Center in Town Park
+    rents skis and runs a free outdoor ice rink. Guided snowmobile, dog sled and sleigh
+    trips head into the nearby national forest. Winter brings Noel Night on December
+    9 and a torchlight parade with fireworks on New Year's Eve.
+  activities:
+  - name: Family snowmobile tours
+    category: snowmobile
+    what: Half-day tours on groomed trails and meadows, about 16 miles round trip with
+      about 2,000 feet of climbing. Guests are picked up at their lodge and driven about
+      30 minutes to the snow base on Fall Creek Road. Advanced half-day and full-day
+      tours also run.
+    where: Telluride Outside
+    price: From $310 per single rider for the family-friendly half day, as listed on
+      2026-12-04
+    url: https://www.tellurideoutside.com/guide-services/snowmobile-tours/
+    tour_query: snowmobile tour Telluride
+  - name: Snowmobiling to the Alta ghost town
+    category: snowmobile
+    what: A two-hour tour on groomed trails to the Alta ghost town, offered three times
+      a day for beginners and intermediates. Single drivers must be 18 or older. The
+      company also runs snowcat dinners at the Alta Lakes Observatory Monday to Thursday.
+    where: Telluride Outfitters, 456 Mountain Village Boulevard
+    price: From $295 per single rider; snowcat dinner $395 per guest, as listed on 2026-12-04
+    url: https://www.tellurideoutfitters.com/
+    tour_query: snowmobile tour Telluride
+  - name: Dog sledding
+    category: dog-sled
+    what: One half-day trip a day with teams of Alaskan huskies on National Forest
+      trails, with about 1 to 2 hours on the trail. Two guests ride per sled, and
+      reservations are required.
+    where: Idarado Sled Dog Adventures
+    price:
+    url: https://www.telluridedogsledding.com/
+    tour_query: dog sledding Telluride
+  - name: Sleigh ride dinners
+    category: sleigh-ride
+    what: A sleigh or wagon ride, depending on snow, to dinner in a heated tent at the
+      Aldasoro Family Ranch. Each outing runs about three hours from pick-up to drop-off.
+      The season reopens December 8, 2026.
+    where: Telluride Sleighs and Wagons
+    price: $1,500 for 2 to 6 guests, plus $250 per extra adult; does not apply December
+      23 to January 1, as listed on 2026-12-04
+    url: http://www.telluridesleighs.com/
+    tour_query: sleigh ride Telluride
+  - name: Free gondola
+    category: scenic
+    what: A free gondola between Telluride and Mountain Village with four stations.
+      The ride from town to Mountain Village takes 12 minutes. It runs daily from 6:30
+      a.m. to midnight, November 20, 2026 to April 4, 2027. Dogs ride in marked cabins.
+    where: Telluride Station on Oak Street
+    price: Free, as listed on 2026-12-04
+    url: https://telluride.com/discover/the-gondola
+    tour_query:
+  - name: Cross-country skiing
+    category: nordic
+    what: Groomed Nordic trails, rentals and lessons from a nonprofit center in Town
+      Park. Public group lessons last 75 minutes and include rentals.
+    where: Telluride Nordic Center, 500 East Colorado Avenue
+    price: Ski rental from $40 per day for adults; group lessons $100 per person, as
+      listed on 2026-12-04
+    url: https://telluridenordic.com/nordic-center
+    tour_query:
+  - name: Guided snowshoe tours
+    category: snowshoe
+    what: Naturalist-led tours that cover local plants and wildlife. Group tours leave
+      Mountain Village at 10 a.m. and return around 1:30 p.m. Guests must be 16 or older
+      for group tours. Tours are set to start when Chair 10 opens.
+    where: Telluride Ski Resort, meet at the bottom of the gondola stairs in Mountain
+      Village
+    price: From $110 per person for a group tour, as listed on 2026-12-04
+    url: https://tellurideskiresort.com/winter-activities
+    tour_query: snowshoe tour Telluride
+  - name: Ice skating in Town Park
+    category: ice-skating
+    what: A free outdoor rink in Town Park with a warming hut and restrooms, open December
+      through March, weather permitting. The indoor Hanley rink next door is open all
+      winter.
+    where: Town Park rink, Telluride
+    price: Free; skate rental $15 per day for adults, as listed on 2026-12-04
+    url: https://telluridenordic.com/nordic-center
+    tour_query:
+  - name: Telluride Historical Museum
+    category: museum
+    what: A Smithsonian-affiliated history museum with permanent and annual exhibits.
+      Winter hours are Tuesday to Saturday, 10 a.m. to 5 p.m., December 1, 2026 to
+      April 3, 2027. Last admission is 4:30 p.m.
+    where: 201 W. Gregory Avenue, at the top of North Fir Street
+    price: $9 general admission, $6 students and seniors, as listed on 2026-12-04
+    url: https://www.telluridemuseum.org/visit/
+    tour_query:
+  - name: Orvis Hot Springs in Ridgway
+    category: hot-springs
+    what: Ten pools and ponds of natural water from 65 to 112 degrees, plus a sauna.
+      Open 9 a.m. to 9 p.m. daily. Clothing is optional for adults 18 and older; guests
+      17 and under must wear swimsuits.
+    where: Orvis Hot Springs, 1585 County Road 3, Ridgway
+    price: $35 per adult for the day, $12 per child ages 4 to 12, as listed on 2026-12-04
+    url: https://www.orvishotsprings.com/rates
+    tour_query:
+  - name: Ice climbing at the Ouray Ice Park
+    category: other
+    what: A free public ice climbing park in the Uncompahgre Gorge, a walk from downtown
+      Ouray. Opening depends on ice-making weather, so check the daily conditions page.
+      Permitted guides and boot and tool rentals are available in Ouray.
+    where: Ouray Ice Park, Ouray
+    price: Free admission, as listed on 2026-12-04
+    url: https://ourayicepark.com/
+    tour_query: ice climbing tour Ouray
+  - name: Distillery tasting room
+    category: food-drink
+    what: The tasting room for Telluride Distilling Company is open daily from noon
+      to 10 p.m. The distillery makes whiskey, vodka, gin and Chairlift Warmer peppermint
+      schnapps. Guests must be of legal drinking age.
+    where: Telluride Distilling Company, 567 Mountain Village Boulevard, Suite 106B
+    price:
+    url: https://www.telluridedistilling.com/
+    tour_query:
+  free:
+  - 'Gondola: ride between Telluride and Mountain Village, 6:30 a.m. to midnight daily'
+  - 'Town Park outdoor ice rink: free skating December through March, weather permitting'
+  - 'Ouray Ice Park: free admission to climb'
+  - 'Telluride Historical Museum: free for children 5 and under'
+  events:
+  - name: Noel Night
+    when: December 9, 2026
+    url: https://www.telluridearts.org/our-programs
+  - name: Holiday Prelude in Mountain Village
+    when: December 12 to 13, 2026
+    url: https://www.colorado.com/events/holiday-prelude
+  - name: New Year's Eve Torchlight Parade and Fireworks
+    when: December 31, 2026 at 6:30 p.m.
+    url: https://www.telluride.com/event/new-years-eve-torchlight-parade-fireworks
+  - name: Ouray Ice Festival
+    when: January 28 to 31, 2027
+    url: https://ourayicepark.com/
+  non_skier_tip: Ride the free gondola to Mountain Village and back, then skate the
+    free Town Park rink. Book the dog sled and sleigh dinners early, since both need
+    reservations.
+  sources:
+  - title: Telluride Outside snowmobile tours
+    url: https://www.tellurideoutside.com/guide-services/snowmobile-tours/
+  - title: Telluride Outfitters
+    url: https://www.tellurideoutfitters.com/
+  - title: Idarado Sled Dog Adventures
+    url: https://www.telluridedogsledding.com/
+  - title: 'Telluride Tourism Board: dog sledding'
+    url: https://www.telluride.com/things-to-do/winter-activities/dog-sledding/
+  - title: Telluride Sleighs and Wagons
+    url: http://www.telluridesleighs.com/
+  - title: 'Telluride Tourism Board: the gondola'
+    url: https://telluride.com/discover/the-gondola
+  - title: Telluride Nordic Center
+    url: https://telluridenordic.com/nordic-center
+  - title: Telluride Ski Resort winter activities
+    url: https://tellurideskiresort.com/winter-activities
+  - title: Telluride Historical Museum visit
+    url: https://www.telluridemuseum.org/visit/
+  - title: Orvis Hot Springs rates
+    url: https://www.orvishotsprings.com/rates
+  - title: Ouray Ice Park
+    url: https://ourayicepark.com/
+  - title: Telluride Distilling Company
+    url: https://www.telluridedistilling.com/
+  - title: 'Telluride Arts: programs'
+    url: https://www.telluridearts.org/our-programs
+  - title: 'Colorado.com: Holiday Prelude'
+    url: https://www.colorado.com/events/holiday-prelude
+  - title: 'Telluride Tourism Board: New Year''s Eve torchlight parade and fireworks'
+    url: https://www.telluride.com/event/new-years-eve-torchlight-parade-fireworks
+crested-butte:
+  name: Crested Butte
+  state: Colorado
+  resorts:
+  - crested-butte
+  intro: Crested Butte is an old mining town with shops, restaurants and the town
+    museum along Elk Avenue. Crested Butte Nordic grooms 55 km of trails from three trailheads
+    in town, and about 50 miles of groomed snowmobile roads on Kebler Pass start
+    about five minutes away. The Alley Loop Nordic Marathon and costume race fills
+    Elk Avenue in late January.
+  activities:
+  - name: Snowmobile tours
+    category: snowmobile
+    what: Guided tours on groomed forest service roads and through the Gunnison National
+      Forest. The High Adventure Tour adds off-trail powder riding in Splains Gulch.
+      Riding double suits families with kids under 14.
+    where: Action Adventures, 201 Elk Ave
+    price: From $139 riding single, or $109 per person riding double, as listed on
+      2026-12-04
+    url: https://actionadventures.com/snowmobile-rentals/
+    tour_query: snowmobile tour Crested Butte
+  - name: Dog sledding
+    category: dog-sled
+    what: An all-day tour or a shorter tour a few minutes from Crested Butte Mountain
+      Resort. Tours are for all ages and abilities, and guests can learn to run a
+      team of huskies.
+    where: Cosmic Cruisers, based in Gunnison
+    price:
+    url: https://gunnisonsleddogs.com/index.html
+    tour_query: dog sledding Crested Butte
+  - name: Cross-country skiing
+    category: nordic
+    what: A day pass covers 55 km of groomed classic and skate trails from three
+      trailheads in town. Lessons and rentals are offered, and dogs can use the
+      dog-friendly trails with a dog pass.
+    where: Crested Butte Nordic, 620 Second Street
+    price: From $30 per day for ages 19 to 64, $10 for ages 18 and under, as listed
+      on 2026-12-04
+    url: https://www.cbnordic.org/trail-passes
+    tour_query:
+  - name: Magic Meadows Yurt dinner
+    category: food-drink
+    what: Ski or snowshoe a groomed one-mile trail from the Peanut Lake Trailhead
+      to a yurt for a five-course dinner. Dinners run on select dates from December
+      21, 2026 to March 20, 2027, and some dates are sold out.
+    where: Crested Butte Nordic, Magic Meadows Yurt
+    price: $185 per person, including trail access, ski or snowshoe rentals, guided
+      support, drinks and 15% gratuity, as listed on 2026-12-04
+    url: https://cbnordic.org/yurt-dinners
+    tour_query:
+  - name: Sunday Yurt Bistro
+    category: food-drink
+    what: Pastries, soup, coffee, hot chocolate, beer and mimosas at the Magic Meadows
+      Yurt, from 10 a.m. to 2 p.m. on Sundays. It runs on set Sundays from December
+      27, 2026 to March 21, 2027. No reservation is needed, and dogs are not allowed.
+    where: Crested Butte Nordic, Magic Meadows Yurt
+    price:
+    url: https://cbnordic.org/yurt-bistro
+    tour_query:
+  - name: Guided snowshoe tours
+    category: snowshoe
+    what: Private snowshoe tours of 2.5, 5 or 7.5 hours. The guide plans the route
+      with you after you book.
+    where: Crested Butte Nordic
+    price: From $150 for one person, $75 for each additional person (2.5 hours),
+      as listed on 2026-12-04
+    url: https://cbnordic.org/lessons-tours
+    tour_query: snowshoe tour Crested Butte
+  - name: Fat biking
+    category: other
+    what: Fat bikes are welcome on 10 km of groomed Nordic trails at Town Ranch, the
+      Rec Path and the Riverbend Connector. The Crested Butte Mountain Bike Association
+      also grooms routes such as Gothic Road and Cement Creek Road.
+    where: Crested Butte Nordic trails; rentals at Big Al's Bicycle Heaven
+    price: Free trail use, as listed on 2026-12-04
+    url: https://cbnordic.org/fat-biking
+    tour_query:
+  - name: Sledding
+    category: tubing
+    what: Snodgrass Trailhead has the longest sled run. Pyramid Avenue and the Crested
+      Butte Community School have gentler slopes. Ace Hardware sells sleds and tubes.
+    where: Snodgrass Trailhead, Pyramid Avenue and Crested Butte Community School
+    price:
+    url: https://www.skicb.com/travel-guide/crested-butte-winter-activities.aspx
+    tour_query:
+  - name: Crested Butte Museum
+    category: museum
+    what: Exhibits on the history of skiing, mountain biking, ranching and mining,
+      inside the old Tony's Conoco building. A preserved hardware store display keeps
+      its original items.
+    where: Crested Butte Museum, 331 Elk Avenue
+    price:
+    url: https://gunnisoncrestedbutte.com/blog/partners/crested-butte-mountain-heritage-museum/
+    tour_query:
+  - name: Rum tasting room and distillery tours
+    category: food-drink
+    what: The Elk Avenue tasting room serves rum tastings, cocktails and small bites.
+      Distillery tours with a guided tasting
+      run by appointment at the facility about 10 minutes outside town.
+    where: Montanya Distillers, 204 Elk Avenue (tasting room) and 398 Riverland Drive
+      (distillery)
+    price:
+    url: https://montanyarum.com/visit
+    tour_query:
+  free:
+  - 'Crested Butte Nordic: about 10 km of groomed trails at Town Ranch and the Rec
+    Path are free, with or without a dog'
+  - 'Fat biking: the Crested Butte Nordic fat bike trails are free to use'
+  - 'Crested Butte Nordic: ages 70 and up ski free, and kids 6 and under are free
+    with an adult day pass'
+  - 'Santa Meet and Greet: free cookies and hot cocoa at Butte 66 on December 24,
+    2026'
+  - 'Son of an Alley Loop: a free 2 km kids race on January 31, 2027'
+  events:
+  - name: Torchlight Parade and fireworks
+    when: December 31, 2026, at Crested Butte Mountain Resort
+    url: https://gunnisoncrestedbutte.com/blog/winter-guide/
+  - name: Alley Loop Nordic Marathon
+    when: January 30, 2027 (race weekend January 29 to 31), starting on Elk Avenue
+    url: https://www.cbnordic.org/alley-loop
+  - name: Gothic Mountain Tour
+    when: February 14, 2027
+    url: https://gunnisoncrestedbutte.com/blog/winter-guide/
+  - name: Freeride World Tour
+    when: February 21 to 22, 2027, at Crested Butte Mountain Resort
+    url: https://gunnisoncrestedbutte.com/blog/winter-guide/
+  - name: Al Johnson Memorial Telemark Race
+    when: March 28, 2027, at Crested Butte Mountain Resort
+    url: https://gunnisoncrestedbutte.com/blog/winter-guide/
+  non_skier_tip: Book a Magic Meadows Yurt dinner early, since some dates are already
+    sold out. On a Sunday, snowshoe to the yurt for the bistro with no reservation.
+  sources:
+  - title: Action Adventures snowmobile tours
+    url: https://actionadventures.com/snowmobile-rentals/
+  - title: 'Gunnison Crested Butte: Action Adventures listing'
+    url: https://gunnisoncrestedbutte.com/blog/partners/action-adventures-snowmobiling/
+  - title: 'Gunnison Crested Butte: snowmobiling'
+    url: https://gunnisoncrestedbutte.com/visit/trip-planning/things-to-do/snowmobile/
+  - title: Cosmic Cruisers sled dog tours
+    url: https://gunnisonsleddogs.com/index.html
+  - title: 'Gunnison Crested Butte: Cosmic Cruisers listing'
+    url: https://gunnisoncrestedbutte.com/blog/partners/cosmic-cruisers/
+  - title: Crested Butte Nordic
+    url: https://cbnordic.org/
+  - title: Crested Butte Nordic trail passes
+    url: https://www.cbnordic.org/trail-passes
+  - title: Crested Butte Nordic yurt dinners
+    url: https://cbnordic.org/yurt-dinners
+  - title: Crested Butte Nordic Yurt Bistro
+    url: https://cbnordic.org/yurt-bistro
+  - title: Crested Butte Nordic lessons and tours
+    url: https://cbnordic.org/lessons-tours
+  - title: Crested Butte Nordic fat biking
+    url: https://cbnordic.org/fat-biking
+  - title: Crested Butte Nordic Alley Loop
+    url: https://www.cbnordic.org/alley-loop
+  - title: 'Crested Butte Mountain Resort: winter activities beyond the slopes'
+    url: https://www.skicb.com/travel-guide/crested-butte-winter-activities.aspx
+  - title: 'Gunnison Crested Butte: Crested Butte Museum listing'
+    url: https://gunnisoncrestedbutte.com/blog/partners/crested-butte-mountain-heritage-museum/
+  - title: 'Gunnison Crested Butte: museums'
+    url: https://gunnisoncrestedbutte.com/visit/trip-planning/things-to-do/museums/
+  - title: 'Gunnison Crested Butte: winter activities'
+    url: https://gunnisoncrestedbutte.com/blog/gunnison-and-crested-butte-winter-activities/
+  - title: Montanya Distillers visit
+    url: https://montanyarum.com/visit
+  - title: 'Gunnison Crested Butte: winter guide'
+    url: https://gunnisoncrestedbutte.com/blog/winter-guide/
+sun-valley:
+  name: Sun Valley
+  state: Idaho
+  resorts:
+  - sun-valley
+  intro: Sun Valley is a resort village built around the Sun Valley Lodge, next to
+    the town of Ketchum. The Lodge has a year-round outdoor ice rink, and the Wood
+    River Valley grooms more than 200 km of Nordic trails each winter. The holidays
+    bring Trail Creek sleigh ride dinners and a Christmas Eve torchlight parade, and
+    the Audi FIS Ski World Cup Finals come to Bald Mountain in March 2027.
+  activities:
+  - name: Trail Creek sleigh ride dinner
+    category: sleigh-ride
+    what: A horse-drawn sleigh ride from the Sun Valley Inn to Trail Creek Cabin, a
+      log cabin about two miles north of Sun Valley Village. Dinner is four courses.
+      Sleighs leave every hour from 4 to 8 pm, December 18 to January 1. Reservations
+      and advance payment are required. The resort also lists 30-minute scenic sleigh
+      rides.
+    where: Trail Creek Cabin, Sun Valley Resort
+    price: From $315 per adult and $189 per child (ages 3 to 12), plus tax, gratuity
+      included, as listed on 2026-12-04
+    url: https://www.sunvalley.com/Events/Trail-Creek-Sleigh-Dinners
+    tour_query: sleigh ride Sun Valley
+  - name: Skating at the Sun Valley Lodge rink
+    category: ice-skating
+    what: The resort calls it one of the few year-round outdoor rinks in the country. It is home of
+      the Sun Valley on Ice shows. Skate rentals are available. Outdoor hours change,
+      so call (208) 622-2194 to confirm. A full-size indoor rink has set public sessions.
+    where: Sun Valley Outdoor Ice Rink, Sun Valley Lodge
+    price:
+    url: https://www.sunvalley.com/things-to-do/ice-skating
+    tour_query:
+  - name: Free skating at Christina Potters Ice Rink
+    category: ice-skating
+    what: An outdoor rink run by Ketchum Parks and Recreation. Skates, helmets, pucks
+      and sticks are free to borrow. It runs from Christmas through Presidents' Day
+      weekend, weather permitting.
+    where: Christina Potters Ice Rink, Ketchum
+    price: Free, as listed on 2026-12-04
+    url: https://www.visitsunvalley.com/to-do/christina-potters-ice-rink/
+    tour_query:
+  - name: Sun Valley Nordic and Snowshoe Center
+    category: nordic
+    what: 37 km of trails groomed daily for skate and classic skiing, plus snowshoe
+      trails. The center is in the Sun Valley Club, about a mile east of the Sun Valley
+      Lodge. Rentals and private lessons are available.
+    where: Sun Valley Nordic and Snowshoe Center, Sun Valley Club
+    price: Adult day pass from $40 ($45 at peak); adult snowshoe trail fee from $20,
+      as listed on 2026-12-04
+    url: https://sunvalley.com/things-to-do/nordic-skiing
+    tour_query:
+  - name: Harriman Trail and North Valley trails
+    category: nordic
+    what: The Blaine County Recreation District grooms the North Valley trail system
+      north of Ketchum, including Lake Creek, North Fork, Prairie Creek and the Harriman
+      Trail. A day pass is required on most BCRD trails. Youth 17 and under ski free
+      but still need a pass.
+    where: Blaine County Recreation District, north of Ketchum
+    price: Adult day pass $25; snowshoe-only day pass $12, as listed on 2026-12-04
+    url: https://bcrd.org/winter-trails/trail-passes-pins/
+    tour_query:
+  - name: Galena Lodge
+    category: snowshoe
+    what: A lodge 23 miles north of Ketchum on Highway 75 with over 50 km of groomed
+      Nordic trails and over 25 km of snowshoe tracks. It offers ski and snowshoe rentals,
+      lessons, snowshoe tours, lunch and yurt stays. It opens for winter on December
+      4, 2026.
+    where: Galena Lodge, 15187 State Highway 75
+    price:
+    url: https://www.galenalodge.com/
+    tour_query: snowshoe tour Galena Lodge
+  - name: Snowmobiling at Smiley Creek
+    category: snowmobile
+    what: Snowmobile rentals on groomed trails in the Sawtooth Valley, past Galena
+      Summit. Riders can go unguided or hire a trainer for riding tips and local knowledge.
+    where: Smiley Creek Lodge, 16546 State Highway 75
+    price:
+    url: https://www.smileycreeklodge.com/winter
+    tour_query: snowmobile tour Sun Valley
+  - name: Wood River Museum of History and Culture
+    category: museum
+    what: A free museum run by The Community Library. Exhibits cover Bald Mountain,
+      Shoshone-Bannock history, Ernest Hemingway, and the Sun Valley Winter Sports
+      Hall of Fame. Open Tuesday to Saturday, 10 am to 6 pm.
+    where: 580 Fourth Street East, Suite 130, Ketchum
+    price: Free, as listed on 2026-12-04
+    url: https://comlib.org/center-for-regional-history/wood-river-museum-exhibits/
+    tour_query:
+  - name: Ernest Hemingway Memorial and grave
+    category: other
+    what: A memorial on Trail Creek Road, about 1.5 miles from the Lodge, engraved
+      with an epitaph Hemingway wrote for a friend. He is buried in the Ketchum Cemetery.
+    where: Trail Creek Road, Sun Valley, and Ketchum Cemetery
+    price:
+    url: https://visitsunvalley.com/a-guide-to-ernest-hemingways-sun-valley-legacy/
+    tour_query:
+  - name: Sun Valley Lodge bowling alley
+    category: other
+    what: The resort calls it one of the Northwest's oldest bowling alleys. It sits in the basement of the Sun
+      Valley Lodge, with classic arcade games. Open daily 3 to 9 pm, and 11 am to 9
+      pm from December 19 to January 2.
+    where: Sun Valley Lodge
+    price: $72 per lane per hour for up to six people, shoes included, as listed on
+      2026-12-04
+    url: https://www.sunvalley.com/things-to-do/bowling
+    tour_query:
+  free:
+  - 'Christina Potters Ice Rink: free skating with free skates, helmets, pucks and
+    sticks'
+  - 'Wood River Trail: 32 km of groomed trail linking Bellevue, Hailey, Ketchum and
+    Sun Valley, no pass required'
+  - 'BCRD Ski Free Days: free Nordic and snowshoe trail access on December 12, 2026,
+    January 10, February 21 and March 24, 2027'
+  - 'Wood River Museum of History and Culture: free entry, Tuesday to Saturday'
+  - 'Ernest Hemingway Memorial on Trail Creek Road'
+  events:
+  - name: Trail Creek Sleigh Ride Dinners
+    when: December 18, 2026 to January 1, 2027
+    url: https://www.sunvalley.com/Events/Trail-Creek-Sleigh-Dinners
+  - name: Christmas Eve Ice Show
+    when: December 24, 2026, 5:30 pm at the Sun Valley Outdoor Ice Rink
+    url: https://www.sunvalley.com/Events/Christmas-Eve-Ice-Show
+  - name: Christmas Eve Torchlight Parade and Fireworks
+    when: December 24, 2026, about 6 pm (fireworks on Dollar Mountain)
+    url: https://www.sunvalley.com/Events/Christmas-Eve-Torchlight-Parade-Fireworks
+  - name: Boulder Mountain Tour
+    when: February 6, 2027 (Nordic race on the Harriman Trail)
+    url: https://bcrd.org/winter-trails/winter-events/
+  - name: Audi FIS Ski World Cup Finals
+    when: March 18 to 25, 2027, on Bald Mountain
+    url: https://www.sunvalley.com/Events/Ski-World-Cup-2027
+  non_skier_tip: Book a Trail Creek sleigh ride dinner early for the holiday window,
+    and borrow free skates at the Christina Potters rink in Ketchum.
+  sources:
+  - title: Sun Valley Trail Creek Sleigh Ride Dinners
+    url: https://www.sunvalley.com/Events/Trail-Creek-Sleigh-Dinners
+  - title: Sun Valley sleigh rides
+    url: https://sunvalley.com/things-to-do/Sleigh-Rides
+  - title: Sun Valley ice skating
+    url: https://www.sunvalley.com/things-to-do/ice-skating
+  - title: 'Visit Sun Valley: Christina Potters Ice Rink'
+    url: https://www.visitsunvalley.com/to-do/christina-potters-ice-rink/
+  - title: Sun Valley Nordic skiing
+    url: https://sunvalley.com/things-to-do/nordic-skiing
+  - title: 'BCRD: winter trails'
+    url: https://bcrd.org/winter-trails/our-winter-trails/
+  - title: 'BCRD: trail passes and pins'
+    url: https://bcrd.org/winter-trails/trail-passes-pins/
+  - title: 'BCRD: winter events'
+    url: https://bcrd.org/winter-trails/winter-events/
+  - title: Galena Lodge
+    url: https://www.galenalodge.com/
+  - title: 'BCRD: Galena Lodge'
+    url: https://bcrd.org/galena-lodge/
+  - title: Smiley Creek Lodge winter
+    url: https://www.smileycreeklodge.com/winter
+  - title: 'Visit Sun Valley: snowmobiling'
+    url: https://visitsunvalley.com/things-to-do/snowmobiling/
+  - title: 'The Community Library: Wood River Museum of History and Culture'
+    url: https://comlib.org/center-for-regional-history/wood-river-museum-exhibits/
+  - title: 'Visit Sun Valley: Hemingway''s Sun Valley legacy'
+    url: https://visitsunvalley.com/a-guide-to-ernest-hemingways-sun-valley-legacy/
+  - title: Sun Valley bowling
+    url: https://www.sunvalley.com/things-to-do/bowling
+  - title: Sun Valley events calendar
+    url: https://www.sunvalley.com/events
+  - title: Sun Valley Audi FIS Ski World Cup Finals
+    url: https://www.sunvalley.com/Events/Ski-World-Cup-2027
+taos:
+  name: Taos
+  state: New Mexico
+  resorts:
+  - taos-ski-valley
+  intro: Taos is an art town in northern New Mexico and the gateway to Taos Ski
+    Valley. Taos Pueblo, a UNESCO World Heritage Site, sits just outside town. It
+    is open to visitors except for about ten weeks from late winter to early spring. Off the slopes you can soak in mineral pools
+    at Ojo Caliente, skate at the base of Taos Ski Valley, ride snowmobiles near Red
+    River and spend a cold afternoon in the town's art museums.
+  activities:
+  - name: Taos Pueblo
+    category: other
+    what: A living Native community and a UNESCO World Heritage Site since 1992. It
+      is generally open to visitors daily from 9 am to 4 pm, with guided tours daily
+      starting at 9 am. It closes for about ten weeks from late winter to early spring,
+      and 2027 dates are not posted, so call ahead.
+    where: Taos Pueblo Tourism Office, 575-758-1028
+    price: From $25 per adult, $22 for seniors, students and military, free for children
+      10 and under, as listed on 2026-12-04
+    url: https://taospueblo.com/hours
+    tour_query: Taos Pueblo guided tour
+  - name: Ojo Caliente mineral springs
+    category: hot-springs
+    what: Communal soaking pools fed by springs rich in iron, arsenic, soda and lithia,
+      open 10 am to 10 pm daily. The resort sits between Santa Fe and Taos, and soaking
+      areas are for guests 13 and older.
+    where: Ojo Caliente Mineral Springs Resort and Spa, 50 Los Banos Drive, Ojo Caliente
+    price: From $45 per person Monday to Thursday, $65 Friday to Sunday and on holidays,
+      as listed on 2026-12-04
+    url: https://ojosparesorts.com/ojo-caliente/soak/
+    tour_query:
+  - name: Ice skating at Taos Ski Valley
+    category: ice-skating
+    what: The Eis Haus rink sits in the Lower Plaza at the base of Taos Ski Valley,
+      open daily 11 am to 8 pm, weather permitting. Skate rental is included, and there
+      is ice bocce in the afternoon and a silent disco on Saturdays. A free sledding
+      hill is next to the Edelweiss Lodge; bring your own sled.
+    where: Eis Haus, Taos Ski Valley
+    price: $25 per adult, $20 per youth or senior, skate rental included, as listed
+      on 2026-12-04
+    url: https://taosskivalley.com/member/sledding-ice-skating/
+    tour_query:
+  - name: Snowmobile tours near Red River
+    category: snowmobile
+    what: Two-hour guided tours on a private ranch with stops for views of Wheeler
+      Peak and the Sangre de Cristo Range, then free time for sledding and a campfire.
+      Drivers must be 18 or older, or 16 to 18 with a full driver's license. Helmets
+      are provided.
+    where: Bobcat Pass Wilderness Adventures, 1670 NM 38, Red River
+    price:
+    url: https://bobcatpass.com/snowmobile-tours/
+    tour_query: snowmobile tour Red River
+  - name: Guided snowshoe tours
+    category: snowshoe
+    what: Guided snowshoe trips around Taos, including areas near Taos Ski Valley,
+      Tres Piedras and Amole Canyon. Snowshoes, poles and instruction are included,
+      and the guide picks the route based on conditions.
+    where: Mountain Skills, Arroyo Seco
+    price: From $135 per person for 2 to 6 people (1.5 to 2.5 hours), as listed on
+      2026-12-04
+    url: https://www.climbingschoolusa.com/snowshoe-taos/
+    tour_query: snowshoe tour Taos
+  - name: Cross-country skiing and snowshoeing
+    category: nordic
+    what: 33 km of ski trails, 15 km of snowshoe trails and 5 km of dog-friendly trails
+      about three miles east of Red River on NM 38. Rentals, lessons and guided snowshoe
+      tours are offered. It opens December 12, 2026, depending on snow.
+    where: Enchanted Forest Cross Country Ski Area, 29 Sangre de Cristo Drive, Red
+      River
+    price:
+    url: https://www.enchantedforestxc.com/about-us
+    tour_query:
+  - name: Rio Grande Gorge Bridge
+    category: scenic
+    what: US 64 crosses the Rio Grande on a 1,272-foot bridge about 650 feet above
+      the river, about eight miles west of NM 522. The sidewalks have been closed to
+      pedestrians since September 22, 2025, so plan to see it from the car.
+    where: US 64, northwest of Taos
+    price:
+    url: https://www.dot.nm.gov/?p=36643
+    tour_query:
+  - name: Harwood Museum of Art
+    category: museum
+    what: More than 100 years of Taos art, from the Taos Society of Artists to Agnes
+      Martin. Open Wednesday to Sunday, 11 am to 5 pm. The whole museum closes March
+      1 to 23, 2027 for installation.
+    where: Harwood Museum of Art, 238 Ledoux Street
+    price: $15 per adult, $12 for seniors, free for 18 and under, as listed on 2026-12-04
+    url: https://harwoodmuseum.org/visit/
+    tour_query:
+  - name: Taos Art Museum at Fechin House
+    category: museum
+    what: An art museum at the Fechin House. From November to March it is open Tuesday
+      to Sunday, noon to 4 pm, and closed Mondays. The Fechin Studio and Gardens are
+      always free.
+    where: Taos Art Museum at Fechin House, 227 Paseo del Pueblo Norte
+    price: $20 per adult, $10 for students, free for children 12 and under, as listed
+      on 2026-12-04
+    url: https://taosartmuseum.org/visit.html
+    tour_query:
+  - name: Millicent Rogers Museum
+    category: museum
+    what: A museum 4 miles north of Taos Plaza with exhibits that pair contemporary
+      Indigenous artists with the museum's collection. Open 10 am to 5 pm, closed Wednesdays.
+      Docent tours need 48 hours' notice.
+    where: Millicent Rogers Museum, 1504 Millicent Rogers Road
+    price: $20 general admission, $15 for seniors and students 7 to 18, free for children
+      6 and under, as listed on 2026-12-04
+    url: https://www.millicentrogers.org/pages/visit
+    tour_query:
+  - name: Earthship Visitor Center
+    category: other
+    what: Self-guided tours of off-grid Earthship homes, daily from 10 am to 4 pm.
+    where: Earthship Biotecture, 2 Earthship Way, Tres Piedras
+    price:
+    url: https://earthship.com/visitor-center
+    tour_query:
+  - name: Taos Mesa Brewing
+    category: food-drink
+    what: A downtown taproom with house beer and wood-fired pizza, plus the Mothership
+      brewery and concert venue on the Hondo Mesa north of town.
+    where: Taos Mesa Brewing Taproom, 201 Paseo del Pueblo Sur
+    price:
+    url: https://taosmesabrewing.com/
+    tour_query:
+  free:
+  - 'Taos Ski Valley sledding hill: no charge, next to the Edelweiss Lodge; bring
+    your own sled or tube'
+  - 'New Year''s Eve at Taos Ski Valley: torchlight parade and fireworks, no ticket
+    needed'
+  - 'Fechin Studio and Gardens: always free at the Taos Art Museum'
+  - 'Harwood Museum of Art: free for visitors 18 and under'
+  - 'Taos Pueblo: free for children 10 and under'
+  events:
+  - name: Taos Chamber Music Group Holiday Season Festival
+    when: December 11 to 13, 2026 at the Harwood Museum of Art
+    url: https://harwoodmuseum.org/events/holiday-season-festival-weekend-2026/
+  - name: New Year's Eve at Taos Ski Valley
+    when: December 31, 2026 (torchlight parade about 6 pm, fireworks about 6:15 pm
+      at the base of Lift 1)
+    url: https://taosskivalley.com/event/new-years-eve-festivities
+  - name: Taos Winter Wine Festival
+    when: 2027 dates not posted yet; the 2026 festival ran February 5 to 8
+    url: https://www.taosskivalley.com/event/taos-winter-wine-festival
+  non_skier_tip: Visit Taos Pueblo early in the winter, since it closes for about
+    ten weeks from late winter to early spring. Book a weekday soak at Ojo Caliente
+    for the lower day-pass rate.
+  sources:
+  - title: Taos Pueblo hours and admission
+    url: https://taospueblo.com/hours
+  - title: Taos Pueblo
+    url: https://taospueblo.com/
+  - title: Ojo Caliente soaking
+    url: https://ojosparesorts.com/ojo-caliente/soak/
+  - title: 'Taos Ski Valley: sledding and ice skating'
+    url: https://taosskivalley.com/member/sledding-ice-skating/
+  - title: Bobcat Pass Wilderness Adventures snowmobile tours
+    url: https://bobcatpass.com/snowmobile-tours/
+  - title: 'Red River: snowmobile and OHV'
+    url: https://redriver.org/winter/snowmobile-ohv
+  - title: Mountain Skills snowshoe tours
+    url: https://www.climbingschoolusa.com/snowshoe-taos/
+  - title: 'Taos Ski Valley: snowshoeing and backcountry'
+    url: https://taosskivalley.com/play/winter-activities/cross-country-skiing-snowshoeing
+  - title: Enchanted Forest Cross Country Ski Area
+    url: https://www.enchantedforestxc.com/
+  - title: Enchanted Forest about us
+    url: https://www.enchantedforestxc.com/about-us
+  - title: 'NMDOT: Rio Grande Gorge Bridge project'
+    url: https://www.dot.nm.gov/?p=36643
+  - title: 'BLM: Rio Grande del Norte National Monument'
+    url: https://www.blm.gov/visit/rgdnnm
+  - title: Harwood Museum of Art visit
+    url: https://harwoodmuseum.org/visit/
+  - title: Taos Art Museum at Fechin House visit
+    url: https://taosartmuseum.org/visit.html
+  - title: Millicent Rogers Museum visit
+    url: https://www.millicentrogers.org/pages/visit
+  - title: Earthship Visitor Center
+    url: https://earthship.com/visitor-center
+  - title: Taos Mesa Brewing
+    url: https://taosmesabrewing.com/
+  - title: 'Taos Ski Valley: New Year''s Eve festivities'
+    url: https://taosskivalley.com/event/new-years-eve-festivities
+  - title: 'Taos Ski Valley: Taos Winter Wine Festival'
+    url: https://www.taosskivalley.com/event/taos-winter-wine-festival
+big-sky:
+  name: Big Sky
+  state: Montana
+  resorts:
+  - big-sky
+  intro: Big Sky spreads out below Lone Mountain in three parts, Meadow Village,
+    Town Center and Mountain Village. At Big Sky Resort the Lone Peak Tram climbs to a glass overlook at
+    11,166 feet. Yellowstone's West Entrance is about an hour's drive away, and
+    snowmobile and snowcoach tours into the park start December 15. In town you
+    can skate at an outdoor rink, ski more than 80 km of Nordic trails or ride a
+    sleigh to dinner.
+  activities:
+  - name: Sleigh ride dinner
+    category: sleigh-ride
+    what: A 20-minute horse-drawn sleigh ride to the historic North Fork Cabin for
+      a prime rib dinner with popovers and huckleberry cobbler. Cowboy singers and
+      storytellers play during dinner. Runs daily at 4:30 pm and 7:30 pm, December
+      through April.
+    where: Lone Mountain Ranch, Lone Mountain Ranch Road, Big Sky
+    price:
+    url: https://lonemountainranch.com/sleigh-ride-dinner/
+    tour_query: sleigh ride dinner Big Sky
+  - name: Dog sledding in Moonlight Basin
+    category: dog-sled
+    what: Guided trips with hands-on instruction, where guests drive their own team
+      of sled dogs and stop for a snack on the trail. Big Sky trips run in Moonlight
+      Basin, above Mountain Village. All ages are welcome.
+    where: Spirit of the North Sled Dog Adventures
+    price: $220 ages 13 and over, $95 ages 6 to 12, free ages 2 to 5, as listed on
+      2026-12-04
+    url: https://www.huskypower.com/prices.html
+    tour_query: dog sledding Big Sky
+  - name: Snowmobiling to Old Faithful
+    category: snowmobile
+    what: Guided snowmobile tours from West Yellowstone into the park. The Old Faithful
+      tour is a 65-mile round trip with lunch time at the geyser. A 90-mile tour
+      goes to the Grand Canyon of the Yellowstone. Tours run December 15, 2026 to
+      March 9, 2027, and every rider needs a park entrance pass.
+    where: Yellowstone Vacation Tours, West Yellowstone (about an hour from Big Sky)
+    price:
+    url: https://www.yellowstonevacations.com/tour/yellowstone-vacation-snowmobile-tours/
+    tour_query: Yellowstone snowmobile tour West Yellowstone
+  - name: Yellowstone snowcoach tours
+    category: scenic
+    what: Heated snowcoach day tours from West Yellowstone. The Old Faithful Explorer
+      stops at Fountain Paint Pot and Black Sand Basin and runs December 15, 2026
+      to March 15, 2027. The Canyon Explorer goes to the Upper and Lower Falls and
+      runs to March 9, 2027.
+    where: Yellowstone Vacation Tours, West Yellowstone
+    price:
+    url: https://www.yellowstonevacations.com/tour/west-yellowstone-snowcoach-tours/
+    tour_query: Yellowstone snowcoach tour
+  - name: Cross-country skiing
+    category: nordic
+    what: More than 80 km of groomed classic and skate trails across Lone Mountain
+      Ranch and the Big Sky Nordic Center in Meadow Village. The Nordic Center season
+      runs December 12, 2026 to March 14, 2027, with rentals and lessons.
+    where: Big Sky Resort Nordic Center and Lone Mountain Ranch
+    price: Rentals $55; private lesson $190, as listed on 2026-12-04
+    url: https://www.bigskyresort.com/winter-activities/nordic-skiing
+    tour_query:
+  - name: Guided snowshoe tours
+    category: snowshoe
+    what: Beginner-friendly 2 to 3 hour tours that climb the Moose Tracks trail through
+      a forested gully near Lone Mountain. Tours meet in Mountain Village and include
+      snowshoes.
+    where: Big Sky Resort
+    price: From $65 for the group tour, $145 for a private tour, as listed on 2026-12-04
+    url: https://www.bigskyresort.com/winter-activities/snowshoe-tours
+    tour_query: snowshoe tour Big Sky
+  - name: Ice skating
+    category: ice-skating
+    what: An outdoor regulation-size rink in Big Sky Community Park in Town Center,
+      with open skating every day plus hockey and curling nights. Skate rentals are
+      available from East Slope Outdoors.
+    where: Marty Pavelich Ice Rink, Big Sky Community Organization
+    price:
+    url: https://www.bsco.org/marty-pavelich-ice-rink
+    tour_query:
+  - name: Kircliff and the Lone Peak Tram
+    category: scenic
+    what: Ride the Explorer Gondola and the Lone Peak Tram to a two-story glass observation
+      deck at 11,166 feet, with a glass floor. No ski gear is needed and all ages
+      can go.
+    where: Big Sky Resort, Mountain Village
+    price:
+    url: https://www.bigskyresort.com/kircliff
+    tour_query:
+  - name: Enchanted Forest light walk
+    category: other
+    what: A self-guided walk of about one kilometer past more than 10,000 lights,
+      with a fire pit for warming up. Ride the Ramcharger 8 chairlift to the top
+      of Andesite Mountain to start. Plan on about an hour.
+    where: Big Sky Resort, Mountain Village
+    price:
+    url: https://www.bigskyresort.com/winter-activities/enchanted-forest
+    tour_query:
+  - name: Bozeman Hot Springs
+    category: hot-springs
+    what: Twelve pools from 59 to 106 degrees, plus dry and wet saunas. It sits on
+      US 191, 8 miles west of Bozeman, on the drive between Bozeman and Big Sky.
+    where: Bozeman Hot Springs, Bozeman
+    price: From $28 per adult on weekdays and $34 on weekends and holidays (less
+      with a Montana ID), as listed on 2026-12-04
+    url: https://www.bozemanhotsprings.co/prices
+    tour_query:
+  - name: Museum of the Rockies
+    category: museum
+    what: Dinosaur fossils including a mounted T. rex skeleton, a Yellowstone exhibit
+      and a planetarium with a 40-foot dome. Open daily 9 am to 5 pm. Closed December
+      25, January 1 and January 25 to 27, 2027.
+    where: Museum of the Rockies, 600 W. Kagy Blvd., Bozeman
+    price: $20 per adult, $14 ages 5 to 17, free ages 4 and under; planetarium $6
+      extra, as listed on 2026-12-04
+    url: https://museumoftherockies.org/visit
+    tour_query:
+  free:
+  - 'Ousel Falls Trail: a 1.6-mile round trip to a waterfall from a trailhead 2 miles
+    south of Town Center. It is not groomed in winter, so bring snowshoes or traction
+    devices'
+  - 'Christmas Eve torchlight parade and fireworks: lit skiers come down Andesite
+    Mountain at 8 pm, visible from Mountain Village'
+  - 'New Year''s Eve fireworks: 9 pm over Lone Peak, visible from the Mountain Village
+    Plaza'
+  - 'Museum of the Rockies: free for kids 4 and under'
+  events:
+  - name: Big Sky Christmas Stroll
+    when: December 11 to 13, 2026 (Meadow Village, Town Center and a Nutcracker performance)
+    url: https://www.bsco.org/event/big-sky-christmas-stroll
+  - name: Yellowstone snowmobile and snowcoach season opens
+    when: December 15, 2026 (projected; West, South and East entrances)
+    url: https://www.nps.gov/yell/planyourvisit/parkroads.htm
+  - name: Avalanche Dog Demo
+    when: Wednesdays 1:30 pm, December 16, 2026 to February 17, 2027, at the Explorer
+      Gondola mid-station
+    url: https://www.bigskyresort.com/events
+  - name: Christmas Eve Fireworks and Torchlight Parade
+    when: December 24 at 8 pm, Mountain Village
+    url: https://www.bigskyresort.com/events/holiday/christmas
+  - name: New Year's Eve at Big Sky Resort
+    when: December 31, 2026 (live music from noon, fireworks at 9 pm)
+    url: https://www.bigskyresort.com/events/holiday/new-years-eve
+  non_skier_tip: Book the Lone Mountain Ranch sleigh ride dinner and a Yellowstone
+    snowcoach day early, especially over the holidays. On a clear day, ride the tram
+    to Kircliff for the view from 11,166 feet without skis.
+  sources:
+  - title: Lone Mountain Ranch sleigh ride dinner
+    url: https://lonemountainranch.com/sleigh-ride-dinner/
+  - title: Lone Mountain Ranch Nordic skiing
+    url: https://lonemountainranch.com/nordic-ski-hub/
+  - title: Spirit of the North Sled Dog Adventures
+    url: https://www.huskypower.com/
+  - title: Spirit of the North prices
+    url: https://www.huskypower.com/prices.html
+  - title: Yellowstone Vacation Tours snowmobile tours
+    url: https://www.yellowstonevacations.com/tour/yellowstone-vacation-snowmobile-tours/
+  - title: Yellowstone Vacation Tours snowcoach tours
+    url: https://www.yellowstonevacations.com/tour/west-yellowstone-snowcoach-tours/
+  - title: 'NPS Yellowstone: park roads and winter dates'
+    url: https://www.nps.gov/yell/planyourvisit/parkroads.htm
+  - title: 'NPS Yellowstone: roads close Nov. 1, 2026 for winter'
+    url: https://www.nps.gov/yell/learn/news/26026.htm
+  - title: 'Big Sky Resort: Yellowstone in winter'
+    url: https://www.bigskyresort.com/winter-activities/yellowstone
+  - title: 'Big Sky Resort: Nordic skiing'
+    url: https://www.bigskyresort.com/winter-activities/nordic-skiing
+  - title: 'Big Sky Resort: snowshoe tours'
+    url: https://www.bigskyresort.com/winter-activities/snowshoe-tours
+  - title: 'Big Sky Resort: Kircliff'
+    url: https://www.bigskyresort.com/kircliff
+  - title: 'Big Sky Resort: Enchanted Forest'
+    url: https://www.bigskyresort.com/winter-activities/enchanted-forest
+  - title: Marty Pavelich Ice Rink (BSCO)
+    url: https://www.bsco.org/marty-pavelich-ice-rink
+  - title: BSCO Ousel Falls Trail
+    url: https://bsco.org/trails/ousel-falls-trail/
+  - title: 'Visit Big Sky: family-friendly winter activities'
+    url: https://www.visitbigsky.com/articles/post/fun-family-friendly-winter-activities-in-big-sky-montana/
+  - title: Visit Big Sky
+    url: https://www.visitbigsky.com/
+  - title: Bozeman Hot Springs
+    url: https://www.bozemanhotsprings.co/
+  - title: Bozeman Hot Springs prices
+    url: https://www.bozemanhotsprings.co/prices
+  - title: Museum of the Rockies
+    url: https://museumoftherockies.org/
+  - title: Museum of the Rockies visit info
+    url: https://museumoftherockies.org/visit
+  - title: 'BSCO: Big Sky Christmas Stroll'
+    url: https://www.bsco.org/event/big-sky-christmas-stroll
+  - title: 'Big Sky Resort: events'
+    url: https://www.bigskyresort.com/events
+  - title: 'Big Sky Resort: Christmas'
+    url: https://www.bigskyresort.com/events/holiday/christmas
+  - title: 'Big Sky Resort: New Year''s Eve'
+    url: https://www.bigskyresort.com/events/holiday/new-years-eve
