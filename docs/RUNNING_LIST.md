@@ -59,6 +59,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 
 ## Done (recent)
 
+- 12/4: Search Console content gaps, batch 1: snowmobiling (cost and where to go), ski-in/ski-out (slopeside areas at 44 resorts), all-inclusive (vacations wording), cited reviewer picks for snowboard bindings, ski pants and snow boots, famous apres bars, snowboard wax no-iron FAQ.
 - 12/4: Storm call and weekend region share cards with captions and tagged links; crew page leads with "Share to group chat".
 - 12/4: Forecaster pitch drafts, round 1 (5 forecasters).
 - 12/4: Founding membership (Stripe link-out, webhook, thanks page), dated stay page for storm trips, alert opt-in sample notification, Open Settings button for blocked alerts.
