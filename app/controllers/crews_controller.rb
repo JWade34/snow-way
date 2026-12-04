@@ -34,6 +34,7 @@ class CrewsController < ApplicationController
     member = crew.members.build(member_token: SecureRandom.hex(16), name: clean_name, pass: clean_pass, platform: client_platform)
     if crew.save
       remember(crew, member)
+      track_crew("crew_created", crew, member)
       redirect_to crew_page_path(crew.token, created: 1)
     else
       redirect_to new_crew_path, alert: "Give your crew a name."

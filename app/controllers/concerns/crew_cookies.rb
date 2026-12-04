@@ -37,7 +37,15 @@ module CrewCookies
     elsif crew.members.count < Crew::MAX_MEMBERS
       me = crew.members.create(member_token: SecureRandom.hex(16), name: clean_name, pass: clean_pass, invited_by: from, platform: client_platform)
       remember(crew, me)
+      track_crew("crew_joined", crew, me) if me.persisted?
     end
     me
+  end
+
+  # Server-side PostHog event for crews (no names or emails): counted even with ad blockers, tagged by platform.
+  def track_crew(event, crew, member)
+    PosthogCaptureJob.perform_later(event, PosthogCaptureJob.distinct_id_from(cookies) || "crew-member-#{member.id}",
+      { "crew_id" => crew.id, "crew_size" => crew.members.count, "pass" => member.pass, "platform" => client_platform,
+        "invited" => member.invited_by_id.present?, "home_resort" => crew.home_resort&.slug })
   end
 end

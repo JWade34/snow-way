@@ -79,11 +79,20 @@
 
     <script>
       !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group identify setPersonProperties setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags resetGroups onFeatureFlags addFeatureFlagsHandler onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+      // Every event says where it came from. The server knows the native apps by their user agent (the app's JS bridge
+      // isn't ready this early, which is why app_mode never arrived before 12/4); the browser knows an installed web app.
+      // Registered on the stub first, so it applies to every queued event too.
+      ;(function () {
+        var platform = <%= raw(native_app? ? (android_app? ? '"Android app"' : '"iPhone app"') : "null") %> ||
+          ((window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true ? 'Installed web app' : 'Website')
+        posthog.register({ platform: platform, app_mode: <%= raw(native_app? ? (android_app? ? '"android_app"' : '"ios_app"') : "null") %> || (platform === 'Installed web app' ? 'standalone' : 'web') })
+      })()
       // Load analytics after the page has rendered so it never competes with first paint.
       // Calls made before then are queued by the stub above.
       (function () {
         var start = function () {
-          posthog.init('phc_cxKYFUzslK5k1Ie8ULHQQSjS4SqFxKz20vfsXJmGpyn', {
+          <% unless Rails.env.production? %>return // local and test servers never send analytics (12/4: local test signups were showing up in PostHog)
+          <% end %>posthog.init('phc_cxKYFUzslK5k1Ie8ULHQQSjS4SqFxKz20vfsXJmGpyn', {
             api_host: 'https://us.i.posthog.com',
             defaults: '2026-01-30'
           })
