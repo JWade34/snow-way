@@ -1,6 +1,6 @@
 # SnowWay running list: everything we should do
 
-**Updated 2026-12-04.** One list for the season, in priority order. Claude updates it after every session.
+**Updated 2026-12-04 (evening).** One list for the season, in priority order. Claude updates it after every session.
 Owner: **J** = Justin, **C** = Claude. Step-by-step instructions for Justin's items stay in `docs/JUSTIN_TODO.md`.
 The why behind most items: `docs/marketing/2026-12-growth-plan.md`.
 
@@ -15,9 +15,9 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 | 3 | Send the welcome note to subscribers (/admin/subscribers) | J | Waiting, after #2 |
 | 4 | Forecaster pitches round 1: 3 emails sent 12/4 (Josh Fox, Errol Kerr, Mammoth Snowman). Still to paste: Gorge Is My Gym DM and Seth's Weather form (`docs/outreach/2026-12-forecaster-pitches.md`) | J | Emails sent 12/4. Follow up Dec 11 if no reply |
 | 5 | Post the storm call card on the next storm day and the weekend card Thursday (/admin, Share cards: image, caption, tagged link) | J | Cards live 12/4 |
-| 6 | Build the "forecaster's take" block on resort and region pages | C | Starts when the first forecaster says yes |
-| 7 | Add short "Is OpenSnow worth it / free / cost" answers to /snowway-vs-opensnow with sourced prices (check its guard first) | C | Next |
-| 8 | Add share-card clicks and `utm_source=share` visits to the Monday growth email scoreboard | C | Next |
+| 6 | Forecaster's take box: paste a partner's take at /admin/forecasters when one says yes | J | Built 12/4 |
+| 7 | OpenSnow "cost" and "worth it" answers on /snowway-vs-opensnow | C | Done 12/4 |
+| 8 | Season scoreboard in the Monday email (shares, crews, forecaster clicks, founding members) | C | Done 12/4 |
 | 9 | Delete `APNS_ENV` on Railway (pushes retry the test server first) | J | Waiting |
 | 10 | Google Play: wait for review. Claude then checks the pre-launch report | J then C | Submitted 12/4 |
 
@@ -25,8 +25,8 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 
 | # | What | Owner | Status |
 |---|---|---|---|
-| 11 | Tune the regional forecast pages for Colorado, Tahoe, Utah, Mammoth and Jackson Hole (answer-first line, top 5 table, updated time) | C | Not started |
-| 12 | Full UX/UI design sweep of site and app, before the Apple featuring nomination | C (J approves) | Not started |
+| 11 | Regional forecast pages: 7-day forecast answer and forecast wording on the state and Tahoe pages (done 12/4). Next: check rankings in 2 weeks | C | Done 12/4, recheck Dec 18 |
+| 12 | **Design push (top priority, J 12/4):** native iPhone screens (Powder, Near me, resort forecast) with iOS-native feel, on local branch `native-ios` for Justin to review before anything ships. Goal: Apple featuring nomination and design recognition this season | C builds, J reviews | In progress |
 | 13 | Apple featuring nomination for Presidents' Day, due by Jan 15 | J (C drafts) | Not started |
 | 14 | Forecaster round 2: Chris Tomer, SnowAlarm, Matt's Weather Rapport, Jim Woodmencey, Hudson Valley Weather, Eastside Weather | C drafts, J sends | After round 1 replies |
 | 15 | Pass partner pitch (copy of the Slopes deal) to Mountain Collective and regional passes. Indy waits for 2027-28 (it bundles OpenSnow through Jan 31, 2027) | C drafts, J sends | Not started |
