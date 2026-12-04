@@ -4,7 +4,7 @@ Claude keeps this file current. Newest items at the top of each section. Check t
 Last updated: 2026-12-04 (afternoon)
 
 ## Do now (highest payoff first)
-- [ ] **Turn on email open and click tracking (10 minutes, 2026-12-04).** 1) Resend > Domains > snowway.app > turn on Open tracking and Click tracking. 2) Resend > Webhooks > Add: URL `https://snowway.app/webhooks/resend`, events delivered, opened, clicked, bounced, complained. 3) Copy its signing secret (starts `whsec_`) to Railway as `RESEND_WEBHOOK_SECRET`. Then opens and clicks show in /admin/growth (Email health) and on the PostHog dashboard "SnowWay growth: signups, sources, platforms".
+- [x] **Email open and click tracking set up (2026-12-04):** Resend webhook, `RESEND_WEBHOOK_SECRET` on Railway, links.snowway.app tracking domain (DNS verified). First events show in /admin/growth Email health after the next email goes out.
 - [ ] **Update the App Store privacy answers (5 minutes).** You approved linking email and analytics on 12/4. App Store Connect > App Privacy > Product Interaction (analytics): change to "Linked to you". Email address stays linked. No new build needed. The privacy page already says this.
 - [ ] **Send the round 4 link drafts (jm inbox, 10).** NBC10 Boston, WMUR, WMTW, TownLift, Standard-Examiner, bestsnow.net, Berkeley Ski Club, TAOX, DailyStoke, The High Route. 28 more verified targets are in docs/outreach/2026-12-04-link-targets.md.
 - [ ] **Resend Pro ($20/mo, superdupr team).** The free plan's 100-a-day cap is shared by every project on that team, and Thursday's report alone nearly fills it. Upgrade in Resend > Settings > Billing. No SnowWay change needed after. /admin/growth now has an "Email health" box (sends, stragglers, delivery results).
