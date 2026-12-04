@@ -583,3 +583,12 @@ Sent check 2026-12-03 (jm Sent folder): round 2 went out 11/10; the widget batch
 Onion River, Powder7, Alpenglow, Powder House, Pine Needle, Rodgers, Hoback) and SnowBrains went out 11/24. Ryan Spencer
 (Summit Daily) already had a thread from 11/9 (he replied 11/10 "pretty interesting", Justin followed up 11/12), so
 round 3 reached him as a second cold email. Before any new round, search jm Sent for each address first.
+
+## Round 3b (drafted 2026-12-04): white Christmas follow-ups, send Dec 9-10
+11 drafts in jm, each a reply in its Dec 3 round-3 thread (no replies yet as of 12/4): Chris Bianchi (9NEWS), Stacey
+Donaldson (Denver7), Lauren Penington (Denver Post), Jason Blevins (Colorado Sun), Ali Longwell (Vail Daily), Chris
+Larson (KTVN), Jeff Thompson (KOLO), Katherine Hill (Tahoe Guide), Alex Hoeft (Moonshine Ink), Petra Molina (Sierra
+Sun), Victoria Mastrocola (Tahoe Daily Tribune). Numbers from /white-christmas-odds (2010-2025, 24"+ on the ground
+on Christmas Day): Colorado average 62% (Loveland 88, Wolf Creek and Steamboat 81, Vail 63, Beaver Creek 50); Tahoe and
+Sierra 67% (Mt. Rose and Palisades 88, Sierra-at-Tahoe and Kirkwood 75, Heavenly 63). Skip anyone who replied first.
+Ryan Spencer: no Christmas email; a short apology reply for the double email (12/3) is in drafts instead.
