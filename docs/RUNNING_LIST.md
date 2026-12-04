@@ -1,0 +1,65 @@
+# SnowWay running list: everything we should do
+
+**Updated 2026-12-04.** One list for the season, in priority order. Claude updates it after every session.
+Owner: **J** = Justin, **C** = Claude. Step-by-step instructions for Justin's items stay in `docs/JUSTIN_TODO.md`.
+The why behind most items: `docs/marketing/2026-12-growth-plan.md`.
+
+Goal this season: paying users (Founding members) and affiliate revenue, on top of search traffic and alert signups.
+
+## Now (this week)
+
+| # | What | Owner | Status |
+|---|---|---|---|
+| 1 | Founding membership in Stripe: Payment Link, webhook, 3 Railway variables. Confirm the terms ($19, Pro free for 2027-28 and 2028-29) | J | Built and live, hidden until set up |
+| 2 | Resend Pro upgrade ($20/mo). The free cap blocks list growth | J | Waiting |
+| 3 | Send the welcome note to subscribers (/admin/subscribers) | J | Waiting, after #2 |
+| 4 | Send the forecaster pitches: 3 email drafts in jm Drafts, 2 paste-ready messages in `docs/outreach/2026-12-forecaster-pitches.md` | J | Drafts ready 12/4 |
+| 5 | Post the storm call card on the next storm day and the weekend card Thursday (/admin, Share cards: image, caption, tagged link) | J | Cards live 12/4 |
+| 6 | Build the "forecaster's take" block on resort and region pages | C | Starts when the first forecaster says yes |
+| 7 | Add short "Is OpenSnow worth it / free / cost" answers to /snowway-vs-opensnow with sourced prices (check its guard first) | C | Next |
+| 8 | Add share-card clicks and `utm_source=share` visits to the Monday growth email scoreboard | C | Next |
+| 9 | Delete `APNS_ENV` on Railway (pushes retry the test server first) | J | Waiting |
+| 10 | Google Play: wait for review. Claude then checks the pre-launch report | J then C | Submitted 12/4 |
+
+## Next (before the January search peak)
+
+| # | What | Owner | Status |
+|---|---|---|---|
+| 11 | Tune the regional forecast pages for Colorado, Tahoe, Utah, Mammoth and Jackson Hole (answer-first line, top 5 table, updated time) | C | Not started |
+| 12 | Full UX/UI design sweep of site and app, before the Apple featuring nomination | C (J approves) | Not started |
+| 13 | Apple featuring nomination for Presidents' Day, due by Jan 15 | J (C drafts) | Not started |
+| 14 | Forecaster round 2: Chris Tomer, SnowAlarm, Matt's Weather Rapport, Jim Woodmencey, Hudson Valley Weather, Eastside Weather | C drafts, J sends | After round 1 replies |
+| 15 | Pass partner pitch (copy of the Slopes deal) to Mountain Collective and regional passes. Indy waits for 2027-28 (it bundles OpenSnow through Jan 31, 2027) | C drafts, J sends | Not started |
+| 16 | "I called it" card: forecast vs reported, only from real recorded numbers | C | Idea |
+| 17 | Pass card: "Your Ikon pass this week: best 3 resorts" | C | Idea |
+| 18 | Short storm-call videos (TikTok, Reels, Shorts) on storm days | J (C gives the numbers) | Not started |
+| 19 | MLK and Presidents' Day data studies, pitched to ski-town press | C drafts, J sends | Not started |
+| 20 | Search Console indexing batch, starting with /night-skiing-in-california | C in Chrome | Say "index the next batch" |
+| 21 | Next iOS build: add the Founding Member line to the App Review notes (already in docs/app-store-listing.md) | J | With the next build |
+
+## Ongoing
+
+- Thursday: powder report post, weekend card, Reddit draft, 2 or 3 local press pitches (J).
+- Storm days: storm call card and a short video (J).
+- Monday: growth email scoreboard. Review what each card and partner brings in (C reports, J decides).
+- Monthly: AI citation check (C), Search Console review (J).
+
+## Open decisions for Justin
+
+- Founding member terms ($19, two free Pro seasons).
+- Session replay in PostHog: on or off.
+- 7 weak SNOTEL station matches (Claude recommends leaving them as model estimates).
+
+## Later (after the season or when traffic grows)
+
+- SnowWay Pro (paid tier). Founding members get it free.
+- College ski clubs, ski clubs and shops: free crews, widget and counter cards.
+- New England study and backlink round 5.
+- Partnerships with ski tracking apps; GPS tracking like Slopes.
+
+## Done (recent)
+
+- 12/4: Storm call and weekend region share cards with captions and tagged links; crew page leads with "Share to group chat".
+- 12/4: Forecaster pitch drafts, round 1 (5 forecasters).
+- 12/4: Founding membership (Stripe link-out, webhook, thanks page), dated stay page for storm trips, alert opt-in sample notification, Open Settings button for blocked alerts.
+- 12/4: Season growth plan and forecaster list.

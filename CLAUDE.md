@@ -18,4 +18,5 @@ Only ship changes that improve a page. Never regress what already works.
 ## Where things are
 - Weekly growth loop runbook: `docs/growth-loop.md` (data feed: `/admin/loop.json`).
 - Session handoff (local only, not in git): `RESUME-HERE.md`. Justin's task list: `docs/JUSTIN_TODO.md`.
+- Running list of everything we should do, in priority order: `docs/RUNNING_LIST.md`. Update it at the end of every session.
 - Writing style: short, plain sentences, no em dashes.
