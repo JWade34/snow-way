@@ -1,24 +1,20 @@
 <% utm = "utm_source=email&utm_medium=welcome&utm_campaign=heads_up" -%>
-Hi, it's Justin, the guy behind SnowWay.
+Hi, it's Justin from SnowWay. Thanks so much for signing up, I'm really glad you're here.
 
-Thanks so much for being one of the first people here. I'm really glad you are.
+I used to live in Vail and ran snowboard and bike shops before I taught myself to code. I built SnowWay because I wanted one free place to see where the snow is actually going to fall on my pass. I hope it helps you find a few more powder days this season.
 
-A little about me: I used to live in Vail, and I ran snowboard and bike shops before I taught myself to code. Vail, Brighton and Tahoe are my usual spots. I built SnowWay because I wanted one free place that shows where the snow is really going to fall, on my pass.
+You'll get powder alerts when a big storm lines up, the Thursday snow report, and every so often a tip or deal I'd send a friend.
 
-Here's what you'll get from me:
-- Powder alerts when a big storm lines up
-- The Thursday snow report: where it's snowing and what's coming
-- Now and then, what I'd tell a friend: tips for a better ski day, when to book, and deals worth grabbing
+Planning a trip with friends? Start a crew. It's one link for the group chat, and it shows where everyone's passes overlap:
+https://snowway.app/crew?<%= utm %>
 
-A few things worth a look:
-- This weekend's forecast for every resort: https://snowway.app/ski-forecast-this-weekend?<%= utm %>
-- The free iPhone app, with alerts on your phone: https://snowway.app/app?<%= utm %>
-- Crews, one link for the group chat that shows where everyone's passes overlap: https://snowway.app/crew?<%= utm %>
+The free iPhone app puts the alerts on your phone:
+https://snowway.app/app?<%= utm %>
 
 Where are you skiing this season? Hit reply, I'd love to hear.
 
 See you on the chair,
 Justin
 
-You're getting this because you signed up at snowway.app. Alerts and the weekly report come with an occasional tip or deal. Unsubscribe anytime: <%= @unsubscribe_url %>
+You're getting this because you signed up at snowway.app. Unsubscribe anytime: <%= @unsubscribe_url %>
 <%= ENV.fetch("MAIL_POSTAL_ADDRESS", "Fast City LLC, 6705 W Highway 290, Suite 607 PMB 1096, Austin, TX 78735-8407") %>
