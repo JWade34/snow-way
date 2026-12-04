@@ -125,7 +125,7 @@ class AppStoreConnect
   def token(individual: false)
     key = self.class.private_key(ENV["ASC_PRIVATE_KEY"])
     now = Time.current.to_i
-    claims = { iat: now - 30, exp: now + 15.minutes, aud: "appstoreconnect-v1" }
+    claims = { iat: now - 30, exp: now + 15.minutes.to_i, aud: "appstoreconnect-v1" } # plain integers: Apple rejects a quoted exp
     claims = individual ? claims.merge(sub: "user") : claims.merge(iss: ENV["ASC_ISSUER_ID"].to_s.strip)
     JWT.encode(claims, key, "ES256", { kid: ENV["ASC_KEY_ID"].to_s.strip, typ: "JWT" })
   end

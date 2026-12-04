@@ -39,4 +39,17 @@ class AppStoreConnectTest < ActiveSupport::TestCase
       assert_equal "prime256v1", AppStoreConnect.private_key(pasted).group.curve_name
     end
   end
+
+  test "the sign-in token's times are numbers, as Apple requires" do
+    key = OpenSSL::PKey::EC.generate("prime256v1")
+    ENV["ASC_PRIVATE_KEY"], ENV["ASC_KEY_ID"], ENV["ASC_ISSUER_ID"] = key.private_to_pem, "KEY123", "issuer-uuid"
+    claims, header = JWT.decode(AppStoreConnect.new.send(:token), OpenSSL::PKey::EC.new(key.public_to_pem), true, algorithm: "ES256")
+    assert_kind_of Integer, claims["exp"]
+    assert_kind_of Integer, claims["iat"]
+    assert_operator claims["exp"] - claims["iat"], :<=, 20.minutes.to_i
+    assert_equal "issuer-uuid", claims["iss"]
+    assert_equal "KEY123", header["kid"]
+  ensure
+    %w[ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY].each { |k| ENV.delete(k) }
+  end
 end
