@@ -87,13 +87,27 @@ class AppStoreConnect
   def request(klass, path, params: {}, body: nil)
     uri = URI("#{HOST}#{path}")
     uri.query = URI.encode_www_form(params) if params.any?
-    req = klass.new(uri, "Authorization" => "Bearer #{token}", "Content-Type" => "application/json")
-    req.body = body.to_json if body
-    res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 60) { |http| http.request(req) }
+    send_with = lambda do |individual|
+      req = klass.new(uri, "Authorization" => "Bearer #{token(individual:)}", "Content-Type" => "application/json")
+      req.body = body.to_json if body
+      Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 60) { |http| http.request(req) }
+    end
+    res = send_with.(@individual)
+    # A 401 with a team-key token: the key may be an individual key (made in your own profile), which signs in
+    # without the Issuer ID. Try that once and keep whichever works.
+    if res.code == "401" && @individual.nil?
+      retry_res = send_with.(true)
+      if retry_res.is_a?(Net::HTTPSuccess) || retry_res.code != "401"
+        @individual = true
+        res = retry_res
+      else
+        @individual = false
+      end
+    end
     if res.code == "401"
       raise "Apple rejected the key (401). The site is sending Key ID #{ENV["ASC_KEY_ID"].to_s.strip.inspect} and Issuer ID " \
             "#{ENV["ASC_ISSUER_ID"].to_s.strip.inspect}, signed with a key that reads as #{self.class.key_summary}. All three must belong to " \
-            "one active team key (App Store Connect > Users and Access > Integrations > Team Keys)"
+            "one active key. Tried both team-key and individual-key sign-in"
     end
     raise "App Store Connect #{res.code} on #{path}: #{res.body.to_s.truncate(300)}" unless res.is_a?(Net::HTTPSuccess)
     JSON.parse(res.body.presence || "{}")
@@ -107,10 +121,12 @@ class AppStoreConnect
     data.byteslice(0, 2) == "\x1F\x8B".b ? Zlib::GzipReader.new(StringIO.new(data)).read : data
   end
 
-  def token
+  # Team keys sign in with the Issuer ID; individual keys use sub "user" instead.
+  def token(individual: false)
     key = self.class.private_key(ENV["ASC_PRIVATE_KEY"])
     now = Time.current.to_i
-    JWT.encode({ iss: ENV["ASC_ISSUER_ID"].to_s.strip, iat: now - 30, exp: now + 15.minutes, aud: "appstoreconnect-v1" }, key, "ES256",
-               { kid: ENV["ASC_KEY_ID"].to_s.strip, typ: "JWT" })
+    claims = { iat: now - 30, exp: now + 15.minutes, aud: "appstoreconnect-v1" }
+    claims = individual ? claims.merge(sub: "user") : claims.merge(iss: ENV["ASC_ISSUER_ID"].to_s.strip)
+    JWT.encode(claims, key, "ES256", { kid: ENV["ASC_KEY_ID"].to_s.strip, typ: "JWT" })
   end
 end
