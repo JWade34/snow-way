@@ -130,6 +130,9 @@
       </table>
     </div>
 
+    <%# State and region pages had no signup form at all. %>
+    <%= render "shared/alert_form", heading: "Get an email when a big storm lines up in #{label}", blurb: "We'll email you when a big storm lines up at the resorts SnowWay tracks, including #{label}. You'll also get our free weekly snow report on Thursdays." %>
+
     <%= render "shared/sponsor", placement: "region:#{@region.slug}" %>
 
     <% guide_slug = { "Japan" => "skiing-in-japan", "The Alps" => "skiing-in-the-alps", "France" => "skiing-in-the-alps", "Switzerland" => "skiing-in-the-alps",

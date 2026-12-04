@@ -14,7 +14,7 @@
         breadcrumb_schema([ [ "Ski Resorts", "/ski-resorts" ], [ t.name, "/ski-resorts/#{hub}" ], [ "When does it snow in #{t.name}", nil ] ]),
         faq_schema(faqs),
         { "@type" => "Dataset", "name" => "When it snows at #{t.name} ski resorts, by month",
-          "description" => "Share of days with about an inch or more of new snow, and average new-snow water, for each month from November to May at #{t.stations.size} #{t.name} ski resorts' USDA SNOTEL snow stations, 10 winters (2015-16 to 2024-25).",
+          "description" => "Share of days with about an inch or more of new snow, and average new-snow water, for each month from November to May at #{t.stations.size} USDA SNOTEL snow stations near #{t.resorts.size} #{t.name} ski resorts, 10 winters (2015-16 to 2024-25).",
           "url" => absolute_url(t.path), "creator" => { "@id" => "https://snowway.app/#organization" }, "license" => "https://creativecommons.org/licenses/by/4.0/",
           "temporalCoverage" => "2015-07-01/2025-06-30", "spatialCoverage" => t.name,
           "variableMeasured" => [ "Percent of days with 1 inch or more of new snow", "Average new-snow water (inches) per month" ], "isBasedOn" => [ "https://wcc.sc.egov.usda.gov" ] }
@@ -86,6 +86,6 @@
 
     <%= render "shared/faq", faqs: faqs, heading: "When does it snow in #{t.name}: quick answers" %>
 
-    <p id="how-we-count" class="text-slate-400 text-sm mb-6 scroll-mt-20">How we count: <%= SnowTiming.data["source"] %> Each resort is matched by hand to one USDA SNOTEL station on the mountain or in the same drainage. The averages use <%= t.stations.size %> stations, one per resort: <%= t.stations.map(&:name).to_sentence %>. "Days with new snow" uses the same rule as the <%= link_to "powder day odds study", powder_study_path, class: "underline underline-offset-2" %>. Data: <a href="https://wcc.sc.egov.usda.gov" rel="nofollow noopener" class="underline underline-offset-2">USDA NRCS Snow Survey</a>.</p>
+    <p id="how-we-count" class="text-slate-400 text-sm mb-6 scroll-mt-20">How we count: <%= SnowTiming.data["source"] %> Each resort is matched by hand to one USDA SNOTEL station on the mountain or in the same drainage. The averages use <%= t.stations.size %> stations for <%= t.resorts.size %> resorts<%= " (#{t.shared_note}, so it counts once)" if t.shared_note %>: <%= t.resorts.map(&:name).to_sentence %>. "Days with new snow" uses the same rule as the <%= link_to "powder day odds study", powder_study_path, class: "underline underline-offset-2" %>. Data: <a href="https://wcc.sc.egov.usda.gov" rel="nofollow noopener" class="underline underline-offset-2">USDA NRCS Snow Survey</a>.</p>
   </main>
 </div>

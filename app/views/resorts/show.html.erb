@@ -159,6 +159,9 @@
       </div>
     </div>
 
+    <%# Alert form right after the 7-day forecast it extends (was below the 14-day and hourly forecasts, ~2,000px down on phones). %>
+    <%= render "shared/alert_form", resort: @resort %>
+
     <% if @summary.extended_forecasts.any? %>
       <section class="mb-10" aria-labelledby="extended-heading">
         <h2 id="extended-heading" class="text-xl font-bold mb-1"><%= @resort.name %> 14-Day Snow Forecast</h2>
@@ -199,8 +202,6 @@
         <% end %>
       </section>
     <% end %>
-
-    <%= render "shared/alert_form", resort: @resort %>
 
     <%# Related pages: for search engines and web readers. The app hides them (see .web-only in application.css). %>
     <div class="web-only">

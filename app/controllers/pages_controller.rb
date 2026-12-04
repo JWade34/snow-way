@@ -13,6 +13,10 @@ class PagesController < ApplicationController
     @updated_at = SnowForecast.maximum(:created_at)
   end
 
+  def weekend
+    @weekend = WeekendForecast.new
+  end
+
   # Vermont, New Hampshire and Maine on one page: the link the Boston Globe ski column uses.
   # The heavy part of the page is fragment-cached in the view; this only builds the report object.
   def new_england

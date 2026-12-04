@@ -64,6 +64,14 @@ class SnowTiming
   # Share of the November-May new snow that falls in each month (percent).
   def share = @share ||= MONTHS.to_h { |m| [ m, (water[m] * 100 / season_water).round ] }
 
+  # Resorts whose station is counted under another resort's name, e.g. "Boreal and Sugar Bowl share one station".
+  def shared_note
+    groups = resorts.group_by { |r| PowderOdds.station(r)&.dig("triplet") || r.slug }.values.select { |g| g.size > 1 }
+    groups.map { |g| "#{g.map(&:name).sort.to_sentence} share one station" }.join("; ").presence
+  end
+
+  def pct_range(list) = list.min == list.max ? "#{list.min}%" : "#{list.min}-#{list.max}%"
+
   def snow_days(m, pct = odds[m]) = (pct / 100.0 * DAYS[m]).round
 
   def snowiest_month = MONTHS.max_by { |m| [ water[m], odds[m] ] }
@@ -107,9 +115,9 @@ class SnowTiming
   def core_sentence
     core = core_months
     if core.size > 1
-      "#{months_range(core)} each get new snow on about #{core.map { |m| odds[m] }.min}-#{core.map { |m| odds[m] }.max}% of days;"
+      "#{months_range(core)} each get new snow on about #{pct_range(core.map { |m| odds[m] })} of days."
     else
-      "December through March bring #{[ 12, 1, 2, 3 ].sum { |m| share[m] }}% of the season's new snow, with new snow on #{[ 12, 1, 2, 3 ].map { |m| odds[m] }.minmax.join("-")}% of days."
+      "December through March bring #{[ 12, 1, 2, 3 ].sum { |m| share[m] }}% of the season's new snow, with new snow on #{pct_range([ 12, 1, 2, 3 ].map { |m| odds[m] })} of days."
     end
   end
 
@@ -122,7 +130,7 @@ class SnowTiming
     [
       { question: "When does it snow in #{name}?", answer: answer },
       { question: "What is the snowiest month in #{name}?",
-        answer: "#{month_name(s)}, in the mountains. At #{measured_at}, #{month_name(s)} averages #{water[s]} inches of new-snow water, #{share[s]}% of the November-May total#{often == s ? ", and it also has the most days with new snow (#{odds[s]}%)" : ". #{month_name(often)} has slightly more days with new snow (#{odds[often]}% vs #{odds[s]}%)"}." },
+        answer: "#{month_name(s)}, in the mountains. Measured at #{measured_at}, #{month_name(s)} averages #{water[s]} inches of new-snow water, #{share[s]}% of the November-May total#{often == s ? ", and it also has the most days with new snow (#{odds[s]}%)" : ". #{month_name(often)} has slightly more days with new snow (#{odds[often]}% vs #{odds[s]}%)"}." },
       { question: "Does it snow in #{name} in April and May?",
         answer: "Yes, at high elevation. #{name} ski-area stations get new snow on #{odds[4]}% of April days and #{odds[5]}% of May days on average. April brings #{share[4]}% of the season's new snow and May #{share[5]}%." },
       { question: "When does it start snowing in #{name}'s mountains?",

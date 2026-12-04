@@ -23,6 +23,7 @@ Rails.application.routes.draw do
   resources :weather, only: [ :index ]
 
   get "where-is-it-snowing" => "pages#where_is_it_snowing", as: :where_is_it_snowing
+  get "ski-forecast-this-weekend" => "pages#weekend", as: :weekend_forecast
   get "new-england" => "pages#new_england", as: :new_england
   get "ikon-vs-epic" => "pages#ikon_vs_epic", as: :ikon_vs_epic
   get "best-ski-apps" => "ski_apps#index", as: :best_ski_apps

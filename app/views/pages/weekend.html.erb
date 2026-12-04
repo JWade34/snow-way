@@ -1,0 +1,99 @@
+<% w = @weekend %>
+<% today = w.today.strftime("%B %-d, %Y") %>
+<% top = w.top %>
+<% day_names = w.days.map { |d| d.strftime("%a") } %>
+<% faqs = [ { question: "Where is the best skiing this weekend?", answer: w.answer(today) } ] %>
+<% w.pass_leaders.each do |pass, rs| %>
+  <% faqs << { question: "Which #{pass} Pass resort gets the most snow this weekend?", answer: "As of #{today}, #{rs.first.name} leads #{pass} Pass resorts with #{w.fmt(w.total(rs.first))} forecast Friday through Sunday (#{w.label})#{rs.size > 1 ? ", followed by #{rs[1..].map { |r| "#{r.name} (#{w.fmt(w.total(r))})" }.to_sentence}" : ""}." } %>
+<% end %>
+<% if (leaders = w.state_leaders).any? %>
+  <% faqs << { question: "Which state gets the most snow this weekend?", answer: "#{leaders.first[0]}, led by #{leaders.first[1].name} with #{w.fmt(w.total(leaders.first[1]))} forecast for #{w.label}. #{leaders.size} states and provinces have at least one resort with snow in the weekend forecast." } %>
+<% end %>
+<% faqs << { question: "How accurate is a weekend snow forecast?", answer: "Forecasts made 1 to 3 days out are usually close on whether it snows, but totals can be off by half or more, especially in mountains. SnowWay updates every 6 hours from Open-Meteo weather models, so check again the night before you drive, and always check the resort's own snow report." } %>
+
+<% content_for(:title, "Ski Forecast This Weekend (#{w.label}): Most Snow by Resort | SnowWay") %>
+<% content_for(:description, faqs.first[:answer].truncate(155)) %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "WebPage", "name" => "Ski Forecast This Weekend", "url" => absolute_url("/ski-forecast-this-weekend"), "dateModified" => w.updated_at&.iso8601 }.compact,
+        breadcrumb_schema([ [ "Where Is It Snowing", "/where-is-it-snowing" ], [ "This Weekend", nil ] ]),
+        { "@type" => "ItemList", "name" => "Ski resorts with the most snow forecast this weekend (#{w.label})",
+          "itemListElement" => w.ranked.first(15).each_with_index.map { |r, i| { "@type" => "ListItem", "position" => i + 1, "name" => r.name, "url" => absolute_url("/resorts/#{r.slug}") } } },
+        faq_schema(faqs)
+      ].compact }) %>
+<% end %>
+
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Where Is It Snowing", where_is_it_snowing_path ], [ "This Weekend", nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Ski forecast this weekend: <%= w.label %></h1>
+    <section class="mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
+      <p class="text-slate-200 leading-relaxed"><%= faqs.first[:answer] %></p>
+      <p class="text-slate-400 text-xs mt-3">Updated <%= updated_label(w.updated_at) %> · Friday-Sunday mid-mountain forecasts for <%= w.resorts.size %> North American resorts from Open-Meteo</p>
+    </section>
+
+    <h2 class="text-xl font-bold mb-4">Most snow this weekend</h2>
+    <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
+      <table class="w-full text-sm">
+        <caption class="sr-only">Top 20 ski resorts by forecast snow, Friday through Sunday</caption>
+        <thead class="bg-slate-800/70 text-slate-300 text-left">
+          <tr>
+            <th scope="col" class="px-3 py-2 font-semibold">#</th>
+            <th scope="col" class="px-3 py-2 font-semibold">Resort</th>
+            <% day_names.each do |d| %><th scope="col" class="px-2 py-2 font-semibold text-right"><%= d %></th><% end %>
+            <th scope="col" class="px-3 py-2 font-semibold text-right">Total</th>
+            <th scope="col" class="px-3 py-2 font-semibold hidden sm:table-cell">Pass</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800">
+          <% w.ranked.first(20).each_with_index do |r, i| %>
+            <tr class="hover:bg-slate-800/40">
+              <td class="px-3 py-2 text-slate-400"><%= i + 1 %></td>
+              <td class="px-3 py-2"><%= link_to r.name, resort_path(r), class: "font-semibold text-white hover:text-cyan-300 underline-offset-2 hover:underline" %><span class="block text-xs text-slate-400"><%= r.state_province %></span></td>
+              <% w.days.each do |d| %><td class="px-2 py-2 text-right text-slate-300"><%= inches(w.on(r, d)) %></td><% end %>
+              <td class="px-3 py-2 text-right font-bold text-cyan-300"><%= inches(w.total(r)) %></td>
+              <td class="px-3 py-2 text-slate-300 hidden sm:table-cell"><%= r.pass_label || "—" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <%= render "shared/alert_form", heading: "Get an email when a big storm lines up for the weekend" %>
+
+    <% if w.pass_leaders.any? %>
+      <h2 class="text-xl font-bold mb-4">Best weekend snow on your pass</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10">
+        <% w.pass_leaders.each do |pass, rs| %>
+          <div class="bg-slate-800/40 border border-slate-700 rounded-lg p-4">
+            <h3 class="font-bold mb-2"><%= pass %> Pass</h3>
+            <ol class="space-y-1 text-sm">
+              <% rs.each do |r| %>
+                <li class="flex justify-between gap-3"><%= link_to r.name, resort_path(r), class: "inline-block py-1 hover:text-cyan-300" %><span class="text-cyan-300 font-semibold self-center"><%= inches(w.total(r)) %></span></li>
+              <% end %>
+            </ol>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% if w.state_leaders.any? %>
+      <h2 class="text-xl font-bold mb-4">Snowiest resort this weekend in each state and province</h2>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-10">
+        <% w.state_leaders.each do |state, r| %>
+          <li class="bg-slate-800/40 border border-slate-700 rounded-lg px-4 py-3 flex justify-between gap-3">
+            <span><%= link_to state, region_path(r.region_slug), class: "inline-block py-1 text-slate-300 hover:text-white text-sm" %><span class="block font-semibold"><%= link_to r.name, resort_path(r), class: "inline-block py-1 hover:text-cyan-300" %></span></span>
+            <span class="text-cyan-300 font-bold self-center"><%= inches(w.total(r)) %></span>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <p class="text-slate-400 text-sm mb-10">How we count: forecast snowfall at each resort's mid-mountain elevation for Friday, Saturday and Sunday, added up. Friday's snow counts because it's what you ski on Saturday. Monday through Thursday this page shows the coming weekend; Friday through Sunday it shows the current one. Forecasts change, especially for totals, so check the resort's own snow report before you drive.</p>
+
+    <%= render "shared/faq", faqs: faqs, heading: "This weekend's ski forecast: quick answers" %>
+    <%= render "shared/cite_this", title: "Ski Forecast This Weekend", url: "https://snowway.app/ski-forecast-this-weekend" %>
+    <p class="text-sm text-slate-400">Also: <%= link_to "where it's snowing over the next 7 days", where_is_it_snowing_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "this week's Powder Report", powder_report_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "ski resorts open now", "/ski-resorts-open-now", class: "text-cyan-300 underline underline-offset-2" %></p>
+  </main>
+</div>
