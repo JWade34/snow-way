@@ -57,7 +57,7 @@ AI engines and journalists cite, so these pages are our best route to citations 
 | # | Study | Main keyword (volume, difficulty) | Data we have | Notes |
 |---|-------|-----------------------------------|--------------|-------|
 | 1 | ~~When does it snow at Lake Tahoe?~~ (shipped 2026-12-03, `/when-does-it-snow-in-lake-tahoe`) | when does it snow in lake tahoe (880; 2,400 in Oct; KD 7) | SNOTEL for Tahoe resorts | Tahoe spans California and Nevada: group by resort list, not state. Publish by early January (1,600 in Dec). |
-| 2 | When does it snow in Utah? | when does it snow in utah (320; 720 in Oct/Nov; KD 22) | Monthly water already fetched | Add "Utah" to `SnowTiming::PUBLISHED`, review the copy. |
+| 2 | ~~When does it snow in Utah?~~ (shipped 2026-12-04, `/when-does-it-snow-in-utah`) | when does it snow in utah (320; 720 in Oct/Nov; KD 22) | Monthly water already fetched | Add "Utah" to `SnowTiming::PUBLISHED`, review the copy. |
 | 3 | When does it snow in Oregon / Washington? | oregon (260), washington (170) | SNOTEL | Two pages from the same template. |
 | 4 | When does it snow in Montana / Idaho / Wyoming? | montana (210), idaho (70, KD 3), wyoming (90) | SNOTEL | Check each state has 5+ measured resorts; group the Northern Rockies if not. |
 | 5 | ~~White Christmas odds at ski resorts~~ (shipped week 2) | white christmas odds (320; 2,900 in Dec; KD 20) | Needs daily SNOTEL snow depth on Dec 25 (new fetch) | Must ship by about Dec 10 to catch the December spike. |

@@ -57,7 +57,7 @@
         </tbody>
       </table>
     </div>
-    <p class="text-slate-400 text-sm mb-10">Averages across <%= t.stations.size %> resorts, 2015-16 to 2024-25. "Days with new snow" counts days with about an inch or more. "Share of season's snow" is each month's part of the November-May new-snow water.</p>
+    <p class="text-slate-400 text-sm mb-10">Averages across <%= t.stations.size == t.resorts.size ? "#{t.stations.size} resorts" : "#{t.stations.size} snow stations at #{t.resorts.size} resorts" %>, 2015-16 to 2024-25. "Days with new snow" counts days with about an inch or more. "Share of season's snow" is each month's part of the November-May new-snow water.</p>
 
     <%= render "shared/inline_signup", magnet: "powder-calendar", id: "snow-timing" %>
 
