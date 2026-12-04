@@ -22,14 +22,14 @@ site actually collects (see /privacy). Change the answers here if the site start
 > Ski resorts ranked by the next 7 days of snow. Forecasts and powder alerts.
 
 **Full description** (4,000 max):
-> Find the ski resort getting the most snow. SnowWay ranks 214 ski resorts in North America, Japan, Europe and the Southern Hemisphere by the next 7 days of forecast snow, so you know where the powder is before you book.
+> Find the ski resort getting the most snow, on your pass. SnowWay ranks 214 ski resorts by the next 7 days of forecast snow, every 6 hours, and backs it with 10 winters of measured snow data. Free, no account.
 >
 > WHAT YOU GET
 > • Powder rankings: every resort ranked by forecast snow, updated through the day
 > • 7-day and 14-day snow forecasts for each resort, base and summit
 > • Powder alerts: a notification when a big storm lines up at your resort, with a forecast picture and a Places to stay button
-> • Siri: ask "Where's the powder in SnowWay?" or "How much snow is Alta getting in SnowWay?" (iPhone)
-> • Home Screen and Lock Screen widgets: the snowiest resorts, or your own resort (iPhone)
+> • Pass filters: pick Epic, Ikon, Indy or Mountain Collective and see the powder you can ski first
+> • Ski crews: one link for the group chat. Everyone adds their pass and sees where you can all ski
 > • Where it's snowing right now, and a weekly powder report
 > • Ikon vs Epic: which pass's resorts are getting more snow
 > • Lift ticket prices, where to stay, and how to get there for popular resorts
@@ -52,7 +52,9 @@ Answer "Yes, we collect data". Data is encrypted in transit: **Yes**. Users can 
 
 | Data type | Collected | Shared | Optional? | Why |
 |---|---|---|---|---|
-| Personal info > Email address | Yes | No | Optional | App functionality (powder alert and weekly emails), Developer communications |
+| Personal info > Email address | Yes | No | Optional | App functionality (powder alert, weekly and crew trip emails), Developer communications, Analytics (email opens and clicks, 12/4) |
+| Personal info > User IDs | Yes | No | Optional | Analytics: a coded ID made from the email (no address sent to PostHog), only for people who give an email (12/4) |
+| App activity > Other user-generated content | Yes | No | Optional | App functionality: crew names and first names in crews |
 | App activity > App interactions (page views, taps) | Yes | No | Required | Analytics |
 | App info and performance > Crash logs / Diagnostics | No | | | |
 | Location > Approximate location | Yes | No | Required | Analytics (PostHog estimates it from the IP address) |
@@ -60,6 +62,7 @@ Answer "Yes, we collect data". Data is encrypted in transit: **Yes**. Users can 
 | Device or other IDs | Yes | No | Required | Analytics (PostHog's anonymous browser ID) |
 
 Notes:
+- Updated 2026-12-04: email and app activity are now tied to one profile once someone gives an email (Justin approved). Google's form has no "linked" question like Apple's; the User IDs row covers it.
 - Push notification addresses aren't a listed data type. They contain no personal info.
 - "Shared" means sent to a third party for its own use. PostHog and Resend are service providers acting for us, which Google says is not sharing.
 - Affiliate links open the store's own site; that site collects its own data under its own policy.
