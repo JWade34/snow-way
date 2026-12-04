@@ -31,7 +31,7 @@ class CrewsController < ApplicationController
   def create
     home = chosen_resort
     crew = Crew.new(name: params[:name].to_s.strip.truncate(40, omission: "").presence || home&.name || "Ski", home_resort: home)
-    member = crew.members.build(member_token: SecureRandom.hex(16), name: clean_name, pass: clean_pass)
+    member = crew.members.build(member_token: SecureRandom.hex(16), name: clean_name, pass: clean_pass, platform: client_platform)
     if crew.save
       remember(crew, member)
       redirect_to crew_page_path(crew.token, created: 1)

@@ -35,7 +35,7 @@ module CrewCookies
       existing.update(pass: clean_pass) if clean_pass
       remember(crew, me = existing)
     elsif crew.members.count < Crew::MAX_MEMBERS
-      me = crew.members.create(member_token: SecureRandom.hex(16), name: clean_name, pass: clean_pass, invited_by: from)
+      me = crew.members.create(member_token: SecureRandom.hex(16), name: clean_name, pass: clean_pass, invited_by: from, platform: client_platform)
       remember(crew, me)
     end
     me

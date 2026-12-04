@@ -10,6 +10,9 @@ class ApplicationController < ActionController::Base
   end
 
   # The Android app: same layout, minus iPhone-only features (Siri, widgets, Live Activities).
+  # Where a crew member or signup came from: "iPhone app", "Android app" or "Website".
+  def client_platform = native_app? ? (android_app? ? "Android app" : "iPhone app") : "Website"
+
   def android_app?
     native_app? && request.user_agent.to_s.include?("SnowWayApp/1.0 (Android)")
   end

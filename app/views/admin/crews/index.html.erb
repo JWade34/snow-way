@@ -1,0 +1,50 @@
+<% content_for(:title, "Crews") %>
+<% active = @crews.select { |c| c.members.size >= 2 } %>
+<% invited = @members.count(&:invited_by_id) %>
+<% platforms = @members.group_by { |m| m.platform || "Before Dec 4 (not tracked)" }.transform_values(&:size).sort_by { -_2 } %>
+<% passes = @members.group_by(&:pass_label).transform_values(&:size).sort_by { -_2 } %>
+<h1 class="text-2xl font-extrabold mb-1">Crews</h1>
+<p class="text-slate-400 text-sm mb-4">Every crew ever made, website and app together, newest first. Crews you or Claude made for testing or the App Store screenshots (like "Powder Hounds") are in here too.</p>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+  <% [ [ "Crews", @crews.size ], [ "With 2+ people", active.size ], [ "People in crews", @members.size ], [ "Joined from an invite link", invited ],
+       [ "Made this week", @crews.count { |c| c.created_at > 7.days.ago } ], [ "Who's in? answers (7 days)", @members.count { |m| m.rsvp_at && m.rsvp_at > 7.days.ago } ],
+       [ "Trips planned", @crews.sum { |c| c.trips.size } ], [ "Avg people per crew", @crews.any? ? (@members.size.to_f / @crews.size).round(1) : 0 ] ].each do |label, n| %>
+    <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
+      <span class="block text-xs text-slate-400"><%= label %></span>
+      <span class="block text-2xl font-bold mt-1"><%= n %></span>
+    </div>
+  <% end %>
+</div>
+<p class="text-slate-300 text-sm mb-6"><span class="text-slate-400">Joined on:</span> <%= platforms.map { |p, n| "#{p} #{n}" }.join(" · ") %> · <span class="text-slate-400">Passes:</span> <%= passes.map { |p, n| "#{p} #{n}" }.join(" · ") %></p>
+
+<div class="overflow-x-auto border border-slate-700 rounded-xl">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-800/70 text-slate-300 text-left">
+      <tr>
+        <th class="px-3 py-2">Crew</th>
+        <th class="px-3 py-2">Made</th>
+        <th class="px-3 py-2">People</th>
+        <th class="px-3 py-2">Members (pass · joined on · invited by)</th>
+        <th class="px-3 py-2">Trips</th>
+        <th class="px-3 py-2">Last activity</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-800">
+      <% @crews.each do |c| %>
+        <% last = ([ c.updated_at ] + c.members.map(&:updated_at) + c.trips.map(&:updated_at)).max %>
+        <tr class="align-top">
+          <td class="px-3 py-2"><%= link_to c.name, crew_page_path(c.token), class: "font-semibold text-cyan-300 hover:underline", target: "_blank" %><span class="block text-xs text-slate-400"><%= c.home_resort&.name || "No home mountain" %></span></td>
+          <td class="px-3 py-2 whitespace-nowrap"><%= c.created_at.in_time_zone("America/Denver").strftime("%b %-d, %-l:%M%P") %></td>
+          <td class="px-3 py-2 font-bold"><%= c.members.size %></td>
+          <td class="px-3 py-2 text-slate-300">
+            <% c.members.sort_by(&:created_at).each do |m| %>
+              <span class="block"><%= m.display_name %> <span class="text-slate-400">· <%= m.pass_label %> · <%= m.platform || "?" %><%= " · via #{m.invited_by.display_name}" if m.invited_by %><%= " · #{CrewMember::RSVPS[m.rsvp]}" if m.rsvp %></span></span>
+            <% end %>
+          </td>
+          <td class="px-3 py-2"><%= c.trips.size %></td>
+          <td class="px-3 py-2 whitespace-nowrap text-slate-400"><%= time_ago_in_words(last) %> ago</td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

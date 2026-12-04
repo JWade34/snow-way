@@ -162,6 +162,7 @@ Rails.application.routes.draw do
     post "import" => "imports#create"
     resources :gear_items, path: "gear", except: [ :show ]
     resources :subscribers, only: [ :index ]
+    get "crews" => "crews#index", as: :crews
     post "subscribers/heads_up" => "subscribers#heads_up", as: :subscribers_heads_up
     resources :social_posts, only: [ :index ], path: "social" do
       member do

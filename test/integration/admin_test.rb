@@ -104,11 +104,21 @@ class AdminTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Email list"
     assert_includes response.body, "Path into the app"
     assert_includes response.body, "Email health"
-    assert_includes response.body, "App engagement"
+    assert_includes response.body, "Crews and app engagement"
     assert_includes response.body, "Sync now"
     assert_enqueued_with(job: AppStoreSyncJob) { post "/admin/growth/app_store_sync", headers: @auth }
     assert_redirected_to "/admin/growth"
   ensure
     %w[ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY].each { |k| ENV.delete(k) }
+  end
+
+  test "crews page lists every crew with its members, and new members record where they joined" do
+    post "/crew", params: { name: "Test Crew", member_name: "Sam", pass: "ikon" }, headers: { "User-Agent" => "Mozilla/5.0 SnowWayApp/1.0 (iOS)" }
+    crew = Crew.order(:created_at).last
+    assert_equal "iPhone app", crew.members.first.platform
+    get "/admin/crews", headers: @auth
+    assert_response :success
+    assert_includes response.body, crew.name
+    assert_includes response.body, "iPhone app"
   end
 end
