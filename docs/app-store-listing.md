@@ -69,7 +69,9 @@ Notes:
 
 ### Content rating (IARC questionnaire)
 Category: Reference, news or educational (or Utility). Answer **No** to violence, sexuality, language,
-controlled substances, gambling, user-to-user interaction, sharing location with other users, and digital purchases.
+controlled substances, gambling, sharing location with other users, and digital purchases.
+Answer **Yes** to users interacting or exchanging content: crews show crew names and first names to the
+other members, and Justin plans more user-to-user features (decided 2026-12-04).
 Expected rating: Everyone / PEGI 3.
 
 ### Target audience
@@ -158,6 +160,7 @@ After launch, test screenshot 1 with App Store Connect's Product Page Optimizati
 > Widgets: Powder Now and My Resort. Siri: "Where's the powder in SnowWay?". Apple Watch app included.
 > Ski crews: tap the Crew tab, make a crew, and share the link.
 > Tip jar: on the US storefront only, an optional "Buy me a hot chocolate" link opens Stripe in Safari, as allowed for US apps under guideline 3.1.1(a). It's hidden on other storefronts. It unlocks nothing in the app.
+> Founding Member: on the US storefront only, an optional link opens a one-time Stripe checkout in Safari, as allowed for US apps under guideline 3.1.1(a). It's hidden on other storefronts. Today it unlocks nothing in the app; members get SnowWay Pro when it launches.
 > The app shows snowway.app's own pages plus native features (notifications, widgets, Siri, Live Activities, Watch).
 
 ### App Privacy ("nutrition label")
