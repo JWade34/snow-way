@@ -19,4 +19,11 @@ class TrackingController < ApplicationController
     AppStoreClick.create!(page_path: page.truncate(255, omission: "")) if page.start_with?("/") && !request.user_agent.to_s.match?(BOT)
     head :no_content
   end
+
+  # Taps on share buttons (key: where) and clicks to partner forecasters (key: their site name). Counts only.
+  def tally
+    kind = { "share" => "share_click", "forecaster" => "forecaster_click" }[params[:kind].to_s]
+    DailyTally.bump(kind, params[:key]) if kind && params[:key].present? && !request.user_agent.to_s.match?(DailyTally::BOT)
+    head :no_content
+  end
 end

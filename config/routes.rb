@@ -151,6 +151,7 @@ Rails.application.routes.draw do
   get "what-i-ride" => "pages#gear", as: :gear
   post "t/a" => "tracking#affiliate", as: :track_affiliate
   post "t/app" => "tracking#app_store", as: :track_app_store
+  post "t/tally" => "tracking#tally", as: :track_tally
 
   namespace :admin do
     root "dashboard#show"
@@ -173,6 +174,7 @@ Rails.application.routes.draw do
     get "import" => "imports#new", as: :import
     post "import" => "imports#create"
     resources :gear_items, path: "gear", except: [ :show ]
+    resources :forecaster_takes, path: "forecasters", except: [ :show ]
     resources :subscribers, only: [ :index ]
     get "crews" => "crews#index", as: :crews
     post "subscribers/heads_up" => "subscribers#heads_up", as: :subscribers_heads_up

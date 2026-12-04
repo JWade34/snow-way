@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_210000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_230000) do
   create_table "affiliate_clicks", force: :cascade do |t|
     t.string "page_path", null: false
     t.string "merchant", null: false
@@ -106,6 +106,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_210000) do
     t.index ["token"], name: "index_crews_on_token", unique: true
   end
 
+  create_table "daily_tallies", force: :cascade do |t|
+    t.date "counted_on", null: false
+    t.string "kind", null: false
+    t.string "key", default: "", null: false
+    t.integer "count", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["counted_on", "kind", "key"], name: "index_daily_tallies_on_counted_on_and_kind_and_key", unique: true
+  end
+
   create_table "email_events", force: :cascade do |t|
     t.string "resend_id"
     t.string "event", null: false
@@ -118,6 +128,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_210000) do
     t.datetime "updated_at", null: false
     t.index ["occurred_at"], name: "index_email_events_on_occurred_at"
     t.index ["resend_id", "event"], name: "index_email_events_on_resend_id_and_event"
+  end
+
+  create_table "forecaster_takes", force: :cascade do |t|
+    t.string "forecaster_name", null: false
+    t.string "outlet_name"
+    t.string "url", null: false
+    t.text "body", null: false
+    t.string "region"
+    t.string "resort_slugs"
+    t.date "posted_on", null: false
+    t.boolean "published", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["published", "posted_on"], name: "index_forecaster_takes_on_published_and_posted_on"
   end
 
   create_table "founding_members", force: :cascade do |t|

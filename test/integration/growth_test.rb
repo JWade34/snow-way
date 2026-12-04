@@ -305,4 +305,26 @@ class GrowthTest < ActionDispatch::IntegrationTest
     assert_equal "Reddit", SignupChannel.for(referrer_host: "old.reddit.com", utm_source: nil, utm_medium: nil)
     assert_equal "Email", SignupChannel.for(referrer_host: nil, utm_source: "email", utm_medium: "weekly")
   end
+
+  test "share visits, share taps and forecaster clicks are counted for the Monday scoreboard, bots ignored" do
+    get "/where-is-it-snowing", params: { utm_source: "share", utm_medium: "social", utm_campaign: "storm_card" }
+    get "/where-is-it-snowing", params: { utm_source: "share", utm_campaign: "storm_card" }, headers: { "User-Agent" => "facebookexternalhit/1.1" }
+    get "/where-is-it-snowing", params: { utm_source: "google" }
+    post "/t/tally", params: { kind: "share", key: "crew_invite" }
+    post "/t/tally", params: { kind: "forecaster", key: "Seth's Weather Reports" }
+    post "/t/tally", params: { kind: "nope", key: "x" }
+    assert_response :no_content
+
+    week = Date.current.all_week
+    assert_equal({ "storm_card" => 1 }, DailyTally.by_key("share_visit", week))
+    assert_equal 1, DailyTally.total("share_click", week)
+    assert_equal({ "seth's weather reports" => 1 }, DailyTally.by_key("forecaster_click", week))
+    assert_equal 3, DailyTally.count
+
+    report = GrowthReport.new(Date.current - 6..Date.current)
+    body = GrowthMailer.weekly(report).body.to_s
+    assert_match "Season scoreboard", body
+    assert_match "Visits from shares: 1 (0) · storm_card 1", body
+    assert_match "Sent to forecasters: seth's weather reports 1", body
+  end
 end

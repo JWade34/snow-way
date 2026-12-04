@@ -1,0 +1,23 @@
+<% input = "w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2" %>
+<%= form_with model: @take, url: (@take.persisted? ? admin_forecaster_take_path(@take) : admin_forecaster_takes_path), class: "space-y-4" do |f| %>
+  <% if @take.errors.any? %><p class="text-red-300 text-sm"><%= @take.errors.full_messages.to_sentence %></p><% end %>
+  <div class="grid sm:grid-cols-2 gap-4">
+    <div><%= f.label :forecaster_name, "Forecaster", class: "block text-sm font-semibold mb-1" %><%= f.text_field :forecaster_name, required: true, placeholder: "Errol Kerr", class: input %></div>
+    <div><%= f.label :outlet_name, "Site or blog name (optional)", class: "block text-sm font-semibold mb-1" %><%= f.text_field :outlet_name, placeholder: "Truckee Weather Blog", class: input %></div>
+  </div>
+  <div><%= f.label :url, "Link to their full forecast", class: "block text-sm font-semibold mb-1" %><%= f.url_field :url, required: true, placeholder: "https://", class: input %></div>
+  <div>
+    <%= f.label :body, "Their take (their words, #{ForecasterTake::MAX_BODY} characters max)", class: "block text-sm font-semibold mb-1" %>
+    <%= f.text_area :body, rows: 4, required: true, maxlength: ForecasterTake::MAX_BODY, class: input %>
+  </div>
+  <div class="grid sm:grid-cols-3 gap-4">
+    <div><%= f.label :region, "Region", class: "block text-sm font-semibold mb-1" %><%= f.select :region, ForecasterTake.region_options, { include_blank: "No region" }, class: input %></div>
+    <div><%= f.label :resort_slugs, "And/or resorts (slugs, commas)", class: "block text-sm font-semibold mb-1" %><%= f.text_field :resort_slugs, placeholder: "mammoth, june-mountain", class: input %></div>
+    <div><%= f.label :posted_on, "Date of their forecast", class: "block text-sm font-semibold mb-1" %><%= f.date_field :posted_on, required: true, class: input %></div>
+  </div>
+  <label class="flex items-start gap-3 bg-slate-800/60 border border-slate-700 rounded-lg p-3 cursor-pointer">
+    <%= f.check_box :published, class: "accent-cyan-400 w-5 h-5 mt-0.5" %>
+    <span><strong>Show it on the site</strong><span class="block text-slate-400 text-sm">Shows on matching resort pages and the regional weekend page for <%= ForecasterTake::FRESH_DAYS %> days after the forecast date.</span></span>
+  </label>
+  <%= f.submit "Save", class: "bg-cyan-400 text-slate-900 font-bold rounded-lg px-5 py-2 cursor-pointer" %>
+<% end %>

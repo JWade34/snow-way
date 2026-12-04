@@ -41,6 +41,7 @@ export default class extends Controller {
 
   capture(method) {
     window.posthog?.capture?.("share", { method, placement: this.placementValue, page: window.location.pathname })
+    window.snowwayTally?.("share", this.placementValue || "share")
   }
 
   track(event) { this.capture(event.currentTarget.dataset.method) }

@@ -5,6 +5,17 @@ Search impressions: <%= @totals[:impressions] %> (<%= delta.(:impressions) %>)
 Search clicks:      <%= @totals[:clicks] %> (<%= delta.(:clicks) %>)  Google <%= @totals[:google_clicks] %> · Bing <%= @totals[:bing_clicks] %>
 Email signups:      <%= @totals[:signups] %> (<%= delta.(:signups) %>)
 Affiliate clicks:   <%= @totals[:affiliate_clicks] %> (<%= delta.(:affiliate_clicks) %>)
+<% sb = @report.scoreboard; psb = @report.scoreboard(@report.prev_range) -%>
+
+Season scoreboard (this week, last week in brackets):
+Founding members:   <%= sb[:founding_members] %> (<%= psb[:founding_members] %>)
+New crews:          <%= sb[:new_crews] %> (<%= psb[:new_crews] %>), <%= sb[:crew_joins_from_links] %> friends joined from invite links
+Share button taps:  <%= sb[:share_clicks] %> (<%= psb[:share_clicks] %>)<%= " · " + sb[:share_clicks_by_place].first(4).map { |k, v| "#{k} #{v}" }.join(", ") if sb[:share_clicks_by_place].any? %>
+Visits from shares: <%= sb[:share_visits] %> (<%= psb[:share_visits] %>)<%= " · " + sb[:share_visits_by_card].first(4).map { |k, v| "#{k} #{v}" }.join(", ") if sb[:share_visits_by_card].any? %>
+Signups from shares: <%= sb[:share_signups] %> (<%= psb[:share_signups] %>)
+<% if sb[:forecaster_clicks].any? -%>
+Sent to forecasters: <%= sb[:forecaster_clicks].map { |k, v| "#{k} #{v}" }.join(", ") %>
+<% end -%>
 
 <% gainers = @pages.select { |p| p.clicks > p.prev_clicks }.sort_by { |p| p.prev_clicks - p.clicks }.first(5) -%>
 <% losers = @pages.select { |p| p.decaying? }.sort_by { |p| (p.impressions - p.prev_impressions.to_i) }.first(8) -%>

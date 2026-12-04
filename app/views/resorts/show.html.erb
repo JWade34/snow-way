@@ -104,6 +104,8 @@
       <% end %>
     </section>
 
+    <%= render "shared/forecaster_take", take: ForecasterTake.for_resort(@resort), place: @resort.name %>
+
     <!-- Snow report: new snow + mid-mountain conditions -->
     <section class="mb-10" aria-labelledby="report-heading">
       <h2 id="report-heading" class="text-xl font-bold mb-4"><%= @resort.name %> snow report</h2>

@@ -1,6 +1,7 @@
 class ApplicationController < ActionController::Base
   before_action :redirect_www
   after_action :track_ai_referral
+  after_action :track_share_visit
   helper_method :native_app?, :android_app?, :native_push?
 
   # The SnowWay phone apps (iPhone and Android) add "SnowWayApp" to their user agent (mobile/capacitor.config.json).
@@ -30,6 +31,15 @@ class ApplicationController < ActionController::Base
     AiReferral.track(source: source, path: request.path)
   rescue StandardError => e
     Rails.logger.warn("AI referral tracking failed: #{e.message}")
+  end
+
+  # Visits from a shared card or link (utm_source=share), counted per campaign for the Monday scoreboard.
+  def track_share_visit
+    return unless params[:utm_source] == "share" && request.get? && response.successful? && request.format.html?
+    return if request.user_agent.to_s.match?(DailyTally::BOT)
+    DailyTally.bump("share_visit", params[:utm_campaign].presence || "untagged")
+  rescue StandardError => e
+    Rails.logger.warn("Share visit tracking failed: #{e.message}")
   end
 
   def redirect_www

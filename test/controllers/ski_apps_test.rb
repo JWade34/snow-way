@@ -17,8 +17,11 @@ class SkiAppsTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "h1", "SnowWay vs OpenSnow: which ski app is better for you?"
     assert_select "table th", "Price"
+    assert_match "How much does OpenSnow cost?", response.body
+    assert_match "Is OpenSnow worth it?", response.body
     get "/snowway-vs-onthesnow"
     assert_response :success
+    assert_no_match "Is OpenSnow worth it?", response.body
     get "/snowway-vs-slopes"
     assert_response :not_found
   end

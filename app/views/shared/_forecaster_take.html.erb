@@ -1,0 +1,15 @@
+<%# locals: (take:, place:) -%>
+<%# A partner forecaster's short take (ForecasterTake). Their words, their name, a link to their full forecast. -%>
+<% if take %>
+  <section class="mb-10 bg-slate-800/40 border border-amber-400/40 rounded-xl p-5" aria-labelledby="forecaster-take-heading">
+    <p class="text-amber-300 text-xs font-bold uppercase tracking-widest mb-1">Local forecaster's take</p>
+    <h2 id="forecaster-take-heading" class="font-extrabold text-lg leading-tight mb-3"><%= take.forecaster_name %> on <%= place %></h2>
+    <blockquote class="border-l-4 border-amber-400/70 pl-4 text-slate-100 leading-relaxed">
+      <p><%= take.body %></p>
+    </blockquote>
+    <p class="text-slate-400 text-sm mt-3">
+      <time datetime="<%= take.posted_on.iso8601 %>"><%= take.posted_on.strftime("%b %-d") %></time> ·
+      <a href="<%= take.url %>" target="_blank" rel="noopener" data-forecaster="<%= take.source %>" class="text-cyan-300 underline underline-offset-2">Full forecast from <%= take.source %> ↗</a>
+    </p>
+  </section>
+<% end %>

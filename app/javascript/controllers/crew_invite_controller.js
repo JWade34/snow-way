@@ -9,7 +9,10 @@ export default class extends Controller {
     if (navigator.share) this.shareTargets.forEach((b) => b.classList.remove("hidden"))
   }
 
-  capture(method) { window.posthog?.capture?.("crew_invite", { method, page: window.location.pathname }) }
+  capture(method) {
+    window.posthog?.capture?.("crew_invite", { method, page: window.location.pathname })
+    window.snowwayTally?.("share", "crew_invite")
+  }
 
   track(event) { this.capture(event.currentTarget.dataset.method) }
 

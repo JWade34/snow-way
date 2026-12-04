@@ -1,0 +1,26 @@
+<% content_for(:title, "Forecaster takes") %>
+<div class="flex items-center justify-between gap-3 mb-4">
+  <h1 class="text-2xl font-extrabold">Forecaster takes</h1>
+  <%= link_to "+ New take", new_admin_forecaster_take_path, class: "bg-cyan-400 text-slate-900 font-bold rounded-lg px-4 py-2 text-sm" %>
+</div>
+<p class="text-slate-400 text-sm mb-6">When a partner forecaster sends a take (or OKs using their latest headline), paste it here. It shows on the resort pages and regional weekend page it covers for <%= ForecasterTake::FRESH_DAYS %> days, with their name and a link to their full forecast. Only post what they agreed to.</p>
+<% if @takes.empty? %>
+  <p class="text-slate-400">No takes yet. They'll show up here once the first forecaster says yes.</p>
+<% else %>
+  <ul class="divide-y divide-slate-800 border border-slate-800 rounded-xl">
+    <% current = ForecasterTake.current.ids %>
+    <% @takes.each do |t| %>
+      <li class="px-4 py-3">
+        <div class="flex items-center justify-between gap-3">
+          <%= link_to "#{t.source} · #{t.posted_on.strftime("%b %-d")}", edit_admin_forecaster_take_path(t), class: "font-semibold hover:text-cyan-300" %>
+          <span class="flex gap-2 text-xs shrink-0">
+            <% if current.include?(t.id) %><span class="rounded-full px-2 py-1 bg-emerald-500/20 text-emerald-300">Live</span><% elsif !t.published %><span class="rounded-full px-2 py-1 bg-slate-800 text-slate-300">Hidden</span><% else %><span class="rounded-full px-2 py-1 bg-slate-800 text-slate-400">Expired</span><% end %>
+            <%= link_to "Next one", new_admin_forecaster_take_path(from: t.id), class: "rounded-full px-2 py-1 bg-slate-800 text-cyan-300" %>
+          </span>
+        </div>
+        <p class="text-slate-400 text-xs mt-1"><%= [ t.region.present? && WeekendForecast::REGIONS[t.region][0], t.slugs.join(", ").presence ].select(&:present?).join(" · ") %></p>
+        <p class="text-slate-300 text-sm mt-1 line-clamp-2"><%= t.body %></p>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

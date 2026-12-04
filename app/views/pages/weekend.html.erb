@@ -35,6 +35,7 @@
       <p class="text-slate-400 text-xs mt-3">Updated <%= updated_label(w.updated_at) %> · Friday-Sunday mid-mountain forecasts for <%= w.resorts.size %> <%= where ? "#{w.place_adj}" : "North American" %> resorts from Open-Meteo</p>
     </section>
 
+    <%= render "shared/forecaster_take", take: ForecasterTake.for_region(w.region), place: w.place %>
     <h2 class="text-xl font-bold mb-4">Most snow this weekend</h2>
     <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
       <table class="w-full text-sm">

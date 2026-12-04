@@ -126,4 +126,22 @@ class AdminTest < ActionDispatch::IntegrationTest
     assert_includes response.body, crew.name
     assert_includes response.body, "iPhone app"
   end
+
+  test "a forecaster take saved in admin shows on the resort page and regional weekend page" do
+    get "/admin/forecasters/new", headers: @auth
+    assert_response :success
+    post "/admin/forecasters", headers: @auth, params: { forecaster_take: { forecaster_name: "Seth Linden", outlet_name: "Seth's Weather Reports",
+      url: "https://sethsweather.com/", body: "Favor the northern mountains Saturday.", region: "colorado", posted_on: Date.current.iso8601, published: "1" } }
+    assert_redirected_to "/admin/forecasters"
+    get "/resorts/vail"
+    assert_select "#forecaster-take-heading", "Seth Linden on Vail"
+    assert_select %(a[data-forecaster="Seth's Weather Reports"][href="https://sethsweather.com/"])
+    get "/colorado-ski-forecast-this-weekend"
+    assert_select "#forecaster-take-heading", /Seth Linden on Colorado/
+    get "/utah-ski-forecast-this-weekend"
+    assert_select "#forecaster-take-heading", false
+    get "/ski-resorts/colorado"
+    assert_select "#forecaster-take-heading", /Seth Linden on Colorado/
+    assert_match "What is the Colorado snow forecast for the next 7 days?", response.body
+  end
 end

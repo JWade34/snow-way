@@ -21,6 +21,11 @@
      { question: "Is #{other} free?", answer: a.slug == "opensnow" ? "Partly. New accounts get a free trial of every feature, then OpenSnow stays free for your current location and a few features like snow report alerts and webcams. Base costs $49.99 a year ($89.99 for 4 people) and Premium $99.99 a year ($179.99 for 4), as listed #{checked.strftime("%B %-d, %Y")}." : "Yes. The OnTheSnow app is free, with no in-app purchases listed on the US App Store as of #{checked.strftime("%B %-d, %Y")}." },
      { question: "Is SnowWay free?", answer: "Yes. Every forecast, ranking and powder alert is free, with no account and no paid tier, on snowway.app and in the iPhone app." }
    ] %>
+<%# 2026-12-04: "how much is opensnow" / "is opensnow worth it" searches. Prices only from db/ski_apps.yml (sourced, dated). %>
+<% if a.slug == "opensnow" %>
+  <% faqs.insert(3, { question: "How much does OpenSnow cost?", answer: "As listed #{checked.strftime("%B %-d, %Y")}: OpenSnow Base is $49.99 a year for 1 person or $89.99 for 4 people, and Premium is $99.99 a year for 1 person or $179.99 for 4. No monthly price is listed. New accounts start with a free trial of every feature." },
+                     { question: "Is OpenSnow worth it?", answer: "It depends what you use it for. If you read the daily forecaster write-ups for your region or want 10 to 15 day forecasts, Base or Premium is what you pay for. If you mainly want to know which resorts are getting the most snow this week and get an alert before a big storm, SnowWay does that for free with no account." }) %>
+<% end %>
 <% content_for(:title, fit_title("SnowWay vs #{other}: Which Ski App Is Better for You? | SnowWay", "SnowWay vs #{other}: Ski App Comparison | SnowWay")) %>
 <% content_for(:description, answer.truncate(158)) %>
 <% content_for(:head) do %>

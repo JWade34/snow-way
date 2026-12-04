@@ -11,6 +11,13 @@
 <% faqs << { question: "How many ski resorts are in #{place}?", answer: "SnowWay tracks #{pluralize(@region.resorts.size, "ski resort")} in #{place}: #{@region.resorts.map(&:name).to_sentence}." } %>
 <% faqs << { question: "Which #{label} ski resort is getting the most snow this week?",
              answer: lead_total > 0 ? "As of #{today}, #{leader.name} leads #{place} with #{inches(lead_total)} of snow forecast over the next 7 days#{(runners = @resorts[1..2].select { |r| @totals.fetch(r.id, 0.0) > 0 }).any? ? ", followed by #{runners.map { |r| "#{r.name} (#{inches(@totals[r.id])})" }.to_sentence}" : ""}." : "As of #{today}, no #{name} ski resort has new snow in its 7-day forecast." } %>
+<%# 2026-12-04: Google matches these pages to "[region] snow forecast" / "[region] ski forecast" (Colorado ranked ~25,
+    Tahoe ~37, Utah ~31-43). A direct forecast answer gives that search something to quote. %>
+<% top5 = @resorts.select { |r| @totals.fetch(r.id, 0.0) > 0 }.first(5) %>
+<% leader14 = @resorts.max_by { |r| @totals_14.fetch(r.id, 0.0) } %>
+<% faqs << { question: "What is the #{name} snow forecast for the next 7 days?",
+             answer: top5.any? ? "As of #{today}, the 7-day snow forecast for #{place} ski resorts: #{top5.map { |r| "#{r.name} #{inches(@totals[r.id])}" }.join(", ")}.#{" Over 14 days, #{leader14.name} leads with #{inches(@totals_14[leader14.id])}." if @totals_14.fetch(leader14.id, 0.0) > 0} Forecasts update every 6 hours." :
+                     "As of #{today}, no #{name} ski resort has snow in its 7-day forecast.#{" The 14-day forecast shows #{inches(@totals_14[leader14.id])} at #{leader14.name}." if @totals_14.fetch(leader14.id, 0.0) > 0} Forecasts update every 6 hours." } %>
 <% faqs << { question: "What is the highest ski resort in #{place}?", answer: "#{highest.name} has the highest summit in #{place} at #{number_with_delimiter(highest.elevation_summit)} ft." } if @region.resorts.size > 1 %>
 <% cheap = LiftTickets.cheapest(@region.resorts) %>
 <% faqs << { question: "What is the cheapest ski resort in #{place}?", answer: "Of the #{cheap.size} #{name} resorts with a published 2026-27 regular-season weekend adult day price, #{cheap.first[0].name} is lowest at $#{cheap.first[1].to_i}#{", then #{cheap[1..2].map { |r, p| "#{r.name} ($#{p.to_i})" }.to_sentence}" if cheap.size > 1}. Buying online ahead is often cheaper; see each resort's lift ticket page." } if cheap.size >= 3 %>
@@ -97,6 +104,8 @@
       <p class="text-sm -mt-5 mb-8">Skiing with kids? See the <%= link_to "best #{@region.name} ski resorts for families", guide_path("#{@region.slug}-ski-resorts-for-families"), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %>.</p>
     <% end %>
 
+    <%= render "shared/forecaster_take", take: ForecasterTake.for_region(WeekendForecast.for_region_page(@region.slug)), place: place %>
+
     <% if picks.any? %>
       <h2 class="text-xl font-bold mb-4">Best <%= label %> ski resorts by the numbers</h2>
       <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-10">
@@ -106,7 +115,7 @@
       </ul>
     <% end %>
 
-    <h2 class="text-xl font-bold mb-4"><%= label %> ski resorts ranked by snow this week</h2>
+    <h2 class="text-xl font-bold mb-4"><%= label %> snow forecast: ski resorts ranked by snow this week</h2>
     <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
       <table class="w-full text-sm">
         <caption class="sr-only"><%= label %> ski resorts with 7-day and 14-day snow forecasts</caption>

@@ -115,6 +115,17 @@ class GrowthReport
 
   def last_synced_on = SearchStat.maximum(:date)
 
+  # The season scoreboard (docs/marketing/2026-12-growth-plan.md): sharing, crews, partners and money, this week vs last.
+  def scoreboard(r = range)
+    time = r.first.beginning_of_day..r.last.end_of_day
+    { share_visits: DailyTally.total("share_visit", r), share_visits_by_card: DailyTally.by_key("share_visit", r),
+      share_clicks: DailyTally.total("share_click", r), share_clicks_by_place: DailyTally.by_key("share_click", r),
+      share_signups: Subscriber.where(created_at: time, utm_source: "share").distinct.count(:email),
+      new_crews: Crew.where(created_at: time).count, crew_joins_from_links: CrewMember.where(created_at: time).where.not(invited_by_id: nil).count,
+      forecaster_clicks: DailyTally.by_key("forecaster_click", r),
+      founding_members: FoundingMember.where(paid_at: time).count }
+  end
+
   private
 
   # Google + Bing page-level totals per path with impression-weighted position (Google only; Bing positions are coarser).

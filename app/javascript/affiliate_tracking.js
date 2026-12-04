@@ -14,6 +14,23 @@ document.addEventListener("click", (event) => {
   }
 }, { capture: true })
 
+// Clicks through to a partner forecaster's site, so we can tell each partner how many readers we sent them.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest && event.target.closest("a[data-forecaster]")
+  if (!link) return
+  window.posthog?.capture?.("forecaster_click", { page: window.location.pathname, forecaster: link.dataset.forecaster, href: link.href })
+  window.snowwayTally?.("forecaster", link.dataset.forecaster)
+}, { capture: true })
+
+// Counts for the Monday scoreboard (our own database, counts only). Used by the share buttons too.
+window.snowwayTally = (kind, key) => {
+  if (!navigator.sendBeacon) return
+  const data = new FormData()
+  data.append("kind", kind)
+  data.append("key", key)
+  navigator.sendBeacon("/t/tally", data)
+}
+
 // Website taps on App Store links: the first step of the path into the app (admin Growth tab). Not counted inside the apps.
 document.addEventListener("click", (event) => {
   const link = event.target.closest && event.target.closest('a[href*="apps.apple.com"]')
