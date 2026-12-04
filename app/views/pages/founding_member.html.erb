@@ -1,0 +1,41 @@
+<% content_for(:title, "Become a SnowWay Founding Member | SnowWay") %>
+<% content_for(:description, "SnowWay is free. Founding members chip in once, get SnowWay Pro free for its first two seasons, and get new features first.") %>
+<% content_for(:hide_promo, "1") %>
+
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-2xl mx-auto px-4 sm:px-6 py-10">
+    <p class="text-cyan-300 text-xs font-bold uppercase tracking-widest mb-2">Founding members</p>
+    <h1 class="text-3xl md:text-4xl font-extrabold leading-tight mb-4">Help build SnowWay, and get Pro free when it launches</h1>
+    <div class="flex items-center gap-4 mb-6">
+      <%= image_tag "justin-chairlift-storm.webp", alt: "Justin McKelvey on a chairlift in a snowstorm", width: 64, height: 64, class: "w-16 h-16 rounded-full object-cover shrink-0 ring-2 ring-cyan-400/50" %>
+      <p class="text-slate-300 leading-relaxed">I'm Justin. I built SnowWay so finding the deep days takes one app, not ten tabs. Forecasts and powder alerts stay free. Founding members chip in once to help me build what's next.</p>
+    </div>
+
+    <section class="bg-slate-800/40 border border-cyan-500/30 rounded-2xl p-5 sm:p-6 mb-8">
+      <h2 class="text-xl font-bold mb-3">What you get</h2>
+      <ul class="space-y-3 mb-6">
+        <% FoundingOffer::PERKS.each do |perk| %>
+          <li class="flex gap-3 text-slate-200"><span class="text-cyan-300 font-bold" aria-hidden="true">✓</span><span><%= perk %></span></li>
+        <% end %>
+      </ul>
+      <% if FoundingOffer.enabled? %>
+        <div data-tip-jar>
+          <a href="<%= FoundingOffer.checkout_url(placement: params[:from].presence || "page") %>" target="_blank" rel="noopener" data-tip="founding" data-placement="<%= params[:from].presence || "page" %>"
+             class="block bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-extrabold text-lg rounded-2xl py-4 text-center no-underline transition">Become a founding member<%= " for #{FoundingOffer.price}" if FoundingOffer.price %></a>
+          <p class="text-slate-400 text-sm mt-3 text-center">One payment, no subscription. Secure checkout by Stripe.</p>
+        </div>
+      <% else %>
+        <p class="text-slate-400">Founding memberships open soon.</p>
+      <% end %>
+    </section>
+
+    <h2 class="text-xl font-bold mb-3">What's coming in Pro</h2>
+    <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-8">
+      <li>Alerts for as many resorts as you want, with your own snow threshold and timing</li>
+      <li>16-day forecasts and hour-by-hour snow</li>
+      <li>The best dates to book a trip, from 10 winters of measured snow</li>
+    </ul>
+    <p class="text-slate-400 text-sm">Questions? Email <a href="mailto:support@snowway.app" class="text-cyan-300 underline underline-offset-2">support@snowway.app</a>.</p>
+  </main>
+</div>

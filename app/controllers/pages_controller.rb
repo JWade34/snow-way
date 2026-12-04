@@ -53,6 +53,13 @@ class PagesController < ApplicationController
     @updated_at = SnowForecast.maximum(:created_at)
   end
 
+  # Founding membership (FoundingOffer). The page explains it either way; the buy button shows once the link is set.
+  def founding_member
+    @founding_count = FoundingMember.count
+  end
+
+  def founding_member_thanks; end
+
   def about
     @resort_count = Resort.north_america.count
     @international_count = Resort.international.count

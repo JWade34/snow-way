@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_180000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_200000) do
   create_table "affiliate_clicks", force: :cascade do |t|
     t.string "page_path", null: false
     t.string "merchant", null: false
@@ -118,6 +118,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_180000) do
     t.datetime "updated_at", null: false
     t.index ["occurred_at"], name: "index_email_events_on_occurred_at"
     t.index ["resend_id", "event"], name: "index_email_events_on_resend_id_and_event"
+  end
+
+  create_table "founding_members", force: :cascade do |t|
+    t.string "email", null: false
+    t.string "stripe_session_id", null: false
+    t.integer "amount_cents"
+    t.string "currency"
+    t.datetime "paid_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_founding_members_on_email"
+    t.index ["stripe_session_id"], name: "index_founding_members_on_stripe_session_id", unique: true
   end
 
   create_table "gear_items", force: :cascade do |t|

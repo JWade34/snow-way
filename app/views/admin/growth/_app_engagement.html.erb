@@ -4,7 +4,7 @@
 <p class="text-slate-400 text-xs mb-3">In this window, from SnowWay's own database. Phone counts are the iPhone and Android apps only. Crews and trips count the website and the apps together, including test crews. <%= link_to "Every crew and who's in it", admin_crews_path, class: "text-cyan-300 hover:underline" %></p>
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
   <% [ [ "Phones with alerts on (all time)", by_platform.values.sum ], [ "New phones", a.new_phones ], [ "Phones sent an alert", a.alerted_phones ], [ "Crews started", a.crews_created ],
-       [ "Crew members joined", a.members_joined ], [ "Who's in? answers", a.rsvps ], [ "Trips planned", a.trips ], [ "Live Activities", a.live_activities ] ].each do |label, n| %>
+       [ "Crew members joined", a.members_joined ], [ "Who's in? answers", a.rsvps ], [ "Trips planned", a.trips ], [ "Live Activities", a.live_activities ], [ "Founding members (all time)", FoundingMember.count ] ].each do |label, n| %>
     <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
       <span class="block text-xs text-slate-400"><%= label %></span>
       <span class="block text-2xl font-bold mt-1"><%= number_with_delimiter(n) %></span>
