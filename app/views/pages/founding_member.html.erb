@@ -19,7 +19,9 @@
           <li class="flex gap-3 text-slate-200"><span class="text-cyan-300 font-bold" aria-hidden="true">✓</span><span><%= perk %></span></li>
         <% end %>
       </ul>
-      <% if FoundingOffer.enabled? %>
+      <% if android_app? %>
+        <p class="text-slate-300">Founding memberships are not available in the Android app.</p>
+      <% elsif FoundingOffer.enabled? %>
         <div data-tip-jar>
           <a href="<%= FoundingOffer.checkout_url(placement: params[:from].presence || "page") %>" target="_blank" rel="noopener" data-tip="founding" data-placement="<%= params[:from].presence || "page" %>"
              class="block bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-extrabold text-lg rounded-2xl py-4 text-center no-underline transition">Become a founding member<%= " for #{FoundingOffer.price}" if FoundingOffer.price %></a>

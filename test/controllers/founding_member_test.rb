@@ -29,6 +29,21 @@ class FoundingMemberTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "the Android app never shows a payment link (Google Play billing rules)" do
+    android = { "User-Agent" => "Mozilla/5.0 (Linux; Android 16; Pixel 9) Chrome/142.0 Mobile Safari/537.36 SnowWayApp/1.0 (Android)" }
+    with_env("FOUNDING_MEMBER_URL" => "https://buy.stripe.com/test_abc", "TIP_JAR_URL" => "https://buy.stripe.com/test_tip") do
+      get founding_member_path, headers: android
+      assert_response :success
+      assert_select "a[href*='buy.stripe.com']", 0
+      assert_select "p", /not available in the Android app/
+      get about_path, headers: android
+      assert_select "a[href*='buy.stripe.com']", 0
+      assert_select "a[href*='founding-member']", 0
+      get founding_member_path # the website still sells it
+      assert_select "a[href*='buy.stripe.com']"
+    end
+  end
+
   test "webhook records a paid founding checkout once, ignores tips, and rejects bad signatures" do
     with_env("STRIPE_WEBHOOK_SECRET" => SECRET) do
       assert_difference -> { FoundingMember.count }, 1 do

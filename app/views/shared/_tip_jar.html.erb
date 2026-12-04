@@ -1,6 +1,7 @@
 <%# locals: (placement:, card: false) -%>
 <%# Optional tips. Hidden until a Stripe Payment Link is set. pwa.js hides it in the iPhone app outside the US App Store. -%>
-<% return unless TipJar.enabled? %>
+<%# Never in the Android app: Google Play requires its own billing for in-app payments. -%>
+<% return if !TipJar.enabled? || android_app? %>
 <div data-tip-jar class="<%= card ? "bg-slate-800/40 border border-slate-700 rounded-xl p-5 my-8" : "mt-3 text-sm" %>">
   <% if card %>
     <h2 class="text-xl font-bold mb-1 mt-0">Like SnowWay?</h2>
