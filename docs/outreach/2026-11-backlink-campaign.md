@@ -592,3 +592,11 @@ Sun), Victoria Mastrocola (Tahoe Daily Tribune). Numbers from /white-christmas-o
 on Christmas Day): Colorado average 62% (Loveland 88, Wolf Creek and Steamboat 81, Vail 63, Beaver Creek 50); Tahoe and
 Sierra 67% (Mt. Rose and Palisades 88, Sierra-at-Tahoe and Kirkwood 75, Heavenly 63). Skip anyone who replied first.
 Ryan Spencer: no Christmas email; a short apology reply for the double email (12/3) is in drafts instead.
+
+## Round 4 (drafted 2026-12-04): link targets, top 10 of docs/outreach/2026-12-04-link-targets.md
+10 new drafts in jm (no earlier mail with any of them, checked 12/4): Tevin Wooten (NBC10 Boston), Marissa Vigevani
+(WMUR), Emily Pike (WMTW): New England live and weekend forecast pages. Heather Bergeson (TownLift), Rob Nielsen
+(Standard-Examiner): Utah study, Utah weekend page, Park City/Deer Valley white Christmas 69%. Tony Crocker
+(bestsnow.net): method review of the SNOTEL studies. Berkeley Ski Club links page: Tahoe weekend and Tahoe study.
+TAOX and DailyStoke roundups: add SnowWay as a free option. The High Route: SNOTEL studies (said up front it's not an
+avalanche tool). The other 28 targets are in the targets file for the next round.
