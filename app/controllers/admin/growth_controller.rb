@@ -12,4 +12,10 @@ class Admin::GrowthController < Admin::BaseController
     AppStoreSyncJob.perform_later
     redirect_to admin_growth_path(days: params[:days]), notice: "App Store sync started. Reload in a minute to see the result."
   end
+
+  # Runs the Google Play sync now instead of waiting for 5:45am (checks the bucket and permissions work).
+  def play_store_sync
+    PlayStoreSyncJob.perform_later
+    redirect_to admin_growth_path(days: params[:days]), notice: "Google Play sync started. Reload in a minute to see the result."
+  end
 end

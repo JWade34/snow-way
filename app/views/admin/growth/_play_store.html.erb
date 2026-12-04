@@ -1,0 +1,40 @@
+<% range = report.range %>
+<% prev_range = (range.first - range.count)..(range.first - 1) %>
+<% cur = PlayStoreStat.sums(range) %>
+<% prev = PlayStoreStat.sums(prev_range) %>
+<% status = PlayStoreSyncJob.status %>
+<div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+  <h2 class="text-lg font-bold">Android app (Google Play)</h2>
+  <% if GooglePlayReports.configured? %><%= button_to "Sync now", admin_play_store_sync_path(days: params[:days]), form: { data: { turbo: false } }, class: "bg-slate-700 hover:bg-slate-600 font-bold rounded-lg px-3 py-1 text-xs" %><% end %>
+</div>
+<p class="text-slate-400 text-xs mb-3">
+  <% if !GooglePlayReports.configured? %><span class="text-amber-300">Google Play reports not connected (PLAY_REPORTS_BUCKET).</span>
+  <% elsif status %><span class="<%= status["ok"] ? "" : "text-red-300" %>">Sync <%= time_ago_in_words(status["at"]) %> ago: <%= status["message"] %>.</span>
+  <% else %>Connected. First sync runs at 5:45am.<% end %>
+  <% if (last = PlayStoreStat.last_date) %> Data through <%= last.strftime("%b %-d") %>; Play reports 3 to 7 days behind.<% end %>
+</p>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+  <% visitors = cur["visitors"].to_i; acquisitions = cur["acquisitions"].to_i %>
+  <% [ [ "Store listing visitors", "visitors" ], [ "Store listing installs", "acquisitions" ], [ "All new installs", "installs" ] ].each do |label, key| %>
+    <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
+      <span class="block text-xs text-slate-400"><%= label %></span>
+      <span class="block text-2xl font-bold mt-1"><%= number_with_delimiter(cur[key].to_i) %></span>
+      <span class="block text-xs <%= cur[key].to_i >= prev[key].to_i ? "text-emerald-300" : "text-red-300" %>"><%= delta.(cur[key].to_i, prev[key].to_i) %></span>
+    </div>
+  <% end %>
+  <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
+    <span class="block text-xs text-slate-400">Visitor to install</span>
+    <span class="block text-2xl font-bold mt-1"><%= visitors.zero? ? "—" : "#{(acquisitions * 100.0 / visitors).round}%" %></span>
+    <span class="block text-xs text-slate-400"><%= number_with_delimiter(cur["uninstalls"].to_i) %> uninstalls</span>
+  </div>
+</div>
+<% sources = PlayStoreStat.breakdown(range, "acquisitions", "source") %>
+<% campaigns = PlayStoreStat.breakdown(range, "acquisitions", "campaign") %>
+<% if sources.any? || campaigns.any? %>
+  <p class="text-slate-300 text-sm mb-8">
+    <% if sources.any? %><span class="text-slate-400">Installs from:</span> <%= sources.map { |s, n| "#{s} #{n}" }.join(" · ") %><br><% end %>
+    <% if campaigns.any? %><span class="text-slate-400">Website campaigns:</span> <%= campaigns.map { |s, n| "#{s} #{n}" }.join(" · ") %><% end %>
+  </p>
+<% else %>
+  <div class="mb-8"></div>
+<% end %>

@@ -50,6 +50,15 @@ iPhone app (App Store, data through <%= AppStoreStat.last_date&.strftime("%b %-d
 <% if src.any? %>  From: <%= src.map { |s, n| "#{s} #{n}" }.join(", ") %>
 <% end -%>
 <% end -%>
+<% if GooglePlayReports.configured? -%>
+<% play = PlayStoreStat.sums(@report.range); play_prev = PlayStoreStat.sums((@report.range.first - @report.range.count)..(@report.range.first - 1)) -%>
+
+Android app (Google Play, data through <%= PlayStoreStat.last_date&.strftime("%b %-d") || "not in yet" %>):
+  Listing visitors <%= play["visitors"].to_i %> (was <%= play_prev["visitors"].to_i %>) · Listing installs <%= play["acquisitions"].to_i %> (was <%= play_prev["acquisitions"].to_i %>) · All installs <%= play["installs"].to_i %> (was <%= play_prev["installs"].to_i %>)
+<% psrc = PlayStoreStat.breakdown(@report.range, "acquisitions", "source", limit: 4) -%>
+<% if psrc.any? %>  From: <%= psrc.map { |s, n| "#{s} #{n}" }.join(", ") %>
+<% end -%>
+<% end -%>
 <% ai = AiReferral.totals_by_source(since: 7.days.ago.to_date) -%>
 <% checks = AiCitationCheck.latest_run.to_a -%>
 

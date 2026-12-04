@@ -77,6 +77,10 @@ production:
     class: AppStoreSyncJob
     queue: default
     schedule: every day at 5:30am America/Denver
+  play_store_sync:
+    class: PlayStoreSyncJob
+    queue: default
+    schedule: every day at 5:45am America/Denver
   follow_up_email:
     class: FollowUpEmailJob
     queue: default

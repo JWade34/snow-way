@@ -109,8 +109,12 @@ class AdminTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Sync now"
     assert_enqueued_with(job: AppStoreSyncJob) { post "/admin/growth/app_store_sync", headers: @auth }
     assert_redirected_to "/admin/growth"
+    ENV["PLAY_REPORTS_BUCKET"], ENV["PLAY_SERVICE_ACCOUNT_JSON"] = "gs://pubsite_prod_rev_123", "{}"
+    get "/admin/growth", headers: @auth
+    assert_includes response.body, "Android app (Google Play)"
+    assert_enqueued_with(job: PlayStoreSyncJob) { post "/admin/growth/play_store_sync", headers: @auth }
   ensure
-    %w[ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY].each { |k| ENV.delete(k) }
+    %w[ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY PLAY_REPORTS_BUCKET PLAY_SERVICE_ACCOUNT_JSON].each { |k| ENV.delete(k) }
   end
 
   test "crews page lists every crew with its members, and new members record where they joined" do

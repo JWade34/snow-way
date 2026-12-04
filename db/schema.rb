@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_200000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_210000) do
   create_table "affiliate_clicks", force: :cascade do |t|
     t.string "page_path", null: false
     t.string "merchant", null: false
@@ -157,6 +157,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_200000) do
     t.datetime "updated_at", null: false
     t.index ["endpoint", "resort_id", "ended_at"], name: "index_live_activities_on_endpoint_and_resort_id_and_ended_at"
     t.index ["resort_id"], name: "index_live_activities_on_resort_id"
+  end
+
+  create_table "play_store_stats", force: :cascade do |t|
+    t.date "date", null: false
+    t.string "metric", null: false
+    t.string "dimension", default: "", null: false
+    t.integer "value", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["date", "metric", "dimension"], name: "index_play_store_stats_unique", unique: true
   end
 
   create_table "powder_reports", force: :cascade do |t|

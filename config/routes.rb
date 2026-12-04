@@ -159,6 +159,7 @@ Rails.application.routes.draw do
     delete "logout" => "sessions#destroy", as: :logout
     get "growth" => "growth#show", as: :growth
     post "growth/app_store_sync" => "growth#app_store_sync", as: :app_store_sync
+    post "growth/play_store_sync" => "growth#play_store_sync", as: :play_store_sync
     get "ai" => "ai#show", as: :ai
     get "loop.json" => "loop#show", as: :loop, defaults: { format: :json }
     resources :changes, only: [ :index ] do
