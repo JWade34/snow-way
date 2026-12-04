@@ -5,6 +5,7 @@ Disallow: /admin
 Disallow: /embed/
 Disallow: /share/
 Disallow: /unsubscribe/
+Disallow: /crew-emails/
 Disallow: /weekly/
 Disallow: /downloads/
 Disallow: /powder-calendar/download/
@@ -36,6 +37,7 @@ Disallow: /admin
 Disallow: /embed/
 Disallow: /share/
 Disallow: /unsubscribe/
+Disallow: /crew-emails/
 Disallow: /weekly/
 Disallow: /downloads/
 Disallow: /powder-calendar/download/

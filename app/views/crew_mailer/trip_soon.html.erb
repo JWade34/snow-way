@@ -1,0 +1,21 @@
+<% link = "color:#0891b2;font-weight:600;" %>
+<% inches = @trip.forecast? ? @trip.forecast_inches : nil %>
+<% odds = @trip.powder_odds %>
+<p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#0891b2;"><%= @trip.crew.name %></p>
+<h1 style="font-size:22px;margin:0 0 12px;color:#0f172a;">Getting ready for <%= @resort.name %>, <%= @trip.dates_label %></h1>
+<p style="margin:0 0 16px;"><%= @trip.countdown_label %>.
+  <% if inches %>The forecast for your dates at <%= @resort.name %> calls for about <strong><%= inches %>"</strong> of new snow.<% elsif odds %>In <%= Date::MONTHNAMES[@trip.starts_on.month] %>, <%= @resort.name %> gets an inch or more of new snow on about <%= odds[0] %>% of days.<% end %>
+  <% if (going = @trip.going).any? %><%= going.map(&:display_name).to_sentence %> <%= going.size == 1 ? "is" : "are" %> in.<% end %></p>
+<p style="margin:0 0 20px;"><a href="https://snowway.app/trip/<%= @trip.token %>?<%= @utm %>" style="display:inline-block;background:#06b6d4;color:#0f172a;font-weight:bold;text-decoration:none;padding:12px 20px;border-radius:8px;">See the trip plan</a></p>
+<p style="margin:0 0 8px;font-weight:bold;">Before you go</p>
+<ul style="margin:0 0 20px;padding-left:20px;">
+  <li style="margin-bottom:6px;"><a href="<%= Affiliate.hotels_url(@resort, checkin: @trip.starts_on, checkout: @trip.ends_on + 1, adults: @trip.adults) %>" style="<%= link %>">Places to stay near <%= @resort.name %></a> for your dates</li>
+  <li style="margin-bottom:6px;"><a href="https://snowway.app/resorts/<%= @resort.slug %>?<%= @utm %>" style="<%= link %>"><%= @resort.name %> snow report</a>, updated every 6 hours</li>
+  <li style="margin-bottom:6px;"><a href="https://snowway.app/guides/ski-trip-packing-list?<%= @utm %>" style="<%= link %>">Ski trip packing list</a></li>
+</ul>
+<p style="margin:0 0 4px;">Have a great trip,</p>
+<p style="margin:0 0 24px;">Justin at SnowWay</p>
+<p style="margin:24px 0 0;padding-top:16px;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;">
+  You're getting this because you asked for trip updates in the <%= @trip.crew.name %> crew on snowway.app. Some links are affiliate links.
+  <a href="<%= @unsubscribe_url %>" style="color:#64748b;">Unsubscribe</a><br><%= ENV.fetch("MAIL_POSTAL_ADDRESS", "Fast City LLC · 6705 W Highway 290, Suite 607 PMB 1096 · Austin, TX 78735-8407") %>
+</p>

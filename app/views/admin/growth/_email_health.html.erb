@@ -11,6 +11,24 @@
     </div>
   <% end %>
 </div>
+<% ev = EmailEvent.recent %>
+<% if ev.exists? %>
+  <% by_kind = ev.group(:kind, :event).count %>
+  <% kinds = by_kind.keys.map(&:first).uniq.sort %>
+  <div class="overflow-x-auto border border-slate-700 rounded-xl mb-3">
+    <table class="w-full text-sm">
+      <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th class="px-3 py-2">Last 7 days</th><% %w[delivered opened clicked bounced complained].each do |e| %><th class="px-3 py-2 text-right"><%= e.capitalize %></th><% end %></tr></thead>
+      <tbody class="divide-y divide-slate-800">
+        <% kinds.each do |k| %>
+          <tr><td class="px-3 py-2"><%= k.humanize %></td><% %w[delivered opened clicked bounced complained].each do |e| %><td class="px-3 py-2 text-right <%= "text-amber-300" if %w[bounced complained].include?(e) && by_kind[[ k, e ]].to_i.positive? %>"><%= by_kind[[ k, e ]].to_i %></td><% end %></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-slate-400 text-xs mb-3">From Resend's webhook. Apple Mail opens emails for privacy checks, so opens run high; clicks are the better signal.</p>
+<% else %>
+  <p class="text-slate-400 text-xs mb-3">Opens and clicks show here once the Resend webhook is set up (RESEND_WEBHOOK_SECRET on Railway) and open and click tracking is on in Resend.</p>
+<% end %>
 <ul class="text-sm space-y-1 mb-8">
   <% if resend[:error] %>
     <li class="text-slate-400">Resend delivery results unavailable: <%= resend[:error] %>. (A sending-only API key can't read results; a full-access key can.)</li>

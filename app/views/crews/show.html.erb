@@ -205,6 +205,24 @@
       </section>
     <% end %>
 
+    <% if flash[:crew_email] %><div hidden data-controller="identify" data-identify-id-value="<%= flash[:crew_email] %>"></div><% end %>
+    <% if @me %>
+      <section id="crew-email" class="scroll-mt-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5 mb-8">
+        <% if @me.emailable? %>
+          <h2 class="text-lg font-bold mb-1">Trip updates are on</h2>
+          <p class="text-slate-400 text-sm">We'll email <%= @me.email %> when a trip with this crew is coming up: the forecast, places to stay and what to pack.</p>
+        <% else %>
+          <h2 class="text-lg font-bold mb-1">Get trip updates by email</h2>
+          <p class="text-slate-300 text-sm mb-3">Optional. A few days before a crew trip: the snow forecast for your dates, places to stay and what to pack.</p>
+          <%= form_with url: crew_email_path(@crew.token), class: "flex flex-col sm:flex-row gap-2" do %>
+            <label for="crew_email_address" class="sr-only">Email address</label>
+            <input id="crew_email_address" type="email" name="email" required autocomplete="email" placeholder="you@example.com" class="flex-1 bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400">
+            <button type="submit" class="bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-5 py-2 cursor-pointer">Email me</button>
+          <% end %>
+          <p class="text-slate-500 text-xs leading-snug mt-2">Trip and crew updates from SnowWay, plus occasional tips and deals. Unsubscribe anytime.</p>
+        <% end %>
+      </section>
+    <% end %>
     <%= render "shared/push_alert", placement: "crew", card: true, crew: @crew %>
     <% if lead %><p class="text-sm text-slate-400">Heading to <%= lead[0].name %>? <%= link_to "See places to stay", where_to_stay_resort_path(lead[0]), class: "text-cyan-300 underline underline-offset-2" if Lodging.for(lead[0]) %></p><% end %>
   </main>

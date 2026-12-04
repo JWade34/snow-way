@@ -2,7 +2,8 @@
 # No accounts. Each member is remembered by a signed cookie on their own device.
 class CrewsController < ApplicationController
   include CrewCookies
-  before_action :find_crew, only: [ :show, :join, :leave, :rename, :rsvp, :home, :claim ]
+  skip_forgery_protection only: :unsubscribe # one-click unsubscribe POSTs from mail clients
+  before_action :find_crew, only: [ :show, :join, :leave, :rename, :rsvp, :home, :claim, :email ]
   before_action :resort_names, only: [ :new, :show ]
 
   # The app's Crew tab: every crew you're in on this device, newest first. None yet: start one.
@@ -70,6 +71,29 @@ class CrewsController < ApplicationController
     @crew.members.find_by(member_token: cookies.signed[cookie_key])&.destroy
     cookies.delete(cookie_key)
     redirect_to crew_page_path(@crew.token)
+  end
+
+  # Optional email for trip and crew updates, asked on the crew page after joining.
+  def email
+    me = @crew.members.find_by(member_token: cookies.signed[cookie_key])
+    address = params[:email].to_s.strip.downcase
+    return redirect_to(crew_page_path(@crew.token, anchor: "crew-email")) unless me
+    if address.match?(URI::MailTo::EMAIL_REGEXP) && EmailPolicy.acceptable?(address) &&
+       me.update(email: address, email_token: me.email_token || SecureRandom.alphanumeric(24), email_opted_at: Time.current, email_unsubscribed_at: nil)
+      flash[:crew_email] = AnalyticsId.for(address) # the crew page identifies this browser with it (no address in PostHog)
+      PosthogCaptureJob.identify(AnalyticsId.for(address), PosthogCaptureJob.distinct_id_from(cookies))
+      track_crew("crew_email_added", @crew, me)
+      redirect_to crew_page_path(@crew.token, anchor: "crew-email"), notice: "Got it. We'll email you trip updates for this crew."
+    else
+      redirect_to crew_page_path(@crew.token, anchor: "crew-email"), alert: "That email didn't work. Check it and try again."
+    end
+  end
+
+  # One-click unsubscribe from crew and trip emails (GET shows a button so link scanners can't do it; POST applies).
+  def unsubscribe
+    @member = CrewMember.find_by(email_token: params[:email_token])
+    @member&.update_column(:email_unsubscribed_at, Time.current) if request.post?
+    render :unsubscribe
   end
 
   # "Who's in?" for the crew's snowiest resort this week. Members answer only for themselves.

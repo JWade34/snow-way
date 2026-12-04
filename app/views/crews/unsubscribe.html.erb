@@ -1,0 +1,18 @@
+<% content_for(:title, "Crew emails | SnowWay") %>
+<% content_for(:head) { tag.meta(name: "robots", content: "noindex") } %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-xl mx-auto px-4 sm:px-6 py-12">
+    <% if @member.nil? %>
+      <h1 class="text-2xl font-extrabold mb-3">That link has expired</h1>
+      <p class="text-slate-300">Reply to any SnowWay email and we'll take you off the list.</p>
+    <% elsif @member.email_unsubscribed_at %>
+      <h1 class="text-2xl font-extrabold mb-3">You're unsubscribed</h1>
+      <p class="text-slate-300">No more trip emails for <%= @member.crew.name %>. You're still in the crew.</p>
+    <% else %>
+      <h1 class="text-2xl font-extrabold mb-3">Stop crew trip emails?</h1>
+      <p class="text-slate-300 mb-6">You'll stop getting trip updates for <%= @member.crew.name %>. You stay in the crew.</p>
+      <%= button_to "Unsubscribe", crew_unsubscribe_path(@member.email_token), class: "bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-5 py-3 cursor-pointer" %>
+    <% end %>
+  </main>
+</div>

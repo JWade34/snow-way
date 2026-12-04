@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_170000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_180000) do
   create_table "affiliate_clicks", force: :cascade do |t|
     t.string "page_path", null: false
     t.string "merchant", null: false
@@ -86,8 +86,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_170000) do
     t.integer "invited_by_id"
     t.string "home_airport"
     t.string "platform"
+    t.string "email"
+    t.string "email_token"
+    t.datetime "email_opted_at"
+    t.datetime "email_unsubscribed_at"
     t.index ["crew_id", "member_token"], name: "index_crew_members_on_crew_id_and_member_token", unique: true
     t.index ["crew_id"], name: "index_crew_members_on_crew_id"
+    t.index ["email_token"], name: "index_crew_members_on_email_token", unique: true
     t.index ["invited_by_id"], name: "index_crew_members_on_invited_by_id"
   end
 
@@ -99,6 +104,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_170000) do
     t.integer "home_resort_id"
     t.index ["home_resort_id"], name: "index_crews_on_home_resort_id"
     t.index ["token"], name: "index_crews_on_token", unique: true
+  end
+
+  create_table "email_events", force: :cascade do |t|
+    t.string "resend_id"
+    t.string "event", null: false
+    t.string "kind"
+    t.integer "subscriber_id"
+    t.integer "crew_member_id"
+    t.string "link"
+    t.datetime "occurred_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["occurred_at"], name: "index_email_events_on_occurred_at"
+    t.index ["resend_id", "event"], name: "index_email_events_on_resend_id_and_event"
   end
 
   create_table "gear_items", force: :cascade do |t|
@@ -326,6 +345,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_170000) do
     t.integer "forecast_alert_inches"
     t.date "last_alerted_on"
     t.datetime "join_alerted_at"
+    t.datetime "reminder_sent_at"
     t.index ["created_by_id"], name: "index_trips_on_created_by_id"
     t.index ["crew_id"], name: "index_trips_on_crew_id"
     t.index ["resort_id"], name: "index_trips_on_resort_id"

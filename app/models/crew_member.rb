@@ -14,6 +14,11 @@ class CrewMember < ApplicationRecord
   has_many :trip_rsvps, dependent: :destroy
   has_many :created_trips, class_name: "Trip", foreign_key: :created_by_id, inverse_of: :created_by, dependent: :nullify
 
+  # Optional email for trip and crew updates (asked after joining, never required). Unsubscribe is per member.
+  validates :email, length: { maximum: 254 }, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_nil: true
+  def emailable? = email.present? && email_unsubscribed_at.nil?
+  def self.emailable = where.not(email: nil).where(email_unsubscribed_at: nil)
+
   def pass_label = Resort::PICKABLE_PASSES[pass] || "No pass"
   def display_name = name.presence || "A friend"
 

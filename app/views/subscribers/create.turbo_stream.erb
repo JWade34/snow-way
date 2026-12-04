@@ -19,3 +19,6 @@
     <p class="text-slate-300 text-sm"><%= @subscriber.errors.full_messages.to_sentence %>. <%= link_to "Try again", request.referer || root_path, class: "underline" %></p>
   <% end %>
 <% end %>
+<% if @saved %>
+  <%= turbo_stream.append_all("body") do %><div hidden data-controller="identify" data-identify-id-value="<%= AnalyticsId.for(@subscriber.email) %>" data-identify-props-value="<%= { subscriber: true }.to_json %>"></div><% end %>
+<% end %>

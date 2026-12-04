@@ -1,0 +1,17 @@
+<% inches = @trip.forecast? ? @trip.forecast_inches : nil %>
+<% odds = @trip.powder_odds %>
+<%= @trip.crew.name %>: getting ready for <%= @resort.name %>, <%= @trip.dates_label %>
+
+<%= @trip.countdown_label %>.<% if inches %> The forecast for your dates calls for about <%= inches %>" of new snow.<% elsif odds %> In <%= Date::MONTHNAMES[@trip.starts_on.month] %>, <%= @resort.name %> gets an inch or more of new snow on about <%= odds[0] %>% of days.<% end %><% if (going = @trip.going).any? %> <%= going.map(&:display_name).to_sentence %> <%= going.size == 1 ? "is" : "are" %> in.<% end %>
+
+Trip plan: https://snowway.app/trip/<%= @trip.token %>?<%= @utm %>
+Places to stay for your dates: <%= Affiliate.hotels_url(@resort, checkin: @trip.starts_on, checkout: @trip.ends_on + 1, adults: @trip.adults) %>
+Snow report: https://snowway.app/resorts/<%= @resort.slug %>?<%= @utm %>
+Packing list: https://snowway.app/guides/ski-trip-packing-list?<%= @utm %>
+
+Have a great trip,
+Justin at SnowWay
+
+You asked for trip updates in the <%= @trip.crew.name %> crew on snowway.app. Some links are affiliate links.
+Unsubscribe: <%= @unsubscribe_url %>
+<%= ENV.fetch("MAIL_POSTAL_ADDRESS", "Fast City LLC, 6705 W Highway 290, Suite 607 PMB 1096, Austin, TX 78735-8407") %>

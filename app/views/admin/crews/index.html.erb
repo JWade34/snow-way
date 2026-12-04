@@ -8,7 +8,7 @@
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
   <% [ [ "Crews", @crews.size ], [ "With 2+ people", active.size ], [ "People in crews", @members.size ], [ "Joined from an invite link", invited ],
        [ "Made this week", @crews.count { |c| c.created_at > 7.days.ago } ], [ "Who's in? answers (7 days)", @members.count { |m| m.rsvp_at && m.rsvp_at > 7.days.ago } ],
-       [ "Trips planned", @crews.sum { |c| c.trips.size } ], [ "Avg people per crew", @crews.any? ? (@members.size.to_f / @crews.size).round(1) : 0 ] ].each do |label, n| %>
+       [ "Trips planned", @crews.sum { |c| c.trips.size } ], [ "Gave an email", @members.count(&:emailable?) ], [ "Avg people per crew", @crews.any? ? (@members.size.to_f / @crews.size).round(1) : 0 ] ].each do |label, n| %>
     <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
       <span class="block text-xs text-slate-400"><%= label %></span>
       <span class="block text-2xl font-bold mt-1"><%= n %></span>
@@ -38,7 +38,7 @@
           <td class="px-3 py-2 font-bold"><%= c.members.size %></td>
           <td class="px-3 py-2 text-slate-300">
             <% c.members.sort_by(&:created_at).each do |m| %>
-              <span class="block"><%= m.display_name %> <span class="text-slate-400">· <%= m.pass_label %> · <%= m.platform || "?" %><%= " · via #{m.invited_by.display_name}" if m.invited_by %><%= " · #{CrewMember::RSVPS[m.rsvp]}" if m.rsvp %></span></span>
+              <span class="block"><%= m.display_name %> <span class="text-slate-400">· <%= m.pass_label %> · <%= m.platform || "?" %><%= " · via #{m.invited_by.display_name}" if m.invited_by %><%= " · #{CrewMember::RSVPS[m.rsvp]}" if m.rsvp %><%= " · ✉️ #{m.email}#{" (unsubscribed)" if m.email_unsubscribed_at}" if m.email %></span></span>
             <% end %>
           </td>
           <td class="px-3 py-2"><%= c.trips.size %></td>

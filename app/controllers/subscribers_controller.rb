@@ -69,7 +69,10 @@ class SubscribersController < ApplicationController
     props = { "form" => @magnet || (@subscriber.resort_id ? "resort_alert" : "storm_alert"), "page" => referer_path,
               "resort" => @subscriber.resort&.slug, "new" => newly_created, "channel" => @subscriber.channel, "platform" => @subscriber.platform }.compact
     props["reason"] = "junk_email" if junk
-    PosthogCaptureJob.perform_later(event, PosthogCaptureJob.distinct_id_from(cookies) || "subscriber-#{@subscriber.id || SecureRandom.hex(4)}", props)
+    props["$set"] = { "subscriber" => true, "signup_channel" => @subscriber.channel, "signup_platform" => @subscriber.platform }.compact if @saved
+    anon = PosthogCaptureJob.distinct_id_from(cookies)
+    PosthogCaptureJob.perform_later(event, anon || (@saved && AnalyticsId.for(@subscriber.email)) || "subscriber-#{@subscriber.id || SecureRandom.hex(4)}", props)
+    PosthogCaptureJob.identify(AnalyticsId.for(@subscriber.email), anon) if @saved # works even when an ad blocker stops the browser's identify
   end
 
   # Where this browser first came from (saved by affiliate_tracking.js on the first visit). Stored on new rows only.

@@ -17,6 +17,14 @@ class PosthogCaptureJob < ApplicationJob
     nil
   end
 
+  # Merges a browser's anonymous PostHog id into a person's AnalyticsId (PostHog's server-side $identify).
+  def self.identify(analytics_id, anon_id, set = {})
+    return if analytics_id.blank?
+    props = { "$set" => set }
+    props["$anon_distinct_id"] = anon_id if anon_id.present? && anon_id != analytics_id
+    perform_later("$identify", analytics_id, props)
+  end
+
   def perform(event, distinct_id, properties = {})
     return unless Rails.env.production?
 
