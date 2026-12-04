@@ -9,6 +9,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        // 2.0: a native tab bar is the root (AppShell). The storyboard is no longer the entry point.
+        window = UIWindow(frame: UIScreen.main.bounds)
+        window?.overrideUserInterfaceStyle = .dark // SnowWay is a dark app; native bars and titles match the site
+        window?.rootViewController = AppShell()
+        window?.makeKeyAndVisible()
         // Buttons on a long-pressed notification. The ids reach pwa.js as actionId; "stay" opens the lodging page.
         let forecast = UNNotificationAction(identifier: "forecast", title: "See forecast", options: [.foreground], icon: .init(systemImageName: "cloud.snow"))
         let stay = UNNotificationAction(identifier: "stay", title: "Places to stay", options: [.foreground], icon: .init(systemImageName: "bed.double"))
@@ -48,7 +53,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, performActionFor shortcutItem: UIApplicationShortcutItem, completionHandler: @escaping (Bool) -> Void) {
         guard let path = shortcutItem.userInfo?["path"] as? String else { return completionHandler(false) }
         SnowWayViewController.open(path: path)
-        NotificationCenter.default.post(name: .snowWayOpenPath, object: path)
         completionHandler(true)
     }
 
@@ -92,7 +96,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             var path = "/" + [url.host, url.path].compactMap { $0 }.joined().trimmingCharacters(in: CharacterSet(charactersIn: "/"))
             if let query = url.query, !query.isEmpty { path += "?" + query } // e.g. a crew hand-off key
             SnowWayViewController.open(path: path)
-            NotificationCenter.default.post(name: .snowWayOpenPath, object: path)
             return true
         }
         // Called when the app was launched with a url. Feel free to add additional processing here,
@@ -117,7 +120,6 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             var path = url.path.isEmpty ? "/" : url.path
             if let query = url.query, !query.isEmpty { path += "?" + query }
             SnowWayViewController.open(path: path)
-            NotificationCenter.default.post(name: .snowWayOpenPath, object: path)
             return true
         }
         // Called when the app was launched with an activity, including Universal Links.

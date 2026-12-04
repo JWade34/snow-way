@@ -2,7 +2,13 @@ import Foundation
 
 // Reads snowway.app's small app feed (/api/app/...). Shared by the app (Siri, Shortcuts) and the widgets.
 enum SnowWayAPI {
-    static let base = URL(string: "https://snowway.app")!
+    // Debug builds can point at a local server for previews: launch with SNOWWAY_BASE=http://localhost:3200.
+    static let base: URL = {
+        #if DEBUG
+        if let value = ProcessInfo.processInfo.environment["SNOWWAY_BASE"], let url = URL(string: value) { return url }
+        #endif
+        return URL(string: "https://snowway.app")!
+    }()
     static let passKey = "snowway.pass"
     // Shared by the Watch app and its complications, so the watch face follows the pass picked in the app.
     static let watchGroup = "group.app.snowway.watch"

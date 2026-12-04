@@ -7,6 +7,7 @@ Rails.application.routes.draw do
     get "resorts", action: :resorts, as: :api_app_resorts
     get "mine", action: :mine, as: :api_app_mine
     get "resorts/:slug", action: :resort, as: :api_app_resort
+    get "resorts/:slug/forecast", action: :forecast, as: :api_app_resort_forecast
   end
   get ".well-known/assetlinks.json" => "app_links#assetlinks", format: false, defaults: { format: :json }
   get ".well-known/apple-app-site-association" => "app_links#apple_app_site_association", format: false, defaults: { format: :json }

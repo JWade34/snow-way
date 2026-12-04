@@ -2,7 +2,7 @@ class ApplicationController < ActionController::Base
   before_action :redirect_www
   after_action :track_ai_referral
   after_action :track_share_visit
-  helper_method :native_app?, :android_app?, :native_push?
+  helper_method :native_app?, :android_app?, :native_push?, :native_tabs?
 
   # The SnowWay phone apps (iPhone and Android) add "SnowWayApp" to their user agent (mobile/capacitor.config.json).
   # Pages are never publicly cached (Cache-Control: private), so app-only markup can't leak to the website.
@@ -13,6 +13,11 @@ class ApplicationController < ActionController::Base
   # The Android app: same layout, minus iPhone-only features (Siri, widgets, Live Activities).
   # Where a crew member or signup came from: "iPhone app", "Android app" or "Website".
   def client_platform = native_app? ? (android_app? ? "Android app" : "iPhone app") : "Website"
+
+  # iPhone app builds with the native tab bar (2.0+) add "SnowWayTabs" to the user agent: the site skips its own tab bar.
+  def native_tabs?
+    native_app? && request.user_agent.to_s.include?("SnowWayTabs")
+  end
 
   def android_app?
     native_app? && request.user_agent.to_s.include?("SnowWayApp/1.0 (Android)")

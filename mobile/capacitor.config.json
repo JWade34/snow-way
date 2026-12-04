@@ -13,7 +13,7 @@
   "ios": {
     "contentInset": "never",
     "backgroundColor": "#0f172a",
-    "appendUserAgent": "SnowWayApp/1.0 (iOS)",
+    "appendUserAgent": "SnowWayApp/1.0 (iOS) SnowWayTabs/1",
     "limitsNavigationsToAppBoundDomains": false
   },
   "plugins": {

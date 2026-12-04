@@ -16,9 +16,10 @@ module Api
         lat, lng, miles = params[:lat].to_f, params[:lng].to_f, params.fetch(:miles, 300).to_i.clamp(25, 1000)
         list = list.select { |r| r.miles_from(lat, lng) <= miles }
       end
-      top = list.sort_by { |r| -week[r.id].to_f }.first(params.fetch(:limit, 5).to_i.clamp(1, 20))
+      top = list.sort_by { |r| -week[r.id].to_f }.first(params.fetch(:limit, 5).to_i.clamp(1, 50))
+      days = daily_inches(top) if params[:daily].present? # the native Powder list draws a small bar per day
       render json: { updated_at: SnowForecast.maximum(:updated_at),
-                     resorts: top.map { |r| card(r, week, three).merge(near ? { miles: r.miles_from(lat, lng) } : {}) } }
+                     resorts: top.map { |r| card(r, week, three).merge(near ? { miles: r.miles_from(lat, lng) } : {}).merge(days ? { daily_in: days[r.id] } : {}) } }
     end
 
     # Resort search for Siri's resort picker. With no query, the snowiest resorts come first.
@@ -45,7 +46,34 @@ module Api
       render json: card(r, Resort.projected_totals(days: 7), Resort.projected_totals(days: 3))
     end
 
+    # Everything the native resort screen draws: 14 days of base and summit snow, temps and sky, plus the basics.
+    def forecast
+      r = Resort.find_by!(slug: params[:slug])
+      rows = r.snow_forecasts.where(forecast_date: Resort.forecast_window(days: 14)).order(:forecast_date)
+      week, three = Resort.projected_totals(days: 7), Resort.projected_totals(days: 3)
+      render json: card(r, week, three).merge(
+        next_14_days_in: rows.sum { |d| d.snowfall_inches.to_f }.round,
+        last_48h_in: Resort.recent_totals.fetch(r.id, 0.0).round,
+        passes: Resort::PICKABLE_PASSES.select { |k, _| r.on_pass?(k) }.values,
+        status: r.season_status&.dig(:label),
+        summit_ft: r.elevation_summit, mid_ft: r.mid_elevation, vertical_ft: r.vertical_drop,
+        airport: r.nearest_airport_code,
+        updated_at: rows.maximum(:updated_at),
+        days: rows.map { |d|
+          { date: d.forecast_date.iso8601, snow_in: d.snowfall_inches.to_f.round(1), summit_in: d.snowfall_summit_inches&.to_f&.round(1),
+            high_f: d.temp_high_f, low_f: d.temp_low_f, wind_mph: d.wind_max_mph, sky: WeatherData::WEATHER_CODES.dig(d.weather_code, :description) }
+        })
+    end
+
     private
+
+    # { resort_id => [7 daily inches, today first] }
+    def daily_inches(resorts)
+      window = Resort.forecast_window(days: 7).to_a
+      rows = SnowForecast.where(resort_id: resorts.map(&:id), forecast_date: window).pluck(:resort_id, :forecast_date, :snowfall_inches)
+      by = rows.each_with_object(Hash.new { |h, k| h[k] = {} }) { |(id, d, v), h| h[id][d] = v.to_f.round(1) }
+      resorts.to_h { |r| [ r.id, window.map { |d| by[r.id][d] || 0.0 } ] }
+    end
 
     def card(r, week, three)
       { slug: r.slug, name: r.name, region: region(r), next_3_days_in: three[r.id].to_f.round, next_7_days_in: week[r.id].to_f.round,

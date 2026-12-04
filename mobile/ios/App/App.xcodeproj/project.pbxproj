@@ -7,6 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A52919067BABDE21D81B1620 /* AppShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5FD18A317220023FA2E5E73 /* AppShell.swift */; };
+		64E1F11D3E4492FF5651DBB3 /* PowderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354123C5FEA86C5900420161 /* PowderView.swift */; };
+		A80EE24C1157BA907BA181CA /* NearMeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8EB7B640A498B6B819D6223 /* NearMeView.swift */; };
+		8634DD7CAD93BDCA67D6BFFA /* ResortDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9AA671D566015AEEBEF3E66 /* ResortDetailView.swift */; };
+		50350331BA52CFF08E685721 /* NativeData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B9A00F06E3933B94270970D /* NativeData.swift */; };
+		6370E8CE831C9D5F6125C7F7 /* NativeStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D9CD5107F382ED3192E1556 /* NativeStyle.swift */; };
 		124719CFDB447571998C7B0C /* SnowWayIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 476180A4193D57778D923DA0 /* SnowWayIntents.swift */; };
 		13B7C24C4E7002E845FB8DEC /* NotificationService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8FF595873FEA995F0D85B9AF /* NotificationService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
@@ -119,6 +125,12 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		A5FD18A317220023FA2E5E73 /* AppShell.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/AppShell.swift; sourceTree = "<group>"; };
+		354123C5FEA86C5900420161 /* PowderView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/PowderView.swift; sourceTree = "<group>"; };
+		D8EB7B640A498B6B819D6223 /* NearMeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/NearMeView.swift; sourceTree = "<group>"; };
+		D9AA671D566015AEEBEF3E66 /* ResortDetailView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/ResortDetailView.swift; sourceTree = "<group>"; };
+		8B9A00F06E3933B94270970D /* NativeData.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/NativeData.swift; sourceTree = "<group>"; };
+		2D9CD5107F382ED3192E1556 /* NativeStyle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/NativeStyle.swift; sourceTree = "<group>"; };
 		0FE6E49512F0A81FA2275004 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		1813814153E34539DC25CDC3 /* SnowWayAPI.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SnowWayAPI.swift; sourceTree = "<group>"; };
 		22F1389093B2AE1D97E175E6 /* SnowWayWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SnowWayWidget.swift; sourceTree = "<group>"; };
@@ -283,6 +295,12 @@
 				50B271D01FEDC1A000F3C39B /* public */,
 				476180A4193D57778D923DA0 /* SnowWayIntents.swift */,
 				4B3F271AA0C1BCF81680AA91 /* SnowWayViewController.swift */,
+				A5FD18A317220023FA2E5E73 /* AppShell.swift */,
+				354123C5FEA86C5900420161 /* PowderView.swift */,
+				D8EB7B640A498B6B819D6223 /* NearMeView.swift */,
+				D9AA671D566015AEEBEF3E66 /* ResortDetailView.swift */,
+				8B9A00F06E3933B94270970D /* NativeData.swift */,
+				2D9CD5107F382ED3192E1556 /* NativeStyle.swift */,
 				96BF6C6C8C9EBA6B387DCBC3 /* SnowWayPlugin.swift */,
 				4B7A632FF3E7744EE3702328 /* StormActivityManager.swift */,
 				8E55528692D061BE3ABC07E9 /* PrivacyInfo.xcprivacy */,
@@ -547,6 +565,12 @@
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				124719CFDB447571998C7B0C /* SnowWayIntents.swift in Sources */,
 				EB4EC9CB5795E32A46274FEB /* SnowWayViewController.swift in Sources */,
+				A52919067BABDE21D81B1620 /* AppShell.swift in Sources */,
+				64E1F11D3E4492FF5651DBB3 /* PowderView.swift in Sources */,
+				A80EE24C1157BA907BA181CA /* NearMeView.swift in Sources */,
+				8634DD7CAD93BDCA67D6BFFA /* ResortDetailView.swift in Sources */,
+				50350331BA52CFF08E685721 /* NativeData.swift in Sources */,
+				6370E8CE831C9D5F6125C7F7 /* NativeStyle.swift in Sources */,
 				D749BB5C271E59C64F01A955 /* SnowWayPlugin.swift in Sources */,
 				9A8F9AFC2865406E1B015228 /* SnowWayAPI.swift in Sources */,
 				4D8C1CDCB13C3E8C38C63213 /* ResortEntity.swift in Sources */,
@@ -886,7 +910,7 @@
 				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = K36P898K34;
 				INFOPLIST_FILE = App/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -910,7 +934,7 @@
 				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = K36P898K34;
 				INFOPLIST_FILE = App/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
