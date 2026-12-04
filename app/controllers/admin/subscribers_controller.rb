@@ -16,4 +16,10 @@ class Admin::SubscribersController < Admin::BaseController
       end
     end
   end
+
+  # One-time heads-up email before the first promo (HeadsUpEmail). The button asks for a typed "send" first.
+  def heads_up
+    return redirect_to(admin_subscribers_path, alert: "Not sent. Type send to confirm.") unless params[:confirm] == "send"
+    redirect_to admin_subscribers_path, notice: "Queued #{HeadsUpEmail.deliver!} heads-up emails."
+  end
 end
