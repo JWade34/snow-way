@@ -1,8 +1,22 @@
-<p style="margin:0 0 16px;">Hi, it's Justin from SnowWay.</p>
-<p style="margin:0 0 16px;">Thanks for being one of the first people on the list. Your powder alerts and the Thursday snow report aren't changing.</p>
-<p style="margin:0 0 16px;">One small thing that is: every so often I'll also send a ski tip or a deal I think is actually worth it, like a lift ticket or gear sale before a good storm. Not often, and only stuff I'd send a friend.</p>
-<p style="margin:0 0 16px;">If you'd rather not get those, you can unsubscribe with the link below anytime.</p>
+<% utm = "utm_source=email&utm_medium=welcome&utm_campaign=heads_up" %>
+<% link = "color:#0891b2;font-weight:600;" %>
+<p style="margin:0 0 16px;">Hi, it's Justin, the guy behind SnowWay.</p>
+<p style="margin:0 0 16px;">Thanks so much for being one of the first people here. I'm really glad you are.</p>
+<p style="margin:0 0 16px;">A little about me: I used to live in Vail, and I ran snowboard and bike shops before I taught myself to code. Vail, Brighton and Tahoe are my usual spots. I built SnowWay because I wanted one free place that shows where the snow is really going to fall, on my pass.</p>
+<p style="margin:0 0 8px;"><strong>Here's what you'll get from me:</strong></p>
+<ul style="margin:0 0 16px;padding-left:20px;">
+  <li style="margin-bottom:4px;">Powder alerts when a big storm lines up</li>
+  <li style="margin-bottom:4px;">The Thursday snow report: where it's snowing and what's coming</li>
+  <li style="margin-bottom:4px;">Now and then, what I'd tell a friend: tips for a better ski day, when to book, and deals worth grabbing</li>
+</ul>
+<p style="margin:0 0 8px;"><strong>A few things worth a look:</strong></p>
+<ul style="margin:0 0 16px;padding-left:20px;">
+  <li style="margin-bottom:4px;"><a href="https://snowway.app/ski-forecast-this-weekend?<%= utm %>" style="<%= link %>">This weekend's forecast</a> for every resort</li>
+  <li style="margin-bottom:4px;"><a href="https://snowway.app/app?<%= utm %>" style="<%= link %>">The free iPhone app</a>, with alerts on your phone</li>
+  <li style="margin-bottom:4px;"><a href="https://snowway.app/crew?<%= utm %>" style="<%= link %>">Crews</a>: one link for the group chat that shows where everyone's passes overlap</li>
+</ul>
 <p style="margin:0 0 20px;">Where are you skiing this season? Hit reply, I'd love to hear.</p>
 <p style="margin:0 0 4px;">See you on the chair,</p>
 <p style="margin:0 0 24px;">Justin</p>
+<p style="margin:0;font-size:12px;color:#64748b;">Alerts and the weekly report come with an occasional tip or deal.</p>
 <%= render "subscriber_mailer/footer" %>

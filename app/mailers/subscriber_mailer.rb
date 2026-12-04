@@ -21,13 +21,14 @@ class SubscriberMailer < ApplicationMailer
     mail to: subscriber.email, subject: @resort ? "When to ski #{@resort.name}" : "Where to ski this month"
   end
 
-  # One-time note to people who signed up before 12/3/2026 (when the forms started saying "plus occasional tips and
-  # deals"): tells them those emails are coming, before any promo goes out. Sent once (HeadsUpEmail), from the admin
+  # One-time welcome from Justin to people who signed up before 12/3/2026 (when the forms started saying "plus
+  # occasional tips and deals"): who he is, what they'll get (tips and deals included), and a few links. Rewritten 12/4
+  # at Justin's ask to read as a welcome, with the opt-out in the footer. Sent once (HeadsUpEmail), from the admin
   # Subscribers page or `bin/rails email:heads_up CONFIRM=yes`, after Justin approves the wording.
   def heads_up(subscriber)
     @subscriber = subscriber
     unsubscribe_headers
-    mail to: subscriber.email, subject: "One small change to SnowWay emails"
+    mail to: subscriber.email, subject: "Welcome to SnowWay, from Justin"
   end
 
   # alerts: [[resort, inches_next_3_days], ...] — first entry is the headline.

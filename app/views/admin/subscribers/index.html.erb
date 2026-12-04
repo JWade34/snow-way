@@ -6,8 +6,8 @@
 </div>
 <% if (pending = HeadsUpEmail.pending).any? %>
   <details class="mb-6 bg-slate-800/50 border border-slate-700 rounded-xl p-4 text-sm">
-    <summary class="cursor-pointer font-semibold">Heads-up email before promos: <%= pending.size %> people haven't had it</summary>
-    <p class="text-slate-300 mt-3">Tells people who signed up before Dec 3 that occasional tips and deals are coming. Sent once per address. Subject: "One small change to SnowWay emails".</p>
+    <summary class="cursor-pointer font-semibold">Welcome note from Justin (send before any promo): <%= pending.size %> people haven't had it</summary>
+    <p class="text-slate-300 mt-3">A warm hello to everyone who signed up before Dec 3: who you are, what they'll get (including the occasional tip or deal) and a few links. Sent once per address. Subject: "Welcome to SnowWay, from Justin".</p>
     <pre class="whitespace-pre-wrap text-slate-300 bg-slate-900/60 rounded-lg p-3 my-3 text-xs"><%= SubscriberMailer.heads_up(pending.first).text_part.body.to_s.split("Unsubscribe:").first.strip %></pre>
     <%= form_with url: admin_subscribers_heads_up_path, class: "flex gap-2 items-center" do |f| %>
       <%= f.label :confirm, "Type send to confirm", class: "text-slate-400" %>

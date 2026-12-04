@@ -1,15 +1,24 @@
-Hi, it's Justin from SnowWay.
+<% utm = "utm_source=email&utm_medium=welcome&utm_campaign=heads_up" -%>
+Hi, it's Justin, the guy behind SnowWay.
 
-Thanks for being one of the first people on the list. Your powder alerts and the Thursday snow report aren't changing.
+Thanks so much for being one of the first people here. I'm really glad you are.
 
-One small thing that is: every so often I'll also send a ski tip or a deal I think is actually worth it, like a lift ticket or gear sale before a good storm. Not often, and only stuff I'd send a friend.
+A little about me: I used to live in Vail, and I ran snowboard and bike shops before I taught myself to code. Vail, Brighton and Tahoe are my usual spots. I built SnowWay because I wanted one free place that shows where the snow is really going to fall, on my pass.
 
-If you'd rather not get those, you can unsubscribe with the link below anytime.
+Here's what you'll get from me:
+- Powder alerts when a big storm lines up
+- The Thursday snow report: where it's snowing and what's coming
+- Now and then, what I'd tell a friend: tips for a better ski day, when to book, and deals worth grabbing
+
+A few things worth a look:
+- This weekend's forecast for every resort: https://snowway.app/ski-forecast-this-weekend?<%= utm %>
+- The free iPhone app, with alerts on your phone: https://snowway.app/app?<%= utm %>
+- Crews, one link for the group chat that shows where everyone's passes overlap: https://snowway.app/crew?<%= utm %>
 
 Where are you skiing this season? Hit reply, I'd love to hear.
 
 See you on the chair,
 Justin
 
-Unsubscribe: <%= @unsubscribe_url %>
+You're getting this because you signed up at snowway.app. Alerts and the weekly report come with an occasional tip or deal. Unsubscribe anytime: <%= @unsubscribe_url %>
 <%= ENV.fetch("MAIL_POSTAL_ADDRESS", "Fast City LLC, 6705 W Highway 290, Suite 607 PMB 1096, Austin, TX 78735-8407") %>

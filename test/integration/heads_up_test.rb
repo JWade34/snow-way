@@ -14,7 +14,7 @@ class HeadsUpTest < ActionDispatch::IntegrationTest
     assert_not_includes HeadsUpEmail.pending.map(&:email), "new@example.com"
 
     get "/admin/subscribers", headers: @auth
-    assert_includes response.body, "One small change to SnowWay emails"
+    assert_includes response.body, "Welcome to SnowWay, from Justin"
 
     assert_no_enqueued_emails { post "/admin/subscribers/heads_up", headers: @auth }
     sent = HeadsUpEmail.pending.size
