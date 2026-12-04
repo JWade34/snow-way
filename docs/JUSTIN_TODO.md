@@ -5,7 +5,7 @@ Last updated: 2026-12-04 (afternoon)
 
 ## Do now (highest payoff first)
 - [x] **Email open and click tracking set up (2026-12-04):** Resend webhook, `RESEND_WEBHOOK_SECRET` on Railway, links.snowway.app tracking domain (DNS verified). First events show in /admin/growth Email health after the next email goes out.
-- [ ] **Update the App Store privacy answers (5 minutes).** You approved linking email and analytics on 12/4. App Store Connect > App Privacy > Product Interaction (analytics): change to "Linked to you". Email address stays linked. No new build needed. The privacy page already says this.
+- [x] **App Store privacy answers updated (2026-12-04):** all 5 data types linked to the user, none used for tracking. Last step if not done yet: add Analytics as a purpose on Email Address.
 - [ ] **Send the round 4 link drafts (jm inbox, 10).** NBC10 Boston, WMUR, WMTW, TownLift, Standard-Examiner, bestsnow.net, Berkeley Ski Club, TAOX, DailyStoke, The High Route. 28 more verified targets are in docs/outreach/2026-12-04-link-targets.md.
 - [ ] **Resend Pro ($20/mo, superdupr team).** The free plan's 100-a-day cap is shared by every project on that team, and Thursday's report alone nearly fills it. Upgrade in Resend > Settings > Billing. No SnowWay change needed after. /admin/growth now has an "Email health" box (sends, stragglers, delivery results).
 - [ ] **Approve or edit the heads-up email, then send it (2 minutes).** snowway.app/admin/subscribers: "Heads-up email before promos" shows the text. It tells people who signed up before Dec 3 that occasional tips and deals are coming. Type `send` and click Send. Do this before the first promo email.
