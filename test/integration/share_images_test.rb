@@ -53,4 +53,29 @@ class ShareImagesTest < ActionDispatch::IntegrationTest
     get "/crew/#{crew.token}"
     assert_select "[data-share-image-value^='/share/crew/#{crew.token}.png?']"
   end
+
+  test "storm call and weekend region cards render with live data, captions and tagged links" do
+    vail = resorts(:vail)
+    vail.snow_forecasts.where(forecast_date: Resort.forecast_window).delete_all
+    vail.snow_forecasts.create!(forecast_date: Date.current + 1, snowfall_inches: 11)
+
+    data = SocialCard.storm_data
+    assert_equal "Vail", data["top"].first["name"]
+    caption = SocialPost.storm_caption(data)
+    assert_includes caption, "1. Vail (Colorado) 11\""
+    assert_includes caption, "utm_source=share&utm_medium=social&utm_campaign=storm_card"
+
+    regions = SocialCard.regions_data
+    assert_equal [ "Colorado", "Utah", "Lake Tahoe", "New England", "Pacific Northwest" ], regions["top"].map { |r| r["region"] }
+    assert_includes SocialPost.regions_caption(regions), "utm_campaign=regions_card"
+
+    %w[storm regions].each do |kind|
+      get "/social/#{kind}.png", params: { size: "story" }
+      assert_response :success
+      img = Vips::Image.new_from_buffer(response.body, "")
+      assert_equal [ 1080, 1920 ], [ img.width, img.height ]
+    end
+    assert_equal "No big storms in the next 3 days. We'll call the next one as soon as it lines up.\n\n#{SocialPost.share_link(:storm)}",
+      SocialPost.storm_caption({ "top" => [] })
+  end
 end

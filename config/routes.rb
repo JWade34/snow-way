@@ -134,7 +134,7 @@ Rails.application.routes.draw do
   get "share/crew/:token.png" => "og_images#share_crew", as: :crew_share_image, constraints: { token: /[a-z0-9]{8}/ }
   # The same square crew picture as the group-chat link preview (/og/ is open in robots.txt, so X and Facebook fetch it).
   get "og/crews/:token.png" => "og_images#share_crew", as: :crew_og_image, defaults: { size: "square" }, constraints: { token: /[a-z0-9]{8}/ }
-  get "social/:kind.png" => "og_images#social", as: :social_card, constraints: { kind: /report|brand|calendar|tip/ }
+  get "social/:kind.png" => "og_images#social", as: :social_card, constraints: { kind: /report|brand|calendar|tip|storm|regions/ }
 
   get "sitemap.xml" => "sitemaps#index", defaults: { format: :xml }
   post "webhooks/resend" => "webhooks/resend#create", as: :resend_webhook

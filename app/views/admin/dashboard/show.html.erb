@@ -18,6 +18,23 @@
 </ol>
 <p class="text-slate-400 text-sm">Start with the resorts people search most (Vail, Breckenridge, Park City, Mammoth, Jackson Hole, Whistler). One honest line beats a paragraph.</p>
 
+<h2 class="text-lg font-bold mt-10 mb-3">Share cards</h2>
+<p class="text-slate-400 text-sm mb-3">Post the storm call on storm days and the weekend card on Thursdays. Live numbers. Long-press the image to save, then copy the caption. The link in the caption is tagged so the growth email can count what each card brings in.</p>
+<div class="grid sm:grid-cols-2 gap-4 mb-2 text-sm">
+  <% [ [ "Storm call (next 3 days)", "storm", SocialPost.storm_caption(SocialCard.storm_data) ],
+       [ "Weekend, region by region", "regions", SocialPost.regions_caption(SocialCard.regions_data) ] ].each do |label, kind, caption| %>
+    <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
+      <p class="font-bold mb-2"><%= label %></p>
+      <p class="mb-3 space-x-3">
+        <%= link_to "Post", social_card_path(kind: kind, size: "post"), target: "_blank", class: "text-cyan-300 underline" %>
+        <%= link_to "Story", social_card_path(kind: kind, size: "story"), target: "_blank", class: "text-cyan-300 underline" %>
+      </p>
+      <label class="block text-xs text-slate-400 mb-1" for="caption_<%= kind %>">Caption</label>
+      <textarea id="caption_<%= kind %>" readonly rows="8" class="w-full rounded-lg bg-slate-900 border border-slate-600 p-2 text-slate-200 text-xs"><%= caption %></textarea>
+    </div>
+  <% end %>
+</div>
+
 <h2 class="text-lg font-bold mt-10 mb-3">Instagram images</h2>
 <p class="text-slate-400 text-sm mb-3">Always current. "This week" updates with the forecast; grab it on Thursdays. Long-press on your phone to save.</p>
 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm">

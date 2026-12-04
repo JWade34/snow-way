@@ -66,7 +66,7 @@ class CrewEverywhereTest < ActionDispatch::IntegrationTest
     post "/crew", params: { name: "Desk Crew", member_name: "Justin", pass: "ikon" }
     crew = Crew.find_by(name: "Desk Crew")
     get crew_page_path(crew.token), headers: { "User-Agent" => "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" }
-    assert_select "button span", "Copy invite link"
+    assert_select "button span", "Copy link for the group chat"
     assert_select "a[href^='sms:']", false
     link = css_select("[data-crew-invite-url-value*='/claim?key=']").first["data-crew-invite-url-value"]
     phone = open_session
@@ -74,6 +74,7 @@ class CrewEverywhereTest < ActionDispatch::IntegrationTest
     phone.follow_redirect!
     assert_match(/\(you\)/, phone.response.body)
     phone.get crew_page_path(crew.token), headers: { "User-Agent" => "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)" }
-    phone.assert_select "a[href^='sms:']", "Text the group"
+    phone.assert_select "a[href^='sms:'][data-action='crew-invite#shareOrText']", /Share to group chat/
+    phone.assert_select "a[href^='sms:']", "Text it"
   end
 end

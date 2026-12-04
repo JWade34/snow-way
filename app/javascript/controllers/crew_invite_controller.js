@@ -13,6 +13,13 @@ export default class extends Controller {
 
   track(event) { this.capture(event.currentTarget.dataset.method) }
 
+  // "Share to group chat": the share sheet where there is one (it lists Messages, WhatsApp and the rest), else the sms: link.
+  shareOrText(event) {
+    if (!navigator.share) return this.capture("sms")
+    event.preventDefault()
+    this.share()
+  }
+
   async share() {
     this.capture("share_sheet")
     try { await navigator.share({ title: document.title, text: this.textValue.replace(this.urlValue, "").trim(), url: this.urlValue }) } catch (_) {}

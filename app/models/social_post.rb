@@ -54,6 +54,24 @@ class SocialPost < ApplicationRecord
     "Where it's dumping this week ❄️\n\n#{lines.join("\n")}\n\n7-day mid-mountain forecasts, updated every 6 hours. Full list: link in bio (snowway.app/powder-report).\n\n#{HASHTAGS["report"]}"
   end
 
+  # Link to post with a share card. The UTM tags show in PostHog which card brought the visit.
+  def self.share_link(kind)
+    path = { "storm" => "/where-is-it-snowing", "regions" => "/ski-forecast-this-weekend" }.fetch(kind.to_s, "/powder-report")
+    "https://snowway.app#{path}?utm_source=share&utm_medium=social&utm_campaign=#{kind}_card"
+  end
+
+  def self.storm_caption(data)
+    top = data["top"].first(5)
+    return "No big storms in the next 3 days. We'll call the next one as soon as it lines up.\n\n#{share_link(:storm)}" if top.empty?
+    lines = top.each_with_index.map { |r, i| "#{i + 1}. #{r["name"]} (#{r["region"]}) #{r["inches"].to_f.round}\"" }
+    "Biggest snow totals in the next 3 days ❄️\n\n#{lines.join("\n")}\n\nLive list, updated every 6 hours: #{share_link(:storm)}\n\n#{HASHTAGS["report"]}"
+  end
+
+  def self.regions_caption(data)
+    lines = data["top"].map { |r| r["inches"].to_f.round.positive? ? "#{r["region"]}: #{r["name"]} #{r["inches"].to_f.round}\"" : "#{r["region"]}: dry so far" }
+    "Best bet this weekend, region by region 🏔️\n\n#{lines.join("\n")}\n\nEvery resort: #{share_link(:regions)}\n\n#{HASHTAGS["report"]}"
+  end
+
   def self.tip_caption(tip)
     return "" unless tip
     "#{tip["headline"]}\n\n#{tip["bullets"].map { |b| "• #{b}" }.join("\n")}\n\nSave this for your next trip. Full guide: snowway.app/guides/#{tip["guide"]} (link in bio)\n\n#{HASHTAGS.fetch(tip["category"], HASHTAGS["trip"])}"

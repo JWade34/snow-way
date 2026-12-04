@@ -6,7 +6,7 @@ require "vips"
 # Formats: post 1080x1350 (Instagram portrait), square 1080x1080, story 1080x1920.
 class SocialCard
   FORMATS = { post: [ 1080, 1350 ], square: [ 1080, 1080 ], story: [ 1080, 1920 ] }.freeze
-  KINDS = %i[report brand calendar tip].freeze
+  KINDS = %i[report brand calendar tip storm regions].freeze
   TIP_LABELS = { "family" => "FAMILY TIP", "gear" => "GEAR TIP", "trip" => "TRIP TIP", "beginner" => "FIRST-TIMER TIP", "powder" => "POWDER TIP" }.freeze
   FONT = OgImage::FONT_FAMILY
   TOP = [ 30, 41, 59 ].freeze       # slate-800
@@ -19,6 +19,25 @@ class SocialCard
 
   def self.tips
     @tips ||= YAML.load_file(Rails.root.join("db/social_tips.yml"))
+  end
+
+  # Storm call: the biggest forecast totals over the next 3 days (today and the next two), North America.
+  def self.storm_data(as_of = Date.current)
+    totals = Resort.projected_totals(as_of, days: 3)
+    top = Resort.north_america.to_a.select { |r| totals.fetch(r.id, 0.0) > 0 }.sort_by { |r| [ -totals[r.id], r.name ] }.first(5)
+    { "window" => [ as_of.iso8601, (as_of + 2).iso8601 ],
+      "top" => top.map { |r| { "slug" => r.slug, "name" => r.name, "region" => r.state_province, "inches" => totals[r.id] } } }
+  end
+
+  # Weekend best bet in each big ski region, from the same numbers as the regional weekend pages.
+  def self.regions_data(today = Date.current)
+    picks = WeekendForecast::REGIONS.keys.map { |key| WeekendForecast.new(today, region: key) }
+    first = picks.first
+    { "window" => [ first.days.first.iso8601, first.days.last.iso8601 ],
+      "top" => picks.map do |w|
+        r = w.ranked.first
+        { "slug" => r&.slug, "name" => r&.name, "region" => w.place_adj, "inches" => r ? w.total(r) : 0.0, "path" => w.path }
+      end }
   end
 
   def initialize(kind, format: :post, data: nil, tip: nil)
@@ -83,25 +102,57 @@ class SocialCard
     logo(top_y, size: 54)
     text("WHERE IT'S DUMPING", top_y + 110, size: 38, weight: "ExtraBold", color: AMBER, align: :center, spacing: 6)
     text("Snowiest resorts\nthis week", top_y + 170, size: 92, weight: "ExtraBold", color: WHITE, align: :center)
-    text("#{from.strftime("%b %-d")}–#{to.strftime(from.month == to.month ? "%-d" : "%b %-d")} · 7-day forecast", top_y + 400, size: 38, weight: "SemiBold", color: MUTED, align: :center)
+    text("#{span(from, to)} · 7-day forecast", top_y + 400, size: 38, weight: "SemiBold", color: MUTED, align: :center)
 
+    ranked_rows(rows, top_y + 480, quiet: "A quiet week.\nNo big storms in the forecast yet.")
+    footer("Full list: snowway.app/powder-report")
+  end
+
+  # Storm call card: post it on storm days. Top 5 three-day totals with the dates.
+  def draw_storm
+    data = @data || self.class.storm_data
+    from, to = data["window"].map { |d| Date.parse(d) }
+    top_y = @h > 1400 ? 360 : 110
+    logo(top_y, size: 54)
+    text("STORM CALL", top_y + 110, size: 38, weight: "ExtraBold", color: AMBER, align: :center, spacing: 6)
+    text("Biggest snow totals\nin the next 3 days", top_y + 170, size: 84, weight: "ExtraBold", color: WHITE, align: :center)
+    text("#{span(from, to)} · 3-day forecast", top_y + 400, size: 38, weight: "SemiBold", color: MUTED, align: :center)
+    ranked_rows(data["top"].first(5), top_y + 480, quiet: "No big storms in the\nnext 3 days. We'll call the next one.")
+    footer("Live list: snowway.app/where-is-it-snowing")
+  end
+
+  # Weekend card: the best bet in each region (Colorado, Utah, Tahoe, New England, Pacific Northwest).
+  def draw_regions
+    data = @data || self.class.regions_data
+    from, to = data["window"].map { |d| Date.parse(d) }
+    top_y = @h > 1400 ? 360 : 110
+    logo(top_y, size: 54)
+    text("WEEKEND POWDER", top_y + 110, size: 38, weight: "ExtraBold", color: AMBER, align: :center, spacing: 6)
+    text("Best bet this weekend,\nregion by region", top_y + 170, size: 84, weight: "ExtraBold", color: WHITE, align: :center)
+    text("#{span(from, to)} · Fri to Sun forecast", top_y + 400, size: 38, weight: "SemiBold", color: MUTED, align: :center)
+    rows = data["top"].map { |r| r.merge("name" => r["region"], "region" => r["inches"].to_f > 0 ? r["name"] : "Dry weekend so far") }
+    ranked_rows(rows, top_y + 480, numbered: false, quiet: "A dry weekend everywhere.\nWe'll call the next storm.")
+    footer("Every resort: snowway.app/ski-forecast-this-weekend")
+  end
+
+  def span(from, to) = "#{from.strftime("%b %-d")}–#{to.strftime(from.month == to.month ? "%-d" : "%b %-d")}"
+
+  # Rows of name, region and inches with a bar scaled to the biggest total.
+  def ranked_rows(rows, y, quiet:, numbered: true)
     max = rows.map { |r| r["inches"].to_f }.max.to_f
     row_h = 122
-    y = top_y + 480
-    if max <= 0
-      text("A quiet week.\nNo big storms in the forecast yet.", y + 100, size: 52, weight: "SemiBold", color: WHITE, align: :center)
-    else
-      rows.each_with_index do |r, i|
-        bar_w = ((@w - 2 * PAD) * (r["inches"].to_f / max)).round.clamp(8, @w - 2 * PAD)
-        @img = @img.draw_rect(CYAN.each_with_index.map { |c, j| (c * 0.18 + BOTTOM[j] * 0.82).round }, PAD, y, bar_w, row_h - 18, fill: true)
-        text("#{i + 1}", y + 26, size: 50, weight: "ExtraBold", color: CYAN, x: PAD + 28)
-        text(fit(r["name"], 44, "Bold", @w - 2 * PAD - 330), y + 12, size: 44, weight: "Bold", color: WHITE, x: PAD + 100)
-        text(r["region"].to_s, y + 62, size: 30, weight: "Medium", color: MUTED, x: PAD + 100)
-        text("#{r["inches"].round}\"", y + 22, size: 64, weight: "ExtraBold", color: CYAN, x: @w - PAD - 28, align: :right)
-        y += row_h
-      end
+    return text(quiet, y + 100, size: 52, weight: "SemiBold", color: WHITE, align: :center) if max <= 0
+    left = numbered ? PAD + 100 : PAD + 36
+    rows.each_with_index do |r, i|
+      snow = r["inches"].to_f.round.positive?
+      bar_w = ((@w - 2 * PAD) * (r["inches"].to_f / max)).round.clamp(8, @w - 2 * PAD)
+      @img = @img.draw_rect(CYAN.each_with_index.map { |c, j| (c * 0.18 + BOTTOM[j] * 0.82).round }, PAD, y, bar_w, row_h - 18, fill: true) if snow
+      text("#{i + 1}", y + 26, size: 50, weight: "ExtraBold", color: CYAN, x: PAD + 28) if numbered
+      text(fit(r["name"], 44, "Bold", @w - PAD - left - 230), y + 12, size: 44, weight: "Bold", color: WHITE, x: left)
+      text(fit(r["region"].to_s, 30, "Medium", @w - PAD - left - 230), y + 62, size: 30, weight: "Medium", color: MUTED, x: left)
+      text(snow ? "#{r["inches"].to_f.round}\"" : "–", y + 22, size: 64, weight: "ExtraBold", color: snow ? CYAN : MUTED, x: @w - PAD - 28, align: :right)
+      y += row_h
     end
-    footer("Full list: snowway.app/powder-report")
   end
 
   # Shorten a single line with an ellipsis until it fits max_width.
