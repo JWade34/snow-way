@@ -3,10 +3,12 @@
   { question: "What size skis do I need?", answer: "Skis for an intermediate skier usually reach between the chin and nose: about your height in centimeters minus 5–10 cm. For someone 5'9\" (175 cm), that's about #{ex.first}–#{ex.last} cm for all-mountain skiing. Beginners go shorter, experts and powder skiers go longer." },
   { question: "Should beginners use shorter skis?", answer: "Yes. Beginner skis are typically chin height or a little shorter (height minus 10–20 cm) because they're easier to turn and stop." },
   { question: "What length ski poles do I need?", answer: "Ski poles are usually about 0.68 times your height. A quick check: flip the pole upside down and grip it under the basket; your elbow should be close to a right angle." },
-  { question: "Do powder skis need to be longer?", answer: "Usually. Longer, wider skis float better in deep snow, so powder skis are often sized near or slightly above your height." }
+  { question: "Do powder skis need to be longer?", answer: "Usually. Longer, wider skis float better in deep snow, so powder skis are often sized near or slightly above your height." },
+  { question: "How long should my skis be?", answer: "Your skis should reach somewhere between your chin and the top of your head. Beginners go near chin height or shorter, intermediates between chin and nose, and advanced skiers near or above head height (K2's sizing guide)." },
+  { question: "Does weight affect ski length?", answer: "Yes. K2 says skiers lighter than average for their height should size down 1 to 3 cm, and heavier skiers should size up 1 to 3 cm for stability. Our calculator adjusts by 3 cm when your weight is high or low for your height." }
 ] %>
-<% content_for(:title, "Ski Size Chart & Calculator: Ski Length by Height | SnowWay") %>
-<% content_for(:description, "Ski length calculator: enter your height, weight and ability to get your ski size in cm, plus a ski size chart by height and the right pole length.") %>
+<% content_for(:title, "Ski Size Chart & Length Calculator by Height and Weight | SnowWay") %>
+<% content_for(:description, "Ski length calculator: enter your height, weight and ability to get your ski size in cm, plus a ski length chart by height, weight changes and pole length.") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "WebApplication", "author" => author_schema, "name" => "Ski Size Calculator", "url" => absolute_url("/ski-size-chart"), "applicationCategory" => "SportsApplication", "operatingSystem" => "Web", "offers" => { "@type" => "Offer", "price" => "0", "priceCurrency" => "USD" } },
@@ -16,8 +18,9 @@
   <%= render "shared/header" %>
   <main id="main" class="max-w-3xl mx-auto px-4 sm:px-6 py-8">
     <%= render "shared/breadcrumbs", crumbs: [ [ "Guides", guides_path ], [ "Ski Size Chart", nil ] ] %>
-    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Ski size chart &amp; calculator</h1>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Ski size chart &amp; ski length calculator</h1>
     <%= render "shared/byline" %>
+    <%= affiliate_disclosure(nil, css: "mb-4") %>
     <section class="mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5"><p class="text-slate-200 leading-relaxed"><%= faqs.first[:answer] %></p></section>
 
     <section class="mb-10 bg-slate-800/30 border border-slate-700 rounded-xl p-5" data-controller="size-calculator" data-size-calculator-kind-value="ski" aria-labelledby="calc-heading">
@@ -42,6 +45,25 @@
     </div>
 
     <div class="guide">
+      <h2 id="how-long-should-my-skis-be">How long should my skis be?</h2>
+      <p><strong>Your skis should reach somewhere between your chin and the top of your head when you stand up straight.</strong> Beginners go near chin height or shorter, intermediates between chin and nose, and advanced skiers near or above the top of the head. That is the range K2 gives in its sizing guide, and the chart above follows the same pattern.</p>
+
+      <h2 id="ski-length-by-weight">Ski length by height and weight</h2>
+      <p>Height sets the starting range. Then adjust for weight, terrain and speed:</p>
+      <table>
+        <caption>How to adjust ski length from the height chart (K2 sizing guide)</caption>
+        <thead><tr><th scope="col">If you are or ski</th><th scope="col">Adjust</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Lighter than average for your height</th><td>1 to 3 cm shorter</td></tr>
+          <tr><th scope="row">Heavier than average for your height</th><td>1 to 3 cm longer, for stability</td></tr>
+          <tr><th scope="row">Park or groomers</th><td>2 to 5 cm shorter, to turn quickly</td></tr>
+          <tr><th scope="row">Powder or freeride</th><td>2 to 5 cm longer, for float</td></tr>
+          <tr><th scope="row">Slow and controlled</th><td>About 2 cm shorter</td></tr>
+          <tr><th scope="row">Fast and aggressive</th><td>About 2 cm longer</td></tr>
+        </tbody>
+      </table>
+      <p>The calculator above does the weight step for you: it adds 3 cm when your weight is high for your height and takes off 3 cm when it is low. Once you have your length, compare <%= gear_link "all-mountain skis", "all mountain skis" %> in that size.</p>
+
       <h2>How to choose your ski length</h2>
       <h3>1. Start with your height and ability</h3>
       <ul>
@@ -62,6 +84,10 @@
       <h2>Next steps</h2>
       <p>See <%= link_to "how to choose all-mountain skis", guide_path("best-all-mountain-skis") %> and <%= link_to "how to choose ski boots", guide_path("best-ski-boots") %> (find your boot size with the <%= link_to "ski boot size chart", ski_boot_size_chart_path %>), or browse <%= gear_link "all-mountain skis", "all mountain skis" %> and <%= gear_link "ski poles", "ski poles" %>. Snowboarding instead? Use the <%= link_to "snowboard size calculator", snowboard_size_chart_path %>.</p>
       <p class="text-slate-400 text-xs">Charts are general guidance. Manufacturer size charts for a specific ski take priority.</p>
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://k2snow.com/support/ski-sizing-guide" rel="nofollow noopener">K2, ski sizing guide (height ranges and weight, terrain and style adjustments)</a></li>
+      </ul>
     </div>
 
     <%= render "shared/calendar_cta" %>

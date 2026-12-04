@@ -2,7 +2,17 @@
 <% tickets = LiftTickets.publishable.sort_by { |_, d| -(d["window_high"] || d["window_low"]) } %>
 <% resorts = Resort.where(slug: tickets.map(&:first)).index_by(&:slug) %>
 <% top = tickets.filter_map { |_, d| d["window_high"] }.max %>
+<% by_slug = tickets.to_h %>
+<% top_resort = (x = tickets.find { |_, d| d["window_high"] == top }) && resorts[x.first] %>
+<% big = %w[vail park-city breckenridge].filter_map { |sl| (d = by_slug[sl]) && d["window_high"] && resorts[sl] && [ resorts[sl], d["window_high"] ] } %>
+<% small = (d = by_slug["ski-cooper"]) && resorts["ski-cooper"] && d["window_low"] ? [ resorts["ski-cooper"], d["window_low"], d["window_high"] ] : nil %>
 <div class="tldr"><p><strong>Short answer:</strong> a family ski trip costs the sum of six things: lift tickets, lodging, travel, rentals, lessons and food, and lift tickets plus lodging are usually the biggest share. Reported 2026-27 walk-up window prices at big destination resorts reach $<%= top %> per adult per day at the top end, but buying online in advance, using a multi-resort pass, or choosing a smaller mountain can cut that sharply. Use the worksheet below with your own dates and family size rather than trusting a single average.</p></div>
+
+<% if big.any? && top_resort %>
+<h2 id="how-much-does-skiing-cost">How much does skiing cost?</h2>
+<p><strong>For 2026-27, a one-day adult lift ticket costs <% if small %>about $<%= small[1] %> on a weekday at a small mountain like <%= small[0].name %><% else %>under $100 at many small mountains<% end %> and up to $<%= top %> at the window on <%= top_resort.name %>'s peak days.</strong> Big destination resorts post peak window prices of <%= big.map { |r, p| "$#{p} (#{r.name})" }.to_sentence %>, but buying online ahead is usually much cheaper. Rentals, lessons and food come on top of the ticket, and lodging and travel turn a day into a trip.</p>
+<p>A ski resort package bundles the two biggest lines, lodging and lift tickets, into one price. See <a href="#ski-resort-package-pricing">ski resort package pricing</a> for how to tell if one is a deal.</p>
+<% end %>
 
 <h2>The family ski trip budget worksheet</h2>
 <p>Every trip is different, so build your budget from the pieces. Multiply each line by the number of people and days that apply.</p>
@@ -89,8 +99,11 @@
   <li><strong>What's usually included:</strong> nights of lodging and lift tickets for the days you ski. Rentals, lessons and transfers are often add-ons.</li>
   <li><strong>How to tell if it's a deal:</strong> price the pieces separately. Use the lift ticket table above for window prices (online prices are usually lower), then add lodging with all fees. If the package isn't below that total, book separately.</li>
   <li><strong>Season passes change the math:</strong> if you'll ski 4 or more days on one pass's resorts, the pass plus lodging is often cheaper than a package with lift tickets.</li>
+  <li><strong>Price the lodging half yourself:</strong> check nightly rates with fees for your dates<% if big.any? %>, for example hotels near <%= safe_join(big.map { |r, _| link_to(r.name, Affiliate.hotels_url(r), rel: "sponsored nofollow noopener", target: "_blank") }, ", ") %><% end %>, then add the lift tickets.</li>
   <li><strong>All-inclusive is different:</strong> it adds meals and often lessons. See <%= link_to "all-inclusive ski resorts", guide_path("all-inclusive-ski-resorts") %>.</li>
 </ul>
+
+<%= affiliate_disclosure("Hotel links go to Booking.com; if you book, SnowWay may earn a commission at no extra cost to you.") if big.any? %>
 
 <h2>Where to go from here</h2>
 <p>For 20 ways to bring every line down, read <%= link_to "how to save money on a ski trip", guide_path("cheap-ski-trip") %>. To pick dates with the best snow odds, check the <%= link_to "Powder Calendar", powder_calendar_path %>.</p>
@@ -100,3 +113,4 @@
 <% faqs << { question: "Is a ski pass cheaper than buying lift tickets?", answer: "If your family will ski more than a few days in a season, a multi-resort pass is often cheaper than daily tickets. Compare the pass price to the number of days you'll actually ski and check blackout dates." } %>
 <% faqs << { question: "What is the most expensive part of a ski trip?", answer: "Lift tickets and lodging are usually the two biggest costs. Holiday weeks raise both, so moving your trip to a non-holiday week is one of the biggest savings." } %>
 <% faqs << { question: "How can I budget for a ski trip?", answer: "Use a worksheet with six lines: lift tickets, lodging, travel, rentals, lessons and food. Price each with your real dates and family size, then compare options like driving vs flying or staying in town vs slopeside." } %>
+<% if big.any? && top_resort %><% faqs << { question: "How much does it cost to ski for a day?", answer: "For 2026-27, a one-day adult lift ticket costs #{small ? "about $#{small[1]} on a weekday at a small mountain like #{small[0].name}" : "under $100 at many small mountains"} and up to $#{top} at the window on #{top_resort.name}'s peak days. Buying online ahead is usually much cheaper. Add rentals, lessons and food for the full cost of a ski day." } %><% end %>

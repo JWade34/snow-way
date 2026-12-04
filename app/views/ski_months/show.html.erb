@@ -56,6 +56,8 @@
       <p class="text-slate-200 leading-relaxed"><%= answer %></p>
     </section>
     <p class="text-slate-400 text-xs -mt-6 mb-8">"Snow days" = days with about an inch or more of new snow, averaged over 10 seasons. A measure of how often it snows, not how deep. <a href="#how-we-count" class="underline underline-offset-2">How we count</a></p>
+    <% stay_picks = [ top.first&.first, *[ "Colorado", "Utah", "California", [ "British Columbia", "Alberta" ], %w[Vermont New\ Hampshire Maine New\ York] ].map { |s| pick.(s)&.first } ].compact.uniq(&:id).first(5) %>
+    <%= render "ski_months/stay", month: m, picks: stay_picks if stay_picks.any? %>
 
     <% if week.any? %>
       <h2 class="text-xl font-bold mb-2">Snowing this week</h2>

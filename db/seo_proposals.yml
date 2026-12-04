@@ -56,3 +56,46 @@
   kind: description
   value: "What a ski trip costs, line by line: 2026-27 lift ticket prices with sources, ski resort package pricing, lodging, travel, rentals, lessons, food and savings."
   reason: "Top query 'ski resort package pricing' (358 impressions, position 4.5) plus 'package cost' (100) are on the page's package section but not in the description. Keeps the sourced content; 8 clicks on 2.4k impressions."
+- path: /guides/best-ski-brands
+  kind: content
+  value: "'Alternatives to Rossignol' moved up to right after the short answer, with a one-line answer (Salomon, Atomic, Völkl, Head, Dynastar) and a brand / pick-it-if table with gear links; new 'Is Rossignol a good brand?' section; FAQs 'Is Rossignol a good ski brand?' and 'Who owns Dynastar?'."
+  reason: "Top query 'alternatives to rossignol' (6.6k impressions, position 5, 0 clicks in 28 days) and 'is rossignol a good brand' (45, position 6.3). The answer sat in the bottom third. New facts from en.wikipedia.org/wiki/Skis_Rossignol (HQ, Dynastar and Look, largest maker in the 1970s). Justin approved 2026-12-04; the 11/25 title change is still measuring, so the guard may skip this."
+  approved: true
+- path: /guides/best-snowboard-brands
+  kind: content
+  value: "'Alternatives to Burton' moved up under the best-snowboards picks, with a one-line answer (Rome, YES., Lib Tech, Jones, CAPiTA), a brand / pick-it-if table with gear links and each brand's reviewer pick; short answer now names the alternatives with a jump link."
+  reason: "'alternatives to burton' (3.1k impressions, position 5.5, 0 clicks); section was near the bottom of a 22-screen page. Same sourced facts and picks as before. Justin approved 2026-12-04; title change from 11/25 still measuring."
+  approved: true
+- path: /ski-size-chart
+  kind: content
+  value: "Title 'Ski Size Chart & Length Calculator by Height and Weight', h1 'Ski size chart & ski length calculator'; new 'How long should my skis be?' answer and 'Ski length by height and weight' adjustment table (K2 sizing guide, cited); 2 FAQs; affiliate disclosure under the byline."
+  reason: "9.3k impressions, position 10.9; queries 'ski length calculator', 'ski length chart by height and weight', 'how long should my skis be', 'correct ski length'. Page had no weight section and no source. Facts from k2snow.com/support/ski-sizing-guide (fetched 2026-12-04)."
+  approved: true
+- path: /guides/balaclava-vs-ski-mask
+  kind: content
+  value: "New 'What's the difference between a balaclava and a ski mask?' answer section under the short answer; gear links on the recommendation sentence; FAQs for the difference, neck gaiter vs balaclava, and what ski masks are used for."
+  reason: "'balaclava vs ski mask' / 'ski mask vs balaclava' / 'difference between...' (~600 impressions, position 7-9), 'neck gaiter vs balaclava' (34, position 14), 'what are ski masks used for' (21). 0 affiliate clicks; links now sit next to the advice. Justin approved 2026-12-04; 11/25 title change still measuring."
+  approved: true
+- path: /guides/all-inclusive-ski-resorts
+  kind: content
+  value: "Title/h1 'All-Inclusive Ski Resorts, Trips and Packages: What's Included'; description adds vacations, USA and rentals; new 'All-inclusive ski resorts in the USA' answer section; FAQs for USA, what a package includes, and which include lift tickets, meals and rentals."
+  reason: "Position 15.7; queries 'all inclusive ski resorts/vacations/trips/packages', 'all inclusive ski resorts usa' (85, position 11.8) and several 'what is included' questions. Uses only facts already sourced on the page. Justin approved 2026-12-04; the 11/29 content change is still measuring."
+  approved: true
+- path: /guides/ski-trip-cost
+  kind: content
+  value: "New 'How much does skiing cost?' answer near the top (one-day ticket from Ski Cooper weekday to the top peak window price, from db/lift_tickets data with sources in the page table) linking to package pricing; package section adds hotel links to price the lodging half; FAQ 'How much does it cost to ski for a day?'."
+  reason: "'ski resort package pricing' (405, position 4.7) and 'how much does it cost to ski' / 'how much does skiing cost' (~170, position 6-7) with 0 clicks; 0 affiliate clicks. Justin approved 2026-12-04; 11/30 description change still measuring."
+  approved: true
+- path: /best-places-to-ski-in-december
+  kind: content
+  value: "Month pages (all six; logged on December, January and February): 'Where to stay in <Month>' box right under the short answer, with Booking.com hotel and Vrbo condo searches dated inside the month for the snowiest resort plus the top pick in Colorado, Utah, California, western Canada and the Northeast, and 'best areas' links where a where-to-stay guide exists."
+  reason: "35 clicks, 2 affiliate clicks in 28 days; the only booking box was at the bottom. Existing affiliate links (Stay22-converted), rel sponsored. Justin approved 2026-12-04."
+  approved: true
+- path: /best-places-to-ski-in-january
+  kind: content
+  value: "Month page 'Where to stay in January' box under the short answer (same template change as December)."
+  reason: "17 clicks, 0 affiliate clicks in 28 days."
+- path: /best-places-to-ski-in-february
+  kind: content
+  value: "Month page 'Where to stay in February' box under the short answer (same template change as December)."
+  reason: "29 clicks, 0 affiliate clicks in 28 days."

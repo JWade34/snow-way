@@ -1,0 +1,25 @@
+<%# locals: (month:, picks:) -%>
+<%# Where to stay for the month's top picks: hotel and rental searches dated inside that month (a Thursday-to-Sunday
+    stay from mid-month, or from two days out when the month is under way). Links go through the existing Stay22-converted
+    Booking.com and Vrbo searches. %>
+<% start = Date.new(month.year, month.number, 15) %>
+<% checkin = start + ((4 - start.wday) % 7) %>
+<% checkin = Date.current + 2 if checkin < Date.current + 2 %>
+<% checkout = checkin + 3 %>
+<section class="mb-10 bg-slate-800/40 border border-slate-700 rounded-xl p-4" aria-labelledby="stay-heading" data-placement="month_stay" data-booking>
+  <h2 id="stay-heading" class="text-lg font-bold mb-1">Where to stay in <%= month.name %></h2>
+  <p class="text-slate-300 text-sm mb-3">The resort with new snow most often this month, then the snowiest in each big ski region. Each link searches <%= checkin.strftime("%b %-d") %> to <%= checkout.strftime("%b %-d") %>; change the dates on the next page.</p>
+  <ul class="divide-y divide-slate-700/70 text-sm">
+    <% picks.each do |r| %>
+      <li class="py-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <span><%= link_to r.name, resort_path(r), class: "font-semibold hover:text-cyan-300" %> <span class="text-slate-400"><%= r.state_province %></span></span>
+        <span class="whitespace-nowrap">
+          <%= link_to "Hotels", Affiliate.hotels_url(r, checkin: checkin, checkout: checkout), rel: "sponsored nofollow noopener", target: "_blank", class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %>
+          · <%= link_to "Condos", Affiliate.vrbo_url(r, checkin: checkin, checkout: checkout), rel: "sponsored nofollow noopener", target: "_blank", class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %>
+          <% if Lodging.slugs.include?(r.slug) %> · <%= link_to "Best areas", where_to_stay_resort_path(r), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %><% end %>
+        </span>
+      </li>
+    <% end %>
+  </ul>
+  <%= affiliate_disclosure("Hotel and condo links go to Booking.com and Vrbo; if you book, SnowWay may earn a commission at no extra cost to you.", css: "mt-2") %>
+</section>
