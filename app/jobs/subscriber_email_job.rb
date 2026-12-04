@@ -10,6 +10,7 @@ class SubscriberEmailJob < ApplicationJob
 
   retry_on StandardError, wait: :polynomially_longer, attempts: 6 do |job, error|
     Rails.logger.error("[email] #{job.arguments.first} to subscriber(s) #{job.arguments.second.inspect} gave up: #{error.class}: #{error.message}")
+    EmailHealth.record_gave_up!
   end
 
   def perform(kind, ids, *args)

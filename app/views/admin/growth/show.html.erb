@@ -28,8 +28,10 @@
 <p class="text-slate-400 text-xs -mt-6 mb-8">Google <%= number_with_delimiter(@totals[:google_clicks]) %> clicks / <%= number_with_delimiter(@totals[:google_impressions]) %> impressions · Bing <%= number_with_delimiter(@totals[:bing_clicks]) %> / <%= number_with_delimiter(@totals[:bing_impressions]) %></p>
 
 <%= render "admin/growth/email_list", report: @report %>
+<%= render "admin/growth/email_health" %>
 <%= render "admin/growth/app_store", report: @report, delta: delta %>
 <%= render "admin/growth/app_path", report: @report %>
+<%= render "admin/growth/app_engagement", report: @report %>
 
 <h2 class="text-lg font-bold mb-3">Weekly funnel</h2>
 <div class="overflow-x-auto border border-slate-800 rounded-xl mb-8">

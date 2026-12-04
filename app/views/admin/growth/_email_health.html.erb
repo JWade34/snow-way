@@ -1,0 +1,35 @@
+<% h = EmailHealth.new %>
+<% resend = h.resend_events %>
+<% unsent = h.thursday_unsent %>
+<h2 class="text-lg font-bold mb-1">Email health</h2>
+<p class="text-slate-400 text-xs mb-3">Emails SnowWay sent in the last 7 days, and how Resend says the latest ones ended up.</p>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+  <% h.sent.each do |label, n| %>
+    <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
+      <span class="block text-xs text-slate-400"><%= label %></span>
+      <span class="block text-2xl font-bold mt-1"><%= number_with_delimiter(n) %></span>
+    </div>
+  <% end %>
+</div>
+<ul class="text-sm space-y-1 mb-8">
+  <% if resend[:error] %>
+    <li class="text-slate-400">Resend delivery results unavailable: <%= resend[:error] %>. (A sending-only API key can't read results; a full-access key can.)</li>
+  <% elsif resend[:count].to_i.zero? %>
+    <li class="text-slate-400">Resend has no recent SnowWay emails in its last 100 sends.</li>
+  <% else %>
+    <li class="<%= h.problems(resend[:events].to_h).positive? ? "text-amber-300" : "text-slate-300" %>">
+      Last <%= resend[:count] %> SnowWay emails at Resend: <%= resend[:events].map { |e, n| "#{e} #{n}" }.join(" · ") %>
+    </li>
+  <% end %>
+  <% if unsent&.positive? %>
+    <li class="text-amber-300"><%= unsent %> <%= unsent == 1 ? "person" : "people" %> on the Thursday list didn't get the latest report.</li>
+  <% elsif unsent %>
+    <li class="text-slate-300">Everyone on the Thursday list got the latest report.</li>
+  <% end %>
+  <% if (g = h.gave_up).positive? %>
+    <li class="text-amber-300"><%= g %> <%= g == 1 ? "email" : "emails" %> failed 6 tries and were dropped this week. Check Resend.</li>
+  <% end %>
+  <% if h.near_free_cap? %>
+    <li class="text-slate-400">Thursday list: <%= h.weekly_list %>. Resend's free plan stops at <%= EmailHealth::RESEND_FREE_DAILY %> a day; on Pro there's no daily cap.</li>
+  <% end %>
+</ul>

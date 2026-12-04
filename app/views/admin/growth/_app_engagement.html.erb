@@ -1,0 +1,20 @@
+<% a = AppEngagement.new(report.range) %>
+<% by_platform = a.phones_by_platform %>
+<h2 class="text-lg font-bold mb-1">App engagement</h2>
+<p class="text-slate-400 text-xs mb-3">What people do in the iPhone and Android apps, in this window (from SnowWay's own data).</p>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+  <% [ [ "Phones with alerts on (all time)", by_platform.values.sum ], [ "New phones", a.new_phones ], [ "Phones sent an alert", a.alerted_phones ], [ "Crews started", a.crews_created ],
+       [ "Crew members joined", a.members_joined ], [ "Who's in? answers", a.rsvps ], [ "Trips planned", a.trips ], [ "Live Activities", a.live_activities ] ].each do |label, n| %>
+    <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
+      <span class="block text-xs text-slate-400"><%= label %></span>
+      <span class="block text-2xl font-bold mt-1"><%= number_with_delimiter(n) %></span>
+    </div>
+  <% end %>
+</div>
+<p class="text-slate-300 text-sm mb-8">
+  <span class="text-slate-400">Phones:</span> <%= by_platform.any? ? by_platform.map { |p, n| "#{p == "ios" ? "iPhone" : "Android"} #{n}" }.join(" · ") : "none yet" %>
+  · <span class="text-slate-400">Thursday push on:</span> <%= a.weekly_on %> · <span class="text-slate-400">Gear deals on:</span> <%= a.deals_on %>
+  · <span class="text-slate-400">Trip answers:</span> <%= a.trip_answers %>
+  · <span class="text-slate-400">Inbox:</span> <%= a.inbox_seen %> of <%= a.inbox_sent %> seen
+  <% if (f = a.failing_phones).positive? %>· <span class="text-amber-300"><%= f %> phone<%= "s" unless f == 1 %> failing to get pushes</span><% end %>
+</p>
