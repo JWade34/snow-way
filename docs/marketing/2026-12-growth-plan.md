@@ -224,7 +224,7 @@ nominations with events attached.
 buyer at no cost to the app maker.
 
 **Targets, best fit first (Idea).**
-1. **Indy Pass.** Indies have no big app of their own. SnowWay already filters by Indy. Offer: an Indy-only powder
+1. **Indy Pass (2027-28, not now).** Indy is with OpenSnow this season (note above). Indies have no big app of their own. SnowWay already filters by Indy. Offer: an Indy-only powder
    ranking page and alert ("Indy resorts getting the most snow"), co-branded, free to their passholders. The Slopes
    deal shows they do app partnerships.
 2. **Mountain Collective and small regional passes (Idea).** Same offer.
@@ -333,7 +333,7 @@ Search peaks from DataForSEO: Tahoe and "where is it snowing" peak in December, 
 | Dec 21 | Christmas week | Storm cards daily if a storm hits. Short video for any storm. Light outreach (people are away). |
 | Dec 28 | New Year's week | Rotate promo text to MLK (Jan 4). Data study: "Snowiest start to the season so far". |
 | Jan 4 | "Snow forecast" search peak month | MLK event promo running. Forecaster round 3 (Northeast, Montana, Wyoming). College club outreach for MLK trips. |
-| Jan 11 | MLK planning week | MLK powder odds card and study. Presidents' Day event and nomination by Jan 15. Indy Pass pitch. |
+| Jan 11 | MLK planning week | MLK powder odds card and study. Presidents' Day event and nomination by Jan 15. Pass partner pitch (Mountain Collective, regional passes). |
 | Jan 18 | MLK weekend (Mon Jan 18) | Storm cards and video. Measure crew shares over the weekend. |
 | Jan 25 | Mid-season | Review partner results. Double down on the best-performing card. Subscriber goal check. |
 | Feb 1 | Presidents' Day planning | Spring Break nomination by Feb 8. Presidents' Day study and card. |
@@ -369,7 +369,7 @@ Search peaks from DataForSEO: Tahoe and "where is it snowing" peak in December, 
 3. Forecaster partnerships with a "forecaster's take" slot (goal 5 by Jan 15).
 4. Regional forecast pages tuned for Colorado, Tahoe, Utah, Mammoth and Jackson Hole before the January peak.
 5. Resend upgrade plus resort-specific "alert me" signups on every resort page.
-6. Indy Pass partnership pitch (copy of the Slopes deal).
+6. Pass partnership pitch (copy of the Slopes deal) to Mountain Collective and regional passes. Indy is with OpenSnow through Jan 31, 2027, so pitch Indy for 2027-28.
 7. Apple featuring nominations every month (Presidents' Day by Jan 15, Spring Break by Feb 8, an App Enhancements one).
 8. Short storm-call videos on TikTok, Reels and Shorts.
 9. Weekly data studies timed to MLK, Presidents' Day and spring break, pitched to ski-town press.
