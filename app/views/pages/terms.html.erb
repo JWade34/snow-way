@@ -1,0 +1,49 @@
+<% content_for(:title, "Terms of Service | SnowWay") %>
+<% content_for(:description, "The terms for using SnowWay, the free ski snow forecast site and app: forecasts are estimates, links to stores, founding memberships and your crews.") %>
+<% content_for(:head) do %><%= json_ld({ "@context" => "https://schema.org", "@graph" => [ breadcrumb_schema([ [ "Terms of Service", nil ] ]) ] }) %><% end %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Terms of Service", nil ] ] %>
+    <article class="guide">
+      <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Terms of service</h1>
+      <p class="text-slate-400 text-sm">Last updated <time datetime="2026-12-04">December 4, 2026</time>. These terms cover snowway.app and the SnowWay apps for iPhone and Android.</p>
+
+      <div class="tldr"><p><strong>Short version:</strong> SnowWay is free to use. Forecasts are estimates, so check conditions before you go. Be decent in crews. If something's wrong, email <a href="mailto:support@snowway.app">support@snowway.app</a>.</p></div>
+
+      <h2>Who we are</h2>
+      <p>SnowWay is run by Justin McKelvey through Fast City LLC. By using the site or the apps, you agree to these terms.</p>
+
+      <h2>Forecasts are estimates</h2>
+      <p>Snow forecasts, rankings, snow history and resort details come from weather models and public sources. They can be wrong or out of date. Don't rely on SnowWay alone for safety decisions. Check the resort's own report, avalanche forecasts and road conditions before you travel. Skiing and riding carry real risks, and you take them on yourself.</p>
+
+      <h2>Using SnowWay</h2>
+      <ul>
+        <li>SnowWay is free, with no account needed.</li>
+        <li>Don't misuse it: no scraping at a volume that slows the site, no attacks, and nothing illegal.</li>
+        <li>We can change, pause or stop any feature at any time.</li>
+      </ul>
+
+      <h2>Ski crews</h2>
+      <p>When you start or join a crew, anyone with the crew's link can see the crew name and the first names and passes in it. Only type names you're fine sharing. Don't use crews to harass anyone. We can remove crews or names that break these terms.</p>
+
+      <h2>Links to other sites</h2>
+      <p>Some links go to stores and booking sites, and we may earn a commission. Those sites set their own prices and terms, and your purchase is with them. Details are on our <%= link_to "affiliate disclosure", affiliate_disclosure_path %>.</p>
+
+      <h2>Founding memberships and tips</h2>
+      <p>Founding memberships and tips are one-time payments on our website, processed by Stripe. A founding membership includes the perks listed on the <%= link_to "founding member page", founding_member_path %> when you buy. For refund questions, email <a href="mailto:support@snowway.app">support@snowway.app</a>.</p>
+
+      <h2>Our content</h2>
+      <p>The site's text, rankings and design belong to Fast City LLC. You're welcome to share links and quote a little with credit to SnowWay.</p>
+
+      <h2>No warranty</h2>
+      <p>SnowWay is provided as is. As far as the law allows, Fast City LLC isn't liable for losses from using it, including trips planned around a forecast that didn't happen.</p>
+
+      <h2>Your data</h2>
+      <p>Our <%= link_to "privacy policy", privacy_path %> explains what we collect. You can <%= link_to "delete your data", delete_my_data_path %> at any time.</p>
+
+      <h2>Changes</h2>
+      <p>If these terms change, we'll update this page and the date at the top.</p>
+    </article>
+  </main>
+</div>

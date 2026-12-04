@@ -1,0 +1,47 @@
+<% content_for(:title, "Delete My Data | SnowWay") %>
+<% content_for(:description, "How to delete your SnowWay data: unsubscribe, turn off alerts, leave a crew, or email us to delete everything tied to your email address.") %>
+<% content_for(:head) do %><%= json_ld({ "@context" => "https://schema.org", "@graph" => [ breadcrumb_schema([ [ "Delete My Data", nil ] ]) ] }) %><% end %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Delete My Data", nil ] ] %>
+    <article class="guide">
+      <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Delete your SnowWay data</h1>
+      <p class="text-slate-400 text-sm">For snowway.app and the SnowWay apps for iPhone and Android, run by Fast City LLC.</p>
+
+      <div class="tldr"><p><strong>Short version:</strong> SnowWay has no accounts. Email <a href="mailto:support@snowway.app?subject=Delete%20my%20data">support@snowway.app</a> with the subject "Delete my data" from the address you signed up with. We delete your data within 30 days and reply when it's done.</p></div>
+
+      <h2>How to ask</h2>
+      <ol>
+        <li>Email <a href="mailto:support@snowway.app?subject=Delete%20my%20data">support@snowway.app</a> from the email address you used on SnowWay.</li>
+        <li>Use the subject "Delete my data". You don't need to explain why.</li>
+        <li>We reply to confirm once it's deleted, within 30 days.</li>
+      </ol>
+      <p>Didn't give us an email? Then we have nothing that points to you. You can still remove what's on your phone with the steps below.</p>
+
+      <h2>What we delete</h2>
+      <ul>
+        <li>Your email address and every email signup: powder alerts, the weekly report and checklists.</li>
+        <li>Your crew memberships: the first name and pass you entered, and your email on the crew page.</li>
+        <li>Our record of which of our emails you received, opened or clicked.</li>
+        <li>The anonymous analytics profile linked to your email.</li>
+      </ul>
+
+      <h2>What we keep</h2>
+      <ul>
+        <li><strong>Founding member payments:</strong> if you paid for a founding membership, we keep the payment record (email, amount and date) as long as tax and accounting rules require. Stripe processes the card, and we never see your card details.</li>
+        <li><strong>Server logs:</strong> our hosting provider keeps standard logs for a short time for security, then deletes them.</li>
+        <li><strong>Crew names others typed:</strong> a crew's name stays if other people are still in it.</li>
+      </ul>
+
+      <h2>Do it yourself, right now</h2>
+      <ul>
+        <li><strong>Stop emails:</strong> tap Unsubscribe at the bottom of any SnowWay email.</li>
+        <li><strong>Turn off notifications:</strong> tap Turn off next to the alert, or turn them off in your phone's settings.</li>
+        <li><strong>Leave a crew:</strong> open the crew and tap Leave.</li>
+        <li><strong>Clear what's on your device:</strong> delete the app, or clear this site's data in your browser settings.</li>
+      </ul>
+      <p>More detail is in our <%= link_to "privacy policy", privacy_path %>.</p>
+    </article>
+  </main>
+</div>
