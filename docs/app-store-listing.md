@@ -146,7 +146,7 @@ The first three carry most of the decision (few people scroll past them), so the
 8. `ios-6.9-8-free`: Free. No account. No paywall.
 
 Rebuild them with fresh numbers: `node script/store_shots/capture.cjs https://snowway.app tmp/store_shots/raw` (with
-`CREW_PATH=/crew/vuhjpk62`), then `node script/store_shots/frames.cjs tmp/store_shots/raw docs/store-assets/app`.
+`CREW_PATH=/crew/<token>`; the old demo crew /crew/vuhjpk62 "Powder Hounds" was deleted 12/4, so make a new one first), then `node script/store_shots/frames.cjs tmp/store_shots/raw docs/store-assets/app`.
 After launch, test screenshot 1 with App Store Connect's Product Page Optimization (A/B test on real traffic).
 
 ### App Review notes (paste into "Notes" in App Store Connect)
