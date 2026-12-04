@@ -104,6 +104,7 @@ class AdminTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Email list"
     assert_includes response.body, "Path into the app"
     assert_includes response.body, "Email health"
+    assert_includes response.body, "Indexing (automatic, daily)"
     assert_includes response.body, "Crews and app engagement"
     assert_includes response.body, "Sync now"
     assert_enqueued_with(job: AppStoreSyncJob) { post "/admin/growth/app_store_sync", headers: @auth }

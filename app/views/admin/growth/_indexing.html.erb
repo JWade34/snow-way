@@ -1,0 +1,9 @@
+<% google = Rails.cache.read(SitemapSubmitJob::STATUS_KEY) %>
+<% bing_on = Rails.cache.read(IndexNow::CACHE_KEY) %>
+<h2 class="text-lg font-bold mb-1">Indexing (automatic, daily)</h2>
+<ul class="text-sm space-y-1 mb-8">
+  <li class="<%= google && !google[:ok] ? "text-amber-300" : "text-slate-300" %>">Google: sitemap resubmitted
+    <%= google ? "#{time_ago_in_words(google[:at])} ago#{google[:ok] ? "" : ", but it failed: #{google[:error]}"}" : "not yet (runs 5:15am MT)" %>.
+    Google has no API for "Request indexing", so new pages still get a hand request in Search Console (Claude, about 10 a day).</li>
+  <li class="text-slate-300">Bing, Copilot and ChatGPT search (IndexNow): forecast pages last sent <%= bing_on ? bing_on.strftime("%b %-d") : "not yet" %>; new pages go out on every deploy.</li>
+</ul>

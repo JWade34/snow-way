@@ -21,6 +21,19 @@ class SearchConsole
     )
   end
 
+  SITEMAP = "#{BASE}/sitemap.xml".freeze
+
+  # Resubmits the sitemap so Google rereads it (and its lastmod dates). Needs the full webmasters scope and the
+  # service account as a Full user (not Restricted) on the property. Google has no API for "Request indexing".
+  def self.submit_sitemap
+    service = Google::Apis::SearchconsoleV1::SearchConsoleService.new
+    service.authorization = Google::Auth::ServiceAccountCredentials.make_creds(
+      json_key_io: StringIO.new(ENV.fetch("GSC_SERVICE_ACCOUNT_JSON")), scope: "https://www.googleapis.com/auth/webmasters"
+    )
+    service.submit_sitemap(SITE, SITEMAP)
+    true
+  end
+
   # Rows for SearchStat.store!: page totals plus page + query rows for each day in range.
   def daily_rows(range)
     rows = fetch(range, %w[date page]).map { |r| row(r, query: "") }
