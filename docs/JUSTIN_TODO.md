@@ -1,9 +1,12 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-04 (afternoon)
+Last updated: 2026-12-04 (evening)
 
 ## Do now (highest payoff first)
+- [ ] **Founding membership in Stripe (10 min, built and live but hidden until you do this).** 1) Stripe > Payment Links > New: product "SnowWay Founding Member", one-time price (Claude suggests $19). 2) After payment: "Don't show confirmation page", redirect to `https://snowway.app/founding-member/thanks`. 3) Developers > Webhooks > Add endpoint `https://snowway.app/webhooks/stripe`, event `checkout.session.completed`. 4) Railway: `FOUNDING_MEMBER_URL` = the Payment Link, `FOUNDING_MEMBER_PRICE` = `$19`, `STRIPE_WEBHOOK_SECRET` = the endpoint's signing secret. Then the button shows on /founding-member, the footer and after alerts turn on. Count shows on /admin/growth. What members get is in app/models/founding_offer.rb (Pro free for 2027-28 and 2028-29, early access).
+- [ ] **Next iOS build: App Review notes.** Add one line: "On the US storefront only, an optional Founding Member link opens Stripe in Safari (3.1.1(a)). It is hidden on other storefronts." (Claude updates docs/app-store-listing.md before the build.)
+- [ ] **Planned (Claude, after the money work): full UX/UI design sweep of site and app; outreach to independent snow forecasters; full season marketing plan.** Plan and forecaster list in progress: docs/marketing/2026-12-growth-plan.md and docs/outreach/2026-12-forecasters.md.
 - [x] **Email open and click tracking set up (2026-12-04):** Resend webhook, `RESEND_WEBHOOK_SECRET` on Railway, links.snowway.app tracking domain (DNS verified). First events show in /admin/growth Email health after the next email goes out.
 - [x] **App Store privacy answers updated (2026-12-04):** all 5 data types linked to the user, none used for tracking. Last step if not done yet: add Analytics as a purpose on Email Address.
 - [x] **Round 4 link pitches, Ryan's reply and the 11 white Christmas follow-ups sent (2026-12-04).** Watch for replies; 28 more targets in docs/outreach/2026-12-04-link-targets.md.
