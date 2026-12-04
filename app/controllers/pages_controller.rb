@@ -14,7 +14,7 @@ class PagesController < ApplicationController
   end
 
   def weekend
-    @weekend = WeekendForecast.new
+    @weekend = WeekendForecast.new(region: params[:region])
   end
 
   # Vermont, New Hampshire and Maine on one page: the link the Boston Globe ski column uses.

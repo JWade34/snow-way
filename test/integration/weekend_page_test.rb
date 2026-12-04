@@ -10,4 +10,15 @@ class WeekendPageTest < ActionDispatch::IntegrationTest
     get "/where-is-it-snowing"
     assert_includes response.body, "/ski-forecast-this-weekend"
   end
+
+  test "regional weekend pages scope to their resorts" do
+    get "/colorado-ski-forecast-this-weekend"
+    assert_response :success
+    assert_includes response.body, "Colorado ski forecast this weekend"
+    assert_not_includes response.body, ">Alyeska<"
+    get "/utah-ski-forecast-this-weekend"
+    assert_response :success
+    get "/nowhere-ski-forecast-this-weekend"
+    assert_response :not_found
+  end
 end

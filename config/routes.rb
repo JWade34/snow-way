@@ -24,6 +24,7 @@ Rails.application.routes.draw do
 
   get "where-is-it-snowing" => "pages#where_is_it_snowing", as: :where_is_it_snowing
   get "ski-forecast-this-weekend" => "pages#weekend", as: :weekend_forecast
+  get ":region-ski-forecast-this-weekend" => "pages#weekend", as: :regional_weekend_forecast, constraints: { region: /colorado|utah|lake-tahoe|new-england|pacific-northwest/ }
   get "new-england" => "pages#new_england", as: :new_england
   get "ikon-vs-epic" => "pages#ikon_vs_epic", as: :ikon_vs_epic
   get "best-ski-apps" => "ski_apps#index", as: :best_ski_apps
@@ -110,6 +111,7 @@ Rails.application.routes.draw do
   get "mountain-bike-tire-pressure" => "tools#mtb_tire_pressure", as: :mtb_tire_pressure
   get "mountain-bike-size-chart" => "tools#mtb_size", as: :mtb_size_chart
   get "closest-ski-resort-to-:id" => "closest_resorts#show", as: :closest_resort, constraints: { id: /[a-z]+(?:-[a-z]+)*/ }
+  get "ski-resorts-near-:id" => "closest_resorts#show", as: :resorts_near, constraints: { id: /(?!me\z)[a-z]+(?:-[a-z]+)*/ }
   get "night-skiing" => "night_skiing#index", as: :night_skiing
   get "night-skiing-in-:state" => "night_skiing#state", as: :night_skiing_state, constraints: { state: /[a-z]+(?:-[a-z]+)*/ }
   get "snowmobile-rentals" => "snowmobile_rentals#index", as: :snowmobile_rentals

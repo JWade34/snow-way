@@ -53,6 +53,7 @@ namespace :resorts do
   desc "Write db/drive_times.yml: driving minutes from each city hub to its nearby resorts (OSRM, OpenStreetMap data)"
   task drive_times: :environment do
     require "net/http"
+    existing = File.exist?(Rails.root.join("db/closest_resorts.yml")) ? (YAML.load_file(Rails.root.join("db/closest_resorts.yml"))["cities"] || {}) : {}
     out = { "source" => "OSRM routing on OpenStreetMap data (router.project-osrm.org), fetched #{Date.current}. Minutes are OSRM times x 0.8, calibrated against known routes (Boston-Loon, Denver-Keystone, Seattle-Snoqualmie, NYC-Mountain Creek). Typical time without traffic or snow.", "hubs" => {} }
     SkiHub.all.each do |hub|
       resorts = hub.nearby.map(&:first)
@@ -160,17 +161,19 @@ namespace :resorts do
   task closest: :environment do
     require "net/http"
     origins = YAML.load_file(Rails.root.join("db/closest_origins.yml"))
+    existing = File.exist?(Rails.root.join("db/closest_resorts.yml")) ? (YAML.load_file(Rails.root.join("db/closest_resorts.yml"))["cities"] || {}) : {}
     out = { "source" => "OSRM routing on OpenStreetMap data (router.project-osrm.org), fetched #{Date.current}. Minutes are OSRM times x 0.8, the same calibration as db/drive_times.yml. Typical time without traffic or snow.", "cities" => {} }
     us = Resort.where(country: "USA").to_a
     origins["cities"].each do |slug, c|
-      near = us.sort_by { |r| Math.hypot(r.latitude.to_f - c["lat"], (r.longitude.to_f - c["lon"]) * Math.cos(c["lat"] * Math::PI / 180)) }.first(12)
+      next out["cities"][slug] = existing[slug] if existing[slug] && ENV["ALL"].blank? # only new cities unless ALL=1
+      near = us.sort_by { |r| Math.hypot(r.latitude.to_f - c["lat"], (r.longitude.to_f - c["lon"]) * Math.cos(c["lat"] * Math::PI / 180)) }.first(c["near"] ? 20 : 12)
       coords = ([ [ c["lon"], c["lat"] ] ] + near.map { |r| [ r.longitude.to_f, r.latitude.to_f ] }).map { |lon, lat| "#{lon.round(5)},#{lat.round(5)}" }.join(";")
       data = JSON.parse(Net::HTTP.get(URI("https://router.project-osrm.org/table/v1/driving/#{coords}?sources=0&annotations=duration,distance")))
       next warn("#{slug}: #{data["code"]}") unless data["code"] == "Ok"
       out["cities"][slug] = near.each_with_index.filter_map do |r, i|
         sec, meters = data["durations"][0][i + 1], data["distances"][0][i + 1]
         [ r.slug, { "minutes" => (sec * 0.8 / 60).round, "miles" => (meters / 1609.34).round } ] if sec && meters
-      end.sort_by { |_, v| v["minutes"] }.first(8).to_h
+      end.sort_by { |_, v| v["minutes"] }.first(c["near"] ? 12 : 8).to_h
       puts "#{slug}: #{out["cities"][slug].first(3).map { |s, v| "#{s} #{v["minutes"] / 60}h" }.join(", ")}"
       sleep 1.5
     end

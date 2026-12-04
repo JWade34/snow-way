@@ -2,19 +2,38 @@
 # Monday to Thursday it covers the coming weekend; Friday to Sunday it covers the current one (days already past
 # use the forecast stored for that day). Powers /ski-forecast-this-weekend.
 class WeekendForecast
+  # Regional versions at /<slug>-ski-forecast-this-weekend: [name, region page slug, rule]. AI tools fan a
+  # "where should I ski this weekend" question out into regional searches like these.
+  REGIONS = {
+    "colorado" => [ "Colorado", "colorado", ->(r) { r.state_province == "Colorado" } ],
+    "utah" => [ "Utah", "utah", ->(r) { r.state_province == "Utah" } ],
+    "lake-tahoe" => [ "Lake Tahoe", "lake-tahoe", Region::GROUPS.fetch("Lake Tahoe") ],
+    "new-england" => [ "New England", "new-england", Region::GROUPS.fetch("New England") ],
+    "pacific-northwest" => [ "the Pacific Northwest", "washington", ->(r) { %w[Washington Oregon].include?(r.state_province) } ]
+  }.freeze
+
   PASSES = { "Epic" => :on_epic?, "Ikon" => :on_ikon?, "Indy" => ->(r) { r.on_pass?("indy") } }.freeze
 
-  attr_reader :today, :days
+  attr_reader :today, :days, :region
 
-  def initialize(today = Date.current)
+  # The weekend page for a /ski-resorts/<slug> page, if there is one.
+  def self.for_region_page(slug) = REGIONS.find { |_, v| v[1] == slug }&.first || ("pacific-northwest" if slug == "oregon")
+
+  def initialize(today = Date.current, region: nil)
     @today = today
+    @region = region if REGIONS.key?(region)
     friday = today.wday.between?(1, 4) ? today + (5 - today.wday) : today - ((today.wday - 5) % 7)
     @days = (friday..(friday + 2)).to_a
   end
 
   def range = days.first..days.last
   def label = "#{days.first.strftime("%b %-d")}-#{days.last.month == days.first.month ? days.last.day : days.last.strftime("%b %-d")}"
-  def resorts = @resorts ||= Resort.north_america.to_a
+  def resorts = @resorts ||= Resort.north_america.to_a.then { |list| region ? list.select(&REGIONS[region][2]) : list }
+  def place = region ? REGIONS[region][0] : "North America"
+  def place_adj = place.delete_prefix("the ") # "Pacific Northwest ski resorts"
+  def region_page = region && REGIONS[region][1]
+  def path = region ? "/#{region}-ski-forecast-this-weekend" : "/ski-forecast-this-weekend"
+  def regional? = region.present?
 
   # { resort_id => { date => inches } }
   def daily
@@ -46,11 +65,12 @@ class WeekendForecast
   end
 
   def answer(date_label = today.strftime("%B %-d, %Y"))
-    return "As of #{date_label}, no North American ski resort SnowWay tracks has meaningful snow in the forecast for this weekend (#{label}). Check back: the forecast updates every 6 hours." unless top
+    where = regional? ? "#{place_adj} ski resort" : "North American ski resort"
+    return "As of #{date_label}, no #{where} SnowWay tracks has snow in the forecast for this weekend (#{label}). Check back: the forecast updates every 6 hours." unless top
     runners = ranked[1..2].select { |r| total(r) > 0 }
-    "As of #{date_label}, #{top.name} in #{top.state_province} leads the weekend ski forecast with #{fmt(total(top))} of snow expected Friday through Sunday (#{label})" \
+    "As of #{date_label}, #{top.name} in #{top.state_province} leads #{regional? ? "#{place}'s" : "the"} weekend ski forecast with #{fmt(total(top))} of snow expected Friday through Sunday (#{label})" \
       "#{runners.any? ? ", followed by #{runners.map { |r| "#{r.name} (#{fmt(total(r))})" }.to_sentence}" : ""}. " \
-      "#{snowing.size} of #{resorts.size} North American resorts have snow in the weekend forecast."
+      "#{snowing.size} of #{resorts.size} #{regional? ? "#{place_adj} resorts SnowWay tracks" : "North American resorts"} #{snowing.size == 1 ? "has" : "have"} snow in the weekend forecast."
   end
 
   def fmt(v) = "#{v.round(1).to_s.delete_suffix(".0")} inches".sub(/\A1 inches/, "1 inch")

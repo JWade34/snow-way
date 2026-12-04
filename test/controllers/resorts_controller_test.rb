@@ -76,8 +76,10 @@ class ResortsControllerTest < ActionDispatch::IntegrationTest
   test "states with their own best-resorts list target the ski report instead" do
     Resort.sync_from_data_file!
     get region_url("colorado")
-    assert_select "h1", /Colorado ski report today/
+    assert_select "h1", /Colorado ski report and conditions today/
     assert_select "title", /Colorado Ski Report/
+    assert_includes response.body, "What are Colorado ski conditions this week?"
+    assert_includes response.body, "/colorado-ski-forecast-this-weekend"
   end
 
   test "comparison, snowiest and lift ticket pages render" do

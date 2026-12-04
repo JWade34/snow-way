@@ -55,10 +55,15 @@
     searches (e.g. "colorado ski report" 60,500/mo, "ski resorts in colorado" 135,000 in Dec); they had <25 impressions/28d. %>
 <% n = @region.resorts.size %>
 <% report = conditions || @region.slug == "lake-tahoe" %>
-<% heading = if report then "#{name} Ski Report Today: Snow at #{n} Ski Resorts in #{name}"
+<%# 2026-12-04 (Justin approved): report states also lead with "[state] ski conditions" ("colorado ski conditions"
+    60,500/mo and "utah ski conditions" 33,100/mo in Dec-Jan; the pages ranked ~21-26 for them). %>
+<% weekend_region = WeekendForecast.for_region_page(@region.slug) %>
+<% weekend = WeekendForecast.new(region: weekend_region) if report %>
+<% faqs.insert(1, { question: "What are #{name} ski conditions this week?", answer: [ "As of #{today}:", (open_now.any? ? "#{open_now.size} of #{n} #{name} resorts SnowWay tracks are open." : nil), (fresh.any? ? "Fresh snow in the last 48 hours at #{fresh.first(3).map { |r| "#{r.name} (#{inches(@recent[r.id])})" }.to_sentence}." : "No measurable new snow in the last 48 hours."), (lead_total > 0 ? "#{leader.name} leads the 7-day forecast with #{inches(lead_total)}." : "No new snow in the 7-day forecast."), (weekend&.top && weekend.regional? ? "This weekend (#{weekend.label}), #{weekend.top.name} leads with #{inches(weekend.total(weekend.top))} forecast Friday through Sunday." : nil) ].compact.join(" ") }) if report %>
+<% heading = if report then "#{name} Ski Report & Conditions Today: Snow at #{n} Ski Resorts"
              elsif best then "Best Ski Resorts in #{place}: Snow Report & Forecast"
              else "#{name} Ski Resorts: Snow Report & Forecast" end %>
-<% content_for(:title, if report then fit_title("#{heading} | SnowWay", "#{name} Ski Report: Snow at #{n} Ski Resorts in #{name} | SnowWay", "#{name} Ski Report Today & Snow Forecast | SnowWay", "#{name} Ski Report | SnowWay")
+<% content_for(:title, if report then fit_title("#{heading} | SnowWay", "#{name} Ski Report & Conditions Today: #{n} Resorts | SnowWay", "#{name} Ski Conditions & Snow Report Today | SnowWay", "#{name} Ski Report & Conditions | SnowWay", "#{name} Ski Report | SnowWay")
                        elsif best then fit_title("#{heading} | SnowWay", "Best Ski Resorts in #{place} & Snow Report | SnowWay", "Best Ski Resorts in #{place} | SnowWay", "#{name} Snow Report | SnowWay")
                        else fit_title("#{heading} | SnowWay", "#{name} Snow Report | SnowWay") end) %>
 <% content_for(:description, "#{name} snow report and all #{@region.resorts.size} ski resorts: 48-hour snowfall, 7- and 14-day forecasts, elevation, airport, and pass. #{faqs.first[:answer]}".truncate(300)) %>
@@ -76,11 +81,17 @@
   <%= render "shared/header" %>
   <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
     <%= render "shared/breadcrumbs", crumbs: [ [ "Ski Resorts by State", regions_path ], [ name, nil ] ] %>
-    <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= report ? "#{name} ski report today: snow at #{n} ski resorts in #{name}" : "#{best ? "Best ski resorts in #{place}" : "#{name} ski resorts"}: snow report & forecast" %></h1>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= report ? "#{name} ski report and conditions today: snow at #{n} ski resorts" : "#{best ? "Best ski resorts in #{place}" : "#{name} ski resorts"}: snow report & forecast" %></h1>
     <section class="mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
-      <p class="text-slate-200 leading-relaxed"><%= faqs.first[:answer] %> SnowWay tracks <%= pluralize(@region.resorts.size, "resort") %> in <%= place %>, ranked below by forecast snow.</p>
+      <p class="text-slate-200 leading-relaxed"><% if report %><strong><%= name %> ski conditions, <%= Date.current.strftime("%B %-d") %>:</strong> <% end %><%= faqs.first[:answer] %> SnowWay tracks <%= pluralize(@region.resorts.size, "resort") %> in <%= place %>, ranked below by forecast snow.</p>
       <p class="text-slate-400 text-xs mt-3">Updated <%= updated_label(@updated_at) %> · Mid-mountain forecasts from Open-Meteo</p>
     </section>
+    <% if weekend %>
+      <% wtop = weekend.top %>
+      <p class="mb-8 -mt-4 px-1 text-sm text-slate-300"><span class="font-semibold text-white">This weekend (<%= weekend.label %>):</span>
+        <% if weekend.regional? && wtop %><%= wtop.name %> leads with <%= inches(weekend.total(wtop)) %> forecast Friday through Sunday.<% elsif weekend.regional? %>no new snow forecast at <%= weekend.place_adj %> resorts yet.<% end %>
+        <%= link_to weekend.regional? ? "#{weekend.place_adj} weekend forecast" : "Weekend forecast for every resort", weekend.path, class: "inline-block py-1 text-cyan-300 underline underline-offset-2" %></p>
+    <% end %>
     <%= render "shared/storm_deal", resort: leader, summary: ResortSummary.new(leader) %>
     <% if %w[colorado utah california vermont].include?(@region.slug) %>
       <p class="text-sm -mt-5 mb-8">Skiing with kids? See the <%= link_to "best #{@region.name} ski resorts for families", guide_path("#{@region.slug}-ski-resorts-for-families"), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %>.</p>

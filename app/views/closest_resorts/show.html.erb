@@ -7,7 +7,15 @@
 <% answer += " Next closest: #{stops[1..2].map { |s| "#{s.resort.name} (#{dur.(s.minutes)})" }.to_sentence}." if stops.size > 2 %>
 <% snowiest = stops.max_by { |s| @totals.fetch(s.resort.id, 0.0) } %>
 <% no_local = !Resort.where(state_province: pl.state).exists? %>
-<% faqs = [ { question: "What is the closest ski resort to #{pl.name}?", answer: answer } ] %>
+<% near = pl.within %>
+<% if pl.near? %>
+  <% near_answer = near.size > 1 ? "#{near.size} ski resorts are within about 2.5 hours of #{pl.name} by car: #{near.map { |s| "#{s.resort.name} (#{dur.(s.minutes)})" }.to_sentence}." : "The nearest ski resort to #{pl.name} is #{n.resort.name}, about #{dur.(n.minutes)} by car; the next are #{stops[1..2].map { |s| "#{s.resort.name} (#{dur.(s.minutes)})" }.to_sentence}." %>
+  <% answer = "#{near_answer} The closest is #{n.resort.name} in #{n.resort.state_province}, about #{dur.(n.minutes)} (#{n.miles} miles)." %>
+<% end %>
+<% faqs = [ { question: pl.near? ? "What ski resorts are near #{pl.name}?" : "What is the closest ski resort to #{pl.name}?", answer: answer } ] %>
+<% faqs << { question: "What is the closest ski resort to #{pl.name}?", answer: "#{n.resort.name} in #{n.resort.state_province}, about #{dur.(n.minutes)} by car (#{n.miles} miles) from downtown #{pl.name}." } if pl.near? %>
+<% if pl.near? && (epic = stops.find { |s| s.resort.on_epic? }) %><% faqs << { question: "What is the closest Epic Pass resort to #{pl.name}?", answer: "#{epic.resort.name}, about #{dur.(epic.minutes)} by car." } %><% end %>
+<% if pl.near? && (ikon = stops.find { |s| s.resort.on_ikon? }) %><% faqs << { question: "What is the closest Ikon Pass resort to #{pl.name}?", answer: "#{ikon.resort.name}, about #{dur.(ikon.minutes)} by car." } %><% end %>
 <% faqs << { question: "Are there ski resorts in #{pl.state}?", answer: "SnowWay tracks no ski resorts in #{pl.state}. The nearest are #{stops.map { |s| s.resort.state_province }.uniq.first(2).to_sentence} resorts, starting with #{n.resort.name}." } if no_local %>
 <% if pl.state? %>
   <% pl.cities.each do |c| %>
@@ -18,22 +26,22 @@
 <% end %>
 <% faqs << { question: "Which ski resort near #{pl.name} has the most snow this week?", answer: "As of #{Date.current.strftime("%B %-d")}, #{snowiest.resort.name} has the most snow in the 7-day forecast of the resorts on this page: #{inches(@totals.fetch(snowiest.resort.id, 0.0))}." } if snowiest && @totals.fetch(snowiest.resort.id, 0.0) > 0 %>
 <% faqs << { question: "Is it faster to fly?", answer: "For drives over about 8 hours, usually. #{n.resort.name}'s nearest major airport is #{n.resort.nearest_airport_code}. Flight links below search flights into it." } if n.minutes > 480 && n.resort.nearest_airport_code %>
-<% content_for(:title, fit_title("Closest Ski Resort to #{pl.name}: #{n.resort.name} (#{n.minutes / 60} Hr Drive) | SnowWay", "Closest Ski Resort to #{pl.name} (Drive Times) | SnowWay")) %>
+<% content_for(:title, pl.near? ? fit_title("Ski Resorts Near #{pl.name}: #{stops.size} Closest by Drive Time | SnowWay", "Ski Resorts Near #{pl.name} (Drive Times) | SnowWay") : fit_title("Closest Ski Resort to #{pl.name}: #{n.resort.name} (#{n.minutes / 60} Hr Drive) | SnowWay", "Closest Ski Resort to #{pl.name} (Drive Times) | SnowWay")) %>
 <% content_for(:description, "#{answer} The #{stops.size} nearest ski resorts to #{pl.name} by real driving time, with this week's snow.".truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
-        { "@type" => "Article", "headline" => "Closest ski resort to #{pl.name}", "url" => absolute_url(pl.path), "author" => author_schema,
+        { "@type" => "Article", "headline" => pl.near? ? "Ski resorts near #{pl.name}" : "Closest ski resort to #{pl.name}", "url" => absolute_url(pl.path), "author" => author_schema,
           "publisher" => { "@id" => "https://snowway.app/#organization" }, "dateModified" => Date.current.iso8601,
           "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
-        breadcrumb_schema([ [ "Ski Resorts Near Me", near_me_path ], [ "Closest to #{pl.name}", nil ] ]),
+        breadcrumb_schema([ [ "Ski Resorts Near Me", near_me_path ], [ pl.near? ? "Near #{pl.name}" : "Closest to #{pl.name}", nil ] ]),
         { "@type" => "ItemList", "name" => "Closest ski resorts to #{pl.name}", "itemListElement" => stops.each_with_index.map { |s, i| { "@type" => "ListItem", "position" => i + 1, "name" => s.resort.name, "url" => absolute_url(resort_path(s.resort)) } } },
         faq_schema(faqs) ] }) %>
 <% end %>
 <div class="min-h-screen">
   <%= render "shared/header" %>
   <main id="main" class="max-w-3xl mx-auto px-4 sm:px-6 py-8">
-    <%= render "shared/breadcrumbs", crumbs: [ [ "Ski Resorts Near Me", near_me_path ], [ "Closest to #{pl.name}", nil ] ] %>
-    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Closest ski resort to <%= pl.name %></h1>
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Ski Resorts Near Me", near_me_path ], [ pl.near? ? "Near #{pl.name}" : "Closest to #{pl.name}", nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= pl.near? ? "Ski resorts near #{pl.name}" : "Closest ski resort to #{pl.name}" %></h1>
     <%= render "shared/byline", date: Date.current %>
     <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5"><p class="text-slate-200 leading-relaxed"><%= answer %></p></section>
 
@@ -52,7 +60,7 @@
     <%= render "shared/inline_signup" %>
     <%= render "shared/faq", faqs: faqs, heading: "Skiing near #{pl.name}: questions" %>
 
-    <h2 class="text-lg font-bold mb-2">Closest ski resorts to other places</h2>
+    <h2 class="text-lg font-bold mb-2">Ski resorts near other places</h2>
     <p class="text-sm mb-8"><%= safe_join(pl.others.map { |o| link_to(o.name, o.path, class: "text-cyan-300 underline underline-offset-2") }, " · ") %> · <%= link_to "Ski resorts near me", near_me_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "Winter driving to ski resorts", "/guides/winter-driving-to-ski-resorts", class: "text-cyan-300 underline underline-offset-2" %></p>
   </main>
 </div>

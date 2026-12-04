@@ -1,5 +1,7 @@
 # Cities and states for "closest ski resort to <place>" pages. City coordinates are city-center values from each
-# city's Wikipedia article (checked 2026-11-29). A state page groups its cities.
+# city's Wikipedia article (checked 2026-11-29; near: cities added 2026-12-04 from the Wikipedia API). A state page
+# groups its cities. near: true cities live at /ski-resorts-near-<city> ("ski resorts near Denver" is searched far
+# more than "closest ski resort to Denver"); the rest at /closest-ski-resort-to-<place>.
 # Drive times: bin/rails resorts:closest writes db/closest_resorts.yml (OSRM, same method as db/drive_times.yml).
 cities:
   dallas: { name: Dallas, state: Texas, lat: 32.7767, lon: -96.7970 }
@@ -11,6 +13,14 @@ cities:
   orlando: { name: Orlando, state: Florida, lat: 28.5384, lon: -81.3789 }
   tampa: { name: Tampa, state: Florida, lat: 27.9506, lon: -82.4572 }
   miami: { name: Miami, state: Florida, lat: 25.7617, lon: -80.1918 }
+  denver: { name: Denver, state: Colorado, lat: 39.74, lon: -104.99, near: true }
+  salt-lake-city: { name: Salt Lake City, state: Utah, lat: 40.7608, lon: -111.8911, near: true }
+  new-york-city: { name: New York City, state: New York, lat: 40.7128, lon: -74.0061, near: true }
+  chicago: { name: Chicago, state: Illinois, lat: 41.8819, lon: -87.6278, near: true }
+  boston: { name: Boston, state: Massachusetts, lat: 42.3603, lon: -71.0578, near: true }
+  seattle: { name: Seattle, state: Washington, lat: 47.6039, lon: -122.33, near: true }
+  los-angeles: { name: Los Angeles, state: California, lat: 34.05, lon: -118.25, near: true }
+  phoenix: { name: Phoenix, state: Arizona, lat: 33.4483, lon: -112.0739, near: true }
 states:
   texas: { name: Texas, cities: [dallas, houston, austin, san-antonio] }
   florida: { name: Florida, cities: [jacksonville, orlando, tampa, miami] }
