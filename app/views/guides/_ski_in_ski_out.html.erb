@@ -1,5 +1,5 @@
 <%# locals: (faqs:) -%>
-<div class="tldr"><p><strong>Short answer:</strong> ski-in/ski-out lodging lets you ski to your door and click into your skis right outside, with no walk, shuttle, or drive to the lifts. It's the most convenient option and usually the most expensive. Listings use the term loosely, so always ask exactly how you get to the nearest lift and back at the end of the day.</p></div>
+<div class="tldr"><p><strong>Short answer:</strong> ski-in/ski-out lodging lets you ski to your door and click into your skis right outside, with no walk, shuttle, or drive to the lifts. It's the most convenient option and usually the most expensive. Listings use the term loosely, so always ask exactly how you get to the nearest lift and back at the end of the day. At big resorts it clusters in the base villages, like Teton Village at Jackson Hole or Snowmass Village at Aspen Snowmass. <a href="#where">See the slopeside areas resort by resort</a>.</p></div>
 
 <h2>Ski-in/ski-out vs slopeside vs walk-to-lift vs shuttle</h2>
 <table>
@@ -65,6 +65,20 @@
   <li><strong>Splitting a larger unit</strong> with another family or group can make a ski-in/ski-out condo affordable per person.</li>
 </ul>
 
+<h2 id="where">Where to find ski-in/ski-out lodging at popular resorts</h2>
+<p>At most big resorts, ski-in/ski-out lodging clusters in one or two base areas. These are the slopeside areas from SnowWay's where-to-stay guides:</p>
+<% slopeside = Lodging.slugs.filter_map { |slug| (r = Resort.find_by(slug: slug)) && (l = Lodging.for(r)) && l.slopeside.any? && [ r, l.slopeside ] }.sort_by { |r, _| r.name } %>
+<table>
+  <caption>Ski-in/ski-out and slopeside lodging areas by resort</caption>
+  <thead><tr><th scope="col">Resort</th><th scope="col">Slopeside areas</th></tr></thead>
+  <tbody>
+    <% slopeside.each do |resort, areas| %>
+      <tr><th scope="row"><%= link_to resort.name, where_to_stay_resort_path(resort) %></th><td><%= safe_join(areas.map(&:name), "; ") %></td></tr>
+    <% end %>
+  </tbody>
+</table>
+<p>Prices run highest in these areas. Each resort's page compares them with walk-to-lift and shuttle areas nearby.</p>
+
 <h2>How to find real ski-in/ski-out lodging</h2>
 <ol>
   <li>Start with the resort's own lodging pages, which often describe access accurately.</li>
@@ -74,6 +88,7 @@
   <li>Book early for holiday weeks, when true ski-in/ski-out units sell out first.</li>
 </ol>
 <p>Planning the rest of the trip? Read <%= link_to "how to plan a ski trip", guide_path("how-to-plan-a-ski-trip") %> and grab the <%= link_to "free Ski Trip Planner", ski_trip_planner_path %>.</p>
+<% faqs << { question: "Which ski resorts have ski-in/ski-out lodging?", answer: "Most big resorts have some, usually in their base villages. Examples: Teton Village at Jackson Hole, Vail Village and Lionshead at Vail, the Peak 8 and Peak 9 bases at Breckenridge, and Snowmass Village at Aspen Snowmass. Always confirm the exact route to and from the lift before you book." } %>
 <% faqs << { question: "What does ski-in/ski-out mean?", answer: "It means you can ski from your lodging to a lift and ski back to your door without taking off your skis, walking, or riding a shuttle." } %>
 <% faqs << { question: "Is ski-in/ski-out worth the extra cost?", answer: "It's often worth it for families with young kids, short trips, and beginners who want easy breaks. Budget travelers may prefer walk-to-lift or in-town lodging with a shuttle." } %>
 <% faqs << { question: "What's the difference between ski-in/ski-out and slopeside?", answer: "Slopeside lodging is next to the slopes or base area but may require a short walk or road crossing. Ski-in/ski-out means you can ski directly to and from the door." } %>

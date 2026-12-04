@@ -1,6 +1,24 @@
 <%# locals: (faqs:) -%>
 <div class="tldr"><p><strong>Short answer:</strong> the easiest way to try snowmobiling is a guided tour: the outfitter provides the sled, helmet, and usually outerwear, plus a guide who knows the trails. Rentals for self-guided riding come next, once you have some experience. Rules on age, licensing, and trail permits vary by state and province, so check locally, and take avalanche training before riding in the mountains off groomed trails.</p></div>
-<p>Find a sled: <%= link_to "snowmobile rentals by town, with listed prices and license rules", "/snowmobile-rentals" %>.</p>
+<% towns = SnowmobileTown.all %>
+<% prices = SnowmobileTown.day_prices %>
+<% vals = prices.map { |o| o["price_from_usd"].to_f } %>
+<% mid = vals.any? && vals[vals.size / 2] %>
+<p>Snowmobiling is riding a motorized sled over snow, on groomed trail networks or open backcountry. Find a sled: <%= link_to "snowmobile rentals by town, with listed prices and license rules", snowmobile_rentals_path %>.</p>
+
+<% if prices.size > 2 %>
+<h2 id="cost">How much does snowmobiling cost?</h2>
+<p>Across <%= prices.size %> full-day rental rates SnowWay has checked in the US, a snowmobile costs <strong>$<%= prices.first["price_from_usd"].to_i %> to $<%= prices.last["price_from_usd"].to_i %> a day</strong>, with a middle rate around <strong>$<%= mid.round %></strong>. The cheapest listed days are in <%= prices.first["town"] %>; mountain towns like <%= prices.last["town"] %> cost the most. Gas, gear, insurance and two-up sleds often cost extra. Guided tours are priced per tour, and passengers ride for less than drivers.</p>
+<% end %>
+
+<h2 id="where">Where to go snowmobiling</h2>
+<p>These towns have rental shops or guided tours SnowWay has checked, each with listed prices and local rules:</p>
+<ul>
+  <% towns.group_by(&:state).sort_by { |s, l| [ -l.size, s ] }.each do |state, list| %>
+    <li><strong><%= state %>:</strong> <%= safe_join(list.map { |t| link_to(t.name, t.path) }, ", ") %></li>
+  <% end %>
+</ul>
+<p>Biggest trail networks on the list: more than 1,700 miles of groomed trails around <%= link_to "Minocqua, Wisconsin", "/snowmobile-rentals/minocqua" %>, more than 1,000 miles in Grand County, Colorado (<%= link_to "Grand Lake", "/snowmobile-rentals/grand-lake" %>), more than 600 miles around <%= link_to "Island Park, Idaho", "/snowmobile-rentals/island-park" %>, and over 400 miles at <%= link_to "West Yellowstone", "/snowmobile-rentals/west-yellowstone" %>. Each town page cites its source.</p>
 
 <h2>Guided tours vs rentals</h2>
 <table>
@@ -57,6 +75,8 @@
 </ul>
 <p>Guided tours on established trails stay out of avalanche terrain, which is another reason they're the right choice for a first ride.</p>
 <p>Check <%= link_to "where it's snowing this week", where_is_it_snowing_path %> for fresh snow, and see more <%= link_to "winter adventures", guide_topic_path("winter-adventures") %>.</p>
+<% faqs << { question: "How much does it cost to go snowmobiling?", answer: "Listed full-day snowmobile rentals in the US run $#{prices.first["price_from_usd"].to_i} to $#{prices.last["price_from_usd"].to_i}, with a middle rate around $#{mid.round} a day. Gas, gear and insurance are often extra, and guided tours are priced per tour." } if prices.size > 2 %>
+<% faqs << { question: "Where is the best place to go snowmobiling?", answer: "Pick a town with a big groomed trail network. Among the towns SnowWay has checked: the Minocqua area in Wisconsin has more than 1,700 miles of groomed trails, Grand County in Colorado more than 1,000 miles, Island Park in Idaho more than 600 miles, and West Yellowstone in Montana over 400 miles. Eagle River, Wisconsin calls itself the Snowmobile Capital of the World." } %>
 <% faqs << { question: "Do you need experience to go snowmobiling?", answer: "No, if you book a guided tour. Guides give a briefing on the controls and lead you on known trails. Rentals for self-guided riding are better once you have some experience." } %>
 <% faqs << { question: "Do you need a license to drive a snowmobile?", answer: "It depends on where you ride. Age, license, and safety-course rules vary by state, province, and land manager, so check local rules or ask your tour operator." } %>
 <% faqs << { question: "What should I wear snowmobiling?", answer: "Dress warmer than for skiing: a helmet, insulated waterproof jacket and pants or a snowmobile suit, warm layers, gloves or mittens, a face covering, and insulated waterproof boots." } %>
