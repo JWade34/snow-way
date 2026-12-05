@@ -121,7 +121,9 @@ final class PlanStore {
         let items = query()
         do {
             let f = try await Self.get("/api/app/plan", items, as: PlanFeed.self, force: force)
+            guard items == query() else { return } // the question changed while this answer was on its way
             feed = f
+            feedQuery = items
             if let p = f.places { places = p }
             phase = .loaded
         } catch {
@@ -154,7 +156,7 @@ final class PlanStore {
 
     // Makes the trip (for the crew, or a new one just for you) in one step, as the website does.
     func startTrip(_ pick: PlanFeed.Pick) async -> TripMade? {
-        guard let f = feed else { return nil }
+        guard let f = feed, feedQuery == query() else { return nil } // never a trip for an old answer's dates
         let tapKey = UUID().uuidString // one per tap: the server answers a repeat with the trip it already made
         var parts = URLComponents(url: NativeAPI.base, resolvingAgainstBaseURL: false)!
         parts.path = "/plan"
@@ -184,6 +186,7 @@ final class PlanStore {
         return trips.first { $0.crewToken == crewToken && $0.slug == pick.slug && $0.startsOn == f.when.startsOn && $0.endsOn == f.when.endsOn }?.token
     }
     var madeHere: [String: String] = [:]
+    private var feedQuery: [URLQueryItem] = []
 
     func startPath(_ pick: PlanFeed.Pick) -> String {
         guard let f = feed else { return "/plan" }
@@ -263,6 +266,14 @@ struct PlanView: View {
             .background { SkyBackground(mood: .bluebird, height: 420).ignoresSafeArea() }
             .onReceive(NotificationCenter.default.publisher(for: .snowWayTabReselected)) { note in
                 if note.object as? Int == 3 { path = [] } // tapping this tab again: back to its main screen
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .snowWayTripsChanged)) { _ in
+                store.madeHere = [:]
+                Task { await reload(all: true) }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .snowWayPassChanged)) { _ in
+                store.pass = .saved
+                Task { await reload(all: false) }
             }
             .onReceive(NotificationCenter.default.publisher(for: .snowWayPlanCrew)) { note in
                 guard let token = note.object as? String else { return }
@@ -903,7 +914,7 @@ struct TripReadyView: View {
             Text("\(made.crewName.map { $0 == made.title ? "" : "\($0) · " } ?? "")\(made.dates). Send it to the group chat so everyone can say they're in.")
                 .font(.title3).foregroundStyle(Brand.label).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            ShareLink(item: URL(string: made.shareUrl)!, message: Text(made.shareText)) {
+            ShareLink(item: URL(string: made.shareUrl) ?? URL(string: "https://snowway.app/trip/\(made.token)")!, message: Text(made.shareText)) {
                 Label("Share to group chat", systemImage: "message.fill")
             }
             .buttonStyle(PrimaryButtonStyle())

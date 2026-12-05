@@ -159,14 +159,15 @@ extension NativeAlerts {
     }
 
     // The notifications this phone got in the last 14 days, newest first.
-    static func inbox() async -> [InboxItem] {
+    // nil: couldn't ask (keep the list on screen), not "no alerts".
+    static func inbox() async -> [InboxItem]? {
         struct Box: Decodable { let items: [InboxItem] }
         guard let token else { return [] }
         var request = request("POST", path: "/app_notifications")
         request.httpBody = try? JSONSerialization.data(withJSONObject: ["endpoint": token])
         guard let (data, response) = try? await URLSession.shared.data(for: request),
-              (response as? HTTPURLResponse)?.statusCode == 200 else { return [] }
-        return (try? JSONDecoder().decode(Box.self, from: data))?.items ?? []
+              (response as? HTTPURLResponse)?.statusCode == 200 else { return nil }
+        return (try? JSONDecoder().decode(Box.self, from: data))?.items
     }
 
     static func markSeen() async {

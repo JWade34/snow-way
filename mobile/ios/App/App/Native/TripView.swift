@@ -1,4 +1,5 @@
 import SwiftUI
+import WebKit
 
 // One trip, native: the snow for your dates and the countdown, who's in, I'm in / Maybe (big until you answer, then
 // one line), the next step (get the crew in, or book a place for everyone), places to stay and flights through our
@@ -45,6 +46,9 @@ final class TripStore {
     let token: String
     var page: TripPage?
     var failed = false
+    var gone = false // cancelled, or the link is wrong
+    var cancelling = false
+    var answeringNow = false
     private var saveName: String { "trip-\(token)" }
 
     init(token: String) {
@@ -56,7 +60,14 @@ final class TripStore {
         var request = URLRequest(url: url("/trip/\(token)"), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         await CrewPageStore.addCrewCookies(to: &request)
-        guard let data = try? await NativeAPI.fetch(request), let p = try? JSONDecoder().decode(TripPage.self, from: data) else {
+        let result = try? await URLSession.shared.data(for: request)
+        let status = (result?.1 as? HTTPURLResponse)?.statusCode
+        if status == 404 || status == 410 { // not a connection problem: the trip isn't there any more
+            page = nil; gone = true; failed = false
+            SavedCopy.remove(saveName)
+            return
+        }
+        guard status == 200, let data = result?.0, let p = try? JSONDecoder().decode(TripPage.self, from: data) else {
             if page == nil { failed = true }
             return
         }
@@ -66,19 +77,34 @@ final class TripStore {
     }
 
     func answer(_ status: String) async {
+        guard !answeringNow else { return }
+        answeringNow = true
+        defer { answeringNow = false }
         let reply = await send("POST", "/trip/\(token)/rsvp", body: "status=\(status)")
         Analytics.capture("trip_rsvp", ["answer": status, "from": "native"])
         // New to the crew: the phone remembers you (the web view keeps the crew), then the page shows your answer.
         if let data = reply, let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any], let claim = json["claim_path"] as? String {
             AppShell.rememberCrew(claimPath: claim)
-            try? await Task.sleep(for: .seconds(1.5))
+            // Wait (up to 8 seconds) until the web view has the crew cookie, so the page knows it's you.
+            let name = "crew_\(page?.crew.token ?? "")"
+            for _ in 0..<16 {
+                try? await Task.sleep(for: .milliseconds(500))
+                if await WKWebsiteDataStore.default().httpCookieStore.allCookies().contains(where: { $0.name == name }) { break }
+            }
         }
         await load()
     }
 
     func cancel() async -> Bool {
+        guard !cancelling else { return false }
+        cancelling = true
+        defer { cancelling = false }
         let ok = await send("DELETE", "/trip/\(token)", body: nil) != nil
-        if ok { Analytics.capture("trip_cancelled", ["from": "native"]) }
+        if ok {
+            Analytics.capture("trip_cancelled", ["from": "native"])
+            SavedCopy.remove(saveName)
+            NotificationCenter.default.post(name: .snowWayTripsChanged, object: token)
+        }
         return ok
     }
 
@@ -109,7 +135,7 @@ struct TripView: View {
     @State private var copied = false
     @State private var confirmCancel = false
     @State private var calendar: URL?
-    @Environment(\.dismiss) private var dismiss
+    @State private var cancelFailed = false
 
     init(token: String) { _store = State(initialValue: TripStore(token: token)) }
 
@@ -128,6 +154,14 @@ struct TripView: View {
                 .padding()
                 .padding(.bottom, 24)
                 .readableColumn()
+            } else if store.gone {
+                VStack(spacing: 14) {
+                    Image(systemName: "calendar.badge.minus").font(.system(size: 44)).foregroundStyle(Brand.label)
+                    Text("This trip was cancelled").font(.title2.weight(.bold))
+                    Text("The crew is still there. Plan a new trip any time.").foregroundStyle(Brand.label).multilineTextAlignment(.center)
+                    Button("Back") { AppShell.pop() }.buttonStyle(PrimaryButtonStyle(compact: true))
+                }
+                .padding(.top, 80).padding(.horizontal)
             } else if store.failed {
                 WaitingForConnection(what: "this trip", rows: 4) { await store.load() }.padding(.top, 20)
             } else {
@@ -144,9 +178,12 @@ struct TripView: View {
         .sheet(item: $calendar) { url in SafariSheet(url: url).ignoresSafeArea() }
         .confirmationDialog("Cancel this trip?", isPresented: $confirmCancel, titleVisibility: .visible) {
             Button("Cancel the trip", role: .destructive) {
-                Task { if await store.cancel() { dismiss() } }
+                Task { if await store.cancel() { AppShell.pop() } else { cancelFailed = true } }
             }
         } message: { Text("The crew stays. Everyone in the crew can still see the snow.") }
+        .alert("That didn't go through", isPresented: $cancelFailed) { Button("OK", role: .cancel) {} } message: {
+            Text("The trip is still on. Check your connection and try again.")
+        }
         .sensoryFeedback(.success, trigger: copied) { _, now in now }
         .animation(.snappy, value: store.page?.status)
         .animation(.snappy, value: changing)
@@ -225,6 +262,7 @@ struct TripView: View {
             HStack(spacing: 8) {
                 ForEach(p.statuses, id: \.key) { o in
                     Button {
+                        guard answering == nil else { return }
                         answering = o.key
                         Task { await store.answer(o.key); answering = nil; changing = false }
                     } label: {
@@ -262,7 +300,7 @@ struct TripView: View {
     @ViewBuilder private func nextStep(_ p: TripPage) -> some View {
         VStack(spacing: 10) {
             if !p.waiting.isEmpty || p.going.count < 2 {
-                ShareLink(item: URL(string: p.shareUrl)!, message: Text(p.shareText)) {
+                ShareLink(item: URL(string: p.shareUrl) ?? URL(string: "https://snowway.app/trip/\(p.token)")!, message: Text(p.shareText)) {
                     Label(p.waiting.isEmpty ? "Invite the crew" : "Get \(p.waiting.prefix(2).formatted(.list(type: .and))) in", systemImage: "message.fill")
                 }
                 .buttonStyle(PrimaryButtonStyle())
@@ -320,7 +358,7 @@ struct TripView: View {
             Button { AppShell.openCrew(p.crew.token) } label: { Label("\(p.crew.name) crew", systemImage: "person.3.fill") }
                 .font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
             if p.creator {
-                Button("Cancel this trip") { confirmCancel = true }
+                Button(store.cancelling ? "Cancelling..." : "Cancel this trip") { confirmCancel = true }.disabled(store.cancelling)
                     .font(.footnote.weight(.semibold)).foregroundStyle(Brand.muted)
             }
         }

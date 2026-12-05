@@ -51,6 +51,7 @@ struct PowderView: View {
             }
             .searchable(text: $query, prompt: "Find a resort")
             .task(id: query) { await search() }
+            .onReceive(NotificationCenter.default.publisher(for: .snowWayPassChanged)) { _ in Task { await store.follow() } }
             .refreshable { await store.load(force: true) }
             .onAppear { Analytics.screen("powder") }
             .task {

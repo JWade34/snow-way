@@ -148,7 +148,7 @@ struct NewCrewView: View {
             Text("\(m.name) is ready").font(.largeTitle.weight(.heavy)).multilineTextAlignment(.center)
             Text("Send the link to your group chat. Friends add their name and pass, no app or account needed.")
                 .font(.title3).foregroundStyle(Brand.label).multilineTextAlignment(.center)
-            ShareLink(item: URL(string: m.url)!, message: Text(m.inviteText.replacingOccurrences(of: m.url, with: "").trimmingCharacters(in: .whitespaces))) {
+            ShareLink(item: URL(string: m.url) ?? URL(string: "https://snowway.app/crew/\(m.token)")!, message: Text(m.inviteText.replacingOccurrences(of: m.url, with: "").trimmingCharacters(in: .whitespaces))) {
                 Label("Share to group chat", systemImage: "message.fill")
             }
             .buttonStyle(PrimaryButtonStyle())

@@ -11,6 +11,14 @@ struct CrewSummary: Codable, Identifiable {
         let next3DaysIn: Int
         var dailyIn: [Double]?
         enum CodingKeys: String, CodingKey { case slug, name, region; case next7DaysIn = "next_7_days_in"; case next3DaysIn = "next_3_days_in"; case dailyIn = "daily_in" }
+        init(from d: Decoder) throws { // a missing number is 0", not a blank Crew tab
+            let c = try d.container(keyedBy: CodingKeys.self)
+            slug = try c.decode(String.self, forKey: .slug); name = try c.decode(String.self, forKey: .name)
+            region = (try? c.decode(String.self, forKey: .region)) ?? ""
+            next7DaysIn = (try? c.decode(Int.self, forKey: .next7DaysIn)) ?? 0
+            next3DaysIn = (try? c.decode(Int.self, forKey: .next3DaysIn)) ?? 0
+            dailyIn = try? c.decode([Double].self, forKey: .dailyIn)
+        }
     }
     struct NextTrip: Codable { let token: String; let resort: String; let dates: String; let countdown: String; let going: Int }
     let token: String
@@ -30,6 +38,7 @@ struct CrewSummary: Codable, Identifiable {
 final class CrewsStore {
     var crews: [CrewSummary] = []
     var loaded = false
+    var failed = false // in a crew, but the list couldn't load and there's no saved copy
 
     // The crews from last time, on screen before the first frame; load() checks cookies and the server quietly.
     init() {
@@ -40,7 +49,7 @@ final class CrewsStore {
     func load() async {
         let host = SnowWayAPI.base.host ?? "snowway.app"
         let cookies = await WKWebsiteDataStore.default().httpCookieStore.allCookies()
-        var tokens = cookies.filter { $0.name.hasPrefix("crew_") && host.hasSuffix($0.domain.trimmingCharacters(in: CharacterSet(charactersIn: "."))) }
+        var tokens = cookies.filter { $0.name.hasPrefix("crew_") && CrewPageStore.belongs($0, to: host) }
             .map { String($0.name.dropFirst(5)) }
         #if DEBUG
         if let demo = ProcessInfo.processInfo.environment["SNOWWAY_DEMO_CREWS"] { tokens = demo.components(separatedBy: ",") } // screenshots
@@ -53,7 +62,10 @@ final class CrewsStore {
         let request = URLRequest(url: parts.url!, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
         if let data = try? await NativeAPI.fetch(request), let list = try? JSONDecoder().decode(List.self, from: data) {
             crews = list.crews
+            failed = false
             if let saved = try? JSONEncoder().encode(list.crews) { SavedCopy.write(saved, as: "crews") }
+        } else if crews.isEmpty {
+            failed = true // never "Start a crew" just because the network failed
         }
         loaded = true
     }
@@ -73,6 +85,8 @@ struct CrewsView: View {
                     Color.clear.frame(height: 0).onAppear { Analytics.screen("crew") }
                     LoadingBlock(height: 230, radius: 24)
                     LoadingBlock(height: 230, radius: 24)
+                } else if store.crews.isEmpty && store.failed {
+                    WaitingForConnection(what: "your crews", rows: 2) { await store.load() }
                 } else if store.crews.isEmpty {
                     empty
                 } else {
@@ -198,7 +212,7 @@ struct CrewCard: View {
                 .accessibilityLabel("Next trip: \(trip.resort), \(trip.dates), \(trip.going) in")
             }
 
-            ShareLink(item: URL(string: crew.url)!, message: Text(crew.inviteText.replacingOccurrences(of: crew.url, with: "").trimmingCharacters(in: .whitespaces))) {
+            ShareLink(item: URL(string: crew.url) ?? URL(string: "https://snowway.app/crew/\(crew.token)")!, message: Text(crew.inviteText.replacingOccurrences(of: crew.url, with: "").trimmingCharacters(in: .whitespaces))) {
                 Label(crew.members.count < 2 ? "Invite your crew" : "Share to group chat", systemImage: "message.fill")
             }
             .buttonStyle(PrimaryButtonStyle())

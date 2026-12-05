@@ -54,4 +54,18 @@ class NativeCrewCreateTest < ActionDispatch::IntegrationTest
     end
     assert_equal first, response.parsed_body["token"]
   end
+
+  test "crew settings answer the app in JSON" do
+    post "/crew", params: { name: "Dawn Patrol", member_name: "Justin", pass: "ikon" }, headers: APP
+    token = response.parsed_body["token"]
+    get response.parsed_body["claim_path"]
+    post "/crew/#{token}/rename", params: { name: "Kick it" }, headers: APP
+    assert_equal "Kick it", response.parsed_body["name"]
+    post "/crew/#{token}/home", params: { resort_slug: resorts(:vail).slug }, headers: APP
+    assert_equal resorts(:vail).name, response.parsed_body["home"]
+    post "/crew/#{token}/email", params: { email: "nope" }, headers: APP
+    assert_response :unprocessable_entity
+    post "/crew/#{token}/leave", headers: APP
+    assert response.parsed_body["ok"]
+  end
 end

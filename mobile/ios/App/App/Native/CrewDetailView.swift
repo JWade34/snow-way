@@ -2,7 +2,7 @@ import SwiftUI
 import WebKit
 
 // One crew, native: who's in, the crew's mountain this week, "Who's in?" (big until you answer, then one line),
-// sharing to the group chat, and where everyone can ski. Crew settings and trip emails stay on the web page.
+// sharing to the group chat, and where everyone can ski. Settings (name, home mountain, trip emails, leave) in a sheet.
 struct CrewPage: Codable {
     struct Member: Codable, Identifiable, Hashable { let id: Int; let name: String; let pass: String; let me: Bool }
     struct Resort: Codable, Identifiable, Hashable {
@@ -14,6 +14,14 @@ struct CrewPage: Codable {
         let next3DaysIn: Int
         var dailyIn: [Double]?
         enum CodingKeys: String, CodingKey { case id, slug, name, region; case next7DaysIn = "next_7_days_in"; case next3DaysIn = "next_3_days_in"; case dailyIn = "daily_in" }
+        init(from d: Decoder) throws { // a missing number is 0", not a blank crew page
+            let c = try d.container(keyedBy: CodingKeys.self)
+            id = try c.decode(Int.self, forKey: .id); slug = try c.decode(String.self, forKey: .slug); name = try c.decode(String.self, forKey: .name)
+            region = (try? c.decode(String.self, forKey: .region)) ?? ""
+            next7DaysIn = (try? c.decode(Int.self, forKey: .next7DaysIn)) ?? 0
+            next3DaysIn = (try? c.decode(Int.self, forKey: .next3DaysIn)) ?? 0
+            dailyIn = try? c.decode([Double].self, forKey: .dailyIn)
+        }
     }
     struct Option: Codable, Hashable { let key: String; let label: String }
 
@@ -22,6 +30,8 @@ struct CrewPage: Codable {
     let url: String
     let inviteText: String
     let home: Bool
+    var homeName: String?
+    var emailsOn: Bool?
     let meId: Int?
     let creator: Bool
     let members: [Member]
@@ -34,6 +44,7 @@ struct CrewPage: Codable {
 
     enum CodingKeys: String, CodingKey {
         case token, name, url, home, creator, members, lead, rsvps, ranking
+        case homeName = "home_name", emailsOn = "emails_on"
         case inviteText = "invite_text", meId = "me_id", rsvpOptions = "rsvp_options", myRsvp = "my_rsvp", rankingTitle = "ranking_title"
     }
 }
@@ -83,10 +94,43 @@ final class CrewPageStore {
         return true
     }
 
+    // A crew settings change: POST a form, true when the server took it (or its error message).
+    func change(_ action: String, _ fields: [String: String]) async -> (ok: Bool, error: String?) {
+        var parts = URLComponents(url: NativeAPI.base, resolvingAgainstBaseURL: false)!
+        parts.path = "/crew/\(token)/\(action)"
+        var form = URLComponents()
+        form.queryItems = fields.map { URLQueryItem(name: $0.key, value: $0.value) }
+        var request = URLRequest(url: parts.url!, timeoutInterval: 15)
+        request.httpMethod = "POST"
+        request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("1", forHTTPHeaderField: "X-SnowWay-Native")
+        request.httpBody = (form.percentEncodedQuery ?? "").replacingOccurrences(of: "+", with: "%2B").data(using: .utf8)
+        await Self.addCrewCookies(to: &request)
+        guard let (data, response) = try? await URLSession.shared.data(for: request) else { return (false, "That didn't go through. Check your connection.") }
+        let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { return (false, json?["error"] as? String ?? "That didn't work. Try again.") }
+        Analytics.capture("crew_settings", ["change": action, "from": "native"])
+        if action == "leave" { // this phone forgets the crew (the web view holds the crew cookie)
+            let store = WKWebsiteDataStore.default().httpCookieStore
+            for c in await store.allCookies() where c.name == "crew_\(token)" { await store.deleteCookie(c) }
+            SavedCopy.remove("crew-\(token)")
+            NotificationCenter.default.post(name: .snowWayReconnect, object: nil) // the Crew tab reloads its list
+        } else {
+            await load()
+        }
+        return (true, nil)
+    }
+
+    // A cookie for this host or a parent domain of it, not just any domain that happens to end the host's name.
+    nonisolated static func belongs(_ c: HTTPCookie, to host: String) -> Bool {
+        let d = c.domain.hasPrefix(".") ? String(c.domain.dropFirst()) : c.domain
+        return (host == d || host.hasSuffix("." + d)) && (c.expiresDate.map { $0 > .now } ?? true)
+    }
+
     static func addCrewCookies(to request: inout URLRequest) async {
         let host = NativeAPI.base.host ?? "snowway.app"
-        let cookies = await WKWebsiteDataStore.default().httpCookieStore.allCookies()
-            .filter { host.hasSuffix($0.domain.trimmingCharacters(in: CharacterSet(charactersIn: "."))) }
+        let cookies = await WKWebsiteDataStore.default().httpCookieStore.allCookies().filter { belongs($0, to: host) }
         let header = HTTPCookie.requestHeaderFields(with: cookies)
         for (k, v) in header { request.setValue(v, forHTTPHeaderField: k) }
     }
@@ -97,6 +141,7 @@ struct CrewDetailView: View {
     @State private var copied = false
     @State private var changing = false
     @State private var answering: String?
+    @State private var settingsOpen = false
     @AppStorage("snowway.emailSaved") private var emailSaved = false
 
     init(token: String) { _store = State(initialValue: CrewPageStore(token: token)) }
@@ -132,6 +177,9 @@ struct CrewDetailView: View {
         .toolbarBackground(.hidden, for: .navigationBar)
         .refreshable { await store.load() }
         .task { await store.load() }
+        .sheet(isPresented: $settingsOpen) {
+            if let p = store.page { CrewSettingsSheet(store: store, page: p) }
+        }
         .onAppear { Analytics.screen("crew_page") }
         .sensoryFeedback(.success, trigger: copied) { _, now in now }
         .animation(.snappy, value: store.page?.myRsvp)
@@ -296,7 +344,7 @@ struct CrewDetailView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text(p.members.count < 2 ? "Get your crew in" : "Invite more friends").font(.title3.weight(.bold))
             Text("Anyone with the link can join. No app or account needed; each friend adds their pass.").font(.subheadline).foregroundStyle(Brand.label)
-            ShareLink(item: URL(string: p.url)!, message: Text(p.inviteText.replacingOccurrences(of: p.url, with: "").trimmingCharacters(in: .whitespaces))) {
+            ShareLink(item: URL(string: p.url) ?? URL(string: "https://snowway.app/crew/\(p.token)")!, message: Text(p.inviteText.replacingOccurrences(of: p.url, with: "").trimmingCharacters(in: .whitespaces))) {
                 Label("Share to group chat", systemImage: "message.fill")
             }
             .buttonStyle(PrimaryButtonStyle())
@@ -347,11 +395,8 @@ struct CrewDetailView: View {
 
     private func footer(_ p: CrewPage) -> some View {
         VStack(spacing: 12) {
-            Button { AppShell.openWeb("/crew/\(p.token)?settings=1") } label: {
-                Label(p.creator ? "Crew settings: name, home mountain, leave" : "Crew settings", systemImage: "gearshape")
-            }
-            Button { AppShell.openWeb("/crew/\(p.token)#crew-email") } label: {
-                Label("Trip updates by email", systemImage: "envelope")
+            Button { settingsOpen = true } label: {
+                Label(p.creator ? "Crew settings: name, home mountain, emails" : "Crew settings: emails, leave", systemImage: "gearshape")
             }
         }
         .font(.subheadline.weight(.semibold))
@@ -362,5 +407,111 @@ struct CrewDetailView: View {
 
     private func open(_ slug: String) {
         AppShell.push(ResortDetailView(slug: slug))
+    }
+}
+
+// Crew settings, native. The crew's maker can rename it and set its home mountain; anyone can get trip updates by
+// email or leave.
+struct CrewSettingsSheet: View {
+    let store: CrewPageStore
+    let page: CrewPage
+    @Environment(\.dismiss) private var dismiss
+    @State private var name = ""
+    @State private var email = ""
+    @State private var homeQuery = ""
+    @State private var homeResults: [PowderRow] = []
+    @State private var busy: String?
+    @State private var note: String?
+    @State private var problem: String?
+    @State private var confirmLeave = false
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                if page.creator {
+                    Section("Crew name") {
+                        TextField("Crew name", text: $name).submitLabel(.done).onSubmit { save("rename", ["name": name]) }
+                        Button("Save name") { save("rename", ["name": name]) }
+                            .disabled(busy != nil || name.trimmingCharacters(in: .whitespaces).isEmpty || name == page.name)
+                    }
+                    Section {
+                        if let home = page.homeName {
+                            LabeledContent("Now", value: home)
+                            Button("No home mountain, follow the snow", role: .destructive) { save("home", ["remove": "1"]) }.disabled(busy != nil)
+                        }
+                        TextField("Search resorts", text: $homeQuery).autocorrectionDisabled()
+                        ForEach(homeResults.prefix(5)) { r in
+                            Button { homeQuery = ""; save("home", ["resort_slug": r.slug]) } label: {
+                                LabeledContent(r.name, value: r.region)
+                            }
+                            .disabled(busy != nil)
+                        }
+                    } header: { Text("Home mountain") } footer: {
+                        Text("With a home mountain, the crew page leads with it. Without one, it leads with the best snow you can all ski.")
+                    }
+                }
+                Section {
+                    if page.emailsOn == true {
+                        Label("You get this crew's trip updates by email.", systemImage: "checkmark.circle.fill")
+                    } else {
+                        TextField("you@email.com", text: $email)
+                            .keyboardType(.emailAddress).textContentType(.emailAddress).textInputAutocapitalization(.never).autocorrectionDisabled()
+                        Button("Email me trip updates") { save("email", ["email": email]) }
+                            .disabled(busy != nil || !email.contains("@"))
+                    }
+                } header: { Text("Trip updates by email") } footer: {
+                    Text("When someone plans a trip or says they're in. Unsubscribe from any email.")
+                }
+                if page.meId != nil {
+                    Section {
+                        Button("Leave this crew", role: .destructive) { confirmLeave = true }.disabled(busy != nil)
+                    }
+                }
+                if let note { Section { Label(note, systemImage: "checkmark.circle.fill").foregroundStyle(Brand.snow) } }
+                if let problem { Section { Text(problem).foregroundStyle(Brand.amber) } }
+            }
+            .scrollContentBackground(.hidden)
+            .background(Brand.ink.ignoresSafeArea())
+            .navigationTitle("Crew settings")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    if busy != nil { ProgressView() } else { Button("Done") { dismiss() } }
+                }
+            }
+            .task(id: homeQuery) {
+                let q = homeQuery.trimmingCharacters(in: .whitespaces)
+                guard q.count >= 2 else { homeResults = []; return }
+                try? await Task.sleep(for: .milliseconds(250))
+                guard !Task.isCancelled else { return }
+                homeResults = (try? await NativeAPI.search(q)) ?? []
+            }
+            .confirmationDialog("Leave \(page.name)?", isPresented: $confirmLeave, titleVisibility: .visible) {
+                Button("Leave crew", role: .destructive) { save("leave", [:]) }
+            } message: { Text("You can join again from the crew's link.") }
+        }
+        .onAppear { name = page.name; Analytics.screen("crew_settings") }
+        .sensoryFeedback(.success, trigger: note) { _, now in now != nil }
+        .tint(.white)
+        .preferredColorScheme(.dark)
+        .presentationDetents([.large])
+    }
+
+    private func save(_ action: String, _ fields: [String: String]) {
+        guard busy == nil else { return }
+        busy = action
+        problem = nil
+        note = nil
+        Task {
+            let result = await store.change(action, fields)
+            busy = nil
+            guard result.ok else { problem = result.error; return }
+            switch action {
+            case "leave": dismiss(); AppShell.pop()
+            case "email": note = "Done. Trip updates for this crew will come by email."; email = ""
+            case "rename": note = "Saved."
+            default: note = "Saved."
+            }
+        }
     }
 }

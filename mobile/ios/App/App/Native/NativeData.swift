@@ -248,6 +248,11 @@ enum SavedCopy {
         if let data = try? JSONEncoder().encode(m) { try? data.write(to: metaFile(name), options: .atomic) }
     }
 
+    static func remove(_ name: String) {
+        try? FileManager.default.removeItem(at: file(name))
+        try? FileManager.default.removeItem(at: metaFile(name))
+    }
+
     static func exists(_ name: String) -> Bool { FileManager.default.fileExists(atPath: file(name).path) }
 
     static func meta(_ name: String) -> Meta? {
@@ -273,6 +278,10 @@ extension Notification.Name {
     static let snowWayReconnect = Notification.Name("snowWayReconnect")
     // Opens the native "Start a crew" (a /crew/new link from a page, Siri or a notification).
     static let snowWayNewCrew = Notification.Name("snowWayNewCrew")
+    // A trip was cancelled: Plan forgets it ("Open the trip" goes back to "Send to the crew") and reloads Your trips.
+    static let snowWayTripsChanged = Notification.Name("snowWayTripsChanged")
+    // The pass changed on one screen (or on the website): every screen ranks for the new one.
+    static let snowWayPassChanged = Notification.Name("snowWayPassChanged")
     // The tab you're already on was tapped (object: its index): go back to its main screen, then scroll to the top.
     static let snowWayTabReselected = Notification.Name("snowWayTabReselected")
     // Plan for one crew (object: its token), from the crew screen.
@@ -325,6 +334,7 @@ enum PassChoice: String, CaseIterable, Identifiable {
         UserDefaults.standard.set(value, forKey: SnowWayAPI.passKey)
         UserDefaults(suiteName: SnowWayAPI.phoneGroup)?.set(value, forKey: SnowWayAPI.passKey)
         WidgetCenter.shared.reloadAllTimelines()
+        NotificationCenter.default.post(name: .snowWayPassChanged, object: rawValue) // every tab follows
     }
 }
 
@@ -355,8 +365,11 @@ final class PowderStore {
     func load(force: Bool = false) async {
         if rows.isEmpty, let saved = SavedCopy.read(PowderFeed.self, saveName) { show(saved) }
         if rows.isEmpty { phase = .loading }
+        let asked = pass
         do {
-            show(try await NativeAPI.powder(pass: pass.apiValue, saveAs: saveName, force: force))
+            let feed = try await NativeAPI.powder(pass: asked.apiValue, saveAs: "powder-\(asked.rawValue)", force: force)
+            guard asked == pass else { return } // tapped another pass while this one loaded
+            show(feed)
             offline = false
         } catch is CancellationError {
         } catch {
@@ -369,6 +382,14 @@ final class PowderStore {
         SeenRows.remember(rows)
         updatedAt = NativeAPI.parseStamp(feed.updatedAt)
         phase = .loaded
+    }
+
+    // The pass changed somewhere else (Alerts, Welcome, the website).
+    func follow() async {
+        guard PassChoice.saved != pass else { return }
+        pass = .saved
+        rows = SavedCopy.read(PowderFeed.self, saveName)?.resorts ?? []
+        await load()
     }
 
     func choose(_ choice: PassChoice) async {

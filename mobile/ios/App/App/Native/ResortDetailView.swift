@@ -190,7 +190,7 @@ struct ResortDetailView: View {
         alertBusy = true
         Task {
             if alertOn {
-                if await NativeAlerts.disable(resortId: id) { alertOn = false }
+                if await NativeAlerts.turnOff(.init(resortId: id, crewToken: nil, thresholdInches: nil, label: "")) { alertOn = false } // the website's switch follows
             } else if await NativeAlerts.enable(resortId: id) {
                 alertOn = true
                 Analytics.capture("alert_turned_on", ["resort": f.slug, "from": "resort"])

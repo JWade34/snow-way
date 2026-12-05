@@ -106,6 +106,9 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
 
     private var selectedNav: UINavigationController? { selectedViewController as? UINavigationController }
 
+    // Back one screen on the current tab (SwiftUI's dismiss doesn't pop a screen UIKit pushed).
+    static func pop() { current?.selectedNav?.popViewController(animated: true) }
+
     // MARK: Routing (Siri, widgets, Spotlight, quick actions, universal links, notifications, web links)
 
     static func route(_ path: String) {
@@ -146,10 +149,11 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         return true
     }
 
-    // Remembers a crew on this phone: opens its one-time claim link in the hidden web view, quietly (no page shows).
+    // Remembers a crew on this phone: asks for its one-time claim link directly and hands the crew cookies it sets to
+    // the web view's cookie store (where every crew screen reads them). The web view never moves, so whatever page
+    // is on screen stays put.
     static func rememberCrew(claimPath: String) {
-        guard let shell = current else { return }
-        shell.load { shell.web.load(path: claimPath) }
+        Task { await ClaimFetcher.claim(claimPath) }
     }
 
     // A native screen pushed in the current tab (a resort from a crew page, say).
@@ -239,7 +243,7 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
     // The red dot on Alerts: how many notifications this phone got that it hasn't seen yet.
     func refreshAlertsBadge() {
         Task { @MainActor in
-            let unseen = await NativeAlerts.inbox().filter { !$0.seen }.count
+            let unseen = (await NativeAlerts.inbox() ?? []).filter { !$0.seen }.count
             setAlertsBadge(unseen)
         }
     }
@@ -374,5 +378,31 @@ final class BarHost<Content: View>: UIHostingController<Content> {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         navigationController?.setNavigationBarHidden(hidesBar, animated: animated)
+    }
+}
+
+// Fetches a crew claim link without following its redirect and copies the cookies it sets into the web view's store.
+private final class ClaimFetcher: NSObject, URLSessionTaskDelegate {
+    func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
+                    newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
+        completionHandler(nil) // the cookies are on the redirect itself
+    }
+
+    @MainActor static func claim(_ path: String) async {
+        var parts = URLComponents(url: NativeAPI.base, resolvingAgainstBaseURL: false)!
+        let pieces = path.split(separator: "?", maxSplits: 1).map(String.init)
+        parts.path = pieces[0]
+        parts.percentEncodedQuery = pieces.count > 1 ? pieces[1] : nil
+        guard let url = parts.url else { return }
+        var request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+        request.httpShouldHandleCookies = false
+        request.setValue("SnowWay/2 (iPhone) SnowWayApp/1.0 (iOS) SnowWayTabs/1", forHTTPHeaderField: "User-Agent")
+        await CrewPageStore.addCrewCookies(to: &request) // the crews this phone already has, so the list grows
+        let session = URLSession(configuration: .ephemeral, delegate: ClaimFetcher(), delegateQueue: nil)
+        defer { session.finishTasksAndInvalidate() }
+        guard let (_, response) = try? await session.data(for: request), let http = response as? HTTPURLResponse else { return }
+        let fields = http.allHeaderFields.reduce(into: [String: String]()) { $0["\($1.key)"] = "\($1.value)" }
+        let store = WKWebsiteDataStore.default().httpCookieStore
+        for cookie in HTTPCookie.cookies(withResponseHeaderFields: fields, for: url) { await store.setCookie(cookie) }
     }
 }

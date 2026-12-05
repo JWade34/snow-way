@@ -5,7 +5,7 @@ class CrewsController < ApplicationController
   skip_forgery_protection only: :unsubscribe # one-click unsubscribe POSTs from mail clients
   # The iPhone app's native "Start a crew" (no page or cookie to carry a form token). It gets back a one-time claim
   # link that its web view opens, so the crew is remembered on the phone exactly like a crew made on the website.
-  skip_forgery_protection only: [ :create, :rsvp ], if: -> { request.headers["X-SnowWay-Native"] == "1" }
+  skip_forgery_protection only: [ :create, :rsvp, :leave, :rename, :email, :home ], if: -> { request.headers["X-SnowWay-Native"] == "1" }
   before_action :find_crew, only: [ :show, :join, :leave, :rename, :rsvp, :home, :claim, :email, :get_app ]
   before_action :resort_names, only: [ :new, :show ]
 
@@ -109,6 +109,7 @@ class CrewsController < ApplicationController
   def leave
     @crew.members.find_by(member_token: cookies.signed[cookie_key])&.destroy
     cookies.delete(cookie_key)
+    return render(json: { ok: true }) if request.format.json?
     redirect_to crew_page_path(@crew.token)
   end
 
@@ -116,14 +117,16 @@ class CrewsController < ApplicationController
   def email
     me = @crew.members.find_by(member_token: cookies.signed[cookie_key])
     address = params[:email].to_s.strip.downcase
-    return redirect_to(crew_page_path(@crew.token, anchor: "crew-email")) unless me
+    return(request.format.json? ? head(:forbidden) : redirect_to(crew_page_path(@crew.token, anchor: "crew-email"))) unless me
     if address.match?(URI::MailTo::EMAIL_REGEXP) && EmailPolicy.acceptable?(address) &&
        me.update(email: address, email_token: me.email_token || SecureRandom.alphanumeric(24), email_opted_at: Time.current, email_unsubscribed_at: nil)
       flash[:crew_email] = AnalyticsId.for(address) # the crew page identifies this browser with it (no address in PostHog)
       PosthogCaptureJob.identify(AnalyticsId.for(address), PosthogCaptureJob.distinct_id_from(cookies))
       track_crew("crew_email_added", @crew, me)
+      return render(json: { ok: true }) if request.format.json?
       redirect_to crew_page_path(@crew.token, anchor: "crew-email"), notice: "Got it. We'll email you trip updates for this crew."
     else
+      return render(json: { ok: false, error: "That email didn't work. Check it and try again." }, status: :unprocessable_entity) if request.format.json?
       redirect_to crew_page_path(@crew.token, anchor: "crew-email"), alert: "That email didn't work. Check it and try again."
     end
   end
@@ -148,7 +151,8 @@ class CrewsController < ApplicationController
   def rename
     me = @crew.members.find_by(member_token: cookies.signed[cookie_key])
     name = params[:name].to_s.strip.gsub(/[<>]/, "").truncate(40, omission: "")
-    @crew.update(name: name) if me && me == @crew.creator && name.present?
+    ok = me && me == @crew.creator && name.present? && @crew.update(name: name)
+    return render(json: { ok: !!ok, name: @crew.name }, status: ok ? :ok : :unprocessable_entity) if request.format.json?
     redirect_to crew_page_path(@crew.token)
   end
 
@@ -159,11 +163,14 @@ class CrewsController < ApplicationController
       typed = params[:resort_name].to_s.strip
       resort = chosen_resort
       if params[:remove].blank? && resort.nil? && typed.present?
+        return render(json: { ok: false, error: "Pick a resort from the list." }, status: :unprocessable_entity) if request.format.json?
         return redirect_to crew_page_path(@crew.token, settings: 1), alert: "We couldn't find \"#{typed.truncate(40)}\". Pick a resort from the list as you type."
       end
       @crew.update(home_resort: params[:remove].present? ? nil : resort || @crew.home_resort)
+      return render(json: { ok: true, home: @crew.home_resort&.name }) if request.format.json?
       return redirect_to crew_page_path(@crew.token), notice: @crew.home_resort ? "#{@crew.home_resort.name} is your crew's mountain." : "No home mountain. Your crew follows the best snow."
     end
+    return head(:forbidden) if request.format.json?
     redirect_to crew_page_path(@crew.token)
   end
 
@@ -180,6 +187,7 @@ class CrewsController < ApplicationController
     {
       token: @crew.token, name: @crew.name, url: url, invite_text: @crew.invite_text(url, @lead, from: @me),
       home: @crew.home_resort.present?, me_id: @me&.id, creator: @me.present? && @me == @crew.creator,
+      home_name: @crew.home_resort&.name, emails_on: @me&.email.present? && @me.email_unsubscribed_at.nil?,
       members: @crew.members.sort_by(&:created_at).map { |m| { id: m.id, name: m.display_name, pass: m.pass_label, me: m == @me } },
       lead: lead && card.(lead[0], lead[1], lead[2]).merge(daily_in: days.(lead[0])),
       rsvp_options: CrewMember::RSVPS.map { |k, v| { key: k, label: v } },

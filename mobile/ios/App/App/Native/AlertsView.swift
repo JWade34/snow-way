@@ -13,6 +13,7 @@ final class AlertsStore {
     var inbox: [NativeAlerts.InboxItem] = []
     var fresh: Set<Int> = [] // unseen when you opened the tab: they keep their dot for this visit
     var busy: Set<String> = []
+    private var writes = 0 // a load that started before the last change doesn't flip a switch back
     var failedAction = false
 
     var anywhere: NativeAlerts.Followed? { settings.alerts.first { $0.isAnywhere } }
@@ -35,21 +36,26 @@ final class AlertsStore {
         #if DEBUG
         if let demo = ProcessInfo.processInfo.environment["SNOWWAY_DEMO_ALERTS"] { self.demo(demo); return } // screenshots
         #endif
+        let started = writes
         guard let s = await NativeAlerts.settings() else {
             if settings.alerts.isEmpty { phase = .failed }
             return
         }
-        settings = s
-        inbox = await NativeAlerts.inbox()
+        if started == writes { settings = s }
+        if let items = await NativeAlerts.inbox() { inbox = items } // a failed ask keeps the list
         fresh.formUnion(inbox.filter { !$0.seen }.map(\.id))
         phase = .loaded
-        if let data = try? JSONEncoder().encode(Snapshot(settings: s, inbox: inbox)) { SavedCopy.write(data, as: "alerts") }
+        if let data = try? JSONEncoder().encode(Snapshot(settings: settings, inbox: inbox)) { SavedCopy.write(data, as: "alerts") }
+        // Seen only when someone is actually looking at the Alerts tab (it reloads in the background too).
+        guard AppShell.current?.selectedIndex == 4 else { return }
         if !fresh.isEmpty { await NativeAlerts.markSeen() }
         AppShell.current?.setAlertsBadge(0)
     }
 
     // Turns an alert on or off, then reloads what the server says.
     func toggle(id: String, on: Bool, resortId: Int? = nil, crewToken: String? = nil) async {
+        guard !busy.contains(id) else { return }
+        writes += 1
         busy.insert(id)
         defer { busy.remove(id) }
         let ok: Bool
@@ -64,6 +70,8 @@ final class AlertsStore {
     }
 
     func set(_ setting: String, on: Bool) async {
+        guard !busy.contains(setting) else { return }
+        writes += 1
         busy.insert(setting)
         defer { busy.remove(setting) }
         failedAction = !(await NativeAlerts.set(setting, on: on))
@@ -137,6 +145,7 @@ struct AlertsView: View {
             .onChange(of: scenePhase) { _, phase in if phase == .active { Task { await store.load() } } }
             .sheet(isPresented: $adding) { AddResortAlert(store: store) }
             .sensoryFeedback(.selection, trigger: pass)
+            .onReceive(NotificationCenter.default.publisher(for: .snowWayPassChanged)) { _ in pass = .saved }
         }
         .tint(.white)
     }
@@ -281,6 +290,7 @@ struct AlertsView: View {
                         if store.busy.contains(alert.id) { ProgressView() } else { Text("Turn off").font(.subheadline.weight(.semibold)) }
                     }
                     .glassButton()
+                    .disabled(store.busy.contains(alert.id))
                     .accessibilityLabel("Turn off \(alert.label) alerts")
                 }
                 .padding(.vertical, 12)

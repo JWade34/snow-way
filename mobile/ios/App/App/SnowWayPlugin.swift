@@ -57,6 +57,7 @@ public class SnowWayPlugin: CAPPlugin, CAPBridgedPlugin {
         UserDefaults.standard.set(pass, forKey: SnowWayAPI.passKey)
         UserDefaults(suiteName: SnowWayAPI.phoneGroup)?.set(pass, forKey: SnowWayAPI.passKey)
         WidgetCenter.shared.reloadAllTimelines() // widgets switch to the new pass right away
+        DispatchQueue.main.async { NotificationCenter.default.post(name: .snowWayPassChanged, object: pass) }
         call.resolve()
     }
 
