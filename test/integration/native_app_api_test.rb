@@ -118,7 +118,7 @@ class NativeAppApiTest < ActionDispatch::IntegrationTest
     get "/api/app/powder", params: { limit: 6 }, headers: { "If-None-Match" => etag }
     assert_response :success, "a different question gets a full answer"
 
-    SnowForecast.first.touch
+    SnowForecast.first.update_column(:updated_at, SnowForecast.maximum(:updated_at) + 1.minute) # a forecast refresh
     get "/api/app/powder", params: { limit: 5 }, headers: { "If-None-Match" => etag }
     assert_response :success, "new forecasts, new answer"
   end
