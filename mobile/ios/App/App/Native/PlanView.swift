@@ -213,11 +213,17 @@ struct PlanView: View {
                 store.place = picked
                 change()
             } }
-            .sheet(isPresented: $choosingDates) { DatesPicker(maxDays: store.feed?.maxDays ?? 14, current: store.feed?.when) { from, to in
-                store.custom = (from, to)
-                store.whenKey = nil
-                change()
-            } }
+            .sheet(isPresented: $choosingDates) {
+                DatesPicker(maxDays: store.feed?.maxDays ?? 14, current: store.feed?.when, options: store.feed?.dateOptions ?? []) { option in
+                    store.custom = nil
+                    store.whenKey = option.key
+                    change()
+                } pick: { from, to in
+                    store.custom = (from, to)
+                    store.whenKey = nil
+                    change()
+                }
+            }
             .sheet(item: $stayURL) { url in SafariSheet(url: url).ignoresSafeArea() }
             .sensoryFeedback(.selection, trigger: tick)
         }
@@ -299,23 +305,10 @@ struct PlanView: View {
     }
 
     private var whenToken: some View {
-        Menu {
-            ForEach(store.feed?.dateOptions ?? []) { o in
-                Button {
-                    store.custom = nil
-                    store.whenKey = o.key
-                    change()
-                } label: {
-                    Label("\(o.label), \(dateRange(o))", systemImage: store.custom == nil && store.feed?.when.key == o.key ? "checkmark" : "")
-                }
-            }
-            Divider()
-            Button { choosingDates = true } label: { Label("Pick dates", systemImage: "calendar") }
-        } label: {
-            SentenceToken(text: whenText)
-        }
-        .accessibilityLabel("When: \(whenText)")
-        .accessibilityHint("Pick the dates")
+        Button { choosingDates = true } label: { SentenceToken(text: whenText) }
+            .buttonStyle(.plain)
+            .accessibilityLabel("When: \(whenText)")
+            .accessibilityHint("Pick a weekend or your own dates")
     }
 
     private var whereToken: some View {
@@ -329,19 +322,19 @@ struct PlanView: View {
 
     private var whoText: String {
         if let t = store.crewToken, let crew = crews.crews.first(where: { $0.token == t }) { return crew.name }
-        return store.pass == .all ? "me, any pass" : "me on \(store.pass.label)"
+        return store.pass == .all ? "me" : "me on \(store.pass.label)"
     }
 
     private var whoToken: some View {
         Menu {
-            Section("Just me") {
+            Section("Just me, on my pass") {
                 ForEach(PassChoice.allCases) { choice in
                     Button {
                         store.crewToken = nil
                         store.pass = choice
                         change()
                     } label: {
-                        Label(choice == .all ? "Any pass" : choice.label,
+                        Label(choice == .all ? "Every mountain (no pass)" : choice.label,
                               systemImage: store.crewToken == nil && store.pass == choice ? "checkmark" : "")
                     }
                 }
@@ -653,9 +646,12 @@ private struct PlacePicker: View {
 }
 
 // Your own dates: from today, up to 14 days long.
+// "When": one sheet with the quick picks on top (one tap and done) and your own dates below.
 private struct DatesPicker: View {
     let maxDays: Int
     let current: PlanFeed.DateOption?
+    let options: [PlanFeed.DateOption]
+    let quick: (PlanFeed.DateOption) -> Void
     let pick: (Date, Date) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var from = Calendar.current.startOfDay(for: .now)
@@ -666,22 +662,42 @@ private struct DatesPicker: View {
     var body: some View {
         NavigationStack {
             Form {
-                DatePicker("First day", selection: $from, in: Calendar.current.startOfDay(for: .now)..., displayedComponents: .date)
-                DatePicker("Last day", selection: $to, in: from...latestEnd, displayedComponents: .date)
+                if !options.isEmpty {
+                    Section {
+                        ForEach(options) { o in
+                            Button {
+                                quick(o)
+                                dismiss()
+                            } label: {
+                                HStack {
+                                    Text(o.label).font(.body.weight(.semibold)).foregroundStyle(.white)
+                                    Spacer()
+                                    Text(range(o)).foregroundStyle(Brand.label)
+                                    if current?.key == o.key { Image(systemName: "checkmark").foregroundStyle(.white).fontWeight(.bold) }
+                                }
+                                .contentShape(Rectangle())
+                            }
+                            .accessibilityAddTraits(current?.key == o.key ? .isSelected : [])
+                        }
+                    }
+                }
                 Section {
+                    DatePicker("First day", selection: $from, in: Calendar.current.startOfDay(for: .now)..., displayedComponents: .date)
+                    DatePicker("Last day", selection: $to, in: from...latestEnd, displayedComponents: .date)
+                    Button("Use these dates") { pick(from, to); dismiss() }
+                        .font(.body.weight(.semibold)).foregroundStyle(.white)
+                } header: {
+                    Text("Your own dates")
+                } footer: {
                     Text("Trips can be up to \(maxDays) days. Inside the next 14 days we rank by the forecast; further out, by how often it snows.")
-                        .font(.footnote).foregroundStyle(Brand.muted)
                 }
             }
             .scrollContentBackground(.hidden)
             .background(Brand.ink)
-            .navigationTitle("Your dates")
+            .navigationTitle("When are you going?")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Done") { pick(from, to); dismiss() }.fontWeight(.semibold)
-                }
             }
             .onChange(of: from) { _, f in
                 if to < f { to = f }
@@ -694,6 +710,11 @@ private struct DatesPicker: View {
         .tint(.white)
         .preferredColorScheme(.dark)
         .presentationDetents([.medium, .large])
+    }
+
+    private func range(_ o: PlanFeed.DateOption) -> String {
+        let a = o.start.formatted(.dateTime.month(.abbreviated).day())
+        return Calendar.current.isDate(o.start, inSameDayAs: o.end) ? a : "\(a) to \(o.end.formatted(.dateTime.day()))"
     }
 }
 
