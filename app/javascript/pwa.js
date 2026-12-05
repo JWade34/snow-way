@@ -185,3 +185,17 @@ if (standalone()) {
     capture("app_open")
   }
 }
+
+// Native tab bar builds (2.0): resort forecast links open the native resort screen instead of the web page.
+// Plain /resorts/<slug> only; sub-pages (where to stay, weather, lift tickets) and #sections stay on the web.
+document.addEventListener("click", (event) => {
+  if (!document.documentElement.classList.contains("native-tabs")) return
+  const link = event.target.closest && event.target.closest("a[href]")
+  if (!link || link.target === "_blank" || event.metaKey || event.ctrlKey) return
+  let url
+  try { url = new URL(link.href, window.location.href) } catch (e) { return }
+  if (url.origin !== window.location.origin || url.hash || !/^\/resorts\/[a-z0-9-]+\/?$/.test(url.pathname)) return
+  event.preventDefault()
+  window.snowwayApp?.haptic?.("light")
+  window.snowwayApp?.native?.("openNative", { path: url.pathname.replace(/\/$/, "") })
+}, true)

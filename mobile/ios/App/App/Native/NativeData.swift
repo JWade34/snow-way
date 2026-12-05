@@ -56,6 +56,7 @@ struct ResortForecast: Codable, Hashable {
         }
     }
 
+    let id: Int?
     let slug: String
     let name: String
     let region: String
@@ -74,7 +75,7 @@ struct ResortForecast: Codable, Hashable {
     let days: [Day]
 
     enum CodingKeys: String, CodingKey {
-        case slug, name, region, passes, status, airport, days
+        case id, slug, name, region, passes, status, airport, days
         case next3DaysIn = "next_3_days_in"
         case next7DaysIn = "next_7_days_in"
         case next14DaysIn = "next_14_days_in"

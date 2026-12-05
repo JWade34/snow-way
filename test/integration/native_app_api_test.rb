@@ -1,4 +1,5 @@
 require "test_helper"
+require "minitest/mock"
 
 # The feed behind the native iPhone screens (Powder list and resort forecast).
 class NativeAppApiTest < ActionDispatch::IntegrationTest
@@ -26,5 +27,27 @@ class NativeAppApiTest < ActionDispatch::IntegrationTest
     assert_select "html.native-tabs"
     get "/crew/new", headers: { "User-Agent" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS)" }
     assert_select "nav.app-tabs"
+  end
+
+  test "crews feed lists the crews whose tokens the app sends, with the pick and invite text" do
+    crew = Crew.create!(name: "Native Test", members_attributes: [ { member_token: SecureRandom.hex(16), name: "Sam", pass: "ikon" } ]) rescue nil
+    crew ||= Crew.new(name: "Native Test").tap { |c| c.members.build(member_token: SecureRandom.hex(16), name: "Sam", pass: "ikon"); c.save! }
+    get "/api/app/crews", params: { tokens: "#{crew.token},bad!,zzzzzzzz" }
+    list = response.parsed_body["crews"]
+    assert_equal [ "Native Test" ], list.map { |c| c["name"] }
+    assert_equal [ { "name" => "Sam", "pass" => "Ikon" } ], list.first["members"]
+    assert_match "snowway.app/crew/#{crew.token}", list.first["invite_text"]
+  end
+
+  test "native screens can turn alerts on and off with the native header" do
+    token = "ab" * 32
+    PushSubscription.stub(:platform_enabled?, true) do
+      post "/push_subscriptions", params: { platform: "ios", resort_id: resorts(:vail).id, subscription: { endpoint: token } }, as: :json, headers: { "X-SnowWay-Native" => "1" }
+      assert_response :created
+      assert PushSubscription.exists?(endpoint: token, resort_id: resorts(:vail).id)
+      delete "/push_subscriptions", params: { endpoint: token, resort_id: resorts(:vail).id }, as: :json, headers: { "X-SnowWay-Native" => "1" }
+      assert_response :success
+      refute PushSubscription.exists?(endpoint: token)
+    end
   end
 end

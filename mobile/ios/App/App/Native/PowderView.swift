@@ -67,7 +67,7 @@ struct PowderView: View {
         let snowing = store.rows.filter { $0.week > 0 }
         if let top = store.rows.first, top.week > 0 {
             NavigationLink(value: top.slug) { HeroCard(row: top, pass: store.pass) }
-                .buttonStyle(.plain)
+                .buttonStyle(PressStyle())
                 .padding(.horizontal)
             let rest = Array(store.rows.dropFirst())
             let maxDay = store.rows.compactMap { $0.dailyIn?.max() }.max() ?? 1
@@ -107,6 +107,7 @@ struct PowderView: View {
 struct HeroCard: View {
     let row: PowderRow
     let pass: PassChoice
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -151,6 +152,12 @@ struct HeroCard: View {
         .background {
             RoundedRectangle(cornerRadius: 24, style: .continuous)
                 .fill(LinearGradient(colors: [Brand.snow.opacity(0.22), Brand.card], startPoint: .topLeading, endPoint: .bottomTrailing))
+        }
+        .overlay {
+            // A big week gets falling snow.
+            if row.week >= 12 && !reduceMotion {
+                Snowfall(density: 22).clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous)).opacity(0.45)
+            }
         }
         .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Brand.snow.opacity(0.35)))
         .accessibilityElement(children: .ignore)

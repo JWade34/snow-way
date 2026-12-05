@@ -9,6 +9,11 @@ struct ResortDetailView: View {
     @State private var failed = false
     @State private var summit = false
     @State private var stayURL: URL?
+    @State private var alertOn = false
+    @State private var alertBusy = false
+    @State private var alertDenied = false
+    @State private var shown = 0 // the big number counts up from 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ScrollView {
@@ -54,16 +59,47 @@ struct ResortDetailView: View {
         }
         .refreshable { await load() }
         .task { await load() }
+        .task { await loadAlert() }
+        .sensoryFeedback(.success, trigger: alertOn) { _, on in on }
         .sheet(item: $stayURL) { url in SafariSheet(url: url).ignoresSafeArea() }
         .sensoryFeedback(.selection, trigger: summit)
     }
 
     private func load() async {
         do {
-            forecast = try await NativeAPI.forecast(slug)
+            let f = try await NativeAPI.forecast(slug)
+            forecast = f
             failed = false
+            let target = f.next7DaysIn ?? 0
+            if reduceMotion || shown == target { shown = target } else {
+                shown = 0
+                withAnimation(.snappy(duration: 0.9)) { shown = target }
+            }
         } catch {
             if forecast == nil { failed = true }
+        }
+    }
+
+    private func loadAlert() async {
+        guard NativeAlerts.token != nil else { return }
+        let alerts = await NativeAlerts.current()
+        var id = forecast?.id
+        if id == nil { id = (try? await NativeAPI.forecast(slug))?.id }
+        if let id { alertOn = alerts.contains { $0.resortId == id } }
+    }
+
+    private func toggleAlert(_ f: ResortForecast) {
+        guard let id = f.id else { return }
+        alertBusy = true
+        Task {
+            if alertOn {
+                if await NativeAlerts.disable(resortId: id) { alertOn = false }
+            } else if await NativeAlerts.enable(resortId: id) {
+                alertOn = true
+            } else {
+                alertDenied = await NativeAlerts.permission() == .denied
+            }
+            alertBusy = false
         }
     }
 
@@ -91,9 +127,10 @@ struct ResortDetailView: View {
         let week = f.next7DaysIn ?? 0
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text(week.inches)
+                Text(shown.inches)
                     .font(.snowNumber(80))
                     .foregroundStyle(LinearGradient(colors: [Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                    .contentTransition(.numericText(value: Double(shown)))
                 VStack(alignment: .leading, spacing: 2) {
                     Text("next 7 days").font(.headline).foregroundStyle(.white)
                     Text(verdict(week)).font(.subheadline).foregroundStyle(Brand.amber)
@@ -164,13 +201,30 @@ struct ResortDetailView: View {
 
     @ViewBuilder private func actions(_ f: ResortForecast) -> some View {
         VStack(spacing: 10) {
-            Button { AppShell.openWeb("/resorts/\(f.slug)") } label: {
-                Label("Get \(f.name) powder alerts", systemImage: "bell.badge.fill")
-                    .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
+            Button { toggleAlert(f) } label: {
+                HStack {
+                    if alertBusy { ProgressView().tint(alertOn ? .white : Brand.ink) }
+                    Label(alertOn ? "\(f.name) alerts are on" : "Get \(f.name) powder alerts",
+                          systemImage: alertOn ? "bell.fill" : "bell.badge.fill")
+                        .contentTransition(.symbolEffect(.replace))
+                }
+                .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
             }
             .buttonStyle(.borderedProminent)
-            .tint(Brand.snow)
-            .foregroundStyle(Brand.ink)
+            .tint(alertOn ? Brand.card : Brand.snow)
+            .foregroundStyle(alertOn ? .white : Brand.ink)
+            .disabled(alertBusy)
+            .accessibilityHint(alertOn ? "Turns off \(f.name) alerts" : "A notification when a big storm lines up here")
+            if alertOn {
+                Text("We'll notify you when \(f.name) has a big storm in the forecast. Tap again to turn off.")
+                    .font(.footnote).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
+            }
+            if alertDenied {
+                Button("Notifications are off for SnowWay. Open Settings") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                }
+                .font(.footnote.weight(.semibold)).foregroundStyle(Brand.amber)
+            }
             HStack(spacing: 10) {
                 Button { stayURL = NativeAPI.page("/resorts/\(f.slug)/stay") } label: {
                     Label("Places to stay", systemImage: "bed.double.fill").frame(maxWidth: .infinity).padding(.vertical, 4)

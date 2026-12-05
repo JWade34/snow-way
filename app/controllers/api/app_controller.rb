@@ -52,6 +52,7 @@ module Api
       rows = r.snow_forecasts.where(forecast_date: Resort.forecast_window(days: 14)).order(:forecast_date)
       week, three = Resort.projected_totals(days: 7), Resort.projected_totals(days: 3)
       render json: card(r, week, three).merge(
+        id: r.id,
         next_14_days_in: rows.sum { |d| d.snowfall_inches.to_f }.round,
         last_48h_in: Resort.recent_totals.fetch(r.id, 0.0).round,
         passes: Resort::PICKABLE_PASSES.select { |k, _| r.on_pass?(k) }.values,
@@ -65,7 +66,24 @@ module Api
         })
     end
 
+    # The crews this phone is in (the app reads the crew_<token> cookies its web view already has).
+    # Public crew-page data only: anyone with a crew's link can see the same.
+    def crews
+      tokens = params[:tokens].to_s.split(",").map(&:strip).grep(/\A[a-z0-9]{8}\z/).first(20)
+      list = Crew.where(token: tokens).includes(:members, :home_resort).index_by(&:token)
+      render json: { crews: tokens.filter_map { |t| list[t] }.map { |c| crew_json(c) } }
+    end
+
     private
+
+    def crew_json(c)
+      lead = c.lead
+      url = "https://snowway.app/crew/#{c.token}"
+      { token: c.token, name: c.name, url: url, home: c.home_resort&.name,
+        members: c.members.sort_by(&:created_at).map { |m| { name: m.display_name, pass: m.pass_label } },
+        pick: lead && { slug: lead[0].slug, name: lead[0].name, region: region(lead[0]), next_7_days_in: lead[1].to_i, next_3_days_in: lead[2].to_i },
+        invite_text: c.invite_text(url, lead) }
+    end
 
     # { resort_id => [7 daily inches, today first] }
     def daily_inches(resorts)

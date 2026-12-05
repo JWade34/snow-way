@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C0A5D257AE79C5949238353C /* NativeAlerts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 219AB2C72F2535BC7703FD37 /* NativeAlerts.swift */; };
+		8F4DB1059F1F2AD32B65C687 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DDB9120FC10CA2E62DE9F55 /* WelcomeView.swift */; };
+		72FAEF908CEC4AB948472A24 /* CrewsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A7362A932E58349398678BA /* CrewsView.swift */; };
 		A52919067BABDE21D81B1620 /* AppShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5FD18A317220023FA2E5E73 /* AppShell.swift */; };
 		64E1F11D3E4492FF5651DBB3 /* PowderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354123C5FEA86C5900420161 /* PowderView.swift */; };
 		A80EE24C1157BA907BA181CA /* NearMeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8EB7B640A498B6B819D6223 /* NearMeView.swift */; };
@@ -125,6 +128,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		219AB2C72F2535BC7703FD37 /* NativeAlerts.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/NativeAlerts.swift; sourceTree = "<group>"; };
+		3DDB9120FC10CA2E62DE9F55 /* WelcomeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/WelcomeView.swift; sourceTree = "<group>"; };
+		3A7362A932E58349398678BA /* CrewsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/CrewsView.swift; sourceTree = "<group>"; };
 		A5FD18A317220023FA2E5E73 /* AppShell.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/AppShell.swift; sourceTree = "<group>"; };
 		354123C5FEA86C5900420161 /* PowderView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/PowderView.swift; sourceTree = "<group>"; };
 		D8EB7B640A498B6B819D6223 /* NearMeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/NearMeView.swift; sourceTree = "<group>"; };
@@ -295,6 +301,9 @@
 				50B271D01FEDC1A000F3C39B /* public */,
 				476180A4193D57778D923DA0 /* SnowWayIntents.swift */,
 				4B3F271AA0C1BCF81680AA91 /* SnowWayViewController.swift */,
+				219AB2C72F2535BC7703FD37 /* NativeAlerts.swift */,
+				3DDB9120FC10CA2E62DE9F55 /* WelcomeView.swift */,
+				3A7362A932E58349398678BA /* CrewsView.swift */,
 				A5FD18A317220023FA2E5E73 /* AppShell.swift */,
 				354123C5FEA86C5900420161 /* PowderView.swift */,
 				D8EB7B640A498B6B819D6223 /* NearMeView.swift */,
@@ -565,6 +574,9 @@
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				124719CFDB447571998C7B0C /* SnowWayIntents.swift in Sources */,
 				EB4EC9CB5795E32A46274FEB /* SnowWayViewController.swift in Sources */,
+				C0A5D257AE79C5949238353C /* NativeAlerts.swift in Sources */,
+				8F4DB1059F1F2AD32B65C687 /* WelcomeView.swift in Sources */,
+				72FAEF908CEC4AB948472A24 /* CrewsView.swift in Sources */,
 				A52919067BABDE21D81B1620 /* AppShell.swift in Sources */,
 				64E1F11D3E4492FF5651DBB3 /* PowderView.swift in Sources */,
 				A80EE24C1157BA907BA181CA /* NearMeView.swift in Sources */,

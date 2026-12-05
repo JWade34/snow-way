@@ -2,6 +2,9 @@
 class PushSubscriptionsController < ApplicationController
   # The iPhone app posts these from native code (no page, so no CSRF token). They only attach tokens to a known device.
   skip_forgery_protection only: [ :live_start, :live_activity ]
+  # The native iPhone screens (2.0) turn alerts on and off directly. Browsers can't add a custom header to a
+  # cross-site request without a CORS preflight this app never allows, so the header is safe proof it isn't a forgery.
+  skip_forgery_protection only: [ :create, :destroy, :settings ], if: -> { request.headers["X-SnowWay-Native"] == "1" }
 
   def create
     platform = params[:platform].presence_in(PushSubscription::PLATFORMS) || "web"

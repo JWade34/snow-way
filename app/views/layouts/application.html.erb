@@ -167,7 +167,8 @@
     <% if native_app? %>
       <%= render "shared/app_tabs" unless native_tabs? %>
       <%= render "shared/app_inbox" %>
-      <%= render "shared/welcome" %>
+      <%# 2.0 builds (native tab bar) run their own native welcome. %>
+      <%= render "shared/welcome" unless native_tabs? %>
     <% else %>
       <%= render "shared/promo_bar", compact: content_for?(:trip_bar) unless content_for?(:hide_promo) %>
     <% end %>

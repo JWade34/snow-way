@@ -17,8 +17,16 @@ public class SnowWayPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "storefront", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "setPass", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "apnsToken", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "shareImage", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "shareImage", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "openNative", returnType: CAPPluginReturnPromise)
     ]
+
+    // 2.0: a web page asks for a native screen (a resort forecast link tapped inside Crew, Plan or Alerts).
+    @objc func openNative(_ call: CAPPluginCall) {
+        let path = call.getString("path") ?? ""
+        DispatchQueue.main.async { AppShell.route(path) }
+        call.resolve()
+    }
 
     static let resortActivity = "app.snowway.resort"
     private var activity: NSUserActivity?
