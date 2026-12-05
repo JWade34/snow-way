@@ -19,8 +19,9 @@ class SnowWayViewController: CAPBridgeViewController {
             navigationGuard = CancelledLoadGuard(inner: inner)
             webView.navigationDelegate = navigationGuard
         }
-        // Swipe from the left edge to go back, like every iPhone app.
-        webView?.allowsBackForwardNavigationGestures = true
+        // 2.0: every page is its own screen, so the screen's own swipe goes back. The web view's history swipe would
+        // go back through the one shared web view's pages (often to the hidden home page) instead.
+        webView?.allowsBackForwardNavigationGestures = false
         // Pull down to refresh the page.
         let refresh = UIRefreshControl()
         refresh.tintColor = UIColor(red: 0.4, green: 0.91, blue: 0.98, alpha: 1) // cyan-300

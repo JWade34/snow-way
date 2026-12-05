@@ -121,6 +121,9 @@ struct AlertsView: View {
                 .readableColumn()
             }
             .background { SkyBackground(mood: .cloudy, height: 360).ignoresSafeArea() }
+            .onReceive(NotificationCenter.default.publisher(for: .snowWayTabReselected)) { note in
+                if note.object as? Int == 4 { path = [] } // tapping this tab again: back to its main screen
+            }
             .navigationTitle("Alerts")
             .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug) }
             .toolbarBackground(.hidden, for: .navigationBar)

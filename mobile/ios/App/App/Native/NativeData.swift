@@ -269,6 +269,8 @@ extension Notification.Name {
     static let snowWayReconnect = Notification.Name("snowWayReconnect")
     // Opens the native "Start a crew" (a /crew/new link from a page, Siri or a notification).
     static let snowWayNewCrew = Notification.Name("snowWayNewCrew")
+    // The tab you're already on was tapped (object: its index): go back to its main screen, then scroll to the top.
+    static let snowWayTabReselected = Notification.Name("snowWayTabReselected")
 }
 
 // Watches the connection. Started once at launch.

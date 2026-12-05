@@ -54,6 +54,13 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         if let path = Self.pendingPath ?? PendingOpen.path { Self.pendingPath = nil; PendingOpen.path = nil; route(path) }
         #if DEBUG
         // Previews and screenshots: launch straight onto a screen with SNOWWAY_OPEN=/resorts/alta (or /crew, /welcome).
+        // SNOWWAY_RETAP=5 taps the current tab again after 5 seconds (checks "back to the tab's main screen").
+        if let wait = ProcessInfo.processInfo.environment["SNOWWAY_RETAP"].flatMap(Double.init) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + wait) { [weak self] in
+                guard let self, let current = self.selectedViewController else { return }
+                _ = self.tabBarController(self, shouldSelect: current)
+            }
+        }
         if let path = ProcessInfo.processInfo.environment["SNOWWAY_OPEN"] {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
                 if path == "/welcome" { UserDefaults.standard.set(false, forKey: WelcomeView.seenKey) } else { self?.route(path) }
@@ -266,6 +273,16 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
 
     func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
         UISelectionFeedbackGenerator().selectionChanged()
+    }
+
+    // Tapping the tab you're on: back to that tab's main screen; tapping again scrolls it to the top.
+    func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {
+        guard viewController === selectedViewController, let nav = viewController as? UINavigationController,
+              let tab = viewControllers?.firstIndex(of: viewController) else { return true }
+        let wasDeep = nav.viewControllers.count > 1
+        nav.popToRootViewController(animated: true)
+        NotificationCenter.default.post(name: .snowWayTabReselected, object: tab, userInfo: ["wasDeep": wasDeep])
+        return false
     }
 }
 

@@ -18,12 +18,23 @@ struct PowderView: View {
 
     var body: some View {
         NavigationStack(path: $router.powderPath) {
+            ScrollViewReader { proxy in
             ScrollView {
+                Color.clear.frame(height: 0).id("top")
                 if !query.isEmpty {
                     SearchResults(rows: results)
                 } else {
                     content
                 }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .snowWayTabReselected)) { note in
+                guard note.object as? Int == 0 else { return }
+                if router.powderPath.isEmpty && (note.userInfo?["wasDeep"] as? Bool) != true {
+                    withAnimation(.snappy) { proxy.scrollTo("top", anchor: .top) }
+                } else {
+                    router.powderPath = []
+                }
+            }
             }
             .background(Brand.ink)
             .navigationTitle("Powder")

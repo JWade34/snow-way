@@ -203,6 +203,9 @@ struct PlanView: View {
             #endif
             }
             .background { SkyBackground(mood: .bluebird, height: 420).ignoresSafeArea() }
+            .onReceive(NotificationCenter.default.publisher(for: .snowWayTabReselected)) { note in
+                if note.object as? Int == 3 { path = [] } // tapping this tab again: back to its main screen
+            }
             .navigationTitle("Plan a trip")
             .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug).zoomDestination(slug, in: zoom) }
             .toolbarBackground(.hidden, for: .navigationBar)

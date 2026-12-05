@@ -147,7 +147,9 @@ struct NearMeView: View {
 
     var body: some View {
         NavigationStack(path: $router.nearPath) {
+            ScrollViewReader { proxy in
             ScrollView {
+                Color.clear.frame(height: 0).id("top")
                 VStack(alignment: .leading, spacing: 14) {
                     switch store.phase {
                     case .loading:
@@ -162,6 +164,15 @@ struct NearMeView: View {
                 }
                 .padding(.bottom, 24)
                 .readableColumn()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .snowWayTabReselected)) { note in
+                guard note.object as? Int == 1 else { return }
+                if router.nearPath.isEmpty && (note.userInfo?["wasDeep"] as? Bool) != true {
+                    withAnimation(.snappy) { proxy.scrollTo("top", anchor: .top) }
+                } else {
+                    router.nearPath = []
+                }
+            }
             }
             .background(Brand.ink)
             .navigationTitle("Near me")
