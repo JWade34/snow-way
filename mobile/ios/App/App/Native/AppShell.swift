@@ -35,7 +35,7 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         planNav = webNav(plan, title: "Plan", symbol: "map.fill")
         alertsNav = webNav(alerts, title: "Alerts", symbol: "bell.fill")
         viewControllers = [powderNav, nearNav, crewNav, planNav, alertsNav]
-        tabBar.tintColor = UIColor(Brand.snow)
+        tabBar.tintColor = .white
 
         // Start the web view now (off screen), so push registration and notification taps work from the first second.
         plan.loadViewIfNeeded()

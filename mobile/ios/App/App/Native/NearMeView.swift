@@ -126,7 +126,7 @@ struct NearMeView: View {
             .refreshable { await store.refresh() }
             .onAppear { store.start() }
         }
-        .tint(Brand.snow)
+        .tint(.white)
     }
 
     @ViewBuilder private var list: some View {
@@ -140,10 +140,10 @@ struct NearMeView: View {
                 ForEach(Array(store.rows.enumerated()), id: \.element.id) { index, row in
                     NavigationLink(value: row.slug) { RankRow(rank: index + 1, row: row, maxDay: maxDay) }
                         .buttonStyle(.plain)
-                    if index < store.rows.count - 1 { Divider().overlay(Brand.line).padding(.leading, 56) }
+                    if index < store.rows.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 56) }
                 }
             }
-            .background(Brand.card.opacity(0.5), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .glassCard(22)
             .padding(.horizontal)
             .padding(.top, 8)
             UpdatedLine(date: store.updatedAt).padding(.horizontal)

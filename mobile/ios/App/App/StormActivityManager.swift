@@ -13,6 +13,15 @@ enum StormActivityManager {
         if let startToken { post("/push_subscriptions/live_start", ["start_token": startToken]) }
         guard !started, #available(iOS 17.2, *) else { return }
         started = true
+        #if DEBUG
+        // Screenshots: SNOWWAY_DEMO_STORM=alta starts a sample tracker with the snow 9 hours out.
+        if let slug = ProcessInfo.processInfo.environment["SNOWWAY_DEMO_STORM"],
+           Activity<StormAttributes>.activities.isEmpty {
+            let state = StormAttributes.ContentState(resortName: "Alta", next3DaysIn: 22, next7DaysIn: 31, headline: "Big storm incoming",
+                                                     updatedAt: .now, startsAt: .now.addingTimeInterval(9 * 3600 + 754), snowing: false, fallenIn: 0)
+            _ = try? Activity.request(attributes: StormAttributes(slug: slug, resortName: "Alta"), content: .init(state: state, staleDate: nil))
+        }
+        #endif
         Task {
             for await data in Activity<StormAttributes>.pushToStartTokenUpdates {
                 startToken = hex(data)

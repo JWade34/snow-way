@@ -71,6 +71,8 @@ class AppGrowthFeaturesTest < ActionDispatch::IntegrationTest
     end
     assert_equal %w[start end], calls.map { |c| c[:event] }
     assert_equal 14, calls.first[:state][:next3DaysIn]
+    assert calls.first[:state].key?(:startsAt), "the Lock Screen countdown gets the storm's start"
+    assert calls.first[:state].key?(:fallenIn)
     assert LiveActivity.last.ended_at
   end
 

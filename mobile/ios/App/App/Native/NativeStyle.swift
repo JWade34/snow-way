@@ -1,3 +1,4 @@
+import Charts
 import SwiftUI
 
 // SnowWay's look in native form: deep slate, cyan snow, amber accents. Numbers use SF Rounded.
@@ -56,13 +57,14 @@ struct PassChips: View {
                             .padding(.horizontal, 14)
                             .padding(.vertical, 8)
                             .foregroundStyle(on ? Brand.ink : .white)
-                            .background(on ? Brand.snow : Brand.card, in: Capsule())
-                            .overlay(Capsule().strokeBorder(on ? .clear : Brand.line))
+                            .background(on ? Color.white : Color.white.opacity(0.08), in: Capsule())
+                            .overlay(Capsule().strokeBorder(on ? .clear : .white.opacity(0.12)))
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(on ? .isSelected : [])
                     .accessibilityLabel(choice == .all ? "All resorts" : "\(choice.label) pass")
                 }
+                .animation(.snappy, value: selected)
             }
             .padding(.horizontal)
         }
@@ -97,5 +99,210 @@ enum Sky {
         if s.contains("clear") || s.contains("sunny") { return "sun.max.fill" }
         if s.contains("partly") || s.contains("mainly") { return "cloud.sun.fill" }
         return "cloud.fill"
+    }
+}
+
+// MARK: - Round 3: color rules, glass, weather-matched skies, and the chart you can touch
+
+// Color rules: cyan means snow and nothing else (numbers, bars, the snowflake). Actions are white. Everything else
+// stays quiet in white and slate. Amber is only for warnings.
+extension Brand {
+    static let action = Color.white
+    static let label = Color.white.opacity(0.62) // small uppercase labels
+}
+
+extension View {
+    // A card: real Liquid Glass on iOS 26, a quiet slate card before that.
+    @ViewBuilder func glassCard(_ radius: CGFloat = 22) -> some View {
+        if #available(iOS 26.0, *) {
+            self.glassEffect(.regular, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+        } else {
+            self.background(Brand.card.opacity(0.55), in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: radius, style: .continuous).strokeBorder(.white.opacity(0.08)))
+        }
+    }
+
+    // A secondary button: glass on iOS 26, bordered before that.
+    @ViewBuilder func glassButton() -> some View {
+        if #available(iOS 26.0, *) {
+            self.buttonStyle(.glass).tint(.white)
+        } else {
+            self.buttonStyle(.bordered).tint(.white)
+        }
+    }
+}
+
+// The one main action on a screen: a white capsule.
+struct PrimaryButtonStyle: ButtonStyle {
+    var filled = true
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.headline)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 15)
+            .foregroundStyle(filled ? Brand.ink : .white)
+            .background(filled ? AnyShapeStyle(Color.white) : AnyShapeStyle(Color.white.opacity(0.12)), in: Capsule())
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .opacity(configuration.isPressed ? 0.9 : 1)
+            .animation(.snappy(duration: 0.18), value: configuration.isPressed)
+    }
+}
+
+// What the sky looks like for a forecast: a heavy gray storm, falling snow, a bluebird day, or plain clouds.
+enum SkyMood: Equatable {
+    case storm, snowing, bluebird, cloudy
+
+    // From a resort's forecast: the next 3 days decide it, today's sky breaks a tie.
+    static func of(week: Int, three: Int, todaySnow: Double, todaySky: String?) -> SkyMood {
+        if three >= 8 || week >= 18 { return .storm }
+        if three >= 1 || todaySnow >= 0.5 { return .snowing }
+        let sky = (todaySky ?? "").lowercased()
+        if sky.contains("clear") || sky.contains("sunny") || sky.contains("mainly") { return .bluebird }
+        return week > 0 ? .snowing : (sky.isEmpty ? .bluebird : .cloudy)
+    }
+
+    var top: Color {
+        switch self {
+        case .storm: Color(red: 74 / 255, green: 88 / 255, blue: 110 / 255)    // heavy, low gray
+        case .snowing: Color(red: 34 / 255, green: 66 / 255, blue: 100 / 255)  // soft slate blue
+        case .bluebird: Color(red: 22 / 255, green: 96 / 255, blue: 176 / 255) // deep clear blue
+        case .cloudy: Color(red: 58 / 255, green: 66 / 255, blue: 80 / 255)
+        }
+    }
+
+    var flakes: Int {
+        switch self {
+        case .storm: 70
+        case .snowing: 26
+        case .bluebird, .cloudy: 0
+        }
+    }
+
+    var name: String {
+        switch self {
+        case .storm: "Storm"
+        case .snowing: "Snow"
+        case .bluebird: "Bluebird"
+        case .cloudy: "Clouds"
+        }
+    }
+}
+
+// The sky behind a resort: color from the forecast, falling snow on snowy days, a slow sun glow on bluebird days.
+// Fades into the app's slate below the fold. Still when Reduce Motion is on.
+struct SkyBackground: View {
+    let mood: SkyMood
+    var height: CGFloat = 560
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        ZStack(alignment: .top) {
+            Brand.ink
+            LinearGradient(colors: [mood.top, mood.top.opacity(0.55), Brand.ink], startPoint: .top, endPoint: .bottom)
+                .frame(maxHeight: height)
+            if mood == .bluebird {
+                SunGlow(animate: !reduceMotion).frame(maxHeight: height)
+            }
+            if mood == .storm {
+                // Heavy, low clouds.
+                LinearGradient(colors: [.black.opacity(0.3), .clear], startPoint: .top, endPoint: .center).frame(maxHeight: height)
+            }
+            if mood.flakes > 0 && !reduceMotion {
+                Snowfall(density: mood.flakes)
+                    .frame(maxHeight: height)
+                    .mask(LinearGradient(colors: [.white, .white, .clear], startPoint: .top, endPoint: .bottom))
+                    .opacity(mood == .storm ? 0.85 : 0.6)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .animation(.easeInOut(duration: 0.8), value: mood)
+        .accessibilityHidden(true)
+    }
+}
+
+private struct SunGlow: View {
+    let animate: Bool
+    @State private var pulse = false
+    var body: some View {
+        GeometryReader { geo in
+            RadialGradient(colors: [Color(red: 1, green: 0.96, blue: 0.85).opacity(0.38), .clear],
+                           center: UnitPoint(x: 0.85, y: 0.02), startRadius: 4, endRadius: geo.size.width * (pulse ? 0.95 : 0.8))
+        }
+        .onAppear {
+            guard animate else { return }
+            withAnimation(.easeInOut(duration: 5).repeatForever(autoreverses: true)) { pulse = true }
+        }
+    }
+}
+
+// One day in a chart you can touch.
+struct SnowDay: Identifiable, Hashable {
+    let date: Date
+    let inches: Double
+    var id: Date { date }
+}
+
+// Snow by day as bars you can drag a finger across (the Robinhood move): the selected day lights up, the rest dim,
+// and a light tick plays on each new day. The parent shows the selected day's number in its big headline.
+struct SnowChart: View {
+    let days: [SnowDay]
+    @Binding var selected: SnowDay?
+    var height: CGFloat = 200
+    var brightDays = 7      // days past this are further out, so they're drawn dimmer
+    var showAxes = true
+
+    @State private var rawSelection: Date?
+
+    var body: some View {
+        let top = Swift.max(days.map(\.inches).max() ?? 0, 1)
+        Chart(Array(days.enumerated()), id: \.element.id) { index, day in
+            BarMark(x: .value("Day", day.date, unit: .day), y: .value("Inches", Swift.max(day.inches, top * 0.012)))
+                .foregroundStyle(day.inches > 0 ? AnyShapeStyle(LinearGradient(colors: [Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                                                : AnyShapeStyle(Brand.line))
+                .cornerRadius(showAxes ? 5 : 3)
+                .opacity(opacity(index, day))
+                .accessibilityLabel(day.date.formatted(.dateTime.weekday(.wide).month().day()))
+                .accessibilityValue(day.inches.inchesText)
+            if let selected, Calendar.current.isDate(selected.date, inSameDayAs: day.date) {
+                RuleMark(x: .value("Day", day.date, unit: .day))
+                    .foregroundStyle(.white.opacity(0.35))
+                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
+            }
+        }
+        .chartXSelection(value: $rawSelection)
+        .chartYScale(domain: 0...top * 1.08)
+        .chartXAxis {
+            if showAxes {
+                AxisMarks(values: .stride(by: .day, count: days.count > 8 ? 2 : 1)) { _ in
+                    AxisValueLabel(format: .dateTime.weekday(.abbreviated)).foregroundStyle(Brand.muted)
+                }
+            } else {
+                AxisMarks(values: .stride(by: .day)) { _ in
+                    AxisValueLabel(format: .dateTime.weekday(.narrow)).foregroundStyle(Brand.muted)
+                }
+            }
+        }
+        .chartYAxis {
+            if showAxes {
+                AxisMarks(position: .trailing, values: .automatic(desiredCount: 3)) { value in
+                    AxisGridLine().foregroundStyle(.white.opacity(0.08))
+                    AxisValueLabel { if let v = value.as(Double.self) { Text("\(Int(v))″").foregroundStyle(Brand.muted) } }
+                }
+            } else {
+                AxisMarks { _ in }
+            }
+        }
+        .frame(height: height)
+        .onChange(of: rawSelection) { _, date in
+            let day = date.flatMap { d in days.first { Calendar.current.isDate($0.date, inSameDayAs: d) } }
+            if day != selected { withAnimation(.snappy(duration: 0.15)) { selected = day } }
+        }
+        .sensoryFeedback(.selection, trigger: selected)
+        .accessibilityHint("Drag across the chart to see each day")
+    }
+
+    private func opacity(_ index: Int, _ day: SnowDay) -> Double {
+        if let selected { return Calendar.current.isDate(selected.date, inSameDayAs: day.date) ? 1 : 0.28 }
+        return index < brightDays ? 1 : 0.42
     }
 }

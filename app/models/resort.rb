@@ -151,6 +151,17 @@ class Resort < ApplicationRecord
   # Season status for the snow report tile, from the sourced opening date in db/resort_facts.yml.
   # nil when no 2026-27 date is on file. A scheduled date that has passed is not shown as "open":
   # only a source saying it opened is.
+  # When the next snow starts, from the stored hourly forecast: [time, snowing_now]. time is nil when it's
+  # already snowing, when no snow is in the next 72 hours, or when the hours predate Unix times ("at").
+  STORM_HOUR_INCHES = 0.2
+
+  def snow_start(now = Time.current)
+    hours = Array(hourly_forecast).select { |h| h["at"] && h["at"] >= now.to_i - 3600 }
+    first = hours.find { |h| h["snow_in"].to_f >= STORM_HOUR_INCHES }
+    return [ nil, false ] unless first
+    first["at"] <= now.to_i ? [ nil, true ] : [ Time.at(first["at"]), false ]
+  end
+
   def season_status(today = Date.current)
     return unless opening_date
     if opening_status == "opened"

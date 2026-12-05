@@ -26,4 +26,17 @@ class SnowForecastTest < ActiveSupport::TestCase
     assert_equal 2.8, days[0][:snowfall_inches] # 10mm frozen x 0.7 = 7cm; the +0.5°C hour is rain
     assert_equal 1.4, days[1][:snowfall_inches]
   end
+
+  test "stored hours carry Unix time, so the app can count down to the storm" do
+    resort = resorts(:vail)
+    travel_to Time.utc(2026, 12, 4, 17, 30) do # 10:30 in Denver (UTC-7)
+      hourly = { "time" => %w[2026-12-04T09:00 2026-12-04T10:00 2026-12-04T11:00], "temperature_2m" => [ -5, -5, -5 ],
+                 "precipitation" => [ 0, 0, 2 ], "snowfall" => [ 0, 0, 1.0 ] }
+      SnowForecast.send(:store_hourly, resort, hourly, -7 * 3600)
+      rows = resort.reload.hourly_forecast
+      assert_equal %w[2026-12-04T10:00 2026-12-04T11:00], rows.map { |h| h["t"] }
+      assert_equal Time.utc(2026, 12, 4, 18).to_i, rows.last["at"]
+      assert_equal [ Time.utc(2026, 12, 4, 18), false ], resort.snow_start
+    end
+  end
 end

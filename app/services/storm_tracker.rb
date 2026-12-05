@@ -14,9 +14,13 @@ module StormTracker
     start_new(three, week)
   end
 
+  # startsAt counts down on the Lock Screen until the snow starts; once it's snowing, fallenIn shows what's come down.
+  # Both are optional, so older app builds keep decoding the same state.
   def state(resort, three, week, headline)
+    starts, snowing = resort.snow_start
     { resortName: resort.name, next3DaysIn: three[resort.id].to_f.round, next7DaysIn: week[resort.id].to_f.round,
-      headline: headline, updatedAt: Time.current.to_i }
+      headline: headline, updatedAt: Time.current.to_i, startsAt: starts&.to_i, snowing: snowing,
+      fallenIn: Resort.recent_totals.fetch(resort.id, 0.0).round }
   end
 
   def headline(inches)

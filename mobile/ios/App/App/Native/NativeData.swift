@@ -72,6 +72,8 @@ struct ResortForecast: Codable, Hashable {
     let verticalFt: Int?
     let airport: String?
     let updatedAt: String?
+    let snowStartsAt: String?
+    let snowingNow: Bool?
     let days: [Day]
 
     enum CodingKeys: String, CodingKey {
@@ -85,9 +87,20 @@ struct ResortForecast: Codable, Hashable {
         case midFt = "mid_ft"
         case verticalFt = "vertical_ft"
         case updatedAt = "updated_at"
+        case snowStartsAt = "snow_starts_at"
+        case snowingNow = "snowing_now"
     }
 
     var hasSummit: Bool { days.contains { ($0.summitIn ?? 0) > 0 } }
+    var startsAt: Date? { snowStartsAt.flatMap(NativeAPI.parseStamp) }
+
+    func snowDays(summit: Bool) -> [SnowDay] {
+        days.map { SnowDay(date: $0.day, inches: summit ? ($0.summitIn ?? $0.snowIn) : $0.snowIn) }
+    }
+
+    var mood: SkyMood {
+        SkyMood.of(week: next7DaysIn ?? 0, three: next3DaysIn ?? 0, todaySnow: days.first?.snowIn ?? 0, todaySky: days.first?.sky)
+    }
 }
 
 enum NativeAPI {

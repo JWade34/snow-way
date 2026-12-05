@@ -73,7 +73,7 @@ struct CrewsView: View {
             .padding()
         }
         .background(Brand.ink)
-        .tint(Brand.snow)
+        .tint(.white)
         .refreshable { await store.load() }
         .onAppear { Task { await store.load() } }
     }
@@ -84,10 +84,8 @@ struct CrewsView: View {
             Text("Where can your whole crew ski?").font(.title.weight(.heavy)).multilineTextAlignment(.center)
             Text("Make one link for the group chat. Everyone adds their pass, and SnowWay ranks the resorts you can all ski by this week's snow.")
                 .font(.body).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
-            Button { AppShell.openWeb("/crew/new") } label: {
-                Text("Start a crew").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 14)
-            }
-            .buttonStyle(.borderedProminent).tint(Brand.snow).foregroundStyle(Brand.ink).clipShape(Capsule())
+            Button("Start a crew") { AppShell.openWeb("/crew/new") }
+                .buttonStyle(PrimaryButtonStyle())
             // Got an invite: paste the copied link (from Safari's "Get it" or the text) and the crew opens.
             VStack(spacing: 6) {
                 Text("Got a crew invite?").font(.subheadline).foregroundStyle(Brand.muted)
@@ -97,7 +95,7 @@ struct CrewsView: View {
                         if let path { AppShell.route(path) } else { pasteMiss = true }
                     }
                 }
-                .tint(Brand.card)
+                .tint(.white.opacity(0.16))
                 .labelStyle(.titleAndIcon)
                 if pasteMiss {
                     Text("No crew link copied. Tap the link in your texts instead.").font(.footnote).foregroundStyle(Brand.amber)
@@ -112,27 +110,36 @@ struct CrewsView: View {
 struct CrewCard: View {
     let crew: CrewSummary
     @State private var shared = 0
+    @State private var landed = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    // A big storm on the crew's pick gets a little celebration.
+    private var bigWeek: Bool { (crew.pick?.next7DaysIn ?? 0) >= 12 }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 16) {
             Button { AppShell.openWeb("/crew/\(crew.token)") } label: {
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: 12) {
                     HStack {
                         Text(crew.name).font(.title2.weight(.bold)).foregroundStyle(.white)
                         Spacer()
-                        Image(systemName: "chevron.right").foregroundStyle(Brand.muted)
+                        Image(systemName: "chevron.right").foregroundStyle(Brand.label)
                     }
                     if let pick = crew.pick {
-                        HStack(alignment: .firstTextBaseline) {
+                        HStack(alignment: .lastTextBaseline) {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(crew.home != nil ? "Our mountain" : "This week's pick").font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(Brand.amber)
+                                Text(bigWeek ? "Storm on \(crew.home != nil ? "our mountain" : "this week's pick")" : (crew.home != nil ? "Our mountain" : "This week's pick"))
+                                    .font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(Brand.label)
                                 Text(pick.name).font(.headline).foregroundStyle(.white)
-                                Text(pick.region).font(.subheadline).foregroundStyle(Brand.muted)
+                                Text(pick.region).font(.subheadline).foregroundStyle(Brand.label)
                             }
                             Spacer()
                             Text(pick.next7DaysIn.inches)
-                                .font(.snowNumber(44))
-                                .foregroundStyle(LinearGradient(colors: [Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                                .font(.snowNumber(50))
+                                .foregroundStyle(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                                .shadow(color: Brand.snow.opacity(bigWeek ? 0.5 : 0.25), radius: 16, y: 4)
+                                .scaleEffect(landed || !bigWeek ? 1 : 0.6)
+                                .opacity(landed || !bigWeek ? 1 : 0)
                         }
                     }
                     ScrollView(.horizontal, showsIndicators: false) {
@@ -140,7 +147,7 @@ struct CrewCard: View {
                             ForEach(crew.members, id: \.self) { m in
                                 Text("\(m.name) · \(m.pass)").font(.caption.weight(.semibold))
                                     .padding(.horizontal, 10).padding(.vertical, 6)
-                                    .background(Brand.ink.opacity(0.6), in: Capsule())
+                                    .background(.white.opacity(0.1), in: Capsule())
                                     .foregroundStyle(.white)
                             }
                         }
@@ -152,15 +159,26 @@ struct CrewCard: View {
             .accessibilityHint("Opens the crew")
 
             ShareLink(item: URL(string: crew.url)!, message: Text(crew.inviteText.replacingOccurrences(of: crew.url, with: "").trimmingCharacters(in: .whitespaces))) {
-                Label("Share to group chat", systemImage: "message.fill").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 10)
+                Label("Share to group chat", systemImage: "message.fill")
             }
-            .buttonStyle(.borderedProminent).tint(Brand.snow).foregroundStyle(Brand.ink)
+            .buttonStyle(PrimaryButtonStyle())
             .simultaneousGesture(TapGesture().onEnded { shared += 1 })
             .sensoryFeedback(.success, trigger: shared)
         }
         .padding(18)
-        .background(Brand.card.opacity(0.6), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Brand.line))
+        .background {
+            if bigWeek && !reduceMotion {
+                Snowfall(density: 30).opacity(0.5).clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+            }
+        }
+        .glassCard(26)
+        .sensoryFeedback(.impact(weight: .light), trigger: landed) { _, now in now && bigWeek }
+        .onAppear {
+            guard bigWeek, !landed else { return }
+            if reduceMotion { landed = true } else {
+                withAnimation(.spring(response: 0.5, dampingFraction: 0.55).delay(0.15)) { landed = true }
+            }
+        }
     }
 }
 

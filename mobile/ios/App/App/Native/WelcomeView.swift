@@ -51,7 +51,7 @@ struct WelcomeView: View {
     private var progress: some View {
         HStack(spacing: 6) {
             ForEach(0..<3) { i in
-                Capsule().fill(i <= step ? Brand.snow : Brand.line).frame(height: 4)
+                Capsule().fill(i <= step ? Color.white : Color.white.opacity(0.18)).frame(height: 4)
             }
         }
         .accessibilityElement(children: .ignore)
@@ -84,7 +84,7 @@ struct WelcomeView: View {
                     AppShell.route(path)
                 }
             }
-            .tint(Brand.card)
+            .tint(.white.opacity(0.16))
             .labelStyle(.titleAndIcon)
             if pasteMiss {
                 Text("No crew link copied. Tap the link in your texts instead.").font(.footnote).foregroundStyle(Brand.amber)
@@ -114,7 +114,7 @@ struct WelcomeView: View {
                         }
                         .padding(.horizontal, 18).padding(.vertical, 14)
                         .foregroundStyle(on ? Brand.ink : .white)
-                        .background(on ? Brand.snow : Brand.card.opacity(0.8), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .background(on ? Color.white : Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(on ? .isSelected : [])
@@ -159,14 +159,9 @@ struct WelcomeView: View {
     }
 
     private func primary(_ title: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(title).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 16)
-        }
-        .buttonStyle(.borderedProminent)
-        .tint(Brand.snow)
-        .foregroundStyle(Brand.ink)
-        .clipShape(Capsule())
-        .padding(.top, 8)
+        Button(title, action: action)
+            .buttonStyle(PrimaryButtonStyle())
+            .padding(.top, 8)
     }
 
     private func next() { withAnimation(.snappy) { step += 1 } }

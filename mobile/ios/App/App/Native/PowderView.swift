@@ -33,7 +33,7 @@ struct PowderView: View {
             .task { if store.rows.isEmpty { await store.load() } }
             .sensoryFeedback(.selection, trigger: pickTick)
         }
-        .tint(Brand.snow)
+        .tint(.white)
     }
 
     @ViewBuilder private var content: some View {
@@ -66,8 +66,7 @@ struct PowderView: View {
     @ViewBuilder private var ranking: some View {
         let snowing = store.rows.filter { $0.week > 0 }
         if let top = store.rows.first, top.week > 0 {
-            NavigationLink(value: top.slug) { HeroCard(row: top, pass: store.pass) }
-                .buttonStyle(PressStyle())
+            HeroCard(row: top, pass: store.pass) { router.powderPath.append(top.slug) }
                 .padding(.horizontal)
             let rest = Array(store.rows.dropFirst())
             let maxDay = store.rows.compactMap { $0.dailyIn?.max() }.max() ?? 1
@@ -75,10 +74,10 @@ struct PowderView: View {
                 ForEach(Array(rest.enumerated()), id: \.element.id) { index, row in
                     NavigationLink(value: row.slug) { RankRow(rank: index + 2, row: row, maxDay: maxDay) }
                         .buttonStyle(.plain)
-                    if index < rest.count - 1 { Divider().overlay(Brand.line).padding(.leading, 56) }
+                    if index < rest.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 56) }
                 }
             }
-            .background(Brand.card.opacity(0.5), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .glassCard(22)
             .padding(.horizontal)
             Text(snowing.count == store.rows.count ? "Top \(store.rows.count) by forecast snow" : "\(snowing.count) resorts with snow in the forecast")
                 .font(.footnote).foregroundStyle(Brand.muted)
@@ -103,66 +102,75 @@ struct PowderView: View {
     }
 }
 
-// #1 this week, big: the answer to "where's the powder?"
+// #1 this week, big: the answer to "where's the powder?" The sky behind it matches the week's weather, and you can
+// drag across the bars to see each day. Tap anywhere else to open the forecast.
 struct HeroCard: View {
     let row: PowderRow
     let pass: PassChoice
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let open: () -> Void
+    @State private var selected: SnowDay?
+    @State private var pressed = false
+
+    private var days: [SnowDay] {
+        (row.dailyIn ?? []).enumerated().map { i, v in
+            SnowDay(date: Calendar.current.date(byAdding: .day, value: i, to: Calendar.current.startOfDay(for: .now))!, inches: v)
+        }
+    }
+
+    private var mood: SkyMood { SkyMood.of(week: row.week, three: row.three, todaySnow: row.dailyIn?.first ?? 0, todaySky: nil) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 16) {
             HStack {
                 Label(pass == .all ? "Most snow this week" : "Most snow on \(pass.label)", systemImage: "snowflake")
                     .font(.caption.weight(.bold))
                     .textCase(.uppercase)
-                    .foregroundStyle(Brand.amber)
+                    .foregroundStyle(Brand.label)
                 Spacer()
-                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Brand.muted)
+                Text(mood.name).font(.caption.weight(.bold)).foregroundStyle(Brand.label)
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Brand.label)
             }
-            HStack(alignment: .firstTextBaseline) {
+            HStack(alignment: .lastTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(row.name).font(.title.weight(.bold)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.7)
-                    Text(row.region).font(.subheadline).foregroundStyle(Brand.muted)
+                    Text(selected.map { $0.date.formatted(.dateTime.weekday(.wide)) } ?? row.region)
+                        .font(.subheadline.weight(selected == nil ? .regular : .semibold))
+                        .foregroundStyle(selected == nil ? Brand.label : .white)
                 }
                 Spacer(minLength: 12)
-                Text(row.week.inches)
-                    .font(.snowNumber(64))
-                    .foregroundStyle(LinearGradient(colors: [Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
-                    .contentTransition(.numericText())
-            }
-            HStack(alignment: .bottom) {
-                if let days = row.dailyIn {
-                    VStack(alignment: .leading, spacing: 6) {
-                        SnowBars(values: days, height: 40, barWidth: 9)
-                        HStack(spacing: 9 * 0.7) {
-                            ForEach(Array(weekdays(days.count).enumerated()), id: \.offset) { _, d in
-                                Text(d).font(.system(size: 9, weight: .semibold)).foregroundStyle(Brand.muted).frame(width: 9)
-                            }
-                        }
+                VStack(alignment: .trailing, spacing: 0) {
+                    Group {
+                        if let selected { Text(selected.inches.inchesText).contentTransition(.numericText(value: selected.inches)) }
+                        else { Text(row.week.inches).contentTransition(.numericText()) }
                     }
+                    .font(.snowNumber(68))
+                    .foregroundStyle(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                    .shadow(color: Brand.snow.opacity(0.35), radius: 18, y: 4)
+                    Text(selected == nil ? "next 7 days" : "that day").font(.caption.weight(.semibold)).foregroundStyle(Brand.label)
                 }
-                Spacer()
-                VStack(alignment: .trailing, spacing: 2) {
-                    Text("next 7 days").font(.caption).foregroundStyle(Brand.muted)
-                    Text("\(row.three.inches) in the next 3").font(.caption.weight(.semibold)).foregroundStyle(.white)
-                }
+            }
+            if !days.isEmpty {
+                SnowChart(days: days, selected: $selected, height: 64, showAxes: false)
             }
         }
         .padding(20)
         .background {
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(LinearGradient(colors: [Brand.snow.opacity(0.22), Brand.card], startPoint: .topLeading, endPoint: .bottomTrailing))
+            SkyBackground(mood: mood, height: 320)
+                .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
         }
-        .overlay {
-            // A big week gets falling snow.
-            if row.week >= 12 && !reduceMotion {
-                Snowfall(density: 22).clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous)).opacity(0.45)
-            }
-        }
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Brand.snow.opacity(0.35)))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(.white.opacity(0.14)))
+        .shadow(color: .black.opacity(0.4), radius: 24, y: 12)
+        .contentShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .scaleEffect(pressed ? 0.98 : 1)
+        .animation(.snappy(duration: 0.18), value: pressed)
+        .animation(.snappy(duration: 0.2), value: selected)
+        .onTapGesture { open() }
+        .onLongPressGesture(minimumDuration: 0.5, pressing: { pressed = $0 }, perform: {})
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Most snow this week: \(row.name), \(row.region). \(row.week) inches in the next 7 days, \(row.three) in the next 3.")
         .accessibilityHint("Shows the full forecast")
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction { open() }
     }
 }
 

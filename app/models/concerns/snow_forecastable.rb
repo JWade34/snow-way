@@ -112,7 +112,8 @@ module SnowForecastable
         snow_cm = hourly["snowfall"]&.dig(i).to_f
         precip = hourly["precipitation"]&.dig(i).to_f
         snow_cm = precip * SNOW_CM_PER_MM if snow_cm <= 0 && temp && temp <= 0 && precip > 0
-        { "t" => time, "temp_f" => c_to_f(temp), "snow_in" => (snow_cm * 0.393701).round(1),
+        { "t" => time, "at" => (Time.utc(*time.scan(/\d+/).map(&:to_i)) - utc_offset.to_i).to_i, # the hour in Unix time
+          "temp_f" => c_to_f(temp), "snow_in" => (snow_cm * 0.393701).round(1),
           "rain" => snow_cm <= 0 && precip > 0, "code" => hourly["weather_code"]&.dig(i),
           "wind_mph" => hourly["wind_speed_10m"]&.dig(i)&.then { |kmh| (kmh * 0.621371).round } }
       end.first(HOURLY_HOURS)

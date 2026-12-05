@@ -59,6 +59,7 @@ module Api
         status: r.season_status&.dig(:label),
         summit_ft: r.elevation_summit, mid_ft: r.mid_elevation, vertical_ft: r.vertical_drop,
         airport: r.nearest_airport_code,
+        snow_starts_at: (starts = r.snow_start)[0]&.iso8601, snowing_now: starts[1],
         updated_at: rows.maximum(:updated_at),
         days: rows.map { |d|
           { date: d.forecast_date.iso8601, snow_in: d.snowfall_inches.to_f.round(1), summit_in: d.snowfall_summit_inches&.to_f&.round(1),

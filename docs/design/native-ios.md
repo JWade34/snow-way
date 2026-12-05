@@ -37,6 +37,29 @@ Screenshots (iPhone 17 Pro simulator, iOS 26, local data): `docs/design/native-i
   Reduce Motion), and haptics on pass picks, tab changes and alerts.
 - **Featuring nomination draft:** `docs/design/featuring-nomination-presidents-day.md`.
 
+## Round 3 (2026-12-04 night): design pass for featuring and a design award
+
+Research: the 2026 Apple Design Award for Visuals and Graphics went to Tide Guide (a nature forecast as full-screen
+charts, a palette that follows the sky); Moonlitt won Interaction for its onboarding and Liquid Glass.
+
+- **Touch the chart** (from Robinhood): drag across the snow chart on a resort, or the bars on the Powder hero card,
+  and the big number becomes that day's snow, with the day's sky, temps and wind, and a light haptic tick per day.
+  The far days (8 to 14) are drawn dimmer.
+- **The sky matches the forecast** (from Tide Guide and Apple Weather): a heavy gray storm sky with thick snowfall,
+  slate blue with light snow, deep blue with a slow sun glow on bluebird days. On the resort screen and the hero card.
+- **Real Liquid Glass** on iOS 26 for cards, the facts strip and secondary buttons (plain slate before iOS 26).
+- **Color rules:** cyan means snow and nothing else. Actions are white capsules. Labels are quiet white. Amber is
+  only for warnings. The tab bar's selected tab is white.
+- **Simpler resort header:** one big number, then one line that says when it lands ("Call in sick? Snow starts
+  Monday around 2 AM."), the chart, and one glass strip for next 3 days, 14 days, last 48 hours and now.
+- **Storm countdown** (from Flighty): the Lock Screen tracker counts down to when the snow starts, with a bar that
+  fills over the last 24 hours, then shows "Snowing now". The Dynamic Island shows the countdown. The server now
+  stores each forecast hour's Unix time and sends `startsAt`, `snowing` and `fallenIn` (all optional, so 1.x
+  builds still decode).
+- **Crew celebration:** a crew whose pick has 12 inches or more gets "Storm on this week's pick", a glowing number
+  that springs in with a light tap, and snow in the card.
+- Debug switches for screenshots: `SNOWWAY_SCRUB=4`, `SNOWWAY_SCROLL=actions`, `SNOWWAY_DEMO_STORM=alta`.
+
 ## Still to do
 
 1. Justin reviews it in the Simulator and marks up changes.

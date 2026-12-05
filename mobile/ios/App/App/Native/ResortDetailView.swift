@@ -13,21 +13,25 @@ struct ResortDetailView: View {
     @State private var alertBusy = false
     @State private var alertDenied = false
     @State private var shown = 0 // the big number counts up from 0
+    @State private var selected: SnowDay? // the day under your finger on the chart
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
+        ScrollViewReader { proxy in
         ScrollView {
             if let f = forecast {
-                VStack(alignment: .leading, spacing: 22) {
+                VStack(alignment: .leading, spacing: 20) {
                     header(f)
-                    stats(f)
+                    headline(f)
                     chart(f)
-                    actions(f)
+                    facts(f)
+                    actions(f).id("actions")
                     dayList(f)
                     Button { AppShell.openWeb("/resorts/\(f.slug)") } label: {
                         Label("Hourly forecast, snow report and trip planning", systemImage: "safari")
                             .font(.subheadline.weight(.semibold))
                     }
+                    .tint(.white)
                     .frame(maxWidth: .infinity)
                     UpdatedLine(date: NativeAPI.parseStamp(f.updatedAt)).frame(maxWidth: .infinity)
                 }
@@ -45,9 +49,20 @@ struct ResortDetailView: View {
                 ProgressView().controlSize(.large).padding(.top, 120)
             }
         }
-        .background(Brand.ink)
+        #if DEBUG
+        .task(id: forecast?.slug) {
+            // Screenshots: SNOWWAY_SCRUB=4 shows day 4 as if a finger were on it; SNOWWAY_SCROLL=actions scrolls down.
+            guard let f = forecast else { return }
+            let env = ProcessInfo.processInfo.environment
+            if let i = env["SNOWWAY_SCRUB"].flatMap(Int.init), i < f.days.count { selected = f.snowDays(summit: false)[i] }
+            if env["SNOWWAY_SCROLL"] == "actions" { try? await Task.sleep(for: .seconds(1)); proxy.scrollTo("actions", anchor: .top) }
+        }
+        #endif
+        }
+        .background { SkyBackground(mood: forecast?.mood ?? .cloudy).ignoresSafeArea() }
         .navigationTitle(forecast?.name ?? "")
         .navigationBarTitleDisplayMode(.large)
+        .toolbarBackground(.hidden, for: .navigationBar)
         .toolbar {
             if let f = forecast {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -57,6 +72,7 @@ struct ResortDetailView: View {
                 }
             }
         }
+        .tint(.white)
         .refreshable { await load() }
         .task { await load() }
         .task { await loadAlert() }
@@ -111,56 +127,88 @@ struct ResortDetailView: View {
     // Region, passes, open or not.
     @ViewBuilder private func header(_ f: ResortForecast) -> some View {
         HStack(spacing: 8) {
-            Text(f.region).foregroundStyle(Brand.muted)
+            Text(f.region).foregroundStyle(Brand.label)
             ForEach(f.passes, id: \.self) { pass in
                 Text(pass).font(.caption.weight(.bold)).padding(.horizontal, 8).padding(.vertical, 3)
-                    .background(Brand.card, in: Capsule()).overlay(Capsule().strokeBorder(Brand.line))
+                    .background(.white.opacity(0.1), in: Capsule())
             }
             if let status = f.status {
-                Text(status).font(.caption.weight(.bold)).foregroundStyle(status == "Open" ? Color.green : Brand.amber)
+                Text(status).font(.caption.weight(.bold)).foregroundStyle(status == "Open" ? Color.green : Brand.label)
             }
         }
         .font(.subheadline)
     }
 
-    @ViewBuilder private func stats(_ f: ResortForecast) -> some View {
-        let week = f.next7DaysIn ?? 0
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text(shown.inches)
-                    .font(.snowNumber(80))
-                    .foregroundStyle(LinearGradient(colors: [Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
-                    .contentTransition(.numericText(value: Double(shown)))
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("next 7 days").font(.headline).foregroundStyle(.white)
-                    Text(verdict(week)).font(.subheadline).foregroundStyle(Brand.amber)
+    // The week's total, or the day under your finger.
+    private func weekTotal(_ f: ResortForecast) -> Int {
+        summit ? Int(f.days.prefix(7).reduce(0) { $0 + ($1.summitIn ?? $1.snowIn) }.rounded()) : (f.next7DaysIn ?? 0)
+    }
+
+    @ViewBuilder private func headline(_ f: ResortForecast) -> some View {
+        let week = weekTotal(f)
+        let day = selected.flatMap { s in f.days.first { Calendar.current.isDate($0.day, inSameDayAs: s.date) } }
+        VStack(alignment: .leading, spacing: 4) {
+            Group {
+                if let selected {
+                    Text(selected.inches > 0 ? selected.inches.inchesText : "0″")
+                        .contentTransition(.numericText(value: selected.inches))
+                } else {
+                    Text(shown.inches).contentTransition(.numericText(value: Double(shown)))
                 }
             }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(week) inches of snow in the next 7 days. \(verdict(week))")
-            HStack(spacing: 10) {
-                StatTile(title: "Next 3 days", value: (f.next3DaysIn ?? 0).inches)
-                StatTile(title: "14 days", value: (f.next14DaysIn ?? 0).inches)
-                StatTile(title: "Last 48 hrs", value: (f.last48hIn ?? 0).inches, tint: Brand.amber)
-                if let t = f.tempF { StatTile(title: "Now", value: "\(t)°") }
+            .font(.snowNumber(96))
+            .foregroundStyle(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+            .shadow(color: Brand.snow.opacity(0.35), radius: 24, y: 6)
+            .minimumScaleFactor(0.6)
+            .lineLimit(1)
+            if let day {
+                Text(day.day.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()))
+                    .font(.title3.weight(.bold)).foregroundStyle(.white)
+                Text([day.sky, day.highF.map { "\($0)° / \(day.lowF ?? $0)°" }, day.windMph.map { "wind \($0) mph" }].compactMap { $0 }.joined(separator: " · "))
+                    .font(.subheadline).foregroundStyle(Brand.label)
+            } else {
+                Text("next 7 days\(summit ? " at the summit" : "")").font(.title3.weight(.bold)).foregroundStyle(.white)
+                Text(timing(f, week: week)).font(.subheadline.weight(.medium)).foregroundStyle(Brand.label)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .animation(.snappy(duration: 0.2), value: selected)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(day.map { "\($0.day.formatted(.dateTime.weekday(.wide))): \($0.snowIn.inchesText) of snow" }
+                            ?? "\(week) inches of snow in the next 7 days. \(timing(f, week: week))")
+    }
+
+    // The verdict plus when it lands: "Call in sick? Snow starts Tuesday around 2 PM."
+    private func timing(_ f: ResortForecast, week: Int) -> String {
+        var parts = [verdict(week)]
+        if f.snowingNow == true {
+            parts.append("Snowing now.")
+        } else if let start = f.startsAt, start > .now {
+            let day = Calendar.current.isDateInToday(start) ? "today" : Calendar.current.isDateInTomorrow(start) ? "tomorrow" : start.formatted(.dateTime.weekday(.wide))
+            parts.append("Snow starts \(day) around \(start.formatted(.dateTime.hour()))".replacingOccurrences(of: "  ", with: " ") + ".")
+        } else if let big = f.days.prefix(7).max(by: { $0.snowIn < $1.snowIn }), big.snowIn >= 1 {
+            parts.append("Biggest day \(big.day.formatted(.dateTime.weekday(.wide))), \(big.snowIn.inchesText).")
+        }
+        return parts.joined(separator: " ")
     }
 
     private func verdict(_ inches: Int) -> String {
         switch inches {
         case 24...: "Call in sick?"
-        case 12..<24: "Powder day incoming"
-        case 6..<12: "Fresh snow on the way"
-        case 1..<6: "A little fresh snow"
-        default: "Bluebird week ahead"
+        case 12..<24: "Powder day incoming."
+        case 6..<12: "Fresh snow on the way."
+        case 1..<6: "A little fresh snow."
+        default: "Bluebird week ahead."
         }
     }
 
     @ViewBuilder private func chart(_ f: ResortForecast) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 10) {
+            SnowChart(days: f.snowDays(summit: summit), selected: $selected, height: 210)
+                .animation(.snappy, value: summit)
             HStack {
-                Text("Snow by day").font(.title3.weight(.bold))
+                Text(summit ? "Summit\(f.summitFt.map { " · \($0.formatted()) ft" } ?? "")" : "Mid-mountain\(f.midFt.map { " · \($0.formatted()) ft" } ?? "")")
+                    .font(.footnote.weight(.medium)).foregroundStyle(Brand.label)
                 Spacer()
                 if f.hasSummit {
                     Picker("Elevation", selection: $summit) {
@@ -171,48 +219,37 @@ struct ResortDetailView: View {
                     .frame(width: 150)
                 }
             }
-            Chart(f.days) { day in
-                let value = summit ? (day.summitIn ?? day.snowIn) : day.snowIn
-                BarMark(x: .value("Day", day.day, unit: .day), y: .value("Inches", value))
-                    .foregroundStyle(LinearGradient(colors: [Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
-                    .cornerRadius(4)
-                    .accessibilityLabel(day.day.formatted(.dateTime.weekday(.wide).month().day()))
-                    .accessibilityValue(value.inchesText)
-            }
-            .chartXAxis {
-                AxisMarks(values: .stride(by: .day, count: 2)) { _ in
-                    AxisValueLabel(format: .dateTime.weekday(.abbreviated)).foregroundStyle(Brand.muted)
-                }
-            }
-            .chartYAxis {
-                AxisMarks(position: .leading) { value in
-                    AxisGridLine().foregroundStyle(Brand.line)
-                    AxisValueLabel { if let v = value.as(Double.self) { Text("\(Int(v))″").foregroundStyle(Brand.muted) } }
-                }
-            }
-            .frame(height: 180)
-            .animation(.snappy, value: summit)
-            Text(summit ? "Summit forecast\(f.summitFt.map { " at \($0.formatted()) ft" } ?? "")" : "Mid-mountain forecast\(f.midFt.map { " at \($0.formatted()) ft" } ?? "")")
-                .font(.footnote).foregroundStyle(Brand.muted)
         }
-        .padding(16)
-        .background(Brand.card.opacity(0.5), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+    }
+
+    // The other numbers, quiet, in one glass strip.
+    @ViewBuilder private func facts(_ f: ResortForecast) -> some View {
+        HStack(spacing: 0) {
+            Fact(value: (f.next3DaysIn ?? 0).inches, title: "Next 3 days")
+            Divider().frame(height: 30).overlay(.white.opacity(0.12))
+            Fact(value: (f.next14DaysIn ?? 0).inches, title: "14 days")
+            Divider().frame(height: 30).overlay(.white.opacity(0.12))
+            Fact(value: (f.last48hIn ?? 0).inches, title: "Last 48 hrs")
+            if let t = f.tempF {
+                Divider().frame(height: 30).overlay(.white.opacity(0.12))
+                Fact(value: "\(t)°", title: "Now", snow: false)
+            }
+        }
+        .padding(.vertical, 14)
+        .glassCard(20)
     }
 
     @ViewBuilder private func actions(_ f: ResortForecast) -> some View {
         VStack(spacing: 10) {
             Button { toggleAlert(f) } label: {
-                HStack {
+                HStack(spacing: 8) {
                     if alertBusy { ProgressView().tint(alertOn ? .white : Brand.ink) }
                     Label(alertOn ? "\(f.name) alerts are on" : "Get \(f.name) powder alerts",
                           systemImage: alertOn ? "bell.fill" : "bell.badge.fill")
                         .contentTransition(.symbolEffect(.replace))
                 }
-                .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
             }
-            .buttonStyle(.borderedProminent)
-            .tint(alertOn ? Brand.card : Brand.snow)
-            .foregroundStyle(alertOn ? .white : Brand.ink)
+            .buttonStyle(PrimaryButtonStyle(filled: !alertOn))
             .disabled(alertBusy)
             .accessibilityHint(alertOn ? "Turns off \(f.name) alerts" : "A notification when a big storm lines up here")
             if alertOn {
@@ -227,21 +264,23 @@ struct ResortDetailView: View {
             }
             HStack(spacing: 10) {
                 Button { stayURL = NativeAPI.page("/resorts/\(f.slug)/stay") } label: {
-                    Label("Places to stay", systemImage: "bed.double.fill").frame(maxWidth: .infinity).padding(.vertical, 4)
+                    Label("Places to stay", systemImage: "bed.double.fill").font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity).padding(.vertical, 6)
                 }
+                .glassButton()
                 ShareLink(item: NativeAPI.shareURL("/resorts/\(f.slug)"), message: Text(shareLine(f))) {
-                    Label("Send to crew", systemImage: "person.2.fill").frame(maxWidth: .infinity).padding(.vertical, 4)
+                    Label("Send to crew", systemImage: "person.2.fill").font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity).padding(.vertical, 6)
                 }
+                .glassButton()
             }
-            .buttonStyle(.bordered)
-            .tint(.white)
         }
     }
 
     @ViewBuilder private func dayList(_ f: ResortForecast) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("Day by day").font(.title3.weight(.bold)).padding(.bottom, 8)
-            ForEach(f.days.prefix(10)) { day in
+            Text("Day by day").font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(Brand.label).padding(.bottom, 6)
+            ForEach(Array(f.days.prefix(10).enumerated()), id: \.element.id) { index, day in
                 let value = summit ? (day.summitIn ?? day.snowIn) : day.snowIn
                 HStack(spacing: 12) {
                     Text(Calendar.current.isDateInToday(day.day) ? "Today" : day.day.formatted(.dateTime.weekday(.abbreviated)))
@@ -260,28 +299,29 @@ struct ResortDetailView: View {
                         Text("\(hi)°").foregroundStyle(.white).monospacedDigit()
                     }
                 }
-                .padding(.vertical, 10)
+                .padding(.vertical, 11)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("\(day.day.formatted(.dateTime.weekday(.wide))): \(value > 0 ? "\(value.inchesText) of snow" : "no snow"). \(day.sky ?? ""). High \(day.highF ?? 0), low \(day.lowF ?? 0).")
-                Divider().overlay(Brand.line)
+                if index < min(f.days.count, 10) - 1 { Divider().overlay(.white.opacity(0.1)) }
             }
         }
+        .padding(16)
+        .glassCard(22)
     }
 }
 
-struct StatTile: View {
-    let title: String
+// One quiet number in the facts strip.
+struct Fact: View {
     let value: String
-    var tint: Color = .white
+    let title: String
+    var snow = true
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(value).font(.snowNumber(22)).foregroundStyle(tint)
-            Text(title).font(.caption2.weight(.semibold)).foregroundStyle(Brand.muted).lineLimit(1).minimumScaleFactor(0.8)
+        VStack(spacing: 2) {
+            Text(value).font(.snowNumber(20, weight: .bold)).foregroundStyle(snow && value != "0″" ? Brand.snow : .white)
+            Text(title).font(.caption2.weight(.semibold)).foregroundStyle(Brand.label).lineLimit(1).minimumScaleFactor(0.8)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(12)
-        .background(Brand.card.opacity(0.5), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
     }
 }
