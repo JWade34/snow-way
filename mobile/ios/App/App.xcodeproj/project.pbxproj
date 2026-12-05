@@ -12,6 +12,7 @@
 		72FAEF908CEC4AB948472A24 /* CrewsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A7362A932E58349398678BA /* CrewsView.swift */; };
 		A52919067BABDE21D81B1620 /* AppShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5FD18A317220023FA2E5E73 /* AppShell.swift */; };
 		64E1F11D3E4492FF5651DBB3 /* PowderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354123C5FEA86C5900420161 /* PowderView.swift */; };
+		C10AD8E14D6FB4666867C075 /* NewCrewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCDB0309A8E0DEAB8A23FF12 /* NewCrewView.swift */; };
 		BABF6341895BA71816D4A1B1 /* NativeGrowth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32764DDC77D63B47283DD9F1 /* NativeGrowth.swift */; };
 		DA880E155D3657C9054933D5 /* SnowPile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 584F8B13FF5EA1A8863AD48E /* SnowPile.swift */; };
 		CF98AFF1FE78041E82C2C5AB /* SnowMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D8F9574AD8E02505D1B3E9 /* SnowMapView.swift */; };
@@ -138,6 +139,7 @@
 		3A7362A932E58349398678BA /* CrewsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/CrewsView.swift; sourceTree = "<group>"; };
 		A5FD18A317220023FA2E5E73 /* AppShell.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/AppShell.swift; sourceTree = "<group>"; };
 		354123C5FEA86C5900420161 /* PowderView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/PowderView.swift; sourceTree = "<group>"; };
+		DCDB0309A8E0DEAB8A23FF12 /* NewCrewView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/NewCrewView.swift; sourceTree = "<group>"; };
 		32764DDC77D63B47283DD9F1 /* NativeGrowth.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/NativeGrowth.swift; sourceTree = "<group>"; };
 		584F8B13FF5EA1A8863AD48E /* SnowPile.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/SnowPile.swift; sourceTree = "<group>"; };
 		65D8F9574AD8E02505D1B3E9 /* SnowMapView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/SnowMapView.swift; sourceTree = "<group>"; };
@@ -316,6 +318,7 @@
 				3A7362A932E58349398678BA /* CrewsView.swift */,
 				A5FD18A317220023FA2E5E73 /* AppShell.swift */,
 				354123C5FEA86C5900420161 /* PowderView.swift */,
+				DCDB0309A8E0DEAB8A23FF12 /* NewCrewView.swift */,
 				32764DDC77D63B47283DD9F1 /* NativeGrowth.swift */,
 				584F8B13FF5EA1A8863AD48E /* SnowPile.swift */,
 				65D8F9574AD8E02505D1B3E9 /* SnowMapView.swift */,
@@ -594,6 +597,7 @@
 				72FAEF908CEC4AB948472A24 /* CrewsView.swift in Sources */,
 				A52919067BABDE21D81B1620 /* AppShell.swift in Sources */,
 				64E1F11D3E4492FF5651DBB3 /* PowderView.swift in Sources */,
+				C10AD8E14D6FB4666867C075 /* NewCrewView.swift in Sources */,
 				BABF6341895BA71816D4A1B1 /* NativeGrowth.swift in Sources */,
 				DA880E155D3657C9054933D5 /* SnowPile.swift in Sources */,
 				CF98AFF1FE78041E82C2C5AB /* SnowMapView.swift in Sources */,

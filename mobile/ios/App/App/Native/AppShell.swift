@@ -115,6 +115,10 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         var path = url.path.isEmpty ? "/" : url.path
         if let q = url.query { path += "?" + q }
         if let f = url.fragment { path += "#" + f }
+        if url.path == "/crew/new" || url.path == "/notifications" || url.path == "/plan" && url.query == nil {
+            shell.route(url.path) // these have native screens
+            return true
+        }
         let parts = url.path.split(separator: "/")
         if parts.count == 2, parts[0] == "resorts", url.fragment == nil {
             nav.pushViewController(BarHost(rootView: ResortDetailView(slug: String(parts[1])).preferredColorScheme(.dark)), animated: true)
@@ -155,6 +159,10 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
             }
         } else if clean == "/ski-resorts-near-me" {
             selectedIndex = 1
+        } else if clean == "/crew/new" {
+            selectedIndex = 2
+            crewNav.popToRootViewController(animated: false)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { NotificationCenter.default.post(name: .snowWayNewCrew, object: nil) }
         } else if clean == "/crew" {
             selectedIndex = 2
             crewNav.popToRootViewController(animated: false)

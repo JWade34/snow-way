@@ -224,6 +224,8 @@ enum SavedCopy {
 extension Notification.Name {
     // Posted when the phone gets a connection back, or the app comes back to the screen: screens that couldn't load try again.
     static let snowWayReconnect = Notification.Name("snowWayReconnect")
+    // Opens the native "Start a crew" (a /crew/new link from a page, Siri or a notification).
+    static let snowWayNewCrew = Notification.Name("snowWayNewCrew")
 }
 
 // Watches the connection. Started once at launch.

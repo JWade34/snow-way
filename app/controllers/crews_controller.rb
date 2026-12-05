@@ -3,6 +3,9 @@
 class CrewsController < ApplicationController
   include CrewCookies
   skip_forgery_protection only: :unsubscribe # one-click unsubscribe POSTs from mail clients
+  # The iPhone app's native "Start a crew" (no page or cookie to carry a form token). It gets back a one-time claim
+  # link that its web view opens, so the crew is remembered on the phone exactly like a crew made on the website.
+  skip_forgery_protection only: :create, if: -> { request.headers["X-SnowWay-Native"] == "1" }
   before_action :find_crew, only: [ :show, :join, :leave, :rename, :rsvp, :home, :claim, :email, :get_app ]
   before_action :resort_names, only: [ :new, :show ]
 
@@ -39,7 +42,10 @@ class CrewsController < ApplicationController
     if crew.save
       remember(crew, member)
       track_crew("crew_created", crew, member)
+      return render(json: native_crew(crew, member)) if request.format.json?
       redirect_to crew_page_path(crew.token, created: 1)
+    elsif request.format.json?
+      render json: { error: "Give your crew a name." }, status: :unprocessable_entity
     else
       redirect_to new_crew_path, alert: "Give your crew a name."
     end
@@ -151,6 +157,13 @@ class CrewsController < ApplicationController
   private
 
   # A resort picked by slug (a link from a resort page) or by its name typed into the picker.
+  def native_crew(crew, member)
+    url = "https://snowway.app/crew/#{crew.token}"
+    key = Rails.application.message_verifier(:crew_claim).generate(member.id, purpose: crew.token, expires_in: 2.days)
+    { token: crew.token, name: crew.name, url: url, claim_path: crew_claim_path(crew.token, key: key),
+      invite_text: crew.invite_text(url, crew.lead, from: member) }
+  end
+
   def chosen_resort
     Resort.find_by(slug: params[:resort_slug].presence) ||
       Resort.match_name(params[:resort_name])

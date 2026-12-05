@@ -51,6 +51,7 @@ final class CrewsStore {
 
 // The Crew tab: your crews as cards (this week's pick, who's in), with sharing to the group chat up front.
 struct CrewsView: View {
+    @State private var creating = false
     @State private var store = CrewsStore()
     @State private var pasteMiss = false
     @State private var shareTick = 0
@@ -66,7 +67,7 @@ struct CrewsView: View {
                     empty
                 } else {
                     ForEach(store.crews) { crew in CrewCard(crew: crew) }
-                    Button { AppShell.openWeb("/crew/new") } label: {
+                    Button { creating = true } label: {
                         Label("Start another crew", systemImage: "plus.circle.fill").font(.headline)
                     }
                     .padding(.top, 4)
@@ -75,6 +76,14 @@ struct CrewsView: View {
             .padding()
             .readableColumn()
         }
+        .sheet(isPresented: $creating) {
+            NewCrewView { token in
+                creating = false
+                guard token != nil else { return }
+                Task { try? await Task.sleep(for: .seconds(1.5)); await store.load() } // after the web view remembers it
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .snowWayNewCrew)) { _ in creating = true }
         .background(Brand.ink)
         .tint(.white)
         .refreshable { await store.load() }
@@ -87,7 +96,7 @@ struct CrewsView: View {
             Text("Where can your whole crew ski?").font(.title.weight(.heavy)).multilineTextAlignment(.center)
             Text("Make one link for the group chat. Everyone adds their pass, and SnowWay ranks the resorts you can all ski by this week's snow.")
                 .font(.body).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
-            Button("Start a crew") { AppShell.openWeb("/crew/new") }
+            Button("Start a crew") { creating = true }
                 .buttonStyle(PrimaryButtonStyle())
             // Got an invite: paste the copied link (from Safari's "Get it" or the text) and the crew opens.
             VStack(spacing: 6) {
