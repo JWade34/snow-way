@@ -319,7 +319,7 @@ struct PlanView: View {
         VStack(alignment: .leading, spacing: 10) {
             SectionLabel("Your trips").padding(.horizontal)
             ForEach(store.trips) { trip in
-                Button { AppShell.openWeb(trip.url) } label: {
+                Button { AppShell.openTrip(trip.token) } label: {
                     HStack(spacing: 14) {
                         Image(systemName: "figure.skiing.downhill").font(.title2).foregroundStyle(Brand.snow)
                             .frame(width: 44, height: 44).background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
@@ -883,7 +883,7 @@ struct TripReadyView: View {
             .simultaneousGesture(TapGesture().onEnded { Analytics.capture("trip_share_tapped", ["from": "trip_ready"]) })
             Button("Open the trip page") {
                 done()
-                AppShell.openWeb("/trip/\(made.token)")
+                AppShell.openTrip(made.token)
             }
             .font(.subheadline.weight(.semibold)).foregroundStyle(.white)
             Spacer()

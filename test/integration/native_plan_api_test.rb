@@ -85,4 +85,27 @@ class NativePlanApiTest < ActionDispatch::IntegrationTest
   ensure
     ActionController::Base.allow_forgery_protection = false
   end
+
+  test "the app's trip screen gets the trip as data, answers Maybe, and the maker can cancel" do
+    native = { "X-SnowWay-Native" => "1", "Accept" => "application/json", "User-Agent" => "SnowWay/2 SnowWayApp/1.0 (iOS) SnowWayTabs/1" }
+    starts = Date.current + 3
+    post "/plan", params: { resort: resorts(:vail).slug, starts_on: starts.iso8601, ends_on: (starts + 1).iso8601 }, headers: native
+    token = response.parsed_body["token"]
+
+    get "/trip/#{token}", headers: { "Accept" => "application/json" }
+    body = response.parsed_body
+    assert_equal "in", body["status"]
+    assert body["creator"]
+    assert_equal 1, body["going"].size
+    assert_match %r{\A/resorts/vail/stay\?checkin=#{starts.iso8601}}, body["stay_path"]
+
+    post "/trip/#{token}/rsvp", params: { status: "maybe" }, headers: native
+    assert_equal true, response.parsed_body["ok"]
+    get "/trip/#{token}", headers: { "Accept" => "application/json" }
+    assert_equal "maybe", response.parsed_body["status"]
+
+    delete "/trip/#{token}", headers: native
+    assert_equal true, response.parsed_body["ok"]
+    assert_nil Trip.find_by(token: token)
+  end
 end

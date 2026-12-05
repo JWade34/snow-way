@@ -1,0 +1,329 @@
+import SwiftUI
+
+// One trip, native: the snow for your dates and the countdown, who's in, I'm in / Maybe (big until you answer, then
+// one line), the next step (get the crew in, or book a place for everyone), places to stay and flights through our
+// stay page (so the bookings earn), and add to calendar.
+struct TripPage: Codable {
+    struct Resort: Codable { let slug: String; let name: String; let airport: String? }
+    struct Crew: Codable { let token: String; let name: String }
+    struct Option: Codable, Hashable { let key: String; let label: String }
+
+    let token: String
+    let title: String
+    let url: String
+    let shareUrl: String
+    let shareText: String
+    let resort: Resort
+    let crew: Crew
+    let dates: String
+    let countdown: String
+    let over: Bool
+    let adults: Int
+    let forecast: Bool
+    let forecastInches: Int?
+    let oddsPercent: Int?
+    let oddsMonth: String?
+    let forecastFrom: String
+    let meId: Int?
+    let status: String?
+    let creator: Bool
+    let statuses: [Option]
+    let going: [String]
+    let waiting: [String]
+    let stayPath: String
+    let calendarUrl: String
+
+    enum CodingKeys: String, CodingKey {
+        case token, title, url, resort, crew, dates, countdown, over, adults, forecast, status, creator, statuses, going, waiting
+        case shareUrl = "share_url", shareText = "share_text", forecastInches = "forecast_inches", oddsPercent = "odds_percent"
+        case oddsMonth = "odds_month", forecastFrom = "forecast_from", meId = "me_id", stayPath = "stay_path", calendarUrl = "calendar_url"
+    }
+}
+
+@MainActor @Observable
+final class TripStore {
+    let token: String
+    var page: TripPage?
+    var failed = false
+    private var saveName: String { "trip-\(token)" }
+
+    init(token: String) {
+        self.token = token
+        page = SavedCopy.read(TripPage.self, saveName)
+    }
+
+    func load() async {
+        var request = URLRequest(url: url("/trip/\(token)"), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        await CrewPageStore.addCrewCookies(to: &request)
+        guard let data = try? await NativeAPI.fetch(request), let p = try? JSONDecoder().decode(TripPage.self, from: data) else {
+            if page == nil { failed = true }
+            return
+        }
+        page = p
+        failed = false
+        SavedCopy.write(data, as: saveName)
+    }
+
+    func answer(_ status: String) async {
+        _ = await send("POST", "/trip/\(token)/rsvp", body: "status=\(status)")
+        Analytics.capture("trip_rsvp", ["answer": status, "from": "native"])
+        await load()
+    }
+
+    func cancel() async -> Bool {
+        let ok = await send("DELETE", "/trip/\(token)", body: nil)
+        if ok { Analytics.capture("trip_cancelled", ["from": "native"]) }
+        return ok
+    }
+
+    private func send(_ method: String, _ path: String, body: String?) async -> Bool {
+        var request = URLRequest(url: url(path), timeoutInterval: 15)
+        request.httpMethod = method
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("1", forHTTPHeaderField: "X-SnowWay-Native")
+        if let body {
+            request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+            request.httpBody = body.data(using: .utf8)
+        }
+        await CrewPageStore.addCrewCookies(to: &request)
+        return (try? await NativeAPI.fetch(request)) != nil
+    }
+
+    private func url(_ path: String) -> URL {
+        var parts = URLComponents(url: NativeAPI.base, resolvingAgainstBaseURL: false)!
+        parts.path = path
+        return parts.url!
+    }
+}
+
+struct TripView: View {
+    @State private var store: TripStore
+    @State private var changing = false
+    @State private var answering: String?
+    @State private var copied = false
+    @State private var confirmCancel = false
+    @State private var calendar: URL?
+    @Environment(\.dismiss) private var dismiss
+
+    init(token: String) { _store = State(initialValue: TripStore(token: token)) }
+
+    var body: some View {
+        ScrollView {
+            if let p = store.page {
+                VStack(alignment: .leading, spacing: 20) {
+                    hero(p)
+                    whosIn(p)
+                    if p.status == nil || changing { ask(p) }
+                    nextStep(p)
+                    if p.status != nil && !changing { answeredLine(p) }
+                    stay(p)
+                    links(p)
+                }
+                .padding()
+                .padding(.bottom, 24)
+                .readableColumn()
+            } else if store.failed {
+                WaitingForConnection(what: "this trip", rows: 4) { await store.load() }.padding(.top, 20)
+            } else {
+                VStack(spacing: 16) { LoadingBlock(height: 220, radius: 26); LoadingRows(count: 3) }.padding()
+            }
+        }
+        .background { SkyBackground(mood: mood, height: 480).ignoresSafeArea() }
+        .navigationTitle("")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .refreshable { await store.load() }
+        .task { await store.load() }
+        .onAppear { Analytics.screen("trip") }
+        .sheet(item: $calendar) { url in SafariSheet(url: url).ignoresSafeArea() }
+        .confirmationDialog("Cancel this trip?", isPresented: $confirmCancel, titleVisibility: .visible) {
+            Button("Cancel the trip", role: .destructive) {
+                Task { if await store.cancel() { dismiss() } }
+            }
+        } message: { Text("The crew stays. Everyone in the crew can still see the snow.") }
+        .sensoryFeedback(.success, trigger: copied) { _, now in now }
+        .animation(.snappy, value: store.page?.status)
+        .animation(.snappy, value: changing)
+        .tint(.white)
+        .preferredColorScheme(.dark)
+    }
+
+    private var mood: SkyMood {
+        guard let p = store.page else { return .cloudy }
+        let inches = p.forecastInches ?? 0
+        return inches >= 12 ? .storm : inches > 0 ? .snowing : (p.forecast ? .bluebird : .snowing)
+    }
+
+    // The snow for your dates and how long until you go.
+    private func hero(_ p: TripPage) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("\(p.resort.name) · \(p.dates)".uppercased()).font(.caption.weight(.heavy)).tracking(1.2).foregroundStyle(Brand.label)
+                    .lineLimit(1).minimumScaleFactor(0.8)
+                Spacer()
+                Text(p.countdown).font(.caption.weight(.heavy)).padding(.horizontal, 10).padding(.vertical, 5)
+                    .background(.white, in: Capsule()).foregroundStyle(Brand.ink)
+            }
+            Text(p.crew.name).font(.largeTitle.weight(.heavy)).lineLimit(2).minimumScaleFactor(0.7)
+            HStack(alignment: .lastTextBaseline, spacing: 8) {
+                if p.forecast, let inches = p.forecastInches, inches > 0 {
+                    bigNumber("\(inches)″")
+                    Text("forecast for your dates").font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
+                } else if p.forecast {
+                    Text("No new snow in the forecast yet").font(.title3.weight(.bold))
+                } else if let pct = p.oddsPercent, let month = p.oddsMonth {
+                    bigNumber("\(pct)%")
+                    Text("of \(month) days get a powder day").font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
+                }
+            }
+            if !p.forecast, let from = NativeAPI.dayFormatter.date(from: p.forecastFrom) {
+                Text("The live forecast for your dates starts \(from.formatted(.dateTime.month(.abbreviated).day())).")
+                    .font(.footnote).foregroundStyle(Brand.label)
+            }
+        }
+        .padding(20)
+        .glassCard(26)
+    }
+
+    private func bigNumber(_ text: String) -> some View {
+        Text(text).font(.snowNumber(56))
+            .foregroundStyle(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+            .shadow(color: Brand.snow.opacity(0.35), radius: 16, y: 4)
+    }
+
+    private func whosIn(_ p: TripPage) -> some View {
+        HStack(spacing: 12) {
+            HStack(spacing: -8) {
+                ForEach(Array(p.going.prefix(6).enumerated()), id: \.offset) { _, name in
+                    Text(String(name.prefix(1)).uppercased()).font(.headline.weight(.heavy)).foregroundStyle(Brand.ink)
+                        .frame(width: 38, height: 38).background(Brand.ice, in: Circle())
+                        .overlay(Circle().strokeBorder(Brand.ink, lineWidth: 3))
+                }
+            }
+            VStack(alignment: .leading, spacing: 2) {
+                Text(p.going.isEmpty ? "Nobody's in yet" : "\(p.going.count) in: \(p.going.formatted(.list(type: .and)))")
+                    .font(.headline)
+                if !p.waiting.isEmpty {
+                    Text("Waiting on \(p.waiting.formatted(.list(type: .and)))").font(.subheadline).foregroundStyle(Brand.label)
+                }
+            }
+            Spacer(minLength: 0)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    // Not answered (or changing): the question, big.
+    private func ask(_ p: TripPage) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Coming on this trip?").font(.title3.weight(.bold))
+            HStack(spacing: 8) {
+                ForEach(p.statuses, id: \.key) { o in
+                    Button {
+                        answering = o.key
+                        Task { await store.answer(o.key); answering = nil; changing = false }
+                    } label: {
+                        HStack(spacing: 6) {
+                            if answering == o.key { ProgressView().controlSize(.mini).tint(o.key == "in" ? Brand.ink : .white) }
+                            Text(o.label).font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                        }
+                        .frame(maxWidth: .infinity).padding(.vertical, 12)
+                        .foregroundStyle(o.key == "in" ? Brand.ink : .white)
+                        .background(o.key == "in" ? Color.white : Color.white.opacity(0.1), in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(answering != nil)
+                }
+            }
+            .sensoryFeedback(.selection, trigger: answering)
+        }
+        .padding(18)
+        .glassCard(22)
+    }
+
+    private func answeredLine(_ p: TripPage) -> some View {
+        let label = p.statuses.first { $0.key == p.status }?.label ?? ""
+        return HStack {
+            Image(systemName: p.status == "in" ? "checkmark.circle.fill" : p.status == "maybe" ? "questionmark.circle.fill" : "xmark.circle.fill")
+            Text("You said: \(label)").font(.subheadline.weight(.semibold))
+            Spacer()
+            Button("Change") { changing = true }.font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
+        }
+        .padding(14)
+        .glassCard(18)
+    }
+
+    // The one thing to do next: get the crew in, or book a place for everyone.
+    @ViewBuilder private func nextStep(_ p: TripPage) -> some View {
+        VStack(spacing: 10) {
+            if !p.waiting.isEmpty || p.going.count < 2 {
+                ShareLink(item: URL(string: p.shareUrl)!, message: Text(p.shareText)) {
+                    Label(p.waiting.isEmpty ? "Invite the crew" : "Get \(p.waiting.prefix(2).formatted(.list(type: .and))) in", systemImage: "message.fill")
+                }
+                .buttonStyle(PrimaryButtonStyle())
+                .simultaneousGesture(TapGesture().onEnded { Analytics.capture("trip_share_tapped", ["from": "trip"]) })
+            } else {
+                Button { openStay(p) } label: { Label("Book a place for \(p.adults)", systemImage: "bed.double.fill") }
+                    .buttonStyle(PrimaryButtonStyle())
+            }
+            Button {
+                UIPasteboard.general.string = p.shareUrl
+                copied = true
+                Task { try? await Task.sleep(for: .seconds(2)); copied = false }
+            } label: {
+                Label(copied ? "Copied" : "Copy trip link", systemImage: copied ? "checkmark" : "link")
+                    .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, 6)
+            }
+            .glassButton()
+        }
+    }
+
+    // Lodging and flights for the dates and group size, on our stay page (Stay22 turns those into paid links there).
+    private func stay(_ p: TripPage) -> some View {
+        Button { openStay(p) } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "bed.double.fill").font(.title3).foregroundStyle(Brand.ink)
+                    .frame(width: 44, height: 44).background(.white, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Places to stay\(p.resort.airport != nil ? " and flights" : "")").font(.subheadline.weight(.bold)).foregroundStyle(.white)
+                    Text("\(p.dates) · for \(p.adults)").font(.subheadline).foregroundStyle(Brand.label)
+                }
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote.weight(.bold)).foregroundStyle(Brand.label)
+            }
+            .padding(14)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .glassCard(20)
+    }
+
+    private func links(_ p: TripPage) -> some View {
+        VStack(spacing: 14) {
+            HStack(spacing: 10) {
+                Button { calendar = URL(string: p.calendarUrl) } label: {
+                    Label("Add to calendar", systemImage: "calendar.badge.plus").font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity).padding(.vertical, 6)
+                }
+                .glassButton()
+                Button { AppShell.push(ResortDetailView(slug: p.resort.slug)) } label: {
+                    Label("Forecast", systemImage: "snowflake").font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity).padding(.vertical, 6)
+                }
+                .glassButton()
+            }
+            Button { AppShell.openCrew(p.crew.token) } label: { Label("\(p.crew.name) crew", systemImage: "person.3.fill") }
+                .font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
+            if p.creator {
+                Button("Cancel this trip") { confirmCancel = true }
+                    .font(.footnote.weight(.semibold)).foregroundStyle(Brand.muted)
+            }
+        }
+        .padding(.top, 4)
+    }
+
+    private func openStay(_ p: TripPage) {
+        Analytics.capture("stay_tapped", ["resort": p.resort.slug, "from": "trip", "storm_dates": false])
+        AppShell.openWeb(p.stayPath)
+    }
+}

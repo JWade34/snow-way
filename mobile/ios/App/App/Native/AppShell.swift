@@ -122,6 +122,11 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         var path = url.path.isEmpty ? "/" : url.path
         if let q = url.query { path += "?" + q }
         if let f = url.fragment { path += "#" + f }
+        let tripParts = url.path.split(separator: "/")
+        if tripParts.count == 2, tripParts[0] == "trip", tripParts[1].count == 8, url.query == nil, url.fragment == nil {
+            openTrip(String(tripParts[1])) // a trip link on a web page: the native trip screen
+            return true
+        }
         let crewParts = url.path.split(separator: "/")
         if crewParts.count == 2, crewParts[0] == "crew", crewParts[1].count == 8, url.query == nil, url.fragment == nil, crewParts[1] != "find" {
             openCrew(String(crewParts[1])) // a crew link on a web page: the native crew screen
@@ -158,6 +163,9 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         current?.route("/plan")
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { NotificationCenter.default.post(name: .snowWayPlanCrew, object: token) }
     }
+
+    // A trip's page: the native screen, pushed in the current tab.
+    static func openTrip(_ token: String) { push(TripView(token: token)) }
 
     // A crew's page: the native screen, in the Crew tab.
     static func openCrew(_ token: String) {
@@ -203,6 +211,8 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         } else if clean == "/crew" {
             selectedIndex = 2
             crewNav.popToRootViewController(animated: false)
+        } else if parts.count == 2, parts[0] == "trip", parts[1].count == 8, !path.contains("?"), !path.contains("#") {
+            Self.openTrip(parts[1]) // a trip link (notification, Siri): the native trip screen in the current tab
         } else if clean.hasPrefix("/crew/"), parts.count == 2, parts[1].count == 8, !path.contains("?"), !path.contains("#") {
             // A crew link with nothing extra: the native crew screen. Invites (?from=), claims and #sections stay web.
             crewNav.popToRootViewController(animated: false)

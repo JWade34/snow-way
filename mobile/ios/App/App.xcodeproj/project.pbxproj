@@ -13,6 +13,7 @@
 		72FAEF908CEC4AB948472A24 /* CrewsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A7362A932E58349398678BA /* CrewsView.swift */; };
 		A52919067BABDE21D81B1620 /* AppShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5FD18A317220023FA2E5E73 /* AppShell.swift */; };
 		64E1F11D3E4492FF5651DBB3 /* PowderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354123C5FEA86C5900420161 /* PowderView.swift */; };
+		32804F56096DEE4625FBC481 /* TripView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 883668B90153D18929CB9FDE /* TripView.swift */; };
 		3573A36CBD6024553ACB174B /* CrewDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50D24EAA35322722CCFC4039 /* CrewDetailView.swift */; };
 		C10AD8E14D6FB4666867C075 /* NewCrewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCDB0309A8E0DEAB8A23FF12 /* NewCrewView.swift */; };
 		BABF6341895BA71816D4A1B1 /* NativeGrowth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32764DDC77D63B47283DD9F1 /* NativeGrowth.swift */; };
@@ -144,6 +145,7 @@
 		3A7362A932E58349398678BA /* CrewsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/CrewsView.swift; sourceTree = "<group>"; };
 		A5FD18A317220023FA2E5E73 /* AppShell.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/AppShell.swift; sourceTree = "<group>"; };
 		354123C5FEA86C5900420161 /* PowderView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/PowderView.swift; sourceTree = "<group>"; };
+		883668B90153D18929CB9FDE /* TripView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/TripView.swift; sourceTree = "<group>"; };
 		50D24EAA35322722CCFC4039 /* CrewDetailView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/CrewDetailView.swift; sourceTree = "<group>"; };
 		DCDB0309A8E0DEAB8A23FF12 /* NewCrewView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/NewCrewView.swift; sourceTree = "<group>"; };
 		32764DDC77D63B47283DD9F1 /* NativeGrowth.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/NativeGrowth.swift; sourceTree = "<group>"; };
@@ -329,6 +331,7 @@
 				3A7362A932E58349398678BA /* CrewsView.swift */,
 				A5FD18A317220023FA2E5E73 /* AppShell.swift */,
 				354123C5FEA86C5900420161 /* PowderView.swift */,
+				883668B90153D18929CB9FDE /* TripView.swift */,
 				50D24EAA35322722CCFC4039 /* CrewDetailView.swift */,
 				DCDB0309A8E0DEAB8A23FF12 /* NewCrewView.swift */,
 				32764DDC77D63B47283DD9F1 /* NativeGrowth.swift */,
@@ -612,6 +615,7 @@
 				72FAEF908CEC4AB948472A24 /* CrewsView.swift in Sources */,
 				A52919067BABDE21D81B1620 /* AppShell.swift in Sources */,
 				64E1F11D3E4492FF5651DBB3 /* PowderView.swift in Sources */,
+				32804F56096DEE4625FBC481 /* TripView.swift in Sources */,
 				3573A36CBD6024553ACB174B /* CrewDetailView.swift in Sources */,
 				C10AD8E14D6FB4666867C075 /* NewCrewView.swift in Sources */,
 				BABF6341895BA71816D4A1B1 /* NativeGrowth.swift in Sources */,

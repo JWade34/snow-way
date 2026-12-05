@@ -4,12 +4,15 @@ class TripsController < ApplicationController
   include CrewCookies
 
   before_action :find_trip
+  # The iPhone app's native trip screen answers and cancels with its crew cookie, not a page's form token.
+  skip_forgery_protection only: [ :rsvp, :destroy ], if: -> { request.headers["X-SnowWay-Native"] == "1" }
 
   def show
     @crew = @trip.crew
     @me = crew_member_for(@crew)
     @status = @trip.status_for(@me)
     @inviter = @crew.members.find_by(id: params[:from]) unless @me
+    render json: native_trip_page if request.format.json?
   end
 
   def rsvp
@@ -20,6 +23,7 @@ class TripsController < ApplicationController
     newly_in = status == "in" && rsvp.status != "in"
     rsvp.update!(status: status)
     TripAlerts.friend_joined(@trip.reload, me) if newly_in && @trip.created_by_id != me.id
+    return render(json: { ok: true }) if request.format.json?
     redirect_to trip_page_path(@trip.token, joined: (status == "in" ? 1 : nil))
   end
 
@@ -29,6 +33,7 @@ class TripsController < ApplicationController
     return redirect_to(trip_page_path(@trip.token)) unless me && @trip.created_by_id == me.id
     name = @trip.resort.name
     @trip.destroy
+    return render(json: { ok: true, crew_token: @trip.crew.token }) if request.format.json?
     redirect_to crew_page_path(@trip.crew.token), notice: "Your #{name} trip is cancelled. The crew is still here."
   end
 
@@ -55,5 +60,27 @@ class TripsController < ApplicationController
 
   def find_trip
     @trip = Trip.includes(:resort, :rsvps, crew: :members).find_by!(token: params[:token])
+  end
+
+  private def native_trip_page
+    url = trip_page_url(@trip.token, host: "snowway.app", protocol: "https")
+    going, waiting = @trip.going, @trip.waiting
+    odds = @trip.powder_odds unless @trip.forecast?
+    {
+      token: @trip.token, title: @trip.title, url: url, share_url: @me ? "#{url}?from=#{@me.id}" : url,
+      share_text: "#{@trip.title}, #{@trip.dates_label}. #{going.size} of us #{going.size == 1 ? "is" : "are"} in. Who's coming?",
+      resort: { slug: @trip.resort.slug, name: @trip.resort.name, airport: @trip.resort.nearest_airport_code },
+      crew: { token: @crew.token, name: @crew.name },
+      dates: @trip.dates_label, starts_on: @trip.starts_on.iso8601, ends_on: @trip.ends_on.iso8601,
+      countdown: @trip.countdown_label, over: @trip.over?, adults: @trip.adults,
+      forecast: @trip.forecast?, forecast_inches: (@trip.forecast_inches if @trip.forecast?),
+      odds_percent: odds&.first, odds_month: (Date::MONTHNAMES[@trip.starts_on.month] if odds),
+      forecast_from: (@trip.ends_on - (Trip::FORECAST_DAYS - 1)).iso8601,
+      me_id: @me&.id, status: @status, creator: @me.present? && @trip.created_by_id == @me.id,
+      statuses: TripRsvp::STATUSES.map { |k, v| { key: k, label: v } },
+      going: going.map(&:display_name), waiting: waiting.map(&:display_name),
+      stay_path: "/resorts/#{@trip.resort.slug}/stay?checkin=#{@trip.starts_on.iso8601}&checkout=#{@trip.ends_on.iso8601}&adults=#{@trip.adults}&utm_source=ios_app&utm_medium=app&utm_campaign=trip",
+      calendar_url: trip_calendar_url(@trip.token, host: "snowway.app", protocol: "https")
+    }
   end
 end
