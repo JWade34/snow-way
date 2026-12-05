@@ -117,6 +117,17 @@
             if (evt === 'click' && a.hasAttribute('data-tab') && window.snowwayTab) window.snowwayTab(e, a)
             var href = a.getAttribute('href') || ''
             if (href.charAt(0) === '/' || href.charAt(0) === '#' || a.origin === location.origin) e.stopImmediatePropagation()
+            // SnowWay 2.0: a SnowWay link opens as its own native screen, so back and swipe go one page at a time
+            // (a resort opens the native forecast). Same-page #sections, new tabs and Turbo method links stay put.
+            if (evt === 'click' && document.documentElement.classList.contains('native-tabs') && a.origin === location.origin &&
+                !a.hasAttribute('data-turbo-method') && a.target !== '_blank' && !e.metaKey &&
+                !(a.pathname === location.pathname && a.search === location.search && a.hash)) {
+              var sw = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.SnowWay
+              if (sw && sw.openPage) {
+                e.preventDefault()
+                sw.openPage({ path: a.pathname + a.search + a.hash })
+              }
+            }
           }, true)
         })
         var stay22Loaded = false

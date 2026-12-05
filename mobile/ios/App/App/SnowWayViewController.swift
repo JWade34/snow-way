@@ -79,6 +79,20 @@ final class CancelledLoadGuard: NSObject, WKNavigationDelegate {
 
     override func forwardingTarget(for aSelector: Selector!) -> Any? { inner }
 
+    // A tapped link to another snowway.app page opens as its own screen, so back and swipe go one page at a time.
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping @MainActor @Sendable (WKNavigationActionPolicy) -> Void) {
+        if navigationAction.navigationType == .linkActivated, navigationAction.targetFrame?.isMainFrame != false,
+           let url = navigationAction.request.url, MainActor.assumeIsolated({ AppShell.openTappedLink(url, from: webView.url) }) {
+            decisionHandler(.cancel)
+            return
+        }
+        if let capacitor = inner as? WebViewDelegationHandler {
+            capacitor.webView(webView, decidePolicyFor: navigationAction) { policy in decisionHandler(policy) }
+        } else {
+            decisionHandler(.allow)
+        }
+    }
+
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
         guard !Self.isReplaced(error) else { return }
         inner.webView?(webView, didFail: navigation, withError: error)

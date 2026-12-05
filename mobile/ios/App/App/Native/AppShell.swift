@@ -106,6 +106,25 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         if let shell = current { shell.route(path) } else { pendingPath = path }
     }
 
+    // A link tapped inside a pushed web page: a new screen for it (a resort opens natively). Returns false to let the
+    // web view handle it (other sites, the same page with a #section, the hidden launch page).
+    static func openTappedLink(_ url: URL, from page: URL?) -> Bool {
+        guard let shell = current, let host = shell.web.parent as? WebTabHost, let nav = host.navigationController,
+              nav.viewControllers.first !== host, url.host == SnowWayAPI.base.host else { return false }
+        if let page, page.path == url.path, page.query == url.query { return false } // a #section on this page
+        var path = url.path.isEmpty ? "/" : url.path
+        if let q = url.query { path += "?" + q }
+        if let f = url.fragment { path += "#" + f }
+        let parts = url.path.split(separator: "/")
+        if parts.count == 2, parts[0] == "resorts", url.fragment == nil {
+            nav.pushViewController(BarHost(rootView: ResortDetailView(slug: String(parts[1])).preferredColorScheme(.dark)), animated: true)
+            return true
+        }
+        host.lastURL = page
+        nav.pushViewController(WebTabHost(shell: shell, root: path), animated: true)
+        return true
+    }
+
     // A web page for a native screen's button (a crew, a resort's full page, "start a crew"): pushed in the current tab.
     static func openWeb(_ path: String) {
         guard let shell = current, let nav = shell.selectedNav else { return }
@@ -196,6 +215,14 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
             if !host.needsLoad, let url = host.lastURL, url != web.webView?.url { load { self.web.load(url: url) }; return }
             if host.lastURL == nil { host.needsLoad = true }
         }
+        #if DEBUG
+        // Screenshots: SNOWWAY_TAP_LINK=<css selector> taps that link on the first pushed page, to check back goes one step.
+        if let selector = ProcessInfo.processInfo.environment["SNOWWAY_TAP_LINK"], host.navigationController?.viewControllers.count == 2 {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in
+                self?.web.webView?.evaluateJavaScript("var a=document.querySelector('\(selector)'); a && a.click()")
+            }
+        }
+        #endif
         if host.needsLoad {
             host.needsLoad = false
             let path = host.lastPath ?? host.root
@@ -254,7 +281,8 @@ final class WebTabHost: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = UIColor(Brand.ink)
+        // The top of the app skin's sky (application.css), so the strip under the back bar runs into the page.
+        view.backgroundColor = UIColor(red: 34 / 255, green: 66 / 255, blue: 106 / 255, alpha: 1)
         navigationItem.largeTitleDisplayMode = .never
     }
 

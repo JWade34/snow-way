@@ -18,13 +18,25 @@ public class SnowWayPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "setPass", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "apnsToken", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "shareImage", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "openNative", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "openNative", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "openPage", returnType: CAPPluginReturnPromise)
     ]
 
     // 2.0: a web page asks for a native screen (a resort forecast link tapped inside Crew, Plan or Alerts).
     @objc func openNative(_ call: CAPPluginCall) {
         let path = call.getString("path") ?? ""
         DispatchQueue.main.async { AppShell.route(path) }
+        call.resolve()
+    }
+
+    // 2.0: a SnowWay link tapped on a web page opens as its own screen, so back goes one page at a time.
+    @objc func openPage(_ call: CAPPluginCall) {
+        let path = call.getString("path") ?? ""
+        let page = bridge?.webView?.url
+        DispatchQueue.main.async {
+            guard path.hasPrefix("/"), let url = URL(string: SnowWayAPI.base.absoluteString + path) else { return }
+            if !AppShell.openTappedLink(url, from: page) { AppShell.current?.web.load(path: path) }
+        }
         call.resolve()
     }
 

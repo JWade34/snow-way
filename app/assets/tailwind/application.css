@@ -118,3 +118,33 @@ a[href$="/affiliate-disclosure"]:hover { opacity: 0.8; }
 #app-loading { position: fixed; left: 0; top: env(safe-area-inset-top); height: 3px; width: 100%; z-index: 9999; background: #22d3ee;
   transform-origin: left; animation: app-loading 2.5s ease-out forwards; }
 @keyframes app-loading { from { transform: scaleX(0.05); } to { transform: scaleX(0.85); } }
+
+/* ---- SnowWay 2.0 app skin ----
+   Inside the native app (2.0 builds send SnowWayTabs), web pages (stays, guides, crew and trip pages) open under a
+   native back bar. They drop the website's own header, footer and "Get the app" buttons, use the iPhone's system
+   font, sit on the app's sky, and use the app's colors: white for actions, cyan only for snow. Booking and
+   Amazon links are untouched, so every affiliate link still earns. The website itself never gets these rules. */
+.native-tabs body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
+  background: linear-gradient(180deg, #22426a 0, #142039 260px, #0f172a 520px) no-repeat, #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+.native-tabs header[data-controller~="install"],
+.native-tabs body > footer,
+.native-tabs [data-install-target="button"],
+.native-tabs a[href="/app"], .native-tabs a[href^="/app?"] { display: none !important; }
+.native-tabs h1, .native-tabs h2, .native-tabs h3 { letter-spacing: -0.01em; }
+/* Actions are white capsules, like the app's buttons. */
+.native-tabs a.bg-cyan-400, .native-tabs button.bg-cyan-400, .native-tabs input[type="submit"].bg-cyan-400 {
+  background-color: #fff !important; color: #0f172a !important; border-radius: 9999px !important;
+}
+.native-tabs a.bg-cyan-400:active, .native-tabs button.bg-cyan-400:active { transform: scale(0.97); opacity: 0.9; }
+/* Cards read like the app's glass: rounder, softer edges, a little blur over the sky. */
+.native-tabs .rounded-xl { border-radius: 1.25rem; }
+.native-tabs .bg-slate-800\/40, .native-tabs .bg-slate-800\/50, .native-tabs .bg-slate-800 {
+  background-color: rgba(255, 255, 255, 0.06) !important; border-color: rgba(255, 255, 255, 0.12) !important;
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+}
+.native-tabs input[type="text"], .native-tabs input[type="email"], .native-tabs input[type="search"], .native-tabs select {
+  background-color: rgba(255, 255, 255, 0.08) !important; border-color: rgba(255, 255, 255, 0.14) !important; border-radius: 9999px !important;
+}
