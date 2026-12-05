@@ -14,7 +14,11 @@ struct ResortDetailView: View {
     @State private var alertDenied = false
     @State private var shown = 0 // the big number counts up from 0
     @State private var selected: SnowDay? // the day under your finger on the chart
+    @State private var rumbled = false
+    @Namespace private var rotor
+    private var seen: PowderRow? { SeenRows.bySlug[slug] }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -46,7 +50,28 @@ struct ResortDetailView: View {
                 }
                 .padding(.top, 60)
             } else {
-                ProgressView().controlSize(.large).padding(.top, 120)
+                VStack(alignment: .leading, spacing: 20) {
+                    if let seen {
+                        // What the list already knew, so the zoom lands on a real screen.
+                        Text(seen.region).font(.subheadline).foregroundStyle(Brand.label)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(seen.week.inches)
+                                .font(.snowNumber(96))
+                                .foregroundStyle(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                                .shadow(color: Brand.snow.opacity(0.35), radius: 24, y: 6)
+                            Text("next 7 days").font(.title3.weight(.bold)).foregroundStyle(.white)
+                        }
+                    } else {
+                        LoadingBlock(height: 18, radius: 9).frame(width: 180)
+                        LoadingBlock(height: 96, radius: 20).frame(width: 170)
+                    }
+                    LoadingBlock(height: 16, radius: 8)
+                    LoadingBlock(height: 210, radius: 16)
+                    LoadingBlock(height: 64, radius: 20)
+                }
+                .padding()
+                .accessibilityElement()
+                .accessibilityLabel("Loading the forecast")
             }
         }
         #if DEBUG
@@ -59,8 +84,8 @@ struct ResortDetailView: View {
         }
         #endif
         }
-        .background { SkyBackground(mood: forecast?.mood ?? .cloudy).ignoresSafeArea() }
-        .navigationTitle(forecast?.name ?? "")
+        .background { SkyBackground(mood: forecast?.mood ?? seen?.mood ?? .cloudy).ignoresSafeArea() }
+        .navigationTitle(forecast?.name ?? seen?.name ?? "")
         .navigationBarTitleDisplayMode(.large)
         .toolbarBackground(.hidden, for: .navigationBar)
         .toolbar {
@@ -87,7 +112,8 @@ struct ResortDetailView: View {
             forecast = f
             failed = false
             let target = f.next7DaysIn ?? 0
-            if reduceMotion || shown == target { shown = target } else {
+            if !rumbled { rumbled = true; StormRumble.play(inches: target) }
+            if reduceMotion || shown == target || seen?.week == target { shown = target } else {
                 shown = 0
                 withAnimation(.snappy(duration: 0.9)) { shown = target }
             }
@@ -224,6 +250,26 @@ struct ResortDetailView: View {
 
     // The other numbers, quiet, in one glass strip.
     @ViewBuilder private func facts(_ f: ResortForecast) -> some View {
+        if typeSize.isAccessibilitySize {
+            // Big text: two by two, so nothing gets cut off.
+            Grid(horizontalSpacing: 0, verticalSpacing: 16) {
+                GridRow {
+                    Fact(value: (f.next3DaysIn ?? 0).inches, title: "Next 3 days")
+                    Fact(value: (f.next14DaysIn ?? 0).inches, title: "14 days")
+                }
+                GridRow {
+                    Fact(value: (f.last48hIn ?? 0).inches, title: "Last 48 hrs")
+                    if let t = f.tempF { Fact(value: "\(t)°", title: "Now", snow: false) }
+                }
+            }
+            .padding(.vertical, 16)
+            .glassCard(20)
+        } else {
+            factStrip(f)
+        }
+    }
+
+    @ViewBuilder private func factStrip(_ f: ResortForecast) -> some View {
         HStack(spacing: 0) {
             Fact(value: (f.next3DaysIn ?? 0).inches, title: "Next 3 days")
             Divider().frame(height: 30).overlay(.white.opacity(0.12))
@@ -262,7 +308,7 @@ struct ResortDetailView: View {
                 }
                 .font(.footnote.weight(.semibold)).foregroundStyle(Brand.amber)
             }
-            HStack(spacing: 10) {
+            (typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))) {
                 Button { stayURL = NativeAPI.page("/resorts/\(f.slug)/stay") } label: {
                     Label("Places to stay", systemImage: "bed.double.fill").font(.subheadline.weight(.semibold))
                         .frame(maxWidth: .infinity).padding(.vertical, 6)
@@ -282,9 +328,11 @@ struct ResortDetailView: View {
             Text("Day by day").font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(Brand.label).padding(.bottom, 6)
             ForEach(Array(f.days.prefix(10).enumerated()), id: \.element.id) { index, day in
                 let value = summit ? (day.summitIn ?? day.snowIn) : day.snowIn
+                let big = typeSize.isAccessibilitySize
                 HStack(spacing: 12) {
-                    Text(Calendar.current.isDateInToday(day.day) ? "Today" : day.day.formatted(.dateTime.weekday(.abbreviated)))
-                        .font(.body.weight(.semibold)).frame(width: 56, alignment: .leading)
+                    // The feed starts on today at the resort, so the first row is "Today" wherever the phone is.
+                    Text(index == 0 ? "Today" : day.day.formatted(.dateTime.weekday(big ? .wide : .abbreviated)))
+                        .font(.body.weight(.semibold)).frame(minWidth: big ? nil : 56, alignment: .leading)
                     Image(systemName: Sky.symbol(day.sky, snow: value))
                         .symbolRenderingMode(.multicolor)
                         .font(.title3)
@@ -292,21 +340,28 @@ struct ResortDetailView: View {
                     Text(value > 0 ? value.inchesText : "–")
                         .font(.snowNumber(20))
                         .foregroundStyle(value > 0 ? Brand.snow : Brand.muted)
-                        .frame(width: 56, alignment: .leading)
+                        .frame(minWidth: big ? nil : 56, alignment: .leading)
                     Spacer()
-                    if let hi = day.highF, let lo = day.lowF {
+                    if let hi = day.highF, let lo = day.lowF, !big {
                         Text("\(lo)°").foregroundStyle(Brand.muted).monospacedDigit()
                         Text("\(hi)°").foregroundStyle(.white).monospacedDigit()
                     }
                 }
                 .padding(.vertical, 11)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(day.day.formatted(.dateTime.weekday(.wide))): \(value > 0 ? "\(value.inchesText) of snow" : "no snow"). \(day.sky ?? ""). High \(day.highF ?? 0), low \(day.lowF ?? 0).")
+                .accessibilityLabel("\(index == 0 ? "Today" : day.day.formatted(.dateTime.weekday(.wide))): \(value > 0 ? "\(value.inchesText) of snow" : "no snow"). \(day.sky ?? ""). High \(day.highF ?? 0), low \(day.lowF ?? 0).")
+                .accessibilityRotorEntry(id: day.id, in: rotor)
                 if index < min(f.days.count, 10) - 1 { Divider().overlay(.white.opacity(0.1)) }
             }
         }
         .padding(16)
         .glassCard(22)
+        // VoiceOver: the "Snow days" rotor jumps straight between days with snow.
+        .accessibilityRotor("Snow days") {
+            ForEach(f.days.prefix(10).filter { (summit ? ($0.summitIn ?? $0.snowIn) : $0.snowIn) > 0 }) { day in
+                AccessibilityRotorEntry("\(day.day.formatted(.dateTime.weekday(.wide))), \(day.snowIn.inchesText)", id: day.id, in: rotor)
+            }
+        }
     }
 }
 

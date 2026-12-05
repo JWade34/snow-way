@@ -17,6 +17,7 @@ struct PowderRow: Codable, Identifiable, Hashable {
     var id: String { slug }
     var week: Int { next7DaysIn ?? 0 }
     var three: Int { next3DaysIn ?? 0 }
+    var mood: SkyMood { SkyMood.of(week: week, three: three, todaySnow: dailyIn?.first ?? 0, todaySky: nil) }
 
     enum CodingKeys: String, CodingKey {
         case slug, name, region, miles
@@ -159,6 +160,10 @@ enum NativeAPI {
         if !items.isEmpty { parts.queryItems = items }
         var request = URLRequest(url: parts.url!, timeoutInterval: 15)
         request.setValue("application/json", forHTTPHeaderField: "Accept")
+        #if DEBUG
+        // Screenshots of the loading placeholders: SNOWWAY_DELAY=3 waits 3 seconds before each request.
+        if let wait = ProcessInfo.processInfo.environment["SNOWWAY_DELAY"].flatMap(Double.init) { try? await Task.sleep(for: .seconds(wait)) }
+        #endif
         let (data, response) = try await URLSession.shared.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
         return try JSONDecoder().decode(T.self, from: data)
@@ -190,6 +195,13 @@ enum PassChoice: String, CaseIterable, Identifiable {
     }
 }
 
+// The rows the lists already have, so a resort's screen can show its name, number and sky the moment it opens.
+@MainActor
+enum SeenRows {
+    static var bySlug: [String: PowderRow] = [:]
+    static func remember(_ rows: [PowderRow]) { for r in rows { bySlug[r.slug] = r } }
+}
+
 @MainActor @Observable
 final class PowderStore {
     enum Phase: Equatable { case loading, loaded, failed }
@@ -204,6 +216,7 @@ final class PowderStore {
         do {
             let feed = try await NativeAPI.powder(pass: pass.apiValue)
             rows = feed.resorts
+            SeenRows.remember(rows)
             updatedAt = NativeAPI.parseStamp(feed.updatedAt)
             phase = .loaded
         } catch {

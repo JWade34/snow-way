@@ -39,6 +39,7 @@ final class NearMeStore: NSObject, CLLocationManagerDelegate {
         do {
             let feed = try await NativeAPI.powder(pass: PassChoice.saved.apiValue, near: (c.latitude, c.longitude), limit: 30)
             rows = feed.resorts
+            SeenRows.remember(rows)
             updatedAt = NativeAPI.parseStamp(feed.updatedAt)
             phase = .loaded
         } catch {
@@ -76,6 +77,7 @@ final class NearMeStore: NSObject, CLLocationManagerDelegate {
 struct NearMeView: View {
     @State private var store = NearMeStore()
     @State private var router = NativeRouter.shared
+    @Namespace private var zoom
 
     var body: some View {
         NavigationStack(path: $router.nearPath) {
@@ -104,7 +106,11 @@ struct NearMeView: View {
                         }
                         .padding(.top, 60)
                     case .locating, .loading:
-                        ProgressView("Finding resorts near you").padding(.top, 100).foregroundStyle(Brand.muted)
+                        VStack(spacing: 12) {
+                            Text("Finding resorts near you").font(.subheadline).foregroundStyle(Brand.muted)
+                            LoadingRows(count: 7)
+                        }
+                        .padding(.horizontal).padding(.top, 8)
                     case .failed:
                         ContentUnavailableView {
                             Label("No connection", systemImage: "wifi.slash")
@@ -122,7 +128,7 @@ struct NearMeView: View {
             }
             .background(Brand.ink)
             .navigationTitle("Near me")
-            .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug) }
+            .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug).zoomDestination(slug, in: zoom) }
             .refreshable { await store.refresh() }
             .onAppear { store.start() }
         }
@@ -140,6 +146,7 @@ struct NearMeView: View {
                 ForEach(Array(store.rows.enumerated()), id: \.element.id) { index, row in
                     NavigationLink(value: row.slug) { RankRow(rank: index + 1, row: row, maxDay: maxDay) }
                         .buttonStyle(.plain)
+                        .zoomSource(row.slug, in: zoom)
                     if index < store.rows.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 56) }
                 }
             }

@@ -1,4 +1,6 @@
+import Accessibility
 import Charts
+import CoreHaptics
 import SwiftUI
 
 // SnowWay's look in native form: deep slate, cyan snow, amber accents. Numbers use SF Rounded.
@@ -299,10 +301,152 @@ struct SnowChart: View {
         }
         .sensoryFeedback(.selection, trigger: selected)
         .accessibilityHint("Drag across the chart to see each day")
+        .accessibilityChartDescriptor(SnowChartDescriptor(days: days))
     }
 
     private func opacity(_ index: Int, _ day: SnowDay) -> Double {
         if let selected { return Calendar.current.isDate(selected.date, inSameDayAs: day.date) ? 1 : 0.28 }
         return index < brightDays ? 1 : 0.42
+    }
+}
+
+// MARK: - Round 4: the zoom into a resort, audio graphs, loading placeholders, the storm rumble
+
+extension View {
+    // A card or row that a resort's forecast zooms out of (iOS 18 and later; a normal push before that).
+    @ViewBuilder func zoomSource(_ id: String, in ns: Namespace.ID, radius: CGFloat = 0) -> some View {
+        if #available(iOS 18.0, *) {
+            self.matchedTransitionSource(id: id, in: ns) { $0.clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous)) }
+        } else {
+            self
+        }
+    }
+
+    @ViewBuilder func zoomDestination(_ id: String, in ns: Namespace.ID) -> some View {
+        if #available(iOS 18.0, *) {
+            self.navigationTransition(.zoom(sourceID: id, in: ns))
+        } else {
+            self
+        }
+    }
+
+    // A soft light that sweeps across loading placeholders. Still when Reduce Motion is on.
+    func shimmer() -> some View { modifier(Shimmer()) }
+}
+
+private struct Shimmer: ViewModifier {
+    @State private var phase: CGFloat = -1
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    func body(content: Content) -> some View {
+        content
+            .overlay {
+                if !reduceMotion {
+                    GeometryReader { geo in
+                        LinearGradient(colors: [.clear, .white.opacity(0.12), .clear], startPoint: .leading, endPoint: .trailing)
+                            .frame(width: geo.size.width * 0.6)
+                            .offset(x: phase * geo.size.width * 1.3)
+                    }
+                    .mask(content)
+                    .allowsHitTesting(false)
+                }
+            }
+            .onAppear {
+                guard !reduceMotion else { return }
+                withAnimation(.linear(duration: 1.4).repeatForever(autoreverses: false)) { phase = 1 }
+            }
+    }
+}
+
+// Shapes where the content will be, while it loads (instead of a spinner).
+struct LoadingBlock: View {
+    var height: CGFloat
+    var radius: CGFloat = 22
+    var body: some View {
+        RoundedRectangle(cornerRadius: radius, style: .continuous)
+            .fill(.white.opacity(0.06))
+            .frame(height: height)
+            .shimmer()
+    }
+}
+
+struct LoadingRows: View {
+    var count = 6
+    var body: some View {
+        VStack(spacing: 0) {
+            ForEach(0..<count, id: \.self) { i in
+                HStack(spacing: 12) {
+                    Circle().fill(.white.opacity(0.08)).frame(width: 22, height: 22).padding(.leading, 3)
+                    VStack(alignment: .leading, spacing: 6) {
+                        Capsule().fill(.white.opacity(0.1)).frame(width: [150, 120, 170, 135, 160, 110][i % 6], height: 12)
+                        Capsule().fill(.white.opacity(0.06)).frame(width: 90, height: 9)
+                    }
+                    Spacer()
+                    Capsule().fill(.white.opacity(0.08)).frame(width: 44, height: 18)
+                }
+                .padding(.horizontal, 16).padding(.vertical, 16)
+            }
+        }
+        .shimmer()
+        .glassCard(22)
+        .accessibilityElement()
+        .accessibilityLabel("Loading")
+    }
+}
+
+// The snow chart as an audio graph: VoiceOver can play it as rising and falling tones, and read each day.
+struct SnowChartDescriptor: AXChartDescriptorRepresentable {
+    let days: [SnowDay]
+
+    func makeChartDescriptor() -> AXChartDescriptor {
+        let names = days.map { $0.date.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()) }
+        let top = Swift.max(days.map(\.inches).max() ?? 0, 1)
+        let x = AXCategoricalDataAxisDescriptor(title: "Day", categoryOrder: names)
+        let y = AXNumericDataAxisDescriptor(title: "Snow", range: 0...top, gridlinePositions: []) { value in
+            "\(value.formatted(.number.precision(.fractionLength(0...1)))) inches"
+        }
+        let series = AXDataSeriesDescriptor(name: "Snow", isContinuous: false,
+                                            dataPoints: zip(names, days).map { AXDataPoint(x: $0, y: $1.inches) })
+        let total = Int(days.prefix(7).map(\.inches).reduce(0, +).rounded())
+        let big = days.max { $0.inches < $1.inches }
+        let summary = big.map { b in b.inches >= 1
+            ? "\(total) inches in the next 7 days. The biggest day is \(b.date.formatted(.dateTime.weekday(.wide))) with \(b.inches.inchesText)."
+            : "Little or no snow in the forecast." } ?? ""
+        return AXChartDescriptor(title: "Snow forecast, \(days.count) days", summary: summary,
+                                 xAxis: x, yAxis: y, additionalAxes: [], series: [series])
+    }
+}
+
+// A slow rumble and a thud when you open a resort with a big storm coming (18 inches or more): you feel it before
+// you read it. Bigger storms rumble harder.
+@MainActor
+enum StormRumble {
+    private static var engine: CHHapticEngine?
+
+    static func play(inches: Int) {
+        guard inches >= 18, CHHapticEngine.capabilitiesForHardware().supportsHaptics else { return }
+        do {
+            let engine = try CHHapticEngine()
+            engine.isAutoShutdownEnabled = true
+            try engine.start()
+            let strength = Float(min(1, 0.6 + Double(inches - 18) / 50))
+            let rumble = CHHapticEvent(eventType: .hapticContinuous, parameters: [
+                CHHapticEventParameter(parameterID: .hapticIntensity, value: strength),
+                CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.12),
+            ], relativeTime: 0, duration: 0.85)
+            let swell = CHHapticParameterCurve(parameterID: .hapticIntensityControl, controlPoints: [
+                CHHapticParameterCurve.ControlPoint(relativeTime: 0, value: 0.15),
+                CHHapticParameterCurve.ControlPoint(relativeTime: 0.45, value: 1),
+                CHHapticParameterCurve.ControlPoint(relativeTime: 0.85, value: 0.1),
+            ], relativeTime: 0)
+            let thud = CHHapticEvent(eventType: .hapticTransient, parameters: [
+                CHHapticEventParameter(parameterID: .hapticIntensity, value: strength),
+                CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.35),
+            ], relativeTime: 0.9)
+            let player = try engine.makePlayer(with: CHHapticPattern(events: [rumble, thud], parameterCurves: [swell]))
+            try player.start(atTime: CHHapticTimeImmediate)
+            self.engine = engine // keep it alive until it finishes
+        } catch {
+            // No haptics on this device: nothing to do.
+        }
     }
 }

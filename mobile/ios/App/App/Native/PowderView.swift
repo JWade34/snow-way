@@ -14,6 +14,7 @@ struct PowderView: View {
     @State private var query = ""
     @State private var results: [PowderRow] = []
     @State private var pickTick = 0
+    @Namespace private var zoom
 
     var body: some View {
         NavigationStack(path: $router.powderPath) {
@@ -26,11 +27,20 @@ struct PowderView: View {
             }
             .background(Brand.ink)
             .navigationTitle("Powder")
-            .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug) }
+            .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug).zoomDestination(slug, in: zoom) }
             .searchable(text: $query, prompt: "Find a resort")
             .task(id: query) { await search() }
             .refreshable { await store.load() }
-            .task { if store.rows.isEmpty { await store.load() } }
+            .task {
+                if store.rows.isEmpty { await store.load() }
+                #if DEBUG
+                // Recording the zoom: SNOWWAY_TAP_HERO=2 opens the top resort 2 seconds after the list loads.
+                if let wait = ProcessInfo.processInfo.environment["SNOWWAY_TAP_HERO"].flatMap(Double.init), let top = store.rows.first {
+                    try? await Task.sleep(for: .seconds(wait))
+                    router.powderPath.append(top.slug)
+                }
+                #endif
+            }
             .sensoryFeedback(.selection, trigger: pickTick)
         }
         .tint(.white)
@@ -46,7 +56,12 @@ struct PowderView: View {
 
             switch store.phase {
             case .loading:
-                ProgressView().controlSize(.large).padding(.top, 80)
+                VStack(spacing: 16) {
+                    LoadingBlock(height: 210, radius: 28)
+                    LoadingRows()
+                }
+                .padding(.horizontal)
+                .transition(.opacity)
             case .failed:
                 ContentUnavailableView {
                     Label("No connection", systemImage: "wifi.slash")
@@ -67,6 +82,7 @@ struct PowderView: View {
         let snowing = store.rows.filter { $0.week > 0 }
         if let top = store.rows.first, top.week > 0 {
             HeroCard(row: top, pass: store.pass) { router.powderPath.append(top.slug) }
+                .zoomSource(top.slug, in: zoom, radius: 28)
                 .padding(.horizontal)
             let rest = Array(store.rows.dropFirst())
             let maxDay = store.rows.compactMap { $0.dailyIn?.max() }.max() ?? 1
@@ -74,6 +90,7 @@ struct PowderView: View {
                 ForEach(Array(rest.enumerated()), id: \.element.id) { index, row in
                     NavigationLink(value: row.slug) { RankRow(rank: index + 2, row: row, maxDay: maxDay) }
                         .buttonStyle(.plain)
+                        .zoomSource(row.slug, in: zoom)
                     if index < rest.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 56) }
                 }
             }
@@ -110,6 +127,7 @@ struct HeroCard: View {
     let open: () -> Void
     @State private var selected: SnowDay?
     @State private var pressed = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var days: [SnowDay] {
         (row.dailyIn ?? []).enumerated().map { i, v in
@@ -117,7 +135,7 @@ struct HeroCard: View {
         }
     }
 
-    private var mood: SkyMood { SkyMood.of(week: row.week, three: row.three, todaySnow: row.dailyIn?.first ?? 0, todaySky: nil) }
+    private var mood: SkyMood { row.mood }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -127,18 +145,19 @@ struct HeroCard: View {
                     .textCase(.uppercase)
                     .foregroundStyle(Brand.label)
                 Spacer()
-                Text(mood.name).font(.caption.weight(.bold)).foregroundStyle(Brand.label)
+                if !typeSize.isAccessibilitySize { Text(mood.name).font(.caption.weight(.bold)).foregroundStyle(Brand.label) }
                 Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Brand.label)
             }
-            HStack(alignment: .lastTextBaseline) {
+            let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(alignment: .lastTextBaseline))
+            layout {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(row.name).font(.title.weight(.bold)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.7)
                     Text(selected.map { $0.date.formatted(.dateTime.weekday(.wide)) } ?? row.region)
                         .font(.subheadline.weight(selected == nil ? .regular : .semibold))
                         .foregroundStyle(selected == nil ? Brand.label : .white)
                 }
-                Spacer(minLength: 12)
-                VStack(alignment: .trailing, spacing: 0) {
+                if !typeSize.isAccessibilitySize { Spacer(minLength: 12) }
+                VStack(alignment: typeSize.isAccessibilitySize ? .leading : .trailing, spacing: 0) {
                     Group {
                         if let selected { Text(selected.inches.inchesText).contentTransition(.numericText(value: selected.inches)) }
                         else { Text(row.week.inches).contentTransition(.numericText()) }
@@ -184,6 +203,7 @@ struct RankRow: View {
     let rank: Int
     let row: PowderRow
     let maxDay: Double
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         HStack(spacing: 12) {
@@ -192,11 +212,11 @@ struct RankRow: View {
                 .foregroundStyle(Brand.muted)
                 .frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
-                Text(row.name).font(.body.weight(.semibold)).foregroundStyle(.white).lineLimit(1)
-                Text(row.miles.map { "\(row.region) · \($0) mi" } ?? row.region).font(.footnote).foregroundStyle(Brand.muted).lineLimit(1)
+                Text(row.name).font(.body.weight(.semibold)).foregroundStyle(.white).lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
+                Text(row.miles.map { "\(row.region) · \($0) mi" } ?? row.region).font(.footnote).foregroundStyle(Brand.muted).lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
             }
             Spacer(minLength: 8)
-            if let days = row.dailyIn { SnowBars(values: days, maxValue: maxDay, height: 24, barWidth: 4) }
+            if let days = row.dailyIn, !typeSize.isAccessibilitySize { SnowBars(values: days, maxValue: maxDay, height: 24, barWidth: 4) }
             Text(row.week.inches)
                 .font(.snowNumber(22))
                 .foregroundStyle(row.week > 0 ? Brand.snow : Brand.muted)

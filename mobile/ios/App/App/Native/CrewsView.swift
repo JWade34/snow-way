@@ -59,7 +59,8 @@ struct CrewsView: View {
         ScrollView {
             VStack(spacing: 16) {
                 if !store.loaded {
-                    ProgressView().controlSize(.large).padding(.top, 100)
+                    LoadingBlock(height: 230, radius: 24)
+                    LoadingBlock(height: 230, radius: 24)
                 } else if store.crews.isEmpty {
                     empty
                 } else {
