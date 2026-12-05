@@ -40,6 +40,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 | 21 | Next iOS build: add the Founding Member line to the App Review notes (already in docs/app-store-listing.md) | J | With the next build |
 
 ## Ongoing
+- Copilot check by hand once a month in Bing Webmaster (AI Performance, Pages tab). Next: early January.
 
 - Thursday: powder report post, weekend card, Reddit draft, 2 or 3 local press pitches (J).
 - Storm days: storm call card and a short video (J).
@@ -62,6 +63,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 - Partnerships with ski tracking apps; GPS tracking like Slopes.
 
 ## Done (recent)
+- 12/5 night: Copilot read in Bing Webmaster: 390 citations through 12/2 (167 on 11/29), 75 to 79 a day, 31 pages. Most-cited are guides, drive routes, best-time pages and pass-price dates (docs/geo-checks/2026-12-05-copilot.md). Shipped 8 new drive routes (045ea8f): Montreal-Tremblant, LA-Big Bear, Reno-Mammoth, Calgary-Lake Louise, Denver-Beaver Creek, NY-Stowe, Las Vegas-Brian Head, Boise-Sun Valley. 11 more ranked in docs/growth/route-backlog.md; the Monday loop adds one a week.
 - 12/5 evening: Monday email and loop.json show signups by page every week (form page, first landing page, platform, busiest pages with none); the loop now makes up to 3 conversion fixes a week. New AI checks: Google AI Mode (live) and Grok (waits for XAI_API_KEY). Meta AI and DeepSeek have no web-search API, so only their visits are counted. Daily automatic indexing.
 - 12/5: Growth loop fixes (b0d8ab2). The ChatGPT citation check now runs through DataForSEO (the OpenAI spend cap failed every 11/29 check). AI-citation changes are measured by the citation check, and the five 11/29 fixes logged as "skipped" are live (scored from 12/30). The signup benchmark counts every page (it read 0 before). PostHog note marks the 12/4 to 12/5 tracking outage.
 
