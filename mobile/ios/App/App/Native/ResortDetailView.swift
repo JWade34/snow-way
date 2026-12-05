@@ -264,8 +264,9 @@ struct ResortDetailView: View {
             }
             .padding(.vertical, 16)
             .glassCard(20)
+            .snowPile(f.mood.pileDepth, radius: 20, delay: 0.8)
         } else {
-            factStrip(f)
+            factStrip(f).snowPile(f.mood.pileDepth, radius: 20, delay: 0.8)
         }
     }
 
@@ -356,6 +357,7 @@ struct ResortDetailView: View {
         }
         .padding(16)
         .glassCard(22)
+        .snowPile(f.mood.pileDepth * 0.8, radius: 22, delay: 1.4)
         // VoiceOver: the "Snow days" rotor jumps straight between days with snow.
         .accessibilityRotor("Snow days") {
             ForEach(f.days.prefix(10).filter { (summit ? ($0.summitIn ?? $0.snowIn) : $0.snowIn) > 0 }) { day in

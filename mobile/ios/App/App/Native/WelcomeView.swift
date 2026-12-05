@@ -19,14 +19,21 @@ struct WelcomeView: View {
     // doesn't read the clipboard (no prompt; Safari copies it as text); the Paste button reads it only when tapped.
     @State private var inviteWaiting = UIPasteboard.general.hasURLs || UIPasteboard.general.hasStrings
     @State private var pasteMiss = false
+    @State private var picked: SnowDay?      // the day under your finger on the sample chart
+    @State private var dragged = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
-            LinearGradient(colors: [Color(red: 18 / 255, green: 56 / 255, blue: 90 / 255), Brand.ink, .black],
-                           startPoint: .top, endPoint: .bottom)
-                .ignoresSafeArea()
-            if !reduceMotion { Snowfall(density: 40).ignoresSafeArea().opacity(0.6) }
+            if step == 0 && sample != nil {
+                // The first thing you touch: the sky follows the day under your finger.
+                SkyBackground(mood: introMood, height: 900).ignoresSafeArea()
+            } else {
+                LinearGradient(colors: [Color(red: 18 / 255, green: 56 / 255, blue: 90 / 255), Brand.ink, .black],
+                               startPoint: .top, endPoint: .bottom)
+                    .ignoresSafeArea()
+                if !reduceMotion { Snowfall(density: 40).ignoresSafeArea().opacity(0.6) }
+            }
             VStack(spacing: 0) {
                 progress.padding(.top, 12)
                 Spacer(minLength: 20)
@@ -45,7 +52,25 @@ struct WelcomeView: View {
         .preferredColorScheme(.dark)
         .sensoryFeedback(.selection, trigger: step)
         .sensoryFeedback(.selection, trigger: pass)
-        .task { sample = try? await NativeAPI.powder(pass: nil, limit: 3).resorts.first }
+        .task {
+            sample = try? await NativeAPI.powder(pass: nil, limit: 3).resorts.first
+            #if DEBUG
+            if let i = ProcessInfo.processInfo.environment["SNOWWAY_SCRUB"].flatMap(Int.init), i < sampleDays.count { picked = sampleDays[i] }
+            #endif
+        }
+        .onChange(of: picked) { _, day in if day != nil { withAnimation(.snappy) { dragged = true } } }
+    }
+
+    private var sampleDays: [SnowDay] {
+        let today = Calendar.current.startOfDay(for: .now)
+        return (sample?.dailyIn ?? []).enumerated().map { i, v in
+            SnowDay(date: Calendar.current.date(byAdding: .day, value: i, to: today)!, inches: v)
+        }
+    }
+
+    private var introMood: SkyMood {
+        guard let picked else { return sample?.mood ?? .snowing }
+        return picked.inches >= 6 ? .storm : picked.inches > 0 ? .snowing : .bluebird
     }
 
     private var progress: some View {
@@ -58,7 +83,53 @@ struct WelcomeView: View {
         .accessibilityLabel("Step \(step + 1) of 3")
     }
 
-    private var intro: some View {
+    @ViewBuilder private var intro: some View {
+        if let sample, !sampleDays.isEmpty { playIntro(sample) } else { plainIntro }
+    }
+
+    // Moonlitt-style: learn the app by touching it. A real resort's week, live, that you can drag across.
+    private func playIntro(_ row: PowderRow) -> some View {
+        VStack(spacing: 20) {
+            Text("Find the powder before everyone else")
+                .font(.largeTitle.weight(.heavy)).multilineTextAlignment(.center)
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(alignment: .lastTextBaseline) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(row.name).font(.title3.weight(.bold)).lineLimit(1).minimumScaleFactor(0.7)
+                        Text(picked.map { $0.date.formatted(.dateTime.weekday(.wide)) } ?? "Most snow this week")
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(picked == nil ? Brand.label : .white)
+                    }
+                    Spacer(minLength: 8)
+                    Group {
+                        if let picked { Text(picked.inches.inchesText).contentTransition(.numericText(value: picked.inches)) }
+                        else { Text(row.week.inches) }
+                    }
+                    .font(.snowNumber(54))
+                    .foregroundStyle(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                    .shadow(color: Brand.snow.opacity(0.35), radius: 14, y: 4)
+                }
+                SnowChart(days: sampleDays, selected: $picked, height: 96, showAxes: false)
+            }
+            .padding(18)
+            .glassCard(26)
+            .animation(.snappy(duration: 0.2), value: picked)
+            .accessibilityElement(children: .contain)
+            Group {
+                if dragged {
+                    Text("The sky follows the forecast. Every resort, ranked by the snow coming in the next 7 days. Free, no account.")
+                } else {
+                    Label("Drag across the week", systemImage: "hand.draw.fill")
+                        .symbolEffect(.pulse, options: .repeating, isActive: !reduceMotion)
+                }
+            }
+            .font(.title3).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
+            .transition(.opacity)
+            primary("Let's find powder") { next() }
+            if inviteWaiting { invitePaste }
+        }
+    }
+
+    private var plainIntro: some View {
         VStack(spacing: 22) {
             Image(systemName: "snowflake")
                 .font(.system(size: 64, weight: .bold))

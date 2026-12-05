@@ -173,6 +173,7 @@ struct CrewCard: View {
             }
         }
         .glassCard(26)
+        .snowPile(bigWeek ? 12 : 0, radius: 26, delay: 0.9)
         .sensoryFeedback(.impact(weight: .light), trigger: landed) { _, now in now && bigWeek }
         .onAppear {
             guard bigWeek, !landed else { return }

@@ -83,6 +83,8 @@ struct PowderView: View {
         if let top = store.rows.first, top.week > 0 {
             HeroCard(row: top, pass: store.pass) { router.powderPath.append(top.slug) }
                 .zoomSource(top.slug, in: zoom, radius: 28)
+                .snowPile(top.mood.pileDepth, radius: 28) // outside the zoom's clip, so it can sit on top
+                .padding(.top, top.mood.pileDepth * 0.5)
                 .padding(.horizontal)
             let rest = Array(store.rows.dropFirst())
             let maxDay = store.rows.compactMap { $0.dailyIn?.max() }.max() ?? 1
