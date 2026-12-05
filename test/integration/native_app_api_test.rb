@@ -10,6 +10,8 @@ class NativeAppApiTest < ActionDispatch::IntegrationTest
     get "/api/app/powder", params: { limit: 50, daily: 1 }
     row = response.parsed_body["resorts"].find { |r| r["slug"] == "vail" }
     assert_equal [ 0.0, 6.0, 0.0, 0.0, 0.0, 0.0, 0.0 ], row["daily_in"]
+    assert_in_delta vail.latitude.to_f, row["lat"], 0.001, "the snow map places each resort"
+    assert_in_delta vail.longitude.to_f, row["lng"], 0.001
 
     get "/api/app/resorts/vail/forecast"
     body = response.parsed_body
@@ -66,5 +68,13 @@ class NativeAppApiTest < ActionDispatch::IntegrationTest
       assert_response :success
       refute PushSubscription.exists?(endpoint: token)
     end
+  end
+
+  test "the snow map can ask for more resorts than the list" do
+    get "/api/app/powder", params: { limit: 500 }
+    list = response.parsed_body["resorts"].size
+    get "/api/app/powder", params: { limit: 500, map: 1 }
+    assert_operator response.parsed_body["resorts"].size, :>=, list
+    assert_operator response.parsed_body["resorts"].size, :<=, 200
   end
 end

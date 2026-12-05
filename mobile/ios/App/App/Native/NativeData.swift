@@ -13,6 +13,8 @@ struct PowderRow: Codable, Identifiable, Hashable {
     var tempF: Int?
     var miles: Int?
     var dailyIn: [Double]?
+    var lat: Double?
+    var lng: Double?
 
     var id: String { slug }
     var week: Int { next7DaysIn ?? 0 }
@@ -20,7 +22,7 @@ struct PowderRow: Codable, Identifiable, Hashable {
     var mood: SkyMood { SkyMood.of(week: week, three: three, todaySnow: dailyIn?.first ?? 0, todaySky: nil) }
 
     enum CodingKeys: String, CodingKey {
-        case slug, name, region, miles
+        case slug, name, region, miles, lat, lng
         case next3DaysIn = "next_3_days_in"
         case next7DaysIn = "next_7_days_in"
         case tempF = "temp_f"
@@ -125,8 +127,9 @@ enum NativeAPI {
         return f.date(from: s)
     }
 
-    static func powder(pass: String?, near: (lat: Double, lng: Double)? = nil, limit: Int = 40) async throws -> PowderFeed {
+    static func powder(pass: String?, near: (lat: Double, lng: Double)? = nil, limit: Int = 40, map: Bool = false) async throws -> PowderFeed {
         var items = [URLQueryItem(name: "limit", value: String(limit)), URLQueryItem(name: "daily", value: "1")]
+        if map { items.append(URLQueryItem(name: "map", value: "1")) }
         if let pass { items.append(URLQueryItem(name: "pass", value: pass)) }
         if let near {
             items += [URLQueryItem(name: "lat", value: String(near.lat)), URLQueryItem(name: "lng", value: String(near.lng)), URLQueryItem(name: "miles", value: "300")]

@@ -16,7 +16,7 @@ module Api
         lat, lng, miles = params[:lat].to_f, params[:lng].to_f, params.fetch(:miles, 300).to_i.clamp(25, 1000)
         list = list.select { |r| r.miles_from(lat, lng) <= miles }
       end
-      top = list.sort_by { |r| -week[r.id].to_f }.first(params.fetch(:limit, 5).to_i.clamp(1, 50))
+      top = list.sort_by { |r| -week[r.id].to_f }.first(params.fetch(:limit, 5).to_i.clamp(1, params[:map].present? ? 200 : 50))
       days = daily_inches(top) if params[:daily].present? # the native Powder list draws a small bar per day
       render json: { updated_at: SnowForecast.maximum(:updated_at),
                      resorts: top.map { |r| card(r, week, three).merge(near ? { miles: r.miles_from(lat, lng) } : {}).merge(days ? { daily_in: days[r.id] } : {}) } }
@@ -96,7 +96,8 @@ module Api
 
     def card(r, week, three)
       { slug: r.slug, name: r.name, region: region(r), next_3_days_in: three[r.id].to_f.round, next_7_days_in: week[r.id].to_f.round,
-        temp_f: r.current_temp_f, url: "https://snowway.app/resorts/#{r.slug}" }
+        temp_f: r.current_temp_f, url: "https://snowway.app/resorts/#{r.slug}",
+        lat: r.latitude&.to_f&.round(4), lng: r.longitude&.to_f&.round(4) }
     end
 
     def region(r) = [ r.state_province, r.country ].compact_blank.uniq.join(", ")

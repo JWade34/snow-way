@@ -27,13 +27,23 @@ struct PowderView: View {
             }
             .background(Brand.ink)
             .navigationTitle("Powder")
-            .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug).zoomDestination(slug, in: zoom) }
+            .navigationDestination(for: String.self) { slug in
+                if slug == SnowMapView.route { SnowMapView(pass: store.pass) }
+                else { ResortDetailView(slug: slug).zoomDestination(slug, in: zoom) }
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { router.powderPath.append(SnowMapView.route) } label: { Image(systemName: "map") }
+                        .accessibilityLabel("Snow map")
+                }
+            }
             .searchable(text: $query, prompt: "Find a resort")
             .task(id: query) { await search() }
             .refreshable { await store.load() }
             .task {
                 if store.rows.isEmpty { await store.load() }
                 #if DEBUG
+                if ProcessInfo.processInfo.environment["SNOWWAY_MAP"] != nil { router.powderPath = [SnowMapView.route] }
                 // Recording the zoom: SNOWWAY_TAP_HERO=2 opens the top resort 2 seconds after the list loads.
                 if let wait = ProcessInfo.processInfo.environment["SNOWWAY_TAP_HERO"].flatMap(Double.init), let top = store.rows.first {
                     try? await Task.sleep(for: .seconds(wait))
