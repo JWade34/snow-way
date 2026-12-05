@@ -75,7 +75,70 @@ module Api
       render json: { crews: tokens.filter_map { |t| list[t] }.map { |c| crew_json(c) } }
     end
 
+    # The trip planner for the app's native Plan tab: the same ranking as /plan (TripPlanner), as JSON.
+    # Params: when (a date option key) or starts_on + ends_on, where (resort or state), crew (token) or pass, limit.
+    def plan
+      options = TripPlanner.date_options
+      chosen = plan_dates || options.find { |o| o.key == params[:when] } || options.first
+      where = params[:where].to_s.squish.truncate(60, omission: "")
+      resort, state = TripPlanner.resolve_where(where)
+      crew = Crew.includes(:members).find_by(token: params[:crew].to_s) if params[:crew].to_s.match?(/\A[a-z0-9]{8}\z/)
+      pass = params[:pass].presence_in(Resort::PICKABLE_PASSES.keys)
+      planner = TripPlanner.new(starts_on: chosen.starts_on, ends_on: chosen.ends_on, crew: crew, pass: pass, resort: resort, state: state)
+      picks = planner.picks(limit: params.fetch(:limit, 8).to_i.clamp(1, 20))
+      render json: {
+        date_options: options.map { |o| date_json(o) },
+        when: date_json(chosen),
+        where_label: resort&.name || state,
+        where_missed: where.present? && !where.casecmp?("anywhere") && resort.nil? && state.nil?,
+        forecast: planner.forecast?,
+        month: Date::MONTHNAMES[chosen.starts_on.month],
+        max_days: Trip::MAX_DAYS,
+        places: (Resort.distinct.order(:state_province).pluck(:state_province).compact if params[:places].present?),
+        picks: picks.map { |p|
+          { slug: p.resort.slug, name: p.resort.name, region: region(p.resort), airport: p.resort.nearest_airport_code,
+            kind: p.kind.to_s, value: p.value, coverage: p.coverage_label, everyone: p.everyone?, your_pick: p.resort == resort }
+        }
+      }.compact
+    end
+
+    # This phone's upcoming crew trips (the tokens come from the crew cookies its web view keeps), for the Plan tab.
+    def trips
+      tokens = params[:tokens].to_s.split(",").map(&:strip).grep(/\A[a-z0-9]{8}\z/).first(20)
+      list = Trip.upcoming.joins(:crew).where(crews: { token: tokens }).includes(:resort, :crew, :rsvps).limit(5)
+      render json: { trips: list.map { |t|
+        { token: t.token, url: "/trip/#{t.token}", resort: t.resort.name, slug: t.resort.slug, crew: t.crew.name,
+          dates: t.dates_label, countdown: t.countdown_label, going: t.going.size, members: t.crew.members.size,
+          waiting: t.waiting.map(&:display_name).first(2) }
+      } }
+    end
+
+    # The Plan tab's reading list: the trip-planning starters, then every guide topic.
+    def guides
+      starters = [
+        [ "map", "Plan a ski trip", "Step by step, from dates to packing", "/guides/how-to-plan-a-ski-trip" ],
+        [ "dollarsign.circle", "What a ski trip costs", "Tickets, lodging, rentals, food", "/guides/ski-trip-cost" ],
+        [ "ticket", "Ikon vs Epic", "Which pass fits where you ski", "/ikon-vs-epic" ],
+        [ "jacket", "What to wear skiing", "Layers for cold and powder days", "/guides/what-to-wear-skiing" ]
+      ]
+      render json: {
+        starters: starters.map { |symbol, title, blurb, path| { symbol:, title:, blurb:, path: } },
+        topics: GuideTopic.all.map { |t| { name: t.name, path: "/guides/#{t.slug}", count: t.guides.size } }
+      }
+    end
+
     private
+
+    def date_json(o) = { key: o.key, label: o.label, starts_on: o.starts_on.iso8601, ends_on: o.ends_on.iso8601 }
+
+    # Dates someone picked: today or later, at most Trip::MAX_DAYS long (the same rule as /plan).
+    def plan_dates
+      from, to = Date.parse(params[:starts_on].to_s), Date.parse(params[:ends_on].to_s)
+      return unless from >= Date.current && to >= from && (to - from).to_i < Trip::MAX_DAYS
+      TripPlanner::DateOption.new(key: "custom", label: "Your dates", starts_on: from, ends_on: to)
+    rescue Date::Error
+      nil
+    end
 
     def crew_json(c)
       lead = c.lead

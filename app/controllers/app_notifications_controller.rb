@@ -2,6 +2,9 @@
 #   POST /app_notifications        { endpoint }            -> { unseen: 2, items: [...] }  (last 14 days)
 #   POST /app_notifications/seen   { endpoint, ids: [] }   -> marks those seen (no ids: all of them)
 class AppNotificationsController < ApplicationController
+  # The native Alerts tab (2.0) reads the inbox directly. Browsers can't add this header cross-site without a CORS
+  # preflight this app never allows, so it's safe proof the request isn't a forgery (same rule as push_subscriptions).
+  skip_forgery_protection if: -> { request.headers["X-SnowWay-Native"] == "1" }
 
   def index
     items = scope.recent.limit(20).to_a
