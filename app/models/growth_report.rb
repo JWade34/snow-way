@@ -74,11 +74,13 @@ class GrowthReport
 
   def conversion_targets(limit: 15)
     rows = pages.select { |p| p.clicks >= CONVERSION_MIN_CLICKS }
-    clicks = rows.sum(&:clicks)
-    return { site: nil, pages: [] } if clicks.zero?
+    clicks = pages.sum(&:clicks)
+    return { site: nil, pages: [] } if clicks.zero? || rows.empty?
 
-    site_signup = rows.sum(&:signups) * 100.0 / clicks
-    site_aff = rows.sum(&:affiliate_clicks) * 100.0 / clicks
+    # The site average counts every page. Signups mostly come from resort pages with a few search clicks each, so
+    # averaging only the 15+ click pages (gear guides, where nobody signs up) made the benchmark 0.
+    site_signup = pages.sum(&:signups) * 100.0 / clicks
+    site_aff = pages.sum(&:affiliate_clicks) * 100.0 / clicks
     targets = rows.map do |p|
       signup = p.signups * 100.0 / p.clicks
       aff = p.affiliate_clicks * 100.0 / p.clicks

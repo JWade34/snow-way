@@ -4,7 +4,8 @@ require "net/http"
 # Every engine returns source URLs, so the check is objective: our domain is in the sources or it isn't.
 # Engines without credentials are skipped.
 #   perplexity          PERPLEXITY_API_KEY
-#   chatgpt-search      OPENAI_API_KEY (Responses API + web search)
+#   chatgpt-search      DATAFORSEO_LOGIN/PASSWORD (ChatGPT with web search, via DataForSEO); OPENAI_API_KEY only when
+#                       DataForSEO isn't set (the OpenAI project's spend cap failed every 11/29 check)
 #   claude              DATAFORSEO_LOGIN/PASSWORD (Claude with web search, via DataForSEO)
 #   gemini              DATAFORSEO_LOGIN/PASSWORD (Gemini with Google Search grounding, via DataForSEO)
 #   google-ai-overview  DATAFORSEO_LOGIN/PASSWORD (the AI Overview on a live US Google results page)
@@ -22,7 +23,7 @@ module AiCitations
   def engines
     {
       "perplexity" => (ENV["PERPLEXITY_API_KEY"].presence && method(:ask_perplexity)),
-      "chatgpt-search" => (ENV["OPENAI_API_KEY"].presence && method(:ask_openai)),
+      "chatgpt-search" => (dataforseo? ? method(:ask_chatgpt) : (ENV["OPENAI_API_KEY"].presence && method(:ask_openai))),
       "claude" => (dataforseo? && method(:ask_claude)),
       "gemini" => (dataforseo? && method(:ask_gemini)),
       "google-ai-overview" => (dataforseo? && method(:ask_ai_overview))
@@ -73,6 +74,7 @@ module AiCitations
   # Model names match the hub's AI Search Program (ai-search-clients/*/client.yml) so scores are comparable.
   def ask_claude(query) = ask_llm("claude", ENV.fetch("CLAUDE_MODEL", "claude-sonnet-5-5"), query)
   def ask_gemini(query) = ask_llm("gemini", ENV.fetch("GEMINI_MODEL", "gemini-3.8-flash"), query)
+  def ask_chatgpt(query) = ask_llm("chat_gpt", ENV.fetch("OPENAI_SEARCH_MODEL", "gpt-4.1-mini"), query)
 
   # Gemini's grounding links are Google redirects; the real site is in direct_url or the title (usually the domain).
   def ask_llm(engine, model, query)

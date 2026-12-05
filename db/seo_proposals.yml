@@ -7,6 +7,13 @@
 #   kind: title            # title | description | content
 #   value: "Vail Snow Report: 7-Day Forecast & Conditions | SnowWay"   # omit for content
 #   reason: "Position 7, 1.2% CTR; searchers use 'snow report' more than 'forecast'."
+#
+# AI-citation changes add goal, questions (exact lines from config/ai_queries.yml) and, when logged after the
+# commit went live, shipped_on. They go live even on pages with little search data and are judged by the AI
+# citation check, not search clicks.
+#   goal: citation
+#   questions: ["aspen vs vail which is better"]
+#   shipped_on: "2026-11-29"
 
 - path: /guides/best-ski-brands
   kind: title
@@ -32,6 +39,9 @@
   kind: content
   value: "Resort template (all resort pages; logged on Breckenridge, the 'breckenridge snow report' gap): one dated 'Snow report for <Resort>, <date>: <open/scheduled>; <snow on the ground at station (date)>; <new snow 24h>; <7-day total, biggest day>' line under the hero (partial resorts/_snow_report_today), added to speakable, the 'snow report today' FAQ answer and /llms-full.txt."
   reason: "AI citation gaps 'breckenridge snow report', 'colorado ski conditions today', 'is killington open' cite onthesnow/snowpak/opensnow, which show today's numbers in one quotable line. Only values we have are shown."
+  goal: citation
+  questions: ["breckenridge snow report", "colorado ski conditions today", "is killington open"]
+  shipped_on: "2026-11-29"
 - path: /ikon-vs-epic
   kind: content
   value: "Added a 'Which pass is better?' verdict box and a sourced side-by-side table (price, resorts, days, blackouts, seller, friends discount) above the snow comparison; FAQ 'Ikon vs Epic: which pass is better?'; h1 now covers 'better'."
@@ -40,18 +50,30 @@
   kind: content
   value: "Added a 'Best for' table (beginners, mixed groups, bowls, ski-in village, town, driving) and a drive-from-Denver row plus FAQ (OSRM drive times, db/drive_times.yml). Drive row and FAQ also appear on other compare pages whose resorts share a hub."
   reason: "AI citation gap 'aspen vs vail which is better'. Guard is blocked for too little data (88 impressions/14 days), so measurement may not run; change made because Justin asked for all gap pages now (2026-11-29)."
+  goal: citation
+  questions: ["aspen vs vail which is better"]
+  shipped_on: "2026-11-29"
 - path: /guides/best-time-to-book-a-ski-trip
   kind: content
   value: "Short answer now opens with 'the best time to book a ski vacation is in stages, starting in spring'; first FAQ is 'When is the best time to book a ski vacation?' and ends with the cheapest weeks."
   reason: "AI citation gap 'best time to book a ski vacation' (undercovertourist, weski, vacasa cited). Page wording said 'trip' only. Same sourced facts as before."
+  goal: citation
+  questions: ["best time to book a ski vacation"]
+  shipped_on: "2026-11-29"
 - path: /best-time-to-ski-in-colorado
   kind: content
   value: "Answer box adds the snow-amount finding: March brings the most new snow (share of the Nov-May total) with a link to /when-does-it-snow-in-colorado."
   reason: "AI citation gap 'best time to ski in Colorado for powder' (snow.com, vail.com, powder.com cited). Combines how often it snows with how much, from db/station_monthly_snow.yml (SNOTEL)."
+  goal: citation
+  questions: ["best time to ski in Colorado for powder"]
+  shipped_on: "2026-11-29"
 - path: /guides/winter-driving-to-ski-resorts
   kind: content
   value: "Colorado section adds a drive-times-from-Denver table (12 resorts) and FAQ 'How long is the drive from Denver to Colorado ski resorts?'."
   reason: "AI citation gap 'driving to colorado ski resorts in winter tips' (codot.gov, cpr.org, denver7 cited). Drive times from db/drive_times.yml (OSRM on OpenStreetMap, fetched 2026-11-08)."
+  goal: citation
+  questions: ["driving to colorado ski resorts in winter tips"]
+  shipped_on: "2026-11-29"
 - path: /guides/ski-trip-cost
   kind: description
   value: "What a ski trip costs, line by line: 2026-27 lift ticket prices with sources, ski resort package pricing, lodging, travel, rentals, lessons, food and savings."
