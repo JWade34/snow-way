@@ -273,74 +273,98 @@ struct PlanView: View {
 
     // MARK: The planner
 
+    // One sentence you can tap: "Best bet [this weekend] [anywhere] for [me, any pass]". Most people never change it,
+    // so it reads as the question the picks below answer; each underlined part opens its choices.
     private var planner: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            VStack(alignment: .leading, spacing: 8) {
-                SectionLabel("When").padding(.horizontal)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(store.feed?.dateOptions ?? []) { o in
-                            Chip(text: "\(o.label) · \(o.start.formatted(.dateTime.month(.abbreviated).day()))",
-                                 on: store.custom == nil && store.feed?.when.key == o.key) {
-                                store.custom = nil
-                                store.whenKey = o.key
-                                change()
-                            }
-                        }
-                        Chip(text: store.feed?.when.key == "custom" ? dateRange(store.feed!.when) : "Pick dates",
-                             on: store.feed?.when.key == "custom", symbol: "calendar") { choosingDates = true }
-                    }
-                    .padding(.horizontal)
-                }
+        VStack(alignment: .leading, spacing: 10) {
+            FlowLayout(spacing: 8, lineSpacing: 10) {
+                Text("Best bet").foregroundStyle(.white)
+                whenToken
+                whereToken
+                Text("for").foregroundStyle(.white)
+                whoToken
             }
-            VStack(alignment: .leading, spacing: 8) {
-                SectionLabel("Where").padding(.horizontal)
-                Button { choosingPlace = true } label: {
-                    HStack {
-                        Image(systemName: "mappin.and.ellipse")
-                        Text(store.place.isEmpty ? "Anywhere" : store.place).font(.body.weight(.semibold))
-                        Spacer()
-                        Text("Change").font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
-                    }
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 16).padding(.vertical, 14)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .glassCard(16)
-                .padding(.horizontal)
-                .accessibilityLabel("Where: \(store.place.isEmpty ? "Anywhere" : store.place)")
-                .accessibilityHint("Pick a resort or a state")
-                if store.feed?.whereMissed == true {
-                    Text("We couldn't find \"\(store.place)\". Showing the best picks anywhere.").font(.footnote).foregroundStyle(Brand.amber)
-                        .padding(.horizontal)
-                }
-            }
-            VStack(alignment: .leading, spacing: 8) {
-                SectionLabel("Who's going").padding(.horizontal)
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(crews.crews) { crew in
-                            Chip(text: "\(crew.name) (\(crew.members.count))", on: store.crewToken == crew.token, symbol: "person.3.fill") {
-                                store.crewToken = crew.token
-                                change()
-                            }
-                        }
-                        Chip(text: "Just me", on: store.crewToken == nil, symbol: "person.fill") {
-                            store.crewToken = nil
-                            change()
-                        }
-                    }
+            .font(.title3.weight(.bold))
+            .padding(.horizontal)
+            .accessibilityElement(children: .contain)
+            if store.feed?.whereMissed == true {
+                Text("We couldn't find \"\(store.place)\". Showing the best picks anywhere.").font(.footnote).foregroundStyle(Brand.amber)
                     .padding(.horizontal)
-                }
-                if store.crewToken == nil {
-                    PassChips(selected: store.pass) { choice in
-                        store.pass = choice
-                        change()
-                    }
-                }
             }
         }
+    }
+
+    private var whenText: String {
+        guard let w = store.feed?.when else { return "this weekend" }
+        if w.key == "custom" { return dateRange(w) }
+        return w.label.prefix(1).lowercased() + w.label.dropFirst()
+    }
+
+    private var whenToken: some View {
+        Menu {
+            ForEach(store.feed?.dateOptions ?? []) { o in
+                Button {
+                    store.custom = nil
+                    store.whenKey = o.key
+                    change()
+                } label: {
+                    Label("\(o.label), \(dateRange(o))", systemImage: store.custom == nil && store.feed?.when.key == o.key ? "checkmark" : "")
+                }
+            }
+            Divider()
+            Button { choosingDates = true } label: { Label("Pick dates", systemImage: "calendar") }
+        } label: {
+            SentenceToken(text: whenText)
+        }
+        .accessibilityLabel("When: \(whenText)")
+        .accessibilityHint("Pick the dates")
+    }
+
+    private var whereToken: some View {
+        Button { choosingPlace = true } label: {
+            SentenceToken(text: store.place.isEmpty || store.feed?.whereMissed == true ? "anywhere" : "in \(store.place)")
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Where: \(store.place.isEmpty ? "anywhere" : store.place)")
+        .accessibilityHint("Pick a resort or a state")
+    }
+
+    private var whoText: String {
+        if let t = store.crewToken, let crew = crews.crews.first(where: { $0.token == t }) { return crew.name }
+        return store.pass == .all ? "me, any pass" : "me on \(store.pass.label)"
+    }
+
+    private var whoToken: some View {
+        Menu {
+            Section("Just me") {
+                ForEach(PassChoice.allCases) { choice in
+                    Button {
+                        store.crewToken = nil
+                        store.pass = choice
+                        change()
+                    } label: {
+                        Label(choice == .all ? "Any pass" : choice.label,
+                              systemImage: store.crewToken == nil && store.pass == choice ? "checkmark" : "")
+                    }
+                }
+            }
+            if !crews.crews.isEmpty {
+                Section("A crew (everyone's passes)") {
+                    ForEach(crews.crews) { crew in
+                        Button {
+                            store.crewToken = crew.token
+                            change()
+                        } label: {
+                            Label("\(crew.name) (\(crew.members.count))", systemImage: store.crewToken == crew.token ? "checkmark" : "person.3.fill")
+                        }
+                    }
+                }
+            }
+        } label: {
+            SentenceToken(text: whoText)
+        }
+        .accessibilityLabel("Who's going: \(whoText)")
+        .accessibilityHint("Just you on a pass, or one of your crews")
     }
 
     // MARK: Results
@@ -423,10 +447,18 @@ struct PlanView: View {
             .buttonStyle(PrimaryButtonStyle())
             .accessibilityHint("Makes a trip page you can share")
             Button { stayURL = store.stayURL(pick) } label: {
-                Label("Places to stay and flights", systemImage: "bed.double.fill").font(.subheadline.weight(.semibold))
-                    .frame(maxWidth: .infinity).padding(.vertical, 6)
+                HStack(spacing: 6) {
+                    Image(systemName: "bed.double.fill")
+                    Text("Places to stay and flights")
+                    Image(systemName: "chevron.right").font(.caption.weight(.bold))
+                }
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 4)
+                .contentShape(Rectangle())
             }
-            .glassButton()
+            .buttonStyle(.plain)
         }
         .padding(20)
         .background {
@@ -692,5 +724,65 @@ private struct DatesPicker: View {
         .tint(.white)
         .preferredColorScheme(.dark)
         .presentationDetents([.medium, .large])
+    }
+}
+
+// One tappable part of the planner sentence: the word in a soft pill with a small arrow.
+private struct SentenceToken: View {
+    let text: String
+    var body: some View {
+        HStack(spacing: 5) {
+            Text(text)
+            Image(systemName: "chevron.down").font(.footnote.weight(.heavy)).foregroundStyle(Brand.label)
+        }
+        .foregroundStyle(.white)
+        .padding(.horizontal, 12).padding(.vertical, 4)
+        .background(.white.opacity(0.14), in: Capsule())
+        .overlay(Capsule().strokeBorder(.white.opacity(0.18)))
+        .contentShape(Capsule())
+    }
+}
+
+// Lays words and pills out like text: left to right, wrapping to the next line when the row is full.
+struct FlowLayout: Layout {
+    var spacing: CGFloat = 8
+    var lineSpacing: CGFloat = 8
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let rows = arrange(width: proposal.width ?? .infinity, subviews: subviews)
+        let height = rows.reduce(0) { $0 + $1.height } + lineSpacing * CGFloat(max(rows.count - 1, 0))
+        let width = rows.map(\.width).max() ?? 0
+        return CGSize(width: proposal.width ?? width, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var y = bounds.minY
+        for row in arrange(width: bounds.width, subviews: subviews) {
+            var x = bounds.minX
+            for i in row.items {
+                let size = subviews[i].sizeThatFits(.init(width: bounds.width, height: nil))
+                subviews[i].place(at: CGPoint(x: x, y: y + (row.height - size.height) / 2), proposal: .init(size))
+                x += size.width + spacing
+            }
+            y += row.height + lineSpacing
+        }
+    }
+
+    private struct Row { var items: [Int] = []; var width: CGFloat = 0; var height: CGFloat = 0 }
+
+    private func arrange(width: CGFloat, subviews: Subviews) -> [Row] {
+        var rows: [Row] = [Row()]
+        for i in subviews.indices {
+            let size = subviews[i].sizeThatFits(.init(width: width, height: nil))
+            let extra = rows[rows.count - 1].items.isEmpty ? size.width : size.width + spacing
+            if rows[rows.count - 1].width + extra > width, !rows[rows.count - 1].items.isEmpty {
+                rows.append(Row())
+            }
+            let added = rows[rows.count - 1].items.isEmpty ? size.width : size.width + spacing
+            rows[rows.count - 1].items.append(i)
+            rows[rows.count - 1].width += added
+            rows[rows.count - 1].height = max(rows[rows.count - 1].height, size.height)
+        }
+        return rows
     }
 }
