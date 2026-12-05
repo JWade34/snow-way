@@ -9,18 +9,21 @@ struct CrewSummary: Codable, Identifiable {
         let region: String
         let next7DaysIn: Int
         let next3DaysIn: Int
-        enum CodingKeys: String, CodingKey { case slug, name, region; case next7DaysIn = "next_7_days_in"; case next3DaysIn = "next_3_days_in" }
+        var dailyIn: [Double]?
+        enum CodingKeys: String, CodingKey { case slug, name, region; case next7DaysIn = "next_7_days_in"; case next3DaysIn = "next_3_days_in"; case dailyIn = "daily_in" }
     }
+    struct NextTrip: Codable { let token: String; let resort: String; let dates: String; let countdown: String; let going: Int }
     let token: String
     let name: String
     let url: String
     let home: String?
     let members: [Member]
     let pick: Pick?
+    var nextTrip: NextTrip?
     let inviteText: String
 
     var id: String { token }
-    enum CodingKeys: String, CodingKey { case token, name, url, home, members, pick; case inviteText = "invite_text" }
+    enum CodingKeys: String, CodingKey { case token, name, url, home, members, pick; case inviteText = "invite_text"; case nextTrip = "next_trip" }
 }
 
 @MainActor @Observable
@@ -47,7 +50,8 @@ final class CrewsStore {
         var parts = URLComponents(url: SnowWayAPI.base, resolvingAgainstBaseURL: false)!
         parts.path = "/api/app/crews"
         parts.queryItems = [URLQueryItem(name: "tokens", value: Array(Set(tokens)).sorted().joined(separator: ","))]
-        if let (data, _) = try? await URLSession.shared.data(from: parts.url!), let list = try? JSONDecoder().decode(List.self, from: data) {
+        let request = URLRequest(url: parts.url!, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+        if let data = try? await NativeAPI.fetch(request), let list = try? JSONDecoder().decode(List.self, from: data) {
             crews = list.crews
             if let saved = try? JSONEncoder().encode(list.crews) { SavedCopy.write(saved, as: "crews") }
         }
@@ -133,42 +137,59 @@ struct CrewCard: View {
 
     // A big storm on the crew's pick gets a little celebration.
     private var bigWeek: Bool { (crew.pick?.next7DaysIn ?? 0) >= 12 }
+    private var mood: SkyMood {
+        guard let p = crew.pick else { return .cloudy }
+        return SkyMood.of(week: p.next7DaysIn, three: p.next3DaysIn, todaySnow: p.dailyIn?.first ?? 0, todaySky: nil)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Button { AppShell.openCrew(crew.token) } label: {
-                VStack(alignment: .leading, spacing: 12) {
-                    HStack {
-                        Text(crew.name).font(.title2.weight(.bold)).foregroundStyle(.white)
+                VStack(alignment: .leading, spacing: 14) {
+                    HStack(spacing: 10) {
+                        Text(crew.name).font(.title2.weight(.bold)).foregroundStyle(.white).lineLimit(1)
                         Spacer()
-                        Image(systemName: "chevron.right").foregroundStyle(Brand.label)
+                        faces
+                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Brand.label)
                     }
                     if let pick = crew.pick {
                         HStack(alignment: .lastTextBaseline) {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(bigWeek ? "Storm on \(crew.home != nil ? "our mountain" : "this week's pick")" : (crew.home != nil ? "Our mountain" : "This week's pick"))
                                     .font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(Brand.label)
-                                Text(pick.name).font(.headline).foregroundStyle(.white)
+                                Text(pick.name).font(.title3.weight(.bold)).foregroundStyle(.white)
                                 Text(pick.region).font(.subheadline).foregroundStyle(Brand.label)
                             }
                             Spacer()
-                            Text(pick.next7DaysIn.inches)
-                                .font(.snowNumber(50))
-                                .foregroundStyle(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
-                                .shadow(color: Brand.snow.opacity(bigWeek ? 0.5 : 0.25), radius: 16, y: 4)
-                                .scaleEffect(landed || !bigWeek ? 1 : 0.6)
-                                .opacity(landed || !bigWeek ? 1 : 0)
-                        }
-                    }
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 6) {
-                            ForEach(crew.members, id: \.self) { m in
-                                Text("\(m.name) · \(m.pass)").font(.caption.weight(.semibold))
-                                    .padding(.horizontal, 10).padding(.vertical, 6)
-                                    .background(.white.opacity(0.1), in: Capsule())
-                                    .foregroundStyle(.white)
+                            VStack(alignment: .trailing, spacing: 0) {
+                                Text(pick.next7DaysIn.inches)
+                                    .font(.snowNumber(54))
+                                    .foregroundStyle(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                                    .shadow(color: Brand.snow.opacity(bigWeek ? 0.5 : 0.3), radius: 16, y: 4)
+                                    .scaleEffect(landed || !bigWeek ? 1 : 0.6)
+                                    .opacity(landed || !bigWeek ? 1 : 0)
+                                Text("next 7 days").font(.caption2.weight(.semibold)).foregroundStyle(Brand.label)
                             }
                         }
+                        if let days = pick.dailyIn { SnowBars(values: days, height: 34, barWidth: 9) }
+                    }
+                    if let trip = crew.nextTrip {
+                        Button { AppShell.openTrip(trip.token) } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: "figure.skiing.downhill").foregroundStyle(Brand.ink)
+                                    .frame(width: 30, height: 30).background(.white, in: Circle())
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text("\(trip.resort), \(trip.dates)").font(.subheadline.weight(.semibold)).foregroundStyle(.white).lineLimit(1)
+                                    Text("\(trip.countdown) · \(trip.going) in").font(.caption).foregroundStyle(Brand.label)
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(Brand.label)
+                            }
+                            .padding(10)
+                            .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Next trip: \(trip.resort), \(trip.dates), \(trip.going) in")
                     }
                 }
             }
@@ -177,19 +198,19 @@ struct CrewCard: View {
             .accessibilityHint("Opens the crew")
 
             ShareLink(item: URL(string: crew.url)!, message: Text(crew.inviteText.replacingOccurrences(of: crew.url, with: "").trimmingCharacters(in: .whitespaces))) {
-                Label("Share to group chat", systemImage: "message.fill")
+                Label(crew.members.count < 2 ? "Invite your crew" : "Share to group chat", systemImage: "message.fill")
             }
             .buttonStyle(PrimaryButtonStyle())
-            .simultaneousGesture(TapGesture().onEnded { shared += 1 })
+            .simultaneousGesture(TapGesture().onEnded { shared += 1; Analytics.capture("crew_share_tapped", ["from": "crew_card"]) })
             .sensoryFeedback(.success, trigger: shared)
         }
         .padding(18)
         .background {
-            if bigWeek && !reduceMotion {
-                Snowfall(density: 30).opacity(0.5).clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-            }
+            SkyBackground(mood: mood, height: 320)
+                .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
         }
-        .glassCard(26)
+        .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(.white.opacity(0.14)))
+        .shadow(color: .black.opacity(0.35), radius: 20, y: 10)
         .snowPile(bigWeek ? 12 : 0, radius: 26, delay: 0.9)
         .sensoryFeedback(.impact(weight: .light), trigger: landed) { _, now in now && bigWeek }
         .onAppear {
@@ -198,6 +219,22 @@ struct CrewCard: View {
                 withAnimation(.spring(response: 0.5, dampingFraction: 0.55).delay(0.15)) { landed = true }
             }
         }
+    }
+
+    // Everyone in the crew, as overlapping initials.
+    private var faces: some View {
+        HStack(spacing: -8) {
+            ForEach(Array(crew.members.prefix(5).enumerated()), id: \.offset) { _, m in
+                Text(String(m.name.prefix(1)).uppercased()).font(.caption.weight(.heavy)).foregroundStyle(Brand.ink)
+                    .frame(width: 28, height: 28).background(Brand.ice, in: Circle())
+                    .overlay(Circle().strokeBorder(Brand.ink.opacity(0.9), lineWidth: 2))
+            }
+            if crew.members.count > 5 {
+                Text("+\(crew.members.count - 5)").font(.caption2.weight(.heavy)).foregroundStyle(.white)
+                    .frame(width: 28, height: 28).background(.white.opacity(0.2), in: Circle())
+            }
+        }
+        .accessibilityHidden(true)
     }
 }
 

@@ -68,7 +68,7 @@ class TripsController < ApplicationController
     odds = @trip.powder_odds unless @trip.forecast?
     {
       token: @trip.token, title: @trip.title, url: url, share_url: @me ? "#{url}?from=#{@me.id}" : url,
-      share_text: "#{@trip.title}, #{@trip.dates_label}. #{going.size} of us #{going.size == 1 ? "is" : "are"} in. Who's coming?",
+      share_text: "#{@crew.name == @trip.title ? "" : "#{@crew.name}: "}#{@trip.resort.name}, #{@trip.dates_label}. #{going.size} of us #{going.size == 1 ? "is" : "are"} in. Who's coming?",
       resort: { slug: @trip.resort.slug, name: @trip.resort.name, airport: @trip.resort.nearest_airport_code },
       crew: { token: @crew.token, name: @crew.name },
       dates: @trip.dates_label, starts_on: @trip.starts_on.iso8601, ends_on: @trip.ends_on.iso8601,

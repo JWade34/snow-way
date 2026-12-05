@@ -146,8 +146,10 @@ final class PlanStore {
         let shareText: String
         let crewToken: String
         let claimPath: String?
+        var resort: String?
+        var crewName: String?
         var id: String { token }
-        enum CodingKeys: String, CodingKey { case token, url, title, dates; case shareUrl = "share_url", shareText = "share_text", crewToken = "crew_token", claimPath = "claim_path" }
+        enum CodingKeys: String, CodingKey { case token, url, title, dates, resort; case shareUrl = "share_url", shareText = "share_text", crewToken = "crew_token", claimPath = "claim_path", crewName = "crew_name" }
     }
 
     // Makes the trip (for the crew, or a new one just for you) in one step, as the website does.
@@ -894,9 +896,9 @@ struct TripReadyView: View {
         VStack(spacing: 18) {
             Image(systemName: "figure.skiing.downhill").font(.system(size: 44)).foregroundStyle(.white)
                 .padding(.top, 36)
-            Text("\(made.title) is on").font(.largeTitle.weight(.heavy)).multilineTextAlignment(.center)
+            Text("\(made.resort ?? made.title) is on").font(.largeTitle.weight(.heavy)).multilineTextAlignment(.center)
                 .lineLimit(3).minimumScaleFactor(0.8).fixedSize(horizontal: false, vertical: true)
-            Text("\(made.dates). Send it to the group chat so everyone can say they're in.")
+            Text("\(made.crewName.map { $0 == made.title ? "" : "\($0) · " } ?? "")\(made.dates). Send it to the group chat so everyone can say they're in.")
                 .font(.title3).foregroundStyle(Brand.label).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             ShareLink(item: URL(string: made.shareUrl)!, message: Text(made.shareText)) {

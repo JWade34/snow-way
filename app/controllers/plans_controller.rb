@@ -47,7 +47,8 @@ class PlansController < ApplicationController
     going = trip.rsvps.where(status: "in").count
     key = me && Rails.application.message_verifier(:crew_claim).generate(me.id, purpose: crew.token, expires_in: 2.days)
     { token: trip.token, url: url, share_url: me ? "#{url}?from=#{me.id}" : url, title: trip.title, dates: trip.dates_label,
-      share_text: "#{trip.title}, #{trip.dates_label}. #{going} of us #{going == 1 ? "is" : "are"} in. Who's coming?",
+      share_text: "#{crew.name == trip.title ? "" : "#{crew.name}: "}#{trip.resort.name}, #{trip.dates_label}. #{going} of us #{going == 1 ? "is" : "are"} in. Who's coming?",
+      resort: trip.resort.name, crew_name: crew.name,
       crew_token: crew.token, claim_path: key && crew_claim_path(crew.token, key: key) }
   end
 

@@ -91,6 +91,7 @@ module Api
     # The crews this phone is in (the app reads the crew_<token> cookies its web view already has).
     # Public crew-page data only: anyone with a crew's link can see the same.
     def crews
+      expires_now # who's in changes any time a friend joins
       tokens = params[:tokens].to_s.split(",").map(&:strip).grep(/\A[a-z0-9]{8}\z/).first(20)
       list = Crew.where(token: tokens).includes(:members, :home_resort).index_by(&:token)
       render json: { crews: tokens.filter_map { |t| list[t] }.map { |c| crew_json(c) } }
@@ -175,7 +176,9 @@ module Api
       url = "https://snowway.app/crew/#{c.token}"
       { token: c.token, name: c.name, url: url, home: c.home_resort&.name,
         members: c.members.sort_by(&:created_at).map { |m| { name: m.display_name, pass: m.pass_label } },
-        pick: lead && { slug: lead[0].slug, name: lead[0].name, region: region(lead[0]), next_7_days_in: lead[1].to_i, next_3_days_in: lead[2].to_i },
+        pick: lead && { slug: lead[0].slug, name: lead[0].name, region: region(lead[0]), next_7_days_in: lead[1].to_i, next_3_days_in: lead[2].to_i,
+                        daily_in: daily_inches([ lead[0] ])[lead[0].id] },
+        next_trip: c.trips.upcoming.includes(:resort).first&.then { |t| { token: t.token, resort: t.resort.name, dates: t.dates_label, countdown: t.countdown_label, going: t.going.size } },
         invite_text: c.invite_text(url, lead) }
     end
 
