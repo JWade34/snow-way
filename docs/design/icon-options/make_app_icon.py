@@ -13,9 +13,9 @@ import sys
 root=sys.argv[1] if len(sys.argv)>1 else "AppIcon.icon"
 MIDNIGHT=len(sys.argv)>2; shutil.rmtree(root, ignore_errors=True); os.makedirs(root+"/Assets")
 layers = [  # front to back: summit, inner contour, outer contour (each its own pane of glass)
-  ("summit.svg", svg('<path d="M432 800 L512 684 L592 800 Z" fill="#fff"/>'), spec(CYAN, CYAN) if MIDNIGHT else spec(INK, CYAN)),
-  ("inner.svg",  svg(f'<path d="{chevron(300,490,724)}" fill="#fff"/>'), spec(WHITE, WHITE) if MIDNIGHT else spec(INK, WHITE)),
-  ("outer.svg",  svg(f'<path d="{chevron(150,270,874)}" fill="#fff"/>'), spec(WHITE, WHITE) if MIDNIGHT else spec(INK, WHITE)),
+  ("summit.svg", svg('<path d="M432 800 L512 684 L592 800 Z" fill="#fff"/>'), spec(CYAN, CYAN) if MIDNIGHT else spec(INK, INK)),
+  ("inner.svg",  svg(f'<path d="{chevron(300,490,724)}" fill="#fff"/>'), spec(WHITE, WHITE) if MIDNIGHT else spec(INK, INK)),
+  ("outer.svg",  svg(f'<path d="{chevron(150,270,874)}" fill="#fff"/>'), spec(WHITE, WHITE) if MIDNIGHT else spec(INK, INK)),
 ]
 groups=[]
 for fn, body, fills in layers:
@@ -24,7 +24,7 @@ for fn, body, fills in layers:
                    "shadow":{"kind":"layer-color","opacity":0.45},
                    "translucency":{"enabled":True,"value":0.25},
                    "specular": True})
-icon={"fill-specializations": spec(MID, MID) if MIDNIGHT else spec(CYAN, MID), "groups": groups,
+icon={"fill-specializations": spec(MID, MID) if MIDNIGHT else spec(CYAN, CYAN), "groups": groups,
       "supported-platforms":{"circles":["watchOS"],"squares":"shared"}}
 json.dump(icon, open(root+"/icon.json","w"), indent=2)
 print("ok")

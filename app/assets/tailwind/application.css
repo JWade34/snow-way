@@ -125,7 +125,7 @@ a[href$="/affiliate-disclosure"]:hover { opacity: 0.8; }
    font, sit on the app's sky, and use the app's colors: white for actions, cyan only for snow. Booking and
    Amazon links are untouched, so every affiliate link still earns. The website itself never gets these rules. */
 .native-tabs body {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif, "Apple Color Emoji" !important;
   background: linear-gradient(180deg, #22426a 0, #142039 260px, #0f172a 520px) no-repeat, #0f172a;
   -webkit-font-smoothing: antialiased;
 }

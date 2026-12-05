@@ -353,10 +353,18 @@ struct ResortDetailView: View {
         return parts.url!
     }
 
+    // Our stay page in the app's own web view (the app look, a back button). Its booking links are turned into
+    // paid links by Stay22 on the page and open in the in-app browser, so the commission stays.
+    private func openStay(_ url: URL) {
+        var path = url.path
+        if let q = url.query { path += "?" + q }
+        AppShell.openWeb(path)
+    }
+
     @ViewBuilder private func actions(_ f: ResortForecast) -> some View {
         VStack(spacing: 10) {
             if let s = f.stormStay {
-                StormStayCard(resort: f.name, stay: s) { stayURL = stay(f, from: "storm_card") }
+                StormStayCard(resort: f.name, stay: s) { openStay(stay(f, from: "storm_card")) }
                     .onAppear { Analytics.once("storm_stay_shown", ["resort": f.slug], key: f.slug) }
             }
             Button { toggleAlert(f) } label: {
@@ -389,7 +397,7 @@ struct ResortDetailView: View {
                 .font(.footnote.weight(.semibold)).foregroundStyle(Brand.amber)
             }
             (typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))) {
-                Button { stayURL = stay(f, from: "resort") } label: {
+                Button { openStay(stay(f, from: "resort")) } label: {
                     Label("Places to stay", systemImage: "bed.double.fill").font(.subheadline.weight(.semibold))
                         .frame(maxWidth: .infinity).padding(.vertical, 6)
                 }

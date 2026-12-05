@@ -448,7 +448,8 @@ struct PlanView: View {
             .accessibilityHint("Makes a trip page you can share")
             Button {
                 Analytics.capture("stay_tapped", ["resort": pick.slug, "from": "plan", "storm_dates": true])
-                stayURL = store.stayURL(pick)
+                let url = store.stayURL(pick)
+                AppShell.openWeb(url.path + (url.query.map { "?" + $0 } ?? ""))
             } label: {
                 HStack(spacing: 6) {
                     Image(systemName: "bed.double.fill")
