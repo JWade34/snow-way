@@ -57,7 +57,14 @@ struct TripSummary: Decodable, Identifiable {
     let going: Int
     let members: Int
     let waiting: [String]
+    var crewToken: String?
+    var startsOn: String?
+    var endsOn: String?
     var id: String { token }
+    enum CodingKeys: String, CodingKey {
+        case token, url, resort, slug, crew, dates, countdown, going, members, waiting
+        case crewToken = "crew_token", startsOn = "starts_on", endsOn = "ends_on"
+    }
 }
 
 struct GuideList: Decodable {
@@ -161,8 +168,18 @@ final class PlanStore {
         await CrewPageStore.addCrewCookies(to: &request) // you, in your crew
         guard let data = try? await NativeAPI.fetch(request), let made = try? JSONDecoder().decode(TripMade.self, from: data) else { return nil }
         if let claim = made.claimPath { AppShell.rememberCrew(claimPath: claim) } // the phone remembers the crew
+        madeHere["\(made.crewToken)|\(pick.slug)|\(f.when.startsOn)|\(f.when.endsOn)"] = made.token
+        if crewToken == nil { crewToken = made.crewToken } // "just me" made a crew for this trip: plan for it from now on
         return made
     }
+
+    // A trip this crew already has for this resort and these dates (from Your trips, or one just made here).
+    func existingTrip(_ pick: PlanFeed.Pick) -> String? {
+        guard let f = feed, let crewToken else { return nil }
+        if let made = madeHere["\(crewToken)|\(pick.slug)|\(f.when.startsOn)|\(f.when.endsOn)"] { return made }
+        return trips.first { $0.crewToken == crewToken && $0.slug == pick.slug && $0.startsOn == f.when.startsOn && $0.endsOn == f.when.endsOn }?.token
+    }
+    var madeHere: [String: String] = [:]
 
     func startPath(_ pick: PlanFeed.Pick) -> String {
         guard let f = feed else { return "/plan" }
@@ -495,6 +512,11 @@ struct PlanView: View {
             .accessibilityHint("Shows the full forecast")
             .accessibilityAddTraits(.isButton)
 
+            if let existing = store.existingTrip(pick) {
+                // Already made for this crew, resort and dates: open it instead of making a copy.
+                Button { AppShell.openTrip(existing) } label: { Label("Open the trip", systemImage: "figure.skiing.downhill") }
+                    .buttonStyle(PrimaryButtonStyle())
+            } else {
             Button {
                 Analytics.capture("start_trip_tapped", ["resort": pick.slug, "crew": store.crewToken != nil])
                 startingTrip = true
@@ -511,6 +533,7 @@ struct PlanView: View {
             .disabled(startingTrip)
             .buttonStyle(PrimaryButtonStyle())
             .accessibilityHint("Makes a trip page you can share")
+            }
             Button {
                 Analytics.capture("stay_tapped", ["resort": pick.slug, "from": "plan", "storm_dates": true])
                 let url = store.stayURL(pick)

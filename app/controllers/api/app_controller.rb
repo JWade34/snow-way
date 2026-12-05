@@ -130,7 +130,8 @@ module Api
       render json: { trips: list.map { |t|
         { token: t.token, url: "/trip/#{t.token}", resort: t.resort.name, slug: t.resort.slug, crew: t.crew.name,
           dates: t.dates_label, countdown: t.countdown_label, going: t.going.size, members: t.crew.members.size,
-          waiting: t.waiting.map(&:display_name).first(2) }
+          waiting: t.waiting.map(&:display_name).first(2),
+          crew_token: t.crew.token, starts_on: t.starts_on.iso8601, ends_on: t.ends_on.iso8601 }
       } }
     end
 

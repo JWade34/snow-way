@@ -26,8 +26,12 @@ class PlansController < ApplicationController
     crew = my_crews.find { |c| c.token == params[:crew] }
     crew ||= Crew.create!(name: "#{resort.name} trip".truncate(40, omission: ""))
     me = join_crew(crew)
-    trip = crew.trips.create!(resort: resort, starts_on: starts_on, ends_on: ends_on, created_by: me)
-    trip.rsvps.create!(crew_member: me, status: "in") if me
+    # The same crew, resort and dates is the same trip: a second tap (or a second phone) opens it, never a copy.
+    trip = crew.trips.find_by(resort: resort, starts_on: starts_on, ends_on: ends_on)
+    unless trip
+      trip = crew.trips.create!(resort: resort, starts_on: starts_on, ends_on: ends_on, created_by: me)
+      trip.rsvps.create!(crew_member: me, status: "in") if me
+    end
     return render(json: native_trip(trip, crew, me)) if request.format.json?
     redirect_to trip_page_path(trip.token, created: 1)
   rescue Date::Error, ActiveRecord::RecordInvalid

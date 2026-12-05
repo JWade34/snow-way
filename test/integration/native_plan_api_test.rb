@@ -108,4 +108,16 @@ class NativePlanApiTest < ActionDispatch::IntegrationTest
     assert_equal true, response.parsed_body["ok"]
     assert_nil Trip.find_by(token: token)
   end
+
+  test "sending the same trip to the same crew twice opens the first trip instead of making a copy" do
+    native = { "X-SnowWay-Native" => "1", "Accept" => "application/json", "User-Agent" => "SnowWay/2 SnowWayApp/1.0 (iOS) SnowWayTabs/1" }
+    starts = Date.current + 3
+    trip = { resort: resorts(:vail).slug, starts_on: starts.iso8601, ends_on: (starts + 1).iso8601 }
+    post "/plan", params: trip, headers: native
+    first, crew = response.parsed_body.values_at("token", "crew_token")
+    assert_no_difference("Trip.count") do
+      post "/plan", params: trip.merge(crew: crew), headers: native
+    end
+    assert_equal first, response.parsed_body["token"]
+  end
 end
