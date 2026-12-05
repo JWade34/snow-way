@@ -18,6 +18,24 @@ Tracking is free. The upgrade is depth: history, body data and insights only Sno
 SnowWay has the snow. Forecast power-ups ride along in Plus. The rule: charge for depth and history, never for
 tracking itself (Apple's own Workout app already saves ski days to Health for free).
 
+## Positioning (Justin, 12/5)
+
+Once tracking is built, don't hold back: data and GPS tracking are how SnowWay stands apart. Two audiences:
+
+1. **Families planning trips:** where the snow is, when to go, where to stay, the whole crew on one plan.
+2. **Health-conscious mountain athletes:** ski, snowboard, cross-country ski, and mountain or road bike (we already
+   have 77 bike parks). Tracking, heart rate and effort, recovery, Strava, and insights joined with the snow.
+
+## Affiliates (all must keep earning)
+
+- Lodging stays on snowway.app's dated stay pages: Stay22 only turns Booking.com and Vrbo links into commission links on
+  our own pages, so the app opens those pages with the in-app skin instead of linking to partners directly.
+- Amazon gear links are untouched by the app skin.
+- **Airbnb (checked 12/5 on Airbnb's own help pages):** no open affiliate program. It's for select publishers,
+  influencers and bloggers in select markets; the publisher program isn't taking applications. The only path is to
+  apply to the Airbnb Demand Program as a blogger with snowway.app. Until then Vrbo (through Stay22) is the rental
+  option.
+
 ## What stays free (forever)
 
 - Every forecast and ranking, the snow map, Near me, crews and Plan, the Thursday report, widgets, the Watch app.
