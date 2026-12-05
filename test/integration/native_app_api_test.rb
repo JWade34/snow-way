@@ -77,4 +77,14 @@ class NativeAppApiTest < ActionDispatch::IntegrationTest
     assert_operator response.parsed_body["resorts"].size, :>=, list
     assert_operator response.parsed_body["resorts"].size, :<=, 200
   end
+
+  test "far from the mountains, near me can list the closest resorts at any distance" do
+    chicago = { lat: 41.88, lng: -87.63 }
+    get "/api/app/powder", params: chicago.merge(miles: 25, limit: 5)
+    assert_empty response.parsed_body["resorts"], "nothing within 25 miles of downtown Chicago"
+    get "/api/app/powder", params: chicago.merge(nearest: 1, limit: 3)
+    rows = response.parsed_body["resorts"]
+    assert_operator rows.size, :>, 0
+    assert_equal rows.map { |r| r["miles"] }.sort, rows.map { |r| r["miles"] }, "nearest first"
+  end
 end

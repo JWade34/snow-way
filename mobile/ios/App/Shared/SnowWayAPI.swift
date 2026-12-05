@@ -6,6 +6,16 @@ enum SnowWayAPI {
     static let base: URL = {
         #if DEBUG
         if let value = ProcessInfo.processInfo.environment["SNOWWAY_BASE"], let url = URL(string: value) { return url }
+        // A test build opened from the Home Screen (no launch settings): use the same server as its web pages.
+        if let file = Bundle.main.url(forResource: "capacitor.config", withExtension: "json"),
+           let data = try? Data(contentsOf: file),
+           let config = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+           let server = (config["server"] as? [String: Any])?["url"] as? String,
+           let parts = URLComponents(string: server), let host = parts.host, !host.hasSuffix("snowway.app") {
+            var root = URLComponents()
+            root.scheme = parts.scheme; root.host = host; root.port = parts.port
+            if let url = root.url { return url }
+        }
         #endif
         return URL(string: "https://snowway.app")!
     }()

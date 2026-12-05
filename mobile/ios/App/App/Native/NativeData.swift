@@ -129,9 +129,10 @@ enum NativeAPI {
         return f.date(from: s)
     }
 
-    static func powder(pass: String?, near: (lat: Double, lng: Double)? = nil, limit: Int = 40, map: Bool = false, saveAs: String? = nil) async throws -> PowderFeed {
+    static func powder(pass: String?, near: (lat: Double, lng: Double)? = nil, nearest: Bool = false, limit: Int = 40, map: Bool = false, saveAs: String? = nil) async throws -> PowderFeed {
         var items = [URLQueryItem(name: "limit", value: String(limit)), URLQueryItem(name: "daily", value: "1")]
         if map { items.append(URLQueryItem(name: "map", value: "1")) }
+        if nearest { items.append(URLQueryItem(name: "nearest", value: "1")) }
         if let pass { items.append(URLQueryItem(name: "pass", value: pass)) }
         if let near {
             items += [URLQueryItem(name: "lat", value: String(near.lat)), URLQueryItem(name: "lng", value: String(near.lng)), URLQueryItem(name: "miles", value: "300")]

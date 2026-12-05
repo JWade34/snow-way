@@ -6,17 +6,25 @@ module Api
 
     # Top resorts by forecast snow: the answer to "Hey Siri, where's the powder?"
     # Optional: pass=epic|ikon|indy|mountain_collective, and lat/lng (+ miles, default 300) for "near me".
+    # With nearest=1 and lat/lng: the closest resorts at any distance, nearest first.
     def powder
       week = Resort.projected_totals(days: 7)
       three = Resort.projected_totals(days: 3)
       list = Resort.where(id: week.keys).to_a
       list = list.select { |r| r.on_pass?(params[:pass]) } if Resort::PICKABLE_PASSES.key?(params[:pass])
       near = params[:lat].present? && params[:lng].present?
+      limit = params.fetch(:limit, 5).to_i.clamp(1, params[:map].present? ? 200 : 50)
       if near
         lat, lng, miles = params[:lat].to_f, params[:lng].to_f, params.fetch(:miles, 300).to_i.clamp(25, 1000)
-        list = list.select { |r| r.miles_from(lat, lng) <= miles }
       end
-      top = list.sort_by { |r| -week[r.id].to_f }.first(params.fetch(:limit, 5).to_i.clamp(1, params[:map].present? ? 200 : 50))
+      top =
+        if near && params[:nearest].present?
+          # Far from the mountains (most of the world): the closest resorts at any distance, nearest first.
+          list.sort_by { |r| r.miles_from(lat, lng) }.first(limit)
+        else
+          list = list.select { |r| r.miles_from(lat, lng) <= miles } if near
+          list.sort_by { |r| -week[r.id].to_f }.first(limit)
+        end
       days = daily_inches(top) if params[:daily].present? # the native Powder list draws a small bar per day
       render json: { updated_at: SnowForecast.maximum(:updated_at),
                      resorts: top.map { |r| card(r, week, three).merge(near ? { miles: r.miles_from(lat, lng) } : {}).merge(days ? { daily_in: days[r.id] } : {}) } }
