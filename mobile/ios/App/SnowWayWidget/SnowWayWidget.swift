@@ -139,14 +139,14 @@ struct PowderView: View {
             ZStack {
                 AccessoryWidgetBackground()
                 VStack(spacing: 0) {
-                    Image(systemName: "snowflake").font(.caption2)
+                    Image("snowway.peak").font(.caption2)
                     Text("\(entry.resorts.first?.next7DaysIn ?? 0)″").font(.system(.headline, design: .rounded).weight(.heavy))
                 }
             }
             .widgetURL(link(entry.resorts.first))
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 1) {
-                Label(title, systemImage: "snowflake").font(.caption2.bold()).widgetAccentable()
+                Label(title, image: "snowway.peak").font(.caption2.bold()).widgetAccentable()
                 ForEach(entry.resorts.prefix(2), id: \.slug) { r in
                     HStack {
                         Text(r.name).font(.caption).lineLimit(1)
@@ -171,7 +171,7 @@ struct PowderView: View {
 
     private var header: some View {
         HStack(spacing: 5) {
-            Image(systemName: "snowflake").foregroundStyle(snow).widgetAccentable()
+            Image("snowway.peak").foregroundStyle(snow).widgetAccentable()
             Text(title).font(.caption2.weight(.bold)).textCase(.uppercase).foregroundStyle(label).lineLimit(1)
             Spacer(minLength: 0)
         }
@@ -255,7 +255,7 @@ struct PowderControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: "app.snowway.powder-control") {
             ControlWidgetButton(action: OpenPowderIntent()) {
-                Label("Where's the powder", systemImage: "snowflake")
+                Label("Where's the powder", image: "snowway.peak")
             }
         }
         .displayName("Where's the powder")

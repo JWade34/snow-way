@@ -15,7 +15,7 @@ struct StormLiveActivity: Widget {
             let s = context.state
             return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    Label(s.resortName, systemImage: "snowflake").font(.headline).foregroundStyle(.white).lineLimit(1)
+                    Label(s.resortName, image: "snowway.peak").font(.headline).foregroundStyle(.white).lineLimit(1)
                         .padding(.leading, 4)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
@@ -26,11 +26,12 @@ struct StormLiveActivity: Widget {
                     StormStatus(state: s).font(.subheadline.weight(.semibold)).padding(.horizontal, 4)
                 }
             } compactLeading: {
-                Image(systemName: "snowflake").foregroundStyle(StormStyle.snow)
+                Image("snowway.peak").foregroundStyle(StormStyle.snow)
             } compactTrailing: {
                 if let start = s.upcomingStart {
                     Text(timerInterval: Date.now...start, countsDown: true, showsHours: true)
-                        .monospacedDigit().font(.footnote.weight(.semibold)).frame(minWidth: 58, maxWidth: 64).foregroundStyle(StormStyle.snow)
+                        .monospacedDigit().font(.caption.weight(.semibold)).multilineTextAlignment(.trailing)
+                        .minimumScaleFactor(0.8).lineLimit(1).frame(width: 66, alignment: .trailing).foregroundStyle(StormStyle.snow)
                 } else {
                     Text("\(s.next3DaysIn)″").foregroundStyle(StormStyle.snow)
                 }
@@ -84,7 +85,7 @@ struct StormLockScreen: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(state.headline).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(.white.opacity(0.6))
+                    Label(state.headline, image: "snowway.peak").font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(.white.opacity(0.6))
                     Text(state.resortName).font(.title3.weight(.bold)).foregroundStyle(.white).lineLimit(1)
                 }
                 Spacer()
