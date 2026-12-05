@@ -37,7 +37,13 @@ class CrewsController < ApplicationController
 
   def create
     home = chosen_resort
-    crew = Crew.new(name: params[:name].to_s.strip.truncate(40, omission: "").presence || home&.name || "Ski", home_resort: home)
+    name = params[:name].to_s.strip.truncate(40, omission: "").presence || home&.name || "Ski"
+    # A double tap or a retry on a bad connection: the crew this phone just made, not a copy.
+    if (recent = my_crews.find { |c| c.name == name && c.created_at > 2.minutes.ago }) && (me = crew_member_for(recent))
+      return render(json: native_crew(recent, me)) if request.format.json?
+      return redirect_to(crew_page_path(recent.token, created: 1))
+    end
+    crew = Crew.new(name: name, home_resort: home)
     member = crew.members.build(member_token: SecureRandom.hex(16), name: clean_name, pass: clean_pass, platform: client_platform)
     if crew.save
       remember(crew, member)

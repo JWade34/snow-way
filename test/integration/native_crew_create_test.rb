@@ -44,4 +44,14 @@ class NativeCrewCreateTest < ActionDispatch::IntegrationTest
       assert_equal "in", response.parsed_body["my_rsvp"]
     end
   end
+
+  test "a double tap on Create crew gets back the same crew, not a copy" do
+    post "/crew", params: { name: "Dawn Patrol", member_name: "Justin", pass: "ikon" }, headers: APP
+    first = response.parsed_body["token"]
+    get response.parsed_body["claim_path"] # the phone now has the crew cookie
+    assert_no_difference("Crew.count") do
+      post "/crew", params: { name: "Dawn Patrol", member_name: "Justin", pass: "ikon" }, headers: APP
+    end
+    assert_equal first, response.parsed_body["token"]
+  end
 end
