@@ -141,7 +141,7 @@ struct ResortDetailView: View {
             let target = f.next7DaysIn ?? 0
             if !rumbled { rumbled = true; StormRumble.play(inches: target) }
             if reduceMotion || shown == target || seen?.week == target { shown = target } else {
-                shown = 0
+                shown = shown > 0 ? shown : (seen?.week ?? 0) // count from what's on screen, never back down to 0
                 withAnimation(.snappy(duration: 0.9)) { shown = target }
             }
         } catch {
@@ -388,7 +388,7 @@ struct ResortDetailView: View {
         // VoiceOver: the "Snow days" rotor jumps straight between days with snow.
         .accessibilityRotor("Snow days") {
             ForEach(f.days.prefix(10).filter { (summit ? ($0.summitIn ?? $0.snowIn) : $0.snowIn) > 0 }) { day in
-                AccessibilityRotorEntry("\(day.day.formatted(.dateTime.weekday(.wide))), \(day.snowIn.inchesText)", id: day.id, in: rotor)
+                AccessibilityRotorEntry("\(day.day.formatted(.dateTime.weekday(.wide))), \((summit ? (day.summitIn ?? day.snowIn) : day.snowIn).inchesText)", id: day.id, in: rotor)
             }
         }
     }

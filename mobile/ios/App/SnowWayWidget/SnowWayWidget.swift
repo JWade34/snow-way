@@ -39,7 +39,7 @@ struct PowderProvider: TimelineProvider {
     func getSnapshot(in context: Context, completion: @escaping (PowderEntry) -> Void) { completion(placeholder(in: context)) }
     func getTimeline(in context: Context, completion: @escaping (Timeline<PowderEntry>) -> Void) {
         Task {
-            var resorts = (try? await SnowWayAPI.powder(limit: 5, pass: SnowWayAPI.savedPass, daily: true)) ?? []
+            var resorts = (try? await SnowWayAPI.powder(limit: 6, pass: SnowWayAPI.savedPass, daily: true)) ?? []
             if threeDay() { resorts.sort { ($0.next3DaysIn ?? 0) > ($1.next3DaysIn ?? 0) } }
             completion(Timeline(entries: [PowderEntry(date: Date(), resorts: resorts, threeDay: threeDay(), passName: passName())], policy: .after(nextRefresh())))
         }

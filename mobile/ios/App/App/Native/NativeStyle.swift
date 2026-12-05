@@ -352,6 +352,7 @@ private struct Shimmer: ViewModifier {
             }
             .onAppear {
                 guard !reduceMotion else { return }
+                phase = -1 // restart cleanly if the placeholder comes back (a tab switch while loading)
                 withAnimation(.linear(duration: 1.4).repeatForever(autoreverses: false)) { phase = 1 }
             }
     }
@@ -407,9 +408,9 @@ struct SnowChartDescriptor: AXChartDescriptorRepresentable {
         let series = AXDataSeriesDescriptor(name: "Snow", isContinuous: false,
                                             dataPoints: zip(names, days).map { AXDataPoint(x: $0, y: $1.inches) })
         let total = Int(days.prefix(7).map(\.inches).reduce(0, +).rounded())
-        let big = days.max { $0.inches < $1.inches }
+        let big = days.prefix(7).max { $0.inches < $1.inches }
         let summary = big.map { b in b.inches >= 1
-            ? "\(total) inches in the next 7 days. The biggest day is \(b.date.formatted(.dateTime.weekday(.wide))) with \(b.inches.inchesText)."
+            ? "\(total) inches in the next 7 days. The biggest day is \(b.date.formatted(.dateTime.weekday(.wide).month(.wide).day())) with \(b.inches.inchesText)."
             : "Little or no snow in the forecast." } ?? ""
         return AXChartDescriptor(title: "Snow forecast, \(days.count) days", summary: summary,
                                  xAxis: x, yAxis: y, additionalAxes: [], series: [series])
@@ -422,11 +423,21 @@ struct SnowChartDescriptor: AXChartDescriptorRepresentable {
 enum StormRumble {
     private static var engine: CHHapticEngine?
 
+    // One engine, haptics only (no audio), made the first time it's needed and restarted if the system resets it.
+    private static func ready() throws -> CHHapticEngine {
+        if let engine { return engine }
+        let made = try CHHapticEngine()
+        made.playsHapticsOnly = true
+        made.isAutoShutdownEnabled = true
+        made.resetHandler = { try? made.start() }
+        engine = made
+        return made
+    }
+
     static func play(inches: Int) {
         guard inches >= 18, CHHapticEngine.capabilitiesForHardware().supportsHaptics else { return }
         do {
-            let engine = try CHHapticEngine()
-            engine.isAutoShutdownEnabled = true
+            let engine = try ready()
             try engine.start()
             let strength = Float(min(1, 0.6 + Double(inches - 18) / 50))
             let rumble = CHHapticEvent(eventType: .hapticContinuous, parameters: [
@@ -443,8 +454,7 @@ enum StormRumble {
                 CHHapticEventParameter(parameterID: .hapticSharpness, value: 0.35),
             ], relativeTime: 0.9)
             let player = try engine.makePlayer(with: CHHapticPattern(events: [rumble, thud], parameterCurves: [swell]))
-            try player.start(atTime: CHHapticTimeImmediate)
-            self.engine = engine // keep it alive until it finishes
+            try player.start(atTime: CHHapticTimeImmediate + 0.35) // just after the zoom settles
         } catch {
             // No haptics on this device: nothing to do.
         }

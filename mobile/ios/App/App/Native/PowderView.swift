@@ -28,7 +28,8 @@ struct PowderView: View {
             .background(Brand.ink)
             .navigationTitle("Powder")
             .navigationDestination(for: String.self) { slug in
-                if slug == SnowMapView.route { SnowMapView(pass: store.pass) }
+                if slug == SnowMapView.route { SnowMapView(store: store) }
+                else if slug.hasPrefix("open:") { ResortDetailView(slug: String(slug.dropFirst(5))) }
                 else { ResortDetailView(slug: slug).zoomDestination(slug, in: zoom) }
             }
             .toolbar {
@@ -48,6 +49,11 @@ struct PowderView: View {
                 if let wait = ProcessInfo.processInfo.environment["SNOWWAY_TAP_HERO"].flatMap(Double.init), let top = store.rows.first {
                     try? await Task.sleep(for: .seconds(wait))
                     router.powderPath.append(top.slug)
+                    // ...and SNOWWAY_POP=3 comes back 3 seconds later (checks the snow pile stays put).
+                    if let back = ProcessInfo.processInfo.environment["SNOWWAY_POP"].flatMap(Double.init) {
+                        try? await Task.sleep(for: .seconds(back))
+                        router.powderPath.removeAll()
+                    }
                 }
                 #endif
             }
@@ -248,7 +254,7 @@ struct SearchResults: View {
     var body: some View {
         LazyVStack(alignment: .leading, spacing: 0) {
             ForEach(rows) { row in
-                NavigationLink(value: row.slug) {
+                NavigationLink(value: SnowMapView.plain(row.slug)) {
                     HStack {
                         VStack(alignment: .leading) {
                             Text(row.name).font(.body.weight(.semibold)).foregroundStyle(.white)

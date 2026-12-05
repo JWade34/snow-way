@@ -23,7 +23,8 @@ private struct SnowPileModifier: ViewModifier {
     let maxDepth: CGFloat
     let radius: CGFloat
     let delay: Double
-    @State private var depth: CGFloat = 0
+    @State private var grown: CGFloat = 0     // 0 to 1: how far the pile has grown
+    @State private var started = false        // grow once; coming back to the screen keeps the snow
     @State private var seed = Int.random(in: 0..<10_000)
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -31,24 +32,30 @@ private struct SnowPileModifier: ViewModifier {
         content
             .overlay(alignment: .top) {
                 if maxDepth > 0 {
-                    SnowCap(depth: depth, seed: seed, inset: radius * 0.75)
+                    // The shape is built once at full depth and grows upward from the card's edge as a transform,
+                    // so nothing is recomputed while it animates.
+                    SnowCap(depth: maxDepth, seed: seed, inset: radius * 0.75)
                         .fill(LinearGradient(colors: [.white, Color(red: 0.9, green: 0.97, blue: 1)], startPoint: .top, endPoint: .bottom))
                         .shadow(color: Color(red: 0.4, green: 0.8, blue: 0.95).opacity(0.35), radius: 3, y: 1)
                         .frame(height: maxDepth * 1.6)
+                        .scaleEffect(x: 1, y: max(grown, 0.001), anchor: UnitPoint(x: 0.5, y: 1.15 / 1.6))
+                        .opacity(grown > 0 ? 1 : 0)
                         .offset(y: -maxDepth * 1.15)
                         .allowsHitTesting(false)
                         .accessibilityHidden(true)
                 }
             }
-            .onAppear { grow() }
-            .onChange(of: maxDepth) { _, _ in grow() }
+            .onAppear {
+                guard !started else { return }
+                started = true
+                grow()
+            }
     }
 
     private func grow() {
-        guard maxDepth > 0 else { depth = 0; return }
-        if reduceMotion { depth = maxDepth; return }
-        depth = 0
-        withAnimation(.easeOut(duration: 5).delay(delay)) { depth = maxDepth }
+        guard maxDepth > 0 else { return }
+        if reduceMotion { grown = 1; return }
+        withAnimation(.easeOut(duration: 5).delay(delay)) { grown = 1 }
     }
 }
 
@@ -58,11 +65,6 @@ struct SnowCap: Shape {
     var depth: CGFloat
     var seed: Int
     var inset: CGFloat
-
-    var animatableData: CGFloat {
-        get { depth }
-        set { depth = newValue }
-    }
 
     func path(in rect: CGRect) -> Path {
         var path = Path()
@@ -85,7 +87,7 @@ struct SnowCap: Shape {
         }
         // Flat underneath where it sits on the card, with a slight lip over the edge.
         let lip = depth * 0.12
-        path = mound.intersection(Path(roundedRect: CGRect(x: left - 2, y: rect.minY, width: width + 4, height: edge + lip - rect.minY), cornerRadius: lip))
+        path = mound.intersection(Path(roundedRect: CGRect(x: left - 2, y: rect.minY - depth, width: width + 4, height: edge + lip - rect.minY + depth), cornerRadius: lip))
         // A few short drips hanging over the edge.
         var drips = Path()
         for _ in 0..<Swift.max(2, lumps / 2) {

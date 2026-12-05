@@ -22,6 +22,8 @@ struct WelcomeView: View {
     @State private var picked: SnowDay?      // the day under your finger on the sample chart
     @State private var dragged = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         ZStack {
@@ -36,16 +38,22 @@ struct WelcomeView: View {
             }
             VStack(spacing: 0) {
                 progress.padding(.top, 12)
-                Spacer(minLength: 20)
-                Group {
-                    switch step {
-                    case 0: intro
-                    case 1: passStep
-                    default: alertsStep
+                // Scrolls only when it doesn't fit (big text on a small phone), so the button is always reachable.
+                GeometryReader { geo in
+                    ScrollView {
+                        Group {
+                            switch step {
+                            case 0: intro
+                            case 1: passStep
+                            default: alertsStep
+                            }
+                        }
+                        .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .move(edge: .leading).combined(with: .opacity)))
+                        .padding(.vertical, 20)
+                        .frame(minHeight: geo.size.height)
                     }
+                    .scrollBounceBehavior(.basedOnSize)
                 }
-                .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .move(edge: .leading).combined(with: .opacity)))
-                Spacer(minLength: 20)
             }
             .padding(.horizontal, 24)
             .readableColumn(560)
@@ -85,7 +93,8 @@ struct WelcomeView: View {
     }
 
     @ViewBuilder private var intro: some View {
-        if let sample, !sampleDays.isEmpty { playIntro(sample) } else { plainIntro }
+        // Big text sizes get the simple screen, so the button always fits.
+        if let sample, !sampleDays.isEmpty, !typeSize.isAccessibilitySize { playIntro(sample) } else { plainIntro }
     }
 
     // Moonlitt-style: learn the app by touching it. A real resort's week, live, that you can drag across.
@@ -116,7 +125,7 @@ struct WelcomeView: View {
             .animation(.snappy(duration: 0.2), value: picked)
             .accessibilityElement(children: .contain)
             Group {
-                if dragged {
+                if dragged || voiceOver {
                     Text("The sky follows the forecast. Every resort, ranked by the snow coming in the next 7 days. Free, no account.")
                 } else {
                     Label("Drag across the week", systemImage: "hand.draw.fill")

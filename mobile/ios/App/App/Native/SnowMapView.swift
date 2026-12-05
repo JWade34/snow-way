@@ -5,8 +5,12 @@ import SwiftUI
 // Opens tilted over the #1 resort; tap a marker for its card, tap the card for the forecast.
 struct SnowMapView: View {
     static let route = "snow-map"
+    // A resort opened from somewhere with no card to zoom out of (the map, search): a plain push.
+    static func plain(_ slug: String) -> String { "open:" + slug }
 
-    @State var pass: PassChoice
+    let store: PowderStore // the Powder list's store, so a pass picked here changes the list too
+    private var pass: PassChoice { store.pass }
+    @State private var loadedPass: PassChoice?
     @State private var rows: [PowderRow] = []
     @State private var phase: PowderStore.Phase = .loading
     @State private var camera: MapCameraPosition = .automatic
@@ -39,9 +43,7 @@ struct SnowMapView: View {
         .safeAreaInset(edge: .top) {
             PassChips(selected: pass) { choice in
                 guard choice != pass else { return }
-                pass = choice
-                choice.save()
-                Task { await load(fly: true) }
+                Task { await store.choose(choice) }
             }
             .padding(.vertical, 8)
         }
@@ -54,7 +56,7 @@ struct SnowMapView: View {
                     .font(.subheadline.weight(.semibold)).padding(14).frame(maxWidth: .infinity)
                     .glassCard(18).padding()
             } else if phase == .failed {
-                Button("The map couldn't load. Try again") { Task { await load(fly: true) } }
+                Button("The map couldn't load. Try again") { loadedPass = nil; Task { await load() } }
                     .font(.subheadline.weight(.semibold)).padding(14).frame(maxWidth: .infinity)
                     .glassCard(18).padding()
             }
@@ -73,11 +75,12 @@ struct SnowMapView: View {
                     .accessibilityLabel(satellite ? "Show the terrain map" : "Show satellite")
             }
         }
-        .task { await load(fly: true) }
+        // Loads on first open and when the pass changes. Coming back from a resort keeps the camera and the pick.
+        .task(id: pass) { if loadedPass != pass { await load() } }
     }
 
     private func card(_ row: PowderRow) -> some View {
-        Button { router.powderPath.append(row.slug) } label: {
+        Button { router.powderPath.append(Self.plain(row.slug)) } label: {
             HStack(spacing: 14) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(row.name).font(.headline).foregroundStyle(.white).lineLimit(1)
@@ -99,14 +102,18 @@ struct SnowMapView: View {
         .accessibilityHint("Shows the full forecast")
     }
 
-    private func load(fly: Bool) async {
+    private func load() async {
         if rows.isEmpty { phase = .loading }
+        let asked = pass
         do {
-            rows = try await NativeAPI.powder(pass: pass.apiValue, limit: 150, map: true).resorts
+            let fresh = try await NativeAPI.powder(pass: asked.apiValue, limit: 150, map: true).resorts
+            guard !Task.isCancelled, asked == pass else { return } // a newer pass was picked meanwhile
+            rows = fresh
+            loadedPass = asked
             SeenRows.remember(rows)
             phase = .loaded
             selected = nil
-            guard fly, let top = snowy.first, let lat = top.lat, let lng = top.lng else { return }
+            guard let top = snowy.first, let lat = top.lat, let lng = top.lng else { return }
             #if DEBUG
             if let slug = ProcessInfo.processInfo.environment["SNOWWAY_MAP_PICK"] { selected = slug }
             #endif

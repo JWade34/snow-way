@@ -158,7 +158,8 @@ class PushAlertsTest < ActionDispatch::IntegrationTest
     get "/api/app/resorts?q=#{resorts(:vail).name}"
     assert_equal resorts(:vail).slug, response.parsed_body["resorts"].first["slug"]
     get "/api/app/resorts/#{resorts(:vail).slug}"
-    assert_equal %w[name next_3_days_in next_7_days_in region slug temp_f url], response.parsed_body.keys.sort
+    # lat and lng place the resort on the snow map; they are on every resort page already.
+    assert_equal %w[lat lng name next_3_days_in next_7_days_in region slug temp_f url], response.parsed_body.keys.sort
     get "/api/app/resorts/not-a-resort"
     assert_response :not_found
   end
