@@ -23,4 +23,25 @@ class NativeCrewCreateTest < ActionDispatch::IntegrationTest
   ensure
     ActionController::Base.allow_forgery_protection = false
   end
+
+  test "the app's crew screen gets the crew page as data, knows who you are, and can answer Who's in" do
+    post "/crew", params: { name: "Dawn Patrol", member_name: "Justin", pass: "ikon", resort_slug: resorts(:vail).slug }, headers: APP
+    token = response.parsed_body["token"]
+    get response.parsed_body["claim_path"] # the web view remembers the crew (sets the crew cookie)
+
+    get "/crew/#{token}", headers: { "Accept" => "application/json" }
+    body = response.parsed_body
+    assert_equal "Dawn Patrol", body["name"]
+    assert_equal [ true ], body["members"].map { |m| m["me"] }
+    assert body["creator"]
+    assert_includes body["invite_text"], "Dawn Patrol"
+    assert_equal [ "in", "maybe", "out" ], body["rsvp_options"].map { |o| o["key"] }
+
+    if body["lead"]
+      post "/crew/#{token}/rsvp", params: { resort_id: body["lead"]["id"], rsvp: "in" }, headers: APP
+      assert_equal true, response.parsed_body["ok"]
+      get "/crew/#{token}", headers: { "Accept" => "application/json" }
+      assert_equal "in", response.parsed_body["my_rsvp"]
+    end
+  end
 end

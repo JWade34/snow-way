@@ -1,0 +1,366 @@
+import SwiftUI
+import WebKit
+
+// One crew, native: who's in, the crew's mountain this week, "Who's in?" (big until you answer, then one line),
+// sharing to the group chat, and where everyone can ski. Crew settings and trip emails stay on the web page.
+struct CrewPage: Codable {
+    struct Member: Codable, Identifiable, Hashable { let id: Int; let name: String; let pass: String; let me: Bool }
+    struct Resort: Codable, Identifiable, Hashable {
+        let id: Int
+        let slug: String
+        let name: String
+        let region: String
+        let next7DaysIn: Int
+        let next3DaysIn: Int
+        var dailyIn: [Double]?
+        enum CodingKeys: String, CodingKey { case id, slug, name, region; case next7DaysIn = "next_7_days_in"; case next3DaysIn = "next_3_days_in"; case dailyIn = "daily_in" }
+    }
+    struct Option: Codable, Hashable { let key: String; let label: String }
+
+    let token: String
+    let name: String
+    let url: String
+    let inviteText: String
+    let home: Bool
+    let meId: Int?
+    let creator: Bool
+    let members: [Member]
+    let lead: Resort?
+    let rsvpOptions: [Option]
+    let myRsvp: String?
+    let rsvps: [String: [String]]
+    let rankingTitle: String
+    let ranking: [Resort]
+
+    enum CodingKeys: String, CodingKey {
+        case token, name, url, home, creator, members, lead, rsvps, ranking
+        case inviteText = "invite_text", meId = "me_id", rsvpOptions = "rsvp_options", myRsvp = "my_rsvp", rankingTitle = "ranking_title"
+    }
+}
+
+@MainActor @Observable
+final class CrewPageStore {
+    let token: String
+    var page: CrewPage?
+    var failed = false
+    private var saveName: String { "crew-\(token)" }
+
+    init(token: String) {
+        self.token = token
+        page = SavedCopy.read(CrewPage.self, saveName) // on screen before the first frame
+    }
+
+    // The crew page as data. The phone's crew cookie (kept by the web view) says which member is "you".
+    func load() async {
+        var parts = URLComponents(url: NativeAPI.base, resolvingAgainstBaseURL: false)!
+        parts.path = "/crew/\(token)"
+        var request = URLRequest(url: parts.url!, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        await Self.addCrewCookies(to: &request)
+        guard let data = try? await NativeAPI.fetch(request), let p = try? JSONDecoder().decode(CrewPage.self, from: data) else {
+            if page == nil { failed = true }
+            return
+        }
+        page = p
+        failed = false
+        SavedCopy.write(data, as: saveName)
+    }
+
+    func answer(_ key: String) async -> Bool {
+        guard let lead = page?.lead else { return false }
+        var parts = URLComponents(url: NativeAPI.base, resolvingAgainstBaseURL: false)!
+        parts.path = "/crew/\(token)/rsvp"
+        var request = URLRequest(url: parts.url!, timeoutInterval: 15)
+        request.httpMethod = "POST"
+        request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("1", forHTTPHeaderField: "X-SnowWay-Native")
+        request.httpBody = "resort_id=\(lead.id)&rsvp=\(key)".data(using: .utf8)
+        await Self.addCrewCookies(to: &request)
+        guard (try? await NativeAPI.fetch(request)) != nil else { return false }
+        Analytics.capture("crew_rsvp", ["answer": key, "from": "native"])
+        await load()
+        return true
+    }
+
+    static func addCrewCookies(to request: inout URLRequest) async {
+        let host = NativeAPI.base.host ?? "snowway.app"
+        let cookies = await WKWebsiteDataStore.default().httpCookieStore.allCookies()
+            .filter { host.hasSuffix($0.domain.trimmingCharacters(in: CharacterSet(charactersIn: "."))) }
+        let header = HTTPCookie.requestHeaderFields(with: cookies)
+        for (k, v) in header { request.setValue(v, forHTTPHeaderField: k) }
+    }
+}
+
+struct CrewDetailView: View {
+    @State private var store: CrewPageStore
+    @State private var copied = false
+    @State private var changing = false
+    @State private var answering: String?
+    @AppStorage("snowway.emailSaved") private var emailSaved = false
+
+    init(token: String) { _store = State(initialValue: CrewPageStore(token: token)) }
+
+    var body: some View {
+        ScrollView {
+            if let p = store.page {
+                VStack(alignment: .leading, spacing: 20) {
+                    header(p)
+                    if let lead = p.lead, p.meId != nil, p.myRsvp == nil || changing { whosInAsk(p, lead) }
+                    if let lead = p.lead { leadCard(p, lead) }
+                    if let lead = p.lead, p.meId != nil, p.myRsvp != nil, !changing { whosInLine(p, lead) }
+                    tripActions(p)
+                    invite(p)
+                    ranking(p)
+                    if !emailSaved {
+                        EmailSignup(placement: "crew_page").padding(16).glassCard(22)
+                    }
+                    footer(p)
+                }
+                .padding()
+                .padding(.bottom, 24)
+                .readableColumn()
+            } else if store.failed {
+                WaitingForConnection(what: "your crew", rows: 4) { await store.load() }.padding(.top, 20)
+            } else {
+                VStack(spacing: 16) { LoadingBlock(height: 120); LoadingBlock(height: 200, radius: 26); LoadingRows(count: 4) }.padding()
+            }
+        }
+        .background { SkyBackground(mood: mood, height: 480).ignoresSafeArea() }
+        .navigationTitle("")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .refreshable { await store.load() }
+        .task { await store.load() }
+        .onAppear { Analytics.screen("crew_page") }
+        .sensoryFeedback(.success, trigger: copied) { _, now in now }
+        .animation(.snappy, value: store.page?.myRsvp)
+        .animation(.snappy, value: changing)
+        .tint(.white)
+        .preferredColorScheme(.dark)
+    }
+
+    private var mood: SkyMood {
+        guard let l = store.page?.lead else { return .cloudy }
+        return SkyMood.of(week: l.next7DaysIn, three: l.next3DaysIn, todaySnow: l.dailyIn?.first ?? 0, todaySky: nil)
+    }
+
+    // Name and who's in, centered.
+    private func header(_ p: CrewPage) -> some View {
+        VStack(spacing: 10) {
+            Text("SKI CREW").font(.caption.weight(.heavy)).tracking(2).foregroundStyle(Brand.label)
+            Text(p.name).font(.largeTitle.weight(.heavy)).multilineTextAlignment(.center)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 6) { memberChips(p) }   // one line, centered
+                FlowLayout(spacing: 6, lineSpacing: 6) { memberChips(p) }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 4)
+    }
+
+    @ViewBuilder private func memberChips(_ p: CrewPage) -> some View {
+                ForEach(p.members) { m in
+                    HStack(spacing: 4) {
+                        Text(m.name).font(.subheadline.weight(.semibold)).foregroundStyle(.white)
+                        Text(m.pass).font(.subheadline).foregroundStyle(Brand.label)
+                        if m.me { Text("(you)").font(.subheadline).foregroundStyle(Brand.label) }
+                    }
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background(.white.opacity(m.me ? 0.16 : 0.08), in: Capsule())
+                }
+    }
+
+    // Not answered yet: the question, big, near the top.
+    private func whosInAsk(_ p: CrewPage, _ lead: CrewPage.Resort) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Who's in for \(lead.name)?").font(.title3.weight(.bold))
+            Text("\(lead.next7DaysIn)″ of snow in the next 7 days. Answers reset after a week.").font(.subheadline).foregroundStyle(Brand.label)
+            HStack(spacing: 8) {
+                ForEach(p.rsvpOptions, id: \.key) { o in
+                    let on = p.myRsvp == o.key
+                    Button {
+                        answering = o.key
+                        Task {
+                            _ = await store.answer(o.key)
+                            answering = nil
+                            changing = false
+                        }
+                    } label: {
+                        HStack(spacing: 6) {
+                            if answering == o.key { ProgressView().controlSize(.mini).tint(on ? Brand.ink : .white) }
+                            Text(o.label).font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                        }
+                        .frame(maxWidth: .infinity).padding(.vertical, 11)
+                        .foregroundStyle(on || o.key == "in" ? Brand.ink : .white)
+                        .background(on || o.key == "in" ? Color.white : Color.white.opacity(0.1), in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(answering != nil)
+                    .accessibilityAddTraits(on ? .isSelected : [])
+                }
+            }
+            .sensoryFeedback(.selection, trigger: answering)
+            answers(p)
+        }
+        .padding(18)
+        .glassCard(22)
+    }
+
+    // Answered: one quiet line, with a way to change it.
+    private func whosInLine(_ p: CrewPage, _ lead: CrewPage.Resort) -> some View {
+        let label = p.rsvpOptions.first { $0.key == p.myRsvp }?.label ?? ""
+        let mine = p.myRsvp == "in" ? "You're in for \(lead.name)" : p.myRsvp == "maybe" ? "You're a maybe for \(lead.name)" : "You can't make \(lead.name)"
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Image(systemName: p.myRsvp == "in" ? "checkmark.circle.fill" : p.myRsvp == "maybe" ? "questionmark.circle.fill" : "xmark.circle.fill")
+                    .foregroundStyle(.white)
+                Text(mine).font(.subheadline.weight(.semibold))
+                Spacer()
+                Button("Change") { changing = true }.font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
+                    .accessibilityLabel("Change your answer, now \(label)")
+            }
+            answers(p)
+        }
+        .padding(14)
+        .glassCard(18)
+    }
+
+    @ViewBuilder private func answers(_ p: CrewPage) -> some View {
+        let lines = p.rsvpOptions.compactMap { o in p.rsvps[o.key].map { "\(o.label): \($0.formatted(.list(type: .and)))" } }
+        if !lines.isEmpty {
+            VStack(alignment: .leading, spacing: 2) {
+                ForEach(lines, id: \.self) { Text($0).font(.footnote).foregroundStyle(Brand.label) }
+            }
+        }
+    }
+
+    // The crew's mountain this week, big.
+    private func leadCard(_ p: CrewPage, _ lead: CrewPage.Resort) -> some View {
+        Button { open(lead.slug) } label: {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack {
+                    Text(p.home ? "OUR MOUNTAIN" : "THIS WEEK'S PICK").font(.caption.weight(.heavy)).tracking(1.5).foregroundStyle(Brand.label)
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Brand.label)
+                }
+                HStack(alignment: .lastTextBaseline) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(lead.name).font(.title.weight(.bold)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.7)
+                        Text(lead.region).font(.subheadline).foregroundStyle(Brand.label)
+                    }
+                    Spacer(minLength: 12)
+                    VStack(alignment: .trailing, spacing: 0) {
+                        Text(lead.next7DaysIn.inches).font(.snowNumber(60))
+                            .foregroundStyle(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                            .shadow(color: Brand.snow.opacity(0.35), radius: 16, y: 4)
+                        Text("next 7 days").font(.caption.weight(.semibold)).foregroundStyle(Brand.label)
+                    }
+                }
+                if let d = lead.dailyIn { SnowBars(values: d, height: 44, barWidth: 10) }
+            }
+            .padding(20)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .glassCard(26)
+        .accessibilityLabel("\(p.home ? "Our mountain" : "This week's pick"): \(lead.name), \(lead.next7DaysIn) inches in the next 7 days")
+        .accessibilityHint("Shows the full forecast")
+    }
+
+    // The next step for a crew: plan the trip together, and rooms for everyone around the storm (affiliate).
+    @ViewBuilder private func tripActions(_ p: CrewPage) -> some View {
+        VStack(spacing: 10) {
+            Button {
+                Analytics.capture("crew_plan_tapped", ["crew_size": p.members.count])
+                AppShell.planWithCrew(p.token)
+            } label: {
+                Label("Plan a trip with this crew", systemImage: "calendar.badge.plus")
+            }
+            .buttonStyle(PrimaryButtonStyle())
+            if let lead = p.lead {
+                Button {
+                    Analytics.capture("stay_tapped", ["resort": lead.slug, "from": "crew_page", "storm_dates": true])
+                    AppShell.openWeb("/resorts/\(lead.slug)/stay?adults=\(max(2, p.members.count))&utm_source=ios_app&utm_medium=app&utm_campaign=crew_page")
+                } label: {
+                    Label("Rooms near \(lead.name) for the crew", systemImage: "bed.double.fill")
+                        .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, 6)
+                }
+                .glassButton()
+            }
+        }
+    }
+
+    private func invite(_ p: CrewPage) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(p.members.count < 2 ? "Get your crew in" : "Invite more friends").font(.title3.weight(.bold))
+            Text("Anyone with the link can join. No app or account needed; each friend adds their pass.").font(.subheadline).foregroundStyle(Brand.label)
+            ShareLink(item: URL(string: p.url)!, message: Text(p.inviteText.replacingOccurrences(of: p.url, with: "").trimmingCharacters(in: .whitespaces))) {
+                Label("Share to group chat", systemImage: "message.fill")
+            }
+            .buttonStyle(PrimaryButtonStyle())
+            .simultaneousGesture(TapGesture().onEnded { Analytics.capture("crew_share_tapped", ["from": "crew_page"]) })
+            Button {
+                UIPasteboard.general.string = p.url
+                copied = true
+                Task { try? await Task.sleep(for: .seconds(2)); copied = false }
+            } label: {
+                Label(copied ? "Copied" : "Copy link", systemImage: copied ? "checkmark" : "link")
+                    .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, 6)
+                    .contentTransition(.symbolEffect(.replace))
+            }
+            .glassButton()
+        }
+        .padding(18)
+        .glassCard(22)
+    }
+
+    @ViewBuilder private func ranking(_ p: CrewPage) -> some View {
+        if !p.ranking.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(p.rankingTitle).font(.title3.weight(.bold))
+                VStack(spacing: 0) {
+                    ForEach(Array(p.ranking.enumerated()), id: \.element.id) { i, r in
+                        Button { open(r.slug) } label: {
+                            HStack(spacing: 12) {
+                                Text("\(i + 1)").font(.snowNumber(15, weight: .bold)).foregroundStyle(Brand.muted).frame(width: 24)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(r.name).font(.body.weight(.semibold)).foregroundStyle(.white).lineLimit(1)
+                                    Text(r.region).font(.footnote).foregroundStyle(Brand.muted).lineLimit(1)
+                                }
+                                Spacer()
+                                Text(r.next7DaysIn.inches).font(.snowNumber(22)).foregroundStyle(r.next7DaysIn > 0 ? Brand.snow : Brand.muted)
+                            }
+                            .padding(.horizontal, 16).padding(.vertical, 12)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("\(i + 1), \(r.name), \(r.next7DaysIn) inches in the next 7 days")
+                        if i < p.ranking.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 52) }
+                    }
+                }
+                .glassCard(22)
+            }
+        }
+    }
+
+    private func footer(_ p: CrewPage) -> some View {
+        VStack(spacing: 12) {
+            Button { AppShell.openWeb("/crew/\(p.token)?settings=1") } label: {
+                Label(p.creator ? "Crew settings: name, home mountain, leave" : "Crew settings", systemImage: "gearshape")
+            }
+            Button { AppShell.openWeb("/crew/\(p.token)#crew-email") } label: {
+                Label("Trip updates by email", systemImage: "envelope")
+            }
+        }
+        .font(.subheadline.weight(.semibold))
+        .foregroundStyle(Brand.label)
+        .frame(maxWidth: .infinity)
+        .padding(.top, 4)
+    }
+
+    private func open(_ slug: String) {
+        AppShell.push(ResortDetailView(slug: slug))
+    }
+}

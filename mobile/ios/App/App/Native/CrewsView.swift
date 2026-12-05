@@ -136,7 +136,7 @@ struct CrewCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Button { AppShell.openWeb("/crew/\(crew.token)") } label: {
+            Button { AppShell.openCrew(crew.token) } label: {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack {
                         Text(crew.name).font(.title2.weight(.bold)).foregroundStyle(.white)

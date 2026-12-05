@@ -122,6 +122,11 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         var path = url.path.isEmpty ? "/" : url.path
         if let q = url.query { path += "?" + q }
         if let f = url.fragment { path += "#" + f }
+        let crewParts = url.path.split(separator: "/")
+        if crewParts.count == 2, crewParts[0] == "crew", crewParts[1].count == 8, url.query == nil, url.fragment == nil, crewParts[1] != "find" {
+            openCrew(String(crewParts[1])) // a crew link on a web page: the native crew screen
+            return true
+        }
         if url.path == "/crew/new" || url.path == "/notifications" || url.path == "/plan" && url.query == nil {
             shell.route(url.path) // these have native screens
             return true
@@ -134,6 +139,25 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         host.lastURL = page
         nav.pushViewController(WebTabHost(shell: shell, root: path), animated: true)
         return true
+    }
+
+    // A native screen pushed in the current tab (a resort from a crew page, say).
+    static func push<V: View>(_ view: V) {
+        guard let nav = current?.selectedNav else { return }
+        nav.pushViewController(BarHost(rootView: view.preferredColorScheme(.dark)), animated: true)
+    }
+
+    // The Plan tab, set to plan for one crew.
+    static func planWithCrew(_ token: String) {
+        current?.route("/plan")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { NotificationCenter.default.post(name: .snowWayPlanCrew, object: token) }
+    }
+
+    // A crew's page: the native screen, in the Crew tab.
+    static func openCrew(_ token: String) {
+        guard let shell = current else { return }
+        shell.selectedIndex = 2
+        shell.crewNav.pushViewController(BarHost(rootView: CrewDetailView(token: token).preferredColorScheme(.dark)), animated: true)
     }
 
     // A web page for a native screen's button (a crew, a resort's full page, "start a crew"): pushed in the current tab.
@@ -173,6 +197,10 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         } else if clean == "/crew" {
             selectedIndex = 2
             crewNav.popToRootViewController(animated: false)
+        } else if clean.hasPrefix("/crew/"), parts.count == 2, parts[1].count == 8, !path.contains("?"), !path.contains("#") {
+            // A crew link with nothing extra: the native crew screen. Invites (?from=), claims and #sections stay web.
+            crewNav.popToRootViewController(animated: false)
+            Self.openCrew(parts[1])
         } else if clean.hasPrefix("/crew/") {
             selectedIndex = 2
             crewNav.popToRootViewController(animated: false)

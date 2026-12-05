@@ -271,6 +271,8 @@ extension Notification.Name {
     static let snowWayNewCrew = Notification.Name("snowWayNewCrew")
     // The tab you're already on was tapped (object: its index): go back to its main screen, then scroll to the top.
     static let snowWayTabReselected = Notification.Name("snowWayTabReselected")
+    // Plan for one crew (object: its token), from the crew screen.
+    static let snowWayPlanCrew = Notification.Name("snowWayPlanCrew")
 }
 
 // Watches the connection. Started once at launch.

@@ -206,6 +206,12 @@ struct PlanView: View {
             .onReceive(NotificationCenter.default.publisher(for: .snowWayTabReselected)) { note in
                 if note.object as? Int == 3 { path = [] } // tapping this tab again: back to its main screen
             }
+            .onReceive(NotificationCenter.default.publisher(for: .snowWayPlanCrew)) { note in
+                guard let token = note.object as? String else { return }
+                path = []
+                store.crewToken = token
+                Task { await reload(all: true) }
+            }
             .navigationTitle("Plan a trip")
             .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug).zoomDestination(slug, in: zoom) }
             .toolbarBackground(.hidden, for: .navigationBar)

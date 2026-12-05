@@ -5,7 +5,7 @@ class CrewsController < ApplicationController
   skip_forgery_protection only: :unsubscribe # one-click unsubscribe POSTs from mail clients
   # The iPhone app's native "Start a crew" (no page or cookie to carry a form token). It gets back a one-time claim
   # link that its web view opens, so the crew is remembered on the phone exactly like a crew made on the website.
-  skip_forgery_protection only: :create, if: -> { request.headers["X-SnowWay-Native"] == "1" }
+  skip_forgery_protection only: [ :create, :rsvp ], if: -> { request.headers["X-SnowWay-Native"] == "1" }
   before_action :find_crew, only: [ :show, :join, :leave, :rename, :rsvp, :home, :claim, :email, :get_app ]
   before_action :resort_names, only: [ :new, :show ]
 
@@ -55,6 +55,7 @@ class CrewsController < ApplicationController
     @me = @crew.members.find_by(member_token: cookies.signed[cookie_key])
     @ranking = @crew.ranking
     @lead = @crew.lead
+    return render(json: native_crew_page) if request.format.json? # the iPhone app's native crew screen
     @top = @lead&.first
     @inviter = @crew.members.find_by(id: params[:from]) unless @me # invite links carry ?from=<member id>
     # A friend opening an invite: counted on the server (ad blockers can't hide it), then the page joins them
@@ -129,6 +130,7 @@ class CrewsController < ApplicationController
     resort = Resort.find_by(id: params[:resort_id])
     answer = params[:rsvp].presence_in(CrewMember::RSVPS.keys)
     me.update(rsvp: answer, rsvp_resort_id: resort.id, rsvp_at: Time.current) if me && resort && answer
+    return render(json: { ok: me.present? }) if request.format.json?
     redirect_to crew_page_path(@crew.token, anchor: "whos-in")
   end
 
@@ -157,6 +159,27 @@ class CrewsController < ApplicationController
   private
 
   # A resort picked by slug (a link from a resort page) or by its name typed into the picker.
+  # Everything the crew page shows, for the app's native crew screen. "me" comes from this phone's crew cookie,
+  # which the app sends from its web view. Public crew data otherwise (anyone with the link sees the same).
+  def native_crew_page
+    url = "https://snowway.app/crew/#{@crew.token}"
+    lead = @lead && (@crew.home_resort || @lead[1].positive?) ? @lead : nil
+    days = ->(r) { r.snow_forecasts.where(forecast_date: Resort.forecast_window(days: 7)).order(:forecast_date).map { |d| d.snowfall_inches.to_f.round(1) } }
+    card = ->(r, week, three) { { id: r.id, slug: r.slug, name: r.name, region: [ r.state_province, r.country ].compact_blank.uniq.join(", "), next_7_days_in: week, next_3_days_in: three } }
+    {
+      token: @crew.token, name: @crew.name, url: url, invite_text: @crew.invite_text(url, @lead, from: @me),
+      home: @crew.home_resort.present?, me_id: @me&.id, creator: @me.present? && @me == @crew.creator,
+      members: @crew.members.sort_by(&:created_at).map { |m| { id: m.id, name: m.display_name, pass: m.pass_label, me: m == @me } },
+      lead: lead && card.(lead[0], lead[1], lead[2]).merge(daily_in: days.(lead[0])),
+      rsvp_options: CrewMember::RSVPS.map { |k, v| { key: k, label: v } },
+      my_rsvp: lead && @me&.rsvp_for(lead[0]),
+      rsvps: lead ? @crew.rsvps(lead[0]).transform_values { |ms| ms.map(&:display_name) } : {},
+      ranking_title: @crew.home_resort ? "Or chase the powder" : "Where you can all ski this week",
+      overlap: @crew.overlap?,
+      ranking: @ranking.map { |r, week, three| card.(r, week, three) }
+    }
+  end
+
   def native_crew(crew, member)
     url = "https://snowway.app/crew/#{crew.token}"
     key = Rails.application.message_verifier(:crew_claim).generate(member.id, purpose: crew.token, expires_in: 2.days)
