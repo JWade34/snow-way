@@ -173,29 +173,30 @@ struct CrewCard: View {
                         }
                         if let days = pick.dailyIn { SnowBars(values: days, height: 34, barWidth: 9) }
                     }
-                    if let trip = crew.nextTrip {
-                        Button { AppShell.openTrip(trip.token) } label: {
-                            HStack(spacing: 10) {
-                                Image(systemName: "figure.skiing.downhill").foregroundStyle(Brand.ink)
-                                    .frame(width: 30, height: 30).background(.white, in: Circle())
-                                VStack(alignment: .leading, spacing: 1) {
-                                    Text("\(trip.resort), \(trip.dates)").font(.subheadline.weight(.semibold)).foregroundStyle(.white).lineLimit(1)
-                                    Text("\(trip.countdown) · \(trip.going) in").font(.caption).foregroundStyle(Brand.label)
-                                }
-                                Spacer()
-                                Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(Brand.label)
-                            }
-                            .padding(10)
-                            .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Next trip: \(trip.resort), \(trip.dates), \(trip.going) in")
-                    }
                 }
+                .contentShape(Rectangle()) // the whole card opens the crew, not just its text
             }
             .buttonStyle(PressStyle())
             .accessibilityLabel("\(crew.name). \(crew.members.count) in. \(crew.pick.map { "Pick: \($0.name), \($0.next7DaysIn) inches this week." } ?? "")")
             .accessibilityHint("Opens the crew")
+            if let trip = crew.nextTrip {
+                Button { AppShell.openTrip(trip.token) } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: "figure.skiing.downhill").foregroundStyle(Brand.ink)
+                            .frame(width: 30, height: 30).background(.white, in: Circle())
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text("\(trip.resort), \(trip.dates)").font(.subheadline.weight(.semibold)).foregroundStyle(.white).lineLimit(1)
+                            Text("\(trip.countdown) · \(trip.going) in").font(.caption).foregroundStyle(Brand.label)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(Brand.label)
+                    }
+                    .padding(10)
+                    .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Next trip: \(trip.resort), \(trip.dates), \(trip.going) in")
+            }
 
             ShareLink(item: URL(string: crew.url)!, message: Text(crew.inviteText.replacingOccurrences(of: crew.url, with: "").trimmingCharacters(in: .whitespaces))) {
                 Label(crew.members.count < 2 ? "Invite your crew" : "Share to group chat", systemImage: "message.fill")

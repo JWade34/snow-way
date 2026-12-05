@@ -122,4 +122,16 @@ class NativeAppApiTest < ActionDispatch::IntegrationTest
     get "/api/app/powder", params: { limit: 5 }, headers: { "If-None-Match" => etag }
     assert_response :success, "new forecasts, new answer"
   end
+
+  test "a new day is a new feed version, and the next check never waits past midnight" do
+    travel_to Time.zone.parse("2026-12-10 23:30") do
+      get "/api/app/powder", params: { limit: 5 }
+      @etag = response.headers["ETag"]
+      assert Time.iso8601(response.headers["X-SnowWay-Next-Refresh"]) <= Time.zone.parse("2026-12-11 00:01")
+    end
+    travel_to Time.zone.parse("2026-12-11 00:05") do
+      get "/api/app/powder", params: { limit: 5 }, headers: { "If-None-Match" => @etag }
+      assert_response :success
+    end
+  end
 end

@@ -41,4 +41,11 @@ class NativeSignupTest < ActionDispatch::IntegrationTest
   ensure
     ActionController::Base.allow_forgery_protection = false
   end
+
+  test "an expired or too-fast key from the app asks it to retry instead of pretending it saved" do
+    post "/subscribers", params: { subscriber: { email: "late@snowfan.net", key: Subscriber.form_key } }, headers: APP
+    assert_response :conflict
+    assert_equal true, response.parsed_body["retry"]
+    assert_nil Subscriber.find_by(email: "late@snowfan.net")
+  end
 end

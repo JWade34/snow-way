@@ -16,21 +16,32 @@ class TripsController < ApplicationController
   end
 
   def rsvp
-    status = params[:status].presence_in(TripRsvp::STATUSES.keys) or return redirect_to(trip_page_path(@trip.token))
+    status = params[:status].presence_in(TripRsvp::STATUSES.keys)
+    return(request.format.json? ? render(json: { error: "Pick I'm in, Maybe or Can't make it." }, status: :unprocessable_entity) : redirect_to(trip_page_path(@trip.token))) unless status
     me = join_crew(@trip.crew, from: @trip.crew.members.find_by(id: params[:from]))
-    return redirect_to(trip_page_path(@trip.token), alert: "This crew is full.") unless me&.persisted?
+    unless me&.persisted?
+      return render(json: { error: "This crew is full." }, status: :unprocessable_entity) if request.format.json?
+      return redirect_to(trip_page_path(@trip.token), alert: "This crew is full.")
+    end
     rsvp = @trip.rsvps.find_or_initialize_by(crew_member: me)
     newly_in = status == "in" && rsvp.status != "in"
     rsvp.update!(status: status)
     TripAlerts.friend_joined(@trip.reload, me) if newly_in && @trip.created_by_id != me.id
-    return render(json: { ok: true }) if request.format.json?
+    if request.format.json?
+      # Someone new to the crew: a one-time link the app's web view opens, so this phone stays "you" in the crew.
+      key = Rails.application.message_verifier(:crew_claim).generate(me.id, purpose: @trip.crew.token, expires_in: 2.days)
+      return render(json: { ok: true, claim_path: crew_claim_path(@trip.crew.token, key: key) })
+    end
     redirect_to trip_page_path(@trip.token, joined: (status == "in" ? 1 : nil))
   end
 
   # Only the person who made the trip can cancel it. The crew stays.
   def destroy
     me = crew_member_for(@trip.crew)
-    return redirect_to(trip_page_path(@trip.token)) unless me && @trip.created_by_id == me.id
+    unless me && @trip.created_by_id == me.id
+      return head(:forbidden) if request.format.json?
+      return redirect_to(trip_page_path(@trip.token))
+    end
     name = @trip.resort.name
     @trip.destroy
     return render(json: { ok: true, crew_token: @trip.crew.token }) if request.format.json?

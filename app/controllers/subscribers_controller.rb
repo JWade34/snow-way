@@ -7,6 +7,9 @@ class SubscribersController < ApplicationController
     # A bot (no page key, submitted instantly, or filled the hidden honeypot): answer like a normal signup but save
     # and send nothing. Throttles per visitor and per address live in config/initializers/rack_attack.rb.
     reason = params.dig(:subscriber, :website_url).present? ? "honeypot" : Subscriber.form_problem(params.dig(:subscriber, :key))
+    if reason && request.format.json? && request.headers["X-SnowWay-Native"] == "1" && %w[no_key too_fast].include?(reason)
+      return render(json: { saved: false, retry: true }, status: :conflict) # the app gets a fresh key, waits, retries
+    end
     if reason
       Rails.logger.warn("[signup] blocked bot signup (#{reason}) from #{request.headers['X-Forwarded-For'].to_s.split(',').first || request.remote_ip}")
       SignupWatch.blocked!

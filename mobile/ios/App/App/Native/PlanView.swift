@@ -155,11 +155,13 @@ final class PlanStore {
     // Makes the trip (for the crew, or a new one just for you) in one step, as the website does.
     func startTrip(_ pick: PlanFeed.Pick) async -> TripMade? {
         guard let f = feed else { return nil }
+        let tapKey = UUID().uuidString // one per tap: the server answers a repeat with the trip it already made
         var parts = URLComponents(url: NativeAPI.base, resolvingAgainstBaseURL: false)!
         parts.path = "/plan"
         var form = URLComponents()
         form.queryItems = [URLQueryItem(name: "resort", value: pick.slug), URLQueryItem(name: "starts_on", value: f.when.startsOn),
-                           URLQueryItem(name: "ends_on", value: f.when.endsOn)] + (crewToken.map { [URLQueryItem(name: "crew", value: $0)] } ?? [])
+                           URLQueryItem(name: "ends_on", value: f.when.endsOn), URLQueryItem(name: "idem", value: tapKey)]
+            + (crewToken.map { [URLQueryItem(name: "crew", value: $0)] } ?? [])
         var request = URLRequest(url: parts.url!, timeoutInterval: 15)
         request.httpMethod = "POST"
         request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")

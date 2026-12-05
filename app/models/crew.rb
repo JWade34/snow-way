@@ -30,6 +30,10 @@ class Crew < ApplicationRecord
 
   # [[resort, 7-day inches, 3-day inches], ...] best first. Falls back to all crew passes when nobody overlaps.
   def ranking(limit: 8)
+    (@ranking_cache ||= {})[limit] ||= compute_ranking(limit) # the page and the lead ask more than once per request
+  end
+
+  private def compute_ranking(limit)
     week, three = Resort.projected_totals(days: 7), Resort.projected_totals(days: 3)
     pool = Resort.where(id: week.keys)
     list = shared_resorts(pool)
@@ -38,6 +42,8 @@ class Crew < ApplicationRecord
     list = list.reject { |r| r.id == home_resort_id } if home_resort_id
     list.sort_by { |r| -week[r.id].to_f }.first(limit).map { |r| [ r, week[r.id].to_f.round, three[r.id].to_f.round ] }
   end
+
+  public
 
   # The crew's mountain this week: [resort, 7-day inches, 3-day inches]. The home mountain when the crew has one,
   # else the snowiest resort everyone can ski.

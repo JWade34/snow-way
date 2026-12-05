@@ -18,6 +18,7 @@ class RefreshSnowForecastsJob < ApplicationJob
     end
 
     Rails.logger.info "Snow forecast refresh complete!"
+    Rails.cache.write(Api::AppController::REFRESHED_KEY, Time.current) if resort_ids.nil? # the app feed's version
 
     # New pages go to IndexNow right away; forecast pages are resubmitted once a day.
     if resort_ids.nil?

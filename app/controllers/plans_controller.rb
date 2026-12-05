@@ -23,6 +23,13 @@ class PlansController < ApplicationController
   def create
     resort = Resort.find_by!(slug: params[:resort])
     starts_on, ends_on = Date.parse(params[:starts_on].to_s), Date.parse(params[:ends_on].to_s)
+    raise Date::Error if ends_on < Date.current # a weekend that's already over
+    # The app sends one key per tap: a retry or double tap of the same tap returns the trip it already made.
+    idem = params[:idem].to_s[/\A[\w-]{8,64}\z/] && "idem:plan:#{params[:idem]}"
+    if idem && (made = Rails.cache.read(idem)) && (trip = Trip.find_by(token: made))
+      me = crew_member_for(trip.crew) || trip.created_by
+      return render(json: native_trip(trip, trip.crew, me))
+    end
     crew = my_crews.find { |c| c.token == params[:crew] }
     crew ||= Crew.create!(name: "#{resort.name} trip".truncate(40, omission: ""))
     me = join_crew(crew)
@@ -32,6 +39,7 @@ class PlansController < ApplicationController
       trip = crew.trips.create!(resort: resort, starts_on: starts_on, ends_on: ends_on, created_by: me)
       trip.rsvps.create!(crew_member: me, status: "in") if me
     end
+    Rails.cache.write(idem, trip.token, expires_in: 10.minutes) if idem
     return render(json: native_trip(trip, crew, me)) if request.format.json?
     redirect_to trip_page_path(trip.token, created: 1)
   rescue Date::Error, ActiveRecord::RecordInvalid

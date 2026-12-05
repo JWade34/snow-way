@@ -72,6 +72,7 @@ struct EmailSignup: View {
     @AppStorage("snowway.emailSaved") private var saved = false
     @State private var email = ""
     @State private var key: String?
+    @State private var keyAt = Date.distantPast
     @State private var sending = false
     @State private var problem: String?
     @State private var justSaved = false
@@ -116,6 +117,7 @@ struct EmailSignup: View {
         .task {
             Analytics.once("email_offer_shown", ["placement": placement], key: placement)
             key = await Self.fetchKey()
+            keyAt = .now
         }
     }
 
@@ -127,10 +129,20 @@ struct EmailSignup: View {
         focused = false
         Analytics.capture("email_submitted", ["placement": placement, "resort_alert": resortId != nil])
         Task {
-            if key == nil { key = await Self.fetchKey() }
-            let ok = await Self.post(email: address, key: key, resortId: resortId)
+            if key == nil || keyAt < .now.addingTimeInterval(-86_400) {
+                key = await Self.fetchKey()
+                keyAt = .now
+                try? await Task.sleep(for: .seconds(2.2)) // the server ignores signups faster than a person types
+            }
+            var ok = await Self.post(email: address, key: key, resortId: resortId)
+            if ok == nil { // the server asked for a fresh key (old or too fast): get one, wait, try once more
+                key = await Self.fetchKey()
+                keyAt = .now
+                try? await Task.sleep(for: .seconds(2.2))
+                ok = await Self.post(email: address, key: key, resortId: resortId)
+            }
             sending = false
-            if ok {
+            if ok == true {
                 justSaved = true
                 Analytics.capture("email_saved", ["placement": placement, "resort_alert": resortId != nil])
                 try? await Task.sleep(for: .seconds(3))
@@ -147,7 +159,8 @@ struct EmailSignup: View {
         try? await NativeAPI.get("/api/app/signup_key", [], as: KeyReply.self).key
     }
 
-    private static func post(email: String, key: String?, resortId: Int?) async -> Bool {
+    // true: saved. false: a real failure. nil: the server wants a fresh key and a retry.
+    private static func post(email: String, key: String?, resortId: Int?) async -> Bool? {
         var parts = URLComponents(url: NativeAPI.base, resolvingAgainstBaseURL: false)!
         parts.path = "/subscribers"
         var items = [URLQueryItem(name: "subscriber[email]", value: email),
@@ -165,9 +178,10 @@ struct EmailSignup: View {
         // Marks the signup as from the iPhone app (the website reads this to set where people came from).
         request.setValue("SnowWay/2 (iPhone) SnowWayApp/1.0 (iOS) SnowWayTabs/1", forHTTPHeaderField: "User-Agent")
         request.httpBody = form.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B").data(using: .utf8)
-        guard let (data, response) = try? await URLSession.shared.data(for: request),
-              (response as? HTTPURLResponse)?.statusCode == 200,
-              let reply = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return false }
+        guard let (data, response) = try? await URLSession.shared.data(for: request) else { return false }
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        if status == 409 { return nil }
+        guard status == 200, let reply = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return false }
         return reply["saved"] as? Bool == true
     }
 }

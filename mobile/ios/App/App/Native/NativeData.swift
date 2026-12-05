@@ -199,7 +199,11 @@ enum NativeAPI {
 
     static func fetchResponse(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
         var lastError: Error = URLError(.unknown)
-        for (attempt, wait) in [0.0, 0.8, 2.0].enumerated() {
+        // Only reads retry on their own. An action (make a trip, answer, sign up) is sent once: a retry after a
+        // timeout could do it twice. The person can tap again, and the server recognizes a repeat of the same tap.
+        let reads = ["GET", "HEAD"].contains(request.httpMethod ?? "GET")
+        let waits: [Double] = reads ? [0.0, 0.8, 2.0] : [0.0]
+        for (attempt, wait) in waits.enumerated() {
             if attempt > 0 { try await Task.sleep(for: .seconds(wait)) }
             do {
                 let (data, response) = try await URLSession.shared.data(for: request)

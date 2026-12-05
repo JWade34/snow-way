@@ -120,4 +120,25 @@ class NativePlanApiTest < ActionDispatch::IntegrationTest
     end
     assert_equal first, response.parsed_body["token"]
   end
+
+  test "trip answers from someone new to the crew come back with a claim link, and failures are real errors" do
+    native = { "X-SnowWay-Native" => "1", "Accept" => "application/json", "User-Agent" => "SnowWay/2 SnowWayApp/1.0 (iOS) SnowWayTabs/1" }
+    starts = Date.current + 3
+    post "/plan", params: { resort: resorts(:vail).slug, starts_on: starts.iso8601, ends_on: (starts + 1).iso8601 }, headers: native
+    token = response.parsed_body["token"]
+    cookies.to_hash.keys.each { |k| cookies.delete(k) } # a friend's phone
+
+    post "/trip/#{token}/rsvp", params: { status: "in" }, headers: native
+    assert_match %r{/claim\?key=}, response.parsed_body["claim_path"]
+    post "/trip/#{token}/rsvp", params: { status: "nope" }, headers: native
+    assert_response :unprocessable_entity
+    delete "/trip/#{token}", headers: native
+    assert_response :forbidden, "only the maker cancels"
+  end
+
+  test "trips can't start in the past" do
+    post "/plan", params: { resort: resorts(:vail).slug, starts_on: (Date.current - 3).iso8601, ends_on: (Date.current - 2).iso8601 },
+                  headers: { "X-SnowWay-Native" => "1", "Accept" => "application/json" }
+    assert_response :unprocessable_entity
+  end
 end

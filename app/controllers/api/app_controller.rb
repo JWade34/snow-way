@@ -7,6 +7,7 @@ module Api
     # is due, so the app shows its saved copy until then without asking. After that it asks "anything new since
     # this version?" and gets a 304 with no body (and no ranking work) when nothing changed.
     REFRESH_EVERY = 6.hours
+    REFRESHED_KEY = "forecasts:refreshed_at"
     before_action :forecast_version_check, only: %i[powder resorts mine resort forecast plan]
 
     # Top resorts by forecast snow: the answer to "Hey Siri, where's the powder?"
@@ -100,6 +101,7 @@ module Api
     # The trip planner for the app's native Plan tab: the same ranking as /plan (TripPlanner), as JSON.
     # Params: when (a date option key) or starts_on + ends_on, where (resort or state), crew (token) or pass, limit.
     def plan
+      expires_now if params[:crew].present? # depends on who's in the crew
       options = TripPlanner.date_options
       chosen = plan_dates || options.find { |o| o.key == params[:when] } || options.first
       where = params[:where].to_s.squish.truncate(60, omission: "")
@@ -126,8 +128,9 @@ module Api
 
     # This phone's upcoming crew trips (the tokens come from the crew cookies its web view keeps), for the Plan tab.
     def trips
+      expires_now # member names, per crew
       tokens = params[:tokens].to_s.split(",").map(&:strip).grep(/\A[a-z0-9]{8}\z/).first(20)
-      list = Trip.upcoming.joins(:crew).where(crews: { token: tokens }).includes(:resort, :crew, :rsvps).limit(5)
+      list = Trip.upcoming.joins(:crew).where(crews: { token: tokens }).includes(:resort, :rsvps, crew: :members).limit(5)
       render json: { trips: list.map { |t|
         { token: t.token, url: "/trip/#{t.token}", resort: t.resort.name, slug: t.resort.slug, crew: t.crew.name,
           dates: t.dates_label, countdown: t.countdown_label, going: t.going.size, members: t.crew.members.size,
@@ -154,10 +157,15 @@ module Api
 
     def forecast_version_check
       return if action_name == "plan" && params[:crew].present? # depends on who's in the crew, not only the forecast
-      version = SnowForecast.maximum(:updated_at)
+      # The version is when the last full refresh finished (not the newest row, which moves mid-refresh), and the
+      # answers also depend on today's date (totals, weekends, countdowns), so a new day is a new version.
+      version = Rails.cache.read(REFRESHED_KEY) || SnowForecast.maximum(:updated_at)
       due = version && version + REFRESH_EVERY + 10.minutes
-      response.headers["X-SnowWay-Next-Refresh"] = (due && due > Time.current ? due : 15.minutes.from_now).iso8601
-      fresh_when(etag: [ "app-feed-1", ENV["RAILWAY_GIT_COMMIT_SHA"], version&.to_i, request.path, request.query_parameters.sort ], public: true)
+      due = 15.minutes.from_now unless due && due > Time.current
+      due = [ due, Time.current.end_of_day + 1.minute ].min # never carry yesterday's totals past midnight
+      due = [ due, 1.hour.from_now ].min if action_name == "forecast" # "snow starts" and "snowing now" move by the hour
+      response.headers["X-SnowWay-Next-Refresh"] = due.iso8601
+      fresh_when(etag: [ "app-feed-2", ENV["RAILWAY_GIT_COMMIT_SHA"], version&.to_i, Date.current.iso8601, request.path, request.query_parameters.sort ], public: true)
     end
 
     def date_json(o) = { key: o.key, label: o.label, starts_on: o.starts_on.iso8601, ends_on: o.ends_on.iso8601 }

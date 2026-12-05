@@ -66,18 +66,23 @@ final class TripStore {
     }
 
     func answer(_ status: String) async {
-        _ = await send("POST", "/trip/\(token)/rsvp", body: "status=\(status)")
+        let reply = await send("POST", "/trip/\(token)/rsvp", body: "status=\(status)")
         Analytics.capture("trip_rsvp", ["answer": status, "from": "native"])
+        // New to the crew: the phone remembers you (the web view keeps the crew), then the page shows your answer.
+        if let data = reply, let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any], let claim = json["claim_path"] as? String {
+            AppShell.rememberCrew(claimPath: claim)
+            try? await Task.sleep(for: .seconds(1.5))
+        }
         await load()
     }
 
     func cancel() async -> Bool {
-        let ok = await send("DELETE", "/trip/\(token)", body: nil)
+        let ok = await send("DELETE", "/trip/\(token)", body: nil) != nil
         if ok { Analytics.capture("trip_cancelled", ["from": "native"]) }
         return ok
     }
 
-    private func send(_ method: String, _ path: String, body: String?) async -> Bool {
+    private func send(_ method: String, _ path: String, body: String?) async -> Data? {
         var request = URLRequest(url: url(path), timeoutInterval: 15)
         request.httpMethod = method
         request.setValue("application/json", forHTTPHeaderField: "Accept")
@@ -87,7 +92,7 @@ final class TripStore {
             request.httpBody = body.data(using: .utf8)
         }
         await CrewPageStore.addCrewCookies(to: &request)
-        return (try? await NativeAPI.fetch(request)) != nil
+        return try? await NativeAPI.fetch(request)
     }
 
     private func url(_ path: String) -> URL {

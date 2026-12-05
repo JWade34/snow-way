@@ -38,6 +38,10 @@ class CrewsController < ApplicationController
   def create
     home = chosen_resort
     name = params[:name].to_s.strip.truncate(40, omission: "").presence || home&.name || "Ski"
+    idem = params[:idem].to_s[/\A[\w-]{8,64}\z/] && "idem:crew:#{params[:idem]}"
+    if idem && (made = Rails.cache.read(idem)) && (recent = Crew.find_by(token: made)) && request.format.json?
+      return render(json: native_crew(recent, recent.creator))
+    end
     # A double tap or a retry on a bad connection: the crew this phone just made, not a copy.
     if (recent = my_crews.find { |c| c.name == name && c.created_at > 2.minutes.ago }) && (me = crew_member_for(recent))
       return render(json: native_crew(recent, me)) if request.format.json?
@@ -47,6 +51,7 @@ class CrewsController < ApplicationController
     member = crew.members.build(member_token: SecureRandom.hex(16), name: clean_name, pass: clean_pass, platform: client_platform)
     if crew.save
       remember(crew, member)
+      Rails.cache.write(idem, crew.token, expires_in: 10.minutes) if idem
       track_crew("crew_created", crew, member)
       return render(json: native_crew(crew, member)) if request.format.json?
       redirect_to crew_page_path(crew.token, created: 1)

@@ -190,6 +190,8 @@ struct NewCrewView: View {
     }
 
     private func create() {
+        guard !working else { return }
+        let tapKey = UUID().uuidString // one per tap: a repeat gets back the crew it already made
         working = true
         problem = nil
         field = nil
@@ -198,7 +200,7 @@ struct NewCrewView: View {
             parts.path = "/crew"
             var form = URLComponents()
             form.queryItems = [URLQueryItem(name: "name", value: crewName), URLQueryItem(name: "member_name", value: myName),
-                               URLQueryItem(name: "pass", value: pass)] + (home.map { [URLQueryItem(name: "resort_slug", value: $0.slug)] } ?? [])
+                               URLQueryItem(name: "pass", value: pass), URLQueryItem(name: "idem", value: tapKey)] + (home.map { [URLQueryItem(name: "resort_slug", value: $0.slug)] } ?? [])
             var request = URLRequest(url: parts.url!, timeoutInterval: 15)
             request.httpMethod = "POST"
             request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
