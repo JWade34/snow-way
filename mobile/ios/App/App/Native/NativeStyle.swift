@@ -137,11 +137,13 @@ extension View {
 // The one main action on a screen: a white capsule.
 struct PrimaryButtonStyle: ButtonStyle {
     var filled = true
+    var compact = false // a short button sized to its words (Try again, Open Settings), not full width
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 15)
+            .frame(maxWidth: compact ? nil : .infinity)
+            .padding(.horizontal, compact ? 28 : 0)
+            .padding(.vertical, compact ? 13 : 15)
             .foregroundStyle(filled ? Brand.ink : .white)
             .background(filled ? AnyShapeStyle(Color.white) : AnyShapeStyle(Color.white.opacity(0.12)), in: Capsule())
             .scaleEffect(configuration.isPressed ? 0.97 : 1)

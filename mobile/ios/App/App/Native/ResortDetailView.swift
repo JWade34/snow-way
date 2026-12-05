@@ -63,7 +63,7 @@ struct ResortDetailView: View {
                 } description: {
                     Text("This forecast couldn't load.")
                 } actions: {
-                    Button("Try again") { Task { await load() } }.buttonStyle(.borderedProminent)
+                    Button("Try again") { Task { await load() } }.buttonStyle(PrimaryButtonStyle(compact: true))
                 }
                 .padding(.top, 60)
             } else {

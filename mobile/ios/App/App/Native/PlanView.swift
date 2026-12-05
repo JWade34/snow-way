@@ -359,7 +359,7 @@ struct PlanView: View {
             } description: {
                 Text("The planner couldn't load. Check your signal and try again.")
             } actions: {
-                Button("Try again") { Task { await reload(all: true) } }.buttonStyle(PrimaryButtonStyle())
+                Button("Try again") { Task { await reload(all: true) } }.buttonStyle(PrimaryButtonStyle(compact: true))
             }
         case .loaded:
             if let f = store.feed {

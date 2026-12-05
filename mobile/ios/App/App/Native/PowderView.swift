@@ -84,7 +84,7 @@ struct PowderView: View {
                 } description: {
                     Text("The forecast couldn't load. Check your signal and try again.")
                 } actions: {
-                    Button("Try again") { Task { await store.load() } }.buttonStyle(.borderedProminent)
+                    Button("Try again") { Task { await store.load() } }.buttonStyle(PrimaryButtonStyle(compact: true))
                 }
                 .padding(.top, 40)
             case .loaded:

@@ -90,7 +90,7 @@ struct NearMeView: View {
                         } description: {
                             Text("See the resorts within 300 miles, ranked by how much snow is coming. Your location stays on your phone.")
                         } actions: {
-                            Button("Use my location") { store.ask() }.buttonStyle(.borderedProminent)
+                            Button("Use my location") { store.ask() }.buttonStyle(PrimaryButtonStyle(compact: true))
                         }
                         .padding(.top, 60)
                     case .denied:
@@ -102,7 +102,7 @@ struct NearMeView: View {
                             Button("Open Settings") {
                                 if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                             }
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(PrimaryButtonStyle(compact: true))
                         }
                         .padding(.top, 60)
                     case .locating, .loading:
@@ -117,7 +117,7 @@ struct NearMeView: View {
                         } description: {
                             Text("Nearby resorts couldn't load.")
                         } actions: {
-                            Button("Try again") { Task { await store.refresh() } }.buttonStyle(.borderedProminent)
+                            Button("Try again") { Task { await store.refresh() } }.buttonStyle(PrimaryButtonStyle(compact: true))
                         }
                         .padding(.top, 60)
                     case .loaded:
