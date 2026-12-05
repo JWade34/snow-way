@@ -60,12 +60,40 @@ charts, a palette that follows the sky); Moonlitt won Interaction for its onboar
   that springs in with a light tap, and snow in the card.
 - Debug switches for screenshots: `SNOWWAY_SCRUB=4`, `SNOWWAY_SCROLL=actions`, `SNOWWAY_DEMO_STORM=alta`.
 
+## Round 4 (2026-12-05): signature moments, accessibility, map, widgets, iPad
+
+- **Zoom into a resort** (iOS 18+): the Powder card or a row grows into the forecast and shrinks back on swipe.
+  The name, number and sky show the instant it lands (from the list), then the rest fills in.
+- **Snow piles up** on storm-week cards (Powder top card, the resort's numbers strip and day list, a crew with 12″+)
+  over about 5 seconds, deeper for bigger storms. It grows once; coming back keeps it. Still with Reduce Motion.
+- **First launch you learn by touching:** drag across a real resort's week and the sky follows each day. Big text
+  and VoiceOver get the plain version with the full explanation.
+- **Accessibility:** the snow chart plays as an audio graph in VoiceOver, a "Snow days" rotor jumps between snowy
+  days, and every screen was checked at the largest text sizes (grids and stacked buttons where rows would cut off).
+- **Polish:** loading shapes instead of spinners, "Today" is always the first day (the feed starts on the resort's
+  today), a slow rumble and thud when you open a resort with 18″+ coming (real iPhone only).
+- **Snow map** (map button on Powder): every resort with snow coming as a glowing marker sized by its total, on 3D
+  terrain, with a satellite switch. The feed now sends lat and lng; `map=1` allows up to 200 resorts.
+- **Widgets and Watch match:** the app's skies, the glowing number, the week in bars, accent tinting for tinted and
+  clear Home Screens, a bigger number in StandBy. Watch rows show the week in bars; a resort shows its sky.
+- **iPad:** the app runs on iPad (device family 1,2 for the app and its extensions). Two-column resort forecast,
+  centered reading widths, web pages start below the floating tab bar, the web view keeps the app's user agent.
+  App Store needs iPad screenshots before 2.0 ships.
+- **Fixes from review:** a link opened at launch (notification, crew invite) no longer gets lost to the offline
+  page when a newer load replaces an older one; the map keeps its place when you come back and shares the pass
+  with the Powder list.
+- **App icon:** 3 directions drawn for Justin to pick (not in the app yet).
+- Debug switches: `SNOWWAY_TAP_HERO=2` (and `SNOWWAY_POP=3`), `SNOWWAY_MAP=1`, `SNOWWAY_MAP_PICK=<slug>`,
+  `SNOWWAY_DELAY=3`, `SNOWWAY_SCRUB` also works on the welcome.
+
 ## Still to do
 
-1. Justin reviews it in the Simulator and marks up changes.
-2. Test on a real iPhone (notifications only work on a device), including a notification tap with the app closed.
-3. Version 2.0 build, TestFlight, then App Store review. Re-shoot the store screenshots from the live build.
-4. Later: native trip planning (Plan tab), native Alerts settings, Apple Watch refresh to match.
+1. Justin picks an app icon direction; finish it in Icon Composer layers (dark, tinted, clear).
+2. Justin reviews 2.0 in the Simulator and marks up changes.
+3. Test on a real iPhone: notifications end to end, the storm rumble, the Lock Screen countdown, dragging the chart,
+   a notification tap with the app closed.
+4. Ship the server side (it's backward compatible with 1.x), then the 2.0 build, TestFlight, App Store review.
+   New store screenshots for iPhone and iPad from the live build.
 
 ## How to run the preview
 
