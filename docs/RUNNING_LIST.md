@@ -1,6 +1,6 @@
 # SnowWay running list: everything we should do
 
-**Updated 2026-12-04 (evening).** One list for the season, in priority order. Claude updates it after every session.
+**Updated 2026-12-05 (evening).** One list for the season, in priority order. Claude updates it after every session.
 Owner: **J** = Justin, **C** = Claude. Step-by-step instructions for Justin's items stay in `docs/JUSTIN_TODO.md`.
 The why behind most items: `docs/marketing/2026-12-growth-plan.md`.
 
@@ -34,7 +34,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 | 17 | Pass card: "Your Ikon pass this week: best 3 resorts" | C | Idea |
 | 18 | Short storm-call videos (TikTok, Reels, Shorts) on storm days | J (C gives the numbers) | Not started |
 | 19 | MLK and Presidents' Day data studies, pitched to ski-town press | C drafts, J sends | Not started |
-| 20 | Search Console indexing batch, starting with /night-skiing-in-california | C in Chrome | Say "index the next batch" |
+| 20 | Search Console indexing batch, next is /night-skiing-in-virginia (12/5 batch done: Washington study + 7 night-skiing states) | C in Chrome | Say "index the next batch" |
 | 21 | Next iOS build: add the Founding Member line to the App Review notes (already in docs/app-store-listing.md) | J | With the next build |
 
 ## Ongoing
@@ -52,12 +52,16 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 
 ## Later (after the season or when traffic grows)
 
+- **SnowWay marketing agent (J asked 12/5, remind him).** One agent that owns every growth goal: SEO, GEO and AEO, email outreach, affiliate goals, subscriptions and founding-member revenue, list growth. It would sit on top of the Monday loop, the daily content routine and the Monday email, set weekly targets and report against them. Plan it together when Justin is ready.
+
 - SnowWay Pro (paid tier). Founding members get it free.
 - College ski clubs, ski clubs and shops: free crews, widget and counter cards.
 - New England study and backlink round 5.
 - Partnerships with ski tracking apps; GPS tracking like Slopes.
 
 ## Done (recent)
+- 12/5: Growth loop fixes (b0d8ab2). The ChatGPT citation check now runs through DataForSEO (the OpenAI spend cap failed every 11/29 check). AI-citation changes are measured by the citation check, and the five 11/29 fixes logged as "skipped" are live (scored from 12/30). The signup benchmark counts every page (it read 0 before). PostHog note marks the 12/4 to 12/5 tracking outage.
+
 - 12/4: Crew invites join on open. Friends who opened an invite and tapped Download app were landing in the app with no crew. Now opening the link joins them (name and pass are one optional step), "Get it" carries their spot into the app, and /admin/crews shows opened, app taps and joined for each crew. The 2.0 app also offers Paste on first launch (local branch).
 
 - 12/4: Search Console content gaps, batch 1: snowmobiling (cost and where to go), ski-in/ski-out (slopeside areas at 44 resorts), all-inclusive (vacations wording), cited reviewer picks for snowboard bindings, ski pants and snow boots, famous apres bars, snowboard wax no-iron FAQ.
