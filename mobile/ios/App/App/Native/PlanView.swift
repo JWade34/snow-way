@@ -181,7 +181,10 @@ final class PlanStore {
 
     // A trip this crew already has for this resort and these dates (from Your trips, or one just made here).
     func existingTrip(_ pick: PlanFeed.Pick) -> String? {
-        guard let f = feed, let crewToken else { return nil }
+        guard let f = feed else { return nil }
+        guard let crewToken else { // "just me": any trip of yours to this resort on these dates
+            return trips.first { $0.slug == pick.slug && $0.startsOn == f.when.startsOn && $0.endsOn == f.when.endsOn }?.token
+        }
         if let made = madeHere["\(crewToken)|\(pick.slug)|\(f.when.startsOn)|\(f.when.endsOn)"] { return made }
         return trips.first { $0.crewToken == crewToken && $0.slug == pick.slug && $0.startsOn == f.when.startsOn && $0.endsOn == f.when.endsOn }?.token
     }
@@ -332,7 +335,8 @@ struct PlanView: View {
     private func reload(all: Bool, force: Bool = false) async {
         if all {
             await crews.load()
-            if let t = store.crewToken, !crews.crews.contains(where: { $0.token == t }) { store.crewToken = nil }
+            if let t = store.crewToken, !crews.crews.contains(where: { $0.token == t }),
+               !store.madeHere.keys.contains(where: { $0.hasPrefix(t + "|") }) { store.crewToken = nil } // keep a crew just made here
         }
         await store.load(force: force)
         if all { await store.loadExtras(crewTokens: crews.crews.map(\.token)) }

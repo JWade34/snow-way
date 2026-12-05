@@ -88,7 +88,8 @@ final class CrewPageStore {
         request.setValue("1", forHTTPHeaderField: "X-SnowWay-Native")
         request.httpBody = "resort_id=\(lead.id)&rsvp=\(key)".data(using: .utf8)
         await Self.addCrewCookies(to: &request)
-        guard (try? await NativeAPI.fetch(request)) != nil else { return false }
+        guard let data = try? await NativeAPI.fetch(request),
+              (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["ok"] as? Bool == true else { return false }
         Analytics.capture("crew_rsvp", ["answer": key, "from": "native"])
         await load()
         return true
@@ -108,6 +109,7 @@ final class CrewPageStore {
         request.httpBody = (form.percentEncodedQuery ?? "").replacingOccurrences(of: "+", with: "%2B").data(using: .utf8)
         await Self.addCrewCookies(to: &request)
         guard let (data, response) = try? await URLSession.shared.data(for: request) else { return (false, "That didn't go through. Check your connection.") }
+        if let http = response as? HTTPURLResponse { await NativeAPI.adoptCookies(from: http) }
         let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { return (false, json?["error"] as? String ?? "That didn't work. Try again.") }
         Analytics.capture("crew_settings", ["change": action, "from": "native"])
@@ -130,6 +132,7 @@ final class CrewPageStore {
 
     static func addCrewCookies(to request: inout URLRequest) async {
         let host = NativeAPI.base.host ?? "snowway.app"
+        request.httpShouldHandleCookies = false // one jar: the web view's (replies are copied back by adoptCookies)
         let cookies = await WKWebsiteDataStore.default().httpCookieStore.allCookies().filter { belongs($0, to: host) }
         let header = HTTPCookie.requestHeaderFields(with: cookies)
         for (k, v) in header { request.setValue(v, forHTTPHeaderField: k) }

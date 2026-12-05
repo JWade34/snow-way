@@ -1,3 +1,4 @@
+import WebKit
 import Foundation
 import Network
 import UIKit
@@ -179,20 +180,36 @@ enum NativeAPI {
         if !items.isEmpty { parts.queryItems = items }
         var request = URLRequest(url: parts.url!, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
         request.setValue("application/json", forHTTPHeaderField: "Accept")
-        if let saveAs, let etag = SavedCopy.meta(saveAs)?.etag, SavedCopy.exists(saveAs) { request.setValue(etag, forHTTPHeaderField: "If-None-Match") }
+        // "Anything new?" only when the copy on the phone can still be read (an app update can change its shape).
+        if let saveAs, let etag = SavedCopy.meta(saveAs)?.etag, SavedCopy.read(T.self, saveAs) != nil { request.setValue(etag, forHTTPHeaderField: "If-None-Match") }
         #if DEBUG
         // Screenshots of the loading placeholders: SNOWWAY_DELAY=3 waits 3 seconds before each request.
         if let wait = ProcessInfo.processInfo.environment["SNOWWAY_DELAY"].flatMap(Double.init) { try? await Task.sleep(for: .seconds(wait)) }
         #endif
         let (data, response) = try await fetchResponse(request)
         let next = (response.value(forHTTPHeaderField: "X-SnowWay-Next-Refresh")).flatMap(parseStamp)
-        if response.statusCode == 304, let saveAs, let saved = SavedCopy.read(T.self, saveAs) {
-            SavedCopy.touch(saveAs, next: next)
-            return saved
+        if response.statusCode == 304, let saveAs {
+            if let saved = SavedCopy.read(T.self, saveAs) {
+                SavedCopy.touch(saveAs, next: next)
+                return saved
+            }
+            SavedCopy.remove(saveAs) // unreadable copy: ask again for the whole answer
+            return try await get(path, items, as: T.self, saveAs: saveAs, force: true)
         }
         let value = try JSONDecoder().decode(T.self, from: data)
         if let saveAs { SavedCopy.write(data, as: saveAs, etag: response.value(forHTTPHeaderField: "ETag"), next: next) }
         return value
+    }
+
+    // The app keeps one cookie jar, the web view's. Requests that carry crew cookies turn off URLSession's own jar
+    // (httpShouldHandleCookies = false), so the cookies a reply sets are copied over here instead.
+    static func adoptCookies(from response: HTTPURLResponse) async {
+        guard let url = response.url, url.host == base.host else { return }
+        let fields = response.allHeaderFields.reduce(into: [String: String]()) { $0["\($1.key)"] = "\($1.value)" }
+        let cookies = HTTPCookie.cookies(withResponseHeaderFields: fields, for: url)
+        guard !cookies.isEmpty else { return }
+        let store = await WKWebsiteDataStore.default().httpCookieStore
+        for c in cookies { await store.setCookie(c) }
     }
 
     static func fetch(_ request: URLRequest) async throws -> Data { try await fetchResponse(request).0 }
@@ -208,6 +225,7 @@ enum NativeAPI {
             do {
                 let (data, response) = try await URLSession.shared.data(for: request)
                 guard let http = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }
+                await adoptCookies(from: http) // crew cookies the server set go where the web view and crew screens read them
                 if http.statusCode == 200 || http.statusCode == 304 { return (data, http) }
                 lastError = URLError(.badServerResponse)
                 if http.statusCode < 500 { break } // a real "no" from the server: trying again won't help

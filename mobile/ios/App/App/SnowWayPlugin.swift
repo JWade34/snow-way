@@ -32,8 +32,8 @@ public class SnowWayPlugin: CAPPlugin, CAPBridgedPlugin {
     // 2.0: a SnowWay link tapped on a web page opens as its own screen, so back goes one page at a time.
     @objc func openPage(_ call: CAPPluginCall) {
         let path = call.getString("path") ?? ""
-        let page = bridge?.webView?.url
         DispatchQueue.main.async {
+            let page = self.bridge?.webView?.url // read on the main thread (Capacitor calls plugins on its own queue)
             guard path.hasPrefix("/"), let url = URL(string: SnowWayAPI.base.absoluteString + path) else { return }
             if !AppShell.openTappedLink(url, from: page) { AppShell.current?.web.load(path: path) }
         }

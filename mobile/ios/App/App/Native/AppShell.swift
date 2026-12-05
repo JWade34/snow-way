@@ -121,6 +121,7 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
     static func openTappedLink(_ url: URL, from page: URL?) -> Bool {
         guard let shell = current, let host = shell.web.parent as? WebTabHost, let nav = host.navigationController,
               nav.viewControllers.first !== host, url.host == SnowWayAPI.base.host else { return false }
+        guard ready(nav) else { return true } // a second tap while the first page slides in
         if let page, page.path == url.path, page.query == url.query { return false } // a #section on this page
         var path = url.path.isEmpty ? "/" : url.path
         if let q = url.query { path += "?" + q }
@@ -156,9 +157,12 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         Task { await ClaimFetcher.claim(claimPath) }
     }
 
+    // A double tap mustn't push the same screen twice: no push while another push or pop is still animating.
+    private static func ready(_ nav: UINavigationController) -> Bool { nav.transitionCoordinator == nil }
+
     // A native screen pushed in the current tab (a resort from a crew page, say).
     static func push<V: View>(_ view: V) {
-        guard let nav = current?.selectedNav else { return }
+        guard let nav = current?.selectedNav, ready(nav) else { return }
         nav.pushViewController(BarHost(rootView: view.preferredColorScheme(.dark)), animated: true)
     }
 
@@ -173,14 +177,14 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
 
     // A crew's page: the native screen, in the Crew tab.
     static func openCrew(_ token: String) {
-        guard let shell = current else { return }
+        guard let shell = current, ready(shell.crewNav) else { return }
         shell.selectedIndex = 2
         shell.crewNav.pushViewController(BarHost(rootView: CrewDetailView(token: token).preferredColorScheme(.dark)), animated: true)
     }
 
     // A web page for a native screen's button (a crew, a resort's full page, "start a crew"): pushed in the current tab.
     static func openWeb(_ path: String) {
-        guard let shell = current, let nav = shell.selectedNav else { return }
+        guard let shell = current, let nav = shell.selectedNav, ready(nav) else { return }
         let host = WebTabHost(shell: shell, root: path)
         nav.pushViewController(host, animated: true)
     }
