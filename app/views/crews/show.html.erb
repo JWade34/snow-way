@@ -8,6 +8,7 @@
 <% brought = @me ? invited[@me.id].to_i : 0 %>
 <% crew_title = @crew.name.match?(/crew\z/i) ? @crew.name : "#{@crew.name} crew" %>
 <% in_count = @crew.members.size %>
+<% guest = @me&.guest? && @me != @crew.creator %>
 <%# The link preview in a group chat is the first impression: who invited you, the crew's picture, the snow. %>
 <% content_for(:title, @inviter ? "#{@inviter.display_name} invited you to the #{crew_title}" : "Join the #{crew_title} on SnowWay") %>
 <% content_for(:description, [ (home && lead ? "#{home.name}: #{lead[1]}\" of snow in the next 7 days." : lead && lead[1].to_i.positive? ? "This week's pick: #{lead[0].name}, #{lead[1]}\" of snow in the next 7 days." : nil),
@@ -17,6 +18,8 @@
 <% content_for(:og_image, crew_og_image_url(@crew.token, d: pic_v, host: "snowway.app", protocol: "https")) %>
 <% content_for(:og_image_size, "1080x1080") %>
 <% content_for(:head) do %><meta name="robots" content="noindex, nofollow"><% end %>
+<%# iOS's own App Store banner can't carry the crew into the app. Members (and friends about to be) get our "Get it" card, which can. %>
+<% content_for(:no_app_banner, "1") if @me || @auto_join %>
 <% invite_box = capture do %>
     <section data-controller="crew-invite" data-crew-invite-url-value="<%= url %>" data-crew-invite-text-value="<%= invite %>"
              class="<%= params[:created] ? "bg-cyan-400/10 border-cyan-400/40" : "bg-slate-800/40 border-slate-700" %> border rounded-xl p-5 mb-8">
@@ -67,8 +70,9 @@
         <% end %>
       </ul>
       <% if @me %>
-        <% if AppLinks::UNIVERSAL_LINKS_LIVE && !native_app? && request.user_agent.to_s.match?(/iPhone|iPad/) %>
-          <p class="mt-3"><a href="<%= crew_claim_link(@crew, @me) %>" onclick="var s=<%= (AppLinks.app_store_url("web-crew", page: :crews) || get_app_url).to_json %>;setTimeout(function(){if(!document.hidden)location.href=s},1500)" class="inline-flex items-center gap-2 rounded-full bg-slate-800 border border-slate-600 hover:border-cyan-400 px-4 py-2 text-sm font-semibold text-white no-underline">📱 Open in the SnowWay app</a></p>
+        <%# Opens the app as you; without the app, falls back to "Get it" (counted, and the crew link is already copied). %>
+        <% if AppLinks::UNIVERSAL_LINKS_LIVE && !native_app? && !guest && request.user_agent.to_s.match?(/iPhone|iPad/) %>
+          <p class="mt-3"><a href="<%= crew_claim_link(@crew, @me) %>" onclick="var s=<%= crew_get_app_path(@crew.token).to_json %>;try{navigator.clipboard.writeText(<%= crew_claim_url(@crew.token, key: Rails.application.message_verifier(:crew_claim).generate(@me.id, purpose: @crew.token, expires_in: 2.days), host: "snowway.app", protocol: "https").to_json %>)}catch(e){};setTimeout(function(){if(!document.hidden)location.href=s},1500)" class="inline-flex items-center gap-2 rounded-full bg-slate-800 border border-slate-600 hover:border-cyan-400 px-4 py-2 text-sm font-semibold text-white no-underline">📱 Open in the SnowWay app</a></p>
         <% end %>
         <% if flash[:alert] || flash[:notice] %>
           <p role="status" class="mt-3 inline-block rounded-lg px-3 py-2 text-sm <%= flash[:alert] ? "bg-amber-500/15 text-amber-200 border border-amber-500/40" : "bg-cyan-500/10 text-cyan-200 border border-cyan-500/30" %>"><%= flash[:alert] || flash[:notice] %></p>
@@ -98,17 +102,49 @@
       <% end %>
     </header>
 
+    <%# Joined in Safari on an iPhone: point them to the app, carrying their own spot along (crew_paste_controller.js
+        copies a claim link; the app opens it after it installs). "Get it" goes through crews#get_app so it's counted. %>
+    <% get_app_card = capture do %>
+      <% if @me && !native_app? && AppLinks.app_store_url && request.user_agent.to_s.match?(/iPhone/) %>
+        <div data-controller="crew-paste" data-crew-paste-url-value="<%= crew_claim_url(@crew.token, key: Rails.application.message_verifier(:crew_claim).generate(@me.id, purpose: @crew.token, expires_in: 2.days), host: "snowway.app", protocol: "https") %>" class="flex items-center gap-3 rounded-2xl bg-slate-800/60 border border-slate-700 p-4 mb-6">
+          <span aria-hidden="true" class="text-3xl">📲</span>
+          <span class="flex-1 min-w-0 text-sm"><span class="block font-bold text-white">Get <%= @crew.name %> in the app</span><span class="block text-slate-400">Crew powder alerts, free. After it installs, open Crew and tap Paste crew link.</span></span>
+          <a href="<%= crew_get_app_path(@crew.token) %>" data-action="crew-paste#copy" data-turbo="false" class="shrink-0 rounded-full bg-cyan-400 text-slate-900 font-bold text-sm px-4 py-2 no-underline">Get it</a>
+        </div>
+      <% end %>
+    <% end %>
+
+    <%# Joined straight from the invite: one optional step, their name and pass. %>
+    <% if guest %>
+      <%= form_with url: crew_join_path(@crew.token), class: "bg-cyan-400/10 border border-cyan-400/40 rounded-xl p-5 mb-6 space-y-4" do %>
+        <h2 class="text-xl font-bold">You're in. Who are you?</h2>
+        <p class="-mt-2 text-sm text-slate-400">Add your name and pass so the crew knows it's you and sees where you can ski.</p>
+        <div>
+          <label for="member_name" class="block text-sm font-semibold text-slate-300 mb-2">Your first name</label>
+          <input id="member_name" name="member_name" maxlength="30" autocomplete="given-name" data-controller="saved-name" data-action="change->saved-name#save" class="w-full rounded-lg bg-slate-900 border border-slate-600 px-4 py-3 text-white">
+        </div>
+        <%= render "crews/pass_picker" %>
+        <button type="submit" class="w-full bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-3 cursor-pointer transition" data-haptic="success">Save</button>
+        <% others = @crew.members.order(:created_at).reject { |m| m == @me || m.guest? } %>
+        <% if others.any? %>
+          <div class="pt-3 border-t border-slate-700/60">
+            <p class="text-sm text-slate-400 mb-2">Already in this crew on another phone? Tap your name:</p>
+            <div class="flex flex-wrap gap-2">
+              <% others.each do |m| %>
+                <button type="submit" name="member_id" value="<%= m.id %>" formnovalidate data-haptic="success"
+                        class="rounded-full border border-slate-600 hover:border-cyan-400 px-4 py-2 text-sm font-semibold text-white cursor-pointer transition"><%= m.display_name %></button>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      <% end %>
+      <%= get_app_card %>
+    <% end %>
+
     <%# Members: sharing to the group chat is the main thing to do here, so it comes first. %>
     <%= invite_box if @me %>
 
-    <%# Joined in Safari on an iPhone: point them to the app, carrying the crew along (crew_paste_controller.js). %>
-    <% if @me && !native_app? && AppLinks.app_store_url && request.user_agent.to_s.match?(/iPhone/) %>
-      <div data-controller="crew-paste" data-crew-paste-url-value="https://snowway.app/crew/<%= @crew.token %>" class="flex items-center gap-3 rounded-2xl bg-slate-800/60 border border-slate-700 p-4 mb-6">
-        <span aria-hidden="true" class="text-3xl">📲</span>
-        <span class="flex-1 min-w-0 text-sm"><span class="block font-bold text-white">Get <%= @crew.name %> in the app</span><span class="block text-slate-400">Crew powder alerts, free. After it installs, open Crew and tap Paste crew link.</span></span>
-        <a href="<%= AppLinks.app_store_url("web-crew", page: :crews) %>" data-action="crew-paste#copy" class="shrink-0 rounded-full bg-cyan-400 text-slate-900 font-bold text-sm px-4 py-2 no-underline">Get it</a>
-      </div>
-    <% end %>
+    <%= get_app_card unless guest %>
 
     <% if lead && (home || lead[1].to_i.positive?) %>
       <%= link_to resort_path(lead[0]), class: "block text-center rounded-2xl bg-slate-800/60 border border-cyan-500/40 hover:border-cyan-400 p-5 mb-8 no-underline transition" do %>
@@ -133,7 +169,15 @@
         <p class="text-xs text-slate-500 mt-4">Not on the list? Join below.</p>
       <% end %>
     <% end %>
-    <% unless @me %>
+    <% if !@me && @auto_join %>
+      <%# Joins on load (crew_autojoin_controller.js). The button is there for browsers without JavaScript. %>
+      <%= form_with url: crew_join_path(@crew.token), data: { controller: "crew-autojoin", turbo_action: "replace" }, class: "bg-cyan-400/10 border border-cyan-400/40 rounded-xl p-5 mb-8 text-center" do %>
+        <input type="hidden" name="auto" value="1">
+        <input type="hidden" name="from" value="<%= @inviter.id %>">
+        <p class="text-slate-300 mb-3">Adding you to the crew…</p>
+        <button type="submit" class="bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-6 py-3 cursor-pointer transition">Join the crew</button>
+      <% end %>
+    <% elsif !@me %>
       <%= form_with url: crew_join_path(@crew.token), class: "bg-cyan-400/10 border border-cyan-400/40 rounded-xl p-5 mb-8 space-y-4" do %>
         <h2 class="text-xl font-bold">Join the crew</h2>
         <p class="-mt-2 text-sm text-slate-400">Add your name and pass. No app or account needed.</p>

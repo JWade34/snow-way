@@ -20,7 +20,7 @@
     <% if PushSubscription.web_enabled? %><meta name="vapid-public-key" content="<%= PushSubscription.vapid_public_key %>"><% end %>
     <% if native_push? %><meta name="native-push" content="<%= android_app? ? "android" : "ios" %>"><% end %>
     <%# Safari's Smart App Banner ("SnowWay: Open / Get") once the iPhone app is in the App Store. Not inside the app itself. %>
-    <% if AppLinks.app_store_id && !native_app? %><meta name="apple-itunes-app" content="<%= AppLinks.banner_content %>"><% end %>
+    <% if AppLinks.app_store_id && !native_app? && !content_for?(:no_app_banner) %><meta name="apple-itunes-app" content="<%= AppLinks.banner_content %>"><% end %>
     <%= csp_meta_tag %>
 
     <link rel="canonical" href="<%= request.original_url.split('?').first %>" />

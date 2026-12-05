@@ -29,7 +29,13 @@ module CrewCookies
     me = crew_member_for(crew)
     existing = crew.members.find_by(id: params[:member_id]) ||
                (clean_name && crew.members.where("LOWER(name) = ?", clean_name.downcase).first)
-    if me
+    if me && existing && existing != me && me.guest? && me != crew.creator
+      # Joined automatically from the invite, then tapped (or typed) a name already in the crew: that's them on
+      # another phone. Drop the empty spot and link this device to their real one.
+      me.destroy
+      existing.update(pass: clean_pass) if clean_pass
+      remember(crew, me = existing)
+    elsif me
       me.update(name: clean_name || me.name, pass: clean_pass || me.pass)
     elsif existing
       existing.update(pass: clean_pass) if clean_pass
@@ -37,15 +43,15 @@ module CrewCookies
     elsif crew.members.count < Crew::MAX_MEMBERS
       me = crew.members.create(member_token: SecureRandom.hex(16), name: clean_name, pass: clean_pass, invited_by: from, platform: client_platform)
       remember(crew, me)
-      track_crew("crew_joined", crew, me) if me.persisted?
+      track_crew("crew_joined", crew, me, auto: params[:auto].present?) if me.persisted?
     end
     me
   end
 
   # Server-side PostHog event for crews (no names or emails): counted even with ad blockers, tagged by platform.
-  def track_crew(event, crew, member)
+  def track_crew(event, crew, member, auto: false)
     PosthogCaptureJob.perform_later(event, PosthogCaptureJob.distinct_id_from(cookies) || "crew-member-#{member.id}",
       { "crew_id" => crew.id, "crew_size" => crew.members.count, "pass" => member.pass, "platform" => client_platform,
-        "invited" => member.invited_by_id.present?, "home_resort" => crew.home_resort&.slug })
+        "invited" => member.invited_by_id.present?, "auto" => auto, "home_resort" => crew.home_resort&.slug })
   end
 end

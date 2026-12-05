@@ -3,7 +3,7 @@
 class CrewsController < ApplicationController
   include CrewCookies
   skip_forgery_protection only: :unsubscribe # one-click unsubscribe POSTs from mail clients
-  before_action :find_crew, only: [ :show, :join, :leave, :rename, :rsvp, :home, :claim, :email ]
+  before_action :find_crew, only: [ :show, :join, :leave, :rename, :rsvp, :home, :claim, :email, :get_app ]
   before_action :resort_names, only: [ :new, :show ]
 
   # The app's Crew tab: every crew you're in on this device, newest first. None yet: start one.
@@ -16,9 +16,12 @@ class CrewsController < ApplicationController
 
   # "Got a crew invite?": a pasted crew link (or its 8-letter code) opens that crew, with "tap your name" first,
   # so someone who joined in Safari or on another phone links this device to the same spot.
+  # A copied "Get the app" link carries a claim key for the friend's own spot, so the app opens as them.
   def find
     token = params[:link].to_s[%r{crew/([a-z0-9]{8})}i, 1] || params[:link].to_s.strip[/\A[a-z0-9]{8}\z/i]
     crew = token && Crew.find_by(token: token.downcase)
+    key = params[:link].to_s[%r{crew/[a-z0-9]{8}/claim\?key=([^\s&]+)}i, 1]
+    return redirect_to crew_claim_path(crew.token, key: CGI.unescape(key)) if crew && key
     return redirect_to crew_page_path(crew.token, find: 1) if crew
     flash[:find_alert] = "That doesn't look like a crew link. It looks like snowway.app/crew/ and 8 letters."
     redirect_to my_crews_path
@@ -48,6 +51,24 @@ class CrewsController < ApplicationController
     @lead = @crew.lead
     @top = @lead&.first
     @inviter = @crew.members.find_by(id: params[:from]) unless @me # invite links carry ?from=<member id>
+    # A friend opening an invite: counted on the server (ad blockers can't hide it), then the page joins them
+    # right away from its script (crew_autojoin_controller.js), so tapping "Get the app" can't lose the crew.
+    # Link-preview fetchers (iMessage, Slack) never run the script, so they never become members.
+    if @inviter && !@me && !params[:find] && !bot_request?
+      @crew.increment!(:invite_opens)
+      PosthogCaptureJob.perform_later("crew_invite_opened", PosthogCaptureJob.distinct_id_from(cookies) || "crew-#{@crew.id}-visitor",
+        { "crew_id" => @crew.id, "crew_size" => @crew.members.size, "platform" => client_platform })
+      @auto_join = @crew.members.size < Crew::MAX_MEMBERS
+    end
+  end
+
+  # "Get it" on the crew page: counted here, then on to the App Store. The button copies this person's own
+  # crew link first, and the app picks it up after it installs.
+  def get_app
+    @crew.increment!(:app_taps) unless bot_request?
+    me = crew_member_for(@crew)
+    track_crew("crew_get_app", @crew, me) if me
+    redirect_to (AppLinks.app_store_url("web-crew", page: :crews) || get_app_url), allow_other_host: true
   end
 
   # Joining from a second device or browser (the app and Safari keep separate cookies) shouldn't add you twice:
@@ -140,6 +161,8 @@ class CrewsController < ApplicationController
   def find_crew
     @crew = Crew.find_by!(token: params[:token])
   end
+
+  def bot_request? = request.user_agent.blank? || request.user_agent.match?(DailyTally::BOT)
 
   def cookie_key = "crew_#{(@crew || Crew.new).token}"
 end

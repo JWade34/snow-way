@@ -21,6 +21,8 @@ class CrewMember < ApplicationRecord
 
   def pass_label = Resort::PICKABLE_PASSES[pass] || "No pass"
   def display_name = name.presence || "A friend"
+  # Joined automatically from an invite and hasn't added a name or pass yet.
+  def guest? = name.blank? && pass.nil? && rsvp.nil?
 
   # This member's answer to "Who's in?" for that resort, if it's from the last week.
   def rsvp_for(resort)

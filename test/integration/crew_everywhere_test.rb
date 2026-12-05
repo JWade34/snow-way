@@ -47,11 +47,11 @@ class CrewEverywhereTest < ActionDispatch::IntegrationTest
     %w[/admin* /unsubscribe/* /share/* *.png].each { |path| assert_includes excluded, path }
   end
 
-  test "a member in iPhone Safari is offered the app (copying the crew link), and the app's Crew tab can paste it" do
+  test "a member in iPhone Safari is offered the app (copying a link to their own spot), and the app's Crew tab can paste it" do
     post crew_join_path(@crew.token), params: { member_id: @justin.id }
     AppLinks.stub(:app_store_url, "https://apps.apple.com/app/id6840412790") do
       get crew_page_path(@crew.token), headers: { "User-Agent" => "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7) Safari" }
-      assert_select "[data-controller=crew-paste][data-crew-paste-url-value=?] a[data-action='crew-paste#copy']", "https://snowway.app/crew/#{@crew.token}"
+      assert_select "[data-controller=crew-paste][data-crew-paste-url-value^=?] a[data-action='crew-paste#copy']", "https://snowway.app/crew/#{@crew.token}/claim?key="
     end
     get new_crew_path, headers: { "User-Agent" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS)" }
     assert_select "button[data-action='crew-paste#paste']", text: /Paste crew link/

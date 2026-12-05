@@ -6,7 +6,7 @@
 <h1 class="text-2xl font-extrabold mb-1">Crews</h1>
 <p class="text-slate-400 text-sm mb-4">Every crew ever made, website and app together, newest first. Crews you or Claude made for testing or the App Store screenshots (like "Powder Hounds") are in here too.</p>
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
-  <% [ [ "Crews", @crews.size ], [ "With 2+ people", active.size ], [ "People in crews", @members.size ], [ "Joined from an invite link", invited ],
+  <% [ [ "Crews", @crews.size ], [ "With 2+ people", active.size ], [ "People in crews", @members.size ], [ "Joined from an invite link", invited ], [ "Invite links opened", @crews.sum(&:invite_opens) ], [ "Tapped Get the app", @crews.sum(&:app_taps) ],
        [ "Made this week", @crews.count { |c| c.created_at > 7.days.ago } ], [ "Who's in? answers (7 days)", @members.count { |m| m.rsvp_at && m.rsvp_at > 7.days.ago } ],
        [ "Trips planned", @crews.sum { |c| c.trips.size } ], [ "Gave an email", @members.count(&:emailable?) ], [ "Avg people per crew", @crews.any? ? (@members.size.to_f / @crews.size).round(1) : 0 ] ].each do |label, n| %>
     <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4">
@@ -24,6 +24,7 @@
         <th class="px-3 py-2">Crew</th>
         <th class="px-3 py-2">Made</th>
         <th class="px-3 py-2">People</th>
+        <th class="px-3 py-2" title="Invite link opened by a friend → tapped Get the app → joined from a link">Invites<span class="block text-xs font-normal text-slate-400">opened · app · joined</span></th>
         <th class="px-3 py-2">Members (pass · joined on · invited by)</th>
         <th class="px-3 py-2">Trips</th>
         <th class="px-3 py-2">Last activity</th>
@@ -36,9 +37,10 @@
           <td class="px-3 py-2"><%= link_to c.name, crew_page_path(c.token), class: "font-semibold text-cyan-300 hover:underline", target: "_blank" %><span class="block text-xs text-slate-400"><%= c.home_resort&.name || "No home mountain" %></span></td>
           <td class="px-3 py-2 whitespace-nowrap"><%= c.created_at.in_time_zone("America/Denver").strftime("%b %-d, %-l:%M%P") %></td>
           <td class="px-3 py-2 font-bold"><%= c.members.size %></td>
+          <td class="px-3 py-2 whitespace-nowrap"><%= c.invite_opens %> · <%= c.app_taps %> · <%= c.members.count(&:invited_by_id) %></td>
           <td class="px-3 py-2 text-slate-300">
             <% c.members.sort_by(&:created_at).each do |m| %>
-              <span class="block"><%= m.display_name %> <span class="text-slate-400">· <%= m.pass_label %> · <%= m.platform || "?" %><%= " · via #{m.invited_by.display_name}" if m.invited_by %><%= " · #{CrewMember::RSVPS[m.rsvp]}" if m.rsvp %><%= " · ✉️ #{m.email}#{" (unsubscribed)" if m.email_unsubscribed_at}" if m.email %></span></span>
+              <span class="block"><%= m.display_name %><%= " (no name yet)" if m.guest? %> <span class="text-slate-400">· <%= m.pass_label %> · <%= m.platform || "?" %><%= " · via #{m.invited_by.display_name}" if m.invited_by %><%= " · #{CrewMember::RSVPS[m.rsvp]}" if m.rsvp %><%= " · ✉️ #{m.email}#{" (unsubscribed)" if m.email_unsubscribed_at}" if m.email %></span></span>
             <% end %>
           </td>
           <td class="px-3 py-2"><%= c.trips.size %></td>

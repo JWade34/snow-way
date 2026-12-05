@@ -86,6 +86,7 @@ Rails.application.routes.draw do
   match "crew-emails/:email_token/unsubscribe" => "crews#unsubscribe", via: [ :get, :post ], as: :crew_unsubscribe
   post "crew/:token/home" => "crews#home", as: :crew_home, constraints: { token: /[a-z0-9]{8}/ }
   get "crew/:token/claim" => "crews#claim", as: :crew_claim, constraints: { token: /[a-z0-9]{8}/ }
+  get "crew/:token/app" => "crews#get_app", as: :crew_get_app, constraints: { token: /[a-z0-9]{8}/ }
   get "plan" => "plans#show", as: :plan
   post "plan" => "plans#create", as: :plan_trip
   get "trip/:token" => "trips#show", as: :trip_page, constraints: { token: /[a-z0-9]{8}/ }

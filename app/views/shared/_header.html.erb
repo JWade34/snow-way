@@ -10,7 +10,10 @@
     <% links.each do |label, path| %><%= link_to label, path, class: "text-slate-300 hover:text-white transition py-2" %><% end %>
   </nav>
   <div class="flex items-center gap-2">
+  <%# Crew pages have their own "Get it" card that carries the crew into the app, so this one steps aside there. %>
+  <% unless content_for?(:no_app_banner) %>
   <a href="/app" data-install-target="button" data-action="install#install" class="hidden text-sm font-semibold text-slate-900 bg-cyan-400 hover:bg-cyan-300 rounded-lg px-3 py-2 whitespace-nowrap transition">Get the app</a>
+  <% end %>
   <details class="md:hidden relative">
     <summary class="relative list-none [&::-webkit-details-marker]:hidden cursor-pointer flex items-center gap-2 text-sm font-semibold text-slate-200 <%= app ? "w-11 h-11 justify-center rounded-full" : "border border-slate-700 rounded-lg px-3 py-2" %>">
       <svg class="<%= app ? "w-5 h-5" : "w-4 h-4" %>" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg><span class="<%= app ? "sr-only" : "max-[359px]:sr-only" %>">Menu</span>
