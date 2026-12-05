@@ -48,6 +48,7 @@ struct WelcomeView: View {
                 Spacer(minLength: 20)
             }
             .padding(.horizontal, 24)
+            .readableColumn(560)
         }
         .preferredColorScheme(.dark)
         .sensoryFeedback(.selection, trigger: step)

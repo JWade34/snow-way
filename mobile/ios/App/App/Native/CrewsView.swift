@@ -72,6 +72,7 @@ struct CrewsView: View {
                 }
             }
             .padding()
+            .readableColumn()
         }
         .background(Brand.ink)
         .tint(.white)

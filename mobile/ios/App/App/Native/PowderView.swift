@@ -86,6 +86,7 @@ struct PowderView: View {
             }
         }
         .padding(.bottom, 24)
+        .readableColumn()
     }
 
     @ViewBuilder private var ranking: some View {

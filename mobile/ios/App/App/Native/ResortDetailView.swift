@@ -19,27 +19,44 @@ struct ResortDetailView: View {
     private var seen: PowderRow? { SeenRows.bySlug[slug] }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         ScrollViewReader { proxy in
         ScrollView {
             if let f = forecast {
-                VStack(alignment: .leading, spacing: 20) {
-                    header(f)
-                    headline(f)
-                    chart(f)
-                    facts(f)
-                    actions(f).id("actions")
-                    dayList(f)
-                    Button { AppShell.openWeb("/resorts/\(f.slug)") } label: {
-                        Label("Hourly forecast, snow report and trip planning", systemImage: "safari")
-                            .font(.subheadline.weight(.semibold))
+                if sizeClass == .regular {
+                    // iPad: the forecast on the left, day by day beside it.
+                    HStack(alignment: .top, spacing: 28) {
+                        VStack(alignment: .leading, spacing: 20) {
+                            header(f)
+                            headline(f)
+                            chart(f)
+                            facts(f)
+                            actions(f).id("actions")
+                        }
+                        .frame(maxWidth: .infinity)
+                        VStack(alignment: .leading, spacing: 20) {
+                            dayList(f)
+                            footer(f)
+                        }
+                        .frame(width: 360)
+                        .padding(.top, 8)
                     }
-                    .tint(.white)
-                    .frame(maxWidth: .infinity)
-                    UpdatedLine(date: NativeAPI.parseStamp(f.updatedAt)).frame(maxWidth: .infinity)
+                    .padding(24)
+                    .readableColumn(1100)
+                } else {
+                    VStack(alignment: .leading, spacing: 20) {
+                        header(f)
+                        headline(f)
+                        chart(f)
+                        facts(f)
+                        actions(f).id("actions")
+                        dayList(f)
+                        footer(f)
+                    }
+                    .padding()
                 }
-                .padding()
             } else if failed {
                 ContentUnavailableView {
                     Label("No connection", systemImage: "wifi.slash")
@@ -104,6 +121,16 @@ struct ResortDetailView: View {
         .sensoryFeedback(.success, trigger: alertOn) { _, on in on }
         .sheet(item: $stayURL) { url in SafariSheet(url: url).ignoresSafeArea() }
         .sensoryFeedback(.selection, trigger: summit)
+    }
+
+    @ViewBuilder private func footer(_ f: ResortForecast) -> some View {
+        Button { AppShell.openWeb("/resorts/\(f.slug)") } label: {
+            Label("Hourly forecast, snow report and trip planning", systemImage: "safari")
+                .font(.subheadline.weight(.semibold))
+        }
+        .tint(.white)
+        .frame(maxWidth: .infinity)
+        UpdatedLine(date: NativeAPI.parseStamp(f.updatedAt)).frame(maxWidth: .infinity)
     }
 
     private func load() async {

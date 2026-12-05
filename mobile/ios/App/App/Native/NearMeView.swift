@@ -125,6 +125,7 @@ struct NearMeView: View {
                     }
                 }
                 .padding(.bottom, 24)
+                .readableColumn()
             }
             .background(Brand.ink)
             .navigationTitle("Near me")

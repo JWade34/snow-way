@@ -47,7 +47,7 @@ struct SnowMapView: View {
         }
         .safeAreaInset(edge: .bottom) {
             if let row = picked {
-                card(row).padding(.horizontal).padding(.bottom, 8)
+                card(row).padding(.horizontal).padding(.bottom, 8).readableColumn(560)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             } else if phase == .loaded && snowy.isEmpty {
                 Text(pass == .all ? "No snow in the 7-day forecast yet." : "No \(pass.label) resort has snow in the forecast yet.")

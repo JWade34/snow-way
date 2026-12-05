@@ -450,3 +450,10 @@ enum StormRumble {
         }
     }
 }
+
+// iPad: keep reading lines comfortable on a wide screen, centered.
+extension View {
+    func readableColumn(_ width: CGFloat = 760) -> some View {
+        frame(maxWidth: width).frame(maxWidth: .infinity)
+    }
+}
