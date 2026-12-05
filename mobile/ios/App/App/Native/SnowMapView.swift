@@ -76,6 +76,7 @@ struct SnowMapView: View {
             }
         }
         // Loads on first open and when the pass changes. Coming back from a resort keeps the camera and the pick.
+        .onAppear { Analytics.screen("snow_map") }
         .task(id: pass) { if loadedPass != pass { await load() } }
     }
 

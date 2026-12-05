@@ -1,5 +1,7 @@
 class SubscribersController < ApplicationController
   skip_forgery_protection only: [ :unsubscribe, :weekly ] # one-click unsubscribe POSTs from mail clients
+  # The iPhone app's native signup (it has no page or cookie): same bot key, throttles and checks as the web form.
+  skip_forgery_protection only: [ :create ], if: -> { request.headers["X-SnowWay-Native"] == "1" }
 
   def create
     # A bot (no page key, submitted instantly, or filled the hidden honeypot): answer like a normal signup but save
@@ -13,6 +15,7 @@ class SubscribersController < ApplicationController
       @saved = true
       return respond_to do |format|
         format.turbo_stream
+        format.json { render json: { saved: true } }
         format.html { redirect_back fallback_location: root_path, notice: "You're on the powder alert list." }
       end
     end
@@ -41,6 +44,7 @@ class SubscribersController < ApplicationController
     track_signup(newly_created, junk)
     respond_to do |format|
       format.turbo_stream
+      format.json { render json: { saved: @saved, error: (@saved ? nil : "Please enter a valid email.") }, status: (@saved ? :ok : :unprocessable_entity) }
       format.html { redirect_back fallback_location: root_path, notice: @saved ? "You're on the powder alert list." : "Please enter a valid email." }
     end
   end

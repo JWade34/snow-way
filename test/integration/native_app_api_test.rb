@@ -87,4 +87,20 @@ class NativeAppApiTest < ActionDispatch::IntegrationTest
     assert_operator rows.size, :>, 0
     assert_equal rows.map { |r| r["miles"] }.sort, rows.map { |r| r["miles"] }, "nearest first"
   end
+
+  test "a big storm comes with its lodging dates, the same as the places-to-stay page" do
+    vail = resorts(:vail)
+    vail.snow_forecasts.where(forecast_date: Resort.forecast_window(days: 14)).delete_all
+    vail.snow_forecasts.create!(forecast_date: Date.current + 3, snowfall_inches: 14)
+    vail.snow_forecasts.create!(forecast_date: Date.current + 4, snowfall_inches: 6)
+    get "/api/app/resorts/vail/forecast"
+    stay = response.parsed_body["storm_stay"]
+    assert_equal (Date.current + 3).iso8601, stay["peak"]
+    assert_equal (Date.current + 2).iso8601, stay["checkin"]
+    assert_equal (Date.current + 5).iso8601, stay["checkout"]
+
+    vail.snow_forecasts.where(forecast_date: Resort.forecast_window(days: 14)).delete_all
+    get "/api/app/resorts/vail/forecast"
+    assert_nil response.parsed_body["storm_stay"], "no storm, no storm card"
+  end
 end

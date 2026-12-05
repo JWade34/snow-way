@@ -229,13 +229,14 @@ struct WelcomeView: View {
             primary(working ? "One second…" : "Turn on powder alerts") {
                 working = true
                 Task {
-                    _ = await NativeAlerts.enable(resortId: nil)
+                    let on = await NativeAlerts.enable(resortId: nil)
+                    Analytics.capture("welcome_alerts", ["result": on ? "on" : "declined"])
                     working = false
                     done()
                 }
             }
             .disabled(working)
-            Button("Not now") { done() }.foregroundStyle(Brand.muted).padding(.top, 2)
+            Button("Not now") { Analytics.capture("welcome_alerts", ["result": "not_now"]); done() }.foregroundStyle(Brand.muted).padding(.top, 2)
         }
     }
 
@@ -245,7 +246,10 @@ struct WelcomeView: View {
             .padding(.top, 8)
     }
 
-    private func next() { withAnimation(.snappy) { step += 1 } }
+    private func next() {
+        Analytics.capture("welcome_step", ["step": step + 1, "dragged": dragged])
+        withAnimation(.snappy) { step += 1 }
+    }
 
     private func done() {
         UserDefaults.standard.set(true, forKey: Self.seenKey)

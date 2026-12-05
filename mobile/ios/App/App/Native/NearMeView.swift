@@ -154,7 +154,7 @@ struct NearMeView: View {
             .navigationTitle("Near me")
             .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug).zoomDestination(slug, in: zoom) }
             .refreshable { await store.refresh() }
-            .onAppear { store.start() }
+            .onAppear { store.start(); Analytics.screen("near_me") }
             .animation(.snappy, value: store.source)
         }
         .tint(.white)

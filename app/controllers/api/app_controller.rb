@@ -68,11 +68,19 @@ module Api
         summit_ft: r.elevation_summit, mid_ft: r.mid_elevation, vertical_ft: r.vertical_drop,
         airport: r.nearest_airport_code,
         snow_starts_at: (starts = r.snow_start)[0]&.iso8601, snowing_now: starts[1],
+        # The lodging window around the biggest snow day (the same dates the resort's places-to-stay page uses).
+        storm_stay: Affiliate.storm(ResortSummary.new(r))&.then { |st| { peak: st[:peak].iso8601, checkin: st[:checkin].iso8601, checkout: st[:checkout].iso8601 } },
         updated_at: rows.maximum(:updated_at),
         days: rows.map { |d|
           { date: d.forecast_date.iso8601, snow_in: d.snowfall_inches.to_f.round(1), summit_in: d.snowfall_summit_inches&.to_f&.round(1),
             high_f: d.temp_high_f, low_f: d.temp_low_f, wind_mph: d.wind_max_mph, sky: WeatherData::WEATHER_CODES.dig(d.weather_code, :description) }
         })
+    end
+
+    # The signed, timed key the email signup needs (the same bot guard as the website's forms). Never cached.
+    def signup_key
+      expires_now
+      render json: { key: Subscriber.form_key }
     end
 
     # The crews this phone is in (the app reads the crew_<token> cookies its web view already has).

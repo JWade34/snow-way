@@ -12,6 +12,9 @@ class SnowWayViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(SnowWayPlugin())
         // A page load cut short by a newer one (a notification tap or crew link at launch) isn't a connection problem.
         // Capacitor would show the offline page for it, which then reconnects to the home page and loses the link.
+        // The website's own PostHog events in the app carry this install's id, so app and web events can be joined.
+        let tag = "(function t(n){if(window.posthog&&posthog.register){\(Analytics.webTag)}else if(n<20){setTimeout(function(){t(n+1)},500)}})(0)"
+        webView?.configuration.userContentController.addUserScript(WKUserScript(source: tag, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
         if let webView, let inner = webView.navigationDelegate {
             navigationGuard = CancelledLoadGuard(inner: inner)
             webView.navigationDelegate = navigationGuard

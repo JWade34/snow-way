@@ -41,6 +41,7 @@ struct PowderView: View {
             .searchable(text: $query, prompt: "Find a resort")
             .task(id: query) { await search() }
             .refreshable { await store.load() }
+            .onAppear { Analytics.screen("powder") }
             .task {
                 if store.rows.isEmpty { await store.load() }
                 #if DEBUG
@@ -70,6 +71,7 @@ struct PowderView: View {
         VStack(spacing: 16) {
             PassChips(selected: store.pass) { choice in
                 pickTick += 1
+                Analytics.capture("pass_picked", ["new_pass": choice.rawValue, "placement": "powder"])
                 Task { await store.choose(choice) }
             }
             .padding(.top, 4)
@@ -103,16 +105,15 @@ struct PowderView: View {
                 .padding(.horizontal)
             let rest = Array(store.rows.dropFirst())
             let maxDay = store.rows.compactMap { $0.dailyIn?.max() }.max() ?? 1
-            LazyVStack(spacing: 0) {
-                ForEach(Array(rest.enumerated()), id: \.element.id) { index, row in
-                    NavigationLink(value: row.slug) { RankRow(rank: index + 2, row: row, maxDay: maxDay) }
-                        .buttonStyle(.plain)
-                        .zoomSource(row.slug, in: zoom)
-                    if index < rest.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 56) }
-                }
+            // The list in two parts with the email card between them, partway down (it goes away after signup).
+            let split = min(4, rest.count)
+            rankList(Array(rest.prefix(split)), start: 2, maxDay: maxDay)
+            if rest.count > split {
+                PowderEmailCard()
+                rankList(Array(rest.dropFirst(split)), start: 2 + split, maxDay: maxDay)
+            } else {
+                PowderEmailCard()
             }
-            .glassCard(22)
-            .padding(.horizontal)
             Text(snowing.count == store.rows.count ? "Top \(store.rows.count) by forecast snow" : "\(snowing.count) resorts with snow in the forecast")
                 .font(.footnote).foregroundStyle(Brand.muted)
         } else {
@@ -125,6 +126,19 @@ struct PowderView: View {
             .padding(.top, 40)
         }
         UpdatedLine(date: store.updatedAt).padding(.horizontal)
+    }
+
+    private func rankList(_ rows: [PowderRow], start: Int, maxDay: Double) -> some View {
+        LazyVStack(spacing: 0) {
+            ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
+                NavigationLink(value: row.slug) { RankRow(rank: index + start, row: row, maxDay: maxDay) }
+                    .buttonStyle(.plain)
+                    .zoomSource(row.slug, in: zoom)
+                if index < rows.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 56) }
+            }
+        }
+        .glassCard(22)
+        .padding(.horizontal)
     }
 
     private func search() async {

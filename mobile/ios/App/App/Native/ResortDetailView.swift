@@ -16,6 +16,8 @@ struct ResortDetailView: View {
     @State private var selected: SnowDay? // the day under your finger on the chart
     @State private var rumbled = false
     @State private var offline = false
+    @State private var scrubbed = false
+    @AppStorage("snowway.emailSaved") private var emailSaved = false
     @Namespace private var rotor
     private var seen: PowderRow? { SeenRows.bySlug[slug] }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -119,6 +121,11 @@ struct ResortDetailView: View {
         .sensoryFeedback(.success, trigger: alertOn) { _, on in on }
         .sheet(item: $stayURL) { url in SafariSheet(url: url).ignoresSafeArea() }
         .sensoryFeedback(.selection, trigger: summit)
+        .onChange(of: selected) { _, day in
+            guard day != nil, !scrubbed, let f = forecast else { return }
+            scrubbed = true
+            Analytics.capture("chart_scrubbed", ["resort": f.slug, "screen": "resort"])
+        }
     }
 
     @ViewBuilder private func footer(_ f: ResortForecast) -> some View {
@@ -138,7 +145,11 @@ struct ResortDetailView: View {
             failed = false
             offline = false
             let target = f.next7DaysIn ?? 0
-            if !rumbled { rumbled = true; StormRumble.play(inches: target) }
+            if !rumbled {
+                rumbled = true
+                StormRumble.play(inches: target)
+                Analytics.screen("resort", ["resort": f.slug, "week_in": target, "storm_card": f.stormStay != nil])
+            }
             if reduceMotion || shown == target || seen?.week == target { shown = target } else {
                 shown = shown > 0 ? shown : (seen?.week ?? 0) // count from what's on screen, never back down to 0
                 withAnimation(.snappy(duration: 0.9)) { shown = target }
@@ -172,6 +183,7 @@ struct ResortDetailView: View {
                 if await NativeAlerts.disable(resortId: id) { alertOn = false }
             } else if await NativeAlerts.enable(resortId: id) {
                 alertOn = true
+                Analytics.capture("alert_turned_on", ["resort": f.slug, "from": "resort"])
             } else {
                 alertDenied = await NativeAlerts.permission() == .denied
             }
@@ -320,8 +332,23 @@ struct ResortDetailView: View {
         .glassCard(20)
     }
 
+    // The resort's places-to-stay page, with the storm's dates when there is one, tagged with where the tap came from.
+    private func stay(_ f: ResortForecast, from: String) -> URL {
+        var parts = URLComponents(url: NativeAPI.page("/resorts/\(f.slug)/stay"), resolvingAgainstBaseURL: false)!
+        var q = parts.queryItems ?? []
+        q.append(URLQueryItem(name: "utm_campaign", value: from))
+        if let s = f.stormStay { q += [URLQueryItem(name: "checkin", value: s.checkin), URLQueryItem(name: "checkout", value: s.checkout)] }
+        parts.queryItems = q
+        Analytics.capture("stay_tapped", ["resort": f.slug, "from": from, "storm_dates": f.stormStay != nil])
+        return parts.url!
+    }
+
     @ViewBuilder private func actions(_ f: ResortForecast) -> some View {
         VStack(spacing: 10) {
+            if let s = f.stormStay {
+                StormStayCard(resort: f.name, stay: s) { stayURL = stay(f, from: "storm_card") }
+                    .onAppear { Analytics.once("storm_stay_shown", ["resort": f.slug], key: f.slug) }
+            }
             Button { toggleAlert(f) } label: {
                 HStack(spacing: 8) {
                     if alertBusy { ProgressView().tint(alertOn ? .white : Brand.ink) }
@@ -336,6 +363,14 @@ struct ResortDetailView: View {
             if alertOn {
                 Text("We'll notify you when \(f.name) has a big storm in the forecast. Tap again to turn off.")
                     .font(.footnote).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
+                if !emailSaved {
+                    EmailSignup(placement: "resort_alert", resortId: f.id,
+                                detail: "Get \(f.name) storm alerts by email too, plus the Thursday Powder Report. Unsubscribe anytime.",
+                                compact: true)
+                        .padding(14)
+                        .glassCard(18)
+                        .transition(.opacity.combined(with: .move(edge: .top)))
+                }
             }
             if alertDenied {
                 Button("Notifications are off for SnowWay. Open Settings") {
@@ -344,7 +379,7 @@ struct ResortDetailView: View {
                 .font(.footnote.weight(.semibold)).foregroundStyle(Brand.amber)
             }
             (typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))) {
-                Button { stayURL = NativeAPI.page("/resorts/\(f.slug)/stay") } label: {
+                Button { stayURL = stay(f, from: "resort") } label: {
                     Label("Places to stay", systemImage: "bed.double.fill").font(.subheadline.weight(.semibold))
                         .frame(maxWidth: .infinity).padding(.vertical, 6)
                 }

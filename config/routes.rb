@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   get "app" => "pages#get_app", as: :get_app
   scope "api/app", controller: "api/app", defaults: { format: :json }, format: false do
     get "powder", action: :powder, as: :api_app_powder
+    get "signup_key", action: :signup_key, as: :api_app_signup_key
     get "resorts", action: :resorts, as: :api_app_resorts
     get "mine", action: :mine, as: :api_app_mine
     get "resorts/:slug", action: :resort, as: :api_app_resort

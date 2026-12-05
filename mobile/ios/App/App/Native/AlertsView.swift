@@ -81,6 +81,7 @@ final class AlertsStore {
 }
 
 struct AlertsView: View {
+    @AppStorage("snowway.emailSaved") private var emailSaved = false
     @State private var store = AlertsStore()
     @State private var crews = CrewsStore()
     @State private var path: [String] = []
@@ -113,6 +114,7 @@ struct AlertsView: View {
             .toolbarBackground(.hidden, for: .navigationBar)
             .refreshable { await store.load() }
             .task { await store.load() }
+            .onAppear { Analytics.screen("alerts") }
             .task { await crews.load() }
             #if DEBUG
             .task { if ProcessInfo.processInfo.environment["SNOWWAY_SHEET"] == "add" { adding = true } } // screenshots
@@ -128,6 +130,9 @@ struct AlertsView: View {
         permissionCard
         if !store.inbox.isEmpty { recent }
         whatYouGet
+        if !emailSaved {
+            EmailSignup(placement: "alerts_tab", title: "The Powder Report by email", detail: "The same Thursday report in your inbox, with where to stay. Unsubscribe anytime.").padding(16).glassCard(22)
+        }
         resortsCard
         if !crews.crews.isEmpty { crewsCard }
         passCard

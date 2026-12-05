@@ -199,6 +199,7 @@ struct PlanView: View {
             .toolbarBackground(.hidden, for: .navigationBar)
             .refreshable { await reload(all: true) }
             .task { await reload(all: true) }
+            .onAppear { Analytics.screen("plan") }
             #if DEBUG
             .task { // screenshots: SNOWWAY_SHEET=place or dates opens that picker
                 try? await Task.sleep(for: .seconds(1.5))
@@ -241,6 +242,8 @@ struct PlanView: View {
 
     private func change() {
         tick += 1
+        Analytics.capture("plan_changed", ["when": store.custom != nil ? "custom" : (store.whenKey ?? "default"),
+                                           "where_set": !store.place.isEmpty, "crew": store.crewToken != nil])
         Task { await reload(all: false) }
     }
 
@@ -426,12 +429,18 @@ struct PlanView: View {
             .accessibilityHint("Shows the full forecast")
             .accessibilityAddTraits(.isButton)
 
-            Button { AppShell.openWeb(store.startPath(pick)) } label: {
+            Button {
+                Analytics.capture("start_trip_tapped", ["resort": pick.slug, "crew": store.crewToken != nil])
+                AppShell.openWeb(store.startPath(pick))
+            } label: {
                 Label(store.crewToken == nil ? "Start this trip" : "Send to the crew", systemImage: "paperplane.fill")
             }
             .buttonStyle(PrimaryButtonStyle())
             .accessibilityHint("Makes a trip page you can share")
-            Button { stayURL = store.stayURL(pick) } label: {
+            Button {
+                Analytics.capture("stay_tapped", ["resort": pick.slug, "from": "plan", "storm_dates": true])
+                stayURL = store.stayURL(pick)
+            } label: {
                 HStack(spacing: 6) {
                     Image(systemName: "bed.double.fill")
                     Text("Places to stay and flights")

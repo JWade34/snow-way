@@ -79,7 +79,11 @@ struct ResortForecast: Codable, Hashable {
     let updatedAt: String?
     let snowStartsAt: String?
     let snowingNow: Bool?
+    let stormStay: StormStay?
     let days: [Day]
+
+    // The lodging window around the biggest snow day (the same dates the places-to-stay page uses).
+    struct StormStay: Codable, Hashable { let peak: String; let checkin: String; let checkout: String }
 
     enum CodingKeys: String, CodingKey {
         case id, slug, name, region, passes, status, airport, days
@@ -94,6 +98,7 @@ struct ResortForecast: Codable, Hashable {
         case updatedAt = "updated_at"
         case snowStartsAt = "snow_starts_at"
         case snowingNow = "snowing_now"
+        case stormStay = "storm_stay"
     }
 
     var hasSummit: Bool { days.contains { ($0.summitIn ?? 0) > 0 } }

@@ -59,6 +59,7 @@ struct CrewsView: View {
         ScrollView {
             VStack(spacing: 16) {
                 if !store.loaded {
+                    Color.clear.frame(height: 0).onAppear { Analytics.screen("crew") }
                     LoadingBlock(height: 230, radius: 24)
                     LoadingBlock(height: 230, radius: 24)
                 } else if store.crews.isEmpty {
