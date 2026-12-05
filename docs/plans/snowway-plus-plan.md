@@ -1,4 +1,4 @@
-# SnowWay Plus: plan (draft for Justin, 2026-12-05)
+# SnowWay Plus: plan (draft 2 for Justin, 2026-12-05)
 
 Facts and sources are in `subscription-research.md` next to this file. Prices below are proposals, not decisions.
 
@@ -12,24 +12,34 @@ call it a shakedown. Two rules follow:
 1. Never put anything that's free today behind the paywall.
 2. Charge for what only SnowWay has: the forecast, the storm timing and the crew.
 
+## Direction (Justin, 12/5): heavily data-driven, for Whoop and Strava people
+
+Tracking is free. The upgrade is depth: history, body data and insights only SnowWay can make, because only
+SnowWay has the snow. Forecast power-ups ride along in Plus. The rule: charge for depth and history, never for
+tracking itself (Apple's own Workout app already saves ski days to Health for free).
+
 ## What stays free (forever)
 
-Every forecast and ranking, the snow map, Near me, crews and Plan, powder alerts for a few resorts, the Thursday
-report, widgets, the Watch app, the storm countdown for one resort, and (when built) basic tracking with Apple
-Health sync. Free is what drives search, signups and affiliate clicks.
+- Every forecast and ranking, the snow map, Near me, crews and Plan, the Thursday report, widgets, the Watch app.
+- Powder alerts for a few resorts and the storm countdown for one resort.
+- **Tracking** (next season): today's runs, vertical, top speed, saving each day to Apple Health, the live crew map.
 
-## What SnowWay Plus adds (the forecast moat)
+## What SnowWay Plus adds
 
-Ship in this order. Each is small to build because the data already exists.
+**The data upgrade (next season, with the tracker):**
+1. **Full history and replays.** Every past day, run by run on the map. Compare days and seasons.
+2. **Body data per run.** Heart rate and effort on each run from the Watch. Recovery and HRV read from Apple Health,
+   where Whoop and Garmin users usually send their data (confirm each app writes there before we build).
+3. **Strava auto-upload.** Each ski day posts to Strava (check Strava's current API terms and upload limits first).
+4. **Insights joined with the snow.** "Deepest day: 14 inches at Alta." "You ride faster on groomer days."
+   "Your vertical vs this season's snowfall." These also make the best share cards.
 
-1. **Unlimited and smarter alerts.** Alerts for any number of resorts, your own threshold ("tell me at 8 inches"),
-   "anywhere on my pass within a 6-hour drive", and a 5 AM overnight-total alert on powder mornings.
-2. **Storm countdowns for every resort you follow** on the Lock Screen and Dynamic Island (free gets one).
-3. **Deeper forecast.** Hourly snow and wind for 7 days, mid vs summit for every day, and powder-day odds past 14
-   days for trip planning.
-4. **Crew Plus.** Lodging for the whole crew on one dated page, everyone's alerts on one storm, crew trip history.
-5. **Later, with the tracker (next season):** stats tied to the snow ("your deepest day: 14 inches at Alta"),
-   season recap cards to share, and crew-wide totals. Basic tracking and Health stay free.
+**Forecast power-ups (ship first, mid-season, no tracker needed):**
+5. Unlimited alerts, your own threshold ("tell me at 8 inches"), "anywhere on my pass within a 6-hour drive", and
+   a 5 AM overnight-total alert on powder mornings.
+6. Storm countdowns for every resort you follow, and the deeper forecast (hourly, mid vs summit every day, powder
+   odds past 14 days).
+7. Crew Plus: one dated lodging page for the whole crew, everyone's alerts on one storm, crew trip history.
 
 ## Price and offers
 
@@ -62,16 +72,15 @@ Ship in this order. Each is small to build because the data already exists.
 ## Timeline
 
 1. **Now:** 2.0 ships free, with the new tracking and email signup, so we learn what people use.
-2. **2.1, mid-season (around February):** SnowWay Plus with items 1 to 3, the paywall, the founding lifetime and
-   the 14-day trial. That's the first real test of whether people pay.
-3. **Next season (fall 2027):** the tracker (free basic tracking and Health, Plus recap and snow-tied stats) and Crew
-   Plus. The tracker needs real days on the mountain to test, and the Apple Watch SE's battery (about 7 hours of
+2. **2.1, mid-season (around February):** SnowWay Plus with the forecast power-ups (5 to 7), the paywall, the
+   founding lifetime and the 14-day trial. That's the first real test of whether people pay.
+3. **Next season (fall 2027):** free tracking with Apple Health, and the Plus data upgrade (1 to 4). The tracker needs real days on the mountain to test, and the Apple Watch SE's battery (about 7 hours of
    workout tracking) means battery work. Win-back offers go out in November.
 
 ## Decisions for Justin
 
-1. Is the forecast-moat Plus (alerts, countdowns, deeper forecast, crew) the right paid hook, given Slopes' free
-   tier?
+1. Free tracking and Health, Plus for history, body data, Strava and snow insights, with forecast power-ups first:
+   right split?
 2. Prices: $1.99 a month, $14.99 a year, $39.99 founding lifetime?
 3. Trial: 14 days on the annual?
 4. Ship Plus in 2.1 mid-season, or wait for the tracker next season?
