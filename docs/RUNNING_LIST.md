@@ -34,7 +34,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 | 17 | Pass card: "Your Ikon pass this week: best 3 resorts" | C | Idea |
 | 18 | Short storm-call videos (TikTok, Reels, Shorts) on storm days | J (C gives the numbers) | Not started |
 | 19 | MLK and Presidents' Day data studies, pitched to ski-town press | C drafts, J sends | Not started |
-| 20 | Search Console indexing batch, next is /night-skiing-in-virginia (12/5 batch done: Washington study + 7 night-skiing states) | C in Chrome | Say "index the next batch" |
+| 20 | Search Console indexing: automatic every day from 12/6 (bin/index-daily, 10am and 3pm on Justin's Mac, until the daily quota). Needs the Mac awake and Chrome open | C (automatic) | Running |
 | 21 | Next iOS build: add the Founding Member line to the App Review notes (already in docs/app-store-listing.md) | J | With the next build |
 
 ## Ongoing
@@ -60,6 +60,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 - Partnerships with ski tracking apps; GPS tracking like Slopes.
 
 ## Done (recent)
+- 12/5 evening: Monday email and loop.json show signups by page every week (form page, first landing page, platform, busiest pages with none); the loop now makes up to 3 conversion fixes a week. New AI checks: Google AI Mode (live) and Grok (waits for XAI_API_KEY). Meta AI and DeepSeek have no web-search API, so only their visits are counted. Daily automatic indexing.
 - 12/5: Growth loop fixes (b0d8ab2). The ChatGPT citation check now runs through DataForSEO (the OpenAI spend cap failed every 11/29 check). AI-citation changes are measured by the citation check, and the five 11/29 fixes logged as "skipped" are live (scored from 12/30). The signup benchmark counts every page (it read 0 before). PostHog note marks the 12/4 to 12/5 tracking outage.
 
 - 12/4: Crew invites join on open. Friends who opened an invite and tapped Download app were landing in the app with no crew. Now opening the link joins them (name and pass are one optional step), "Get it" carries their spot into the app, and /admin/crews shows opened, app taps and joined for each crew. The 2.0 app also offers Paste on first launch (local branch).

@@ -117,6 +117,19 @@ class GrowthReport
 
   def last_synced_on = SearchStat.maximum(:date)
 
+  # Weekly signup check: where signups happened (form page) and where those visitors first landed, plus the pages
+  # with the most search clicks and no signups (the first places to add or move an email box).
+  def signups_by_page(limit: 8)
+    time = range.first.beginning_of_day..range.last.end_of_day
+    subs = Subscriber.where(created_at: time)
+    rate = pages.sum(&:clicks).positive? ? (pages.sum(&:signups) * 100.0 / pages.sum(&:clicks)).round(2) : 0.0
+    { total: subs.distinct.count(:email), per_100_clicks: rate,
+      by_page: subs.group(Arel.sql("COALESCE(page_path, '(no page: app or email)')")).count.sort_by { |_, n| -n }.first(limit).to_h,
+      by_landing: subs.where.not(landing_path: [ nil, "" ]).group(:landing_path).count.sort_by { |_, n| -n }.first(limit).to_h,
+      by_platform: subs.group(Arel.sql("COALESCE(platform, 'unknown')")).count,
+      no_signups: pages.select { |p| p.signups.zero? && p.clicks.positive? }.sort_by { |p| -p.clicks }.first(5).map { |p| [ p.path, p.clicks ] }.to_h }
+  end
+
   # The season scoreboard (docs/marketing/2026-12-growth-plan.md): sharing, crews, partners and money, this week vs last.
   def scoreboard(r = range)
     time = r.first.beginning_of_day..r.last.end_of_day
