@@ -58,6 +58,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 - Partnerships with ski tracking apps; GPS tracking like Slopes.
 
 ## Done (recent)
+- 12/4: Crew invites join on open. Friends who opened an invite and tapped Download app were landing in the app with no crew. Now opening the link joins them (name and pass are one optional step), "Get it" carries their spot into the app, and /admin/crews shows opened, app taps and joined for each crew. The 2.0 app also offers Paste on first launch (local branch).
 
 - 12/4: Search Console content gaps, batch 1: snowmobiling (cost and where to go), ski-in/ski-out (slopeside areas at 44 resorts), all-inclusive (vacations wording), cited reviewer picks for snowboard bindings, ski pants and snow boots, famous apres bars, snowboard wax no-iron FAQ.
 - 12/4: Storm call and weekend region share cards with captions and tagged links; crew page leads with "Share to group chat".
