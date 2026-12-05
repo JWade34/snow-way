@@ -180,9 +180,17 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
                 web.removeFromParent()
             }
             host.addChild(web)
-            web.view.frame = host.view.bounds
-            web.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            web.view.translatesAutoresizingMaskIntoConstraints = false
             host.view.addSubview(web.view)
+            // A pushed page has a native back bar (and iPad has its floating tab bar): start the page below them,
+            // so the bars never cover the website's own header.
+            let belowBars = host.navigationController?.viewControllers.first !== host
+            NSLayoutConstraint.activate([
+                web.view.topAnchor.constraint(equalTo: belowBars ? host.view.safeAreaLayoutGuide.topAnchor : host.view.topAnchor),
+                web.view.leadingAnchor.constraint(equalTo: host.view.leadingAnchor),
+                web.view.trailingAnchor.constraint(equalTo: host.view.trailingAnchor),
+                web.view.bottomAnchor.constraint(equalTo: host.view.bottomAnchor),
+            ])
             web.didMove(toParent: host)
             if !host.needsLoad, let url = host.lastURL, url != web.webView?.url { load { self.web.load(url: url) }; return }
             if host.lastURL == nil { host.needsLoad = true }

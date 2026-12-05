@@ -1,13 +1,21 @@
 import UIKit
+import WebKit
 import Capacitor
 
 // The app's web screens: Capacitor's web view showing snowway.app, plus the app's own native plugin.
 // Since 2.0 it lives inside AppShell's web tabs (Crew, Plan, Alerts) instead of being the whole app.
 class SnowWayViewController: CAPBridgeViewController {
     private var loadingObserver: NSKeyValueObservation?
+    private var navigationGuard: CancelledLoadGuard?
 
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(SnowWayPlugin())
+        // A page load cut short by a newer one (a notification tap or crew link at launch) isn't a connection problem.
+        // Capacitor would show the offline page for it, which then reconnects to the home page and loses the link.
+        if let webView, let inner = webView.navigationDelegate {
+            navigationGuard = CancelledLoadGuard(inner: inner)
+            webView.navigationDelegate = navigationGuard
+        }
         // Swipe from the left edge to go back, like every iPhone app.
         webView?.allowsBackForwardNavigationGestures = true
         // Pull down to refresh the page.
@@ -48,4 +56,33 @@ class SnowWayViewController: CAPBridgeViewController {
 
 extension Notification.Name {
     static let snowWayOpenPath = Notification.Name("snowWayOpenPath")
+}
+
+// Passes every navigation callback to Capacitor's own handler, except failures that only mean "a newer load
+// replaced this one" (cancelled, or WebKit's frame load interrupted). Real errors still show the offline page.
+final class CancelledLoadGuard: NSObject, WKNavigationDelegate {
+    private let inner: WKNavigationDelegate
+
+    init(inner: WKNavigationDelegate) { self.inner = inner }
+
+    static func isReplaced(_ error: Error) -> Bool {
+        let e = error as NSError
+        return (e.domain == NSURLErrorDomain && e.code == NSURLErrorCancelled) || (e.domain == "WebKitErrorDomain" && e.code == 102)
+    }
+
+    override func responds(to aSelector: Selector!) -> Bool {
+        super.responds(to: aSelector) || inner.responds(to: aSelector)
+    }
+
+    override func forwardingTarget(for aSelector: Selector!) -> Any? { inner }
+
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        guard !Self.isReplaced(error) else { return }
+        inner.webView?(webView, didFail: navigation, withError: error)
+    }
+
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        guard !Self.isReplaced(error) else { return }
+        inner.webView?(webView, didFailProvisionalNavigation: navigation, withError: error)
+    }
 }

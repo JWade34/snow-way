@@ -112,6 +112,7 @@ struct AlertsView: View {
                 }
                 .padding()
                 .padding(.bottom, 24)
+                .readableColumn()
             }
             .background { SkyBackground(mood: .cloudy, height: 360).ignoresSafeArea() }
             .navigationTitle("Alerts")

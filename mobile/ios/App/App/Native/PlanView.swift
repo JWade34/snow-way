@@ -184,6 +184,7 @@ struct PlanView: View {
                 }
                 .padding(.vertical)
                 .padding(.bottom, 24)
+                .readableColumn()
             }
             #if DEBUG
             .task(id: store.guides == nil) {
