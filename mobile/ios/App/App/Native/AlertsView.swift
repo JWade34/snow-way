@@ -19,6 +19,17 @@ final class AlertsStore {
     var resorts: [NativeAlerts.Followed] { settings.alerts.filter { $0.resortId != nil } }
     func crewAlert(_ token: String) -> NativeAlerts.Followed? { settings.alerts.first { $0.crewToken == token } }
 
+    // What this phone had last time, on screen before the first frame (settings change only when you change them).
+    private struct Snapshot: Codable { let settings: NativeAlerts.Settings; let inbox: [NativeAlerts.InboxItem] }
+
+    init() {
+        if let saved = SavedCopy.read(Snapshot.self, "alerts") {
+            settings = saved.settings
+            inbox = saved.inbox
+            phase = .loaded
+        }
+    }
+
     func load() async {
         permission = await NativeAlerts.permission()
         #if DEBUG
@@ -32,6 +43,7 @@ final class AlertsStore {
         inbox = await NativeAlerts.inbox()
         fresh.formUnion(inbox.filter { !$0.seen }.map(\.id))
         phase = .loaded
+        if let data = try? JSONEncoder().encode(Snapshot(settings: s, inbox: inbox)) { SavedCopy.write(data, as: "alerts") }
         if !fresh.isEmpty { await NativeAlerts.markSeen() }
         AppShell.current?.setAlertsBadge(0)
     }

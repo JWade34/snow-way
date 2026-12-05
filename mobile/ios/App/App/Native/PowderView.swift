@@ -40,7 +40,7 @@ struct PowderView: View {
             }
             .searchable(text: $query, prompt: "Find a resort")
             .task(id: query) { await search() }
-            .refreshable { await store.load() }
+            .refreshable { await store.load(force: true) }
             .onAppear { Analytics.screen("powder") }
             .task {
                 if store.rows.isEmpty { await store.load() }

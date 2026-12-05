@@ -104,10 +104,11 @@ struct SnowMapView: View {
     }
 
     private func load() async {
+        if rows.isEmpty, let saved = SavedCopy.read(PowderFeed.self, "map-\(pass.rawValue)") { rows = saved.resorts; phase = .loaded }
         if rows.isEmpty { phase = .loading }
         let asked = pass
         do {
-            let fresh = try await NativeAPI.powder(pass: asked.apiValue, limit: 150, map: true).resorts
+            let fresh = try await NativeAPI.powder(pass: asked.apiValue, limit: 150, map: true, saveAs: "map-\(asked.rawValue)").resorts
             guard !Task.isCancelled, asked == pass else { return } // a newer pass was picked meanwhile
             rows = fresh
             loadedPass = asked

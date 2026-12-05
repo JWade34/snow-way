@@ -1,9 +1,9 @@
 import SwiftUI
 import WebKit
 
-struct CrewSummary: Decodable, Identifiable {
-    struct Member: Decodable, Hashable { let name: String; let pass: String }
-    struct Pick: Decodable {
+struct CrewSummary: Codable, Identifiable {
+    struct Member: Codable, Hashable { let name: String; let pass: String }
+    struct Pick: Codable {
         let slug: String
         let name: String
         let region: String
@@ -28,6 +28,11 @@ final class CrewsStore {
     var crews: [CrewSummary] = []
     var loaded = false
 
+    // The crews from last time, on screen before the first frame; load() checks cookies and the server quietly.
+    init() {
+        if let saved = SavedCopy.read([CrewSummary].self, "crews") { crews = saved; loaded = true }
+    }
+
     // The crews this phone is in: the web view keeps a crew_<token> cookie for each one.
     func load() async {
         let host = SnowWayAPI.base.host ?? "snowway.app"
@@ -37,13 +42,14 @@ final class CrewsStore {
         #if DEBUG
         if let demo = ProcessInfo.processInfo.environment["SNOWWAY_DEMO_CREWS"] { tokens = demo.components(separatedBy: ",") } // screenshots
         #endif
-        guard !tokens.isEmpty else { crews = []; loaded = true; return }
+        guard !tokens.isEmpty else { crews = []; loaded = true; SavedCopy.write(Data("[]".utf8), as: "crews"); return }
         struct List: Decodable { let crews: [CrewSummary] }
         var parts = URLComponents(url: SnowWayAPI.base, resolvingAgainstBaseURL: false)!
         parts.path = "/api/app/crews"
         parts.queryItems = [URLQueryItem(name: "tokens", value: Array(Set(tokens)).sorted().joined(separator: ","))]
         if let (data, _) = try? await URLSession.shared.data(from: parts.url!), let list = try? JSONDecoder().decode(List.self, from: data) {
             crews = list.crews
+            if let saved = try? JSONEncoder().encode(list.crews) { SavedCopy.write(saved, as: "crews") }
         }
         loaded = true
     }

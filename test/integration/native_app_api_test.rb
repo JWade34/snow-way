@@ -103,4 +103,23 @@ class NativeAppApiTest < ActionDispatch::IntegrationTest
     get "/api/app/resorts/vail/forecast"
     assert_nil response.parsed_body["storm_stay"], "no storm, no storm card"
   end
+
+  test "the app's feed says when the next refresh is due and answers 304 until the forecast changes" do
+    get "/api/app/powder", params: { limit: 5 }
+    assert_response :success
+    etag = response.headers["ETag"]
+    assert etag.present?
+    assert Time.iso8601(response.headers["X-SnowWay-Next-Refresh"]) > Time.current
+
+    get "/api/app/powder", params: { limit: 5 }, headers: { "If-None-Match" => etag }
+    assert_response :not_modified
+    assert response.body.blank?
+
+    get "/api/app/powder", params: { limit: 6 }, headers: { "If-None-Match" => etag }
+    assert_response :success, "a different question gets a full answer"
+
+    SnowForecast.first.touch
+    get "/api/app/powder", params: { limit: 5 }, headers: { "If-None-Match" => etag }
+    assert_response :success, "new forecasts, new answer"
+  end
 end

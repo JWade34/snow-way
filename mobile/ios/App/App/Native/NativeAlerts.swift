@@ -86,7 +86,7 @@ enum NativeAlerts {
 // MARK: - The native Alerts tab (2.0): everything this phone gets, the inbox, and the website kept in sync.
 
 extension NativeAlerts {
-    struct Followed: Decodable, Identifiable, Hashable {
+    struct Followed: Codable, Identifiable, Hashable {
         let resortId: Int?
         let crewToken: String?
         let thresholdInches: Int?
@@ -101,14 +101,14 @@ extension NativeAlerts {
         }
     }
 
-    struct Settings: Decodable {
+    struct Settings: Codable {
         let deals: Bool
         let weekly: Bool
         let alerts: [Followed]
         static let none = Settings(deals: false, weekly: false, alerts: [])
     }
 
-    struct InboxItem: Decodable, Identifiable, Hashable {
+    struct InboxItem: Codable, Identifiable, Hashable {
         let id: Int
         let title: String
         let body: String?

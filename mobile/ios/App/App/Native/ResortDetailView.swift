@@ -6,6 +6,14 @@ import SwiftUI
 struct ResortDetailView: View {
     let slug: String
     @State private var forecast: ResortForecast?
+
+    // A resort opened before shows its saved forecast before the first frame (no loading state).
+    init(slug: String) {
+        self.slug = slug
+        let saved = SavedCopy.read(ResortForecast.self, "forecast-\(slug)")
+        _forecast = State(initialValue: saved)
+        _shown = State(initialValue: saved?.next7DaysIn ?? 0)
+    }
     @State private var failed = false
     @State private var summit = false
     @State private var stayURL: URL?
@@ -112,7 +120,7 @@ struct ResortDetailView: View {
             }
         }
         .tint(.white)
-        .refreshable { await load() }
+        .refreshable { await load(force: true) }
         .onReceive(NotificationCenter.default.publisher(for: .snowWayReconnect)) { _ in
             if offline { Task { await load() } }
         }
@@ -138,9 +146,9 @@ struct ResortDetailView: View {
         UpdatedLine(date: NativeAPI.parseStamp(f.updatedAt)).frame(maxWidth: .infinity)
     }
 
-    private func load() async {
+    private func load(force: Bool = false) async {
         do {
-            let f = try await NativeAPI.forecast(slug)
+            let f = try await NativeAPI.forecast(slug, force: force)
             forecast = f
             failed = false
             offline = false
@@ -157,7 +165,9 @@ struct ResortDetailView: View {
         } catch is CancellationError {
         } catch {
             // Offline: show the copy saved the last time this resort opened, if there is one.
-            if forecast == nil, let saved = SavedCopy.read(ResortForecast.self, "forecast-\(slug)") {
+            if forecast != nil {
+                offline = true // the saved copy is already on screen
+            } else if let saved = SavedCopy.read(ResortForecast.self, "forecast-\(slug)") {
                 forecast = saved
                 shown = saved.next7DaysIn ?? 0
                 offline = true

@@ -17,8 +17,17 @@ final class NearMeStore: NSObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
     private var spot: CLLocationCoordinate2D?
 
+    // The last list and how it was found, on screen before the first frame.
+    private struct Snapshot: Codable { let rows: [PowderRow]; let far: Bool; let place: String; let located: Bool }
+
     override init() {
         super.init()
+        if let saved = SavedCopy.read(Snapshot.self, "near-last") {
+            rows = saved.rows
+            farAway = saved.far
+            source = saved.located ? .located : .guess(saved.place)
+            phase = .loaded
+        }
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyKilometer // a city is plenty; the spot never leaves the phone except as a search
     }
@@ -32,7 +41,7 @@ final class NearMeStore: NSObject, CLLocationManagerDelegate {
             if spot == nil { manager.requestLocation() }
             if rows.isEmpty { Task { await loadGuess() } } // something to look at while the phone finds you
         default:
-            if rows.isEmpty { Task { await loadGuess() } }
+            Task { await loadGuess() } // refreshes the saved list quietly
         }
     }
 
@@ -62,6 +71,10 @@ final class NearMeStore: NSObject, CLLocationManagerDelegate {
             rows = feed.resorts
             farAway = far
             self.source = source
+            let place: String = if case .guess(let city) = source { city } else { "your area" }
+            if let data = try? JSONEncoder().encode(Snapshot(rows: rows, far: far, place: place, located: source == .located)) {
+                SavedCopy.write(data, as: "near-last")
+            }
             SeenRows.remember(rows)
             updatedAt = NativeAPI.parseStamp(feed.updatedAt)
             phase = .loaded

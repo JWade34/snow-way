@@ -3,6 +3,11 @@
 module Api
   class AppController < ApplicationController
     before_action { expires_in 15.minutes, public: true }
+    # Forecast data only changes when the forecasts refresh (every 6 hours). Each answer says when the next refresh
+    # is due, so the app shows its saved copy until then without asking. After that it asks "anything new since
+    # this version?" and gets a 304 with no body (and no ranking work) when nothing changed.
+    REFRESH_EVERY = 6.hours
+    before_action :forecast_version_check, only: %i[powder resorts mine resort forecast plan]
 
     # Top resorts by forecast snow: the answer to "Hey Siri, where's the powder?"
     # Optional: pass=epic|ikon|indy|mountain_collective, and lat/lng (+ miles, default 300) for "near me".
@@ -144,6 +149,14 @@ module Api
     end
 
     private
+
+    def forecast_version_check
+      return if action_name == "plan" && params[:crew].present? # depends on who's in the crew, not only the forecast
+      version = SnowForecast.maximum(:updated_at)
+      due = version && version + REFRESH_EVERY + 10.minutes
+      response.headers["X-SnowWay-Next-Refresh"] = (due && due > Time.current ? due : 15.minutes.from_now).iso8601
+      fresh_when(etag: [ "app-feed-1", ENV["RAILWAY_GIT_COMMIT_SHA"], version&.to_i, request.path, request.query_parameters.sort ], public: true)
+    end
 
     def date_json(o) = { key: o.key, label: o.label, starts_on: o.starts_on.iso8601, ends_on: o.ends_on.iso8601 }
 

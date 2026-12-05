@@ -134,7 +134,7 @@ enum NativeAPI {
         return f.date(from: s)
     }
 
-    static func powder(pass: String?, near: (lat: Double, lng: Double)? = nil, nearest: Bool = false, limit: Int = 40, map: Bool = false, saveAs: String? = nil) async throws -> PowderFeed {
+    static func powder(pass: String?, near: (lat: Double, lng: Double)? = nil, nearest: Bool = false, limit: Int = 40, map: Bool = false, saveAs: String? = nil, force: Bool = false) async throws -> PowderFeed {
         var items = [URLQueryItem(name: "limit", value: String(limit)), URLQueryItem(name: "daily", value: "1")]
         if map { items.append(URLQueryItem(name: "map", value: "1")) }
         if nearest { items.append(URLQueryItem(name: "nearest", value: "1")) }
@@ -142,11 +142,11 @@ enum NativeAPI {
         if let near {
             items += [URLQueryItem(name: "lat", value: String(near.lat)), URLQueryItem(name: "lng", value: String(near.lng)), URLQueryItem(name: "miles", value: "300")]
         }
-        return try await get("/api/app/powder", items, as: PowderFeed.self, saveAs: saveAs)
+        return try await get("/api/app/powder", items, as: PowderFeed.self, saveAs: saveAs, force: force)
     }
 
-    static func forecast(_ slug: String) async throws -> ResortForecast {
-        try await get("/api/app/resorts/\(slug)/forecast", [], as: ResortForecast.self, saveAs: "forecast-\(slug)")
+    static func forecast(_ slug: String, force: Bool = false) async throws -> ResortForecast {
+        try await get("/api/app/resorts/\(slug)/forecast", [], as: ResortForecast.self, saveAs: "forecast-\(slug)", force: force)
     }
 
     static func search(_ query: String) async throws -> [PowderRow] {
@@ -165,34 +165,48 @@ enum NativeAPI {
     // The public link people share (always snowway.app, never a local server).
     static func shareURL(_ path: String) -> URL { URL(string: "https://snowway.app" + path)! }
 
-    // Every native screen's request. A phone drops requests all the time (waking up, switching towers, a chairlift),
-    // so it tries 3 times before giving up. With saveAs, a good answer is kept on the phone for when it's offline.
-    static func get<T: Decodable>(_ path: String, _ items: [URLQueryItem], as: T.Type, saveAs: String? = nil) async throws -> T {
+    // Every native screen's request. With saveAs, the answer is kept on the phone and shown instantly next time:
+    // until the server's next forecast refresh is due there's no request at all, and after that the app asks
+    // "anything new since this version?" (a 304 with no body when nothing changed). force skips the wait
+    // (pull to refresh). A phone drops requests all the time, so each request tries 3 times.
+    static func get<T: Decodable>(_ path: String, _ items: [URLQueryItem], as: T.Type, saveAs: String? = nil, force: Bool = false) async throws -> T {
+        if let saveAs, !force, let meta = SavedCopy.meta(saveAs), let next = meta.next, next > .now,
+           let saved = SavedCopy.read(T.self, saveAs) {
+            return saved // still current: the forecast hasn't refreshed since this copy
+        }
         var parts = URLComponents(url: base, resolvingAgainstBaseURL: false)!
         parts.path = path
         if !items.isEmpty { parts.queryItems = items }
-        var request = URLRequest(url: parts.url!, timeoutInterval: 15)
+        var request = URLRequest(url: parts.url!, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
         request.setValue("application/json", forHTTPHeaderField: "Accept")
+        if let saveAs, let etag = SavedCopy.meta(saveAs)?.etag, SavedCopy.exists(saveAs) { request.setValue(etag, forHTTPHeaderField: "If-None-Match") }
         #if DEBUG
         // Screenshots of the loading placeholders: SNOWWAY_DELAY=3 waits 3 seconds before each request.
         if let wait = ProcessInfo.processInfo.environment["SNOWWAY_DELAY"].flatMap(Double.init) { try? await Task.sleep(for: .seconds(wait)) }
         #endif
-        let data = try await fetch(request)
+        let (data, response) = try await fetchResponse(request)
+        let next = (response.value(forHTTPHeaderField: "X-SnowWay-Next-Refresh")).flatMap(parseStamp)
+        if response.statusCode == 304, let saveAs, let saved = SavedCopy.read(T.self, saveAs) {
+            SavedCopy.touch(saveAs, next: next)
+            return saved
+        }
         let value = try JSONDecoder().decode(T.self, from: data)
-        if let saveAs { SavedCopy.write(data, as: saveAs) }
+        if let saveAs { SavedCopy.write(data, as: saveAs, etag: response.value(forHTTPHeaderField: "ETag"), next: next) }
         return value
     }
 
-    static func fetch(_ request: URLRequest) async throws -> Data {
+    static func fetch(_ request: URLRequest) async throws -> Data { try await fetchResponse(request).0 }
+
+    static func fetchResponse(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
         var lastError: Error = URLError(.unknown)
         for (attempt, wait) in [0.0, 0.8, 2.0].enumerated() {
             if attempt > 0 { try await Task.sleep(for: .seconds(wait)) }
             do {
                 let (data, response) = try await URLSession.shared.data(for: request)
-                let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-                if status == 200 { return data }
+                guard let http = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }
+                if http.statusCode == 200 || http.statusCode == 304 { return (data, http) }
                 lastError = URLError(.badServerResponse)
-                if status < 500 { break } // a real "no" from the server: trying again won't help
+                if http.statusCode < 500 { break } // a real "no" from the server: trying again won't help
             } catch let error as URLError where error.code == .cancelled {
                 throw error
             } catch {
@@ -203,21 +217,50 @@ enum NativeAPI {
     }
 }
 
-// The last good answer for a screen, kept on the phone, so an offline screen shows real data instead of an error.
+// The last good answer for each screen, kept on the phone (a few KB each, in the caches folder iOS can clear), so a
+// screen opens with real data instead of a loading state, and works offline. Next to each: the server's version
+// stamp and when its next forecast refresh is due.
 enum SavedCopy {
+    struct Meta: Codable { var etag: String?; var fetched: Date; var next: Date? }
+
     private static var folder: URL {
         let url = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("snowway-saved", isDirectory: true)
         try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
         return url
     }
+    private static func file(_ name: String) -> URL { folder.appendingPathComponent(name + ".json") }
+    private static func metaFile(_ name: String) -> URL { folder.appendingPathComponent(name + ".meta") }
 
-    static func write(_ data: Data, as name: String) {
-        try? data.write(to: folder.appendingPathComponent(name + ".json"), options: .atomic)
+    static func write(_ data: Data, as name: String, etag: String? = nil, next: Date? = nil) {
+        try? data.write(to: file(name), options: .atomic)
+        let meta = Meta(etag: etag, fetched: .now, next: next)
+        if let m = try? JSONEncoder().encode(meta) { try? m.write(to: metaFile(name), options: .atomic) }
+    }
+
+    static func touch(_ name: String, next: Date?) {
+        guard var m = meta(name) else { return }
+        m.fetched = .now
+        m.next = next ?? m.next
+        if let data = try? JSONEncoder().encode(m) { try? data.write(to: metaFile(name), options: .atomic) }
+    }
+
+    static func exists(_ name: String) -> Bool { FileManager.default.fileExists(atPath: file(name).path) }
+
+    static func meta(_ name: String) -> Meta? {
+        guard let data = try? Data(contentsOf: metaFile(name)) else { return nil }
+        return try? JSONDecoder().decode(Meta.self, from: data)
     }
 
     static func read<T: Decodable>(_ type: T.Type, _ name: String) -> T? {
-        guard let data = try? Data(contentsOf: folder.appendingPathComponent(name + ".json")) else { return nil }
+        guard let data = try? Data(contentsOf: file(name)) else { return nil }
         return try? JSONDecoder().decode(T.self, from: data)
+    }
+
+    // A safe file name for a request (a query can carry anything).
+    static func key(_ prefix: String, _ items: [URLQueryItem]) -> String {
+        let q = items.map { "\($0.name)=\($0.value ?? "")" }.joined(separator: "&")
+        let safe = q.unicodeScalars.map { CharacterSet.alphanumerics.contains($0) ? String($0) : "_" }.joined()
+        return prefix + "-" + String(safe.prefix(120))
     }
 }
 
@@ -296,11 +339,16 @@ final class PowderStore {
 
     private var saveName: String { "powder-\(pass.rawValue)" }
 
-    func load() async {
+    // The saved list is on screen before the first frame; load() then only asks the server when it's due.
+    init() {
+        if let saved = SavedCopy.read(PowderFeed.self, "powder-\(PassChoice.saved.rawValue)") { show(saved) }
+    }
+
+    func load(force: Bool = false) async {
         if rows.isEmpty, let saved = SavedCopy.read(PowderFeed.self, saveName) { show(saved) }
         if rows.isEmpty { phase = .loading }
         do {
-            show(try await NativeAPI.powder(pass: pass.apiValue, saveAs: saveName))
+            show(try await NativeAPI.powder(pass: pass.apiValue, saveAs: saveName, force: force))
             offline = false
         } catch is CancellationError {
         } catch {

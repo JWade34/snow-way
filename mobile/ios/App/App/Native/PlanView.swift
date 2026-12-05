@@ -83,10 +83,20 @@ final class PlanStore {
     var crewToken: String? // nil = just me
     var pass: PassChoice = .saved
 
-    func load() async {
-        if feed == nil { phase = .loading }
-        var items = [URLQueryItem(name: "limit", value: "8")]
-        if places.isEmpty { items.append(URLQueryItem(name: "places", value: "1")) }
+    // The last answer to the current question is on screen before the first frame; load() then only asks the
+    // server when it's due.
+    init() {
+        if let saved = SavedCopy.read(PlanFeed.self, SavedCopy.key("plan_api_app_plan", query())) {
+            feed = saved
+            places = saved.places ?? []
+            phase = .loaded
+        }
+        guides = SavedCopy.read(GuideList.self, SavedCopy.key("plan_api_app_guides", []))
+    }
+
+    // The question as the server sees it (also the saved copy's name).
+    private func query() -> [URLQueryItem] {
+        var items = [URLQueryItem(name: "limit", value: "8"), URLQueryItem(name: "places", value: "1")]
         if let custom {
             items += [URLQueryItem(name: "starts_on", value: NativeAPI.dayFormatter.string(from: custom.from)),
                       URLQueryItem(name: "ends_on", value: NativeAPI.dayFormatter.string(from: custom.to))]
@@ -96,8 +106,14 @@ final class PlanStore {
         if !place.isEmpty { items.append(URLQueryItem(name: "where", value: place)) }
         if let crewToken { items.append(URLQueryItem(name: "crew", value: crewToken)) }
         else if let p = pass.apiValue { items.append(URLQueryItem(name: "pass", value: p)) }
+        return items
+    }
+
+    func load(force: Bool = false) async {
+        if feed == nil { phase = .loading }
+        let items = query()
         do {
-            let f = try await Self.get("/api/app/plan", items, as: PlanFeed.self)
+            let f = try await Self.get("/api/app/plan", items, as: PlanFeed.self, force: force)
             feed = f
             if let p = f.places { places = p }
             phase = .loaded
@@ -107,7 +123,7 @@ final class PlanStore {
     }
 
     func loadExtras(crewTokens: [String]) async {
-        if guides == nil { guides = try? await Self.get("/api/app/guides", [], as: GuideList.self) }
+        if let g = try? await Self.get("/api/app/guides", [], as: GuideList.self) { guides = g }
         struct Trips: Decodable { let trips: [TripSummary] }
         guard !crewTokens.isEmpty else { trips = []; return }
         trips = (try? await Self.get("/api/app/trips", [URLQueryItem(name: "tokens", value: crewTokens.joined(separator: ","))], as: Trips.self))?.trips ?? []
@@ -146,16 +162,9 @@ final class PlanStore {
         return parts.url!
     }
 
-    private static func get<T: Decodable>(_ path: String, _ items: [URLQueryItem], as: T.Type) async throws -> T {
-        var parts = URLComponents(url: SnowWayAPI.base, resolvingAgainstBaseURL: false)!
-        parts.path = path
-        if !items.isEmpty { parts.queryItems = items }
-        var request = URLRequest(url: parts.url!, timeoutInterval: 15)
-        request.setValue("application/json", forHTTPHeaderField: "Accept")
-        #if DEBUG
-        if let wait = ProcessInfo.processInfo.environment["SNOWWAY_DELAY"].flatMap(Double.init) { try? await Task.sleep(for: .seconds(wait)) }
-        #endif
-        return try JSONDecoder().decode(T.self, from: try await NativeAPI.fetch(request))
+    // Plan answers are saved per question (dates, place, pass), so a question asked before shows instantly.
+    private static func get<T: Decodable>(_ path: String, _ items: [URLQueryItem], as: T.Type, force: Bool = false) async throws -> T {
+        try await NativeAPI.get(path, items, as: T.self, saveAs: SavedCopy.key("plan" + path.replacingOccurrences(of: "/", with: "_"), items), force: force)
     }
 }
 
@@ -197,7 +206,7 @@ struct PlanView: View {
             .navigationTitle("Plan a trip")
             .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug).zoomDestination(slug, in: zoom) }
             .toolbarBackground(.hidden, for: .navigationBar)
-            .refreshable { await reload(all: true) }
+            .refreshable { await reload(all: true, force: true) }
             .task { await reload(all: true) }
             .onAppear { Analytics.screen("plan") }
             #if DEBUG
@@ -231,12 +240,12 @@ struct PlanView: View {
         .tint(.white)
     }
 
-    private func reload(all: Bool) async {
+    private func reload(all: Bool, force: Bool = false) async {
         if all {
             await crews.load()
             if let t = store.crewToken, !crews.crews.contains(where: { $0.token == t }) { store.crewToken = nil }
         }
-        await store.load()
+        await store.load(force: force)
         if all { await store.loadExtras(crewTokens: crews.crews.map(\.token)) }
     }
 
