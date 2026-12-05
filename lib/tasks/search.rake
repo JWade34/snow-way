@@ -17,10 +17,16 @@ namespace :seo do
     proposals = YAML.load_file(Rails.root.join("db/seo_proposals.yml")) || []
     proposals.each do |p|
       p = p.transform_keys(&:to_s)
-      next if SiteChange.exists?(path: p["path"], kind: p["kind"], after_value: p["value"])
-      # approved: true only for changes Justin OKd in chat (e.g. a merged proposal branch for a protected page).
-      change = SiteChange.propose!(path: p["path"], kind: p["kind"], value: p["value"], reason: p["reason"], origin: p["origin"] || "claude",
-                                   approved: p["approved"] == true)
+      opts = { approved: p["approved"] == true, goal: p["goal"], questions: p["questions"], shipped_on: p["shipped_on"] }
+      existing = SiteChange.find_by(path: p["path"], kind: p["kind"], after_value: p["value"])
+      # An entry skipped before it was marked as an AI-citation change gets a second look under the citation rule.
+      if existing
+        next unless existing.status == "skipped" && p["goal"] == "citation" && !existing.citation?
+        change = existing.decide!(**opts)
+      else
+        # approved: true only for changes Justin OKd in chat (e.g. a merged proposal branch for a protected page).
+        change = SiteChange.propose!(path: p["path"], kind: p["kind"], value: p["value"], reason: p["reason"], origin: p["origin"] || "claude", **opts)
+      end
       puts "#{change.status}: #{change.kind} #{change.path} (#{change.result["guard"]})"
     end
   end

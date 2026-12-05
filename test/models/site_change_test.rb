@@ -1,4 +1,5 @@
 require "test_helper"
+require "rake"
 
 class SiteChangeTest < ActiveSupport::TestCase
   def stats(path, range, impressions:, clicks:, position: 8.0)
@@ -42,5 +43,39 @@ class SiteChangeTest < ActiveSupport::TestCase
     travel_to(start + 35) { change.evaluate! }
     assert_equal "kept", change.reload.status
     assert SeoOverride.for_path("/resorts/alyeska").description.present?
+  end
+
+  test "an AI-citation change goes live on a page with no search data and is judged by the citation check" do
+    assert_equal :blocked, ChangeGuard.decide("/compare/aspen-vs-vail").verdict
+    assert ChangeGuard.decide("/compare/aspen-vs-vail", goal: "citation").auto?
+
+    q = "aspen vs vail which is better"
+    AiCitationCheck.create!(checked_on: Date.new(2026, 11, 29), engine: "perplexity", query: q, cited: false)
+    change = SiteChange.propose!(path: "/compare/aspen-vs-vail", kind: "content", reason: "test", goal: "citation", questions: [ q ], shipped_on: "2026-11-29")
+    assert_equal "live", change.status
+    assert_equal Date.new(2026, 11, 29), change.applied_at.to_date
+    assert change.citation?
+
+    travel_to(Date.new(2027, 1, 1)) { change.evaluate! }
+    assert_equal "live", change.reload.status # no check since the change yet
+    assert_equal Date.new(2027, 1, 8), change.evaluate_on
+
+    AiCitationCheck.create!(checked_on: Date.new(2027, 1, 3), engine: "perplexity", query: q, cited: true)
+    AiCitationCheck.create!(checked_on: Date.new(2027, 1, 3), engine: "gemini", query: q, cited: false)
+    travel_to(Date.new(2027, 1, 8)) { change.evaluate! }
+    assert_equal "kept", change.reload.status
+    assert_equal [ 0, 1 ], change.result.values_at("citations_before", "citations_after")
+  end
+
+  test "apply_proposals gives a skipped entry a second look once it's marked as a citation change" do
+    Rails.application.load_tasks unless Rake::Task.task_defined?("seo:apply_proposals")
+    entry = YAML.load_file(Rails.root.join("db/seo_proposals.yml")).find { |p| p["path"] == "/compare/aspen-vs-vail" && p["goal"] == "citation" }
+    skipped = SiteChange.create!(path: entry["path"], kind: entry["kind"], after_value: entry["value"], reason: entry["reason"],
+                                 status: "skipped", result: { "guard" => "not enough data" })
+    assert_output(/live: content \/compare\/aspen-vs-vail/) { Rake::Task["seo:apply_proposals"].execute }
+    skipped.reload
+    assert_equal "live", skipped.status
+    assert_equal [ "aspen vs vail which is better" ], skipped.questions
+    assert_equal SiteChange.where(path: entry["path"]).count, 1
   end
 end

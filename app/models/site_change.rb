@@ -14,18 +14,28 @@ class SiteChange < ApplicationRecord
   scope :due, ->(today = Date.current) { where(status: "live").where(evaluate_on: ..today) }
 
   def overrides? = kind.in?(%w[title description])
+  def citation? = result.is_a?(Hash) && result["goal"] == "citation"
+  def questions = Array(result.is_a?(Hash) ? result["questions"] : nil)
 
   # Turns a proposal into a live change (or queues it for approval / skips it), per ChangeGuard.
-  def self.propose!(path:, kind:, value: nil, reason:, origin: "claude", approved: false)
-    change = new(path: path, kind: kind, after_value: value, reason: reason, origin: origin)
-    decision = ChangeGuard.decide(path)
-    change.result = { "guard" => decision.reason }
+  # goal: "citation" with questions: (exact lines from config/ai_queries.yml) for changes made to win AI citations;
+  # shipped_on: the day a content commit went live, when the ledger entry is recorded later.
+  def self.propose!(path:, kind:, value: nil, reason:, origin: "claude", approved: false, goal: nil, questions: nil, shipped_on: nil)
+    new(path: path, kind: kind, after_value: value, reason: reason, origin: origin)
+      .tap { |change| change.decide!(approved: approved, goal: goal, questions: questions, shipped_on: shipped_on) }
+  end
+
+  # Runs (or reruns, for an entry skipped under an older rule) the guard and acts on its verdict.
+  def decide!(approved: false, goal: nil, questions: nil, shipped_on: nil)
+    goal = goal.presence || "search"
+    decision = ChangeGuard.decide(path, goal: goal)
+    self.result = { "guard" => decision.reason, "goal" => (goal unless goal == "search"), "questions" => Array(questions).presence }.compact
     if decision.auto? || (approved && decision.approval?)
-      change.go_live!
+      go_live!(today: shipped_on ? Date.parse(shipped_on.to_s) : Date.current)
     else
-      change.update!(status: decision.approval? ? "proposed" : "skipped")
+      update!(status: decision.approval? ? "proposed" : "skipped")
     end
-    change
+    self
   end
 
   def go_live!(today: Date.current)
@@ -37,7 +47,7 @@ class SiteChange < ApplicationRecord
         override.save!
       end
       self.baseline = PageMetrics.for(path, (today - WINDOW)..(today - 1))
-      self.applied_at = Time.current
+      self.applied_at = today == Date.current ? Time.current : today.in_time_zone
       self.evaluate_on = today + EVALUATE_AFTER
       self.status = "live"
       save!
@@ -57,6 +67,7 @@ class SiteChange < ApplicationRecord
   # Compares the page's 28 days after the change with the 28 days before, against the same-type pages
   # nobody changed (traffic swings with the season, so raw before/after would mislead).
   def evaluate!(today: Date.current)
+    return evaluate_citation!(today: today) if citation?
     start = applied_at.to_date
     before = (start - WINDOW)..(start - 1)
     after = start..(start + WINDOW - 1)
@@ -79,6 +90,24 @@ class SiteChange < ApplicationRecord
     else
       update!(status: "kept", decided_at: Time.current, result: data.merge("note" => "#{metric} #{pct(page_lift)} vs #{pct(ctrl_lift)} for similar pages"))
     end
+  end
+
+  # A citation change is judged by the AI citation check: how many engines cite snowway.app for its questions in
+  # the latest check, against the last check before the change. Content is never reverted automatically; a change
+  # that lost citations goes to needs_review. No check since the change yet: look again in a week.
+  def evaluate_citation!(today: Date.current)
+    start = applied_at.to_date
+    checks = AiCitationCheck.where(query: questions, error: nil)
+    before_on = checks.where(checked_on: ...start).maximum(:checked_on)
+    after_on = checks.where(checked_on: (start + 7)..today).maximum(:checked_on)
+    return update!(evaluate_on: today + 7) unless after_on
+
+    count = ->(on) { on ? checks.where(checked_on: on).where("cited = ? OR mentioned = ?", true, true).count : 0 }
+    total = checks.where(checked_on: after_on).count
+    before, after = count.(before_on), count.(after_on)
+    note = "cited #{after} of #{total} engine answers on #{after_on} (was #{before} before the change)"
+    data = (result || {}).merge("citations_before" => before, "citations_after" => after, "checked_on" => after_on.to_s, "note" => note)
+    update!(status: after < before ? "needs_review" : "kept", decided_at: Time.current, result: data)
   end
 
   private

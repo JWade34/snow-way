@@ -21,6 +21,7 @@ class Admin::LoopController < Admin::BaseController
         .sort_by { |r| -r[2] }.first(500).map { |page, q, i, c, pos| { page: page, query: q, impressions: i, clicks: c, position: pos.to_f.round(1) } },
       query_gaps: report.query_gaps(limit: 50),
       conversion: report.conversion_targets,
+      signups_last_week: GrowthReport.last_week.signups_by_page,
       citation_gaps: GrowthReport.citation_gaps,
       ai: { referrals_28d: AiReferral.totals_by_source, top_pages_28d: AiReferral.top_pages,
             citations: AiCitationCheck.latest_run.map { |c| c.slice(:checked_on, :engine, :query, :cited, :mentioned, :snowway_urls, :error) } },

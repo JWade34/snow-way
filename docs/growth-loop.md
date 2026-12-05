@@ -9,6 +9,8 @@ what already works, and every change must look solid on a phone and a desktop (`
   queries per page, content gaps, the change ledger, plus:
   - `conversion`: pages with 15+ search clicks in 28 days that convert below the site average, ranked by missed signups
     and affiliate clicks (rates are per 100 search clicks, our visit proxy).
+  - `signups_last_week`: signups by form page and first landing page, by platform, and the pages with the most
+    search clicks and no signups.
   - `citation_gaps`: questions from the latest AI citation check that no engine cited Snow Way for, with the sites cited instead.
 - The Monday email / `/admin/growth` for the human view.
 
@@ -25,8 +27,11 @@ what already works, and every change must look solid on a phone and a desktop (`
 3. **AI citations (up to 2 changes)** from `citation_gaps`. Find the page that should answer the question (or note that none
    does). Make it the easiest page to quote: a 1–2 sentence direct answer at the top, the key numbers in a small table with
    sources, the question as an FAQ entry (FAQPage markup comes from the `faqs` local), and a dated "Updated" line. Look at what
-   the cited sites have that we don't (a number, a comparison, a list) and add it only if we can source it. Log as `kind: content`.
-4. **Conversion (up to 2 changes)** from `conversion.pages`, highest score first. Run `bin/ux-check --base https://snowway.app <path>`
+   the cited sites have that we don't (a number, a comparison, a list) and add it only if we can source it. Log as `kind: content`
+   with `goal: citation` and `questions:` (exact lines from `config/ai_queries.yml`). These go live even on pages with too
+   little search data and are judged by the next AI citation check, not search clicks.
+4. **Conversion (up to 3 changes; signups are a focus this season)** from `conversion.pages`, highest score first, and
+   `signups_last_week.no_signups` (most search clicks, no signups; the Monday email lists the same). Run `bin/ux-check --base https://snowway.app <path>`
    to see where the email box and affiliate links sit. Typical fixes: an email box (existing partial) right after the short answer
    when the only one is at the bottom of a long page; an affiliate link next to the sentence that recommends the product; a clearer
    button label. One move per page, never a pop-up, never weaken an existing call to action. Log as `kind: content`.

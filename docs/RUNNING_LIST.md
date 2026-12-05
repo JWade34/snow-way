@@ -1,6 +1,6 @@
 # SnowWay running list: everything we should do
 
-**Updated 2026-12-04 (evening).** One list for the season, in priority order. Claude updates it after every session.
+**Updated 2026-12-05 (evening).** One list for the season, in priority order. Claude updates it after every session.
 Owner: **J** = Justin, **C** = Claude. Step-by-step instructions for Justin's items stay in `docs/JUSTIN_TODO.md`.
 The why behind most items: `docs/marketing/2026-12-growth-plan.md`.
 
@@ -26,7 +26,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 | # | What | Owner | Status |
 |---|---|---|---|
 | 11 | Regional forecast pages: 7-day forecast answer and forecast wording on the state and Tahoe pages (done 12/4). Next: check rankings in 2 weeks | C | Done 12/4, recheck Dec 18 |
-| 12 | **Design push (top priority, J 12/4):** native iPhone app 2.0 on local branch `native-ios` (not pushed). Done: native tab bar, Powder, Near me, resort forecast with chart, native welcome, one-tap alerts, native Crew tab, motion. Round 3 (12/4, design-award pass): touch-and-drag snow chart, skies that match the forecast, Liquid Glass, cyan only for snow, simpler resort header, storm countdown on the Lock Screen. Round 4 (12/5): zoom into a resort, snow that piles up on storm cards, a first launch you drag, audio graph and big-text layouts, snow map, widgets and Watch restyled, iPad support, native Plan and Alerts tabs. App icon: 3 directions waiting on J's pick. Next: Justin picks the icon and reviews in the Simulator, test on a real iPhone, iPad screenshots, then TestFlight. Notes: `docs/design/native-ios.md` on the branch | J reviews, then C | Ready for review |
+| 12 | **Design push (top priority, J 12/4):** native iPhone app 2.0 on local branch `native-ios` (not pushed). Done: native tab bar, Powder, Near me, resort forecast with chart, native welcome, one-tap alerts, native Crew tab, motion. Round 3 (12/4, design-award pass): touch-and-drag snow chart, skies that match the forecast, Liquid Glass, cyan only for snow, simpler resort header, storm countdown on the Lock Screen. Round 4 (12/5): zoom into a resort, snow that piles up on storm cards, a first launch you drag, audio graph and big-text layouts, snow map, widgets and Watch restyled, iPad support, native Plan and Alerts tabs. Live fix 12/5 (002e6f9): from 12/4 8:53 AM to 12/5 about 1:25 PM a script error stopped Stay22 affiliate links and web analytics on every page; fixed, with tests that run the script. 12/5 afternoon: native Near me never empty, offline-safe screens, email signup in the app, PostHog on native screens, storm-dated lodging card, app skin for web pages, one-step back, native Start a crew. Plus plan drafted (docs/plans on the branch), to be built as its own feature. App icon: still open, glass-native options next. Next: Justin picks the icon and reviews in the Simulator, test on a real iPhone, iPad screenshots, then TestFlight. Notes: `docs/design/native-ios.md` on the branch | J reviews, then C | Ready for review |
 | 13 | Apple featuring nomination for Presidents' Day (Feb 15), due by Jan 15. Needs 2.0 live first | J (C drafted it) | Draft on the `native-ios` branch |
 | 14 | Forecaster round 2: Chris Tomer, SnowAlarm, Matt's Weather Rapport, Jim Woodmencey, Hudson Valley Weather, Eastside Weather | C drafts, J sends | After round 1 replies |
 | 15 | Pass partner pitch (copy of the Slopes deal) to Mountain Collective and regional passes. Indy waits for 2027-28 (it bundles OpenSnow through Jan 31, 2027) | C drafts, J sends | Not started |
@@ -34,7 +34,9 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 | 17 | Pass card: "Your Ikon pass this week: best 3 resorts" | C | Idea |
 | 18 | Short storm-call videos (TikTok, Reels, Shorts) on storm days | J (C gives the numbers) | Not started |
 | 19 | MLK and Presidents' Day data studies, pitched to ski-town press | C drafts, J sends | Not started |
-| 20 | Search Console indexing batch, starting with /night-skiing-in-california | C in Chrome | Say "index the next batch" |
+| 20 | Search Console indexing: automatic every day from 12/6 (bin/index-daily, 10am and 3pm on Justin's Mac, until the daily quota). Needs the Mac awake and Chrome open | C (automatic) | Running |
+| 21c | ChatGPT business agent: live 12/5, but the preview kept failing ("could not respond"), so its answers are untested. Test it in ChatGPT: links to snowway.app pages, no made-up snow numbers, one offer per answer. Then watch Agent insights in the Business Hub | J tests, C reviews answers | Test by Dec 8 |
+| 21b | ChatGPT Business Hub: add a one-item product feed for the Founding membership once Stripe is set up (#1). No affiliate products in the feed. Check the Products tab for anything that isn't ours | J | After #1 |
 | 21 | Next iOS build: add the Founding Member line to the App Review notes (already in docs/app-store-listing.md) | J | With the next build |
 
 ## Ongoing
@@ -52,12 +54,17 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 
 ## Later (after the season or when traffic grows)
 
+- **SnowWay marketing agent (J asked 12/5, remind him).** One agent that owns every growth goal: SEO, GEO and AEO, email outreach, affiliate goals, subscriptions and founding-member revenue, list growth. It would sit on top of the Monday loop, the daily content routine and the Monday email, set weekly targets and report against them. Plan it together when Justin is ready.
+
 - SnowWay Pro (paid tier). Founding members get it free.
 - College ski clubs, ski clubs and shops: free crews, widget and counter cards.
 - New England study and backlink round 5.
 - Partnerships with ski tracking apps; GPS tracking like Slopes.
 
 ## Done (recent)
+- 12/5 evening: Monday email and loop.json show signups by page every week (form page, first landing page, platform, busiest pages with none); the loop now makes up to 3 conversion fixes a week. New AI checks: Google AI Mode (live) and Grok (waits for XAI_API_KEY). Meta AI and DeepSeek have no web-search API, so only their visits are counted. Daily automatic indexing.
+- 12/5: Growth loop fixes (b0d8ab2). The ChatGPT citation check now runs through DataForSEO (the OpenAI spend cap failed every 11/29 check). AI-citation changes are measured by the citation check, and the five 11/29 fixes logged as "skipped" are live (scored from 12/30). The signup benchmark counts every page (it read 0 before). PostHog note marks the 12/4 to 12/5 tracking outage.
+
 - 12/4: Crew invites join on open. Friends who opened an invite and tapped Download app were landing in the app with no crew. Now opening the link joins them (name and pass are one optional step), "Get it" carries their spot into the app, and /admin/crews shows opened, app taps and joined for each crew. The 2.0 app also offers Paste on first launch (local branch).
 
 - 12/4: Search Console content gaps, batch 1: snowmobiling (cost and where to go), ski-in/ski-out (slopeside areas at 44 resorts), all-inclusive (vacations wording), cited reviewer picks for snowboard bindings, ski pants and snow boots, famous apres bars, snowboard wax no-iron FAQ.

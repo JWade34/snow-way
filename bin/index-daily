@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Daily Search Console "Request indexing" run (Google has no API for it, so Claude does it in Chrome).
+# Runs from launchd on Justin's Mac (~/Library/LaunchAgents/app.snowway.index-daily.plist). Needs the Mac awake,
+# Chrome open with the Claude extension, and Search Console signed in.
+#
+# Queue: ~/.config/snowway/index-queue.txt (one path per line, top goes first). New pages from the content log
+# on origin/main are added to the front each run. Results: ~/.config/snowway/index-done.log. Run log:
+# ~/.config/snowway/index-daily.log. Works through the queue until Google's daily quota stops it.
+set -euo pipefail
+
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+CONF="$HOME/.config/snowway"
+QUEUE="$CONF/index-queue.txt"
+DONE="$CONF/index-done.log"
+TODAY="$(date +%F)"
+BATCH="${INDEX_BATCH:-15}"
+touch "$QUEUE" "$DONE"
+
+# New pages shipped by the daily content routine go first.
+if git -C "$REPO" fetch -q origin main 2>/dev/null; then
+  git -C "$REPO" show origin/main:docs/growth/content-log.md 2>/dev/null \
+    | grep -oE '^\| [0-9-]+ \| /[a-z0-9/_-]+' | awk '{print $4}' \
+    | while read -r path; do
+        grep -qE " $path\$" "$DONE" || grep -qxF "$path" "$QUEUE" || { printf '%s\n' "$path" | cat - "$QUEUE" > "$QUEUE.tmp" && mv "$QUEUE.tmp" "$QUEUE"; }
+      done
+fi
+
+URLS="$(grep -v '^\s*$' "$QUEUE" | head -n "$BATCH" | sed 's#^#https://snowway.app#')"
+[ -z "$URLS" ] && { echo "$TODAY queue empty"; exit 0; }
+
+PROMPT="In Google Search Console (property sc-domain:snowway.app, https://search.google.com/search-console?resource_id=sc-domain%3Asnowway.app),
+request indexing for these URLs, in order. Open your own new tab. For each URL: type it into the 'Inspect any URL' box at
+the top and press Enter, wait for the result. If it says 'URL is on Google', don't request it. Otherwise click
+'Request indexing' and wait (up to a minute) for the 'Indexing requested' dialog, then dismiss it. If a 'Quota Exceeded'
+dialog appears, stop. Only use Search Console. Don't change any settings. Close your tab when done.
+
+URLs:
+$URLS
+
+End your reply with one line per URL you handled, exactly in this form, and nothing after them:
+RESULT <url> <requested|indexed|quota|error>"
+
+OUT="$(cd "$REPO" && claude -p --chrome --allowedTools "mcp__claude-in-chrome" -- "$PROMPT" 2>&1)" || true
+{ echo "== $TODAY $(date +%T)"; echo "$OUT"; } >> "$CONF/index-daily.log"
+{ echo "$OUT" | grep '^RESULT ' || true; } | while read -r _ url status; do
+  path="${url#https://snowway.app}"
+  case "$status" in
+    requested|indexed)
+      echo "$TODAY $status $path" >> "$DONE"
+      grep -vxF "$path" "$QUEUE" > "$QUEUE.tmp" || true; mv "$QUEUE.tmp" "$QUEUE" ;;
+  esac
+done
+count() { echo "$OUT" | grep -c "^RESULT .* $1\$" || true; }
+echo "$TODAY $(count requested) requested, $(count indexed) already indexed, $(count quota) stopped by quota, $(grep -c . "$QUEUE" || true) left"
+echo "$OUT" | grep -q '^RESULT ' || { echo "$TODAY no results; Claude said:"; echo "$OUT" | tail -5; }

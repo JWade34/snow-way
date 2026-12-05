@@ -17,6 +17,17 @@ Signups from shares: <%= sb[:share_signups] %> (<%= psb[:share_signups] %>)
 Sent to forecasters: <%= sb[:forecaster_clicks].map { |k, v| "#{k} #{v}" }.join(", ") %>
 <% end -%>
 
+<% su = @report.signups_by_page -%>
+Signups by page this week: <%= su[:total] %> signups, <%= su[:per_100_clicks] %> per 100 search clicks<%= " (" + su[:by_platform].map { |k, v| "#{k} #{v}" }.join(", ") + ")" if su[:by_platform].any? %>
+<% su[:by_page].each do |path, n| %>  <%= path %>: <%= n %>
+<% end -%>
+<% if su[:by_landing].any? -%>
+  Where those visitors first landed: <%= su[:by_landing].map { |k, v| "#{k} #{v}" }.join(", ") %>
+<% end -%>
+<% if su[:no_signups].any? -%>
+  Most search clicks, no signups (add or move the email box here): <%= su[:no_signups].map { |k, v| "#{k} (#{v} clicks)" }.join(", ") %>
+<% end -%>
+
 <% gainers = @pages.select { |p| p.clicks > p.prev_clicks }.sort_by { |p| p.prev_clicks - p.clicks }.first(5) -%>
 <% losers = @pages.select { |p| p.decaying? }.sort_by { |p| (p.impressions - p.prev_impressions.to_i) }.first(8) -%>
 <% opportunities = @pages.select(&:striking_distance?).sort_by { |p| -p.impressions }.first(5) -%>

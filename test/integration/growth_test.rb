@@ -99,13 +99,79 @@ class GrowthTest < ActionDispatch::IntegrationTest
     AiCitationCheck.create!(checked_on: day, engine: "gemini", query: "best powder", cited: true, snowway_urls: [ "https://snowway.app/x" ])
 
     conv = GrowthReport.trailing(28).conversion_targets
-    assert_equal({ signups_per_100: 2.0, affiliate_per_100: 3.0, min_clicks: 15 }, conv[:site])
+    assert_equal({ signups_per_100: 1.97, affiliate_per_100: 2.96, min_clicks: 15 }, conv[:site]) # every page's clicks count
     assert_equal [ "/guides/b" ], conv[:pages].map { |p| p[:path] } # /guides/a beats the average, tiny is too small
     assert_equal [ 2.0, 3.0 ], conv[:pages].first.values_at(:missed_signups, :missed_affiliate_clicks)
 
     gaps = GrowthReport.citation_gaps
     assert_equal [ "aspen vs vail" ], gaps.map { |g| g[:query] }
     assert_equal({ "onthesnow.com" => 2 }, gaps.first[:cited_instead])
+  end
+
+  test "site signup average counts signups on small pages, so big pages with none are flagged" do
+    day = Date.current - 2
+    SearchStat.store!([
+      { date: day, source: "google", page: "/guides/socks", query: "", clicks: 40, impressions: 2000, position: 9.0 },
+      { date: day, source: "google", page: "/resorts/schweitzer", query: "", clicks: 4, impressions: 90, position: 9.0 },
+      { date: day, source: "google", page: "/resorts/ober-mountain", query: "", clicks: 6, impressions: 90, position: 9.0 }
+    ])
+    Subscriber.create!(email: "a@snowfan.net", page_path: "/resorts/schweitzer", created_at: day.noon)
+    Subscriber.create!(email: "b@snowfan.net", page_path: "/resorts/ober-mountain", created_at: day.noon)
+
+    conv = GrowthReport.trailing(28).conversion_targets
+    assert_equal 4.0, conv[:site][:signups_per_100]
+    assert_equal [ "/guides/socks" ], conv[:pages].map { |p| p[:path] }
+    assert_equal 1.6, conv[:pages].first[:missed_signups]
+  end
+
+  test "Monday email lists signups by page and the busiest pages with none" do
+    day = Date.current - 2
+    SearchStat.store!([ { date: day, source: "google", page: "/guides/best-heated-socks", query: "", clicks: 40, impressions: 900, position: 9.0 },
+                        { date: day, source: "google", page: "/resorts/schweitzer", query: "", clicks: 4, impressions: 90, position: 9.0 } ])
+    Subscriber.create!(email: "a@snowfan.net", page_path: "/resorts/schweitzer", landing_path: "/where-is-it-snowing", platform: "web", created_at: day.noon)
+    Subscriber.create!(email: "b@snowfan.net", page_path: nil, platform: "ios", created_at: day.noon)
+    report = GrowthReport.new((Date.current - 7)..(Date.current - 1))
+    su = report.signups_by_page
+    assert_equal 2, su[:total]
+    assert_equal({ "/resorts/schweitzer" => 1, "(no page: app or email)" => 1 }, su[:by_page])
+    assert_equal({ "/where-is-it-snowing" => 1 }, su[:by_landing])
+    assert_equal({ "/guides/best-heated-socks" => 40 }, su[:no_signups])
+    body = GrowthMailer.weekly(report).body.to_s
+    assert_includes body, "Signups by page this week: 2 signups"
+    assert_includes body, "/guides/best-heated-socks (40 clicks)"
+  end
+
+  test "ChatGPT citation check goes through DataForSEO when it's set up" do
+    ENV["DATAFORSEO_LOGIN"] = "login"
+    ENV["DATAFORSEO_PASSWORD"] = "pw"
+    ENV["OPENAI_API_KEY"] = "sk-test"
+    assert_equal AiCitations.method(:ask_chatgpt), AiCitations.engines["chatgpt-search"]
+    ENV.delete("DATAFORSEO_LOGIN")
+    assert_equal AiCitations.method(:ask_openai), AiCitations.engines["chatgpt-search"]
+  ensure
+    %w[DATAFORSEO_LOGIN DATAFORSEO_PASSWORD OPENAI_API_KEY].each { |k| ENV.delete(k) }
+  end
+
+  test "Google AI Mode and Grok answers are read for snowway.app citations" do
+    mode = { "result" => [ { "items" => [ { "type" => "ai_overview", "markdown" => "Alta leads ([SnowWay](https://snowway.app/where-is-it-snowing)).",
+                                              "references" => [ { "url" => "https://opensnow.com/x", "domain" => "opensnow.com" } ] } ] } ] }
+    AiCitations.stub(:dataforseo, ->(path, _task) { assert_equal "serp/google/ai_mode/live/advanced", path; mode }) do
+      answer = AiCitations.ask_ai_mode("where is it snowing")
+      assert_equal [ "https://opensnow.com/x", "https://snowway.app/where-is-it-snowing" ], answer[:sources]
+    end
+    grok = { "output" => [ { "type" => "message", "content" => [ { "text" => "Alta.", "annotations" => [ { "type" => "url_citation", "url" => "https://snowway.app/resorts/alta" } ] } ] } ],
+             "citations" => [ "https://read-not-cited.com" ] }
+    AiCitations.stub(:post, ->(url, _key, payload) { assert_equal "https://api.x.ai/v1/responses", url; assert_equal [ { type: "web_search" } ], payload[:tools]; grok }) do
+      assert_equal [ "https://snowway.app/resorts/alta" ], AiCitations.ask_grok("q")[:sources]
+    end
+    ENV["DATAFORSEO_LOGIN"] = "l"
+    ENV["DATAFORSEO_PASSWORD"] = "p"
+    assert_includes AiCitations.engines.keys, "google-ai-mode"
+    assert_not_includes AiCitations.engines.keys, "grok" # until XAI_API_KEY is set
+    ENV["XAI_API_KEY"] = "xai-test"
+    assert_includes AiCitations.engines.keys, "grok"
+  ensure
+    %w[DATAFORSEO_LOGIN DATAFORSEO_PASSWORD XAI_API_KEY].each { |k| ENV.delete(k) }
   end
 
   test "state best-time pages 404 for states without enough measured resorts" do
