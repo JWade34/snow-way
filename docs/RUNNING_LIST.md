@@ -35,6 +35,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 | 18 | Short storm-call videos (TikTok, Reels, Shorts) on storm days | J (C gives the numbers) | Not started |
 | 19 | MLK and Presidents' Day data studies, pitched to ski-town press | C drafts, J sends | Not started |
 | 20 | Search Console indexing: automatic every day from 12/6 (bin/index-daily, 10am and 3pm on Justin's Mac, until the daily quota). Needs the Mac awake and Chrome open | C (automatic) | Running |
+| 21b | ChatGPT Business Hub: add a one-item product feed for the Founding membership once Stripe is set up (#1). No affiliate products in the feed. Check the Products tab for anything that isn't ours | J | After #1 |
 | 21 | Next iOS build: add the Founding Member line to the App Review notes (already in docs/app-store-listing.md) | J | With the next build |
 
 ## Ongoing
