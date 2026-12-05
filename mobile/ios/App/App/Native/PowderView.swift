@@ -58,6 +58,10 @@ struct PowderView: View {
                 #endif
             }
             .sensoryFeedback(.selection, trigger: pickTick)
+            // Back online, or back in the app: refresh a list that's showing its saved copy.
+            .onReceive(NotificationCenter.default.publisher(for: .snowWayReconnect)) { _ in
+                if store.offline { Task { await store.load() } }
+            }
         }
         .tint(.white)
     }
@@ -79,15 +83,9 @@ struct PowderView: View {
                 .padding(.horizontal)
                 .transition(.opacity)
             case .failed:
-                ContentUnavailableView {
-                    Label("No connection", systemImage: "wifi.slash")
-                } description: {
-                    Text("The forecast couldn't load. Check your signal and try again.")
-                } actions: {
-                    Button("Try again") { Task { await store.load() } }.buttonStyle(PrimaryButtonStyle(compact: true))
-                }
-                .padding(.top, 40)
+                WaitingForConnection(rows: 6) { await store.load() }
             case .loaded:
+                if store.offline { OfflineNote(since: store.updatedAt) }
                 ranking
             }
         }

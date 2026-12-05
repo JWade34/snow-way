@@ -24,6 +24,7 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
         Self.current = self
+        Reconnect.start()
         delegate = self
         view.backgroundColor = UIColor(Brand.ink)
 

@@ -1,4 +1,6 @@
 import Foundation
+import Network
+import UIKit
 import Observation
 import WidgetKit
 
@@ -127,18 +129,18 @@ enum NativeAPI {
         return f.date(from: s)
     }
 
-    static func powder(pass: String?, near: (lat: Double, lng: Double)? = nil, limit: Int = 40, map: Bool = false) async throws -> PowderFeed {
+    static func powder(pass: String?, near: (lat: Double, lng: Double)? = nil, limit: Int = 40, map: Bool = false, saveAs: String? = nil) async throws -> PowderFeed {
         var items = [URLQueryItem(name: "limit", value: String(limit)), URLQueryItem(name: "daily", value: "1")]
         if map { items.append(URLQueryItem(name: "map", value: "1")) }
         if let pass { items.append(URLQueryItem(name: "pass", value: pass)) }
         if let near {
             items += [URLQueryItem(name: "lat", value: String(near.lat)), URLQueryItem(name: "lng", value: String(near.lng)), URLQueryItem(name: "miles", value: "300")]
         }
-        return try await get("/api/app/powder", items, as: PowderFeed.self)
+        return try await get("/api/app/powder", items, as: PowderFeed.self, saveAs: saveAs)
     }
 
     static func forecast(_ slug: String) async throws -> ResortForecast {
-        try await get("/api/app/resorts/\(slug)/forecast", [], as: ResortForecast.self)
+        try await get("/api/app/resorts/\(slug)/forecast", [], as: ResortForecast.self, saveAs: "forecast-\(slug)")
     }
 
     static func search(_ query: String) async throws -> [PowderRow] {
@@ -157,7 +159,9 @@ enum NativeAPI {
     // The public link people share (always snowway.app, never a local server).
     static func shareURL(_ path: String) -> URL { URL(string: "https://snowway.app" + path)! }
 
-    private static func get<T: Decodable>(_ path: String, _ items: [URLQueryItem], as: T.Type) async throws -> T {
+    // Every native screen's request. A phone drops requests all the time (waking up, switching towers, a chairlift),
+    // so it tries 3 times before giving up. With saveAs, a good answer is kept on the phone for when it's offline.
+    static func get<T: Decodable>(_ path: String, _ items: [URLQueryItem], as: T.Type, saveAs: String? = nil) async throws -> T {
         var parts = URLComponents(url: base, resolvingAgainstBaseURL: false)!
         parts.path = path
         if !items.isEmpty { parts.queryItems = items }
@@ -167,9 +171,76 @@ enum NativeAPI {
         // Screenshots of the loading placeholders: SNOWWAY_DELAY=3 waits 3 seconds before each request.
         if let wait = ProcessInfo.processInfo.environment["SNOWWAY_DELAY"].flatMap(Double.init) { try? await Task.sleep(for: .seconds(wait)) }
         #endif
-        let (data, response) = try await URLSession.shared.data(for: request)
-        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-        return try JSONDecoder().decode(T.self, from: data)
+        let data = try await fetch(request)
+        let value = try JSONDecoder().decode(T.self, from: data)
+        if let saveAs { SavedCopy.write(data, as: saveAs) }
+        return value
+    }
+
+    static func fetch(_ request: URLRequest) async throws -> Data {
+        var lastError: Error = URLError(.unknown)
+        for (attempt, wait) in [0.0, 0.8, 2.0].enumerated() {
+            if attempt > 0 { try await Task.sleep(for: .seconds(wait)) }
+            do {
+                let (data, response) = try await URLSession.shared.data(for: request)
+                let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+                if status == 200 { return data }
+                lastError = URLError(.badServerResponse)
+                if status < 500 { break } // a real "no" from the server: trying again won't help
+            } catch let error as URLError where error.code == .cancelled {
+                throw error
+            } catch {
+                lastError = error
+            }
+        }
+        throw lastError
+    }
+}
+
+// The last good answer for a screen, kept on the phone, so an offline screen shows real data instead of an error.
+enum SavedCopy {
+    private static var folder: URL {
+        let url = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0].appendingPathComponent("snowway-saved", isDirectory: true)
+        try? FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
+        return url
+    }
+
+    static func write(_ data: Data, as name: String) {
+        try? data.write(to: folder.appendingPathComponent(name + ".json"), options: .atomic)
+    }
+
+    static func read<T: Decodable>(_ type: T.Type, _ name: String) -> T? {
+        guard let data = try? Data(contentsOf: folder.appendingPathComponent(name + ".json")) else { return nil }
+        return try? JSONDecoder().decode(T.self, from: data)
+    }
+}
+
+extension Notification.Name {
+    // Posted when the phone gets a connection back, or the app comes back to the screen: screens that couldn't load try again.
+    static let snowWayReconnect = Notification.Name("snowWayReconnect")
+}
+
+// Watches the connection. Started once at launch.
+@MainActor
+enum Reconnect {
+    private static let monitor = NWPathMonitor()
+    private static var wasOnline = true
+    private static var started = false
+
+    static func start() {
+        guard !started else { return }
+        started = true
+        monitor.pathUpdateHandler = { path in
+            let online = path.status == .satisfied
+            Task { @MainActor in
+                if online && !wasOnline { NotificationCenter.default.post(name: .snowWayReconnect, object: nil) }
+                wasOnline = online
+            }
+        }
+        monitor.start(queue: DispatchQueue(label: "snowway.reconnect"))
+        NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
+            NotificationCenter.default.post(name: .snowWayReconnect, object: nil)
+        }
     }
 }
 
@@ -213,18 +284,27 @@ final class PowderStore {
     var rows: [PowderRow] = []
     var phase: Phase = .loading
     var updatedAt: Date?
+    var offline = false // showing the copy saved on the phone because the network failed
+
+    private var saveName: String { "powder-\(pass.rawValue)" }
 
     func load() async {
+        if rows.isEmpty, let saved = SavedCopy.read(PowderFeed.self, saveName) { show(saved) }
         if rows.isEmpty { phase = .loading }
         do {
-            let feed = try await NativeAPI.powder(pass: pass.apiValue)
-            rows = feed.resorts
-            SeenRows.remember(rows)
-            updatedAt = NativeAPI.parseStamp(feed.updatedAt)
-            phase = .loaded
+            show(try await NativeAPI.powder(pass: pass.apiValue, saveAs: saveName))
+            offline = false
+        } catch is CancellationError {
         } catch {
-            if rows.isEmpty { phase = .failed }
+            if rows.isEmpty { phase = .failed } else { offline = true }
         }
+    }
+
+    private func show(_ feed: PowderFeed) {
+        rows = feed.resorts
+        SeenRows.remember(rows)
+        updatedAt = NativeAPI.parseStamp(feed.updatedAt)
+        phase = .loaded
     }
 
     func choose(_ choice: PassChoice) async {

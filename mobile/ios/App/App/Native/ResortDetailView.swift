@@ -15,6 +15,7 @@ struct ResortDetailView: View {
     @State private var shown = 0 // the big number counts up from 0
     @State private var selected: SnowDay? // the day under your finger on the chart
     @State private var rumbled = false
+    @State private var offline = false
     @Namespace private var rotor
     private var seen: PowderRow? { SeenRows.bySlug[slug] }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -47,6 +48,7 @@ struct ResortDetailView: View {
                     .readableColumn(1100)
                 } else {
                     VStack(alignment: .leading, spacing: 20) {
+                        if offline { OfflineNote(since: NativeAPI.parseStamp(f.updatedAt)) }
                         header(f)
                         headline(f)
                         chart(f)
@@ -58,14 +60,7 @@ struct ResortDetailView: View {
                     .padding()
                 }
             } else if failed {
-                ContentUnavailableView {
-                    Label("No connection", systemImage: "wifi.slash")
-                } description: {
-                    Text("This forecast couldn't load.")
-                } actions: {
-                    Button("Try again") { Task { await load() } }.buttonStyle(PrimaryButtonStyle(compact: true))
-                }
-                .padding(.top, 60)
+                WaitingForConnection(what: "this forecast", rows: 5) { await load() }.padding(.top, 20)
             } else {
                 VStack(alignment: .leading, spacing: 20) {
                     if let seen {
@@ -116,6 +111,9 @@ struct ResortDetailView: View {
         }
         .tint(.white)
         .refreshable { await load() }
+        .onReceive(NotificationCenter.default.publisher(for: .snowWayReconnect)) { _ in
+            if offline { Task { await load() } }
+        }
         .task { await load() }
         .task { await loadAlert() }
         .sensoryFeedback(.success, trigger: alertOn) { _, on in on }
@@ -138,14 +136,23 @@ struct ResortDetailView: View {
             let f = try await NativeAPI.forecast(slug)
             forecast = f
             failed = false
+            offline = false
             let target = f.next7DaysIn ?? 0
             if !rumbled { rumbled = true; StormRumble.play(inches: target) }
             if reduceMotion || shown == target || seen?.week == target { shown = target } else {
                 shown = shown > 0 ? shown : (seen?.week ?? 0) // count from what's on screen, never back down to 0
                 withAnimation(.snappy(duration: 0.9)) { shown = target }
             }
+        } catch is CancellationError {
         } catch {
-            if forecast == nil { failed = true }
+            // Offline: show the copy saved the last time this resort opened, if there is one.
+            if forecast == nil, let saved = SavedCopy.read(ResortForecast.self, "forecast-\(slug)") {
+                forecast = saved
+                shown = saved.next7DaysIn ?? 0
+                offline = true
+            } else if forecast == nil {
+                failed = true
+            }
         }
     }
 

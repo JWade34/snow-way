@@ -469,3 +469,60 @@ extension View {
         frame(maxWidth: width).frame(maxWidth: .infinity)
     }
 }
+
+// What a screen shows when it couldn't load and has nothing saved: the page's shape, a calm line, and it loads on its
+// own when the connection comes back (or every 15 seconds). Never a broken-looking screen.
+struct WaitingForConnection: View {
+    var what = "the forecast"
+    var rows = 4
+    let retry: () async -> Void
+    @State private var trying = false
+
+    var body: some View {
+        VStack(spacing: 14) {
+            HStack(spacing: 8) {
+                Image(systemName: "antenna.radiowaves.left.and.right").symbolEffect(.pulse, options: .repeating)
+                Text("Waiting for a connection. \(what.prefix(1).uppercased() + what.dropFirst()) loads on its own when you're back online.")
+                    .multilineTextAlignment(.leading)
+            }
+            .font(.subheadline)
+            .foregroundStyle(Brand.label)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            LoadingRows(count: rows)
+            Button {
+                Task { trying = true; await retry(); trying = false }
+            } label: {
+                if trying { ProgressView().tint(.white) } else { Text("Try now").font(.subheadline.weight(.semibold)) }
+            }
+            .foregroundStyle(.white)
+            .disabled(trying)
+        }
+        .padding(.horizontal)
+        .onReceive(NotificationCenter.default.publisher(for: .snowWayReconnect)) { _ in Task { await retry() } }
+        .task {
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(15))
+                if Task.isCancelled { break }
+                await retry()
+            }
+        }
+        .accessibilityElement(children: .contain)
+    }
+}
+
+// "Offline. Showing the forecast from 2 hours ago." above a screen that's showing its saved copy.
+struct OfflineNote: View {
+    let since: Date?
+    var body: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "wifi.slash")
+            if let since { Text("Offline. Showing the forecast from \(since, format: .relative(presentation: .named)).") }
+            else { Text("Offline. Showing the last forecast you loaded.") }
+        }
+        .font(.footnote.weight(.semibold))
+        .foregroundStyle(.white)
+        .padding(.horizontal, 12).padding(.vertical, 7)
+        .background(.white.opacity(0.12), in: Capsule())
+        .accessibilityElement(children: .combine)
+    }
+}

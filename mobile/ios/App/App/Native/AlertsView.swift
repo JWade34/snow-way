@@ -98,14 +98,7 @@ struct AlertsView: View {
                         LoadingBlock(height: 120, radius: 22)
                         LoadingRows(count: 4)
                     case .failed:
-                        ContentUnavailableView {
-                            Label("No connection", systemImage: "wifi.slash")
-                        } description: {
-                            Text("Your alerts couldn't load. Check your signal and try again.")
-                        } actions: {
-                            Button("Try again") { Task { await store.load() } }.buttonStyle(PrimaryButtonStyle(compact: true))
-                        }
-                        .padding(.top, 40)
+                        WaitingForConnection(what: "your alerts", rows: 4) { await store.load() }.padding(.horizontal, -16)
                     case .loaded:
                         loaded
                     }

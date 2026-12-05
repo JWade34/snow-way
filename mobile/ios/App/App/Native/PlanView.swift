@@ -155,9 +155,7 @@ final class PlanStore {
         #if DEBUG
         if let wait = ProcessInfo.processInfo.environment["SNOWWAY_DELAY"].flatMap(Double.init) { try? await Task.sleep(for: .seconds(wait)) }
         #endif
-        let (data, response) = try await URLSession.shared.data(for: request)
-        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-        return try JSONDecoder().decode(T.self, from: data)
+        return try JSONDecoder().decode(T.self, from: try await NativeAPI.fetch(request))
     }
 }
 
@@ -378,13 +376,7 @@ struct PlanView: View {
             }
             .padding(.horizontal)
         case .failed:
-            ContentUnavailableView {
-                Label("No connection", systemImage: "wifi.slash")
-            } description: {
-                Text("The planner couldn't load. Check your signal and try again.")
-            } actions: {
-                Button("Try again") { Task { await reload(all: true) } }.buttonStyle(PrimaryButtonStyle(compact: true))
-            }
+            WaitingForConnection(what: "the planner", rows: 4) { await reload(all: true) }
         case .loaded:
             if let f = store.feed {
                 if let top = f.picks.first {

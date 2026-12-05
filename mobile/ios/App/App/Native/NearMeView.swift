@@ -112,14 +112,7 @@ struct NearMeView: View {
                         }
                         .padding(.horizontal).padding(.top, 8)
                     case .failed:
-                        ContentUnavailableView {
-                            Label("No connection", systemImage: "wifi.slash")
-                        } description: {
-                            Text("Nearby resorts couldn't load.")
-                        } actions: {
-                            Button("Try again") { Task { await store.refresh() } }.buttonStyle(PrimaryButtonStyle(compact: true))
-                        }
-                        .padding(.top, 60)
+                        WaitingForConnection(what: "nearby resorts", rows: 6) { await store.refresh() }.padding(.top, 8)
                     case .loaded:
                         list
                     }
