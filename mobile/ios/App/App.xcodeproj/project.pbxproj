@@ -12,6 +12,10 @@
 		72FAEF908CEC4AB948472A24 /* CrewsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A7362A932E58349398678BA /* CrewsView.swift */; };
 		A52919067BABDE21D81B1620 /* AppShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5FD18A317220023FA2E5E73 /* AppShell.swift */; };
 		64E1F11D3E4492FF5651DBB3 /* PowderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354123C5FEA86C5900420161 /* PowderView.swift */; };
+		DA880E155D3657C9054933D5 /* SnowPile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 584F8B13FF5EA1A8863AD48E /* SnowPile.swift */; };
+		CF98AFF1FE78041E82C2C5AB /* SnowMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65D8F9574AD8E02505D1B3E9 /* SnowMapView.swift */; };
+		1268B1FF09D3AFE7A12E7C04 /* AlertsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36F08CB419B172469C38BD9F /* AlertsView.swift */; };
+		9CB4080628B577588730657F /* PlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C557F0E97E55D217A462D568 /* PlanView.swift */; };
 		A80EE24C1157BA907BA181CA /* NearMeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8EB7B640A498B6B819D6223 /* NearMeView.swift */; };
 		8634DD7CAD93BDCA67D6BFFA /* ResortDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9AA671D566015AEEBEF3E66 /* ResortDetailView.swift */; };
 		50350331BA52CFF08E685721 /* NativeData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B9A00F06E3933B94270970D /* NativeData.swift */; };
@@ -133,6 +137,10 @@
 		3A7362A932E58349398678BA /* CrewsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/CrewsView.swift; sourceTree = "<group>"; };
 		A5FD18A317220023FA2E5E73 /* AppShell.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/AppShell.swift; sourceTree = "<group>"; };
 		354123C5FEA86C5900420161 /* PowderView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/PowderView.swift; sourceTree = "<group>"; };
+		584F8B13FF5EA1A8863AD48E /* SnowPile.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/SnowPile.swift; sourceTree = "<group>"; };
+		65D8F9574AD8E02505D1B3E9 /* SnowMapView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/SnowMapView.swift; sourceTree = "<group>"; };
+		36F08CB419B172469C38BD9F /* AlertsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/AlertsView.swift; sourceTree = "<group>"; };
+		C557F0E97E55D217A462D568 /* PlanView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/PlanView.swift; sourceTree = "<group>"; };
 		D8EB7B640A498B6B819D6223 /* NearMeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/NearMeView.swift; sourceTree = "<group>"; };
 		D9AA671D566015AEEBEF3E66 /* ResortDetailView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/ResortDetailView.swift; sourceTree = "<group>"; };
 		8B9A00F06E3933B94270970D /* NativeData.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/NativeData.swift; sourceTree = "<group>"; };
@@ -306,6 +314,10 @@
 				3A7362A932E58349398678BA /* CrewsView.swift */,
 				A5FD18A317220023FA2E5E73 /* AppShell.swift */,
 				354123C5FEA86C5900420161 /* PowderView.swift */,
+				584F8B13FF5EA1A8863AD48E /* SnowPile.swift */,
+				65D8F9574AD8E02505D1B3E9 /* SnowMapView.swift */,
+				36F08CB419B172469C38BD9F /* AlertsView.swift */,
+				C557F0E97E55D217A462D568 /* PlanView.swift */,
 				D8EB7B640A498B6B819D6223 /* NearMeView.swift */,
 				D9AA671D566015AEEBEF3E66 /* ResortDetailView.swift */,
 				8B9A00F06E3933B94270970D /* NativeData.swift */,
@@ -579,6 +591,10 @@
 				72FAEF908CEC4AB948472A24 /* CrewsView.swift in Sources */,
 				A52919067BABDE21D81B1620 /* AppShell.swift in Sources */,
 				64E1F11D3E4492FF5651DBB3 /* PowderView.swift in Sources */,
+				DA880E155D3657C9054933D5 /* SnowPile.swift in Sources */,
+				CF98AFF1FE78041E82C2C5AB /* SnowMapView.swift in Sources */,
+				1268B1FF09D3AFE7A12E7C04 /* AlertsView.swift in Sources */,
+				9CB4080628B577588730657F /* PlanView.swift in Sources */,
 				A80EE24C1157BA907BA181CA /* NearMeView.swift in Sources */,
 				8634DD7CAD93BDCA67D6BFFA /* ResortDetailView.swift in Sources */,
 				50350331BA52CFF08E685721 /* NativeData.swift in Sources */,
