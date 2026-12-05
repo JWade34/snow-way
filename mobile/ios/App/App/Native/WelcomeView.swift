@@ -15,6 +15,10 @@ struct WelcomeView: View {
     @State private var pass: PassChoice = .saved
     @State private var sample: PowderRow?
     @State private var working = false
+    // A friend who tapped "Get it" on a crew invite in Safari has their crew link copied. Checking for a link
+    // doesn't read the clipboard (no prompt; Safari copies it as text); the Paste button reads it only when tapped.
+    @State private var inviteWaiting = UIPasteboard.general.hasURLs || UIPasteboard.general.hasStrings
+    @State private var pasteMiss = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -65,7 +69,34 @@ struct WelcomeView: View {
             Text("Every resort ranked by the snow coming in the next 7 days, updated every 6 hours. Free, no account.")
                 .font(.title3).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
             primary("Let's find powder") { next() }
+            if inviteWaiting { invitePaste }
         }
+    }
+
+    // "Got a crew invite?": opens the crew from the link Safari copied, as the same person who joined there.
+    private var invitePaste: some View {
+        VStack(spacing: 8) {
+            Text("Got a crew invite? Paste it to open your crew.").font(.subheadline).foregroundStyle(Brand.muted)
+            PasteButton(payloadType: String.self) { strings in
+                guard let path = strings.lazy.compactMap(Self.crewPath).first else { pasteMiss = true; return }
+                Task { @MainActor in
+                    done()
+                    AppShell.route(path)
+                }
+            }
+            .tint(Brand.card)
+            .labelStyle(.titleAndIcon)
+            if pasteMiss {
+                Text("No crew link copied. Tap the link in your texts instead.").font(.footnote).foregroundStyle(Brand.amber)
+            }
+        }
+        .padding(.top, 6)
+    }
+
+    // snowway.app/crew/abcd1234, or a claim link (/crew/abcd1234/claim?key=…) that opens the crew as you.
+    static func crewPath(_ text: String) -> String? {
+        guard let match = text.firstMatch(of: /snowway\.app(\/crew\/[a-z0-9]{8}(?:\/claim\?key=[^\s]+)?)/.ignoresCase()) else { return nil }
+        return String(match.1)
     }
 
     private var passStep: some View {

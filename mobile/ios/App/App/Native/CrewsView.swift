@@ -52,6 +52,7 @@ final class CrewsStore {
 // The Crew tab: your crews as cards (this week's pick, who's in), with sharing to the group chat up front.
 struct CrewsView: View {
     @State private var store = CrewsStore()
+    @State private var pasteMiss = false
     @State private var shareTick = 0
 
     var body: some View {
@@ -87,7 +88,22 @@ struct CrewsView: View {
                 Text("Start a crew").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 14)
             }
             .buttonStyle(.borderedProminent).tint(Brand.snow).foregroundStyle(Brand.ink).clipShape(Capsule())
-            Button("Got a crew link? Open it") { AppShell.openWeb("/crew/new") }.foregroundStyle(Brand.snow)
+            // Got an invite: paste the copied link (from Safari's "Get it" or the text) and the crew opens.
+            VStack(spacing: 6) {
+                Text("Got a crew invite?").font(.subheadline).foregroundStyle(Brand.muted)
+                PasteButton(payloadType: String.self) { strings in
+                    let path = strings.lazy.compactMap(WelcomeView.crewPath).first
+                    Task { @MainActor in
+                        if let path { AppShell.route(path) } else { pasteMiss = true }
+                    }
+                }
+                .tint(Brand.card)
+                .labelStyle(.titleAndIcon)
+                if pasteMiss {
+                    Text("No crew link copied. Tap the link in your texts instead.").font(.footnote).foregroundStyle(Brand.amber)
+                }
+            }
+            .padding(.top, 4)
         }
         .padding(.top, 50)
     }
