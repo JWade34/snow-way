@@ -7,7 +7,7 @@ class SnowTiming
   FILE = Rails.root.join("db/station_monthly_snow.yml")
   MONTHS = [ 11, 12, 1, 2, 3, 4, 5 ].freeze
   DAYS = { 11 => 30, 12 => 31, 1 => 31, 2 => 28, 3 => 31, 4 => 30, 5 => 31 }.freeze
-  PUBLISHED = [ "Colorado", "Lake Tahoe", "Utah" ].freeze # add a state or area once its page has been reviewed (docs/growth/data-studies.md)
+  PUBLISHED = [ "Colorado", "Lake Tahoe", "Utah", "Washington" ].freeze # add a state or area once its page has been reviewed (docs/growth/data-studies.md)
   # Areas that cross state lines use the resort list of the matching Region group instead of a state.
   AREAS = [ "Lake Tahoe" ].freeze
   MIN_RESORTS = 5
@@ -132,12 +132,18 @@ class SnowTiming
       { question: "What is the snowiest month in #{name}?",
         answer: "#{month_name(s)}, in the mountains. Measured at #{measured_at}, #{month_name(s)} averages #{water[s]} inches of new-snow water, #{share[s]}% of the November-May total#{often == s ? ", and it also has the most days with new snow (#{odds[s]}%)" : ". #{month_name(often)} has slightly more days with new snow (#{odds[often]}% vs #{odds[s]}%)"}." },
       { question: "Does it snow in #{name} in April and May?",
-        answer: "Yes, at high elevation. #{name} ski-area stations get new snow on #{odds[4]}% of April days and #{odds[5]}% of May days on average. April brings #{share[4]}% of the season's new snow and May #{share[5]}%." },
+        answer: spring_answer },
       { question: "When does it start snowing in #{name}'s mountains?",
         answer: "By November, snow is regular: #{name} ski-area stations get new snow on #{odds[11]}% of November days, about #{snow_days(11)} days, compared with #{odds[often]}% in #{month_name(often)}. Early-season terrain can be limited, so check opening dates before a November trip." },
       { question: "Which #{name} ski resort gets the most snow?",
         answer: "#{top_names} averages #{top_total} inches of new-snow water from November to May, the most of the #{resorts.size} #{name} resorts measured. #{tied.size > 1 ? "The snowiest month there" : "Its snowiest month"} is #{month_name(top_m)}, with #{top_w.round(1)} inches of water." }
     ]
+  end
+
+  # May snow is rare in some places (Washington: 3% of days), so the answer says so instead of a flat "yes".
+  def spring_answer
+    nums = "#{name} ski-area stations get new snow on #{odds[4]}% of April days and #{odds[5]}% of May days on average. April brings #{share[4]}% of the season's new snow and May #{share[5]}%."
+    odds[5] < 5 ? "April, yes. May, rarely. #{nums}" : "Yes, at high elevation. #{nums}"
   end
 
   def updated_on = Date.parse(self.class.data["generated_on"].to_s) rescue Date.current
