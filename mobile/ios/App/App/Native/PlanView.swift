@@ -587,28 +587,6 @@ struct PlanView: View {
 }
 
 // A choice chip: white when picked.
-private struct Chip: View {
-    let text: String
-    let on: Bool
-    var symbol: String? = nil
-    let action: () -> Void
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: 6) {
-                if let symbol { Image(systemName: symbol).font(.caption) }
-                Text(text).font(.subheadline.weight(.semibold))
-            }
-            .padding(.horizontal, 14).padding(.vertical, 8)
-            .foregroundStyle(on ? Brand.ink : .white)
-            .background(on ? Color.white : Color.white.opacity(0.08), in: Capsule())
-            .overlay(Capsule().strokeBorder(on ? .clear : .white.opacity(0.12)))
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(on ? .isSelected : [])
-    }
-}
-
-// Where: anywhere, a state or province, or a resort (it leads, with the best others nearby after it).
 private struct PlacePicker: View {
     let places: [String]
     let current: String
