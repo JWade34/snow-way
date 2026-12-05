@@ -75,3 +75,29 @@ charts, a palette that follows the sky); Moonlitt won Interaction for its onboar
 3. Build the App scheme for an iOS 26 simulator, then launch with `SIMCTL_CHILD_SNOWWAY_BASE=http://localhost:3200`.
    Debug-only switches for screenshots: `SNOWWAY_OPEN=/resorts/alta` (or `/crew`), `SNOWWAY_SKIP_WELCOME=1`,
    `SNOWWAY_WELCOME_STEP=1`, `SNOWWAY_DEMO_CREWS=<token>,<token>`.
+
+## Native Plan and Alerts (2026-12-05, branch `native-plan`)
+
+Every tab's first screen is now native. Screenshots: `20-plan*.png` and `21-alerts*.png`.
+
+- **Plan tab:** your crew trips first, then the planner: when (this weekend, next weekend, MLK, Presidents' Day, or
+  your own dates up to 14 days), where (anywhere, a state or a resort), and who's going (a crew or just you with a
+  pass). It ranks by the forecast for those dates, or the measured odds of a powder day further out, the same
+  ranking as snowway.app/plan (TripPlanner). Rows zoom into the native forecast. "Start this trip" opens
+  snowway.app/plan with that resort as your pick, where the trip page is made for the crew. "Places to stay and
+  flights" opens the resort's dated stay page in the in-app browser, so the booking and flight links stay
+  affiliate links. Below: the 4 trip-planning starters and every guide topic, each opening in the app's web view.
+- **Alerts tab:** a soft ask with an example notification, or the way to Settings if notifications are off; recent
+  alerts (tap opens what they're about, and the tab's red badge clears); biggest storms anywhere, the Thursday
+  Powder Report and gear sales switches; each resort you follow with Turn off, and Add a resort by search; crew
+  alerts for each crew on this phone; your pass; and "Home airport and more settings" (the web settings page).
+  Every change uses the website's endpoints and is copied into the website's storage, so its buttons agree.
+- **Web view:** waits in a hidden host loaded with the home page, so push registration and notification taps work
+  from launch. Other pages open on the Plan tab over the planner. /notifications opens the native Alerts tab.
+- **Server:** `/api/app/plan`, `/api/app/trips?tokens=`, `/api/app/guides`, and the app inbox
+  (`/app_notifications`) accepts the `X-SnowWay-Native` header like `/push_subscriptions`. Tests:
+  `test/integration/native_plan_api_test.rb`.
+- Debug switches: `SNOWWAY_OPEN=/plan` or `/notifications`, `SNOWWAY_SCROLL=guides`, `SNOWWAY_SHEET=place|dates|add`,
+  `SNOWWAY_DEMO_ALERTS=full|empty|denied`.
+- Not verified in the Simulator: real push (turning an alert on needs a device token and APNs), the badge from a
+  real notification, and a notification tap with the app closed.

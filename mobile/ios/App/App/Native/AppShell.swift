@@ -2,10 +2,11 @@ import SwiftUI
 import UIKit
 import WebKit
 
-// The app's root: a native tab bar. Powder and Near me are native screens. Crew is a native list of your crews.
-// Plan and Alerts, and any crew or page opened from a native screen, show snowway.app in the one shared Capacitor
-// web view (push, haptics and the plugin all live on that bridge), which moves into whichever page is showing.
-// Every tab is a navigation stack, so a resort link tapped on a web page opens the native forecast in that tab.
+// The app's root: a native tab bar. Every tab's first screen is native (Powder, Near me, Crew, Plan, Alerts). Any
+// crew, trip, guide or other page opened from them shows snowway.app in the one shared Capacitor web view (push,
+// haptics and the plugin all live on that bridge), which moves into whichever page is showing. Until a page needs
+// it, the web view waits in a hidden host, already loaded, so push registration and notification taps work from
+// the first second. Every tab is a navigation stack, so a resort link tapped on a web page opens the native forecast.
 final class AppShell: UITabBarController, UITabBarControllerDelegate {
     private(set) static weak var current: AppShell?
     static var pendingPath: String?
@@ -16,8 +17,7 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
     private var crewNav: UINavigationController!
     private var planNav: UINavigationController!
     private var alertsNav: UINavigationController!
-    private var plan: WebTabHost!
-    private var alerts: WebTabHost!
+    private var bridge: WebTabHost! // never on screen: holds the web view until a page shows it
     private var urlObserver: NSKeyValueObservation?
     private var quietUntil = Date.distantPast // page changes we started ourselves aren't "a notification opened a page"
 
@@ -27,28 +27,29 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         delegate = self
         view.backgroundColor = UIColor(Brand.ink)
 
-        plan = WebTabHost(shell: self, root: "/guides")
-        alerts = WebTabHost(shell: self, root: "/notifications")
+        bridge = WebTabHost(shell: self, root: "/")
         powderNav = hostedNav(PowderView(), title: "Powder", symbol: "snowflake", ownStack: true)
         nearNav = hostedNav(NearMeView(), title: "Near me", symbol: "location.fill", ownStack: true)
         crewNav = hostedNav(CrewsView(), title: "Crew", symbol: "person.2.fill", ownStack: false)
-        planNav = webNav(plan, title: "Plan", symbol: "map.fill")
-        alertsNav = webNav(alerts, title: "Alerts", symbol: "bell.fill")
+        planNav = hostedNav(PlanView(), title: "Plan", symbol: "map.fill", ownStack: true)
+        alertsNav = hostedNav(AlertsView(), title: "Alerts", symbol: "bell.fill", ownStack: true)
         viewControllers = [powderNav, nearNav, crewNav, planNav, alertsNav]
         tabBar.tintColor = .white
 
         // Start the web view now (off screen), so push registration and notification taps work from the first second.
-        plan.loadViewIfNeeded()
-        attachWeb(to: plan)
+        bridge.loadViewIfNeeded()
+        attachWeb(to: bridge)
         urlObserver = web.webView?.observe(\.url, options: [.new]) { [weak self] view, _ in
             DispatchQueue.main.async { self?.webNavigated(to: view.url) }
         }
         NotificationCenter.default.addObserver(forName: .snowWayOpenPath, object: nil, queue: .main) { note in
             if let path = note.object as? String { PendingOpen.path = nil; AppShell.route(path) }
         }
-        NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
+        NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
             if let path = PendingOpen.path { PendingOpen.path = nil; AppShell.route(path) }
+            self?.refreshAlertsBadge()
         }
+        refreshAlertsBadge()
         if let path = Self.pendingPath ?? PendingOpen.path { Self.pendingPath = nil; PendingOpen.path = nil; route(path) }
         #if DEBUG
         // Previews and screenshots: launch straight onto a screen with SNOWWAY_OPEN=/resorts/alta (or /crew, /welcome).
@@ -142,20 +143,30 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
             crewNav.popToRootViewController(animated: false)
             crewNav.pushViewController(WebTabHost(shell: self, root: path), animated: false)
         } else if clean.hasPrefix("/notifications") {
+            // The native Alerts tab (it lists recent alerts and every setting).
             selectedIndex = 4
             alertsNav.popToRootViewController(animated: false)
-            show(path: path, in: alerts)
-        } else {
+        } else if clean == "/plan" && !path.contains("?") {
             selectedIndex = 3
             planNav.popToRootViewController(animated: false)
-            show(path: path, in: plan)
+        } else {
+            // Any other page (a trip, a guide, a deal): on the Plan tab, over the native planner.
+            selectedIndex = 3
+            planNav.popToRootViewController(animated: false)
+            planNav.pushViewController(WebTabHost(shell: self, root: path), animated: false)
         }
     }
 
-    private func show(path: String, in host: WebTabHost) {
-        host.lastPath = path
-        host.needsLoad = true
-        if host.view.window != nil { attachWeb(to: host) }
+    // The red dot on Alerts: how many notifications this phone got that it hasn't seen yet.
+    func refreshAlertsBadge() {
+        Task { @MainActor in
+            let unseen = await NativeAlerts.inbox().filter { !$0.seen }.count
+            setAlertsBadge(unseen)
+        }
+    }
+
+    func setAlertsBadge(_ count: Int) {
+        alertsNav?.tabBarItem.badgeValue = count > 0 ? String(count) : nil
     }
 
     // MARK: The shared web view
@@ -197,14 +208,16 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         var full = path
         if let q = url.query { full += "?" + q }
         if path.hasPrefix("/resorts/") && path.split(separator: "/").count == 2 { route(path); return }
-        // The page already loaded: show it in the matching tab without loading it again.
-        let target = path.hasPrefix("/notifications") ? alerts! : plan!
-        selectedIndex = target === alerts ? 4 : 3
-        (target === alerts ? alertsNav : planNav)?.popToRootViewController(animated: false)
-        target.lastURL = url
-        target.lastPath = full
-        target.needsLoad = false
-        attachWeb(to: target)
+        if path.hasPrefix("/notifications") || path == "/plan" { route(full); return } // native screens
+        if path.hasPrefix("/crew") { route(full); return }
+        // The page already loaded: show it on the Plan tab without loading it again.
+        selectedIndex = 3
+        planNav.popToRootViewController(animated: false)
+        let host = WebTabHost(shell: self, root: full)
+        host.lastURL = url
+        host.lastPath = full
+        host.needsLoad = false
+        planNav.pushViewController(host, animated: false)
     }
 
     func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {

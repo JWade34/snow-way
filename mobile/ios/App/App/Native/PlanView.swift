@@ -1,1 +1,695 @@
 import SwiftUI
+
+// The Plan tab, native: "where should we go, and when?" Your crew trips first, then the planner (dates, where, who's
+// going), ranked by the snow forecast for those dates (or the measured odds of a powder day further out), the same
+// ranking as snowway.app/plan. Then the trip-planning guides.
+
+struct PlanFeed: Decodable {
+    struct DateOption: Decodable, Hashable, Identifiable {
+        let key: String
+        let label: String
+        let startsOn: String
+        let endsOn: String
+        var id: String { key + startsOn }
+        var start: Date { NativeAPI.dayFormatter.date(from: startsOn) ?? .now }
+        var end: Date { NativeAPI.dayFormatter.date(from: endsOn) ?? .now }
+        enum CodingKeys: String, CodingKey { case key, label; case startsOn = "starts_on"; case endsOn = "ends_on" }
+    }
+    struct Pick: Decodable, Identifiable, Hashable {
+        let slug: String
+        let name: String
+        let region: String
+        let airport: String?
+        let kind: String
+        let value: Int?
+        let coverage: String?
+        let everyone: Bool
+        let yourPick: Bool
+        var id: String { slug }
+        enum CodingKeys: String, CodingKey { case slug, name, region, airport, kind, value, coverage, everyone; case yourPick = "your_pick" }
+    }
+    let dateOptions: [DateOption]
+    let when: DateOption
+    let whereLabel: String?
+    let whereMissed: Bool
+    let forecast: Bool
+    let month: String
+    let maxDays: Int
+    let places: [String]?
+    let picks: [Pick]
+    enum CodingKeys: String, CodingKey {
+        case when, forecast, month, places, picks
+        case dateOptions = "date_options"
+        case whereLabel = "where_label"
+        case whereMissed = "where_missed"
+        case maxDays = "max_days"
+    }
+}
+
+struct TripSummary: Decodable, Identifiable {
+    let token: String
+    let url: String
+    let resort: String
+    let slug: String
+    let crew: String
+    let dates: String
+    let countdown: String
+    let going: Int
+    let members: Int
+    let waiting: [String]
+    var id: String { token }
+}
+
+struct GuideList: Decodable {
+    struct Starter: Decodable, Identifiable { let symbol: String; let title: String; let blurb: String; let path: String; var id: String { path } }
+    struct Topic: Decodable, Identifiable { let name: String; let path: String; let count: Int; var id: String { path } }
+    let starters: [Starter]
+    let topics: [Topic]
+}
+
+@MainActor @Observable
+final class PlanStore {
+    enum Phase: Equatable { case loading, loaded, failed }
+    var phase: Phase = .loading
+    var feed: PlanFeed?
+    var places: [String] = []
+    var trips: [TripSummary] = []
+    var guides: GuideList?
+
+    // What you picked.
+    var whenKey: String?
+    var custom: (from: Date, to: Date)?
+    var place = "" // "" = anywhere
+    var crewToken: String? // nil = just me
+    var pass: PassChoice = .saved
+
+    func load() async {
+        if feed == nil { phase = .loading }
+        var items = [URLQueryItem(name: "limit", value: "8")]
+        if places.isEmpty { items.append(URLQueryItem(name: "places", value: "1")) }
+        if let custom {
+            items += [URLQueryItem(name: "starts_on", value: NativeAPI.dayFormatter.string(from: custom.from)),
+                      URLQueryItem(name: "ends_on", value: NativeAPI.dayFormatter.string(from: custom.to))]
+        } else if let whenKey {
+            items.append(URLQueryItem(name: "when", value: whenKey))
+        }
+        if !place.isEmpty { items.append(URLQueryItem(name: "where", value: place)) }
+        if let crewToken { items.append(URLQueryItem(name: "crew", value: crewToken)) }
+        else if let p = pass.apiValue { items.append(URLQueryItem(name: "pass", value: p)) }
+        do {
+            let f = try await Self.get("/api/app/plan", items, as: PlanFeed.self)
+            feed = f
+            if let p = f.places { places = p }
+            phase = .loaded
+        } catch {
+            if feed == nil { phase = .failed }
+        }
+    }
+
+    func loadExtras(crewTokens: [String]) async {
+        if guides == nil { guides = try? await Self.get("/api/app/guides", [], as: GuideList.self) }
+        struct Trips: Decodable { let trips: [TripSummary] }
+        guard !crewTokens.isEmpty else { trips = []; return }
+        trips = (try? await Self.get("/api/app/trips", [URLQueryItem(name: "tokens", value: crewTokens.joined(separator: ","))], as: Trips.self))?.trips ?? []
+    }
+
+    // snowway.app/plan with the same choices, where "Start this trip" makes the trip page for the crew.
+    func startPath(_ pick: PlanFeed.Pick) -> String {
+        guard let f = feed else { return "/plan" }
+        var parts = URLComponents()
+        parts.path = "/plan"
+        var q = [URLQueryItem(name: "where", value: pick.name)]
+        if f.when.key == "custom" {
+            q += [URLQueryItem(name: "starts_on", value: f.when.startsOn), URLQueryItem(name: "ends_on", value: f.when.endsOn)]
+        } else {
+            q.append(URLQueryItem(name: "when", value: f.when.key))
+        }
+        if let crewToken { q.append(URLQueryItem(name: "crew", value: crewToken)) }
+        else {
+            q.append(URLQueryItem(name: "crew", value: "none"))
+            if let p = pass.apiValue { q.append(URLQueryItem(name: "pass", value: p)) }
+        }
+        parts.queryItems = q
+        parts.fragment = "picks"
+        return parts.string ?? "/plan"
+    }
+
+    // The resort's places-to-stay page for these dates (it has the flights too). Opened in the in-app browser, on
+    // snowway.app, so the booking links work as affiliate links.
+    func stayURL(_ pick: PlanFeed.Pick) -> URL {
+        var parts = URLComponents(url: SnowWayAPI.base, resolvingAgainstBaseURL: false)!
+        parts.path = "/resorts/\(pick.slug)/stay"
+        var q = [URLQueryItem(name: "utm_source", value: "ios_app"), URLQueryItem(name: "utm_medium", value: "app"),
+                 URLQueryItem(name: "utm_campaign", value: "plan")]
+        if let f = feed { q += [URLQueryItem(name: "checkin", value: f.when.startsOn), URLQueryItem(name: "checkout", value: f.when.endsOn)] }
+        parts.queryItems = q
+        return parts.url!
+    }
+
+    private static func get<T: Decodable>(_ path: String, _ items: [URLQueryItem], as: T.Type) async throws -> T {
+        var parts = URLComponents(url: SnowWayAPI.base, resolvingAgainstBaseURL: false)!
+        parts.path = path
+        if !items.isEmpty { parts.queryItems = items }
+        var request = URLRequest(url: parts.url!, timeoutInterval: 15)
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        #if DEBUG
+        if let wait = ProcessInfo.processInfo.environment["SNOWWAY_DELAY"].flatMap(Double.init) { try? await Task.sleep(for: .seconds(wait)) }
+        #endif
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
+        return try JSONDecoder().decode(T.self, from: data)
+    }
+}
+
+struct PlanView: View {
+    @State private var store = PlanStore()
+    @State private var crews = CrewsStore()
+    @State private var path: [String] = []
+    @State private var choosingPlace = false
+    @State private var choosingDates = false
+    @State private var stayURL: URL?
+    @State private var tick = 0
+    @Namespace private var zoom
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) {
+                    if !store.trips.isEmpty { yourTrips }
+                    planner
+                    results
+                    if let g = store.guides { guides(g).id("guides") }
+                }
+                .padding(.vertical)
+                .padding(.bottom, 24)
+            }
+            #if DEBUG
+            .task(id: store.guides == nil) {
+                // Screenshots: SNOWWAY_SCROLL=guides scrolls to the guides once they load.
+                guard store.guides != nil, ProcessInfo.processInfo.environment["SNOWWAY_SCROLL"] == "guides" else { return }
+                try? await Task.sleep(for: .seconds(1))
+                proxy.scrollTo("guides", anchor: .top)
+            }
+            #endif
+            }
+            .background { SkyBackground(mood: .bluebird, height: 420).ignoresSafeArea() }
+            .navigationTitle("Plan a trip")
+            .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug).zoomDestination(slug, in: zoom) }
+            .toolbarBackground(.hidden, for: .navigationBar)
+            .refreshable { await reload(all: true) }
+            .task { await reload(all: true) }
+            #if DEBUG
+            .task { // screenshots: SNOWWAY_SHEET=place or dates opens that picker
+                try? await Task.sleep(for: .seconds(1.5))
+                switch ProcessInfo.processInfo.environment["SNOWWAY_SHEET"] {
+                case "place": choosingPlace = true
+                case "dates": choosingDates = true
+                default: break
+                }
+            }
+            #endif
+            .sheet(isPresented: $choosingPlace) { PlacePicker(places: store.places, current: store.place) { picked in
+                store.place = picked
+                change()
+            } }
+            .sheet(isPresented: $choosingDates) { DatesPicker(maxDays: store.feed?.maxDays ?? 14, current: store.feed?.when) { from, to in
+                store.custom = (from, to)
+                store.whenKey = nil
+                change()
+            } }
+            .sheet(item: $stayURL) { url in SafariSheet(url: url).ignoresSafeArea() }
+            .sensoryFeedback(.selection, trigger: tick)
+        }
+        .tint(.white)
+    }
+
+    private func reload(all: Bool) async {
+        if all {
+            await crews.load()
+            if let t = store.crewToken, !crews.crews.contains(where: { $0.token == t }) { store.crewToken = nil }
+        }
+        await store.load()
+        if all { await store.loadExtras(crewTokens: crews.crews.map(\.token)) }
+    }
+
+    private func change() {
+        tick += 1
+        Task { await reload(all: false) }
+    }
+
+    // MARK: Your trips
+
+    private var yourTrips: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionLabel("Your trips").padding(.horizontal)
+            ForEach(store.trips) { trip in
+                Button { AppShell.openWeb(trip.url) } label: {
+                    HStack(spacing: 14) {
+                        Image(systemName: "figure.skiing.downhill").font(.title2).foregroundStyle(Brand.snow)
+                            .frame(width: 44, height: 44).background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("\(trip.resort), \(trip.dates)").font(.body.weight(.bold)).foregroundStyle(.white)
+                            Text("\(trip.countdown) · \(trip.going) of \(trip.members) in").font(.subheadline).foregroundStyle(Brand.label)
+                            if !trip.waiting.isEmpty {
+                                Text("Next: get \(trip.waiting.formatted(.list(type: .and))) in").font(.subheadline.weight(.semibold)).foregroundStyle(Brand.amber)
+                            }
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right").foregroundStyle(Brand.muted)
+                    }
+                    .padding(14)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .glassCard(20)
+                .padding(.horizontal)
+                .accessibilityHint("Opens the trip page")
+            }
+        }
+    }
+
+    // MARK: The planner
+
+    private var planner: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionLabel("When").padding(.horizontal)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(store.feed?.dateOptions ?? []) { o in
+                            Chip(text: "\(o.label) · \(o.start.formatted(.dateTime.month(.abbreviated).day()))",
+                                 on: store.custom == nil && store.feed?.when.key == o.key) {
+                                store.custom = nil
+                                store.whenKey = o.key
+                                change()
+                            }
+                        }
+                        Chip(text: store.feed?.when.key == "custom" ? dateRange(store.feed!.when) : "Pick dates",
+                             on: store.feed?.when.key == "custom", symbol: "calendar") { choosingDates = true }
+                    }
+                    .padding(.horizontal)
+                }
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                SectionLabel("Where").padding(.horizontal)
+                Button { choosingPlace = true } label: {
+                    HStack {
+                        Image(systemName: "mappin.and.ellipse")
+                        Text(store.place.isEmpty ? "Anywhere" : store.place).font(.body.weight(.semibold))
+                        Spacer()
+                        Text("Change").font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
+                    }
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 16).padding(.vertical, 14)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .glassCard(16)
+                .padding(.horizontal)
+                .accessibilityLabel("Where: \(store.place.isEmpty ? "Anywhere" : store.place)")
+                .accessibilityHint("Pick a resort or a state")
+                if store.feed?.whereMissed == true {
+                    Text("We couldn't find \"\(store.place)\". Showing the best picks anywhere.").font(.footnote).foregroundStyle(Brand.amber)
+                        .padding(.horizontal)
+                }
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                SectionLabel("Who's going").padding(.horizontal)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(crews.crews) { crew in
+                            Chip(text: "\(crew.name) (\(crew.members.count))", on: store.crewToken == crew.token, symbol: "person.3.fill") {
+                                store.crewToken = crew.token
+                                change()
+                            }
+                        }
+                        Chip(text: "Just me", on: store.crewToken == nil, symbol: "person.fill") {
+                            store.crewToken = nil
+                            change()
+                        }
+                    }
+                    .padding(.horizontal)
+                }
+                if store.crewToken == nil {
+                    PassChips(selected: store.pass) { choice in
+                        store.pass = choice
+                        change()
+                    }
+                }
+            }
+        }
+    }
+
+    // MARK: Results
+
+    @ViewBuilder private var results: some View {
+        switch store.phase {
+        case .loading:
+            VStack(spacing: 12) {
+                LoadingBlock(height: 220, radius: 26)
+                LoadingRows(count: 3)
+            }
+            .padding(.horizontal)
+        case .failed:
+            ContentUnavailableView {
+                Label("No connection", systemImage: "wifi.slash")
+            } description: {
+                Text("The planner couldn't load. Check your signal and try again.")
+            } actions: {
+                Button("Try again") { Task { await reload(all: true) } }.buttonStyle(PrimaryButtonStyle())
+            }
+        case .loaded:
+            if let f = store.feed {
+                if let top = f.picks.first {
+                    topPick(top, f)
+                    let rest = Array(f.picks.dropFirst())
+                    if !rest.isEmpty { others(rest, f) }
+                    Text(footnote(f)).font(.footnote).foregroundStyle(Brand.muted).padding(.horizontal)
+                } else {
+                    ContentUnavailableView {
+                        Label("Nothing to rank yet", systemImage: "calendar.badge.exclamationmark")
+                    } description: {
+                        Text("No resorts to rank for those dates yet. Try another weekend or another pass.")
+                    }
+                }
+            }
+        }
+    }
+
+    private func topPick(_ pick: PlanFeed.Pick, _ f: PlanFeed) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Button { path.append(pick.slug) } label: {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack {
+                        Text(pick.yourPick ? "Your pick" : "Best pick").font(.caption.weight(.heavy)).textCase(.uppercase)
+                            .padding(.horizontal, 10).padding(.vertical, 5)
+                            .background(.white, in: Capsule()).foregroundStyle(Brand.ink)
+                        Spacer()
+                        Text(dateRange(f.when)).font(.caption.weight(.bold)).foregroundStyle(Brand.label)
+                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Brand.label)
+                    }
+                    let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(alignment: .lastTextBaseline))
+                    layout {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(pick.name).font(.title.weight(.bold)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.7)
+                                .multilineTextAlignment(.leading)
+                            Text([pick.region, pick.coverage, pick.airport.map { "fly \($0)" }].compactMap { $0 }.joined(separator: " · "))
+                                .font(.subheadline).foregroundStyle(Brand.label).multilineTextAlignment(.leading)
+                        }
+                        if !typeSize.isAccessibilitySize { Spacer(minLength: 12) }
+                        VStack(alignment: typeSize.isAccessibilitySize ? .leading : .trailing, spacing: 0) {
+                            Text(value(pick)).font(.snowNumber(56))
+                                .foregroundStyle(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                                .shadow(color: Brand.snow.opacity(0.35), radius: 16, y: 4)
+                            Text(valueLabel(pick, f)).font(.caption.weight(.semibold)).foregroundStyle(Brand.label)
+                                .multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing)
+                        }
+                    }
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("\(pick.yourPick ? "Your pick" : "Best pick") for \(dateRange(f.when)): \(pick.name), \(pick.region). \(spoken(pick, f)).\(pick.coverage.map { " \($0)." } ?? "")")
+            .accessibilityHint("Shows the full forecast")
+            .accessibilityAddTraits(.isButton)
+
+            Button { AppShell.openWeb(store.startPath(pick)) } label: {
+                Label(store.crewToken == nil ? "Start this trip" : "Send to the crew", systemImage: "paperplane.fill")
+            }
+            .buttonStyle(PrimaryButtonStyle())
+            .accessibilityHint("Makes a trip page you can share")
+            Button { stayURL = store.stayURL(pick) } label: {
+                Label("Places to stay and flights", systemImage: "bed.double.fill").font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity).padding(.vertical, 6)
+            }
+            .glassButton()
+        }
+        .padding(20)
+        .background {
+            SkyBackground(mood: mood(pick, f), height: 300)
+                .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        }
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(.white.opacity(0.14)))
+        .shadow(color: .black.opacity(0.4), radius: 24, y: 12)
+        .zoomSource(pick.slug, in: zoom, radius: 28)
+        .padding(.horizontal)
+    }
+
+    private func others(_ rest: [PlanFeed.Pick], _ f: PlanFeed) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            SectionLabel(f.picks.first?.yourPick == true ? "Also nearby" : "Also great").padding(.horizontal)
+            LazyVStack(spacing: 0) {
+                ForEach(Array(rest.enumerated()), id: \.element.id) { index, pick in
+                    NavigationLink(value: pick.slug) {
+                        HStack(spacing: 12) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(pick.name).font(.body.weight(.semibold)).foregroundStyle(.white)
+                                    .lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
+                                Text([pick.region, pick.coverage].compactMap { $0 }.joined(separator: " · "))
+                                    .font(.footnote).foregroundStyle(Brand.muted).lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
+                            }
+                            Spacer(minLength: 8)
+                            Text(value(pick)).font(.snowNumber(22))
+                                .foregroundStyle((pick.value ?? 0) > 0 ? Brand.snow : Brand.muted)
+                        }
+                        .padding(.horizontal, 16).padding(.vertical, 12)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .zoomSource(pick.slug, in: zoom)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(pick.name), \(pick.region). \(spoken(pick, f)).\(pick.coverage.map { " \($0)." } ?? "")")
+                    .accessibilityAddTraits(.isButton)
+                    if index < rest.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 16) }
+                }
+            }
+            .glassCard(22)
+            .padding(.horizontal)
+        }
+    }
+
+    // MARK: Guides
+
+    private func guides(_ g: GuideList) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionLabel("Trip planning guides").padding(.horizontal)
+            LazyVGrid(columns: typeSize.isAccessibilitySize ? [GridItem(.flexible())] : [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+                ForEach(g.starters) { s in
+                    Button { AppShell.openWeb(s.path) } label: {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Image(systemName: s.symbol).font(.title2).foregroundStyle(.white)
+                            Text(s.title).font(.subheadline.weight(.bold)).foregroundStyle(.white).multilineTextAlignment(.leading)
+                            Text(s.blurb).font(.caption).foregroundStyle(Brand.label).multilineTextAlignment(.leading)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 110, alignment: .topLeading)
+                        .padding(14)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .glassCard(20)
+                    .accessibilityElement(children: .combine)
+                }
+            }
+            .padding(.horizontal)
+            VStack(spacing: 0) {
+                ForEach(Array(g.topics.enumerated()), id: \.element.id) { index, t in
+                    Button { AppShell.openWeb(t.path) } label: {
+                        HStack {
+                            Text(t.name).font(.body.weight(.semibold)).foregroundStyle(.white)
+                            Spacer()
+                            Text("\(t.count)").font(.subheadline).foregroundStyle(Brand.muted)
+                            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Brand.muted)
+                        }
+                        .padding(.horizontal, 16).padding(.vertical, 14)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("\(t.name), \(t.count) guides")
+                    if index < g.topics.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 16) }
+                }
+            }
+            .glassCard(22)
+            .padding(.horizontal)
+        }
+    }
+
+    // MARK: Words and numbers
+
+    private func dateRange(_ o: PlanFeed.DateOption) -> String {
+        let a = o.start.formatted(.dateTime.month(.abbreviated).day())
+        if o.startsOn == o.endsOn { return a }
+        let sameMonth = Calendar.current.isDate(o.start, equalTo: o.end, toGranularity: .month)
+        return "\(a) to \(sameMonth ? o.end.formatted(.dateTime.day()) : o.end.formatted(.dateTime.month(.abbreviated).day()))"
+    }
+
+    private func value(_ p: PlanFeed.Pick) -> String {
+        guard let v = p.value else { return "?" }
+        return p.kind == "forecast" ? v.inches : "\(v)%"
+    }
+
+    private func valueLabel(_ p: PlanFeed.Pick, _ f: PlanFeed) -> String {
+        if p.value == nil { return "no snow data for \(f.month) yet" }
+        return p.kind == "forecast" ? "forecast for those dates" : "of \(f.month) days get 1″+"
+    }
+
+    private func spoken(_ p: PlanFeed.Pick, _ f: PlanFeed) -> String {
+        guard let v = p.value else { return "No snow data for \(f.month) yet" }
+        return p.kind == "forecast" ? "\(v) inches in the forecast for those dates" : "\(v) percent of \(f.month) days get an inch or more"
+    }
+
+    private func mood(_ p: PlanFeed.Pick, _ f: PlanFeed) -> SkyMood {
+        guard p.kind == "forecast", let v = p.value else { return .bluebird }
+        return v >= 12 ? .storm : v >= 1 ? .snowing : .bluebird
+    }
+
+    private func footnote(_ f: PlanFeed) -> String {
+        if f.forecast {
+            return "Ranked by the snow forecast for \(dateRange(f.when))\(store.crewToken != nil ? ", resorts everyone's pass covers first" : "")."
+        }
+        return "Too far out for a forecast, so this ranks by how often it snows 1″ or more in \(f.month), measured at nearby snow stations. Your trip page switches to the live forecast 14 days before."
+    }
+}
+
+// A choice chip: white when picked.
+private struct Chip: View {
+    let text: String
+    let on: Bool
+    var symbol: String? = nil
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                if let symbol { Image(systemName: symbol).font(.caption) }
+                Text(text).font(.subheadline.weight(.semibold))
+            }
+            .padding(.horizontal, 14).padding(.vertical, 8)
+            .foregroundStyle(on ? Brand.ink : .white)
+            .background(on ? Color.white : Color.white.opacity(0.08), in: Capsule())
+            .overlay(Capsule().strokeBorder(on ? .clear : .white.opacity(0.12)))
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+}
+
+// Where: anywhere, a state or province, or a resort (it leads, with the best others nearby after it).
+private struct PlacePicker: View {
+    let places: [String]
+    let current: String
+    let pick: (String) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var query = ""
+    @State private var resorts: [PowderRow] = []
+
+    private var states: [String] {
+        let q = query.trimmingCharacters(in: .whitespaces)
+        return q.isEmpty ? places : places.filter { $0.localizedCaseInsensitiveContains(q) }
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Button { choose("") } label: { row("Anywhere", symbol: "globe.americas.fill", on: current.isEmpty) }
+                    .listRowBackground(Color.white.opacity(0.06))
+                if !resorts.isEmpty {
+                    Section("Resorts") {
+                        ForEach(resorts) { r in
+                            Button { choose(r.name) } label: { row(r.name, detail: r.region, symbol: "mountain.2.fill", on: current == r.name) }
+                        }
+                        .listRowBackground(Color.white.opacity(0.06))
+                    }
+                }
+                if !states.isEmpty {
+                    Section("States and provinces") {
+                        ForEach(states, id: \.self) { s in
+                            Button { choose(s) } label: { row(s, symbol: "map", on: current == s) }
+                        }
+                        .listRowBackground(Color.white.opacity(0.06))
+                    }
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(Brand.ink)
+            .navigationTitle("Where")
+            .navigationBarTitleDisplayMode(.inline)
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "A resort or a state")
+            .task(id: query) {
+                let q = query.trimmingCharacters(in: .whitespaces)
+                guard q.count >= 2 else { resorts = []; return }
+                try? await Task.sleep(for: .milliseconds(250))
+                guard !Task.isCancelled else { return }
+                resorts = Array(((try? await NativeAPI.search(q)) ?? []).prefix(8))
+            }
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } } }
+        }
+        .tint(.white)
+        .preferredColorScheme(.dark)
+    }
+
+    private func choose(_ value: String) {
+        pick(value)
+        dismiss()
+    }
+
+    private func row(_ title: String, detail: String? = nil, symbol: String, on: Bool) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: symbol).foregroundStyle(Brand.label).frame(width: 24)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.body.weight(.semibold)).foregroundStyle(.white)
+                if let detail { Text(detail).font(.footnote).foregroundStyle(Brand.muted) }
+            }
+            Spacer()
+            if on { Image(systemName: "checkmark").foregroundStyle(.white) }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+}
+
+// Your own dates: from today, up to 14 days long.
+private struct DatesPicker: View {
+    let maxDays: Int
+    let current: PlanFeed.DateOption?
+    let pick: (Date, Date) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var from = Calendar.current.startOfDay(for: .now)
+    @State private var to = Calendar.current.date(byAdding: .day, value: 2, to: Calendar.current.startOfDay(for: .now))!
+
+    private var latestEnd: Date { Calendar.current.date(byAdding: .day, value: maxDays - 1, to: from)! }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                DatePicker("First day", selection: $from, in: Calendar.current.startOfDay(for: .now)..., displayedComponents: .date)
+                DatePicker("Last day", selection: $to, in: from...latestEnd, displayedComponents: .date)
+                Section {
+                    Text("Trips can be up to \(maxDays) days. Inside the next 14 days we rank by the forecast; further out, by how often it snows.")
+                        .font(.footnote).foregroundStyle(Brand.muted)
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(Brand.ink)
+            .navigationTitle("Your dates")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Done") { pick(from, to); dismiss() }.fontWeight(.semibold)
+                }
+            }
+            .onChange(of: from) { _, f in
+                if to < f { to = f }
+                if to > latestEnd { to = latestEnd }
+            }
+            .onAppear {
+                if let c = current, c.key == "custom" { from = c.start; to = c.end }
+            }
+        }
+        .tint(.white)
+        .preferredColorScheme(.dark)
+        .presentationDetents([.medium, .large])
+    }
+}

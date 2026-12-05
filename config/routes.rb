@@ -9,6 +9,9 @@ Rails.application.routes.draw do
     get "resorts/:slug", action: :resort, as: :api_app_resort
     get "resorts/:slug/forecast", action: :forecast, as: :api_app_resort_forecast
     get "crews", action: :crews, as: :api_app_crews
+    get "plan", action: :plan, as: :api_app_plan
+    get "trips", action: :trips, as: :api_app_trips
+    get "guides", action: :guides, as: :api_app_guides
   end
   get ".well-known/assetlinks.json" => "app_links#assetlinks", format: false, defaults: { format: :json }
   get ".well-known/apple-app-site-association" => "app_links#apple_app_site_association", format: false, defaults: { format: :json }

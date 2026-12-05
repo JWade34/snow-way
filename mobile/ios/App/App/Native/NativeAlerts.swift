@@ -82,3 +82,102 @@ enum NativeAlerts {
         return request
     }
 }
+
+// MARK: - The native Alerts tab (2.0): everything this phone gets, the inbox, and the website kept in sync.
+
+extension NativeAlerts {
+    struct Followed: Decodable, Identifiable, Hashable {
+        let resortId: Int?
+        let crewToken: String?
+        let thresholdInches: Int?
+        let label: String
+        var id: String { crewToken.map { "crew:\($0)" } ?? "resort:\(resortId.map(String.init) ?? "all")" }
+        var isAnywhere: Bool { resortId == nil && crewToken == nil }
+        enum CodingKeys: String, CodingKey {
+            case label
+            case resortId = "resort_id"
+            case crewToken = "crew_token"
+            case thresholdInches = "threshold_inches"
+        }
+    }
+
+    struct Settings: Decodable {
+        let deals: Bool
+        let weekly: Bool
+        let alerts: [Followed]
+        static let none = Settings(deals: false, weekly: false, alerts: [])
+    }
+
+    struct InboxItem: Decodable, Identifiable, Hashable {
+        let id: Int
+        let title: String
+        let body: String?
+        let url: String?
+        let at: String
+        let seen: Bool
+        var date: Date? { NativeAPI.parseStamp(at) }
+    }
+
+    // What this phone gets: every alert it follows, plus the weekly report and gear sales switches.
+    // nil means the server couldn't be reached (so the screen can say so instead of showing "nothing on").
+    static func settings() async -> Settings? {
+        guard let token else { return Settings.none }
+        var request = request("PATCH", path: "/push_subscriptions/settings")
+        request.httpBody = try? JSONSerialization.data(withJSONObject: ["endpoint": token])
+        guard let (data, response) = try? await URLSession.shared.data(for: request) else { return nil }
+        let code = (response as? HTTPURLResponse)?.statusCode ?? 0
+        if code == 404 { return Settings.none } // no alerts yet
+        guard code == 200 else { return nil }
+        return try? JSONDecoder().decode(Settings.self, from: data)
+    }
+
+    // The Thursday Powder Report ("weekly") or gear sales ("deals"), for every alert this phone follows.
+    static func set(_ setting: String, on: Bool) async -> Bool {
+        guard let token else { return false }
+        var request = request("PATCH", path: "/push_subscriptions/settings")
+        request.httpBody = try? JSONSerialization.data(withJSONObject: ["endpoint": token, setting: on])
+        guard let (_, response) = try? await URLSession.shared.data(for: request),
+              (response as? HTTPURLResponse)?.statusCode == 200 else { return false }
+        syncWeb(on ? "localStorage.setItem('snowway_push_\(setting)','1')" : "localStorage.removeItem('snowway_push_\(setting)')")
+        return true
+    }
+
+    // Turns one off and tells the website, so its own buttons stop showing "on".
+    static func turnOff(_ alert: Followed) async -> Bool {
+        let ok = await disable(resortId: alert.resortId, crewToken: alert.crewToken)
+        if ok {
+            let key = alert.crewToken.map { "snowway_push:crew:\($0)" } ?? "snowway_push:\(alert.resortId.map(String.init) ?? "all")"
+            syncWeb("localStorage.removeItem('\(key)')")
+        }
+        return ok
+    }
+
+    // The notifications this phone got in the last 14 days, newest first.
+    static func inbox() async -> [InboxItem] {
+        struct Box: Decodable { let items: [InboxItem] }
+        guard let token else { return [] }
+        var request = request("POST", path: "/app_notifications")
+        request.httpBody = try? JSONSerialization.data(withJSONObject: ["endpoint": token])
+        guard let (data, response) = try? await URLSession.shared.data(for: request),
+              (response as? HTTPURLResponse)?.statusCode == 200 else { return [] }
+        return (try? JSONDecoder().decode(Box.self, from: data))?.items ?? []
+    }
+
+    static func markSeen() async {
+        guard let token else { return }
+        var request = request("POST", path: "/app_notifications/seen")
+        request.httpBody = try? JSONSerialization.data(withJSONObject: ["endpoint": token])
+        _ = try? await URLSession.shared.data(for: request)
+        try? await UNUserNotificationCenter.current().setBadgeCount(0)
+    }
+
+    // The pass, shared with the website (it reads snowway_pass), Siri and the widgets.
+    static func savePass(_ pass: PassChoice) {
+        pass.save()
+        syncWeb("localStorage.setItem('snowway_pass','\(pass.apiValue ?? "none")')")
+    }
+
+    private static func syncWeb(_ js: String) {
+        AppShell.current?.web.webView?.evaluateJavaScript("try{\(js)}catch(e){}")
+    }
+}
