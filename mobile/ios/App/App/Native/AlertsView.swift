@@ -136,6 +136,7 @@ struct AlertsView: View {
         resortsCard
         if !crews.crews.isEmpty { crewsCard }
         passCard
+        AppIconChoice()
         Button { AppShell.openWeb("/notifications") } label: {
             Label("Home airport and more settings", systemImage: "airplane")
                 .font(.subheadline.weight(.semibold))
@@ -434,5 +435,47 @@ private struct AddResortAlert: View {
         guard let id = (try? await NativeAPI.forecast(row.slug))?.id else { missed = true; return }
         await store.toggle(id: "resort:\(id)", on: true, resortId: id)
         if store.resorts.contains(where: { $0.resortId == id }) { dismiss() } else { missed = true }
+    }
+}
+
+// The app icon: cyan (the default) or midnight. Both are the same contour peak.
+struct AppIconChoice: View {
+    @State private var current = UIApplication.shared.alternateIconName
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionLabel("App icon")
+            HStack(spacing: 16) {
+                tile(nil, image: "IconCyan", label: "Cyan")
+                tile("AppIconMidnight", image: "IconMidnight", label: "Midnight")
+                Spacer()
+            }
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassCard(22)
+    }
+
+    private func tile(_ name: String?, image: String, label: String) -> some View {
+        let on = current == name
+        return Button {
+            guard !on else { return }
+            UIApplication.shared.setAlternateIconName(name) { error in
+                if error == nil {
+                    current = name
+                    Analytics.capture("app_icon_changed", ["icon": label.lowercased()])
+                }
+            }
+        } label: {
+            VStack(spacing: 6) {
+                Image(image).resizable().frame(width: 64, height: 64)
+                    .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 15, style: .continuous).strokeBorder(on ? .white : .white.opacity(0.15), lineWidth: on ? 3 : 1))
+                Text(label).font(.caption.weight(.semibold)).foregroundStyle(on ? .white : Brand.label)
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(label) app icon")
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 }
