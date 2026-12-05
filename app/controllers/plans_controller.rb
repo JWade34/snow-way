@@ -1,5 +1,7 @@
 # The trip planner: pick dates and who's going, get the best resorts for that trip, and start it in one tap.
 class PlansController < ApplicationController
+  # The iPhone app creates trips from its native Plan tab (no page to carry a form token).
+  skip_forgery_protection only: :create, if: -> { request.headers["X-SnowWay-Native"] == "1" }
   include CrewCookies
 
 
@@ -26,11 +28,24 @@ class PlansController < ApplicationController
     me = join_crew(crew)
     trip = crew.trips.create!(resort: resort, starts_on: starts_on, ends_on: ends_on, created_by: me)
     trip.rsvps.create!(crew_member: me, status: "in") if me
+    return render(json: native_trip(trip, crew, me)) if request.format.json?
     redirect_to trip_page_path(trip.token, created: 1)
   rescue Date::Error, ActiveRecord::RecordInvalid
+    return render(json: { error: "Those dates didn't work. Pick a weekend and try again." }, status: :unprocessable_entity) if request.format.json?
     redirect_to plan_path, alert: "Those dates didn't work. Pick a weekend and try again."
   end
   private
+
+  # The iPhone app's "Send to the crew": the new trip as data, so the app opens the share sheet right away. The claim
+  # link lets the app's web view remember the crew (the trip may have made a new one).
+  def native_trip(trip, crew, me)
+    url = "https://snowway.app/trip/#{trip.token}"
+    going = trip.rsvps.where(status: "in").count
+    key = me && Rails.application.message_verifier(:crew_claim).generate(me.id, purpose: crew.token, expires_in: 2.days)
+    { token: trip.token, url: url, share_url: me ? "#{url}?from=#{me.id}" : url, title: trip.title, dates: trip.dates_label,
+      share_text: "#{trip.title}, #{trip.dates_label}. #{going} of us #{going == 1 ? "is" : "are"} in. Who's coming?",
+      crew_token: crew.token, claim_path: key && crew_claim_path(crew.token, key: key) }
+  end
 
   # Dates someone picked: today or later, at most Trip::MAX_DAYS long.
   def custom_dates

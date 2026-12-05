@@ -70,4 +70,19 @@ class NativePlanApiTest < ActionDispatch::IntegrationTest
   ensure
     ActionController::Base.allow_forgery_protection = false
   end
+
+  test "Send to the crew from the app makes the trip and answers with the share text and a claim link" do
+    ActionController::Base.allow_forgery_protection = true
+    starts = Date.current + 3
+    post "/plan", params: { resort: resorts(:vail).slug, starts_on: starts.iso8601, ends_on: (starts + 1).iso8601 },
+                  headers: { "X-SnowWay-Native" => "1", "Accept" => "application/json", "User-Agent" => "SnowWay/2 SnowWayApp/1.0 (iOS) SnowWayTabs/1" }
+    assert_response :success
+    body = response.parsed_body
+    trip = Trip.find_by(token: body["token"])
+    assert_equal resorts(:vail), trip.resort
+    assert_includes body["share_text"], "1 of us is in"
+    assert_match %r{\A/crew/[a-z0-9]{8}/claim\?key=}, body["claim_path"]
+  ensure
+    ActionController::Base.allow_forgery_protection = false
+  end
 end

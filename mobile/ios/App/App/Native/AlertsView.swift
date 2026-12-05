@@ -253,7 +253,7 @@ struct AlertsView: View {
                 Task { await store.set("deals", on: on) }
             }
             if store.settings.alerts.isEmpty {
-                Text("Turn on an alert first, then pick these.").font(.footnote).foregroundStyle(Brand.muted).padding(.bottom, 12)
+                Text("Turn on powder alerts above to choose these.").font(.footnote).foregroundStyle(Brand.muted).padding(.bottom, 12)
             }
         }
         .padding(.horizontal, 16).padding(.top, 14)

@@ -214,8 +214,12 @@ struct NewCrewView: View {
                 return
             }
             // Remember the crew on this phone (the web view keeps crews the same way the website does).
-            AppShell.current?.web.load(path: m.claimPath)
+            AppShell.rememberCrew(claimPath: m.claimPath)
             Analytics.capture("crew_created", ["from": "native", "pass": pass, "home": home?.slug ?? ""])
+            // Notifications already on: this crew's storm alerts are on too (switch off on the Alerts tab).
+            if NativeAlerts.token != nil, await NativeAlerts.permission() == .authorized {
+                _ = await NativeAlerts.enable(resortId: nil, crewToken: m.token)
+            }
             withAnimation(.snappy) { made = m }
         }
     }

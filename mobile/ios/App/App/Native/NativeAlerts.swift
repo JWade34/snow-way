@@ -42,6 +42,12 @@ enum NativeAlerts {
         if let crewToken { body["crew_token"] = crewToken }
         let ok = await send("POST", body)
         if ok { AppShell.rememberAlert(token: token, resortId: resortId, crewToken: crewToken) }
+        // The first alert anyone turns on also turns on the Thursday Powder Report: once a week, useful, easy to switch
+        // off on the Alerts tab. Gear sales stay off until someone chooses them (Apple: no promotions without opt-in).
+        if ok, !UserDefaults.standard.bool(forKey: "snowway.alertDefaultsApplied") {
+            UserDefaults.standard.set(true, forKey: "snowway.alertDefaultsApplied")
+            _ = await set("weekly", on: true)
+        }
         return ok
     }
 

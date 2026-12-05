@@ -130,6 +130,40 @@ final class PlanStore {
     }
 
     // snowway.app/plan with the same choices, where "Start this trip" makes the trip page for the crew.
+    struct TripMade: Decodable, Identifiable {
+        let token: String
+        let url: String
+        let shareUrl: String
+        let title: String
+        let dates: String
+        let shareText: String
+        let crewToken: String
+        let claimPath: String?
+        var id: String { token }
+        enum CodingKeys: String, CodingKey { case token, url, title, dates; case shareUrl = "share_url", shareText = "share_text", crewToken = "crew_token", claimPath = "claim_path" }
+    }
+
+    // Makes the trip (for the crew, or a new one just for you) in one step, as the website does.
+    func startTrip(_ pick: PlanFeed.Pick) async -> TripMade? {
+        guard let f = feed else { return nil }
+        var parts = URLComponents(url: NativeAPI.base, resolvingAgainstBaseURL: false)!
+        parts.path = "/plan"
+        var form = URLComponents()
+        form.queryItems = [URLQueryItem(name: "resort", value: pick.slug), URLQueryItem(name: "starts_on", value: f.when.startsOn),
+                           URLQueryItem(name: "ends_on", value: f.when.endsOn)] + (crewToken.map { [URLQueryItem(name: "crew", value: $0)] } ?? [])
+        var request = URLRequest(url: parts.url!, timeoutInterval: 15)
+        request.httpMethod = "POST"
+        request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("1", forHTTPHeaderField: "X-SnowWay-Native")
+        request.setValue("SnowWay/2 (iPhone) SnowWayApp/1.0 (iOS) SnowWayTabs/1", forHTTPHeaderField: "User-Agent")
+        request.httpBody = form.percentEncodedQuery?.data(using: .utf8)
+        await CrewPageStore.addCrewCookies(to: &request) // you, in your crew
+        guard let data = try? await NativeAPI.fetch(request), let made = try? JSONDecoder().decode(TripMade.self, from: data) else { return nil }
+        if let claim = made.claimPath { AppShell.rememberCrew(claimPath: claim) } // the phone remembers the crew
+        return made
+    }
+
     func startPath(_ pick: PlanFeed.Pick) -> String {
         guard let f = feed else { return "/plan" }
         var parts = URLComponents()
@@ -175,6 +209,9 @@ struct PlanView: View {
     @State private var choosingPlace = false
     @State private var choosingDates = false
     @State private var stayURL: URL?
+    @State private var tripMade: PlanStore.TripMade?
+    @State private var startingTrip = false
+    @State private var tripFailed = false
     @State private var tick = 0
     @Namespace private var zoom
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -217,6 +254,13 @@ struct PlanView: View {
             .toolbarBackground(.hidden, for: .navigationBar)
             .refreshable { await reload(all: true, force: true) }
             .task { await reload(all: true) }
+            #if DEBUG
+            .task { // screenshots: SNOWWAY_DEMO_TRIP=1 starts a trip at the top pick
+                guard ProcessInfo.processInfo.environment["SNOWWAY_DEMO_TRIP"] != nil else { return }
+                try? await Task.sleep(for: .seconds(4))
+                if let pick = store.feed?.picks.first, let made = await store.startTrip(pick) { tripMade = made }
+            }
+            #endif
             .onAppear { Analytics.screen("plan") }
             #if DEBUG
             .task { // screenshots: SNOWWAY_SHEET=place or dates opens that picker
@@ -244,6 +288,10 @@ struct PlanView: View {
                 }
             }
             .sheet(item: $stayURL) { url in SafariSheet(url: url).ignoresSafeArea() }
+            .sheet(item: $tripMade) { made in TripReadyView(made: made) { tripMade = nil } }
+            .alert("That didn't go through", isPresented: $tripFailed) { Button("OK", role: .cancel) {} } message: {
+                Text("Check your connection and try again.")
+            }
             .sensoryFeedback(.selection, trigger: tick)
         }
         .tint(.white)
@@ -449,10 +497,18 @@ struct PlanView: View {
 
             Button {
                 Analytics.capture("start_trip_tapped", ["resort": pick.slug, "crew": store.crewToken != nil])
-                AppShell.openWeb(store.startPath(pick))
+                startingTrip = true
+                Task {
+                    if let made = await store.startTrip(pick) { tripMade = made } else { tripFailed = true }
+                    startingTrip = false
+                }
             } label: {
-                Label(store.crewToken == nil ? "Start this trip" : "Send to the crew", systemImage: "paperplane.fill")
+                HStack(spacing: 8) {
+                    if startingTrip { ProgressView().tint(Brand.ink) }
+                    Label(store.crewToken == nil ? "Start this trip" : "Send to the crew", systemImage: "paperplane.fill")
+                }
             }
+            .disabled(startingTrip)
             .buttonStyle(PrimaryButtonStyle())
             .accessibilityHint("Makes a trip page you can share")
             Button {
@@ -803,5 +859,41 @@ struct FlowLayout: Layout {
             rows[rows.count - 1].height = max(rows[rows.count - 1].height, size.height)
         }
         return rows
+    }
+}
+
+// The trip is made: share it to the group chat right away, or open its page.
+struct TripReadyView: View {
+    let made: PlanStore.TripMade
+    let done: () -> Void
+
+    var body: some View {
+        VStack(spacing: 18) {
+            Image(systemName: "figure.skiing.downhill").font(.system(size: 44)).foregroundStyle(.white)
+                .padding(.top, 36)
+            Text("\(made.title) is on").font(.largeTitle.weight(.heavy)).multilineTextAlignment(.center)
+                .lineLimit(3).minimumScaleFactor(0.8).fixedSize(horizontal: false, vertical: true)
+            Text("\(made.dates). Send it to the group chat so everyone can say they're in.")
+                .font(.title3).foregroundStyle(Brand.label).multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            ShareLink(item: URL(string: made.shareUrl)!, message: Text(made.shareText)) {
+                Label("Share to group chat", systemImage: "message.fill")
+            }
+            .buttonStyle(PrimaryButtonStyle())
+            .simultaneousGesture(TapGesture().onEnded { Analytics.capture("trip_share_tapped", ["from": "trip_ready"]) })
+            Button("Open the trip page") {
+                done()
+                AppShell.openWeb("/trip/\(made.token)")
+            }
+            .font(.subheadline.weight(.semibold)).foregroundStyle(.white)
+            Spacer()
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity)
+        .background { SkyBackground(mood: .snowing, height: 420).ignoresSafeArea() }
+        .presentationDetents([.fraction(0.6), .large])
+        .sensoryFeedback(.success, trigger: made.token)
+        .preferredColorScheme(.dark)
+        .tint(.white)
     }
 }

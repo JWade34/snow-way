@@ -141,6 +141,12 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         return true
     }
 
+    // Remembers a crew on this phone: opens its one-time claim link in the hidden web view, quietly (no page shows).
+    static func rememberCrew(claimPath: String) {
+        guard let shell = current else { return }
+        shell.load { shell.web.load(path: claimPath) }
+    }
+
     // A native screen pushed in the current tab (a resort from a crew page, say).
     static func push<V: View>(_ view: V) {
         guard let nav = current?.selectedNav else { return }
