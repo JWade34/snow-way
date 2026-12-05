@@ -17,7 +17,37 @@ struct SnowWayWatchApp: App {
     }
 }
 
-let snowCyan = Color(red: 103 / 255, green: 232 / 255, blue: 249 / 255)
+let snowCyan = Color(red: 34 / 255, green: 211 / 255, blue: 238 / 255)
+let iceCyan = Color(red: 165 / 255, green: 243 / 255, blue: 252 / 255)
+let snowGradient = LinearGradient(colors: [.white, iceCyan, snowCyan], startPoint: .top, endPoint: .bottom)
+
+// The same sky as the iPhone app behind a resort: storm gray, snowy slate, or bluebird blue.
+func watchSky(_ resort: SnowWayAPI.Resort) -> LinearGradient {
+    let top: Color = switch resort.skyName {
+    case "storm": Color(red: 74 / 255, green: 88 / 255, blue: 110 / 255)
+    case "snow": Color(red: 34 / 255, green: 66 / 255, blue: 100 / 255)
+    default: Color(red: 22 / 255, green: 96 / 255, blue: 176 / 255)
+    }
+    return LinearGradient(colors: [top, top.opacity(0.35), .black], startPoint: .top, endPoint: .bottom)
+}
+
+// The week as seven little bars.
+struct WatchBars: View {
+    let values: [Double]
+    var height: CGFloat = 16
+    var width: CGFloat = 3.5
+    var body: some View {
+        let top = max(values.max() ?? 0, 1)
+        HStack(alignment: .bottom, spacing: width * 0.7) {
+            ForEach(Array(values.prefix(7).enumerated()), id: \.offset) { _, v in
+                Capsule().fill(v > 0 ? AnyShapeStyle(LinearGradient(colors: [iceCyan, snowCyan], startPoint: .top, endPoint: .bottom)) : AnyShapeStyle(Color.white.opacity(0.2)))
+                    .frame(width: width, height: v > 0 ? max(width, height * v / top) : width)
+            }
+        }
+        .frame(height: height, alignment: .bottom)
+        .accessibilityHidden(true)
+    }
+}
 
 struct PowderList: View {
     @AppStorage(SnowWayAPI.passKey, store: UserDefaults(suiteName: SnowWayAPI.watchGroup)) private var pass = ""
@@ -39,7 +69,7 @@ struct PowderList: View {
                     ProgressView().frame(maxWidth: .infinity)
                 } else if let failure, resorts.isEmpty {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Can't reach Snow Way right now.").font(.footnote)
+                        Text("Can't reach SnowWay right now.").font(.footnote)
                         Text(failure).font(.caption2).foregroundStyle(.secondary)
                         Button("Try again") { Task { await load() } }
                     }
@@ -63,7 +93,7 @@ struct PowderList: View {
         loading = true
         defer { loading = false }
         do {
-            resorts = try await SnowWayAPI.powder(limit: 10, pass: pass.isEmpty ? nil : pass)
+            resorts = try await SnowWayAPI.powder(limit: 10, pass: pass.isEmpty ? nil : pass, daily: true)
             failure = nil
             cached = (try? JSONEncoder().encode(resorts)) ?? Data()
             WidgetCenter.shared.reloadAllTimelines()
@@ -79,12 +109,13 @@ struct ResortRow: View {
 
     var body: some View {
         HStack {
-            VStack(alignment: .leading, spacing: 1) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text("\(rank). \(resort.name)").font(.headline).lineLimit(2)
-                Text(resort.region).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
+                if let d = resort.dailyIn { WatchBars(values: d, height: 12, width: 3) }
+                else { Text(resort.region).font(.caption2).foregroundStyle(.secondary).lineLimit(1) }
             }
             Spacer(minLength: 4)
-            Text("\(resort.next7DaysIn ?? 0)\"").font(.title3.bold()).foregroundStyle(snowCyan)
+            Text("\(resort.next7DaysIn ?? 0)″").font(.system(.title3, design: .rounded).weight(.heavy)).foregroundStyle(snowCyan)
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(rank). \(resort.spokenForecast)")
@@ -98,10 +129,12 @@ struct ResortDetail: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 8) {
                 Text(resort.region).font(.caption2).foregroundStyle(.secondary)
-                Text("\(resort.next7DaysIn ?? 0)\"").font(.system(size: 44, weight: .heavy, design: .rounded)).foregroundStyle(snowCyan)
-                Text("next 7 days").font(.caption).foregroundStyle(.secondary)
+                Text("\(resort.next7DaysIn ?? 0)″").font(.system(size: 52, weight: .heavy, design: .rounded)).foregroundStyle(snowGradient)
+                    .shadow(color: snowCyan.opacity(0.4), radius: 8, y: 2)
+                Text("next 7 days").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                if let d = resort.dailyIn { WatchBars(values: d, height: 34, width: 9).padding(.vertical, 4) }
                 Divider()
-                stat("Next 3 days", "\(resort.next3DaysIn ?? 0)\"")
+                stat("Next 3 days", "\(resort.next3DaysIn ?? 0)″")
                 if let t = resort.tempF { stat("Now", "\(t)°F") }
                 if let m = resort.miles { stat("Distance", "\(m) mi") }
                 Text("Forecast at mid-mountain. Check the resort's report before you drive.")
@@ -110,6 +143,7 @@ struct ResortDetail: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .navigationTitle(resort.name)
+        .containerBackground(watchSky(resort), for: .navigation)
     }
 
     private func stat(_ label: String, _ value: String) -> some View {

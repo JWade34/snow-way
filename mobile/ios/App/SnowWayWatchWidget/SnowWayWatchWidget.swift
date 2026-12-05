@@ -35,25 +35,26 @@ struct TopView: View {
     let entry: TopEntry
 
     private var inches: Int { entry.resort?.next7DaysIn ?? 0 }
-    private var name: String { entry.resort?.name ?? "Snow Way" }
+    private var name: String { entry.resort?.name ?? "SnowWay" }
 
     var body: some View {
         switch family {
         case .accessoryInline:
-            Text("❄︎ \(name) \(inches)\"")
+            Text("❄︎ \(name) \(inches)″")
         case .accessoryCircular:
             VStack(spacing: 0) {
                 Image(systemName: "snowflake").font(.caption2)
-                Text("\(inches)\"").font(.headline.bold()).minimumScaleFactor(0.6)
+                Text("\(inches)″").font(.system(.headline, design: .rounded).weight(.heavy)).minimumScaleFactor(0.6).widgetAccentable()
             }
         case .accessoryCorner:
             Image(systemName: "snowflake").font(.title3)
-                .widgetLabel { Text("\(name) \(inches)\"") }
+                .widgetAccentable()
+                .widgetLabel { Text("\(name) \(inches)″") }
         default:
             VStack(alignment: .leading, spacing: 1) {
                 Label(entry.passName.map { "Most snow on \($0)" } ?? "Most snow this week", systemImage: "snowflake").font(.caption2).foregroundStyle(.secondary)
                 Text(name).font(.headline).lineLimit(1)
-                Text("\(inches)\" next 7 days").font(.body.bold()).foregroundStyle(Color(red: 103 / 255, green: 232 / 255, blue: 249 / 255))
+                Text("\(inches)″ next 7 days").font(.system(.body, design: .rounded).weight(.heavy)).foregroundStyle(Color(red: 34 / 255, green: 211 / 255, blue: 238 / 255)).widgetAccentable()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }

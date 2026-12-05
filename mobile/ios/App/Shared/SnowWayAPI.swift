@@ -30,9 +30,11 @@ enum SnowWayAPI {
         var next7DaysIn: Int?
         var tempF: Int?
         var miles: Int?
+        var dailyIn: [Double]? // the next 7 days, today first (when asked for with daily: true)
 
         enum CodingKeys: String, CodingKey {
             case slug, name, region, miles
+            case dailyIn = "daily_in"
             case next3DaysIn = "next_3_days_in"
             case next7DaysIn = "next_7_days_in"
             case tempF = "temp_f"
@@ -42,8 +44,8 @@ enum SnowWayAPI {
     private struct ResortList: Codable { let resorts: [Resort] }
 
     // pass: epic, ikon, indy, mountain_collective (nil = every resort). near: only resorts within `miles`.
-    static func powder(limit: Int = 5, pass: String? = nil, near: (lat: Double, lng: Double)? = nil, miles: Int = 300) async throws -> [Resort] {
-        var path = "/api/app/powder?limit=\(limit)"
+    static func powder(limit: Int = 5, pass: String? = nil, near: (lat: Double, lng: Double)? = nil, miles: Int = 300, daily: Bool = false) async throws -> [Resort] {
+        var path = "/api/app/powder?limit=\(limit)\(daily ? "&daily=1" : "")"
         if let pass, passNames[pass] != nil { path += "&pass=\(pass)" }
         if let near { path += "&lat=\(near.lat)&lng=\(near.lng)&miles=\(miles)" }
         return try await get(path, as: ResortList.self).resorts
@@ -93,6 +95,13 @@ enum SnowWayAPI {
 }
 
 extension SnowWayAPI.Resort {
+    // The same sky the app shows: storm, snow, or bluebird.
+    var skyName: String {
+        let three = next3DaysIn ?? 0, week = next7DaysIn ?? 0
+        if three >= 8 || week >= 18 { return "storm" }
+        return week > 0 ? "snow" : "bluebird"
+    }
+
     // "12 inches in the next 3 days, 20 this week" in words Siri reads naturally.
     var spokenForecast: String {
         let three = next3DaysIn ?? 0, week = next7DaysIn ?? 0
