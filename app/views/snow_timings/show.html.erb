@@ -75,6 +75,29 @@
       </table>
     </div>
 
+    <% others = SnowTiming.all %>
+    <% if others.size > 1 %>
+      <h2 class="text-xl font-bold mb-2">How <%= t.name %> compares</h2>
+      <p class="text-slate-400 text-sm mb-4">The same measurements for every area we cover, so the months line up. Percent of days with new snow.</p>
+      <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
+        <table class="w-full text-sm">
+          <caption class="sr-only">Snowiest month and share of days with new snow in November and April, by ski area</caption>
+          <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2">Area</th><th scope="col" class="px-3 py-2">Snowiest month</th><th scope="col" class="px-3 py-2 text-right">Nov</th><th scope="col" class="px-3 py-2 text-right">Apr</th><th scope="col" class="px-3 py-2 text-right hidden sm:table-cell">Season water</th></tr></thead>
+          <tbody class="divide-y divide-slate-800">
+            <% others.sort_by { |x| -x.season_water }.each do |x| %>
+              <tr class="<%= x.name == t.name ? "bg-cyan-500/10" : "" %>">
+                <th scope="row" class="px-3 py-2 text-left font-semibold"><% if x.name == t.name %><%= x.name %><% else %><%= link_to x.name, snow_timing_path(x), class: "hover:text-cyan-300 underline underline-offset-2" %><% end %></th>
+                <td class="px-3 py-2 text-slate-300"><%= x.month_name(x.snowiest_month) %></td>
+                <td class="px-3 py-2 text-right"><%= x.odds[11] %>%</td>
+                <td class="px-3 py-2 text-right"><%= x.odds[4] %>%</td>
+                <td class="px-3 py-2 text-right text-slate-300 hidden sm:table-cell"><%= x.season_water %> in</td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+
     <h2 class="text-xl font-bold mb-3">What this means for a trip</h2>
     <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-10">
       <li><strong class="text-white">Most snow:</strong> <%= t.month_name(s) %>. <% if best %>For the month with the best odds of a powder day, see the <%= link_to "best time to ski in #{t.name}", state_best_time_path(best), class: "text-cyan-300 underline underline-offset-2" %>.<% end %></li>

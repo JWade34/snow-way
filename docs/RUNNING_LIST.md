@@ -26,8 +26,8 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 | # | What | Owner | Status |
 |---|---|---|---|
 | 11 | Regional forecast pages: 7-day forecast answer and forecast wording on the state and Tahoe pages (done 12/4). Next: check rankings in 2 weeks | C | Done 12/4, recheck Dec 18 |
-| 12 | **Design push (top priority, J 12/4):** native iPhone screens (Powder, Near me, resort forecast) with iOS-native feel, on local branch `native-ios` for Justin to review before anything ships. Goal: Apple featuring nomination and design recognition this season | C builds, J reviews | In progress |
-| 13 | Apple featuring nomination for Presidents' Day, due by Jan 15 | J (C drafts) | Not started |
+| 12 | **Design push (top priority, J 12/4):** native iPhone app 2.0 on local branch `native-ios` (not pushed). Done: native tab bar, Powder, Near me, resort forecast with chart, native welcome, one-tap alerts, native Crew tab, motion. Round 3 (12/4, design-award pass): touch-and-drag snow chart, skies that match the forecast, Liquid Glass, cyan only for snow, simpler resort header, storm countdown on the Lock Screen. Round 4 (12/5): zoom into a resort, snow that piles up on storm cards, a first launch you drag, audio graph and big-text layouts, snow map, widgets and Watch restyled, iPad support, native Plan and Alerts tabs. App icon: 3 directions waiting on J's pick. Next: Justin picks the icon and reviews in the Simulator, test on a real iPhone, iPad screenshots, then TestFlight. Notes: `docs/design/native-ios.md` on the branch | J reviews, then C | Ready for review |
+| 13 | Apple featuring nomination for Presidents' Day (Feb 15), due by Jan 15. Needs 2.0 live first | J (C drafted it) | Draft on the `native-ios` branch |
 | 14 | Forecaster round 2: Chris Tomer, SnowAlarm, Matt's Weather Rapport, Jim Woodmencey, Hudson Valley Weather, Eastside Weather | C drafts, J sends | After round 1 replies |
 | 15 | Pass partner pitch (copy of the Slopes deal) to Mountain Collective and regional passes. Indy waits for 2027-28 (it bundles OpenSnow through Jan 31, 2027) | C drafts, J sends | Not started |
 | 16 | "I called it" card: forecast vs reported, only from real recorded numbers | C | Idea |
@@ -58,7 +58,9 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 - Partnerships with ski tracking apps; GPS tracking like Slopes.
 
 ## Done (recent)
+- 12/4: Crew invites join on open. Friends who opened an invite and tapped Download app were landing in the app with no crew. Now opening the link joins them (name and pass are one optional step), "Get it" carries their spot into the app, and /admin/crews shows opened, app taps and joined for each crew. The 2.0 app also offers Paste on first launch (local branch).
 
+- 12/4: Search Console content gaps, batch 1: snowmobiling (cost and where to go), ski-in/ski-out (slopeside areas at 44 resorts), all-inclusive (vacations wording), cited reviewer picks for snowboard bindings, ski pants and snow boots, famous apres bars, snowboard wax no-iron FAQ.
 - 12/4: Storm call and weekend region share cards with captions and tagged links; crew page leads with "Share to group chat".
 - 12/4: Forecaster pitch drafts, round 1 (5 forecasters).
 - 12/4: Founding membership (Stripe link-out, webhook, thanks page), dated stay page for storm trips, alert opt-in sample notification, Open Settings button for blocked alerts.

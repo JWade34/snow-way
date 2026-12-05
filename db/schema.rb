@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_230000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_05_030000) do
   create_table "affiliate_clicks", force: :cascade do |t|
     t.string "page_path", null: false
     t.string "merchant", null: false
@@ -102,6 +102,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_230000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "home_resort_id"
+    t.integer "invite_opens", default: 0, null: false
+    t.integer "app_taps", default: 0, null: false
     t.index ["home_resort_id"], name: "index_crews_on_home_resort_id"
     t.index ["token"], name: "index_crews_on_token", unique: true
   end

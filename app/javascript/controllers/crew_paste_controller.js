@@ -1,9 +1,10 @@
 import { Controller } from "@hotwired/stimulus"
 
 // Carries a crew from Safari into the app without typing a link.
-//   copy:  Safari's "Get the app" button copies the crew link on the way to the App Store.
-//   paste: the app's Crew tab reads it back ("Allow Paste?") and opens that crew's "Which one is you?".
-const CREW = /snowway\.app\/crew\/[a-z0-9]{8}/i
+//   copy:  Safari's "Get it" button copies a link to your own spot (a claim link) on the way to the App Store.
+//   paste: the app's Crew tab reads it back ("Allow Paste?") and opens the crew as you. A plain crew link
+//          (pasted from a text) opens that crew's "Which one is you?".
+const CREW = /snowway\.app\/crew\/[a-z0-9]{8}(\/claim\?key=[^\s]+)?/i
 
 export default class extends Controller {
   static targets = ["input", "status"]
