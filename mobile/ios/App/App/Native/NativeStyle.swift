@@ -312,12 +312,16 @@ struct SnowChart: View {
     }
 }
 
+enum ZoomTransition { static let enabled = false }
+
 // MARK: - Round 4: the zoom into a resort, audio graphs, loading placeholders, the storm rumble
 
 extension View {
     // A card or row that a resort's forecast zooms out of (iOS 18 and later; a normal push before that).
+    // Off for now (12/5): on iOS 26 phones the zoom broke swipe-back (Apple forum reports match), and swiping back
+    // matters more. Turn back on once Apple fixes it.
     @ViewBuilder func zoomSource(_ id: String, in ns: Namespace.ID, radius: CGFloat = 0) -> some View {
-        if #available(iOS 18.0, *) {
+        if ZoomTransition.enabled, #available(iOS 18.0, *) {
             self.matchedTransitionSource(id: id, in: ns) { $0.clipShape(RoundedRectangle(cornerRadius: radius, style: .continuous)) }
         } else {
             self
@@ -325,7 +329,7 @@ extension View {
     }
 
     @ViewBuilder func zoomDestination(_ id: String, in ns: Namespace.ID) -> some View {
-        if #available(iOS 18.0, *) {
+        if ZoomTransition.enabled, #available(iOS 18.0, *) {
             self.navigationTransition(.zoom(sourceID: id, in: ns))
         } else {
             self
