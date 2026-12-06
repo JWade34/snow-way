@@ -30,6 +30,7 @@ cities:
   indianapolis: { name: Indianapolis, state: Indiana, lat: 39.7686, lon: -86.1581, near: true }
   detroit: { name: Detroit, state: Michigan, lat: 42.3317, lon: -83.0458, near: true }
   milwaukee: { name: Milwaukee, state: Wisconsin, lat: 43.05, lon: -87.95, near: true }
+  buffalo: { name: Buffalo, state: New York, lat: 42.8864, lon: -78.8781, near: true }
   st-louis: { name: St. Louis, state: Missouri, lat: 38.6272, lon: -90.1978, near: true }
 states:
   texas: { name: Texas, cities: [dallas, houston, austin, san-antonio] }

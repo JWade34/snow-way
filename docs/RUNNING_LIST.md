@@ -22,6 +22,12 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 | 10 | Google Play: wait for review. Claude then checks the pre-launch report | J then C | Submitted 12/4 |
 
 ## Next (before the January search peak)
+- **Remaining local ski areas (from Wikipedia's US list, 12/6):** 130 added 12/6. Still missing, each needs coordinates, lift elevations or a 2026-27 source before it can go in:
+  - No coordinates found (57): Eaton Mountain, Lonesome Pine Trails, Blue Hills Ski Area, Easton Ski Area, Otis Ridge, Ski Ward, Kanc Rec Area, Mount Eustis, Red Hill Ski Club, The Balsams Wilderness, Beartown Ski Area, Big Tupper Ski Area, Hickory Ski Center, Oak Mountain, Royal Mountain, Snow Ridge Ski Resort, Swain, Thunder Ridge Ski Area, Toggenburg Mountain, Ski Denton, Mount Aggie Ski Slope, Ski Four Lakes, Ski Snowstar, Mt. Crescent Ski Area, Challenge Mountain, Hickory Hills Ski Area, Mulligan's Hollow Ski Bowl, Otsego Club & Resort, Petoskey Winter Sports Park, Swiss Valley Ski and Snowboard Area, Treetops Resort, Book Across the Bay, Camp 10, Kettlebowl, Keyes Peak, Navarino Slopes, Powers Bluff, Standing Rocks, Telemark Lodge, Triangle Sports Area, Elk Ridge Ski Area, Mount Lemmon Ski Valley, Sunrise Park Resort, Howelsen Hill Ski Area, Pajarito Mountain, Shell, Majestic Heli Ski, Ski Land, Alta Sierra, Buckhorn Ski Club, Donner Ski Ranch, Mount Shasta Ski Park, Mount Waterman, Las Vegas Ski and Snowboard Resort (Lee Canyon), Mount Rose, Hurricane Ridge, Meany Lodge
+  - No lifts mapped in OpenStreetMap (22): Pleasant Mountain, Strafford, Brattleboro, Woods Valley Ski Resort, Schwenksville, The Homestead, Raging Buffalo Snowboard Park, Sleepy Hollow Sports Park, Blackhawk Ski Club, Nordic Mountain, Sandpoint, Blacktail Mountain, Nordic Valley, Ten Sleep, Cokeville, Cody, Arctic Valley, Moose Mountain, Echo Valley, Summit Central, Summit East, Summit West
+  - Unverified for 2026-27 or no official site (27): Mount Jefferson Ski Area, Pinnacle Ski Club, Abenaki Ski Area, Arrowhead, Franklin Veterans Memorial Recreation Area, Storrs Hill, Bellows Falls, St. Albans, Lyndon, Middlebury College Snow Bowl, Plymouth Notch, Brantling Ski Slopes, Boyce Park, Ski Big Bear, Cloudmont Ski & Golf Resort, Oglebay Resort, Mt. McSauba Recreation Area, Mount Itasca, Chapman Hill Ski Area, Cranor Ski Area, Hesperus Ski Area, Lake City Ski Hill, Cottonwood Butte, Bear Paw Ski Bowl, Elko Snobowl Ski and Bike Park, Warner Canyon, Sitzmark Ski Area
+- **Recheck opening status** for the ~29 resorts still unverified (Mid-Atlantic, Midwest) once they post dates; DCSki and resort snow reports are the best sources.
+- **Mexico page follow-ups:** confirm end dates for the "operating now" routes in January; add MEX-DEN airline press releases if they appear.
 
 | # | What | Owner | Status |
 |---|---|---|---|
@@ -73,6 +79,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 - **Affiliate revenue on admin (later, Justin asked 12/5):** clicks are already tracked by merchant and page. Build revenue when the first commission shows in any network dashboard: start with a monthly manual entry per program (Stay22, Impact/REI, AvantLink, Amazon), then pull reports by API for the biggest earner. Goal: revenue per click by page, to steer content.
 
 ## Done (recent)
+- 12/6: 130 more local ski areas nationwide (365 resorts), Buffalo/Chicago/Detroit/Milwaukee/St. Louis city pages, Spanish /esquiar-desde-mexico, 14 more opening statuses, single-point forecasts for small hills (Open-Meteo budget).
 - 12/5 night: App Store 2.0 screenshots for every size (6.9", 6.3", Duo outer and inner, iPad 13") with pop-out cards;
   share images redone (data-first link preview and alert picture, cyan poster for Save image and crew cards); Plan
   When/Where/Who card, resorts-by-state picker, "You" on trips, clear powder alert on-state, crew faces for big crews;

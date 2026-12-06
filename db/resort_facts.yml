@@ -416,9 +416,9 @@ resorts:
       ; https://mountaincollective.com/
     other_passes:
     - mountain_collective
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-28
+    opening_status: opened
+    opening_source: https://snowbrains.com/where-to-ski-in-the-northeast-resorts-open-and-planned-opening-dates-for-december-2026/
   mt-bachelor:
     pass: ikon
     pass_note: 7 days on Ikon Pass, 5 on Ikon Base Pass
@@ -850,9 +850,9 @@ resorts:
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-15
+    opening_status: opened
+    opening_source: https://www.dcski.com/articles/1865
   belleayre:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
@@ -1043,9 +1043,9 @@ resorts:
     pass_note: Unlimited on Epic Pass and Epic Local Pass
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-05
+    opening_status: opened
+    opening_source: https://www.skinh.com/conditions
   mount-sunapee:
     pass: epic
     pass_note: Unlimited on Epic Pass and Epic Local Pass
@@ -1061,9 +1061,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-28
+    opening_status: opened
+    opening_source: https://snowbrains.com/where-to-ski-in-the-northeast-resorts-open-and-planned-opening-dates-for-december-2026/
   cranmore:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
@@ -1087,9 +1087,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-12
+    opening_status: scheduled
+    opening_source: https://www.skinh.com/conditions
   bolton-valley:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; on Indy Pass
@@ -1549,9 +1549,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-11
+    opening_status: scheduled
+    opening_source: https://visitpenticton.com/news-winter-season-2027/
   mount-washington-alpine-resort:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; on Indy Pass
@@ -1823,9 +1823,9 @@ resorts:
     pass_note:
     pass_source: https://www.buckhill.com/
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-28
+    opening_status: opened
+    opening_source: https://www.skicentral.com/minnesota-skireport.html
   hyland-hills:
     pass: independent
     pass_note: Two days on Indy Base Pass
@@ -1840,9 +1840,9 @@ resorts:
     pass_note:
     pass_source: https://www.welchvillage.com/
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-29
+    opening_status: opened
+    opening_source: https://www.skicentral.com/minnesota-skireport.html
   trollhaugen:
     pass: independent
     pass_note:
@@ -1919,6 +1919,1083 @@ resorts:
     pass: epic
     pass_note: Epic Pass resort (Vail Resorts)
     pass_source: https://www.epicpass.com/
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  kissing-bridge:
+    pass: independent
+    pass_note: Not on the Ikon destinations list. Epic list page sat behind a Vail waiting
+      room and was not read.
+    pass_source: https://www.ikonpass.com/en/destinations
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  wild-mountain:
+    pass: independent
+    pass_note: Not on the Ikon destinations list or the Indy Pass resort list. Epic
+      list page sat behind a Vail waiting room and was not read.
+    pass_source: https://www.ikonpass.com/en/destinations
+    other_passes: []
+    opening_date: 2026-11-14
+    opening_status: opened
+    opening_source: https://www.skicentral.com/minnesota-skireport.html
+  sunburst:
+    pass: independent
+    pass_note: On Indy Pass. Not on the Ikon destinations list. Epic list page sat behind
+      a Vail waiting room and was not read.
+    pass_source: https://www.indyskipass.com/our-resorts/sunburst-ski-area
+    other_passes:
+    - indy
+    opening_date: 2026-11-27
+    opening_status: opened
+    opening_source: https://www.skicentral.com/wisconsin-skireport.html
+  alpine-valley-wi:
+    pass: independent
+    pass_note: Not on the Ikon destinations list or the Indy Pass resort list. Epic
+      list page sat behind a Vail waiting room and was not read.
+    pass_source: https://www.ikonpass.com/en/destinations
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  mohawk-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  big-rock:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  titcomb-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  bousquet:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  campton-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  crotched-mountain:
+    pass: epic
+    pass_note: Epic Pass mountain (Vail Resorts)
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  mcintyre:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  ragged-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  tenney-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  whaleback:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  saskadena-six:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  wisp:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  catamount:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  plattekill-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  song-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  west-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  appalachian-ski-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  hatley-pointe:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  winterplace:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  caberfae-peaks:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  buena-vista:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  detroit-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  giants-ridge:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  ski-gull:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  frost-fire:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  cascade-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  christie-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  mountain-top-at-grand-geneva:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  kendall-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  soldier-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  great-divide:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  showdown:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  sandia-peak:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  cherry-peak:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  snowy-range:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  white-pine:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  eaglecrest:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  mt-baldy:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  tahoe-donner-downhill:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  anthony-lakes:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  ferguson-ridge:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  willamette-pass:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  leavenworth-ski-hill:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  loup-loup-ski-bowl:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  ski-bluewood:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  chestnut-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  villa-olivia:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  seven-oaks:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date: 2026-11-28
+    opening_status: opened
+    opening_source: https://www.skicentral.com/iowa-skireport.html
+  sundown-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  bittersweet:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  marquette-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  mont-ripley:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  mt-zion:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  norway-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  pine-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  porcupine-mountains:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  ski-brule:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date: 2026-11-25
+    opening_status: opened
+    opening_source: https://www.skicentral.com/michigan-skireport.html
+  snow-snake:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  snow-river-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  timber-ridge:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  chester-bowl-park:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  coffee-mill:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  mount-kato:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  huff-hills:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  great-bear-recreation-park:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  bruce-mound:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  devils-head:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  mont-du-lac:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  mt-ashwabay:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  mt-lacrosse:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  nutt-hill:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  tyrol-basin:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date: 2026-11-28
+    opening_status: opened
+    opening_source: https://www.skicentral.com/wisconsin-skireport.html
+  whitecap-mountains:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  echo-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  ski-granby-ranch:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  kelly-canyon:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  pomerelle:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date: 2026-12-05
+    opening_status: opened
+    opening_source: https://www.pomerelle.com/season-passes
+  rotarun:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  snowhaven:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  maverick-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  teton-pass:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  turner-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  ski-cloudcroft:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  hogadon:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  hilltop:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  mount-eyak:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  skeetawk:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date: 2026-11-28
+    opening_status: opened
+    opening_source: https://skeetawk.com/
+  badger-pass:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  bear-valley:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  granlibakken:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  snow-valley:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  cooper-spur:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  mount-hood-skibowl:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  mount-southington:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  ski-sundown:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  big-moose:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  camden-snow-bowl:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  hermon-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  lost-valley:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  mount-abram:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  quoggy-jo:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  saddleback-maine:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date: 2026-12-04
+    opening_status: opened
+    opening_source: https://www.saddlebackmaine.com/mountain-report
+  berkshire-east:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  butternut:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  nashoba-valley:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  ski-bradford:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  dartmouth-skiway:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  granite-gorge:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  king-pine:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  yawgoo-valley:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  ascutney-outdoors:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  bromley-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  burke-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  cochrans:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  northeast-slopes:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  pico-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  quechee-lakes:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  campgaw-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  dry-hill:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  labrador-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  mount-peter:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  mccauley-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  titus-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  willard-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  victor-constant:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  blue-knob:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  mount-pleasant-of-edinboro:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  tussey-mountain:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  sapphire-valley:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  bryce:
+    pass: independent
+    pass_note: Independent. Not a Vail Resorts (Epic) mountain
+    pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
     opening_date:
     opening_status:
