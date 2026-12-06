@@ -106,8 +106,9 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
     private(set) var permissionProblem: String?
 
     private let manager = CLLocationManager()
-    private let altimeter = CMAltimeter()
-    private let motion = CMMotionActivityManager()
+    // Made only when a day starts: on some iOS versions just creating these can show the motion prompt.
+    private var altimeter: CMAltimeter?
+    private var motion: CMMotionActivityManager?
     private var background: AnyObject? // CLBackgroundActivitySession on iOS 17+
     private var samples: [Sample] = []
     private var writer: RawLogWriter?
@@ -119,7 +120,6 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
     override init() {
         super.init()
         manager.delegate = self
-        manager.activityType = .fitness
         manager.desiredAccuracy = kCLLocationAccuracyBest
         manager.distanceFilter = kCLDistanceFilterNone
         manager.pausesLocationUpdatesAutomatically = false
@@ -150,18 +150,26 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
         Analytics.capture("ski_day_started", ["sport": sport.rawValue])
     }
 
+    private var sensorsOn = false
+
     private func beginSensors() {
+        sensorsOn = true
+        manager.activityType = .fitness // set only now: fitness mode uses the motion chip, which asks for motion access
         manager.allowsBackgroundLocationUpdates = true
         manager.showsBackgroundLocationIndicator = true
         manager.startUpdatingLocation()
         if #available(iOS 17.0, *) { background = CLBackgroundActivitySession() }
         if CMAltimeter.isRelativeAltitudeAvailable() {
+            let altimeter = CMAltimeter()
+            self.altimeter = altimeter
             altimeter.startRelativeAltitudeUpdates(to: .main) { [weak self] data, _ in
                 guard let data else { return }
                 MainActor.assumeIsolated { self?.baro = data.relativeAltitude.doubleValue }
             }
         }
         if CMMotionActivityManager.isActivityAvailable() {
+            let motion = CMMotionActivityManager()
+            self.motion = motion
             motion.startActivityUpdates(to: .main) { [weak self] a in
                 guard let a else { return }
                 let code: Sample.Motion = a.automotive ? .automotive : a.cycling ? .cycling : a.running ? .running
@@ -218,10 +226,15 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
     func stop(resortName: String?, resortSlug: String?) async {
         guard state == .recording else { return }
         state = .finishing
-        manager.stopUpdatingLocation()
-        manager.allowsBackgroundLocationUpdates = false
-        altimeter.stopRelativeAltitudeUpdates()
-        motion.stopActivityUpdates()
+        if sensorsOn { // stopping sensors that never started can itself make iOS ask for motion access
+            manager.stopUpdatingLocation()
+            manager.allowsBackgroundLocationUpdates = false
+            altimeter?.stopRelativeAltitudeUpdates()
+            motion?.stopActivityUpdates()
+            altimeter = nil
+            motion = nil
+            sensorsOn = false
+        }
         if #available(iOS 17.0, *) { (background as? CLBackgroundActivitySession)?.invalidate() }
         background = nil
         writer?.flush()
@@ -266,8 +279,9 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
                 guard state == .recording else { return }
                 samples.append(contentsOf: day[chunk..<min(chunk + 30, day.count)])
                 measure(force: true)
-                try? await Task.sleep(for: .milliseconds(1000 / 30 * 30 / 30))
+                try? await Task.sleep(for: .milliseconds(33))
             }
+            if ProcessInfo.processInfo.environment["SNOWWAY_REPLAY"] == "end" { await stop(resortName: "Alta", resortSlug: "alta") }
         }
     }
     #endif
