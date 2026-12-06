@@ -16,12 +16,12 @@
 <% dated = ->(list) { ChristmasTown.by_date(list) } %>
 <% snowy = resorts.filter_map { |r| (o = odds.(r)) && "#{r.name} gets new snow on about #{dec.powder_days(o)} of 31 December days" } %>
 <% faqs = [] %>
-<% faqs << { question: "What is there to do in #{t.name} at Christmas?", answer: xmas_events.any? ? "#{xmas_events.first(4).map { |e| "#{sn.(e["name"])} (#{fmt.(e["date"])})" }.to_sentence}, plus skiing and riding at #{resorts.map(&:name).to_sentence}." : "Skiing and riding at #{resorts.map(&:name).to_sentence}, plus New Year's Eve#{t.nye.any? ? " (#{t.nye.map { |e| sn.(e["name"]) }.to_sentence})" : ""}." } %>
+<% faqs << { question: "What is there to do in #{t.name} at Christmas?", answer: xmas_events.any? ? "#{xmas_events.first(4).map { |e| "#{sn.(e["name"])} (#{fmt.(e["date"])})" }.to_sentence}, plus #{t.nearby? ? "skiing nearby at" : "skiing and riding at"} #{resorts.map(&:name).to_sentence}." : "Skiing and riding at #{resorts.map(&:name).to_sentence}, plus New Year's Eve#{t.nye.any? ? " (#{t.nye.map { |e| sn.(e["name"]) }.to_sentence})" : ""}." } %>
 <% faqs << { question: "Is there snow in #{t.name} at Christmas?", answer: snowy.any? ? "Usually, but late December is still early season. From 10 seasons of station data, #{snowy.to_sentence}. Check the 7-day forecast the week before you go." : "Late December is early season, so coverage varies by year. Check the 7-day forecast the week before you go." } %>
 <% faqs << { question: "Is there usually deep snow in #{t.name} on Christmas Day?", answer: "From USDA SNOTEL measurements every Christmas since #{WhiteChristmas.first_year}: #{white.map { |w| "#{w.resort.name} had 2 feet or more on the ground on December 25 in #{w.deep}% of years, about #{w.median} inches in a typical year" }.to_sentence}." } if white.any? %>
 <% faqs << { question: "Are the ski lifts open on Christmas Day in #{t.name}?", answer: t.christmas_day.map { |n| n["text"] }.join(" ") } if t.christmas_day.any? %>
 <% faqs << { question: "Can I use my Epic or Ikon pass in #{t.name} over Christmas?", answer: resorts.map { |r| "#{r.name}: #{ChristmasScorecard.pass_label(r).sub(". ", ". The ")}." }.join(" ") + " The full Epic Pass and full Ikon Pass have no blackout dates." } %>
-<% faqs << { question: "Is #{t.name} busy at Christmas?", answer: "Yes. December 26 to January 1 is the busiest stretch of the ski season, which is why the Epic and Ikon local and base passes black out those dates at many resorts. Get to the lifts at opening, ski through lunch, and book dinners and lessons ahead." } %>
+<% faqs << { question: "Is #{t.name} busy at Christmas?", answer: t.nearby? ? "Yes, on December weekends most of all. #{t.name} sets up traffic teams on Saturdays and its parking fills fast, so come midweek if you can or use the free park-and-ride shuttle. On the slopes nearby, December 26 to January 1 is the busiest stretch of the ski season." : "Yes. December 26 to January 1 is the busiest stretch of the ski season, which is why the Epic and Ikon local and base passes black out those dates at many resorts. Get to the lifts at opening, ski through lunch, and book dinners and lessons ahead." } %>
 <% faqs << { question: "What does #{t.name} do for New Year's Eve?", answer: t.nye.map { |e| "#{sn.(e["name"])} (#{fmt.(e["date"])})" }.to_sentence + "." } if t.nye.any? %>
 <% faqs << { question: "When should I book a Christmas trip to #{t.name}?", answer: "As early as you can. Christmas to New Year's is the busiest week of the ski season, and lodging close to the lifts sells out first. Reserve ski school and rentals ahead too." } %>
 <% faqs << { question: "What airport do you fly into for #{t.name}?", answer: "#{t.airports.to_sentence}." } if t.airports.any? %>
@@ -60,7 +60,7 @@
           <% rows.select(&:dec_days).each do |w| %><tr><th scope="row" class="px-3 py-2 text-left text-slate-400 font-normal align-top">December snow days, <%= w.resort.name %></th><td class="px-3 py-2 text-slate-200">About <%= w.dec_days %> of 31 days get new snow</td></tr><% end %>
           <% resorts.each do |r| %><tr><th scope="row" class="px-3 py-2 text-left text-slate-400 font-normal align-top">Passes at <%= r.name %></th><td class="px-3 py-2 text-slate-200"><%= ChristmasScorecard.pass_label(r) %></td></tr><% end %>
           <% if t.christmas_day.any? %><tr><th scope="row" class="px-3 py-2 text-left text-slate-400 font-normal align-top">Lifts on Christmas Day</th><td class="px-3 py-2 text-slate-200"><%= t.christmas_day.first["text"] %></td></tr><% end %>
-          <tr><th scope="row" class="px-3 py-2 text-left text-slate-400 font-normal align-top">Busiest days</th><td class="px-3 py-2 text-slate-200">December 26 to January 1</td></tr>
+          <tr><th scope="row" class="px-3 py-2 text-left text-slate-400 font-normal align-top">Busiest days</th><td class="px-3 py-2 text-slate-200"><%= t.nearby? ? "December weekends in town; December 26 to January 1 on the slopes" : "December 26 to January 1" %></td></tr>
           <% if t.airports.any? %><tr><th scope="row" class="px-3 py-2 text-left text-slate-400 font-normal align-top">Fly into</th><td class="px-3 py-2 text-slate-200"><%= t.airports.to_sentence %></td></tr><% end %>
         </tbody>
       </table>
@@ -103,7 +103,7 @@
       </div>
     <% end %>
 
-    <h2 class="text-xl font-bold mb-3">Snow at Christmas: <%= t.name %> ski resorts</h2>
+    <h2 class="text-xl font-bold mb-3">Snow at Christmas: <%= t.nearby? ? "ski resorts near #{t.name}" : "#{t.name} ski resorts" %></h2>
     <div class="overflow-x-auto border border-slate-700 rounded-xl mb-8">
       <table class="w-full text-sm">
         <caption class="sr-only"><%= t.name %> ski resorts: Christmas Day snow depth odds, December snow days, this week's snow and season status</caption>

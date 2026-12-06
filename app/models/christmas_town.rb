@@ -1,6 +1,8 @@
 # "Christmas in [ski town]" pages (2026-11-24). Facts live in db/christmas_towns.yml, each event with a source;
 # snow odds come from the same December station data as the Christmas page. Searches (Dec 2025): Aspen 8,100,
-# Breckenridge 5,400, Tahoe 4,400, Vail 3,600, Park City 3,600, plus New Year's Eve versions.
+# Breckenridge 5,400, Tahoe 4,400, Vail 3,600, Park City 3,600, plus New Year's Eve versions. Added 12/5: Stowe and
+# Big Bear 2,400, Banff and Jackson Hole 1,900, Winter Park 1,600, Telluride 1,300, and Leavenworth (60,500 in
+# December, 74,000 in November): a holiday village, not a ski town, so its resorts are marked nearby.
 class ChristmasTown
   FILE = Rails.root.join("db/christmas_towns.yml")
 
@@ -23,6 +25,8 @@ class ChristmasTown
   def resort_notes = Array(h["resort_notes"])
   def airports = Array(h["airports"])
   def christmas_day = Array(h["christmas_day"])
+  # A holiday town whose ski resorts are a drive away (Leavenworth), not in town.
+  def nearby? = h["nearby"] == true
 
   # First concrete date of an event ("annual: Dec 24" counts as Dec 24 this season), for sorting and Event schema.
   def self.first_date(raw)

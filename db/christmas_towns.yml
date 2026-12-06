@@ -918,3 +918,111 @@ towns:
         the lifts run on Christmas Day. It does not publish separate Christmas Day
         hours.
       source: https://www.winterparkresort.com/the-mountain/hours-of-operation
+  leavenworth:
+    name: Leavenworth
+    state: Washington
+    place: Leavenworth, Washington
+    resorts:
+    - stevens-pass
+    - mission-ridge
+    events:
+    - name: 'Village of Lights: Christmastown festivities, daily (lights on 6am to
+        11pm, and they stay up through February)'
+      date: 2026-11-27 to 2026-12-24
+      place: Downtown Leavenworth and Front Street Park
+      source: https://leavenworth.org/christmastown
+    - name: Food vendors in Front Street Park, daily 10am to 7pm
+      date: 2026-11-27 to 2026-12-24
+      place: Front Street Park
+      source: https://leavenworth.org/christmastown
+    - name: 'Live music in the Gazebo: Fridays 4pm to 8pm, Saturdays and Sundays 11am
+        to 6pm'
+      date: 2026-11-27 to 2026-12-24
+      place: Front Street Park Gazebo
+      source: https://leavenworth.org/christmastown
+    - name: Strolling carolers, Monday to Thursday, 5pm to 7pm
+      date: 2026-12-01 to 2026-12-23
+      place: Downtown Leavenworth
+      source: https://leavenworth.org/christmastown
+    - name: Santa, Mrs. Claus, Rudolph, Frosty and friends arrive at the Gazebo at
+        noon
+      date: 2026-12-05, 2026-12-06, 2026-12-12, 2026-12-13, 2026-12-19, 2026-12-20
+      place: Front Street Park Gazebo
+      source: https://leavenworth.org/christmastown
+    - name: Merry Christmas From Leavenworth Concert, 7pm ($5)
+      date: '2026-12-05'
+      place: Leavenworth Festhalle
+      source: https://leavenworth.org/christmastown
+    - name: The Jewel Tones Motown Show, 8pm ($15)
+      date: '2026-12-12'
+      place: Leavenworth Festhalle
+      source: https://leavenworth.org/christmastown
+    - name: Manuela Horn and Her Slay Belles, 5pm to 6:30pm ($15, kids 12 and under
+        $5)
+      date: 2026-12-20, 2026-12-22
+      place: Leavenworth Festhalle
+      source: https://leavenworth.org/christmastown
+    - name: Christmas on the Mountain at Mission Ridge, 11am to 7pm
+      date: '2026-12-19'
+      place: Mission Ridge Ski and Board Resort, Wenatchee
+      source: https://missionridge.com/events
+    - name: 'Christmas Eve early close: Festhalle closes at 3pm, Gazebo music ends
+        at 4pm, no carolers'
+      date: '2026-12-24'
+      place: Downtown Leavenworth
+      source: https://leavenworth.org/christmastown
+    nye:
+    - name: New Year's Eve night skiing at Mission Ridge, 4pm to 9pm (day skiing 9am
+        to 4pm)
+      date: '2026-12-31'
+      place: Mission Ridge Ski and Board Resort, Wenatchee
+      source: https://www.missionridge.com/operating-schedule
+    resort_notes:
+    - text: Mission Ridge opened its 2026-27 season, its 60th, on Friday, Nov. 27,
+        2026.
+      source: https://www.fox13seattle.com/news/ski-report-mission-ridge-opens-thanksgiving
+    - text: Mission Ridge plans all chairs open 9am to 4pm daily from Dec. 20, 2026
+        to Jan. 2, 2027, with night skiing 4pm to 9pm Dec. 26 to Jan. 2. Christmas
+        Eve hours are 9am to 2pm.
+      source: https://www.missionridge.com/operating-schedule
+    - text: Stevens Pass targeted Friday, Dec. 4, 2026 for opening day, conditions
+        permitting. Its own hours page still lists 2026-27 lift dates and hours as
+        TBD.
+      source: https://komonews.com/news/local/crystal-mountain-ski-resort-washington-state-skiing-season-starts-saturday-with-chinook-express-running-weekends-only-snowboarding
+    - text: Explore Washington State reports parking in Leavenworth costs $4.50 an
+        hour every day in December.
+      source: https://explorewashingtonstate.com/leavenworth-christmas-lights/
+    - text: Skip the hunt for a spot. Park free at the Willkommen Park and Ride behind
+        Safeway and ride the free Link Route 32 shuttle downtown, about every 30 minutes
+        from 11am to 7pm.
+      source: https://leavenworth.org/parking
+    - text: Link Route 22 runs fare-free between Wenatchee and Leavenworth seven days
+        a week.
+      source: https://leavenworth.org/parking
+    - text: There is no parking on city streets from 3am to 7am, Nov. 15 to March
+        15.
+      source: https://leavenworth.org/parking
+    - text: Weekends fill fast. Traffic teams work Saturdays from noon to 8pm, and
+        midweek visits make parking easier.
+      source: https://leavenworth.org/decemberfaqs/
+    - text: On US 2 over Stevens Pass, studded tires do not count as chains. When
+        chains are required, drivers who skip them risk a $500 fine.
+      source: https://wsdot.wa.gov/about/news/2026/wsdot-storm-ready-winter-are-you
+    - text: Horizon Air was set to start Pangborn (EAT) service on Oct. 3, 2026, with
+        nonstop flights to Seattle and a new daily flight to Portland.
+      source: https://www.cantwell.senate.gov/news/press-releases/new-wenatchee-portland-passenger-flight-starts-in-october-thanks-to-federal-grant-cantwell-secured
+    - text: There is no Christkindlmarkt in 2026. The Chamber told reporters the town
+        has no holiday market this year.
+      source: https://explorewashingtonstate.com/leavenworth-christkindlmarkt/
+    christmas_day:
+    - text: Mission Ridge plans to open all chairs on Christmas Day, Dec. 25, 2026,
+        from 11am to 4pm.
+      source: https://www.missionridge.com/operating-schedule
+    airports:
+    - Wenatchee Pangborn (EAT)
+    - Seattle-Tacoma (SEA)
+    distinct:
+      text: Winter is when Leavenworth leans all the way into its Bavarian-village
+        identity, with half a million lights over snow-covered streets.
+      source: https://leavenworth.org/guides/leavenworth-in-winter/
+    nearby: true
