@@ -318,7 +318,8 @@ struct SnowChart: View {
         }
         .chartYAxis {
             if showAxes {
-                AxisMarks(position: .trailing, values: .automatic(desiredCount: 3)) { value in
+                // Whole inches, about 3 lines, never the same label twice (a light week used to read 1", 1", 0", 0").
+                AxisMarks(position: .trailing, values: .stride(by: Swift.max(1, (Swift.max(days.map(\.inches).max() ?? 0, 1) / 3).rounded(.up)))) { value in
                     AxisGridLine().foregroundStyle(.white.opacity(0.08))
                     AxisValueLabel { if let v = value.as(Double.self) { Text("\(Int(v))″").foregroundStyle(Brand.muted) } }
                 }

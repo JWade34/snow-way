@@ -22,14 +22,14 @@ struct PowderView: View {
     // iPad: the list on the left and the chosen resort on the right, like Mail. iPhone: one screen at a time.
     var body: some View {
         if sizeClass == .regular {
-            HStack(spacing: 0) {
-                list.frame(width: 440)
-                Divider().overlay(.white.opacity(0.1)).ignoresSafeArea()
+            // Apple's split view, like Mail: it gives each pane its own margins and title.
+            NavigationSplitView(columnVisibility: .constant(.all)) {
+                list.navigationSplitViewColumnWidth(min: 420, ideal: 440, max: 480)
+            } detail: {
                 NavigationStack { detail(selected ?? store.rows.first?.slug) }
                     .environment(\.horizontalSizeClass, .compact) // the pane is phone-wide: the resort's one-column layout
-                    .frame(maxWidth: .infinity)
             }
-            .background(Brand.ink)
+            .navigationSplitViewStyle(.balanced)
         } else {
             list
         }
@@ -83,6 +83,8 @@ struct PowderView: View {
             }
             .background(Brand.ink)
             .tabTitleBar("Powder", scrolled: scrolled)
+            .navigationSplitViewColumnWidth(440) // iPad: the list column (no effect on iPhone)
+            .toolbar(removing: .sidebarToggle)
             .navigationDestination(for: String.self) { slug in
                 if slug == SnowMapView.route { SnowMapView(store: store) }
                 else if slug.hasPrefix("open:") { ResortDetailView(slug: String(slug.dropFirst(5))) }

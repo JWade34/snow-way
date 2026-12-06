@@ -180,17 +180,16 @@ struct NearMeView: View {
     // iPad: the list on the left and the chosen resort on the right. iPhone: one screen at a time.
     var body: some View {
         if sizeClass == .regular {
-            HStack(spacing: 0) {
-                list.frame(width: 440)
-                Divider().overlay(.white.opacity(0.1)).ignoresSafeArea()
+            NavigationSplitView(columnVisibility: .constant(.all)) {
+                list.navigationSplitViewColumnWidth(min: 420, ideal: 440, max: 480)
+            } detail: {
                 NavigationStack {
                     if let slug = selected ?? store.rows.first?.slug { ResortDetailView(slug: slug).id(slug) }
                     else { ContentUnavailableView("Pick a resort", systemImage: "location", description: Text("Its forecast shows here.")) }
                 }
                 .environment(\.horizontalSizeClass, .compact)
-                .frame(maxWidth: .infinity)
             }
-            .background(Brand.ink)
+            .navigationSplitViewStyle(.balanced)
         } else {
             list
         }
@@ -227,6 +226,8 @@ struct NearMeView: View {
             }
             .background(Brand.ink)
             .tabTitleBar("Near me", scrolled: scrolled)
+            .navigationSplitViewColumnWidth(440) // iPad: the list column (no effect on iPhone)
+            .toolbar(removing: .sidebarToggle)
             .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug).zoomDestination(slug, in: zoom) }
             .refreshable { await store.refresh() }
             .onAppear { store.start(); Analytics.screen("near_me") }
