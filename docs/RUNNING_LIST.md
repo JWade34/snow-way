@@ -57,6 +57,10 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 
 - **SnowWay marketing agent (J asked 12/5, remind him).** One agent that owns every growth goal: SEO, GEO and AEO, email outreach, affiliate goals, subscriptions and founding-member revenue, list growth. It would sit on top of the Monday loop, the daily content routine and the Monday email, set weekly targets and report against them. Plan it together when Justin is ready.
 
+- **Skier profiles and a gear closet (Justin's idea, 12/5).** Each crew member gets a profile: their own photo (in
+  place of the initial circle on crew pages), home mountain and pass. Later a gear closet: their skis, boards and boots,
+  to track and show off to friends and the crew. Natural home for Amazon gear links and for SnowWay Plus tracking
+  stats next season. Needs a light identity (the crew member token works today, no accounts) and photo moderation.
 - SnowWay Pro (paid tier). Founding members get it free.
 - College ski clubs, ski clubs and shops: free crews, widget and counter cards.
 - New England study and backlink round 5.
