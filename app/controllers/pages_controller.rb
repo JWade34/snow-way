@@ -115,6 +115,11 @@ class PagesController < ApplicationController
     @checked_on = Resort.openings_checked_on
   end
 
+  # Spanish page for skiers flying from Mexico (MexicoSki, db/mexico_flights.yml).
+  def mexico
+    @totals = Resort.projected_totals
+  end
+
   def blackouts; end
 
   def pass_price_dates; end

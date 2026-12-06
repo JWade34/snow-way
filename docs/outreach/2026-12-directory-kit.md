@@ -1,7 +1,7 @@
 # Directory listing kit (2026-12-05)
 
 Lasting links and pages AI tools read. Each needs Justin's own account (Claude doesn't create accounts or enter passwords).
-Paste from here. Facts checked 12/5: 179 North American and 35 international resorts, forecasts every 6 hours from
+Paste from here. Facts checked 12/5: 330 North American and 35 international resorts, forecasts every 6 hours from
 Open-Meteo, iPhone app live (https://apps.apple.com/app/id6840412790), free, no login needed on the web.
 
 ## Order (about 30 minutes total)
@@ -23,7 +23,7 @@ backlink check (Monday email, "Link outreach") shows when each starts counting a
 **Tagline (60 characters):** Where it's snowing most this week, at every ski resort
 
 **Short description:**
-SnowWay ranks 179 North American ski resorts (plus 35 in Japan, the Alps and the Southern Hemisphere) by the snow in
+SnowWay ranks 330 North American ski resorts (plus 35 in Japan, the Alps and the Southern Hemisphere) by the snow in
 the 7-day forecast, updated every 6 hours. Free on the web and iPhone, no login.
 
 **Long description:**

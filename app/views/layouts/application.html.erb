@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"<%= raw(%( class="native-app#{" native-tabs" if native_tabs?}")) if native_app? %>>
+<html lang="<%= content_for?(:lang) ? yield(:lang) : "en" %>"<%= raw(%( class="native-app#{" native-tabs" if native_tabs?}")) if native_app? %>>
   <head>
     <% seo = SeoOverride.for_path(request.path) %>
     <% page_title = seo&.title.presence || content_for(:title) || "SnowWay - Chase the Powder" %>

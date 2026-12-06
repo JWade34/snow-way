@@ -1,0 +1,110 @@
+<% today = Date.current %>
+<% meses = %w[enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre] %>
+<% checked = MexicoSki.checked_on %>
+<% snow = ->(r) { @totals.fetch(r.id, 0.0) } %>
+<% hm = ->(m) { m < 60 ? "#{m} min" : "#{m / 60} h#{" #{m % 60} min" if (m % 60).positive?}" } %>
+<% pulg = ->(x) { x.zero? ? "0 pulg." : "#{x.round(1).to_s.sub(/\.0\z/, "")} pulg. (#{(x * 2.54).round} cm)" } %>
+<% gateways = MexicoSki::GATEWAYS.keys.select { |g| MexicoSki.to(g).any? } %>
+<% picks = gateways.to_h do |g| %>
+  <% hub = MexicoSki.hub(g) %>
+  <% next [ g, [] ] unless hub %>
+  <% rows = hub.nearby.map(&:first).filter_map { |r| (d = hub.drive(r)) && d["minutes"] <= 240 ? [ r, d["minutes"] ] : nil } %>
+  <% [ g, rows.sort_by { |r, m| [ -snow.(r), -(r.elevation_summit.to_i - r.elevation_base.to_i), m ] }.first(6) ] %>
+<% end %>
+<% best_g, best = picks.flat_map { |g, rs| rs.map { |r, m| [ g, [ r, m ] ] } }.max_by { |_, (r, _)| snow.(r) } %>
+<% den = MexicoSki.hub("DEN") %>
+<% vail = Resort.find_by(slug: "vail") %>
+<% vail_drive = vail && den&.drive(vail)&.dig("minutes") %>
+<% share = (vail&.monthly_snow_share || {}).transform_keys(&:to_i) %>
+<% mex_den = MexicoSki.to("DEN").map { |r| MexicoSki.airport(r["from"]) } %>
+<% faqs = [] %>
+<% faqs << { question: "¿Hay vuelos directos de México a Denver para esquiar?", answer: "Sí. Esta temporada hay vuelos sin escala a Denver desde #{mex_den.to_sentence(two_words_connector: " y ", last_word_connector: " y ")}. Desde Ciudad de México vuelan #{MexicoSki.to("DEN").find { |r| r["from"] == "MEX" }&.dig("airlines")&.to_sentence(two_words_connector: " y ", last_word_connector: " y ")}. Denver es la entrada a Vail, Breckenridge, Keystone y Winter Park." } %>
+<% if vail_drive %><% faqs << { question: "¿Cuánto se tarda de Denver a Vail?", answer: "Unas #{hm.(vail_drive)} en auto por la I-70 sin tráfico ni tormenta. En invierno, los sábados de subida y los domingos de regreso pueden tardar mucho más. El aeropuerto más cercano a Vail es Eagle County (EGE), con vuelos desde ciudades de Estados Unidos; no hay vuelos sin escala desde México." } %><% end %>
+<% faqs << { question: "¿Dónde esquiar en Canadá desde México?", answer: "Whistler, por Vancouver, y Banff, por Calgary. Hay vuelos directos de Ciudad de México a Vancouver y a Calgary, de Guadalajara y León a Vancouver, de Monterrey a Vancouver en temporada, y de Cancún y Puerto Vallarta a Calgary de diciembre a abril." } %>
+<% faqs << { question: "¿Cuándo ir a esquiar desde México?", answer: "Semana Santa es la temporada clásica de los esquiadores mexicanos en Colorado, y en 2027 cae del 21 al 28 de marzo. Diciembre también es muy fuerte. En Vail, marzo trae en promedio #{share[3]&.round}% de la nieve de la temporada y diciembre #{share[12]&.round}% (modelo de 10 inviernos)." } %>
+<% if best && snow.(best[0]) > 0 %><% faqs << { question: "¿Dónde hay más nieve esta semana?", answer: "#{best[0].name} (#{MexicoSki.region(best_g)}), con #{pulg.(snow.(best[0]))} en el pronóstico de 7 días al #{today.day} de #{meses[today.month - 1]}." } %><% end %>
+<% content_for(:lang, "es") %>
+<% content_for(:title, "Esquiar en Colorado desde México: Vuelos Directos y Nieve | SnowWay") %>
+<% content_for(:description, "Vuelos directos de Ciudad de México, Guadalajara y Monterrey a Denver, Salt Lake City, Vancouver y Calgary para esquiar en Vail, Utah, Whistler y Banff, y dónde hay más nieve esta semana.") %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "WebPage", "name" => "Esquiar en Colorado desde México", "inLanguage" => "es", "url" => absolute_url(mexico_skiing_path), "author" => author_schema, "dateModified" => checked.iso8601,
+          "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
+        breadcrumb_schema([ [ "Esquiar desde México", nil ] ]), faq_schema(faqs) ] }) %>
+<% end %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Esquiar en Colorado y Canadá desde México</h1>
+    <%= render "shared/byline", date: checked %>
+    <p class="text-slate-400 text-sm mb-4">Vuelos revisados el <%= checked.day %> de <%= meses[checked.month - 1] %> de <%= checked.year %>. Nieve actualizada cada 6 horas.</p>
+
+    <section class="tldr mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
+      <p class="text-slate-200 leading-relaxed">Desde Ciudad de México, Guadalajara, Monterrey, Querétaro, Chihuahua y Cancún hay vuelos sin escala a Denver, la entrada a Vail, Breckenridge y el resto de Colorado. También hay vuelos directos a Salt Lake City (Utah), Reno (Lake Tahoe), Vancouver (Whistler) y Calgary (Banff).<% if best && snow.(best[0]) > 0 %> Esta semana la nieve más fuerte cerca de esos aeropuertos va para <strong class="text-white"><%= best[0].name %></strong>, con <%= pulg.(snow.(best[0])) %> en 7 días.<% end %></p>
+    </section>
+
+    <h2 class="text-xl font-bold mb-3">Vuelos directos de México a la nieve, temporada 2026-27</h2>
+    <div class="overflow-x-auto border border-slate-700 rounded-xl mb-3">
+      <table class="w-full text-sm">
+        <caption class="sr-only">Vuelos sin escala de México a aeropuertos cerca de centros de esquí</caption>
+        <thead class="bg-slate-800/70 text-slate-300 text-left">
+          <tr><th scope="col" class="px-3 py-2">Ruta</th><th scope="col" class="px-3 py-2">Aerolíneas</th><th scope="col" class="px-3 py-2 hidden sm:table-cell">Temporada</th></tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800">
+          <% MexicoSki.by_origin.each do |from, rs| %>
+            <% rs.each do |r| %>
+              <tr>
+                <th scope="row" class="px-3 py-2 text-left font-semibold"><%= MexicoSki.airport(from) %> → <%= MexicoSki.airport(r["to"]) %> <span class="block text-xs text-slate-400 font-normal"><%= MexicoSki.region(r["to"]) %></span><span class="block sm:hidden text-xs text-slate-400 font-normal"><%= r["temporada"] %></span></th>
+                <td class="px-3 py-2 text-slate-300"><%= r["airlines"].join(", ") %></td>
+                <td class="px-3 py-2 text-slate-300 hidden sm:table-cell"><%= r["temporada"] %> <a href="<%= r["source"] %>" rel="nofollow noopener" class="text-xs text-slate-400 underline underline-offset-2">fuente</a></td>
+              </tr>
+            <% end %>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-slate-400 text-sm mb-10">Horarios de diciembre de 2026 publicados por las aerolíneas y aeropuertos (la mayoría vía FlightConnections). "Opera ahora" quiere decir que no hay fecha final publicada: confirma con la aerolínea antes de comprar. No hay vuelos sin escala de México a Vail (EGE), Aspen (ASE), Steamboat (HDN) ni Jackson Hole (JAC); se conecta en Denver, Salt Lake City u otra ciudad de Estados Unidos.</p>
+
+    <% picks.each do |g, rows| %>
+      <% next if rows.empty? %>
+      <h2 class="text-xl font-bold mb-2">Nieve esta semana cerca de <%= MexicoSki.airport(g) %> (<%= MexicoSki.region(g) %>)</h2>
+      <p class="text-slate-400 text-sm mb-3">Vuelos directos desde <%= MexicoSki.to(g).map { |r| MexicoSki.airport(r["from"]) }.to_sentence(two_words_connector: " y ", last_word_connector: " y ") %>. Centros a 4 horas o menos en auto, con más nieve primero (y los más grandes primero si empatan).</p>
+      <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
+        <table class="w-full text-sm">
+          <caption class="sr-only">Centros de esquí cerca de <%= MexicoSki.airport(g) %> por nieve en el pronóstico de 7 días</caption>
+          <thead class="bg-slate-800/70 text-slate-300 text-left">
+            <tr><th scope="col" class="px-3 py-2">Centro de esquí</th><th scope="col" class="px-3 py-2 text-right">En auto</th><th scope="col" class="px-3 py-2 text-right">Nieve 7 días</th></tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800">
+            <% rows.each do |r, m| %>
+              <tr>
+                <th scope="row" class="px-3 py-2 text-left font-semibold"><%= link_to r.name, resort_path(r), class: "underline underline-offset-2 hover:text-cyan-300" %></th>
+                <td class="px-3 py-2 text-right text-slate-300 whitespace-nowrap"><%= hm.(m) %></td>
+                <td class="px-3 py-2 text-right font-bold text-cyan-300 whitespace-nowrap"><%= pulg.(snow.(r)) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+
+    <%= render "shared/inline_signup", magnet: "powder-calendar", id: "mexico" %>
+
+    <h2 class="text-xl font-bold mb-3">Cuándo ir</h2>
+    <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-10">
+      <li><strong class="text-white">Semana Santa:</strong> es la semana clásica de los mexicanos en Vail y Aspen, según el <a href="<%= MexicoSki.data["peak_sources"].first %>" rel="nofollow noopener" class="underline underline-offset-2">Vail Daily</a>. En 2027 va del 21 al 28 de marzo. Reserva hotel y renta de equipo con tiempo.</li>
+      <li><strong class="text-white">Nieve:</strong> en Vail, enero a marzo traen <%= ((share[1] || 0) + (share[2] || 0) + (share[3] || 0)).round %>% de la nieve del año en promedio, y diciembre <%= share[12]&.round %>% (modelo de nieve de 10 inviernos). Marzo tiene días más largos que diciembre.</li>
+      <li><strong class="text-white">Navidad y Año Nuevo:</strong> son las semanas más llenas y caras del año. Si viajas entonces, revisa los <%= link_to "días bloqueados de Epic e Ikon", "/ski-pass-blackout-dates", class: "text-cyan-300 underline underline-offset-2" %>.</li>
+    </ul>
+
+    <h2 class="text-xl font-bold mb-3">Clases en español</h2>
+    <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-10">
+      <li><a href="<%= MexicoSki.data["spanish_clinic"] %>" rel="nofollow noopener" class="text-cyan-300 underline underline-offset-2">Winter Park</a> (a unas 2 horas de Denver) ofrece una clínica de esquí mensual en español con instructores bilingües.</li>
+      <li><a href="<%= MexicoSki.data["aspen_mexico"] %>" rel="nofollow noopener" class="text-cyan-300 underline underline-offset-2">Aspen Snowmass</a> tiene una página para México con agencias de viaje mexicanas que venden sus paquetes.</li>
+    </ul>
+
+    <%= render "shared/faq", faqs: faqs, heading: "Preguntas frecuentes" %>
+
+    <p class="text-slate-400 text-sm mb-6">Los pronósticos de nieve y las páginas de cada centro están en inglés. <% hubs = MexicoSki::GATEWAYS.filter_map { |g, (slug, _)| (h = MexicoSki.hub(g)) && link_to("centros cerca de #{h.city}", hub_path(h), class: "underline underline-offset-2") } %><% if hubs.any? %>Más en: <%= safe_join(hubs, ", ") %>.<% end %></p>
+  </main>
+</div>

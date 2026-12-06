@@ -21,14 +21,14 @@ class ClosestResortsTest < ActionDispatch::IntegrationTest
   end
 
   test "big-city pages live at ski-resorts-near-<city>, list nearby resorts, and the closest-to URL redirects there" do
-    chicago = ClosestResorts.find("chicago")
-    skip "no drive data" unless chicago.nearest
-    get "/ski-resorts-near-chicago"
+    city = ClosestResorts.find("st-louis")
+    skip "no drive data" unless city.nearest
+    get "/ski-resorts-near-st-louis"
     assert_response :success
-    assert_select "h1", "Ski resorts near Chicago"
-    assert_includes response.body, "What is the closest ski resort to Chicago?"
-    get "/closest-ski-resort-to-chicago"
-    assert_redirected_to "/ski-resorts-near-chicago"
+    assert_select "h1", "Ski resorts near St. Louis"
+    assert_includes response.body, "What is the closest ski resort to St. Louis?"
+    get "/closest-ski-resort-to-st-louis"
+    assert_redirected_to "/ski-resorts-near-st-louis"
     get "/closest-ski-resort-to-denver"
     assert_redirected_to "/ski-resorts-near/denver"
     get "/closest-ski-resort-to-dallas"
