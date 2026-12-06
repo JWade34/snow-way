@@ -33,6 +33,10 @@ Rules that shape every step:
 
 ## 2. Decisions for Justin (defaults chosen; change any before step 1)
 
+**Decided 12/6 (Justin):** Ski replaces the Alerts tab (Alerts becomes a bell on the Powder title line). Snow that day =
+48 hours. Minimum iOS 17: PostHog shows no iPhone visitors on iOS 16 in 90 days (3 on iOS 15, about 1% on iOS 17).
+Decisions 4 to 6 use the defaults below.
+
 1. **Minimum iOS goes from 16 to 17** for the `App` target. The tracker needs SwiftData, `CLBackgroundActivitySession`, `CLLocationUpdate.liveUpdates`, `CLMonitor` and Watch mirroring, which are all iOS 17. Check the iOS 16 share in PostHog (`$os_version` on `app_screen`) first. If it is above about 3%, keep 16 and hide the Ski tab below 17.
 2. **Tab bar: replace the Alerts tab with a "Ski" tab in the middle.** The new order is Powder, Near me, Ski, Crew, Plan. Alerts moves to a bell button in the Powder and Near me title lines (the `TabTitle` trailing slot), with the same unread badge, and `/notifications` still routes there. Reason: alerts are set up once and checked rarely, while the tracker is used all day on the mountain. Alternative if you'd rather keep Alerts: Track lives only as a big "Start ski day" pill on Powder plus the bottom accessory, Control Center, the Watch and Siri. That has less presence, and the tracker is the feature this release is about.
 3. **What "snow that day" means:** the snow in the 48 hours that ended at the end of the day you skied (the day before plus the day itself, mid-mountain). Labeled "about 14 inches fell (forecast model)." Option: only the overnight-before day.
