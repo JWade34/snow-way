@@ -22,6 +22,22 @@ class ChristmasTown
   def nye = Array(h["nye"])
   def resort_notes = Array(h["resort_notes"])
   def airports = Array(h["airports"])
+  def christmas_day = Array(h["christmas_day"])
+
+  # First concrete date of an event ("annual: Dec 24" counts as Dec 24 this season), for sorting and Event schema.
+  def self.first_date(raw)
+    str = raw.to_s
+    year = Date.current.month >= 7 ? Date.current.year : Date.current.year - 1
+    if (m = str.match(/annual: (\w{3}) (\d{1,2})/))
+      d = Date.parse("#{m[1]} #{m[2]} #{year}")
+      return d.month < 7 ? d.next_year : d
+    end
+    str.scan(/\d{4}-\d{2}-\d{2}/).map { Date.parse(_1) }.first
+  end
+
+  def self.last_date(raw) = raw.to_s.include?(" to ") ? raw.to_s.scan(/\d{4}-\d{2}-\d{2}/).map { Date.parse(_1) }.last : first_date(raw)
+
+  def self.by_date(list) = list.sort_by { |e| first_date(e["date"]) || Date.new(2100) }
   def distinct = h["distinct"]
   def checked_on = Date.parse(self.class.data["checked_on"].to_s)
   def resorts = Resort.where(slug: Array(h["resorts"])).to_a.sort_by { |r| Array(h["resorts"]).index(r.slug) }

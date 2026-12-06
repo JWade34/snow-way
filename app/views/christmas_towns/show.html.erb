@@ -10,10 +10,18 @@
 <% fmt = ->(d) { ChristmasTown.date_label(d) } %>
 <% sn = ->(n) { ChristmasTown.short_name(n) } %>
 <% xmas_events = t.christmas_week_events.presence || t.events %>
+<% rows = resorts.map { |r| ChristmasScorecard.row(r) } %>
+<% white = rows.select(&:white?) %>
+<% routes = resorts.flat_map { |r| RoutePage.for_resort(r) }.uniq(&:slug) %>
+<% dated = ->(list) { ChristmasTown.by_date(list) } %>
 <% snowy = resorts.filter_map { |r| (o = odds.(r)) && "#{r.name} gets new snow on about #{dec.powder_days(o)} of 31 December days" } %>
 <% faqs = [] %>
 <% faqs << { question: "What is there to do in #{t.name} at Christmas?", answer: xmas_events.any? ? "#{xmas_events.first(4).map { |e| "#{sn.(e["name"])} (#{fmt.(e["date"])})" }.to_sentence}, plus skiing and riding at #{resorts.map(&:name).to_sentence}." : "Skiing and riding at #{resorts.map(&:name).to_sentence}, plus New Year's Eve#{t.nye.any? ? " (#{t.nye.map { |e| sn.(e["name"]) }.to_sentence})" : ""}." } %>
 <% faqs << { question: "Is there snow in #{t.name} at Christmas?", answer: snowy.any? ? "Usually, but late December is still early season. From 10 seasons of station data, #{snowy.to_sentence}. Check the 7-day forecast the week before you go." : "Late December is early season, so coverage varies by year. Check the 7-day forecast the week before you go." } %>
+<% faqs << { question: "Is there usually deep snow in #{t.name} on Christmas Day?", answer: "From USDA SNOTEL measurements every Christmas since #{WhiteChristmas.first_year}: #{white.map { |w| "#{w.resort.name} had 2 feet or more on the ground on December 25 in #{w.deep}% of years, about #{w.median} inches in a typical year" }.to_sentence}." } if white.any? %>
+<% faqs << { question: "Are the ski lifts open on Christmas Day in #{t.name}?", answer: t.christmas_day.map { |n| n["text"] }.join(" ") } if t.christmas_day.any? %>
+<% faqs << { question: "Can I use my Epic or Ikon pass in #{t.name} over Christmas?", answer: resorts.map { |r| "#{r.name}: #{ChristmasScorecard.pass_label(r).sub(". ", ". The ")}." }.join(" ") + " The full Epic Pass and full Ikon Pass have no blackout dates." } %>
+<% faqs << { question: "Is #{t.name} busy at Christmas?", answer: "Yes. December 26 to January 1 is the busiest stretch of the ski season, which is why the Epic and Ikon local and base passes black out those dates at many resorts. Get to the lifts at opening, ski through lunch, and book dinners and lessons ahead." } %>
 <% faqs << { question: "What does #{t.name} do for New Year's Eve?", answer: t.nye.map { |e| "#{sn.(e["name"])} (#{fmt.(e["date"])})" }.to_sentence + "." } if t.nye.any? %>
 <% faqs << { question: "When should I book a Christmas trip to #{t.name}?", answer: "As early as you can. Christmas to New Year's is the busiest week of the ski season, and lodging close to the lifts sells out first. Reserve ski school and rentals ahead too." } %>
 <% faqs << { question: "What airport do you fly into for #{t.name}?", answer: "#{t.airports.to_sentence}." } if t.airports.any? %>
@@ -24,7 +32,11 @@
         { "@type" => "Article", "headline" => "Christmas in #{t.name} #{year}", "url" => absolute_url(t.path), "author" => author_schema,
           "publisher" => { "@id" => "https://snowway.app/#organization" }, "dateModified" => checked.iso8601,
           "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
-        breadcrumb_schema([ [ "Best Ski Resorts for Christmas", "/best-ski-resorts-for-christmas" ], [ "Christmas in #{t.name}", nil ] ]), faq_schema(faqs) ] }) %>
+        breadcrumb_schema([ [ "Best Ski Resorts for Christmas", "/best-ski-resorts-for-christmas" ], [ "Christmas in #{t.name}", nil ] ]), faq_schema(faqs),
+        *(t.events + t.nye).filter_map { |e|
+          (start = ChristmasTown.first_date(e["date"])) && { "@type" => "Event", "name" => e["name"], "startDate" => start.iso8601, "endDate" => ChristmasTown.last_date(e["date"])&.iso8601,
+            "eventAttendanceMode" => "https://schema.org/OfflineEventAttendanceMode", "eventStatus" => "https://schema.org/EventScheduled",
+            "location" => { "@type" => "Place", "name" => e["place"].presence || t.place, "address" => t.place }, "url" => e["source"] }.compact } ] }) %>
 <% end %>
 <div class="min-h-screen">
   <%= render "shared/header" %>
@@ -37,36 +49,74 @@
       <p class="text-slate-400 text-xs mt-3">Events checked <%= checked.strftime("%B %-d, %Y") %> against official town and resort calendars; each one links its source. Dates can change, so confirm before you go.</p>
     </section>
 
+    <h2 class="text-xl font-bold mb-3">Christmas in <%= t.name %> at a glance</h2>
+    <div class="overflow-x-auto border border-slate-700 rounded-xl mb-8">
+      <table class="w-full text-sm">
+        <caption class="sr-only">Christmas in <%= t.name %> at a glance: events, snow, passes and travel</caption>
+        <tbody class="divide-y divide-slate-800">
+          <% if t.events.any? %><tr><th scope="row" class="px-3 py-2 text-left text-slate-400 font-normal align-top w-2/5">Holiday events</th><td class="px-3 py-2 text-slate-200"><%= t.events.size %> listed below<% if (span = t.events.flat_map { |e| [ ChristmasTown.first_date(e["date"]), ChristmasTown.last_date(e["date"]) ] }.compact.minmax).first %>, <%= span.first == span.last ? span.first.strftime("%B %-d") : "#{span.first.strftime("%B %-d")} to #{span.last.strftime("%B %-d")}" %><% end %></td></tr><% end %>
+          <% if t.nye.any? %><tr><th scope="row" class="px-3 py-2 text-left text-slate-400 font-normal align-top">New Year's Eve</th><td class="px-3 py-2 text-slate-200"><%= t.nye.map { |e| sn.(e["name"]).sub(/ \(.*\z/, "") }.first(2).to_sentence %></td></tr><% end %>
+          <% white.each do |w| %><tr><th scope="row" class="px-3 py-2 text-left text-slate-400 font-normal align-top">Snow on Christmas Day, <%= w.resort.name %></th><td class="px-3 py-2 text-slate-200">2 feet or more in <strong class="text-cyan-300"><%= w.deep %>%</strong> of years, typically <%= w.median %> inches</td></tr><% end %>
+          <% rows.select(&:dec_days).each do |w| %><tr><th scope="row" class="px-3 py-2 text-left text-slate-400 font-normal align-top">December snow days, <%= w.resort.name %></th><td class="px-3 py-2 text-slate-200">About <%= w.dec_days %> of 31 days get new snow</td></tr><% end %>
+          <% resorts.each do |r| %><tr><th scope="row" class="px-3 py-2 text-left text-slate-400 font-normal align-top">Passes at <%= r.name %></th><td class="px-3 py-2 text-slate-200"><%= ChristmasScorecard.pass_label(r) %></td></tr><% end %>
+          <% if t.christmas_day.any? %><tr><th scope="row" class="px-3 py-2 text-left text-slate-400 font-normal align-top">Lifts on Christmas Day</th><td class="px-3 py-2 text-slate-200"><%= t.christmas_day.first["text"] %></td></tr><% end %>
+          <tr><th scope="row" class="px-3 py-2 text-left text-slate-400 font-normal align-top">Busiest days</th><td class="px-3 py-2 text-slate-200">December 26 to January 1</td></tr>
+          <% if t.airports.any? %><tr><th scope="row" class="px-3 py-2 text-left text-slate-400 font-normal align-top">Fly into</th><td class="px-3 py-2 text-slate-200"><%= t.airports.to_sentence %></td></tr><% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <%= render "shared/inline_signup", magnet: "powder-calendar", id: "christmas-town" %>
     <% if t.events.any? %>
-      <h2 class="text-xl font-bold mb-3">Christmas events in <%= t.name %></h2>
-      <ul class="space-y-2 text-slate-300 mb-8">
-        <% t.events.each do |e| %>
-          <li><strong class="text-white"><%= e["name"] %></strong>: <%= fmt.(e["date"]) %><%= ", #{e["place"]}" if e["place"].present? %>. <%= link_to "Source", e["source"], rel: "noopener nofollow", target: "_blank", class: "text-cyan-300 underline text-sm" if e["source"].present? %></li>
-        <% end %>
-      </ul>
+      <h2 class="text-xl font-bold mb-3">Christmas events in <%= t.name %> <%= year %></h2>
+      <div class="overflow-x-auto border border-slate-700 rounded-xl mb-8">
+        <table class="w-full text-sm">
+          <caption class="sr-only">Christmas events in <%= t.name %>, by date, with sources</caption>
+          <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2 w-28 sm:w-56">When</th><th scope="col" class="px-3 py-2">Event</th></tr></thead>
+          <tbody class="divide-y divide-slate-800">
+            <% dated.(t.events).each do |e| %>
+              <tr>
+                <td class="px-3 py-2 text-slate-300 align-top w-28 sm:w-56"><%= fmt.(e["date"]).sub(/\A\w+day, /, "") %></td>
+                <td class="px-3 py-2 text-slate-300"><strong class="text-white"><%= e["name"] %></strong><% if e["place"].present? %><span class="block text-xs text-slate-400"><%= e["place"] %></span><% end %><%= link_to "Source", e["source"], rel: "noopener nofollow", target: "_blank", class: "text-cyan-300 underline text-xs" if e["source"].present? %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
     <% end %>
 
     <% if t.nye.any? %>
       <h2 class="text-xl font-bold mb-3">New Year's Eve in <%= t.name %></h2>
-      <ul class="space-y-2 text-slate-300 mb-8">
-        <% t.nye.each do |e| %>
-          <li><strong class="text-white"><%= e["name"] %></strong>: <%= fmt.(e["date"]) %><%= ", #{e["place"]}" if e["place"].present? %>. <%= link_to "Source", e["source"], rel: "noopener nofollow", target: "_blank", class: "text-cyan-300 underline text-sm" if e["source"].present? %></li>
-        <% end %>
-      </ul>
+      <div class="overflow-x-auto border border-slate-700 rounded-xl mb-8">
+        <table class="w-full text-sm">
+          <caption class="sr-only">New Year's Eve events in <%= t.name %>, with sources</caption>
+          <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2 w-28 sm:w-56">When</th><th scope="col" class="px-3 py-2">Event</th></tr></thead>
+          <tbody class="divide-y divide-slate-800">
+            <% dated.(t.nye).each do |e| %>
+              <tr>
+                <td class="px-3 py-2 text-slate-300 align-top w-28 sm:w-56"><%= fmt.(e["date"]).sub(/\A\w+day, /, "") %></td>
+                <td class="px-3 py-2 text-slate-300"><strong class="text-white"><%= e["name"] %></strong><% if e["place"].present? %><span class="block text-xs text-slate-400"><%= e["place"] %></span><% end %><%= link_to "Source", e["source"], rel: "noopener nofollow", target: "_blank", class: "text-cyan-300 underline text-xs" if e["source"].present? %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
     <% end %>
 
     <h2 class="text-xl font-bold mb-3">Snow at Christmas: <%= t.name %> ski resorts</h2>
     <div class="overflow-x-auto border border-slate-700 rounded-xl mb-8">
       <table class="w-full text-sm">
-        <caption class="sr-only"><%= t.name %> ski resorts: December snow odds, this week's snow and season status</caption>
-        <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2">Resort</th><th scope="col" class="px-3 py-2">December days with new snow</th><th scope="col" class="px-3 py-2 text-right">Next 7 days</th><th scope="col" class="px-3 py-2">Season</th></tr></thead>
+        <caption class="sr-only"><%= t.name %> ski resorts: Christmas Day snow depth odds, December snow days, this week's snow and season status</caption>
+        <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2">Resort</th><th scope="col" class="px-3 py-2 text-right">2 ft+ base on Dec 25</th><th scope="col" class="px-3 py-2 text-right">December snow days</th><th scope="col" class="px-3 py-2 text-right">Next 7 days</th><th scope="col" class="px-3 py-2 hidden sm:table-cell">Season</th></tr></thead>
         <tbody class="divide-y divide-slate-800">
           <% resorts.each do |r| %>
             <tr>
               <th scope="row" class="px-3 py-2 text-left font-semibold"><%= link_to r.name, resort_path(r), class: "hover:text-cyan-300 underline underline-offset-2" %></th>
-              <td class="px-3 py-2 text-slate-300"><%= (o = odds.(r)) ? "About #{dec.powder_days(o)} of 31" : "No station data" %></td>
+              <% w = rows.find { |x| x.resort.id == r.id } %>
+              <td class="px-3 py-2 text-right text-slate-200"><%= w&.white? ? "#{w.deep}% (#{w.median} in)" : "–" %></td>
+              <td class="px-3 py-2 text-right text-slate-300"><%= (o = odds.(r)) ? "#{dec.powder_days(o)} of 31" : "–" %></td>
               <td class="px-3 py-2 text-right font-bold text-cyan-300"><%= inches(@totals.fetch(r.id, 0.0)) %></td>
-              <td class="px-3 py-2 text-slate-300"><%= r.opening_label || "–" %></td>
+              <td class="px-3 py-2 text-slate-300 hidden sm:table-cell"><%= r.opening_label || "–" %></td>
             </tr>
           <% end %>
         </tbody>
@@ -74,6 +124,26 @@
     </div>
 
     <% if WhiteChristmas.rows.any? %><p class="text-slate-400 text-sm -mt-5 mb-8">How often is Christmas Day snowy on the mountain? See the <%= link_to "white Christmas odds at ski resorts", white_christmas_path, class: "text-cyan-300 underline underline-offset-2" %>, measured every Christmas since <%= WhiteChristmas.first_year %>.<% if (timing = SnowTiming.all.find { |x| x.slug == t.slug }) %> For the rest of the winter, see <%= link_to "when it snows at #{timing.name}", snow_timing_path(timing), class: "text-cyan-300 underline underline-offset-2" %>, month by month.<% end %></p><% end %>
+
+    <% if t.christmas_day.any? %>
+      <h2 class="text-xl font-bold mb-3">Skiing on Christmas Day in <%= t.name %></h2>
+      <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-8">
+        <% t.christmas_day.each do |n| %><li><%= n["text"] %> <%= link_to "Source", n["source"], rel: "noopener nofollow", target: "_blank", class: "text-cyan-300 underline text-sm" if n["source"].present? %></li><% end %>
+      </ul>
+    <% end %>
+
+    <% if t.airports.any? || routes.any? %>
+      <h2 class="text-xl font-bold mb-3">Getting to <%= t.name %> for the holidays</h2>
+      <% if t.airports.any? %><p class="text-slate-300 mb-3">Fly into <%= t.airports.to_sentence %>. Holiday flights and rental cars fill up early, and mountain roads can close in storms, so leave a buffer day before Christmas.</p><% end %>
+      <% if routes.any? %>
+        <ul class="space-y-1 text-slate-300 mb-8">
+          <% routes.each do |rt| %>
+            <% d = rt.drive(rt.primary) %>
+            <li><%= link_to rt.title, trip_route_path(rt), class: "text-cyan-300 underline underline-offset-2" %><%= " (about #{(d["minutes"] / 60.0).round(1).to_s.sub(/\.0\z/, "")} hours, #{d["miles"]} miles)" if d && d["minutes"] %>: winter driving rules, chain laws and shuttles.</li>
+          <% end %>
+        </ul>
+      <% else %><div class="mb-8"></div><% end %>
+    <% end %>
 
     <% if t.resort_notes.any? %>
       <h2 class="text-xl font-bold mb-3">Know before you go</h2>

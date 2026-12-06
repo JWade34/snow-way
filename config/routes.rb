@@ -58,7 +58,7 @@ Rails.application.routes.draw do
   get "ski-pass-blackout-dates" => "pages#blackouts", as: :blackouts
   get "when-do-ski-pass-prices-go-up" => "pages#pass_price_dates", as: :pass_price_dates
   get "epic-day-pass" => "pages#epic_day_pass", as: :epic_day_pass
-  get "christmas-in-:town" => "christmas_towns#show", as: :christmas_town, constraints: { town: /aspen|breckenridge|lake-tahoe|vail|park-city/ }
+  get "christmas-in-:town" => "christmas_towns#show", as: :christmas_town, constraints: ->(req) { ChristmasTown.slugs.include?(req.path_parameters[:town]) }
   get "about" => "pages#about", as: :about
   get "sponsor" => "sponsors#show", as: :sponsor
   post "sponsor" => "sponsors#create"

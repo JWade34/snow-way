@@ -2,8 +2,14 @@
 <% year = dec.year %>
 <% picks = dec.regional_picks(2) %>
 <% firsts = picks.map { |label, rs| [ label, rs.first ] } %>
+<% score = ChristmasScorecard.top(20) %>
+<% best = score.first %>
+<% towns = ChristmasTown.all %>
 <% faqs = [] %>
 <% faqs << { question: "What are the best ski resorts for Christmas #{year}?", answer: "The resorts most likely to have new snow over Christmas, by region: #{firsts.map { |label, (r, o)| "#{r.name} (#{label}, new snow on about #{dec.powder_days(o)} of 31 December days)" }.join("; ")}. That's from 10 seasons of measured snow at USDA SNOTEL stations, or NOAA weather stations where a resort has no SNOTEL site." } %>
+<% faqs << { question: "Which ski resort is most likely to have deep snow at Christmas?", answer: "#{best.resort.name} in #{best.resort.state_province}. It had 2 feet or more of snow on the ground on Christmas Day in #{best.deep}% of the last #{best.years} Christmases, with a typical Christmas Day depth of #{best.median} inches at its USDA SNOTEL station. #{score[1..3].map { |r| "#{r.resort.name} (#{r.deep}%)" }.to_sentence} are next." } if best %>
+<% xday = YAML.load_file(Rails.root.join("db/christmas_day.yml")) %>
+<% faqs << { question: "Are ski resorts open on Christmas Day?", answer: "Yes, most big ski resorts run their lifts on December 25. Vail posts its normal 9am to 3:30pm hours with no Christmas exception, Heavenly is open 9am to 4pm every day, and Snowbasin opens an hour late, 10am to 4pm. Some small local hills close for the day, so check before you drive. Christmas Day itself is often one of the quieter days of the holiday stretch." } %>
 <% faqs << { question: "Is there enough snow to ski at Christmas?", answer: "Usually at high, snowy resorts, but late December is still early season and coverage varies by resort and year. Resorts that get new snow on half or more of December days, like #{picks.flat_map { |_, rs| rs }.max_by { |_, o| o }&.first&.name}, are the safest bets. Check the 7-day forecast before you book." } %>
 <% faqs << { question: "Can you use an Epic Local Pass or Ikon Base Pass over Christmas?", answer: "Not everywhere. The Epic Local Pass is restricted December 26 to 31 at nine resorts, including Vail, Beaver Creek, Park City, Heavenly and Northstar, but not at Breckenridge, Keystone or Crested Butte (epicpass.com). The Ikon Base Pass is blacked out December 26 to 30 at select destinations; Arapahoe Basin is one that has no blackouts. The full Epic Pass and full Ikon Pass have no blackout dates." } %>
 <% faqs << { question: "When should you book a Christmas ski trip?", answer: "As early as you can. Christmas to New Year's is the busiest week of the ski season, and lodging near the lifts sells out first. Book lessons and rentals ahead too." } %>
@@ -15,7 +21,13 @@
         { "@type" => "Article", "headline" => "Best ski resorts for Christmas #{year}", "url" => absolute_url(christmas_skiing_path), "author" => author_schema,
           "publisher" => { "@id" => "https://snowway.app/#organization" }, "dateModified" => Date.current.iso8601,
           "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
-        breadcrumb_schema([ [ "Best Ski Resorts for Christmas", nil ] ]), faq_schema(faqs) ] }) %>
+        breadcrumb_schema([ [ "Best Ski Resorts for Christmas", nil ] ]), faq_schema(faqs),
+        ({ "@type" => "ItemList", "name" => "Ski resorts most likely to have 2 feet of snow on Christmas Day",
+           "itemListElement" => score.each_with_index.map { |r, i| { "@type" => "ListItem", "position" => i + 1, "name" => r.resort.name, "url" => absolute_url(resort_path(r.resort)) } } } if score.any?),
+        ({ "@type" => "Dataset", "name" => "Christmas Day snow depth and December snow days at ski resorts",
+           "description" => "How often 24 inches or more of snow was on the ground on December 25, typical Christmas Day depth, and December days with new snow, for western US ski resorts with a USDA SNOTEL station.",
+           "url" => absolute_url(christmas_skiing_path) + "#scorecard", "creator" => { "@id" => "https://snowway.app/#organization" }, "license" => "https://creativecommons.org/licenses/by/4.0/",
+           "isBasedOn" => [ "https://wcc.sc.egov.usda.gov" ] } if score.any?) ].compact }) %>
 <% end %>
 <div class="min-h-screen">
   <%= render "shared/header" %>
@@ -25,7 +37,90 @@
     <%= render "shared/byline", date: Date.current %>
     <section class="tldr mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed"><strong>SnowWay's short answer:</strong> <%= faqs.first[:answer] %></p>
+      <% if best %><p class="text-slate-300 leading-relaxed mt-3">For the deepest snow on Christmas Day itself, <%= best.resort.name %> leads: 2 feet or more on the ground in <%= best.deep %>% of the last <%= best.years %> Christmases.</p><% end %>
     </section>
+
+    <% if score.any? %>
+      <h2 id="scorecard" class="text-xl font-bold mb-2 scroll-mt-20">Christmas ski resort scorecard <%= year %></h2>
+      <p class="text-slate-300 text-sm mb-4">The <%= score.size %> resorts most likely to be deep and white on Christmas Day, measured at each resort's USDA SNOTEL snow station every Christmas since <%= WhiteChristmas.first_year %>. "2 ft+ base" is how often 24 inches or more was on the ground on December 25. "December snow days" counts days with new snow, from 10 seasons of station data.</p>
+      <div class="overflow-x-auto border border-slate-700 rounded-xl mb-3">
+        <table class="w-full text-sm">
+          <caption class="sr-only">Ski resorts ranked by how often they had 2 feet of snow on Christmas Day, with typical depth, December snow days and pass rules over Christmas week</caption>
+          <thead class="bg-slate-800/70 text-slate-300 text-left">
+            <tr>
+              <th scope="col" class="px-3 py-2">#</th>
+              <th scope="col" class="px-3 py-2">Resort</th>
+              <th scope="col" class="px-3 py-2 text-right">2 ft+ base on Dec 25</th>
+              <th scope="col" class="px-3 py-2 text-right">Typical depth</th>
+              <th scope="col" class="px-3 py-2 text-right hidden sm:table-cell">December snow days</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800">
+            <% score.each_with_index do |r, i| %>
+              <tr>
+                <td class="px-3 py-2 text-slate-400"><%= i + 1 %></td>
+                <th scope="row" class="px-3 py-2 text-left font-semibold"><%= link_to r.resort.name, resort_path(r.resort), class: "hover:text-cyan-300 underline underline-offset-2" %><span class="block text-xs font-normal text-slate-400"><%= r.resort.state_province %> · <%= ChristmasScorecard.pass_short(r.resort) %></span></th>
+                <td class="px-3 py-2 text-right font-bold text-cyan-300"><%= r.deep %>%</td>
+                <td class="px-3 py-2 text-right text-slate-200"><%= r.median %> in</td>
+                <td class="px-3 py-2 text-right text-slate-300 hidden sm:table-cell"><%= r.dec_days ? "#{r.dec_days} of 31" : "–" %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-slate-400 text-sm mb-10">Western resorts only: the East and Canada have no SNOTEL stations, so they are ranked by December snow days in the next table. "Local blocked" means the Epic Local Pass can't be used December 26 to 31 there. Every resort's Christmas Day record: <%= link_to "white Christmas odds", white_christmas_path, class: "underline" %>.</p>
+    <% end %>
+    <%= render "shared/inline_signup", magnet: "powder-calendar", id: "christmas-scorecard" %>
+
+    <h2 id="christmas-day" class="text-xl font-bold mb-2 scroll-mt-20">Are ski resorts open on Christmas Day?</h2>
+    <p class="text-slate-300 mb-3">Yes, almost all the big ones. Most resorts run normal hours on December 25, a few open late, and a handful of small local hills close. Here is what resorts posted for <%= year %>-<%= (year + 1) % 100 %>:</p>
+    <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-10">
+      <% xday.each do |f| %><li><%= f["text"] %> <%= link_to "Source", f["source"], rel: "noopener nofollow", target: "_blank", class: "text-cyan-300 underline underline-offset-2 text-sm" %></li><% end %>
+    </ul>
+
+    <% if towns.any? %>
+      <h2 id="towns" class="text-xl font-bold mb-2 scroll-mt-20">The famous Christmas ski towns, compared</h2>
+      <p class="text-slate-300 text-sm mb-4">Where most people book for the holidays. Each town guide lists its <%= Date.current.year %> Christmas events, New Year's Eve fireworks and torchlight parades, with a source for every date.</p>
+      <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
+        <table class="w-full text-sm">
+          <caption class="sr-only">Famous ski towns at Christmas: snow odds and pass rules for each town's main resort</caption>
+          <thead class="bg-slate-800/70 text-slate-300 text-left">
+            <tr>
+              <th scope="col" class="px-3 py-2">Town</th>
+              <th scope="col" class="px-3 py-2 text-right">2 ft+ base on Dec 25</th>
+              <th scope="col" class="px-3 py-2 text-right">December snow days</th>
+              <th scope="col" class="px-3 py-2 hidden sm:table-cell">Pass over Christmas week</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800">
+            <% towns.each do |ct| %>
+              <% lead = ct.resorts.first %>
+              <% next unless lead %>
+              <% r = ChristmasScorecard.row(lead) %>
+              <tr>
+                <th scope="row" class="px-3 py-2 text-left font-semibold"><%= link_to "Christmas in #{ct.name}", ct.path, class: "hover:text-cyan-300 underline underline-offset-2" %><span class="block text-xs font-normal text-slate-400"><%= lead.name %>, <%= ct.state %></span></th>
+                <td class="px-3 py-2 text-right font-bold text-cyan-300"><%= r.white? ? "#{r.deep}%" : "–" %></td>
+                <td class="px-3 py-2 text-right text-slate-300"><%= r.dec_days ? "#{r.dec_days} of 31" : "–" %></td>
+                <td class="px-3 py-2 text-slate-300 hidden sm:table-cell"><%= ChristmasScorecard.pass_label(lead) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+
+    <% pk = ChristmasScorecard.picks %>
+    <% if pk.any? %>
+      <h2 class="text-xl font-bold mb-3">Best ski resort for Christmas, by what you want</h2>
+      <ul class="space-y-2 text-slate-300 mb-10">
+        <% { deepest: "The best odds of deep snow anywhere", colorado: "Colorado", utah: "Utah", california: "Tahoe and California", northwest: "Pacific Northwest", rockies: "Wyoming, Montana and Idaho" }.each do |key, label| %>
+          <% r = pk[key] or next %>
+          <li><strong class="text-white"><%= label %>:</strong> <%= link_to r.resort.name, resort_path(r.resort), class: "text-cyan-300 underline underline-offset-2" %>, with 2 feet or more on Christmas Day in <%= r.deep %>% of years and about <%= r.median %> inches on the ground in a typical year.</li>
+        <% end %>
+        <li><strong class="text-white">No blackouts on a cheaper pass:</strong> Breckenridge, Keystone and Crested Butte on the Epic Local Pass, and Arapahoe Basin on the Ikon Base Pass.</li>
+        <li><strong class="text-white">The most Christmas spirit in town:</strong> <% towns.each_with_index do |ct, i| %><%= ", " if i > 0 %><%= link_to ct.name, ct.path, class: "text-cyan-300 underline underline-offset-2" %><% end %>. Each guide lists tree lightings, Santa on the slopes and New Year's Eve fireworks.</li>
+      </ul>
+    <% end %>
 
     <%= render "shared/christmas_week" %>
 

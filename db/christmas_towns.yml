@@ -1,6 +1,6 @@
 # Christmas in [town] pages. Research 2026-11-24 (official calendars first); only events verified on a source page are kept.
 ---
-checked_on: '2026-11-24'
+checked_on: '2026-12-05'
 towns:
   aspen:
     name: Aspen
@@ -29,6 +29,68 @@ towns:
       date: '2026-12-24'
       place: The Little Nell, Aspen
       source: https://www.aspensnowmass.com/discover/experiences/guides/the-holidays-at-aspen-snowmass
+    - name: Snowmass Chapel "Light Up the Night" tree lighting (5:30pm)
+      date: '2026-12-04'
+      place: Snowmass Chapel, Snowmass Village
+      source: https://www.gosnowmass.com/press-releases/celebrate-the-holidays-in-snowmass-village
+    - name: Menorah lightings at Limelight Snowmass and Viceroy Snowmass (Hanukkah)
+      date: 2026-12-04 to 2026-12-12
+      place: Snowmass Village
+      source: https://www.gosnowmass.com/press-releases/celebrate-the-holidays-in-snowmass-village
+    - name: St. Regis Tree Lighting Ceremony and Holiday Market (5-7pm)
+      date: '2026-12-05'
+      place: The St. Regis Aspen Resort
+      source: https://aspenchamber.org/holiday-highlights
+    - name: Sardy House Christmas tree lighting (6-7pm)
+      date: '2026-12-06'
+      place: The Sardy House, Aspen
+      source: https://aspenchamber.org/holiday-highlights
+    - name: A Holiday Evening at Anderson Ranch (4-7pm)
+      date: '2026-12-09'
+      place: Anderson Ranch Arts Center, Snowmass Village
+      source: https://aspenchamber.org/holiday-highlights
+    - name: Aspen Santa Fe Ballet's The Nutcracker (Dec 11 7:30pm; Dec 12 1pm and
+        5pm; Dec 13 1pm)
+      date: 2026-12-11 to 2026-12-13
+      place: Aspen District Theatre
+      source: https://www.aspensantafeballet.com/performance/the-nutcracker-aspen
+    - name: Winter Holiday Market (Dec 11 5-8pm, Dec 12 1-5pm)
+      date: 2026-12-11 to 2026-12-12
+      place: Snowmass Conference and Events Center, Snowmass Village
+      source: https://aspenchamber.org/holiday-highlights
+    - name: Viewline Resort Snowmass tree lighting (5-7pm)
+      date: '2026-12-12'
+      place: The Viewline Resort Snowmass
+      source: https://www.gosnowmass.com/press-releases/celebrate-the-holidays-in-snowmass-village
+    - name: The Little Nell tree lighting with Santa (5-7pm, tree lit 5:30pm, free)
+      date: '2026-12-13'
+      place: The Little Nell courtyard, Aspen
+      source: https://aspenchamber.org/holiday-highlights
+    - name: Million Dollar Quartet Christmas, Theatre Aspen (Dec 18 and 19 7:30pm,
+        Dec 20 3pm)
+      date: 2026-12-18 to 2026-12-20
+      place: Wheeler Opera House, 320 E Hyman Ave, Aspen
+      source: https://wheeleroperahouse.com/series/theatre-aspen-at-wheeler-opera-house/
+    - name: Winter Wonderland and Makers Market with photos with Santa (2-6pm, free)
+      date: '2026-12-19'
+      place: Walter Isaacson Center, Aspen Meadows Resort
+      source: https://www.aspenmeadows.com/activities/event-calendar
+    - name: Visits with Santa at Viceroy Snowmass
+      date: 2026-12-20, 2026-12-22, 2026-12-24
+      place: Viceroy Snowmass, Snowmass Village
+      source: https://www.gosnowmass.com/press-releases/celebrate-the-holidays-in-snowmass-village
+    - name: Santa's Village, meet Santa
+      date: 2026-12-21 to 2026-12-24
+      place: The Collective Snowmass, Snowmass Village
+      source: https://www.breakingtravelnews.com/news/article/12-festive-experiences-in-aspen-snowmass-village/
+    - name: 10 Days of Toklat, free open house (noon-5pm)
+      date: 2026-12-21 to 2026-12-30
+      place: Catto Center at Toklat, 11247 Castle Creek Rd
+      source: https://aspenchamber.org/events
+    - name: 'DanceAspen: A Snowy Soiree, short holiday dance show'
+      date: '2026-12-22'
+      place: Wheeler Opera House, 320 East Hyman Ave, Aspen
+      source: https://aspenchamber.org/events
     nye:
     - name: New Year's Eve fireworks over Aspen Mountain (8pm)
       date: '2026-12-31'
@@ -42,6 +104,20 @@ towns:
       date: '2026-12-31'
       place: The Little Nell, Aspen
       source: https://www.aspensnowmass.com/discover/experiences/guides/the-holidays-at-aspen-snowmass
+    - name: NYE bonfire on Hyman and Cooper malls (1-3pm) and free skating at Aspen
+        Ice Garden (3-6pm), before the 8pm fireworks
+      date: '2026-12-31'
+      place: Downtown Aspen
+      source: https://www.aspensnowmass.com/discover/experiences/guides/the-holidays-at-aspen-snowmass
+    - name: Snowmass NYE fireworks at 7pm after the 6pm torchlight parade (parade
+        sign-up opens Dec 27 at 8am)
+      date: '2026-12-31'
+      place: Snowmass
+      source: https://www.gosnowmass.com/press-releases/celebrate-the-holidays-in-snowmass-village
+    - name: Limelight Aspen New Year's party (2pm to 1am)
+      date: '2026-12-31'
+      place: Limelight Aspen
+      source: https://www.aspensnowmass.com/discover/experiences/guides/the-holidays-at-aspen-snowmass
     resort_notes:
     - text: Aspen Snowmass says advance lesson reservations are strongly recommended,
         especially in peak season; booking 7+ days ahead gets the best group-lesson
@@ -53,6 +129,10 @@ towns:
     - text: Christmas Day lift hours for 2026 not published yet; holiday guide pairs
         'a day on the slopes' with Christmas dinners but does not state Dec 25 hours.
       source: https://www.aspensnowmass.com/discover/experiences/guides/the-holidays-at-aspen-snowmass
+    - text: Christmas Day dining in Snowmass includes Limelight Snowmass extended
+        breakfast (7-11am), Viewline brunch and a Toro holiday buffet at Viceroy on
+        Dec 24 and 25.
+      source: https://www.gosnowmass.com/press-releases/celebrate-the-holidays-in-snowmass-village
     airports:
     - Aspen/Pitkin County (ASE)
     - Eagle County Regional (EGE)
@@ -62,6 +142,10 @@ towns:
         by a warm, welcoming après meal." The town''s December centerpiece is Wintersköl,
         now in its 75th year, with a torchlight parade and fireworks on Aspen Mountain.'
       source: https://www.aspensnowmass.com/discover/experiences/guides/the-holidays-at-aspen-snowmass
+    christmas_day:
+    - text: Aspen Snowmass has not published 2026-27 lift hours or a Christmas Day
+        schedule yet. Check aspensnowmass.com before you go.
+      source: https://www.aspensnowmass.com/visit/tickets-and-passes/season-passes/faq
   breckenridge:
     name: Breckenridge
     state: Colorado
@@ -79,6 +163,26 @@ towns:
       date: 2026-12-17 to 2026-12-19
       place: Main Street, Breckenridge
       source: https://gobreck.com/experience-breckenridge/festivals-and-events/ullr-fest/
+    - name: Festival of Trees (art auction)
+      date: 2026-12-03 to 2026-12-10
+      place: Riverwalk Center
+      source: https://gobreck.com/events/winter-holidays
+    - name: Hanukkah menorah lighting
+      date: 2026-12-04 to 2026-12-12
+      place: Blue River Plaza
+      source: https://gobreck.com/events/winter-holidays
+    - name: 'The Nutcracker: Kingdom of the Sweets (Alpine Dance Academy)'
+      date: 2026-12-04 to 2026-12-05
+      place: Breckenridge
+      source: https://gobreck.com/events/winter-holidays
+    - name: Miracle on 34th Street Live
+      date: 2026-12-09 to 2026-12-30
+      place: Breckenridge
+      source: https://gobreck.com/events/winter-holidays
+    - name: Christmas! Christmas!! Christmas!!! concert (Face Vocal Band)
+      date: '2026-12-10'
+      place: Breckenridge
+      source: https://gobreck.com/events/winter-holidays
     nye:
     - name: Breckenridge Ski & Snowboard School annual NYE Torchlight Parade + Glow
         Worm Parade (kids), fireworks after
@@ -97,6 +201,9 @@ towns:
     - text: Last season's holiday window ticket (Dec 26, 2025 to New Year's) was $321
         at the window.
       source: https://www.vaildaily.com/news/christmas-lift-ticket-prices-colorado/
+    - text: GoBreck says many restaurants are open on Christmas Eve and Christmas
+        Day; some charge for holiday dinners and reservations are recommended.
+      source: https://gobreck.com/seasons/holidays/visit-breckenridge-in-december/
     airports:
     - Denver International (DEN)
     - Eagle County Regional (EGE)
@@ -106,6 +213,10 @@ towns:
         Santas race down Main Street before Santa lights the town (250,000+ LED lights
         on 59,000 feet of strands).'
       source: https://gobreck.com/seasons/holidays/visit-breckenridge-in-december/
+    christmas_day:
+    - text: Breckenridge posts 2026-27 hours of 9am to 4pm for chairlifts and 8:30am
+        to 5pm for the gondola, with no separate Christmas Day schedule.
+      source: https://www.breckenridge.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
   lake-tahoe:
     name: Lake Tahoe
     state: California and Nevada
@@ -134,7 +245,7 @@ towns:
       place: Heavenly Village
       source: https://visitlaketahoe.com/heavenlyholidays
     - name: Holiday Market at South Lake Brewing Co. (noon-5pm)
-      date: 2026-12-06, 2026-12-13, 2026-12-20
+      date: 2026-12-05, 2026-12-12, 2026-12-19
       place: South Lake Tahoe
       source: https://visitlaketahoe.com/heavenlyholidays
     - name: Tahoe Santa Crawl
@@ -153,6 +264,19 @@ towns:
       date: '2026-12-24'
       place: Olympic Village Event Center, Palisades Tahoe
       source: https://www.palisadestahoe.com/holiday-schedule
+    - name: Meet favorite characters at the ice rink (Dec 27 Woody, Buzz and Jessie;
+        Dec 28 Bluey and Hello Kitty; Dec 29 Mario and Luigi; Dec 30 Elsa and Anna)
+      date: 2026-12-27 to 2026-12-30
+      place: Heavenly Village Ice Rink, South Lake Tahoe
+      source: https://visitlaketahoe.com/events/heavenly-holidays-heavenly-village/
+    - name: Ferris Wheel and Carnival (11am-9pm)
+      date: 2026-12-27 to 2026-12-31
+      place: Heavenly Village, South Lake Tahoe
+      source: https://visitlaketahoe.com/events/heavenly-holidays-heavenly-village/
+    - name: Ice sculpting by Cal Gonzales (10am-1pm)
+      date: '2026-12-28'
+      place: Heavenly Village, South Lake Tahoe
+      source: https://visitlaketahoe.com/events/heavenly-holidays-heavenly-village/
     nye:
     - name: Palisades Glowstick Parade (5-7pm, ski down from Exhibition chair)
       date: '2026-12-31'
@@ -162,6 +286,11 @@ towns:
       date: '2026-12-31'
       place: Palisades Tahoe, Olympic Valley
       source: https://www.palisadestahoe.com/holiday-schedule
+    - name: Golden Nugget Party on the Plaza, billed as the only midnight fireworks
+        show on the lake
+      date: '2026-12-31'
+      place: Golden Nugget Lake Tahoe, Stateline
+      source: https://visitlaketahoe.com/top-events/new-years
     resort_notes:
     - text: 'Heavenly 2026/27: California Base Area parking needs a reservation on
         weekends from Dec 12 and peak days Dec 12-13, 19-24, 26-31, Jan 1-3 (Dec 25
@@ -189,6 +318,11 @@ towns:
         27 through Christmas, with Santa on hand, and ends the year with a gondola
         ball drop and fireworks over the lake.
       source: https://visitlaketahoe.com/heavenlyholidays
+    christmas_day:
+    - text: Heavenly says it is open 7 days a week, 9am to 4pm, for 2026-27, with
+        no separate Christmas Day schedule. Its peak parking calendar covers December
+        19 to 31 but not the 25th.
+      source: https://www.skiheavenly.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
   vail:
     name: Vail
     state: Colorado
@@ -196,7 +330,33 @@ towns:
     resorts:
     - vail
     - beaver-creek
-    events: []
+    events:
+    - name: Vail Village Tree Lighting with carolers and Santa (5pm)
+      date: '2026-12-06'
+      place: Children's Fountain, Gore Creek Drive, Vail Village
+      source: https://discovervail.com/event/vail-village-tree-lighting/
+    - name: Vail Kris Kringle Market (12:30-4:30pm Dec 10 and 13; 12:30-5:30pm Dec
+        11 and 12)
+      date: 2026-12-10 to 2026-12-13
+      place: Vail Village
+      source: https://discovervail.com/series/vail-apres/
+    - name: Vail Ugly Sweater Fun Run (8:30am)
+      date: '2026-12-13'
+      place: Vail
+      source: https://discovervail.com/series/vail-apres/
+    - name: Ice skating shows (4:45pm)
+      date: 2026-12-12, 2026-12-19, 2026-12-26
+      place: Arrabelle Ice Rink, Lionshead (Dec 12, 19); Solaris Plaza Ice Rink (Dec
+        26)
+      source: https://discovervail.com/series/vail-apres/
+    - name: Holiday movie club (Elf Dec 15, Home Alone Dec 22, 4-6pm)
+      date: 2026-12-15, 2026-12-22
+      place: Vail
+      source: https://discovervail.com/series/vail-apres/
+    - name: Vail Ice Spectacular (6:30-8pm)
+      date: '2026-12-23'
+      place: Dobson Arena, Vail
+      source: https://discovervail.com/vail-holidays
     nye:
     - name: Vail Ski & Snowboard School annual NYE torchlight ski-down (6:15pm) +
         fireworks (6:25pm)
@@ -223,6 +383,10 @@ towns:
         from the North Pole" while "the village sparkles with twinkling lights and
         whimsical decorations."
       source: https://discovervail.com/vail-holidays
+    christmas_day:
+    - text: Vail Mountain posts 2026-27 lift hours of 9am to 3:30pm every day, with
+        no separate Christmas Day schedule, so the lifts run on December 25.
+      source: https://www.vail.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
   park-city:
     name: Park City
     state: Utah
@@ -251,7 +415,8 @@ towns:
       date: 2026-12-04 to 2026-12-12
       place: Main Street to Miner's Hospital
       source: https://www.visitparkcity.com/blog/post/ways-to-celebrate-the-holidays-in-park-city-utah
-    - name: Park City Mountain Christmas Eve Torchlight Parade (at dusk; every Christmas Eve since 1964)
+    - name: Park City Mountain Christmas Eve Torchlight Parade (at dusk; every Christmas
+        Eve since 1964)
       date: 'annual: Dec 24'
       place: Canyons Village (moved from Mountain Village/Payday; 2025 ran 4:30pm
         with descent ~6pm)
@@ -260,7 +425,15 @@ towns:
       date: '2026-12-30'
       place: Deer Valley Resort
       source: https://www.visitparkcity.com/blog/post/ways-to-celebrate-the-holidays-in-park-city-utah
-    nye: []
+    - name: Santa Comes Down the Town Lift to Main Street
+      date: '2026-12-19'
+      place: Town Lift Plaza, Main Street
+      source: https://www.visitparkcity.com/blog/stories/post/cant-miss-winter-events-in-park-city/
+    nye:
+    - name: New Year's Eve at Canyons Village with live music, DJ sets and fireworks
+      date: '2026-12-31'
+      place: Canyons Village, Park City Mountain
+      source: https://www.visitparkcity.com/blog/stories/post/cant-miss-winter-events-in-park-city/
     resort_notes:
     - text: 'Park City Mountain 2026-27: Mountain Village surface lots require paid
         reservations (same as last season; $29 before noon, free after noon, 4+ carpools
@@ -277,6 +450,9 @@ towns:
     - text: 'Low-snow 2025: Park City had under 10% of slopes open in the busiest
         holiday weeks.'
       source: https://sgbonline.com/report-late-december-snow-not-enough-to-save-holidays-at-many-western-mountain-resorts/
+    - text: Visit Park City lists the Dec 24, 2026 Park City Mountain torchlight as
+        the 60th annual, at dusk at Canyons Village.
+      source: https://www.visitparkcity.com/blog/post/ways-to-celebrate-the-holidays-in-park-city-utah
     airports:
     - Salt Lake City International (SLC)
     distinct:
@@ -284,3 +460,461 @@ towns:
         since the resort's second season in 1964, and Santa rides the Town Lift down
         to Main Street.
       source: https://www.kpcw.org/ski-resorts/2023-12-23/park-city-mountain-lights-up-with-annual-christmas-eve-torchlight-parade
+    christmas_day:
+    - text: Park City Mountain posts lift hours of 9am to 4pm daily from November
+        25, 2026 to April 19, 2027, with no separate Christmas Day schedule.
+      source: https://www.parkcitymountain.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+  stowe:
+    name: Stowe
+    state: Vermont
+    place: Stowe, Vermont
+    resorts:
+    - stowe
+    events:
+    - name: 'A Traditional Christmas in Stowe: tree lighting, lantern parade, wagon
+        rides, Santa and Mrs. Claus'
+      date: 2026-12-04 to 2026-12-06
+      place: Stowe Village
+      source: https://gostowe.com/signature_event/traditional-christmas-stowe
+    - name: Children's lantern parade and tree lighting, 4:30pm
+      date: '2026-12-04'
+      place: Starts at Stowe Elementary School
+      source: https://vermontpublic.org/local-news/2026-11-23/holiday-parades-tree-lightings-across-vermont-2026
+    - name: Stowe Village Holiday Market with food and merchant vendors
+      date: 2026-12-04, 2026-12-05
+      place: Stowe Village
+      source: https://www.stowevibrancy.org/events/a-traditional-christmas-in-stowe/
+    - name: Santa arrives at noon, carolers and swing dancers on Main Street
+      date: '2026-12-05'
+      place: Main Street, Stowe Village
+      source: https://www.vermontpublic.org/vermont-events-calendar/event/a-traditional-christmas-in-stowe-18-11-2026-10-58-14
+    - name: Sean Heely's Celtic Christmas, 7pm
+      date: '2026-12-11'
+      place: Spruce Peak Arts, 122 Hourglass Dr., Stowe
+      source: https://www.vermontpublic.org/vermont-events-calendar/event/sean-heelys-celtic-christmas-29-09-2026-11-44-47
+    - name: 'Spruce Peak Lights Festival: ice dance shows 4:30pm and 6:30pm, tree
+        and village lighting, fireworks 7pm'
+      date: '2026-12-19'
+      place: Spruce Peak Village, Stowe Mountain Resort
+      source: https://www.sprucepeak.com/lights-festival
+    - name: 'Champlain Trio: Christmas by Candlelight, 7pm'
+      date: '2026-12-21'
+      place: Spruce Peak Arts, 122 Hourglass Dr., Stowe
+      source: https://www.vermontpublic.org/vermont-events-calendar/event/champlain-trio-christmas-by-candlelight-02-11-2026-11-15-39
+    - name: Christmas Day Dinner with visits from Santa, seatings 4pm and 7pm
+      date: '2026-12-25'
+      place: The Lodge at Spruce Peak
+      source: https://www.sprucepeak.com/festive
+    - name: von Trapp Christmas Buffet with live piano, 3pm to 9pm (resort guests)
+      date: '2026-12-25'
+      place: von Trapp Family Lodge, Main Dining Room
+      source: https://www.vontrappresort.com/happenings.htm
+    nye:
+    - name: 'von Trapp New Year''s Eve: live piano, jazz trio, fireworks at midnight'
+      date: '2026-12-31'
+      place: von Trapp Family Lodge, Stowe
+      source: https://www.vontrappresort.com/happenings.htm
+    resort_notes:
+    - text: Holiday lift tickets may be limited and can sell out. Buy before you go.
+      source: https://www.stowe.com/blog/stowe-holiday.aspx
+    - text: Holiday weeks are busy. Stowe says to review parking and shuttle options
+        before you arrive.
+      source: https://www.stowe.com/blog/stowe-holiday.aspx
+    - text: Holiday lodging fills quickly, so book early.
+      source: https://www.stowe.com/blog/stowe-holiday.aspx
+    - text: 'Winter lift hours: Over Easy Gondola 7:30am to 5pm, FourRunner Quad 8am
+        to 4pm. No Christmas Day hours are posted. Call 802-253-3000.'
+      source: https://www.stowe.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+    airports:
+    - Burlington International (BTV)
+    distinct:
+      text: '"The community of Stowe and its visitors kick off the holiday season
+        with this beloved festival." Stowe starts Christmas early, with a lantern
+        parade and tree lighting in the village.'
+      source: https://gostowe.com/signature_event/traditional-christmas-stowe
+  jackson-hole:
+    name: Jackson Hole
+    state: Wyoming
+    place: Jackson Hole, Wyoming
+    resorts:
+    - jackson-hole
+    events:
+    - name: Holiday Maker's Market, 10am to 5pm weekdays
+      date: 2026-12-09 to 2026-12-23
+      place: Jackson Hole Art Association, Center for the Arts, Jackson
+      source: https://www.jacksonholetraveler.com/article/holiday-fun-in-jackson-hole/
+    - name: Santa on the Square, nightly 5pm to 7pm until Christmas Eve
+      date: 2026-12-11 to 2026-12-24
+      place: StageStop Building, Town Square, Jackson
+      source: https://www.jacksonholetraveler.com/article/holiday-fun-in-jackson-hole/
+    - name: Canadian Brass holiday concert, Grand Teton Music Festival, 7pm
+      date: '2026-12-15'
+      place: Jackson
+      source: https://www.jacksonholetraveler.com/article/holiday-fun-in-jackson-hole/
+    - name: Cathedral Voices "Sounds of the Season", 7pm, free
+      date: '2026-12-18'
+      place: Center for the Arts Theater, Jackson
+      source: https://www.jacksonholetraveler.com/article/holiday-fun-in-jackson-hole/
+    - name: Tree Lighting Ceremony and GlowNights lighting, 3pm to 5pm, light-up at
+        5pm
+      date: '2026-12-19'
+      place: Teton Village
+      source: https://www.jacksonholetraveler.com/article/holiday-fun-in-jackson-hole/
+    - name: 'Shop Local Holiday Weekend: Cookies and Cocoa, 1pm to 4pm'
+      date: 2026-12-19 to 2026-12-20
+      place: Town Square, Jackson
+      source: https://www.jacksonholetraveler.com/article/holiday-fun-in-jackson-hole/
+    - name: Jackson Hole Community Band Winter Holiday Concert, 4pm, free
+      date: '2026-12-20'
+      place: Center for the Arts, Jackson
+      source: https://www.jacksonholetraveler.com/article/holiday-fun-in-jackson-hole/
+    - name: Santa Drops From The Tram, 4:30pm
+      date: '2026-12-24'
+      place: Tram Dock, Teton Village
+      source: https://www.jacksonhole.com/winterfest
+    - name: Skate with Santa on Christmas Eve
+      date: '2026-12-24'
+      place: Teton Village ice rink
+      source: https://press.fourseasons.com/jacksonhole/hotel-news/2026/festive-season
+    - name: Ski With Santa, 10am to noon
+      date: '2026-12-25'
+      place: Teewinot lift, Sweetwater Gondola and Casper lift, Jackson Hole Mountain
+        Resort
+      source: https://www.jacksonhole.com/winterfest
+    - name: Santa at Snow King Mountain, 10:30am to 1:30pm
+      date: '2026-12-25'
+      place: Snow King Mountain, Jackson
+      source: https://www.jacksonholetraveler.com/article/holiday-fun-in-jackson-hole/
+    nye:
+    - name: Glow Worm Parade for kids 5:30pm, staff Torchlight Parade about 6pm, then
+        fireworks
+      date: '2026-12-31'
+      place: Base of Sweetwater Gondola, Teton Village
+      source: https://www.jacksonhole.com/events/nye-fireworks-festivities
+    - name: Ice bar with DJ, 2pm to 5pm
+      date: '2026-12-31'
+      place: Outside Bridger Gondola loading dock, Teton Village
+      source: https://www.jacksonhole.com/events/nye-fireworks-festivities
+    - name: Snow King Mountain torchlight parade and fireworks
+      date: '2026-12-31'
+      place: Snow King Mountain, Jackson
+      source: https://www.jacksonholetraveler.com/article/holiday-fun-in-jackson-hole/
+    resort_notes:
+    - text: Lifts run on Christmas Day. Ski With Santa rides Teewinot, Sweetwater
+        Gondola and Casper from 10am to noon.
+      source: https://www.jacksonhole.com/winterfest
+    - text: Teton Village parking is first come, first served. Peak rate is $45 a
+        day from Dec. 26 to 31, 2026. The Stilson lot is free with shuttles.
+      source: https://www.jacksonhole.com/by-car
+    - text: Ikon and Mountain Collective holders need lift reservations for 2026-27.
+      source: https://www.jacksonhole.com/lift-tickets
+    - text: Ticket rates are tiered and limited. Buy early, since cheaper rates sell
+        out.
+      source: https://www.jacksonhole.com/lift-tickets
+    christmas_day:
+    - text: Jackson Hole Mountain Resort runs Ski With Santa on Christmas Day, December
+        25, from 10am to noon, so the lifts are running that day.
+      source: https://www.jacksonhole.com/winterfest
+    airports:
+    - Jackson Hole Airport (JAC)
+    - Idaho Falls Regional (IDA)
+    distinct:
+      text: '"Make the holiday season extra special with fun family events." Santa
+        drops from the Tram on Christmas Eve and skis with guests on Christmas Day.'
+      source: https://www.jacksonhole.com/winterfest
+  telluride:
+    name: Telluride
+    state: Colorado
+    place: Telluride, Colorado
+    resorts:
+    - telluride
+    events:
+    - name: 'Noel Night: Ski Tree lighting and holiday shopping'
+      date: '2026-12-09'
+      place: Downtown Telluride, Colorado Avenue
+      source: https://www.telluride.com/event/noel-night
+    - name: 'Mountain Village Holiday Prelude: photos with Santa, skating, tree lighting
+        5:30pm Saturday'
+      date: 2026-12-12 to 2026-12-13
+      place: Heritage Plaza, Mountain Village
+      source: https://www.telluride.com/event/mountain-village-holiday-prelude
+    - name: Christmas Eve Torchlight Parade, 6:30pm, from the top of the Gondola down
+        into town
+      date: '2026-12-24'
+      place: Telluride Ski Resort to the Town of Telluride
+      source: https://www.telluride.com/event/christmas-eve-torchlight-parade
+    - name: Sheridan Arts Foundation Holiday Rewind concert series
+      date: 2026-12-26 to 2026-12-31
+      place: Sheridan Opera House, 110 N. Oak Street, Telluride
+      source: https://www.telluride.com/event/sheridan-arts-foundation-holiday-concert-series/
+    nye:
+    - name: New Year's Eve Torchlight Parade and Fireworks, 6:30pm
+      date: '2026-12-31'
+      place: Mountain Village and Telluride. Fireworks best seen from the Mountain
+        Village core.
+      source: https://www.telluride.com/event/new-years-eve-torchlight-parade-fireworks
+    - name: New Year's Eve soiree with Sixtiesmania
+      date: '2026-12-31'
+      place: Sheridan Opera House, Telluride
+      source: https://www.telluride.com/event/sheridan-arts-foundation-holiday-concert-series/
+    resort_notes:
+    - text: Base lifts run 9am to 4pm. No Christmas Day hours are posted.
+      source: https://tellurideskiresort.com/ski/
+    - text: The free gondola runs 7 days a week, 6:30am to midnight.
+      source: https://tellurideskiresort.com/ski/
+    - text: Parking is free at the Carhenge Lot at the base of Lift 7. Mountain Village
+        garages are paid.
+      source: https://tellurideskiresort.com/ski/
+    - text: Limited Season Passes are blocked Dec. 26 to 31. Buy lift tickets online
+        early for the best rate.
+      source: https://tellurideskiresort.com/ski/
+    airports:
+    - Telluride Regional (TEX)
+    - Montrose Regional (MTJ)
+    distinct:
+      text: '"Yes, in Telluride, the holidays are pure magic." Torchlight parades
+        on Christmas Eve and New Year''s Eve light up the slopes.'
+      source: https://telluride.com/discover/blog/the-holidays-in-telluride-magical
+  big-bear:
+    name: Big Bear Lake
+    state: California
+    place: Big Bear Lake, California
+    resorts:
+    - bear-mountain
+    - snow-summit
+    events:
+    - name: Fawnskin Tree Lighting Ceremony, 4pm to 7pm
+      date: '2026-12-05'
+      place: Fawnskin Fire Station, 39188 Rim of the World Dr, Fawnskin
+      source: https://www.bigbear.com/events/annual/christmas/
+    - name: Santa in The Village, daily 10am to 4pm
+      date: 2026-12-05 to 2026-12-20
+      place: The Village, Village Dr and Pine Knot Ave, Big Bear Lake
+      source: https://www.bigbear.com/events/annual/christmas/
+    - name: Alpine Zoo Wild Lights, Thursday to Sunday, 5pm to 8pm
+      date: 2026-12-03 to 2027-01-03
+      place: Big Bear Alpine Zoo, 42801 Moonridge Rd
+      source: https://www.bigbear.com/events/annual/christmas/
+    - name: Festival of Lights Holiday Competition
+      date: 2026-12-01 to 2026-12-31
+      place: Big Bear Lake
+      source: https://www.bigbear.com/events/annual/christmas/
+    - name: 'Santa Comes to Snow Valley: free photos with Santa, 11am to 3pm'
+      date: '2026-12-12'
+      place: Snow Valley, below the Main Chalet
+      source: https://www.bigbearmountainresort.com/events
+    - name: Santa Paws at Big Bear Zoo, 11:30am to 3pm
+      date: 2026-12-12, 2026-12-19
+      place: Big Bear Alpine Zoo
+      source: https://www.bigbear.com/events/annual/christmas/
+    - name: A Ghost Story of Christmas (stage show)
+      date: 2026-12-17 to 2026-12-20
+      place: Performing Arts Center, 39707 Big Bear Blvd
+      source: https://www.bigbear.com/events/annual/christmas/
+    - name: 'Santa Comes to Summit: free, 11am to 3pm'
+      date: '2026-12-19'
+      place: Coca-Cola deck, Snow Summit
+      source: https://www.bigbearmountainresort.com/events
+    nye:
+    - name: '62nd New Year''s Eve Concert and Torchlight Parade: 200+ skiers and riders
+        with torches, live music. Free.'
+      date: '2026-12-31'
+      place: Snow Summit, 880 Summit Blvd, Big Bear Lake
+      source: https://www.destinationbigbear.com/blog/new-years-eve-concert-torchlight-parade/
+    - name: Wyatt's Family New Year's Eve Party, 5pm to 1:30am
+      date: '2026-12-31'
+      place: Big Bear Convention Center, 42900 Big Bear Blvd
+      source: https://www.bigbear.com/events/annual/christmas/
+    - name: New Year's Eve at The Cave with ESCAPE, band at 8pm
+      date: '2026-12-31'
+      place: The Cave, 40789 Village Dr
+      source: https://www.bigbear.com/events/annual/christmas/
+    resort_notes:
+    - text: Snow Summit closes at 4pm on Christmas Eve. On New Year's Eve it closes
+        at 8pm to get ready for the torchlight parade.
+      source: https://www.bigbearmountainresort.com/hours
+    - text: 'Upper lot parking is paid Dec 11 to 31, 2026: $30 to $40 at Snow Summit
+        or Bear Mountain. It can sell out days ahead. Free remote lots stay open if
+        it does.'
+      source: https://www.bigbearmountainresort.com/transportation/parking/day
+    - text: bigbear.com advises carrying tire chains in your car from November 1 to
+        April 30, even if you never put them on. Caltrans calls chain controls on
+        the mountain roads during storms.
+      source: https://www.bigbear.com/blog/faqs-for-tire-chains/
+    airports:
+    - Ontario International (ONT)
+    - Palm Springs International (PSP)
+    - Los Angeles International (LAX)
+    distinct:
+      text: '"The holidays in Big Bear are a truly magical time." Santa stays in The
+        Village until Dec 20, and Snow Summit ends the year with its 62nd torchlight
+        parade.'
+      source: https://www.bigbear.com/events/annual/christmas/
+    christmas_day:
+    - text: Lifts run Christmas Day. On Dec 25 Bear Mountain is open 8:30am to 4pm
+        and Snow Summit 8:30am to 8:30pm. Day tickets end at 6pm; night skiing needs
+        a Night Session ticket.
+      source: https://www.bigbearmountainresort.com/hours
+  banff:
+    name: Banff
+    state: Alberta
+    place: Banff, Alberta
+    resorts:
+    - banff-sunshine
+    - lake-louise
+    - mt-norquay
+    events:
+    - name: 'Banff Christmas Market: 150+ stalls and Santa photos. Last weekend; also
+        runs Dec 3 to 6.'
+      date: 2026-12-10 to 2026-12-13
+      place: Banff Train Station, 327 Railway Ave, Banff
+      source: https://www.banfflakelouise.com/events/christmas/banff-christmas-market
+    - name: In Search of Christmas Spirit light walk, nightly 4:30pm to 9:30pm (Thursday
+        to Sunday before Dec 17)
+      date: 2026-12-17 to 2027-01-03
+      place: Cascade of Time Garden, Cave Avenue, Banff
+      source: https://www.banfflakelouise.com/events/christmas/christmas-spirit
+    - name: A Very Vintage Mountaintop Christmas, select dates, with Santa
+      date: 2026-11-21 to 2026-12-31
+      place: Banff Gondola, 100 Mountain Avenue, Banff
+      source: https://www.banfflakelouise.com/events/mountaintop-christmas
+    - name: Hot Chocolate Trail, self-guided
+      date: 2026-11-12 to 2027-02-07
+      place: Banff and Lake Louise
+      source: https://www.banfflakelouise.com/events/christmas
+    - name: 'Santa On The Mountain: Santa and Mrs. Claus ski and ride'
+      date: 2026-12-12, 2026-12-13, 2026-12-19, 2026-12-20
+      place: Banff Sunshine Village
+      source: https://www.skibanff.com/play/events-calendar/
+    - name: CPKC Holiday Train
+      date: '2026-12-15'
+      place: Banff Train Station
+      source: https://www.banfflakelouise.com/events/cp-holiday-train
+    - name: 'Shred Instead: drop off unwrapped gifts, ski, and Norquay elves wrap
+        them, 9am to noon'
+      date: 2026-12-15 to 2026-12-18
+      place: Mt. Norquay
+      source: https://banffnorquay.com/events/
+    - name: 'Banff Centre Presents: Meow Meow, Feline Festive, 7:30pm'
+      date: '2026-12-16'
+      place: Jenny Belzberg Theatre, 107 Tunnel Mountain Dr, Banff
+      source: https://www.banfflakelouise.com/events/banff-centre-presents-meow-meow-feline-festive
+    - name: Ski with Santa Claus
+      date: 2026-12-23 to 2026-12-25
+      place: Lake Louise Ski Resort
+      source: https://www.skilouise.com/events/
+    - name: Christmas Eve Torch Light Parade, 7pm to 8pm
+      date: '2026-12-24'
+      place: Banff Sunshine Village
+      source: https://www.skibanff.com/play/events-calendar/
+    - name: 'Santa Skis for Charity: dress as Santa, an elf, a reindeer or the Grinch
+        for a lift ticket discount'
+      date: '2026-12-25'
+      place: Banff Sunshine Village
+      source: https://www.skibanff.com/play/events-calendar/
+    nye:
+    - name: New Year's Eve Torch Light Parade, 7pm to 8pm
+      date: '2026-12-31'
+      place: Banff Sunshine Village
+      source: https://www.skibanff.com/play/events-calendar/
+    - name: Torchlight Parade at Mt. Norquay
+      date: '2026-12-31'
+      place: Mt. Norquay, Banff
+      source: https://banffnorquay.com/events/
+    resort_notes:
+    - text: Driving to Banff Sunshine, rental cars included, requires a valid Canada
+        National Park Pass.
+      source: https://www.skibanff.com/resort-policy-national-park-pass/
+    - text: Parks Canada daily admission is $12.25 per adult, or $24.50 for a family
+        or group of up to seven in one vehicle.
+      source: https://parks.canada.ca/pn-np/ab/banff/visit/tarifs-fees
+    - text: Free ski shuttles run from hotels in Banff to Mt. Norquay, Sunshine Village
+        and Lake Louise.
+      source: https://www.banfflakelouise.com/explore-the-park/parking
+    - text: Parking in Lake Louise is limited all winter and lots often fill on weekends.
+        Roam Transit Route 8X runs year round.
+      source: https://www.banfflakelouise.com/explore-the-park/parking
+    airports:
+    - Calgary International (YYC)
+    distinct:
+      text: '"Turn your Christmas in Banff National Park into a festive getaway."
+        Two of the three ski areas have Santa on the slopes, and Sunshine runs torchlight
+        parades on Christmas Eve and New Year''s Eve.'
+      source: https://www.banfflakelouise.com/events/christmas
+    christmas_day:
+    - text: Banff Sunshine holds Santa Skis for Charity on Christmas Day, December
+        25, so its lifts run that day. Lake Louise also has Ski with Santa Claus from
+        December 23 to 25. Neither resort publishes Christmas Day hours.
+      source: https://www.skibanff.com/play/events-calendar/
+  winter-park:
+    name: Winter Park
+    state: Colorado
+    place: Winter Park, Colorado
+    resorts:
+    - winter-park
+    events:
+    - name: Holiday Tree Lighting with cookies, hot chocolate and Santa
+      date: '2026-12-05'
+      place: Winter Park Village, Winter Park Resort base
+      source: https://www.winterparkresort.com/things-to-do/events/deck-the-slopes
+    - name: 'Deck the Slopes: free holiday events, drone shows and a trackless train
+        at the base'
+      date: 2026-11-28 to 2026-12-31
+      place: Winter Park Resort base
+      source: https://www.winterparkresort.com/things-to-do/events/deck-the-slopes
+    - name: Winter Park and Fraser Chamber Holiday Open House
+      date: '2026-12-09'
+      place: Winter Park Information Center
+      source: https://www.playwinterpark.com/holiday-events
+    - name: Holiday Party with Santa, holiday music and food
+      date: '2026-12-12'
+      place: Winter Park Village, Winter Park Resort
+      source: https://www.winterparkresort.com/things-to-do/events/deck-the-slopes
+    - name: Santa Pictures (bring the dog), 1pm to 3pm
+      date: '2026-12-12'
+      place: Vicious Cycle Brewing, 751 S Zerex St, Fraser
+      source: https://www.playwinterpark.com/fraser/events/community-events/santa-pictures
+    - name: Colorado Ballet's digital broadcast of The Nutcracker, 1pm to 3pm
+      date: '2026-12-19'
+      place: Fraser Valley Library
+      source: https://www.playwinterpark.com/holiday-events?page=1
+    - name: Holiday Party and holiday drone show
+      date: '2026-12-19'
+      place: Winter Park Resort base
+      source: https://www.winterparkresort.com/things-to-do/events/deck-the-slopes
+    - name: 'Christmas Eve Torchlight Parade, 5:30pm: 100+ skiers with flares, then
+        fireworks. Free. Santa photos 1pm to 4pm at the Village Gazebo.'
+      date: '2026-12-24'
+      place: Winter Park Resort, 85 Parsenn Road
+      source: https://www.winterparkresort.com/things-to-do/events/torchlight-parade
+    nye:
+    - name: 'New Year''s Eve Celebration: free sledding, tubing and a silent disco,
+        7pm to 9pm'
+      date: '2026-12-31'
+      place: Rendezvous Event Center, 78821 US-40, Winter Park
+      source: https://www.playwinterpark.com/winter-park/events/holiday-events/new-years-eve-celebration-2
+    - name: NYE Comedy Show, 8pm to 10pm
+      date: '2026-12-31'
+      place: Vicious Cycle Brewing, Fraser
+      source: https://www.playwinterpark.com/holiday-events?page=2
+    resort_notes:
+    - text: Winter Park Resort is open 7 days a week, holidays included. From Dec
+        5, 2026, lifts open at 8am on Saturdays and Sundays.
+      source: https://www.winterparkresort.com/the-mountain/hours-of-operation
+    - text: Buy online 48 hours ahead to save up to 40% on day tickets. Flex Lift
+        Ticket Packs are blacked out Dec 26 to 31, 2026.
+      source: https://www.winterparkresort.com/plan-your-trip/pre-arrival-guide
+    - text: No parking reservations are needed. North Bench, G Lot and Old Town lots
+        are free with free shuttles. The Village garage costs $50 on weekends.
+      source: https://www.winterparkresort.com/plan-your-trip/getting-here/resort-parking
+    airports:
+    - Denver International (DEN)
+    distinct:
+      text: '"Winter Park is always ready to celebrate a holiday!" Christmas Eve here
+        means 100+ skiers with flares and fireworks over the base.'
+      source: https://www.playwinterpark.com/holiday-events
+    christmas_day:
+    - text: Winter Park Resort says it is open 7 days a week, holidays included, so
+        the lifts run on Christmas Day. It does not publish separate Christmas Day
+        hours.
+      source: https://www.winterparkresort.com/the-mountain/hours-of-operation

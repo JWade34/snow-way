@@ -5,7 +5,7 @@ module SitePages
   module_function
 
   def static_paths
-    %w[/ /resorts /where-is-it-snowing /snow-forecast-map /ski-forecast-this-weekend /colorado-ski-forecast-this-weekend /utah-ski-forecast-this-weekend /lake-tahoe-ski-forecast-this-weekend /new-england-ski-forecast-this-weekend /pacific-northwest-ski-forecast-this-weekend /new-england /ski-resorts /ikon-vs-epic /best-ski-apps /snowway-vs-opensnow /snowway-vs-onthesnow /ski-resort-opening-dates /best-ski-resorts-for-christmas /white-christmas-odds /ski-resorts-open-now /ski-pass-blackout-dates /epic-day-pass /when-do-ski-pass-prices-go-up /christmas-in-aspen /christmas-in-breckenridge /christmas-in-lake-tahoe /christmas-in-vail /christmas-in-park-city /guides /widget /app /weather
+    %w[/ /resorts /where-is-it-snowing /snow-forecast-map /ski-forecast-this-weekend /colorado-ski-forecast-this-weekend /utah-ski-forecast-this-weekend /lake-tahoe-ski-forecast-this-weekend /new-england-ski-forecast-this-weekend /pacific-northwest-ski-forecast-this-weekend /new-england /ski-resorts /ikon-vs-epic /best-ski-apps /snowway-vs-opensnow /snowway-vs-onthesnow /ski-resort-opening-dates /best-ski-resorts-for-christmas /white-christmas-odds /ski-resorts-open-now /ski-pass-blackout-dates /epic-day-pass /when-do-ski-pass-prices-go-up /guides /widget /app /weather
        /snowboard-size-chart /ski-size-chart /ski-boot-size-chart /mountain-bike-tire-pressure /mountain-bike-size-chart /about /sponsor /authors/justin-mckelvey /affiliate-disclosure /privacy
        /epic-pass-resorts /ikon-pass-resorts /indy-pass-resorts /mountain-collective-resorts /epic-pass-price /ikon-pass-price /indy-pass /mountain-collective-pass /powder-report /powder-calendar /ski-trip-planner /ski-resorts-near-me /compare /snowiest-ski-resorts /getting-there /powder-day-odds /black-friday-ski-deals]
   end
@@ -93,7 +93,7 @@ module SitePages
   end
 
   def all_paths
-    static_paths + optional_paths + night_skiing_paths + snowmobile_paths + closest_paths + bike_park_paths + resort_paths + comparison_paths + month_paths + travel_paths + trip_route_paths + region_paths + hub_paths + guide_paths + report_paths
+    static_paths + ChristmasTown.all.map(&:path) + optional_paths + night_skiing_paths + snowmobile_paths + closest_paths + bike_park_paths + resort_paths + comparison_paths + month_paths + travel_paths + trip_route_paths + region_paths + hub_paths + guide_paths + report_paths
   end
 
   def url(path)
