@@ -3,7 +3,8 @@
 # year's monthly figures), so pages that peak now or soon go first. No monthly figures: the yearly average.
 # Source: DataForSEO Google Ads search volume, checked_on date. Pages not listed use the "N US searches a month"
 # figure in docs/growth/content-log.md, else 0.
-# path	avg_monthly_searches	query	checked_on	jan,feb,...,dec
+# Optional 6th column first_until (YYYY-MM-DD): the page goes to the front of the line through that date (seasonal deadlines).
+# path	avg_monthly_searches	query	checked_on	jan,feb,...,dec	first_until
 /resorts/vail/weather	60500	vail weather	2026-12-05	90500,90500,74000,49500,40500,27100,33100,33100,40500,40500,60500,110000
 /resorts/arapahoe-basin	60500	arapahoe basin	2026-12-05	90500,74000,90500,49500,49500,9900,14800,18100,22200,74000,90500,90500
 /guides/snowboard-jacket	27100	snowboard jacket	2026-12-05	60500,33100,9900,4400,4400,3600,5400,9900,14800,27100,74000,90500
@@ -24,8 +25,8 @@
 /guides/goofy-vs-regular	2400	goofy vs regular	2026-12-05	3600,9900,1600,1000,1300,1300,1300,1300,1300,1600,1900,2900
 /ski-resorts/massachusetts	1900	massachusetts ski resorts	2026-12-05	5400,3600,1300,590,480,480,480,720,880,1300,1900,4400
 /ski-resorts-near/seattle	1900	ski resorts near seattle	2026-12-05	3600,2400,1600,880,590,480,590,880,1000,1600,3600,4400
-/guides/gifts-for-snowboarders	1900	gifts for snowboarders	2026-12-05	1600,1000,590,320,320,210,260,320,590,1300,5400,12100
-/guides/gifts-for-skiers	1600	gifts for skiers	2026-12-05	720,590,320,210,170,170,210,210,390,1000,4400,9900
+/guides/gifts-for-snowboarders	1900	gifts for snowboarders	2026-12-05	1600,1000,590,320,320,210,260,320,590,1300,5400,12100	2026-12-20
+/guides/gifts-for-skiers	1600	gifts for skiers	2026-12-05	720,590,320,210,170,170,210,210,390,1000,4400,9900	2026-12-20
 /when-does-it-snow-in-colorado	1300	when does it snow in colorado	2026-12-05	1300,590,480,480,720,880,1000,1600,1900,2400,2400,1600
 /best-ski-resorts-in-new-england	1300	best ski resorts in new england	2026-12-05	2900,2400,880,320,260,260,480,590,720,880,1900,2900
 /ski-resorts-near/montreal	1300	ski resorts near montreal	2026-12-05	2400,1900,1000,480,320,320,480,720,880,1000,2400,2900
