@@ -22,7 +22,7 @@ site actually collects (see /privacy). Change the answers here if the site start
 > Ski resorts ranked by the next 7 days of snow. Forecasts and powder alerts.
 
 **Full description** (4,000 max):
-> Find the ski resort getting the most snow, on your pass. SnowWay ranks 214 ski resorts by the next 7 days of forecast snow, every 6 hours, and backs it with 10 winters of measured snow data. Free, no account.
+> Find the ski resort getting the most snow, on your pass. SnowWay ranks 365 ski resorts by the next 7 days of forecast snow and backs it with 10 winters of measured snow data. Free, no account.
 >
 > WHAT YOU GET
 > • Powder rankings: every resort ranked by forecast snow, updated through the day
@@ -131,7 +131,7 @@ or repeats the category (Weather). Live values checked on apps.apple.com 2026-12
 really filters by, and were approved in 1.0.)
 
 **Description** (first line changes with 1.0.3, approved 2026-12-03; paste the whole thing in App Store Connect):
-> Find the ski resort getting the most snow, on your pass. SnowWay ranks 214 ski resorts by the next 7 days of forecast snow, every 6 hours, and backs it with 10 winters of measured snow data. Free, no account.
+> Find the ski resort getting the most snow, on your pass. SnowWay ranks 365 ski resorts by the next 7 days of forecast snow and backs it with 10 winters of measured snow data. Free, no account.
 >
 > POWDER ALERTS
 > • A notification when a big storm lines up at your resort, with a forecast picture and a Places to stay button
