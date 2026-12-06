@@ -45,7 +45,7 @@
   </script>
 <% end %>
 
-<div class="min-h-screen">
+<div class="min-h-screen sky sky-<%= sky_mood(@resort.projected_snowfall_7_day) %>">
   <%= render "shared/header" %>
 
   <main id="main" class="max-w-6xl mx-auto px-6 py-8 lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-10">
@@ -63,6 +63,8 @@
         <%= @resort.projected_snowfall_7_day %><span class="text-4xl">"</span>
       </div>
       <p class="text-slate-400">mid-mountain, next 7 days</p>
+      <% hero_days = @resort.snow_forecasts.where(forecast_date: Resort.forecast_window(days: 7)).order(:forecast_date).pluck(:snowfall_inches).map(&:to_f) %>
+      <% if hero_days.size == 7 %><div class="flex justify-center mt-3 mb-1"><%= render "shared/snow_bars", days: hero_days, height: 40 %></div><% end %>
       <% if @summary.updated_at %><p class="text-slate-500 text-xs mt-1">Forecast as of <%= updated_label(@summary.updated_at) %></p><% end %>
       <% if @summary.summit_total > 0 %>
         <p class="text-slate-300 mt-1"><span class="font-bold text-white"><%= inches(@summary.summit_total) %></span> at the summit</p>
