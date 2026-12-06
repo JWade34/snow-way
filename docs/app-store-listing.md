@@ -87,6 +87,31 @@ All functionality is available without login.
 ### News app / COVID / government / financial features
 No to all.
 
+## 2.0 listing (draft 2026-12-05, for Justin's OK)
+
+Why: App Store Connect, Nov 30 to Dec 4: 419 impressions, 15 product page views (about 4%), 11 first downloads (73% of
+page views). The page converts; the first glance (icon, name, subtitle, first 3 screenshots in search) is the weak spot.
+
+**Screenshots:** `docs/store-assets/app/ios2/ios2-6.9-1..6-*.png` (1320x2868, real 2.0 screens, built by
+`script/store_shots/native_frames.cjs`). Order matters: search results show the first 3.
+1. Where's the powder this week? (Powder tab)  2. See the storm before it hits (resort)  3. Know first when it dumps
+(lock screen alert with the real alert picture)  4. The deepest snow near you  5. Ski with your whole crew  6. Pick the
+best weekend to go (Plan).
+
+**Subtitle** (30 max), recommended: `Powder Alerts for Your Pass` (27). Says what you get and who it's for (Epic, Ikon,
+Indy skiers). Keeps "powder" and "alerts" in the indexed subtitle; "report" moves to the keyword field.
+Alternative that keeps today's words: `Snow Report & Powder Alerts` (live now).
+**Judgment:** Apple can't A/B test the subtitle, so watch impressions and page views for 2 weeks after the change.
+
+**Keywords** with that subtitle (95 characters): `epic,ikon,indy,report,resort,conditions,snowboard,snowfall,colorado,utah,tahoe,crew,trip,skiing`
+(drops "pass", now in the subtitle, and "storm").
+
+**Promotional text** (170 max, no review needed, 163 characters):
+> Rebuilt for 2.0: hour-by-hour forecasts, storm alerts that tell you first, and trip planning for your whole crew. Every ski resort ranked by the snow coming. Free.
+
+**Next test:** once 2.0 is live, run Product Page Optimization (Apple's A/B test) on the icon, using the alternate
+icons already in the app, against the current one.
+
 ## Apple App Store
 
 Updated 2026-12-03. Apple searches the app name, subtitle and keyword field together, so no word repeats across them,
