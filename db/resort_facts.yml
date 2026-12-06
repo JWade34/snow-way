@@ -200,9 +200,9 @@ resorts:
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-28
+    opening_status: opened
+    opening_source: https://www.arkvalleyvoice.com/monarch-mountain-announces-opening-day-for-the-2026-27-winter-season/
   purgatory:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
@@ -259,9 +259,9 @@ resorts:
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-21
+    opening_status: opened
+    opening_source: https://idahonews.com/news/local/bogus-basin-opens-85th-season-with-limited-weekend-operations-after-27-inches-of-snow
   brundage:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; on Indy Pass
@@ -269,9 +269,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-28
+    opening_status: opened
+    opening_source: https://brundage.com/media/blog/
   schweitzer:
     pass: ikon
     pass_note: Unlimited on Ikon Pass, 5 days on Ikon Base Pass
@@ -365,9 +365,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-04
+    opening_status: opened
+    opening_source: https://www.skicentral.com/cannonmountain.html
   loon-mountain:
     pass: ikon
     pass_note: 7 days on Ikon Pass, 5 on Ikon Base Pass
@@ -398,9 +398,9 @@ resorts:
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-28
+    opening_status: opened
+    opening_source: https://www.skicentral.com/goremountain.html
   hunter-mountain:
     pass: epic
     pass_note: Unlimited on Epic Pass and Epic Local Pass
@@ -460,17 +460,17 @@ resorts:
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
     # Opener postponed indefinitely (KPCW, 2026-11-05); back to "not yet announced" until a new date is set.
-    opening_date: null
-    opening_status: null
-    opening_source: https://www.kpcw.org/ski-resorts/2026-11-05/brian-head-delays-early-november-opening
+    opening_date: 2026-11-17
+    opening_status: opened
+    opening_source: https://townlift.com/2026/11/when-will-utah-ski-resorts-open-heres-the-2026-27-schedule-so-far/
   brighton:
     pass: ikon
     pass_note: 7 days on Ikon Pass, 5 on Ikon Base Pass
     pass_source: https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-24
+    opening_status: opened
+    opening_source: https://www.skiutah.com/members/brighton/
   deer-valley:
     pass: ikon
     pass_note: 7 days on Ikon Pass; not on Ikon Base Pass
@@ -554,9 +554,9 @@ resorts:
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-12
+    opening_status: scheduled
+    opening_source: https://www.madriverglen.com/calendar/opening-day-of-the-2026-2027-ski-season
   mount-snow:
     pass: epic
     pass_note: Unlimited on Epic Pass and Epic Local Pass
@@ -623,9 +623,9 @@ resorts:
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-27
+    opening_status: opened
+    opening_source: https://www.fox13seattle.com/news/ski-report-mission-ridge-opens-thanksgiving
   mt-baker:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
@@ -693,9 +693,9 @@ resorts:
       across RCR resorts on Epic Pass; not on Epic Local'
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-11
+    opening_status: scheduled
+    opening_source: https://kickinghorseresort.com/winter-hours/
   lake-louise:
     pass: ikon
     pass_note: 'Listed under SkiBig3: 7 days on Ikon Pass, 5 on Ikon Base Pass'
@@ -858,9 +858,9 @@ resorts:
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-04
+    opening_status: opened
+    opening_source: https://www.governor.ny.gov/news/governor-hochul-celebrates-start-new-yorks-ski-season-and-highlights-winter-tourism-across
   white-pass:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; on Indy Pass
@@ -878,18 +878,18 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-24
+    opening_status: opened
+    opening_source: https://www.mthigh.com/
   snow-summit:
     pass: ikon
     pass_note: 'Listed under Big Bear Mountain Resort: unlimited on Ikon Pass and
       Ikon Base Pass (Base blackout dates apply)'
     pass_source: https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-25
+    opening_status: opened
+    opening_source: https://www.bigbearmountainresort.com/event/opening-day-snow-summit
   boyne-mountain:
     pass: ikon
     pass_note: 7 days on Ikon Pass, 5 on Ikon Base Pass
@@ -903,9 +903,9 @@ resorts:
     pass_note: 7 days on Ikon Pass, 5 on Ikon Base Pass
     pass_source: https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-18
+    opening_status: scheduled
+    opening_source: https://www.skibluemt.com/
   camelback:
     pass: ikon
     pass_note: 7 days on Ikon Pass, 5 on Ikon Base Pass
@@ -927,9 +927,9 @@ resorts:
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-12
+    opening_status: scheduled
+    opening_source: https://www.windhammountainclub.com/
   wintergreen:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; on Indy Pass
@@ -965,9 +965,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-15
+    opening_status: opened
+    opening_source: https://cataloochee.com/
   liberty-mountain:
     pass: epic
     pass_note: Unlimited on Epic Pass and Epic Local Pass
@@ -1069,9 +1069,9 @@ resorts:
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-05
+    opening_status: opened
+    opening_source: https://cranmore.com/snow-report
   gunstock:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
@@ -1097,9 +1097,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-05
+    opening_status: opened
+    opening_source: https://snow.boltonvalley.com/snow-report/
   magic-mountain:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; on Indy Pass
@@ -1107,9 +1107,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-05
+    opening_status: scheduled
+    opening_source: https://mix106radio.com/ixp/96/p/magic-mountain-2026-season-opening-date/
   jiminy-peak:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
@@ -1125,9 +1125,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-12
+    opening_status: delayed
+    opening_source: https://www.greekpeak.net/hours-of-operation
   lutsen-mountains:
     pass: ikon
     pass_note: 7 days on Ikon Pass, 5 on Ikon Base Pass
@@ -1167,9 +1167,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-11
+    opening_status: scheduled
+    opening_source: https://www.skicentral.com/crystalmountainresort.html
   nubs-nob:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; on Indy Pass
@@ -1193,9 +1193,9 @@ resorts:
     pass_note: Unlimited on Epic Pass and Epic Local Pass
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-28
+    opening_status: opened
+    opening_source: https://www.aftonalps.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
   spirit-mountain:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; on Indy Pass
@@ -1203,9 +1203,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-28
+    opening_status: opened
+    opening_source: https://spiritmt.com/mountain-message/
   timberline-mountain:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
@@ -1356,9 +1356,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-21
+    opening_status: opened
+    opening_source: https://kmph.com/news/local/local-ski-area-confirms-season-opening-saturday-with-multiple-lifts-and-beginner-terrain
   dodge-ridge:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; on Indy Pass
@@ -1366,41 +1366,41 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-21
+    opening_status: opened
+    opening_source: https://www.skicentral.com/dodgeridge.html
   homewood:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-11
+    opening_status: scheduled
+    opening_source: https://www.skihomewood.com/
   diamond-peak:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-03
+    opening_status: opened
+    opening_source: https://www.diamondpeak.com/
   boreal:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-20
+    opening_status: opened
+    opening_source: https://abc7news.com/20060935/
   lee-canyon:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-20
+    opening_status: opened
+    opening_source: https://www.fox5vegas.com/2026/11/17/lee-canyon-gets-7-inches-snow-ahead-ski-season-kickoff/
   red-river:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
@@ -1458,9 +1458,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-11
+    opening_status: scheduled
+    opening_source: https://montanasnowbowl.com/sbblog/winter-events-2/
   snow-king:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; on Indy Pass
@@ -1512,17 +1512,17 @@ resorts:
       ; https://mountaincollective.com/
     other_passes:
     - mountain_collective
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-21
+    opening_status: opened
+    opening_source: https://deeparrival.com/news/marmot-basin-opens-november-21-2026-eagle-express-66-tickets/
   mt-norquay:
     pass: ikon
     pass_note: 'Listed under SkiBig3: 7 days on Ikon Pass, 5 on Ikon Base Pass'
     pass_source: https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-06
+    opening_status: opened
+    opening_source: https://banffnorquay.com/blog/norquay-101-open-for-the-2026-27-season/
   nakiska:
     pass: epic
     pass_note: 'Partner resort (Resorts of the Canadian Rockies): 7 total days combined
@@ -1539,9 +1539,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-04
+    opening_status: opened
+    opening_source: https://www.skicastle.ca/hours/
   apex-mountain:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; on Indy Pass
@@ -1559,9 +1559,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-11
+    opening_status: scheduled
+    opening_source: https://www.mountwashington.ca/event/opening-day/
   cypress-mountain:
     pass: ikon
     pass_note: 7 days on Ikon Pass, 5 on Ikon Base Pass
@@ -1583,9 +1583,9 @@ resorts:
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-11
+    opening_status: scheduled
+    opening_source: https://604now.com/local-mountains-metro-vancouver-opening-day-whistler-cypress-grouse-seymour/
   silverstar:
     pass: ikon
     pass_note: 7 days on Ikon Pass, 5 on Ikon Base Pass
@@ -1786,3 +1786,140 @@ resorts:
       The Remarkables and Mt Hutt
     pass_source: https://www.ikonpass.com/en/destinations/coronet-peak-remarkables-mt-hutt
     other_passes: []
+  mt-brighton:
+    pass: epic
+    pass_note: Epic Pass resort (Vail Resorts)
+    pass_source: https://www.epicpass.com/
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  pine-knob:
+    pass: independent
+    pass_note:
+    pass_source: https://www.skipineknob.com/
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  alpine-valley-mi:
+    pass: independent
+    pass_note:
+    pass_source: https://www.skialpinevalley.com/
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  mt-holly:
+    pass: independent
+    pass_note:
+    pass_source: https://www.skimtholly.com/
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  buck-hill:
+    pass: independent
+    pass_note:
+    pass_source: https://www.buckhill.com/
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  hyland-hills:
+    pass: independent
+    pass_note: Two days on Indy Base Pass
+    pass_source: https://www.indyskipass.com/our-resorts/hyland-hills
+    other_passes:
+    - indy
+    opening_date:
+    opening_status:
+    opening_source:
+  welch-village:
+    pass: independent
+    pass_note:
+    pass_source: https://www.welchvillage.com/
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  trollhaugen:
+    pass: independent
+    pass_note:
+    pass_source: https://trollhaugen.com/
+    other_passes: []
+    opening_date: 2026-11-15
+    opening_status: opened
+    opening_source: https://www.fox9.com/news/minnesota-ski-resorts-postpone-season-openers-due-warm-weather-nov-2026
+  hidden-valley-pa:
+    pass: epic
+    pass_note: Unlimited on Epic Pass
+    pass_source: https://www.hiddenvalleyresort.com/
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  laurel-mountain:
+    pass: epic
+    pass_note: Epic Pass resort (Vail Resorts)
+    pass_source: https://www.epicpass.com/
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  little-switzerland:
+    pass: independent
+    pass_note:
+    pass_source: https://littleswitz.com/
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  holimont:
+    pass: independent
+    pass_note: Members only on winter weekends
+    pass_source: https://holimont.com/private-ski-club-worth-it/
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  bristol-mountain:
+    pass: independent
+    pass_note:
+    pass_source: https://www.bristolmountain.com/
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  peek-n-peak:
+    pass: independent
+    pass_note:
+    pass_source: https://www.pknpk.com/
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  alpine-valley-oh:
+    pass: epic
+    pass_note: Epic Pass resort (Vail Resorts)
+    pass_source: https://www.epicpass.com/
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  snow-trails:
+    pass: independent
+    pass_note:
+    pass_source: https://www.snowtrails.com/
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  hidden-valley-mo:
+    pass: epic
+    pass_note: Epic Pass resort (Vail Resorts)
+    pass_source: https://www.epicpass.com/
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:

@@ -5,6 +5,9 @@ source: OSRM routing on OpenStreetMap data (router.project-osrm.org), fetched 20
   time without traffic or snow.
 cities:
   dallas:
+    hidden-valley-mo:
+      minutes: 546
+      miles: 606
     ski-apache:
       minutes: 551
       miles: 595
@@ -26,13 +29,13 @@ cities:
     monarch-mountain:
       minutes: 691
       miles: 764
-    wolf-creek:
-      minutes: 696
-      miles: 773
   houston:
     ski-apache:
       minutes: 702
       miles: 810
+    hidden-valley-mo:
+      minutes: 703
+      miles: 779
     sipapu:
       minutes: 772
       miles: 854
@@ -51,9 +54,6 @@ cities:
     paoli-peaks:
       minutes: 845
       miles: 962
-    ober-mountain:
-      minutes: 858
-      miles: 967
   austin:
     ski-apache:
       minutes: 576
@@ -73,12 +73,12 @@ cities:
     taos-ski-valley:
       minutes: 704
       miles: 742
+    hidden-valley-mo:
+      minutes: 710
+      miles: 801
     monarch-mountain:
       minutes: 800
       miles: 886
-    wolf-creek:
-      minutes: 805
-      miles: 895
   san-antonio:
     ski-apache:
       minutes: 540
@@ -98,12 +98,12 @@ cities:
     taos-ski-valley:
       minutes: 702
       miles: 755
+    hidden-valley-mo:
+      minutes: 780
+      miles: 879
     monarch-mountain:
       minutes: 798
       miles: 899
-    wolf-creek:
-      minutes: 803
-      miles: 908
   atlanta:
     cataloochee:
       minutes: 189
@@ -344,6 +344,18 @@ cities:
     wilmot-mountain:
       minutes: 72
       miles: 65
+    little-switzerland:
+      minutes: 119
+      miles: 120
+    mt-brighton:
+      minutes: 237
+      miles: 261
+    alpine-valley-mi:
+      minutes: 253
+      miles: 270
+    mt-holly:
+      minutes: 256
+      miles: 284
     granite-peak:
       minutes: 257
       miles: 271
@@ -353,30 +365,18 @@ cities:
     paoli-peaks:
       minutes: 270
       miles: 277
+    pine-knob:
+      minutes: 270
+      miles: 299
     crystal-mountain-michigan:
       minutes: 278
       miles: 306
     mad-river-mountain:
       minutes: 283
       miles: 273
-    boston-mills-brandywine:
-      minutes: 317
-      miles: 351
-    boyne-mountain:
-      minutes: 319
-      miles: 346
-    nubs-nob:
-      minutes: 351
-      miles: 371
-    the-highlands:
-      minutes: 354
-      miles: 372
-    afton-alps:
-      minutes: 363
-      miles: 396
-    spirit-mountain:
-      minutes: 438
-      miles: 475
+    hidden-valley-mo:
+      minutes: 304
+      miles: 326
   boston:
     wachusett-mountain:
       minutes: 67
@@ -652,12 +652,18 @@ cities:
     sugar-mountain:
       minutes: 306
       miles: 324
+    hidden-valley-mo:
+      minutes: 307
+      miles: 337
     beech-mountain:
       minutes: 307
       miles: 324
     mad-river-mountain:
       minutes: 355
       miles: 383
+    snow-trails:
+      minutes: 404
+      miles: 443
     boston-mills-brandywine:
       minutes: 462
       miles: 508
@@ -667,49 +673,43 @@ cities:
     massanutten:
       minutes: 484
       miles: 543
-    wilmot-mountain:
-      minutes: 493
-      miles: 533
-    snowshoe:
-      minutes: 497
-      miles: 543
   columbus-ohio:
     mad-river-mountain:
       minutes: 51
       miles: 52
+    snow-trails:
+      minutes: 60
+      miles: 63
     boston-mills-brandywine:
       minutes: 118
       miles: 129
     perfect-north-slopes:
       minutes: 122
       miles: 129
+    alpine-valley-oh:
+      minutes: 149
+      miles: 159
+    mt-brighton:
+      minutes: 202
+      miles: 211
+    hidden-valley-pa:
+      minutes: 218
+      miles: 223
+    alpine-valley-mi:
+      minutes: 218
+      miles: 227
     seven-springs:
       minutes: 224
       miles: 224
-    paoli-peaks:
+    mt-holly:
+      minutes: 228
+      miles: 237
+    pine-knob:
+      minutes: 231
+      miles: 226
+    laurel-mountain:
       minutes: 239
-      miles: 254
-    canaan-valley:
-      minutes: 275
-      miles: 269
-    timberline-mountain:
-      minutes: 278
-      miles: 267
-    snowshoe:
-      minutes: 296
-      miles: 287
-    holiday-valley:
-      minutes: 301
-      miles: 316
-    whitetail:
-      minutes: 315
-      miles: 339
-    liberty-mountain:
-      minutes: 345
-      miles: 374
-    roundtop:
-      minutes: 350
-      miles: 369
+      miles: 233
   cincinnati:
     perfect-north-slopes:
       minutes: 35
@@ -720,33 +720,33 @@ cities:
     paoli-peaks:
       minutes: 141
       miles: 147
+    snow-trails:
+      minutes: 164
+      miles: 172
     boston-mills-brandywine:
       minutes: 222
       miles: 238
+    mt-brighton:
+      minutes: 247
+      miles: 272
+    alpine-valley-oh:
+      minutes: 253
+      miles: 268
+    alpine-valley-mi:
+      minutes: 263
+      miles: 288
     ober-mountain:
       minutes: 273
       miles: 293
+    mt-holly:
+      minutes: 273
+      miles: 299
+    pine-knob:
+      minutes: 276
+      miles: 300
     cataloochee:
       minutes: 311
       miles: 321
-    seven-springs:
-      minutes: 323
-      miles: 330
-    wilmot-mountain:
-      minutes: 340
-      miles: 358
-    beech-mountain:
-      minutes: 347
-      miles: 355
-    sugar-mountain:
-      minutes: 347
-      miles: 354
-    snowshoe:
-      minutes: 358
-      miles: 353
-    canaan-valley:
-      minutes: 358
-      miles: 372
   indianapolis:
     perfect-north-slopes:
       minutes: 88
@@ -757,30 +757,141 @@ cities:
     mad-river-mountain:
       minutes: 161
       miles: 163
+    snow-trails:
+      minutes: 219
+      miles: 237
     wilmot-mountain:
       minutes: 241
       miles: 246
+    hidden-valley-mo:
+      minutes: 253
+      miles: 272
+    mt-brighton:
+      minutes: 264
+      miles: 284
     boston-mills-brandywine:
       minutes: 277
       miles: 303
-    crystal-mountain-michigan:
-      minutes: 361
-      miles: 382
-    ober-mountain:
-      minutes: 369
-      miles: 400
-    seven-springs:
-      minutes: 382
-      miles: 399
+    alpine-valley-mi:
+      minutes: 280
+      miles: 302
+    mt-holly:
+      minutes: 282
+      miles: 316
+    little-switzerland:
+      minutes: 288
+      miles: 300
+    pine-knob:
+      minutes: 296
+      miles: 332
+  detroit:
+    pine-knob:
+      minutes: 40
+      miles: 41
+    alpine-valley-mi:
+      minutes: 48
+      miles: 43
+    mt-brighton:
+      minutes: 48
+      miles: 50
+    mt-holly:
+      minutes: 49
+      miles: 52
+    mad-river-mountain:
+      minutes: 161
+      miles: 158
+    boston-mills-brandywine:
+      minutes: 162
+      miles: 175
+    snow-trails:
+      minutes: 167
+      miles: 165
+    alpine-valley-oh:
+      minutes: 186
+      miles: 193
     boyne-mountain:
-      minutes: 389
-      miles: 442
-    cataloochee:
-      minutes: 407
-      miles: 429
+      minutes: 217
+      miles: 252
+    crystal-mountain-michigan:
+      minutes: 223
+      miles: 242
     nubs-nob:
-      minutes: 417
-      miles: 472
+      minutes: 246
+      miles: 282
     the-highlands:
-      minutes: 419
-      miles: 473
+      minutes: 248
+      miles: 282
+  milwaukee:
+    little-switzerland:
+      minutes: 34
+      miles: 28
+    wilmot-mountain:
+      minutes: 58
+      miles: 51
+    granite-peak:
+      minutes: 171
+      miles: 180
+    afton-alps:
+      minutes: 289
+      miles: 320
+    welch-village:
+      minutes: 289
+      miles: 309
+    trollhaugen:
+      minutes: 304
+      miles: 329
+    hyland-hills:
+      minutes: 306
+      miles: 344
+    buck-hill:
+      minutes: 306
+      miles: 345
+    mt-brighton:
+      minutes: 325
+      miles: 353
+    alpine-valley-mi:
+      minutes: 341
+      miles: 363
+    mt-holly:
+      minutes: 343
+      miles: 376
+    perfect-north-slopes:
+      minutes: 346
+      miles: 366
+  st-louis:
+    hidden-valley-mo:
+      minutes: 37
+      miles: 30
+    paoli-peaks:
+      minutes: 225
+      miles: 218
+    perfect-north-slopes:
+      minutes: 300
+      miles: 329
+    wilmot-mountain:
+      minutes: 310
+      miles: 334
+    little-switzerland:
+      minutes: 358
+      miles: 401
+    mad-river-mountain:
+      minutes: 375
+      miles: 405
+    snow-trails:
+      minutes: 433
+      miles: 479
+    granite-peak:
+      minutes: 436
+      miles: 494
+    mt-brighton:
+      minutes: 471
+      miles: 528
+    ober-mountain:
+      minutes: 475
+      miles: 528
+    alpine-valley-mi:
+      minutes: 487
+      miles: 537
+    mt-holly:
+      minutes: 489
+      miles: 551

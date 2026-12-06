@@ -28,6 +28,9 @@ cities:
   columbus-ohio: { name: "Columbus, Ohio", state: Ohio, lat: 39.9622, lon: -83.0006, near: true }
   cincinnati: { name: Cincinnati, state: Ohio, lat: 39.1, lon: -84.5125, near: true }
   indianapolis: { name: Indianapolis, state: Indiana, lat: 39.7686, lon: -86.1581, near: true }
+  detroit: { name: Detroit, state: Michigan, lat: 42.3317, lon: -83.0458, near: true }
+  milwaukee: { name: Milwaukee, state: Wisconsin, lat: 43.05, lon: -87.95, near: true }
+  st-louis: { name: St. Louis, state: Missouri, lat: 38.6272, lon: -90.1978, near: true }
 states:
   texas: { name: Texas, cities: [dallas, houston, austin, san-antonio] }
   florida: { name: Florida, cities: [jacksonville, orlando, tampa, miami] }

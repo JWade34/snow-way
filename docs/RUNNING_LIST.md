@@ -62,6 +62,8 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 - New England study and backlink round 5.
 - Partnerships with ski tracking apps; GPS tracking like Slopes.
 
+- **Affiliate revenue on admin (later, Justin asked 12/5):** clicks are already tracked by merchant and page. Build revenue when the first commission shows in any network dashboard: start with a monthly manual entry per program (Stay22, Impact/REI, AvantLink, Amazon), then pull reports by API for the biggest earner. Goal: revenue per click by page, to steer content.
+
 ## Done (recent)
 - 12/5 City targeting (03e4fb6): "Flying to ski from" tables on the Texas, Atlanta and Florida pages (57 sourced nonstops, db/ski_flights.yml); 7 new metro pages (Colorado Springs 3,600 Dec searches, SF, San Diego, Nashville, Columbus, Cincinnati, Indianapolis); 6 duplicate /ski-resorts-near-<city> pages 301 to the older hubs. NEXT: (1) add missing local hills so Detroit (Mt. Brighton, Pine Knob, Alpine Valley), Minneapolis (Buck Hill, Hyland, Welch, Wild Mountain), Pittsburgh (Hidden Valley, Laurel), Milwaukee, Buffalo, Cleveland, St. Louis pages are accurate; (2) hubs rank 8 to 20 for their city: add tables, answers; (3) Mexico: only MEX-SLC and GDL-SLC/RNO confirmed, MEX-DEN unconfirmed (united.com blocked).
 - 12/5 Christmas in Leavenworth (b01dbfa): awareness page, 60,500 December searches. Not a ski town; `nearby: true` in db/christmas_towns.yml switches wording to skiing nearby (Stevens Pass, Mission Ridge). First in the indexing queue. No Christkindlmarkt in 2026 and no tree-lighting ceremony; Leavenworth NYE had no 2026 source yet, recheck mid-December.

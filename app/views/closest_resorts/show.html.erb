@@ -33,7 +33,7 @@
 <% faqs << { question: "Which ski resort near #{pl.name} has the most snow this week?", answer: "As of #{Date.current.strftime("%B %-d")}, #{snowiest.resort.name} has the most snow in the 7-day forecast of the resorts on this page: #{inches(@totals.fetch(snowiest.resort.id, 0.0))}." } if snowiest && @totals.fetch(snowiest.resort.id, 0.0) > 0 %>
 <% faqs << { question: "Can you fly nonstop from #{pl.name} to a ski resort?", answer: fly_answer } if flights.any? %>
 <% faqs << { question: "Is it faster to fly?", answer: "For drives over about 8 hours, usually. #{n.resort.name}'s nearest major airport is #{n.resort.nearest_airport_code}. Flight links below search flights into it." } if flights.empty? && n.minutes > 480 && n.resort.nearest_airport_code %>
-<% content_for(:title, pl.near? ? fit_title("Ski Resorts Near #{pl.name}: #{stops.size} Closest by Drive Time | SnowWay", "Ski Resorts Near #{pl.name} (Drive Times) | SnowWay") : fit_title("Closest Ski Resort to #{pl.name}: #{n.resort.name} (#{n.minutes / 60} Hr Drive) | SnowWay", "Closest Ski Resort to #{pl.name} (Drive Times) | SnowWay")) %>
+<% content_for(:title, pl.near? ? fit_title("Ski Resorts Near #{pl.name}: #{stops.size} Closest by Drive Time | SnowWay", "Ski Resorts Near #{pl.name} (Drive Times) | SnowWay") : fit_title("Closest Ski Resort to #{pl.name}: #{n.resort.name.sub(/ \(.*\)\z/, "")} (#{n.minutes / 60} Hr Drive) | SnowWay", "Closest Ski Resort to #{pl.name} (Drive Times) | SnowWay")) %>
 <% content_for(:description, "#{answer} The #{stops.size} nearest ski resorts to #{pl.name} by real driving time, with this week's snow.".truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
