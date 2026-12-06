@@ -81,6 +81,17 @@ Once tracking is built, don't hold back: data and GPS tracking are how SnowWay s
   engaging, like a trading card for skiers. Sharing gear closets inside a crew is a good start (what everyone rides,
   "who has a spare pair of goggles").
 
+## Plus value grows with the tracker (Justin, 12/6: "make it worth it")
+Free keeps everything it has today (taking things away from free users is what sinks rival apps' reviews). Plus gets
+much bigger as 2.1 lands, in this order:
+1. Tracker depth: every ski day saved (free keeps today and this week), run by run with lift and run names, replays
+   on the 3D map, season stats and season vs season.
+2. Body data: heart rate and effort per run, recovery the morning after (Apple Health, Watch).
+3. Strava auto-upload, GPX export of any day.
+4. Crew Plus: the crew's live map history, the crew day recap and season board.
+5. Forecast and alerts (live now): every resort, own inches, the 5 AM call, 14 days hour by hour.
+The free vs Plus table adds each row as it ships.
+
 ## Price and offers
 
 | Option | Price | Notes |

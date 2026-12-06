@@ -54,3 +54,8 @@ a time. Each one is finished only when its "Done means" checks all pass on a rea
 
 Timing: Apple's design award finalists are usually updated by spring and announced in June, so aim to have 1 to 6
 done by March 2027.
+
+## Fix list (Justin, 12/6)
+- **iPad Powder (and Near me) layout:** the floating list plus the resort pane still looks off (two different skies,
+  the list card floating on the sky). Make it an iPad-specific layout that looks designed for the big screen, or full
+  width. Do this at the end of the current list.
