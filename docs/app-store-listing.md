@@ -178,6 +178,14 @@ Rebuild them with fresh numbers: `node script/store_shots/capture.cjs https://sn
 `CREW_PATH=/crew/<token>`; the old demo crew /crew/vuhjpk62 "Powder Hounds" was deleted 12/4, so make a new one first), then `node script/store_shots/frames.cjs tmp/store_shots/raw docs/store-assets/app`.
 After launch, test screenshot 1 with App Store Connect's Product Page Optimization (A/B test on real traffic).
 
+### What's New in 2.0 (paste into "What's New in This Version")
+> SnowWay 2.0 is rebuilt from the ground up.
+> - Hour-by-hour forecasts at mid-mountain and the summit, with the storm drawn day by day.
+> - Storm alerts that tell you first when a big one lines up at your mountain.
+> - Plan a trip: pick your dates and we rank the open resorts where the snow will be, closest first.
+> - Near me: the deepest snow within a drive, or pick a ski town if you live far from the mountains.
+> - Ski crews: one link for the group chat, then see where everyone's passes work.
+
 ### App Review notes (paste into "Notes" in App Store Connect)
 > SnowWay is free and needs no account. Everything works without signing in.
 > Notifications: open any resort and tap "Get <resort> powder alerts". A welcome notification arrives right away.
@@ -185,13 +193,15 @@ After launch, test screenshot 1 with App Store Connect's Product Page Optimizati
 > Ski crews: tap the Crew tab, make a crew, and share the link.
 > Tip jar: on the US storefront only, an optional "Buy me a hot chocolate" link opens Stripe in Safari, as allowed for US apps under guideline 3.1.1(a). It's hidden on other storefronts. It unlocks nothing in the app.
 > Founding Member: on the US storefront only, an optional link opens a one-time Stripe checkout in Safari, as allowed for US apps under guideline 3.1.1(a). It's hidden on other storefronts. Today it unlocks nothing in the app; members get SnowWay Pro when it launches.
-> The app shows snowway.app's own pages plus native features (notifications, widgets, Siri, Live Activities, Watch).
+> Version 2.0 is rebuilt in SwiftUI: Powder, Near me, Crew, Plan and Alerts are native screens. Some guide and article pages still open snowway.app's own pages inside the app. Native features: notifications, widgets, Siri, Live Activities, Watch.
+> Location is optional. Near me asks only after the person taps Continue, and works without it (it guesses a city from the time zone, or the person picks a ski town or resort, top right).
 
 ### App Privacy ("nutrition label")
 - Contact Info > Email Address: collected, linked to the user (it is their email), not used for tracking. Purpose: App Functionality.
 - Usage Data > Product Interaction: collected, not linked to identity, not used for tracking. Purpose: Analytics.
 - Identifiers > Device ID: collected, not linked, not for tracking. Purpose: Analytics.
-- Location > Coarse Location: collected, not linked, not for tracking. Purpose: Analytics.
+- Location > Coarse Location: collected, not linked, not for tracking. Purposes: App Functionality (Near me distances, and Plan
+  sends a rounded location, about 7 miles, so equal-snow resorts rank closest first) and Analytics.
 - Tracking: **No.** (No data is combined with other companies' data for ads.)
 
 ## Assets
