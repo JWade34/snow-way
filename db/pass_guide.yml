@@ -43,9 +43,9 @@ passes:
     - https://www.indyskipass.com/
   mountain_collective:
     name: Mountain Collective
-    adult_price_usd: 729
-    child_price_usd: 304
-    price_note: Adult (19+) $729, teen $594, kids $304, as listed.
+    adult_price_usd: 759
+    child_price_usd: 334
+    price_note: Adult (19+) $759, teen $624, kids $334, as listed.
     price_deadline:
     days: 2 days at each destination plus 50% off additional days (some resorts require
       advance reservations)
@@ -55,7 +55,7 @@ passes:
     - Free 1-year Protect Our Winters membership
     resort_count: 27 destinations
     source: https://mountaincollective.com/
-    checked_on: 2026-11-09
+    checked_on: 2026-12-06
     on_sale: true
     sources:
     - https://mountaincollective.com/

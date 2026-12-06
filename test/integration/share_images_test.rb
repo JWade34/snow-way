@@ -54,6 +54,18 @@ class ShareImagesTest < ActionDispatch::IntegrationTest
     assert_select "[data-share-image-value^='/share/crew/#{crew.token}.png?']"
   end
 
+  test "pass cards show the best 3 resorts on each pass with tagged links" do
+    SocialCard::PASSES.each_key do |pass|
+      data = SocialCard.pass_data(pass)
+      assert_operator data["top"].size, :<=, 3
+      assert data["top"].all? { |r| Resort.find_by(slug: r["slug"]).on_pass?(pass) }
+      assert_includes SocialPost.pass_caption(data), "utm_campaign=#{pass}_card"
+      get "/social/pass.png", params: { pass: pass, size: "story" }
+      assert_response :success
+      assert_equal "image/png", response.media_type
+    end
+  end
+
   test "storm call and weekend region cards render with live data, captions and tagged links" do
     vail = resorts(:vail)
     vail.snow_forecasts.where(forecast_date: Resort.forecast_window).delete_all

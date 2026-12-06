@@ -48,6 +48,11 @@ As of <%= Date.current.strftime("%B %-d, %Y") %>. Full data with per-resort answ
 <% if WhiteChristmas.rows.any? %>
 - [White Christmas odds at ski resorts](https://snowway.app/white-christmas-odds): <%= WhiteChristmas.every_year_deep.size %> western resorts had <%= WhiteChristmas::DEEP %>+ inches on the ground every Christmas <%= WhiteChristmas.first_year %>-<%= WhiteChristmas.last_year %>; Christmas Day snow depth and Christmas Eve/Day new snow at <%= WhiteChristmas.rows.size %> resorts, measured at USDA SNOTEL stations
 <% end %>
+<% HolidaySnow.all.each do |h| %>
+<% if (rows = HolidaySnow.rows(h.key)).any? %>
+- [<%= h.name %> skiing: where the snow is best](https://snowway.app<%= h.path %>): <%= rows.first.resort.name %> had <%= HolidaySnow::DEEP %>+ inches on the ground in <%= rows.first.deep %>% of <%= h.name %>s <%= HolidaySnow.range(h.key) %>; weekend snow depth and new snow at <%= rows.size %> western resorts, measured at USDA SNOTEL stations
+<% end %>
+<% end %>
 <% SnowTiming.all.each do |t| %>
 - [When does it snow in <%= t.name %>?](https://snowway.app<%= t.path %>): <%= t.month_name(t.snowiest_month) %> is snowiest, with <%= t.share[t.snowiest_month] %>% of the November-May new snow; new snow on <%= t.odds[t.snowiest_month] %>% of its days, measured at <%= t.stations.size %> ski-area USDA SNOTEL stations over 10 seasons
 <% end %>

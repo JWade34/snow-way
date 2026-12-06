@@ -6,7 +6,8 @@ require "vips"
 # Formats: post 1080x1350 (Instagram portrait), square 1080x1080, story 1080x1920.
 class SocialCard
   FORMATS = { post: [ 1080, 1350 ], square: [ 1080, 1080 ], story: [ 1080, 1920 ] }.freeze
-  KINDS = %i[report brand calendar tip storm regions].freeze
+  KINDS = %i[report brand calendar tip storm regions pass].freeze
+  PASSES = { "ikon" => "Ikon", "epic" => "Epic", "indy" => "Indy", "mountain_collective" => "Mountain Collective" }.freeze
   TIP_LABELS = { "family" => "FAMILY TIP", "gear" => "GEAR TIP", "trip" => "TRIP TIP", "beginner" => "FIRST-TIMER TIP", "powder" => "POWDER TIP" }.freeze
   FONT = OgImage::FONT_FAMILY
   TOP = [ 30, 41, 59 ].freeze       # slate-800
@@ -40,11 +41,21 @@ class SocialCard
       end }
   end
 
-  def initialize(kind, format: :post, data: nil, tip: nil)
+  # Pass card: the best 3 North American resorts on one pass by 7-day forecast snow, the same numbers as /<pass>-pass-resorts.
+  def self.pass_data(pass, as_of = Date.current)
+    pass = PASSES.key?(pass.to_s) ? pass.to_s : "ikon"
+    totals = Resort.projected_totals(as_of)
+    top = Resort.north_america.to_a.select { |r| r.on_pass?(pass) && totals.fetch(r.id, 0.0) > 0 }.sort_by { |r| [ -totals[r.id], r.name ] }.first(3)
+    { "pass" => pass, "window" => [ as_of.iso8601, (as_of + 6).iso8601 ],
+      "top" => top.map { |r| { "slug" => r.slug, "name" => r.name, "region" => r.state_province, "inches" => totals[r.id] } } }
+  end
+
+  def initialize(kind, format: :post, data: nil, tip: nil, pass: nil)
     @kind = KINDS.include?(kind.to_sym) ? kind.to_sym : :brand
     @tip = tip.is_a?(Hash) ? tip : self.class.tips.find { |t| t["slug"] == tip } || self.class.tips.first
     @w, @h = FORMATS.fetch(format.to_sym, FORMATS[:post])
     @data = data
+    @pass = pass
   end
 
   def to_png
@@ -133,6 +144,21 @@ class SocialCard
     rows = data["top"].map { |r| r.merge("name" => r["region"], "region" => r["inches"].to_f > 0 ? r["name"] : "Dry weekend so far") }
     ranked_rows(rows, top_y + 480, numbered: false, quiet: "A dry weekend everywhere.\nWe'll call the next storm.")
     footer("Every resort: snowway.app/ski-forecast-this-weekend")
+  end
+
+  # Pass card: "Your Ikon Pass this week", top 3 resorts on that pass.
+  def draw_pass
+    data = @data || self.class.pass_data(@pass)
+    name = PASSES.fetch(data["pass"])
+    from, to = data["window"].map { |d| Date.parse(d) }
+    top_y = @h > 1400 ? 360 : 110
+    logo(top_y, size: 54)
+    long = name.size > 6
+    text(long ? name.upcase : "#{name.upcase} PASS", top_y + 110, size: 38, weight: "ExtraBold", color: AMBER, align: :center, spacing: 6)
+    text(long ? "#{name}\nthis week" : "Your #{name} Pass\nthis week", top_y + 170, size: long ? 84 : 92, weight: "ExtraBold", color: WHITE, align: :center)
+    text("#{span(from, to)} · best 3 by 7-day snow", top_y + 400, size: 38, weight: "SemiBold", color: MUTED, align: :center)
+    ranked_rows(data["top"], top_y + 480, quiet: "No #{name} resorts have snow\nin the forecast yet.")
+    footer("Every resort: snowway.app/#{data["pass"].tr("_", "-")}#{data["pass"] == "mountain_collective" ? "" : "-pass"}-resorts")
   end
 
   def span(from, to) = "#{from.strftime("%b %-d")}–#{to.strftime(from.month == to.month ? "%-d" : "%b %-d")}"

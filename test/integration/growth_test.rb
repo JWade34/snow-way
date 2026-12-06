@@ -220,6 +220,30 @@ class GrowthTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "/white-christmas-odds"
   end
 
+  test "MLK and Presidents' Day pages answer from measured holiday weekend snow" do
+    assert_equal Date.new(2027, 1, 18), HolidaySnow.monday("mlk", 2027)
+    assert_equal Date.new(2027, 2, 15), HolidaySnow.monday("presidents", 2027)
+    HolidaySnow.all.each do |h|
+      rows = HolidaySnow.rows(h.key)
+      assert rows.any?
+      assert rows.all? { |r| PowderOdds.measured(r.resort) }
+      get h.path
+      assert_response :success
+      assert_select "h1", "#{h.name} skiing: where the snow is best"
+      assert_select ".tldr", /new snow on at least one day/
+      assert_includes response.body, "FAQPage"
+      assert_includes response.body, "Dataset"
+      assert_select "table tbody tr", minimum: rows.size
+      assert_select "[data-controller~=inline-signup], form[action='/subscribers']", minimum: 1
+      get "/llms.txt"
+      assert_includes response.body, h.path
+      get "/sitemap.xml"
+      assert_includes response.body, h.path
+    end
+    get "/ski-pass-blackout-dates"
+    assert_select "a[href='/mlk-weekend-skiing']"
+  end
+
   test "pass price dates page and booking guide render with sourced prices" do
     get "/when-do-ski-pass-prices-go-up"
     assert_response :success

@@ -126,7 +126,7 @@ struct WelcomeView: View {
             .accessibilityElement(children: .contain)
             Group {
                 if dragged || voiceOver {
-                    Text("The sky follows the forecast. Every resort, ranked by the snow coming in the next 7 days. Free, no account.")
+                    Text("The sky follows the forecast. Every resort, ranked by the snow coming in the next 7 days. No account needed.")
                 } else {
                     Label("Drag across the week", systemImage: "hand.draw.fill")
                         .symbolEffect(.pulse, options: .repeating, isActive: !reduceMotion)
@@ -147,7 +147,7 @@ struct WelcomeView: View {
                 .symbolEffect(.pulse, options: .repeating, isActive: !reduceMotion)
             Text("Find the powder before everyone else")
                 .font(.largeTitle.weight(.heavy)).multilineTextAlignment(.center)
-            Text("Every resort ranked by the snow coming in the next 7 days, updated every 6 hours. Free, no account.")
+            Text("Every resort ranked by the snow coming in the next 7 days. No account needed.")
                 .font(.title3).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
             primary("Let's find powder") { next() }
             if inviteWaiting { invitePaste }
