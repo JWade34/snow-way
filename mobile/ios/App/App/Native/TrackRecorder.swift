@@ -242,7 +242,7 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
         stats = DayStats(result, samples: samples)
         now = result.segments.last?.kind ?? .idle
         paths = Self.paths(result, samples)
-        movedM = Self.moved(samples)
+        movedM = Self.moved(samples, result)
         let recent = samples.suffix(10).filter(\.hasGoodFix).map(\.gpsAltitude).sorted()
         if !recent.isEmpty { elevationM = recent[recent.count / 2] }
         if resort == nil, !lookingUpResort, let fix = samples.last(where: \.hasGoodFix) { findResort(fix.lat, fix.lng) }
@@ -287,10 +287,14 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
     }
 
     // Distance moved: only steps of 15 m or more from the last counted point, so GPS drift while standing adds nothing.
-    static func moved(_ samples: [Sample]) -> Double {
+    // Time in a car (the drive up the canyon) doesn't count: it's distance on your feet, skis or a lift.
+    static func moved(_ samples: [Sample], _ r: Segmenter.Result) -> Double {
+        var driving = [Bool](repeating: false, count: samples.count)
+        for seg in r.segments where seg.kind == .transport { for i in seg.start...seg.end { driving[i] = true } }
         var total = 0.0
         var anchor: Sample?
-        for s in samples where s.hasGoodFix {
+        for (i, s) in samples.enumerated() where s.hasGoodFix {
+            if driving[i] { anchor = nil; continue }
             guard let a = anchor else { anchor = s; continue }
             let d = groundDistance((a.lat, a.lng), (s.lat, s.lng))
             if d >= 15 { total += d; anchor = s }
@@ -336,7 +340,7 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
                          runs: Self.namedRuns(result, samples, map: map),
                          lifts: s.lifts, verticalM: s.vertical, topSpeedMS: s.topSpeed, skiDistanceM: s.skiDistance,
                          timeOnRunsS: s.timeOnRuns, timeOnLiftsS: s.timeOnLifts, timeInLinesS: s.timeInLines, route: route,
-                         paths: Self.paths(result, samples), movedM: Self.moved(samples))
+                         paths: Self.paths(result, samples), movedM: Self.moved(samples, result))
         SkiDayStore.save(day)
         Analytics.capture("ski_day_ended", ["sport": sport.rawValue, "runs": s.runs, "minutes": Int(s.dayLength / 60)])
         SkiDayActivity.end()
