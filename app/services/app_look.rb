@@ -23,7 +23,8 @@ module AppLook
   class Canvas
     attr_reader :image, :width, :height
 
-    def initialize(width, height, mood: :snowing, flakes: nil)
+    def initialize(width, height, mood: :snowing, flakes: nil, flake_size: 1.5..4.0)
+      @flake_size = flake_size
       @width, @height = width, height
       # Dark like the website (easy to read on a phone): the mood is only a tint at the top.
       top = SKY.fetch(mood, SKY[:snowing]).each_with_index.map { |v, i| (v * 0.55 + INK[i] * 0.45).round }
@@ -102,7 +103,8 @@ module AppLook
     end
 
     # The SnowWay wordmark: SNOW in white, WAY in cyan.
-    def wordmark(x, y, size: 34)
+    def wordmark(x, y, size: 34, align: :left)
+      x -= text_width("SNOWWAY", size, "ExtraBold") / 2 if align == :center
       w = text("SNOW", x, y, size: size, weight: "ExtraBold").first
       text("WAY", x + w, y, size: size, weight: "ExtraBold", color: SNOW)
     end
@@ -121,6 +123,7 @@ module AppLook
       pad = (size * 0.75).round
       w, h = tw + pad * 2, th + (size * 0.55).round * 2
       x -= w if align == :right
+      x -= w / 2 if align == :center
       paste(rounded(w, h, h / 2, fill, 1.0), x, y)
       text(str, x + pad, y + (h - th) / 2, size: size, weight: "ExtraBold", color: ink)
       w
@@ -162,7 +165,7 @@ module AppLook
       rng = Random.new(42)
       dots = Vips::Image.black(@width, @height)
       count.times do
-        r = rng.rand(1.5..4.0)
+        r = rng.rand(@flake_size)
         dots = dots.draw_circle(rng.rand(40..110), rng.rand(@width), rng.rand(@height), r.round, fill: true)
       end
       paste(solid(@width, @height, WHITE).bandjoin(dots.cast(:uchar)), 0, 0)

@@ -1,7 +1,8 @@
 # The link preview for snowway.app/app (texts, group chats, social), 1200x630. Left: what the app does, in a fun voice.
 # Right: a phone showing this week's live powder ranking, so the preview always has a real number in it.
 #   AppCard.new.to_png
-class AppCard < ShareCard
+class AppCard < SocialCard
+  ICE = [ 186, 230, 253 ].freeze # sky-200, for the big flakes
   W, H = 1200, 630
   PHONE_BG = [ 2, 6, 23 ].freeze     # slate-950
   ROW_BG = [ 30, 41, 59 ].freeze     # slate-800
@@ -75,6 +76,23 @@ class AppCard < ShareCard
     t = render("Powder alert on", 22, "ExtraBold")
     rounded(ix - 8, pill_y, t.width + 48, 48, 24, AMBER)
     paste(t, ix + 16, pill_y + (48 - t.height) / 2, BOTTOM)
+  end
+
+  # A six-armed snowflake drawn as lines, so no emoji font is needed.
+  def flake(cx, cy, r)
+    color = ICE.each_with_index.map { |c, i| (c * 0.35 + BOTTOM[i] * 0.65).round }
+    6.times do |i|
+      a = Math::PI / 3 * i
+      thick(cx, cy, (cx + r * Math.cos(a)).round, (cy + r * Math.sin(a)).round, color)
+      bx, by = cx + r * 0.6 * Math.cos(a), cy + r * 0.6 * Math.sin(a)
+      [ -0.6, 0.6 ].each do |turn|
+        thick(bx.round, by.round, (bx + r * 0.3 * Math.cos(a + turn)).round, (by + r * 0.3 * Math.sin(a + turn)).round, color)
+      end
+    end
+  end
+
+  def thick(x1, y1, x2, y2, color)
+    [ [ 0, 0 ], [ 1, 0 ], [ 0, 1 ], [ 1, 1 ] ].each { |dx, dy| @img = @img.draw_line(color, x1 + dx, y1 + dy, x2 + dx, y2 + dy) }
   end
 
   def rounded(x, y, w, h, r, color)

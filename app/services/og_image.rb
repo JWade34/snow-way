@@ -1,8 +1,8 @@
 require "vips"
 
-# 1200x630 link preview for a resort (iMessage, Slack, X): a storm poster. Falling snow and mountains whose caps get
-# deeper with the forecast, the 7-day total as one big number in whole inches (the same number the app and its share
-# text use), the biggest day, and a line with some fun in it. Dark like the website, so it reads on a phone.
+# 1200x630 link preview for a resort (iMessage, Slack, X) and the picture on powder alerts. Data first, like the app:
+# the 7-day total as one big number in whole inches (the same number the app and its share text use), the biggest day,
+# the rank, and the week as bars with inches. The fun poster look is for the pictures people send on purpose (ShareCard).
 class OgImage
   WIDTH = 1200
   HEIGHT = 630
@@ -24,41 +24,30 @@ class OgImage
   def to_png
     days = week
     total = @summary.total.round
-    mood = AppLook.mood(week: total, three: days.first(3).sum, today: days.first.to_f)
-    c = AppLook::Canvas.new(WIDTH, HEIGHT, mood: mood, flakes: flakes(total))
-    c.glow(930, 40, 520, AppLook::ICE, strength: total.positive? ? 0.12 : 0.08)
-    c.glow(230, 260, 420, AppLook::SNOW, strength: total.positive? ? 0.3 : 0.12) # the number glows
+    peak = days.each_with_index.max_by(&:first)
+    c = AppLook::Canvas.new(WIDTH, HEIGHT, mood: :snowing, flakes: 0)
+    c.glow(260, 330, 460, AppLook::SNOW, strength: total.positive? ? 0.16 : 0.06)
 
-    # Mountains: the snow on top grows with the storm.
-    cap = (total * 1.3).clamp(total.positive? ? 8 : 0, 60)
-    c.mountains([ [ 0.0, 120 ], [ 0.1, 175 ], [ 0.2, 130 ], [ 0.33, 215 ], [ 0.45, 150 ], [ 0.58, 255 ], [ 0.68, 190 ],
-                  [ 0.8, 300 ], [ 0.92, 210 ], [ 1.0, 240 ] ], color: BACK_RANGE, snow: cap * 0.8, seed: 3, snow_color: [ 200, 240, 252 ])
-    c.mountains([ [ 0.0, 70 ], [ 0.14, 120 ], [ 0.27, 80 ], [ 0.42, 135 ], [ 0.55, 95 ], [ 0.72, 175 ], [ 0.86, 120 ],
-                  [ 1.0, 150 ] ], color: FRONT_RANGE, snow: cap, seed: 11, snow_color: [ 228, 249, 255 ])
-    c.big_flakes(total >= 12 ? 26 : total >= 3 ? 12 : 0)
-
-    # The words.
-    c.text(total >= 6 ? "SNOW ALERT" : "THIS WEEK", 64, 52, size: 24, weight: "ExtraBold", color: AppLook::SNOW)
-    c.text(@resort.name, 64, 86, size: name_size, weight: "ExtraBold", width: 700)
-    num_w, = c.text("#{total}\"", 56, 150, size: 210, weight: "ExtraBold", gradient: [ AppLook::ICE, AppLook::SNOW, [ 6, 182, 212 ] ])
-    c.text("of snow in", 56 + num_w + 22, 262, size: 34, weight: "Bold", color: AppLook::LABEL)
-    c.text("the next 7 days", 56 + num_w + 22, 304, size: 34, weight: "Bold")
-    c.pill(ShareCard.vibe(total), 64, 388, size: 30, fill: AMBER)
-
-    # Top right: the brand, the rank, the biggest day.
-    c.wordmark(1136 - c.text_width("SNOWWAY", 32, "ExtraBold"), 52, size: 32)
-    y = 104
-    if total.positive?
-      c.pill("##{@summary.rank} of #{@summary.ranked_count} resorts", 1136, y, size: 22, align: :right, fill: AppLook::SNOW)
-      peak = days.each_with_index.max_by(&:first)
-      if peak && peak[0] >= 1
-        c.text("Biggest day: #{day_name(peak[1])}, #{peak[0].round}\"", 1136, y + 66, size: 26, weight: "Bold", align: :right)
-      end
+    # Left: where, and the one number that matters.
+    c.wordmark(72, 64, size: 28)
+    c.text(@resort.name, 72, 142, size: name_size(c), weight: "ExtraBold") # one line: long names get smaller
+    c.text(@resort.location, 72, 214, size: 28, weight: "SemiBold", color: AppLook::LABEL)
+    c.text("#{total}\"", 62, 270, size: 200, weight: "ExtraBold", gradient: NUMBER)
+    c.text("of snow in the next 7 days", 72, 492, size: 30, weight: "Bold")
+    if peak && peak[0] >= 1
+      c.text("Biggest day: #{day_name(peak[1])}, #{peak[0].round}\"", 72, 540, size: 26, weight: "Bold", color: AppLook::ICE)
+    else
+      c.text("Bluebird week ahead", 72, 540, size: 26, weight: "Bold", color: AppLook::ICE)
     end
 
-    c.text("snowway.app", 1136, 580, size: 24, weight: "Bold", color: AppLook::LABEL, align: :right)
+    # Right: the rank, then the week as bars with the inches on top and the day under.
+    c.text("##{@summary.rank} of #{@summary.ranked_count} resorts this week", 1128, 66, size: 24, weight: "Bold", color: AppLook::LABEL, align: :right) if total.positive?
+    bars(c, days, peak && peak[0] >= 1 ? peak[1] : nil)
+    c.text("snowway.app", 1128, 566, size: 24, weight: "Bold", color: AppLook::LABEL, align: :right)
     c.to_png
   end
+
+  NUMBER = [ AppLook::ICE, AppLook::SNOW, [ 6, 182, 212 ] ].freeze
 
   private
 
@@ -79,7 +68,28 @@ class OgImage
     image.composite2(colored, :over, x: x, y: y).flatten
   end
 
-  def name_size = @resort.name.length > 20 ? 50 : 60
+  def name_size(c)
+    size = 58
+    size -= 2 while size > 34 && c.text_width(@resort.name, size, "ExtraBold") > 500
+    size
+  end
+
+  def bars(c, days, peak)
+    x0, y0, w, h = 600, 150, 528, 320
+    gap = 18
+    bw = (w - gap * (days.size - 1)) / days.size
+    top = [ days.max.to_f, 8.0 ].max # a little snow stays a little bar
+    days.each_with_index do |v, i|
+      bx = x0 + i * (bw + gap)
+      snow = v >= 0.5
+      bh = snow ? [ (v / top * (h - 60)).round, 10 ].max : 6
+      by = y0 + h - bh
+      fill = snow ? AppLook::SNOW : AppLook::WHITE
+      c.send(:paste, c.send(:rounded, bw, bh, [ bw / 2, 14 ].min, fill, snow ? (i == peak ? 1.0 : 0.7) : 0.12), bx, by)
+      c.text("#{v.round}\"", bx + bw / 2, by - 40, size: 24, weight: "ExtraBold", color: i == peak ? AppLook::WHITE : AppLook::LABEL, align: :center) if v >= 1
+      c.text(i.zero? ? "Today" : (Date.current + i).strftime("%a"), bx + bw / 2, y0 + h + 14, size: 22, weight: "Bold", color: AppLook::LABEL, align: :center)
+    end
+  end
 
   def flakes(total)
     case total
