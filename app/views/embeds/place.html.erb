@@ -1,0 +1,26 @@
+<% content_for(:title, "#{@name} snow forecast | SnowWay") %>
+<% content_for(:canonical, @link) %>
+<% total = @days.sum(&:inches) %>
+<% max = [ @days.map(&:inches).max.to_f, 1.0 ].max %>
+<div class="p-4">
+  <div class="flex items-baseline justify-between gap-2 mb-1">
+    <a href="<%= @link %>" target="_blank" rel="noopener" class="font-bold text-white hover:text-cyan-300"><%= @name %></a>
+    <span class="text-xs text-slate-400">Next 7 days</span>
+  </div>
+  <% if @days.any? %>
+    <p class="text-3xl font-extrabold text-cyan-300 mb-3"><%= inches(total) %> <span class="text-sm font-semibold text-slate-300">of snow forecast</span></p>
+    <div class="flex items-end gap-1 h-20 mb-1" role="img" aria-label="Daily snow forecast for <%= @name %>: <%= @days.map { |d| "#{d.date.strftime("%a")} #{inches(d.inches)}" }.join(", ") %>">
+      <% @days.each do |d| %>
+        <div class="flex-1 flex flex-col items-center justify-end h-full">
+          <span class="text-[10px] text-slate-300"><%= d.inches >= 0.5 ? d.inches.round : "" %></span>
+          <div class="w-full rounded-t <%= d.inches >= 0.5 ? "bg-cyan-400" : "bg-slate-700" %>" style="height: <%= [ (d.inches / max * 100).round, 4 ].max %>%"></div>
+        </div>
+      <% end %>
+    </div>
+    <div class="flex gap-1 mb-3"><% @days.each do |d| %><span class="flex-1 text-center text-[10px] text-slate-400"><%= d.date.strftime("%a") %></span><% end %></div>
+    <p class="text-xs text-slate-300 mb-2">Last 48 hours: <%= inches(@recent) %></p>
+  <% else %>
+    <p class="text-sm text-slate-300 my-6">The forecast is updating. Check back in a few minutes.</p>
+  <% end %>
+  <p class="text-xs text-slate-400">Snow forecast by <a href="<%= @link %>" target="_blank" rel="noopener" class="text-cyan-300 underline underline-offset-2 hover:text-cyan-200">SnowWay</a>, updated every 6 hours</p>
+</div>

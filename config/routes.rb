@@ -143,6 +143,7 @@ Rails.application.routes.draw do
   get "widget" => "embeds#widget", as: :widget
   get "embed/powder-rankings" => "embeds#powder_rankings", as: :embed_powder_rankings
   get "embed/resorts/:id" => "embeds#resort", as: :embed_resort
+  get "embed/forecast" => "embeds#place", as: :embed_place
   get "og/resorts/:id.png" => "og_images#resort", as: :resort_og_image
   get "og/page.png" => "og_images#page", as: :page_og_image
   get "og/app.png" => "og_images#app", as: :app_og_image

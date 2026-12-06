@@ -42,5 +42,34 @@
         </div>
       </div>
     </section>
+
+    <section class="mt-12" data-controller="place-widget" aria-labelledby="place-widget-heading">
+      <h2 id="place-widget-heading" class="text-2xl font-bold mb-2">Any place's snow forecast</h2>
+      <p class="text-slate-300 mb-4">Guides, snowmobile tours, cabins and backcountry huts that aren't at a ski resort can show the 7-day snow forecast for their own spot. Enter a name and the coordinates (in Google Maps, right-click the spot and click the numbers to copy them).</p>
+      <div class="grid sm:grid-cols-3 gap-3 mb-2 max-w-2xl">
+        <label class="block text-sm text-slate-300">Name
+          <input type="text" maxlength="40" value="Thompson Pass, Valdez" data-place-widget-target="name" data-action="change->place-widget#update" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white mt-1">
+        </label>
+        <label class="block text-sm text-slate-300">Latitude
+          <input type="text" inputmode="decimal" value="61.1294" data-place-widget-target="lat" data-action="change->place-widget#update" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white mt-1">
+        </label>
+        <label class="block text-sm text-slate-300">Longitude
+          <input type="text" inputmode="decimal" value="-145.7334" data-place-widget-target="lon" data-action="change->place-widget#update" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white mt-1">
+        </label>
+      </div>
+      <p data-place-widget-target="error" hidden class="text-sm text-amber-300 mb-4">Latitude goes from -90 to 90 and longitude from -180 to 180, like 61.1294 and -145.7334.</p>
+      <div class="grid md:grid-cols-2 gap-6 items-start mt-6">
+        <div>
+          <h3 class="font-bold mb-3">Preview</h3>
+          <iframe data-place-widget-target="preview" title="Place snow forecast widget preview" width="100%" height="250" style="border:0;border-radius:12px;max-width:420px" loading="lazy"></iframe>
+        </div>
+        <div>
+          <h3 class="font-bold mb-3">Copy this code</h3>
+          <label for="place-widget-code" class="sr-only">Place widget embed code</label>
+          <textarea id="place-widget-code" data-place-widget-target="code" readonly rows="7" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-xs font-mono text-slate-200"></textarea>
+          <p class="text-slate-400 text-sm mt-2">Free, no signup. Please keep the credit link.</p>
+        </div>
+      </div>
+    </section>
   </main>
 </div>
