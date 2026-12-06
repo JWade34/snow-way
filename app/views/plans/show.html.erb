@@ -2,9 +2,11 @@
 <% content_for(:description, "Pick your dates and who's going. SnowWay ranks the resorts by the snow forecast (or the measured odds of a powder day further out) and the passes your group has.") %>
 <% content_for(:head) do %><meta name="robots" content="noindex, follow"><% end %>
 <% chip = "shrink-0 inline-flex items-center min-h-[40px] px-3.5 rounded-full border text-sm font-bold no-underline whitespace-nowrap" %>
-<% on, off = "border-cyan-400 bg-cyan-400 text-slate-900", "border-slate-600 bg-slate-800 text-slate-200 hover:border-cyan-400" %>
+<% on, off = "border-white bg-white text-slate-900", "border-white/15 bg-white/10 text-slate-100 hover:border-white/40" %>
+<% best = @picks.first %>
+<% mood = best && best.kind == :forecast && best.value ? sky_mood(best.value) : "bluebird" %>
 <% q = ->(changes) { plan_path({ when: (@when.key unless @when.key == "custom"), starts_on: (@when.starts_on.iso8601 if @when.key == "custom"), ends_on: (@when.ends_on.iso8601 if @when.key == "custom"), where: @where.presence, crew: (@crew&.token || (params[:crew] == "none" ? "none" : nil)), pass: @pass, anchor: "picks" }.merge(changes).compact) } %>
-<div class="min-h-screen">
+<div class="min-h-screen sky sky-<%= mood %>">
   <%= render "shared/header" %>
   <main id="main" class="max-w-xl mx-auto px-4 py-6 space-y-5">
     <div>
@@ -21,8 +23,8 @@
         <label for="where" class="block text-xs font-extrabold tracking-widest text-slate-400">WHERE</label>
         <div class="flex gap-2">
           <input id="where" name="where" value="<%= @where %>" list="where-options" placeholder="Anywhere, or a resort or state" autocomplete="off" autocorrect="off" spellcheck="false"
-                 class="flex-1 min-w-0 rounded-xl bg-slate-900 border border-slate-600 px-4 py-3 text-white placeholder-slate-500">
-          <button type="submit" class="shrink-0 rounded-xl bg-slate-700 hover:bg-slate-600 px-4 font-bold text-white cursor-pointer">Go</button>
+                 class="flex-1 min-w-0 rounded-full bg-white/10 border border-white/15 px-5 py-3 text-white placeholder-slate-400">
+          <button type="submit" class="shrink-0 rounded-full bg-white hover:bg-slate-200 px-5 font-bold text-slate-900 cursor-pointer">Go</button>
         </div>
         <datalist id="where-options">
           <% (Resort.distinct.order(:state_province).pluck(:state_province).compact + Resort.order(:name).pluck(:name)).each do |o| %><option value="<%= o %>"></option><% end %>
@@ -37,7 +39,7 @@
             <%= link_to "#{o.label} · #{o.starts_on.strftime('%b %-d')}", q.(when: o.key, starts_on: nil, ends_on: nil), class: "#{chip} #{o.key == @when.key ? on : off}", aria: { current: (o.key == @when.key ? "true" : nil) } %>
           <% end %>
         </div>
-        <details class="group rounded-xl border <%= @when.key == "custom" ? "border-cyan-400" : "border-slate-700" %> bg-slate-800/40">
+        <details class="group glass !rounded-2xl <%= "!border-white/50" if @when.key == "custom" %>">
           <summary class="cursor-pointer list-none px-4 py-3 font-bold text-white"><% if @when.key == "custom" %>Your dates: <%= @when.starts_on.strftime('%b %-d') %> to <%= @when.ends_on.strftime('%b %-d') %> <span class="font-semibold text-cyan-300">· Change</span><% else %>Pick your own dates<% end %></summary>
           <div class="px-4 pb-4 space-y-3" data-controller="range-calendar" data-range-calendar-min-value="<%= Date.current.iso8601 %>" data-range-calendar-max-value="<%= Trip::MAX_DAYS - 1 %>">
             <input type="hidden" name="starts_on" value="<%= @when.starts_on.iso8601 if @when.key == "custom" %>" data-range-calendar-target="start">
@@ -72,13 +74,16 @@
       <% end %>
     </nav>
 
-    <div id="picks" class="scroll-mt-20 flex items-center gap-3 rounded-xl bg-slate-800/60 border border-slate-700 px-4 py-3">
-      <p class="flex-1 min-w-0 text-sm font-bold text-white truncate"><%= [ @where_label || "Anywhere", "#{@when.starts_on.strftime('%b %-d')} to #{@when.ends_on.strftime('%b %-d')}", (@crew ? @crew.name : (@pass ? Resort::PICKABLE_PASSES[@pass] : "Just me")) ].join(" · ") %></p>
-      <a href="#plan-form" class="shrink-0 text-sm font-bold text-cyan-300 no-underline py-2">Change</a>
-    </div>
+    <%# The app's sentence: each part is a chip that goes back up to change it. %>
+    <% sentence_chip = "inline-flex items-center gap-1 rounded-full bg-white/12 border border-white/15 px-3 py-0.5 text-white no-underline hover:border-white/40" %>
+    <p id="picks" class="scroll-mt-20 text-2xl font-bold text-slate-300 leading-[2.6rem]">
+      Best bet <a href="#plan-form" class="<%= sentence_chip %>"><%= @when.starts_on.strftime('%b %-d') %> to <%= @when.ends_on.strftime('%b %-d') %> <span aria-hidden="true" class="text-sm text-slate-400">▾</span></a>
+      <a href="#plan-form" class="<%= sentence_chip %>"><%= @where_label || "anywhere" %> <span aria-hidden="true" class="text-sm text-slate-400">▾</span></a>
+      for <a href="#plan-form" class="<%= sentence_chip %>"><%= @crew ? @crew.name : (@pass ? "my #{Resort::PICKABLE_PASSES[@pass]}" : "me") %> <span aria-hidden="true" class="text-sm text-slate-400">▾</span></a>
+    </p>
 
     <% if @picks.empty? %>
-      <p class="rounded-xl bg-slate-800/60 border border-slate-700 px-4 py-4 text-slate-300">No resorts to rank for those dates yet. Try another weekend or another pass.</p>
+      <p class="glass px-4 py-4 text-slate-300">No resorts to rank for those dates yet. Try another weekend or another pass.</p>
     <% else %>
       <% top, *rest = @picks %>
       <% snow = ->(pick) {
@@ -86,11 +91,11 @@
            elsif pick.kind == :forecast then [ "#{pick.value}\"", "forecast for those dates" ]
            else [ "#{pick.value}%", "of #{Date::MONTHNAMES[@when.starts_on.month]} days get 1\"+ of new snow" ] end } %>
 
-      <article class="rounded-2xl overflow-hidden border border-cyan-400 bg-slate-900">
+      <article class="glass overflow-hidden">
         <div class="relative h-40 bg-cover bg-center" style="background-image: url(<%= image_path("trip-hero.jpg") %>)">
-          <span class="absolute top-3 left-3 rounded-full bg-amber-400 text-slate-900 px-2.5 py-1 text-xs font-extrabold"><%= @where_label == top.resort.name ? "Your pick" : "Best pick" %></span>
-          <div class="absolute right-3 bottom-3 rounded-xl bg-slate-900/90 px-3 py-2 text-right">
-            <div class="text-4xl font-extrabold text-white leading-none"><%= snow.(top)[0] %></div>
+          <span class="absolute top-3 left-3 rounded-full bg-white text-slate-900 px-2.5 py-1 text-xs font-extrabold uppercase tracking-wide"><%= @where_label == top.resort.name ? "Your pick" : "Best pick" %></span>
+          <div class="absolute right-3 bottom-3 rounded-2xl bg-slate-900/80 px-3 py-2 text-right">
+            <div class="snow-num text-5xl font-extrabold"><%= snow.(top)[0] %></div>
             <div class="text-xs font-bold text-cyan-100 max-w-[11rem]"><%= snow.(top)[1] %></div>
           </div>
         </div>
@@ -99,23 +104,25 @@
             <h2 class="text-xl font-extrabold text-white"><%= link_to top.resort.name, resort_path(top.resort), class: "no-underline text-white" %></h2>
             <p class="text-sm text-slate-400"><%= [ top.resort.state_province, top.coverage_label, "fly #{top.resort.nearest_airport_code}" ].compact.join(" · ") %></p>
           </div>
-          <%= render "plans/start_form", pick: top, starts_on: @when.starts_on, ends_on: @when.ends_on, crew: @crew, pass: @pass, label: (@crew ? "Send to the #{@crew.name} crew" : "Start this trip"), css: "w-full min-h-[52px] rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-extrabold text-base cursor-pointer" %>
+          <%= render "plans/start_form", pick: top, starts_on: @when.starts_on, ends_on: @when.ends_on, crew: @crew, pass: @pass, label: (@crew ? "Send to the #{@crew.name} crew" : "Start this trip"), css: "w-full min-h-[52px] rounded-full bg-white hover:bg-slate-200 text-slate-900 font-extrabold text-base cursor-pointer" %>
         </div>
       </article>
 
       <% if rest.any? %>
         <section aria-label="Also great" class="space-y-2">
           <p class="text-xs font-extrabold tracking-widest text-slate-400"><%= @where_label == top.resort.name ? "ALSO IN #{top.resort.state_province.to_s.upcase}" : "ALSO GREAT" %></p>
+          <div class="glass divide-y divide-white/10 overflow-hidden">
           <% rest.each do |pick| %>
-            <div class="flex items-center gap-3 rounded-xl bg-slate-800/60 border border-slate-700 px-4 py-3">
+            <div class="flex items-center gap-3 px-4 py-3">
               <div class="flex-1 min-w-0">
                 <p class="font-extrabold text-white truncate"><%= link_to pick.resort.name, resort_path(pick.resort), class: "no-underline text-white" %></p>
                 <p class="text-xs text-slate-400 truncate"><%= [ pick.resort.state_province, pick.coverage_label ].compact.join(" · ") %></p>
               </div>
-              <span class="text-xl font-extrabold text-cyan-300"><%= snow.(pick)[0] %></span>
-              <%= render "plans/start_form", pick: pick, starts_on: @when.starts_on, ends_on: @when.ends_on, crew: @crew, pass: @pass, label: "Pick", css: "min-h-[40px] px-4 rounded-full border border-cyan-400 text-cyan-200 font-extrabold text-sm cursor-pointer" %>
+              <span class="snow-num text-2xl font-extrabold"><%= snow.(pick)[0] %></span>
+              <%= render "plans/start_form", pick: pick, starts_on: @when.starts_on, ends_on: @when.ends_on, crew: @crew, pass: @pass, label: "Pick", css: "min-h-[40px] px-4 rounded-full bg-white/10 border border-white/20 text-white font-extrabold text-sm cursor-pointer" %>
             </div>
           <% end %>
+          </div>
         </section>
       <% end %>
 
