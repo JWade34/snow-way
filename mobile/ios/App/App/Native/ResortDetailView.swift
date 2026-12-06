@@ -19,6 +19,8 @@ struct ResortDetailView: View {
     @State private var stayURL: URL?
     @State private var outside: URL? // flights and the resort's own report, in the in-app browser
     @State private var showingGear = false
+    @State private var showPlus = false
+    @State private var showPlusForecast = false
     @State private var pickingAirport = false
     @AppStorage(HomeAirport.key) private var homeAirport = ""
     @State private var alertOn = false
@@ -141,6 +143,8 @@ struct ResortDetailView: View {
         .sensoryFeedback(.success, trigger: alertOn) { _, on in on }
         .sheet(item: $stayURL) { url in SafariSheet(url: url).ignoresSafeArea() }
         .sheet(item: $outside) { url in SafariSheet(url: url).ignoresSafeArea() }
+        .sheet(isPresented: $showPlus) { PlusSheet(from: "alerts") }
+        .sheet(isPresented: $showPlusForecast) { PlusSheet(from: "forecast") }
         .sheet(isPresented: $showingGear) {
             if let f = forecast, let gear = f.gear { GearSheet(resort: f.name, slug: f.slug, gear: gear) }
         }
@@ -224,11 +228,15 @@ struct ResortDetailView: View {
         Task {
             if alertOn {
                 if await NativeAlerts.turnOff(.init(resortId: id, crewToken: nil, thresholdInches: nil, label: "")) { // the website's switch follows
+                    NativeAlerts.resortAlertCount = max(0, NativeAlerts.resortAlertCount - 1)
                     withAnimation(.snappy) { alertOn = false }
                 } else {
                     alertFailed = true
                 }
+            } else if !NativeAlerts.canAddResortAlert {
+                showPlus = true // a 4th resort: Plus follows every resort
             } else if await NativeAlerts.enable(resortId: id) {
+                NativeAlerts.resortAlertCount += 1
                 withAnimation(.snappy) { alertOn = true }
                 Analytics.capture("alert_turned_on", ["resort": f.slug, "from": "resort"])
             } else {
@@ -478,7 +486,10 @@ struct ResortDetailView: View {
 
     // The next 3 days at mid-mountain, 3 hours at a time, on the resort's own clock.
     @ViewBuilder private func hourly(_ f: ResortForecast) -> some View {
-        let blocks = f.hoursAhead
+        // 3 days for everyone (24 three-hour blocks); all 14 days with Plus.
+        let all = f.hoursAhead
+        let plusActive = PlusStore.shared.isActive
+        let blocks = plusActive ? all : Array(all.prefix(24))
         if !blocks.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .firstTextBaseline) {
@@ -493,6 +504,24 @@ struct ResortDetailView: View {
                             let newDay = index == 0 || blocks[index - 1].t.prefix(10) != h.t.prefix(10)
                             HourColumn(hour: h, dayLabel: newDay ? (index == 0 ? "Today" : h.weekday) : nil,
                                        first: index == 0)
+                        }
+                        if !plusActive && all.count > blocks.count {
+                            // The rest of the two weeks, with how much snow is in it, behind one tap.
+                            let later = all.dropFirst(blocks.count).reduce(0) { $0 + $1.snowIn }
+                            Button { showPlusForecast = true } label: {
+                                VStack(spacing: 6) {
+                                    Text("PLUS").font(.system(size: 10, weight: .heavy)).foregroundStyle(Brand.ink)
+                                        .padding(.horizontal, 6).padding(.vertical, 2).background(Brand.snow, in: Capsule())
+                                    Text("\(max(1, Int((Double(all.count - blocks.count) * 3 / 24).rounded()))) more days").font(.footnote.weight(.bold)).foregroundStyle(.white)
+                                    if later >= 1 { Text("\(Int(later.rounded()))″ more snow").font(.caption.weight(.semibold)).foregroundStyle(Brand.ice) }
+                                    Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(Brand.muted)
+                                }
+                                .frame(width: 104).frame(maxHeight: .infinity)
+                                .padding(.vertical, 10)
+                                .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("See all 14 days hour by hour with Plus")
                         }
                     }
                     .padding(.horizontal, 12)

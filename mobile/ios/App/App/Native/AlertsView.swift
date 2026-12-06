@@ -69,6 +69,17 @@ final class AlertsStore {
         if let s = await NativeAlerts.settings() { settings = s }
     }
 
+    // Plus: this resort's inches and the 5 AM overnight total.
+    func update(_ alert: NativeAlerts.Followed, threshold: Int? = nil, overnight: Bool? = nil) async {
+        guard let resortId = alert.resortId, !busy.contains(alert.id) else { return }
+        writes += 1
+        busy.insert(alert.id)
+        defer { busy.remove(alert.id) }
+        failedAction = !(await NativeAlerts.enable(resortId: resortId, threshold: threshold, overnight: overnight))
+        if let s = await NativeAlerts.settings() { settings = s }
+        Analytics.capture("alert_tuned", ["threshold": threshold ?? 0, "overnight": overnight ?? false])
+    }
+
     func set(_ setting: String, on: Bool) async {
         guard !busy.contains(setting) else { return }
         writes += 1
@@ -85,7 +96,7 @@ final class AlertsStore {
         if kind == "full" || kind == "denied" {
             settings = .init(deals: false, weekly: true, alerts: [
                 .init(resortId: nil, crewToken: nil, thresholdInches: 6, label: "Biggest storms anywhere"),
-                .init(resortId: 1, crewToken: nil, thresholdInches: 6, label: "Alta"),
+                .init(resortId: 1, crewToken: nil, thresholdInches: 6, overnight: true, label: "Alta"),
                 .init(resortId: 2, crewToken: nil, thresholdInches: 12, label: "Mt. Baker"),
             ])
             func stamp(_ hours: Double) -> String { ISO8601DateFormatter().string(from: Date.now.addingTimeInterval(-hours * 3600)) }
@@ -94,6 +105,13 @@ final class AlertsStore {
                 .init(id: 2, title: "Thursday Powder Report", body: "Mt. Baker, Whistler Blackcomb and Timberline lead the week.", url: "/", at: stamp(50), seen: true),
             ]
             fresh = [1]
+        }
+        if kind == "resorts" { // the resort alerts at the top, for screenshots of the Plus controls
+            settings = .init(deals: false, weekly: true, alerts: [
+                .init(resortId: 1, crewToken: nil, thresholdInches: 6, overnight: true, label: "Alta"),
+                .init(resortId: 2, crewToken: nil, thresholdInches: 12, label: "Mt. Baker"),
+            ])
+            permission = .authorized
         }
         phase = .loaded
     }
@@ -107,6 +125,9 @@ struct AlertsView: View {
     @State private var path: [String] = []
     @State private var scrolled = false
     @State private var adding = false
+    @State private var plusFrom: String?
+    private var plusShown: Binding<Bool> { Binding(get: { plusFrom != nil }, set: { if !$0 { plusFrom = nil } }) }
+    @State private var plus = PlusStore.shared
     @State private var pass: PassChoice = .saved
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -135,6 +156,7 @@ struct AlertsView: View {
                 if note.object as? Int == 4 { path = [] } // tapping this tab again: back to its main screen
             }
             .tabTitleBar("Alerts", scrolled: scrolled)
+            .sheet(isPresented: plusShown) { PlusSheet(from: plusFrom ?? "alerts") }
             .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug) }
             .toolbarBackground(.hidden, for: .navigationBar)
             .refreshable { await store.load() }
@@ -152,14 +174,24 @@ struct AlertsView: View {
         .tint(.white)
     }
 
+    // DEBUG screenshots of the Plus controls: SNOWWAY_DEMO_ALERTS=resorts puts the resort alerts first.
+    private var resortsFirst: Bool {
+        #if DEBUG
+        return ProcessInfo.processInfo.environment["SNOWWAY_DEMO_ALERTS"] == "resorts"
+        #else
+        return false
+        #endif
+    }
+
     @ViewBuilder private var loaded: some View {
+        if resortsFirst { resortsCard }
         permissionCard
         if !store.inbox.isEmpty { recent }
         whatYouGet
         if !emailSaved {
             EmailSignup(placement: "alerts_tab", title: "The Powder Report by email", detail: "The same Thursday report in your inbox, with where to stay. Unsubscribe anytime.").padding(16).glassCard(22)
         }
-        resortsCard
+        if !resortsFirst { resortsCard }
         if !crews.crews.isEmpty { crewsCard }
         passCard
         HomeAirportCard()
@@ -275,9 +307,9 @@ struct AlertsView: View {
             ForEach(store.resorts) { alert in
                 let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
                 layout {
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: 8) {
                         Text(alert.label).font(.body.weight(.semibold)).foregroundStyle(.white)
-                        Text("When \(alert.thresholdInches ?? 6)″ or more is coming").font(.footnote).foregroundStyle(Brand.label)
+                        alertTuning(alert)
                     }
                     if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
                     Button {
@@ -292,7 +324,10 @@ struct AlertsView: View {
                 .padding(.vertical, 12)
                 Divider().overlay(.white.opacity(0.1))
             }
-            Button { adding = true } label: {
+            Button {
+                if NativeAlerts.canAddResortAlert || store.resorts.count < NativeAlerts.freeResortAlerts { adding = true }
+                else { plusFrom = "alerts" } // a 4th resort: Plus follows every resort
+            } label: {
                 Label("Add a resort", systemImage: "plus.circle.fill").font(.body.weight(.semibold)).foregroundStyle(.white)
                     .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 14)
                     .contentShape(Rectangle())
@@ -301,6 +336,45 @@ struct AlertsView: View {
         }
         .padding(.horizontal, 16).padding(.top, 14)
         .glassCard(22)
+    }
+
+    // Plus on each resort: your own inches, and the 5 AM overnight total. Free shows them with a Plus badge.
+    private func alertTuning(_ alert: NativeAlerts.Followed) -> some View {
+        let inches = alert.thresholdInches ?? 6
+        let overnight = alert.overnight ?? false
+        return FlowLayout(spacing: 8, lineSpacing: 8) {
+            Group {
+                if plus.isActive {
+                    Menu {
+                        Picker("Alert me at", selection: Binding(get: { inches }, set: { v in Task { await store.update(alert, threshold: v) } })) {
+                            ForEach([2, 4, 6, 8, 12, 18, 24], id: \.self) { Text("\($0)″ or more").tag($0) }
+                        }
+                    } label: { tuningPill("snowflake", "\(inches)″+ in 3 days", on: true, locked: false) }
+                } else {
+                    Button { plusFrom = "alerts" } label: { tuningPill("snowflake", "\(inches)″+ in 3 days", on: true, locked: true) }
+                }
+                Button {
+                    if plus.isActive { Task { await store.update(alert, overnight: !overnight) } } else { plusFrom = "alerts" }
+                } label: { tuningPill("sunrise.fill", "5 AM overnight total", on: overnight && plus.isActive, locked: !plus.isActive) }
+            }
+            .buttonStyle(.plain)
+        }
+        .accessibilityElement(children: .contain)
+    }
+
+    private func tuningPill(_ symbol: String, _ text: String, on: Bool, locked: Bool) -> some View {
+        HStack(spacing: 5) {
+            Image(systemName: symbol).font(.caption.weight(.bold))
+            Text(text).font(.caption.weight(.semibold))
+            if locked {
+                Text("PLUS").font(.system(size: 9, weight: .heavy)).foregroundStyle(Brand.ink)
+                    .padding(.horizontal, 5).padding(.vertical, 2).background(Brand.snow, in: Capsule())
+            }
+        }
+        .foregroundStyle(on ? Brand.ink : .white)
+        .padding(.horizontal, 10).padding(.vertical, 6)
+        .background(on ? AnyShapeStyle(Brand.ice) : AnyShapeStyle(.white.opacity(0.08)), in: Capsule())
+        .overlay(Capsule().strokeBorder(on ? .clear : .white.opacity(0.14)))
     }
 
     private var crewsCard: some View {

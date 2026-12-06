@@ -42,6 +42,13 @@ class PushAlertsTest < ActionDispatch::IntegrationTest
     assert_equal 2, PushSubscription.count
     sub = PushSubscription.find_by(resort: resorts(:vail))
     assert_equal 12, sub.threshold_inches
+    assert_not sub.overnight
+
+    # Plus in the app: change the inches and turn on the 5 AM overnight total; leaving out a setting keeps it.
+    post "/push_subscriptions", params: subscription_params.merge(resort_id: resorts(:vail).id, threshold_inches: 8, overnight: true), as: :json
+    assert_equal [ 8, true ], sub.reload.values_at(:threshold_inches, :overnight)
+    post "/push_subscriptions", params: subscription_params.merge(resort_id: resorts(:vail).id), as: :json
+    assert_equal [ 8, true ], sub.reload.values_at(:threshold_inches, :overnight)
 
     delete "/push_subscriptions", params: { endpoint: sub.endpoint, resort_id: resorts(:vail).id }, as: :json
     assert_equal 1, response.parsed_body["remaining"]

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_010000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_165838) do
   create_table "affiliate_clicks", force: :cascade do |t|
     t.string "page_path", null: false
     t.string "merchant", null: false
@@ -230,6 +230,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_010000) do
     t.integer "crew_id"
     t.boolean "weekly", default: false, null: false
     t.string "live_start_token"
+    t.boolean "overnight", default: false, null: false
+    t.date "last_overnight_on"
     t.index ["crew_id"], name: "index_push_subscriptions_on_crew_id"
     t.index ["endpoint", "resort_id", "crew_id"], name: "index_push_subscriptions_on_endpoint_and_resort_id_and_crew_id", unique: true
     t.index ["resort_id"], name: "index_push_subscriptions_on_resort_id"

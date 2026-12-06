@@ -35,11 +35,14 @@ enum NativeAlerts {
     }
 
     // resortId nil and crewToken nil = "biggest storms anywhere".
-    static func enable(resortId: Int?, crewToken: String? = nil) async -> Bool {
+    // threshold and overnight (Plus): left out, the server keeps what the alert already had.
+    static func enable(resortId: Int?, crewToken: String? = nil, threshold: Int? = nil, overnight: Bool? = nil) async -> Bool {
         guard let token = await ensureToken() else { return false }
         var body: [String: Any] = ["platform": "ios", "subscription": ["endpoint": token], "page_path": "/native", "standalone": false]
         if let resortId { body["resort_id"] = resortId }
         if let crewToken { body["crew_token"] = crewToken }
+        if let threshold { body["threshold_inches"] = threshold }
+        if let overnight { body["overnight"] = overnight }
         let ok = await send("POST", body)
         if ok { AppShell.rememberAlert(token: token, resortId: resortId, crewToken: crewToken) }
         // The first alert anyone turns on also turns on the Thursday Powder Report: once a week, useful, easy to switch
@@ -96,6 +99,7 @@ extension NativeAlerts {
         let resortId: Int?
         let crewToken: String?
         let thresholdInches: Int?
+        var overnight: Bool? = nil // the 5 AM overnight total (Plus)
         let label: String
         var id: String { crewToken.map { "crew:\($0)" } ?? "resort:\(resortId.map(String.init) ?? "all")" }
         var isAnywhere: Bool { resortId == nil && crewToken == nil }
@@ -104,6 +108,7 @@ extension NativeAlerts {
             case resortId = "resort_id"
             case crewToken = "crew_token"
             case thresholdInches = "threshold_inches"
+            case overnight
         }
     }
 
@@ -134,8 +139,18 @@ extension NativeAlerts {
         let code = (response as? HTTPURLResponse)?.statusCode ?? 0
         if code == 404 { return Settings.none } // no alerts yet
         guard code == 200 else { return nil }
-        return try? JSONDecoder().decode(Settings.self, from: data)
+        let s = try? JSONDecoder().decode(Settings.self, from: data)
+        if let s { resortAlertCount = s.alerts.filter { $0.resortId != nil }.count }
+        return s
     }
+
+    // Free: alerts for 3 resorts. Plus: every resort you follow. (Counted on the phone, from the last settings.)
+    static let freeResortAlerts = 3
+    static var resortAlertCount: Int {
+        get { UserDefaults.standard.integer(forKey: "snowway.resortAlertCount") }
+        set { UserDefaults.standard.set(newValue, forKey: "snowway.resortAlertCount") }
+    }
+    @MainActor static var canAddResortAlert: Bool { PlusStore.shared.isActive || resortAlertCount < freeResortAlerts }
 
     // The Thursday Powder Report ("weekly") or gear sales ("deals"), for every alert this phone follows.
     static func set(_ setting: String, on: Bool) async -> Bool {

@@ -14,9 +14,10 @@ class PushSubscriptionsController < ApplicationController
     crew_id = Crew.where(token: params[:crew_token]).pick(:id) if params[:crew_token].present?
     sub = PushSubscription.find_or_initialize_by(endpoint: params.dig(:subscription, :endpoint).to_s, resort_id: resort_id, crew_id: crew_id)
     sub.assign_attributes(platform: platform, p256dh: keys[:p256dh].to_s, auth: keys[:auth].to_s,
-                          threshold_inches: (params[:threshold_inches].presence || 6).to_i.clamp(1, 48),
+                          threshold_inches: (params[:threshold_inches].presence || sub.threshold_inches || 6).to_i.clamp(1, 48),
                           page_path: params[:page_path].to_s.truncate(255, omission: "").presence,
                           standalone: params[:standalone].to_s == "true", failures: 0)
+    sub.overnight = params[:overnight].to_s == "true" if params.key?(:overnight) # the 5 AM overnight total (Plus, set in the app)
     new_record = sub.new_record?
     if new_record
       # A device's first alert gets the Thursday Powder Report too (it can be unticked right away).
@@ -82,7 +83,7 @@ class PushSubscriptionsController < ApplicationController
   def show_json(endpoint)
     subs = PushSubscription.where(endpoint: endpoint).includes(:resort, :crew)
     { deals: subs.any?(&:deals), weekly: subs.any?(&:weekly),
-      alerts: subs.map { |s| { resort_id: s.resort_id, crew_token: s.crew&.token, threshold_inches: s.threshold_inches,
+      alerts: subs.map { |s| { resort_id: s.resort_id, crew_token: s.crew&.token, threshold_inches: s.threshold_inches, overnight: s.overnight,
                                label: s.crew ? "#{s.crew.name} crew" : (s.resort&.name || "Biggest storms anywhere") } } }
   end
 

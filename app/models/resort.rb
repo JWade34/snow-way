@@ -211,8 +211,28 @@ class Resort < ApplicationRecord
   # already snowing, when no snow is in the next 72 hours, or when the hours predate Unix times ("at").
   STORM_HOUR_INCHES = 0.2
 
+  # The hours from now on (the stored list also keeps the last 12 hours), at most `limit` of them. The website shows
+  # the next 72; the app's Plus forecast shows 14 days.
+  def upcoming_hours(limit = 72, now = Time.current)
+    Array(hourly_forecast).select { |h| h["at"] && h["at"] >= now.to_i - 3600 }.first(limit)
+  end
+
+  # Snow that fell in the 12 hours before `now` (model hours that have passed), for the 5 AM overnight alert.
+  def overnight_snow(now = Time.current)
+    Array(hourly_forecast).select { |h| h["at"] && h["at"] < now.to_i && h["at"] >= now.to_i - 12 * 3600 }
+                          .sum { |h| h["snow_in"].to_f }.round(1)
+  end
+
+  # The resort's local time now, from the stored hours (each has its local "t" and Unix "at"); nil without them.
+  def local_now(now = Time.current)
+    h = Array(hourly_forecast).find { |x| x["at"] && x["t"] }
+    return unless h
+    offset = Time.utc(*h["t"].scan(/\d+/).map(&:to_i)).to_i - h["at"].to_i
+    now.utc + offset
+  end
+
   def snow_start(now = Time.current)
-    hours = Array(hourly_forecast).select { |h| h["at"] && h["at"] >= now.to_i - 3600 }
+    hours = upcoming_hours(72, now)
     first = hours.find { |h| h["snow_in"].to_f >= STORM_HOUR_INCHES }
     return [ nil, false ] unless first
     first["at"] <= now.to_i ? [ nil, true ] : [ Time.at(first["at"]), false ]

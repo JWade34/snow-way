@@ -181,7 +181,8 @@
       </section>
     <% end %>
 
-    <% hours = Array(@resort.hourly_forecast).each_slice(3).map(&:first) %>
+    <% upcoming = @resort.upcoming_hours %>
+    <% hours = upcoming.each_slice(3).map(&:first) %>
     <% if hours.any? %>
       <section class="mb-10" aria-labelledby="hourly-heading">
         <h2 id="hourly-heading" class="text-xl font-bold mb-1"><%= @resort.name %> hour-by-hour forecast</h2>
@@ -191,7 +192,7 @@
             <summary class="cursor-pointer px-4 py-2 font-semibold"><%= Date.parse(day).strftime("%A, %b %-d") %></summary>
             <div class="flex gap-2 overflow-x-auto px-3 pb-3">
               <% rows.each do |h| %>
-                <% block = Array(@resort.hourly_forecast).select { |x| x["t"] >= h["t"] }.first(3) %>
+                <% block = upcoming.select { |x| x["t"] >= h["t"] }.first(3) %>
                 <% snow = block.sum { |x| x["snow_in"].to_f }.round(1) %>
                 <div class="min-w-[4.25rem] text-center bg-slate-900/50 rounded-md p-2">
                   <p class="text-[11px] text-slate-400"><%= Time.parse(h["t"]).strftime("%-l %p") %></p>

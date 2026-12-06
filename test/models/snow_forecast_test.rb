@@ -34,7 +34,8 @@ class SnowForecastTest < ActiveSupport::TestCase
                  "precipitation" => [ 0, 0, 2 ], "snowfall" => [ 0, 0, 1.0 ] }
       SnowForecast.send(:store_hourly, resort, hourly, -7 * 3600)
       rows = resort.reload.hourly_forecast
-      assert_equal %w[2026-12-04T10:00 2026-12-04T11:00], rows.map { |h| h["t"] }
+      assert_equal %w[2026-12-04T09:00 2026-12-04T10:00 2026-12-04T11:00], rows.map { |h| h["t"] }, "the last 12 hours are kept (overnight alert)"
+      assert_equal %w[2026-12-04T10:00 2026-12-04T11:00], resort.upcoming_hours.map { |h| h["t"] }, "the forecast starts at this hour"
       assert_equal Time.utc(2026, 12, 4, 18).to_i, rows.last["at"]
       assert_equal [ Time.utc(2026, 12, 4, 18), false ], resort.snow_start
     end

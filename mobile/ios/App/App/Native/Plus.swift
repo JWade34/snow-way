@@ -20,6 +20,9 @@ final class PlusStore {
     private var updates: Task<Void, Never>?
 
     private init() {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["SNOWWAY_PLUS"] == "1" { isActive = true; activePlan = "yearly"; return } // screenshots
+        #endif
         updates = Task { [weak self] in
             for await result in Transaction.updates { // renewals, refunds, purchases made on another device
                 if case .verified(let t) = result { await t.finish() }
@@ -70,12 +73,12 @@ final class PlusStore {
 
 // What Plus adds, in one place: the subscribe sheet and the profile card both read it.
 enum PlusFeatures {
+    // Only what's live in this build. Season history and body data join when the tracker ships.
     static let list: [(String, String, String)] = [
-        ("bell.badge.fill", "Alerts your way", "Every resort you follow, your own inch threshold, and a 5 AM overnight total on powder mornings."),
-        ("chart.bar.xaxis", "The deeper forecast", "14 days hour by hour, summit and mid-mountain every day, and powder odds past two weeks."),
-        ("figure.skiing.downhill", "Your whole season", "Every ski day with its snow, run by run replays, and season against season."),
-        ("heart.fill", "Body data", "Heart rate and effort on each run, and recovery the morning after, from Apple Health."),
-        ("person.3.fill", "Crew Plus", "One Plus member unlocks the crew extras for everyone: one lodging page, crew stats, trip history."),
+        ("bell.badge.fill", "Alerts for every mountain", "Follow as many resorts as you like (free covers 3)."),
+        ("slider.horizontal.3", "Your own threshold", "Pick the inches that get you up: 2 to 24, per resort."),
+        ("sunrise.fill", "The 5 AM powder call", "A text at 5 AM when snow piled up overnight at your mountain."),
+        ("clock.fill", "Two weeks, hour by hour", "Every 3 hours for 14 days at mid-mountain (free shows 3 days)."),
     ]
 }
 

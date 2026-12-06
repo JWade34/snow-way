@@ -102,14 +102,15 @@ module SnowForecastable
       end
     end
 
-    HOURLY_HOURS = 72
+    HOURLY_PAST = 12           # the last 12 hours, for the 5 AM "what fell overnight" alert
+    HOURLY_HOURS = 12 + 14 * 24 # plus 14 days ahead (the app's Plus forecast); the website shows the next 72
 
-    # The next 72 hours at mid-mountain for the "hour by hour" view. Snow per hour follows the same rule as the
+    # The last 12 hours and the next 14 days at mid-mountain, hour by hour. Snow per hour follows the same rule as the
     # daily totals: the model's snowfall, else precipitation in a freezing hour at 7:1, never rain.
     def store_hourly(resort, hourly, utc_offset)
       return unless hourly && hourly["time"] && resort.persisted?
 
-      now_local = Time.now.utc + utc_offset.to_i
+      now_local = Time.now.utc + utc_offset.to_i - HOURLY_PAST * 3600
       start = now_local.strftime("%Y-%m-%dT%H:00")
       rows = hourly["time"].each_index.filter_map do |i|
         time = hourly["time"][i]

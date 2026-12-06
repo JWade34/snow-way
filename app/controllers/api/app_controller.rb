@@ -243,10 +243,10 @@ module Api
       }
     end
 
-    # The next 3 days at mid-mountain in 3-hour blocks, as on the resort page. "at" is the block's start (Unix
-    # seconds, so the app can drop blocks that have passed), "t" is resort local time for the labels.
+    # The next 14 days at mid-mountain in 3-hour blocks (the app shows 3 days free, all 14 with Plus). "at" is the
+    # block's start (Unix seconds, so the app can drop blocks that have passed), "t" is resort local time for labels.
     def hours_json(r)
-      hours = Array(r.hourly_forecast)
+      hours = r.upcoming_hours(14 * 24)
       hours.each_slice(3).filter_map { |block|
         h = block.first
         next unless h["t"] && h["at"]

@@ -1,6 +1,6 @@
 <% r = @resort %>
 <% s = @summary %>
-<% hours = Array(r.hourly_forecast) %>
+<% hours = r.upcoming_hours %>
 <% today = Date.current.strftime("%B %-d, %Y") %>
 <% now = s.conditions? ? "Right now at mid-mountain it's #{r.current_temp_f}°F#{s.weather_description ? ", #{s.weather_description.downcase}" : ""}, wind #{r.current_wind_mph} mph." : nil %>
 <% answer = s.has_forecast? ? [ "#{r.name} weather as of #{today}.", now, s.weekend_weather_answer, s.next_snow_answer ].compact.join(" ") : s.answer %>

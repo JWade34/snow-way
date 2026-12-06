@@ -23,6 +23,10 @@ production:
     class: RefreshSnowForecastsJob
     queue: default
     schedule: every 6 hours
+  overnight_alerts:
+    class: OvernightAlertJob
+    queue: default
+    schedule: every hour at minute 5
   trip_alerts:
     class: TripAlertJob
     queue: default
