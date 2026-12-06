@@ -21,7 +21,9 @@
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "WebPage", "name" => "Ski resorts open now", "url" => absolute_url(open_now_path), "author" => author_schema, "dateModified" => checked.iso8601,
           "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
-        breadcrumb_schema([ [ "Ski Resorts Open Now", nil ] ]), faq_schema(faqs) ] }) %>
+        breadcrumb_schema([ [ "Ski Resorts Open Now", nil ] ]), faq_schema(faqs),
+        ({ "@type" => "ItemList", "name" => "Ski resorts open now, ranked by 7-day forecast snow",
+           "itemListElement" => open.first(25).each_with_index.map { |r, i| { "@type" => "ListItem", "position" => i + 1, "name" => r.name, "url" => absolute_url(resort_path(r)) } } } if open.any?) ].compact }) %>
 <% end %>
 <div class="min-h-screen">
   <%= render "shared/header" %>
@@ -51,6 +53,27 @@
         </tbody>
       </table>
     </div>
+
+    <% states = @resorts.group_by(&:state_province).map { |st, rs| [ st, rs.count { |r| r.opening_status == "opened" }, rs.size ] }.sort_by { |st, o, n| [ -o, -n, st ] } %>
+    <% if states.size > 1 %>
+      <h2 id="by-state" class="text-xl font-bold mb-3 scroll-mt-20">Open ski resorts by state and province</h2>
+      <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
+        <table class="w-full text-sm">
+          <caption class="sr-only">How many tracked ski resorts are open in each state and province</caption>
+          <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2">State or province</th><th scope="col" class="px-3 py-2 text-right">Open</th><th scope="col" class="px-3 py-2 text-right">Tracked</th><th scope="col" class="px-3 py-2 hidden sm:table-cell">Open resorts</th></tr></thead>
+          <tbody class="divide-y divide-slate-800">
+            <% states.each do |st, o, n| %>
+              <tr>
+                <th scope="row" class="px-3 py-2 text-left font-semibold"><%= st %></th>
+                <td class="px-3 py-2 text-right font-bold <%= o.positive? ? "text-cyan-300" : "text-slate-500" %>"><%= o %></td>
+                <td class="px-3 py-2 text-right text-slate-300"><%= n %></td>
+                <td class="px-3 py-2 text-slate-400 text-xs hidden sm:table-cell"><%= open.select { |r| r.state_province == st }.map(&:name).sort.join(", ").presence || "None yet" %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
 
     <% if soon.any? %>
       <h2 class="text-xl font-bold mb-3">Opening in the next 10 days</h2>

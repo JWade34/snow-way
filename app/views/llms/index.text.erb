@@ -6,6 +6,7 @@ As of <%= Date.current.strftime("%B %-d, %Y") %>. Full data with per-resort answ
 
 ## Key pages
 
+- [Snow forecast map](https://snowway.app/snow-forecast-map): every ski resort on a map, colored by 7-day forecast snow, with a ranking and the snowiest resort per state, updated every 6 hours
 - [Where is it snowing this week](https://snowway.app/where-is-it-snowing): resorts with the most snow forecast, regional leaders, and fresh snow in the last 48 hours
 - [Ski forecast this weekend](https://snowway.app/ski-forecast-this-weekend): resorts with the most snow forecast Friday through Sunday, by pass and by state, updated every 6 hours
 - Weekend forecasts by region: [Colorado](https://snowway.app/colorado-ski-forecast-this-weekend), [Utah](https://snowway.app/utah-ski-forecast-this-weekend), [Lake Tahoe](https://snowway.app/lake-tahoe-ski-forecast-this-weekend), [New England](https://snowway.app/new-england-ski-forecast-this-weekend), [Pacific Northwest](https://snowway.app/pacific-northwest-ski-forecast-this-weekend)
@@ -22,9 +23,9 @@ As of <%= Date.current.strftime("%B %-d, %Y") %>. Full data with per-resort answ
 - [Ski pass blackout dates 2026-27](https://snowway.app/ski-pass-blackout-dates): Ikon Base, Epic Local, Epic Day and Indy blackout dates, and where you can still ski on those days
 - [When do ski pass prices go up?](https://snowway.app/when-do-ski-pass-prices-go-up): every 2026-27 Epic and Ikon Pass price increase date with the price at each step, sourced
 - [Epic Day Pass 2026-27](https://snowway.app/epic-day-pass): price, peak-date rules and the December 6 deadline, against window ticket prices
-- Christmas in [Aspen](https://snowway.app/christmas-in-aspen), [Breckenridge](https://snowway.app/christmas-in-breckenridge), [Lake Tahoe](https://snowway.app/christmas-in-lake-tahoe), [Vail](https://snowway.app/christmas-in-vail) and [Park City](https://snowway.app/christmas-in-park-city): sourced holiday events, December snow odds and Christmas-week lodging
+- Christmas in <%= ChristmasTown.all.map { |t| "[#{t.name}](https://snowway.app#{t.path})" }.to_sentence %>: sourced holiday events by date, New Year's Eve, Christmas Day snow depth odds, December snow days, pass rules over Christmas week and getting there
 - [Ski resorts open now](https://snowway.app/ski-resorts-open-now): every tracked North American resort that has opened for the season, with sources, delays and this week's snow
-- [Best ski resorts for Christmas](https://snowway.app/best-ski-resorts-for-christmas): the resorts in each region that get new snow most often in December, from 10 seasons of station data, with Christmas-week lodging
+- [Best ski resorts for Christmas](https://snowway.app/best-ski-resorts-for-christmas): a Christmas scorecard ranking resorts by how often they had 2 feet of snow on Christmas Day (USDA SNOTEL), December snow days by region, the famous Christmas ski towns compared, pass blackouts and whether resorts are open on Christmas Day
 - [Gifts for skiers](https://snowway.app/guides/gifts-for-skiers) and [gifts for snowboarders](https://snowway.app/guides/gifts-for-snowboarders): stocking stuffers to big gifts, drawn from our gear guides
 - [Après-ski outfits](https://snowway.app/guides/apres-ski-outfit): what to wear to après-ski for women and men, plus après boots, sweaters and hats
 - [Ski resorts by state and province](https://snowway.app/ski-resorts): directories with 7- and 14-day forecasts, elevation, airport, and pass
@@ -50,6 +51,8 @@ As of <%= Date.current.strftime("%B %-d, %Y") %>. Full data with per-resort answ
 <% SnowTiming.all.each do |t| %>
 - [When does it snow in <%= t.name %>?](https://snowway.app<%= t.path %>): <%= t.month_name(t.snowiest_month) %> is snowiest, with <%= t.share[t.snowiest_month] %>% of the November-May new snow; new snow on <%= t.odds[t.snowiest_month] %>% of its days, measured at <%= t.stations.size %> ski-area USDA SNOTEL stations over 10 seasons
 <% end %>
+<% ne = NewEnglandSnowfall.new %>
+- [When does it snow in New England?](https://snowway.app<%= ne.path %>): January (<%= ne.month(1)["share_of_season_pct"].round %>%) and February (<%= ne.month(2)["share_of_season_pct"].round %>%) bring nearly half the season's snow; March <%= ne.month(3)["share_of_season_pct"].round %>% in fewer, bigger storms; measured at <%= ne.station_count %> NOAA GHCN-Daily weather stations near <%= ne.resorts.size %> ski areas over 10 winters
 
 ## Best places to ski by month (ranked by how often it snows, 10 seasons measured at USDA snow stations)
 <% SkiMonth.all.each do |m| %><% r, o = m.ranked.first %>

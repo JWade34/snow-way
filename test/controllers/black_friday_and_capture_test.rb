@@ -72,4 +72,28 @@ class BlackFridayAndCaptureTest < ActionDispatch::IntegrationTest
     assert_equal "November 20 to January 3", ChristmasTown.date_label("2026-11-20 to 2027-01-03")
     assert_equal "December 5, 12, and 19", ChristmasTown.date_label("2026-12-05, 2026-12-12, 2026-12-19")
   end
+
+  test "christmas town pages list events by date with Event markup, and the routes follow the data" do
+    t = ChristmasTown.all.first
+    get t.path
+    assert_response :success
+    assert_select "table caption", /Christmas in #{t.name} at a glance/
+    assert_includes response.body, '"@type":"Event"' if t.events.any? { |e| ChristmasTown.first_date(e["date"]) }
+    assert_includes SitePages.all_paths, t.path
+    get "/christmas-in-nowhere-at-all"
+    assert_response :not_found
+    first = ChristmasTown.by_date([ { "date" => "2026-12-20" }, { "date" => "annual: Dec 5" } ]).first
+    assert_equal "annual: Dec 5", first["date"]
+  end
+
+  test "christmas scorecard ranks deep Christmas Day snow and labels pass rules" do
+    vail = Resort.find_by(slug: "vail")
+    assert_match(/Local Pass blocked/, ChristmasScorecard.pass_label(vail)) if vail&.pass == "epic"
+    get christmas_skiing_path
+    assert_response :success
+    if ChristmasScorecard.top.any?
+      assert_select "#scorecard"
+      assert_includes response.body, '"@type":"ItemList"'
+    end
+  end
 end

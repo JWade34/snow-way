@@ -12,6 +12,8 @@ Disallow: /powder-calendar/download/
 Disallow: /subscribers
 Disallow: /t/
 Disallow: /api/
+# Query-string URLs: every page's canonical drops the query, so these are never indexed (Bing "limited crawl capacity", 12/5)
+Disallow: /*?
 
 # AI assistants and answer engines are welcome. Plain-text indexes: /llms.txt and /llms-full.txt
 User-agent: GPTBot
@@ -25,7 +27,6 @@ User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Google-Extended
 User-agent: Applebot-Extended
-User-agent: Bingbot
 User-agent: DuckAssistBot
 User-agent: Amazonbot
 User-agent: meta-externalagent
@@ -44,5 +45,21 @@ Disallow: /powder-calendar/download/
 Disallow: /subscribers
 Disallow: /t/
 Disallow: /api/
+
+# Bing feeds Copilot and ChatGPT search. Same as above, plus no query-string URLs (Bing "limited crawl capacity", 12/5)
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /embed/
+Disallow: /share/
+Disallow: /unsubscribe/
+Disallow: /crew-emails/
+Disallow: /weekly/
+Disallow: /downloads/
+Disallow: /powder-calendar/download/
+Disallow: /subscribers
+Disallow: /t/
+Disallow: /api/
+Disallow: /*?
 
 Sitemap: https://snowway.app/sitemap.xml

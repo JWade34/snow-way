@@ -1,6 +1,8 @@
 # "Christmas in [ski town]" pages (2026-11-24). Facts live in db/christmas_towns.yml, each event with a source;
 # snow odds come from the same December station data as the Christmas page. Searches (Dec 2025): Aspen 8,100,
-# Breckenridge 5,400, Tahoe 4,400, Vail 3,600, Park City 3,600, plus New Year's Eve versions.
+# Breckenridge 5,400, Tahoe 4,400, Vail 3,600, Park City 3,600, plus New Year's Eve versions. Added 12/5: Stowe and
+# Big Bear 2,400, Banff and Jackson Hole 1,900, Winter Park 1,600, Telluride 1,300, and Leavenworth (60,500 in
+# December, 74,000 in November): a holiday village, not a ski town, so its resorts are marked nearby.
 class ChristmasTown
   FILE = Rails.root.join("db/christmas_towns.yml")
 
@@ -22,6 +24,24 @@ class ChristmasTown
   def nye = Array(h["nye"])
   def resort_notes = Array(h["resort_notes"])
   def airports = Array(h["airports"])
+  def christmas_day = Array(h["christmas_day"])
+  # A holiday town whose ski resorts are a drive away (Leavenworth), not in town.
+  def nearby? = h["nearby"] == true
+
+  # First concrete date of an event ("annual: Dec 24" counts as Dec 24 this season), for sorting and Event schema.
+  def self.first_date(raw)
+    str = raw.to_s
+    year = Date.current.month >= 7 ? Date.current.year : Date.current.year - 1
+    if (m = str.match(/annual: (\w{3}) (\d{1,2})/))
+      d = Date.parse("#{m[1]} #{m[2]} #{year}")
+      return d.month < 7 ? d.next_year : d
+    end
+    str.scan(/\d{4}-\d{2}-\d{2}/).map { Date.parse(_1) }.first
+  end
+
+  def self.last_date(raw) = raw.to_s.include?(" to ") ? raw.to_s.scan(/\d{4}-\d{2}-\d{2}/).map { Date.parse(_1) }.last : first_date(raw)
+
+  def self.by_date(list) = list.sort_by { |e| first_date(e["date"]) || Date.new(2100) }
   def distinct = h["distinct"]
   def checked_on = Date.parse(self.class.data["checked_on"].to_s)
   def resorts = Resort.where(slug: Array(h["resorts"])).to_a.sort_by { |r| Array(h["resorts"]).index(r.slug) }

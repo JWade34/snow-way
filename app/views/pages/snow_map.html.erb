@@ -1,0 +1,82 @@
+<% today = Date.current.strftime("%B %-d, %Y") %>
+<% top = @ranked.first %>
+<% snowing = @ranked.select { |r| @totals.fetch(r.id, 0.0) > 0 } %>
+<% big = @ranked.select { |r| @totals.fetch(r.id, 0.0) >= 12 } %>
+<% points = @resorts.map { |r| { n: r.name, s: r.slug, a: r.latitude.to_f.round(4), o: r.longitude.to_f.round(4), i: @totals.fetch(r.id, 0.0), p: r.state_province.presence || r.country } } %>
+<% faqs = [] %>
+<% if top && @totals.fetch(top.id, 0.0) > 0 %>
+  <% faqs << { question: "Where is the most snow forecast this week?", answer: "As of #{today}, #{top.name} in #{top.state_province} has the most snow forecast of any North American ski resort over the next 7 days, at #{inches(@totals[top.id])}#{(runners = @ranked[1..2].select { |r| @totals.fetch(r.id, 0.0) > 0 }).any? ? ", followed by #{runners.map { |r| "#{r.name} (#{inches(@totals[r.id])})" }.to_sentence}" : ""}." } %>
+<% end %>
+<% faqs << { question: "How many ski resorts have snow in the forecast?", answer: "#{snowing.size} of the #{@north_america.size} North American ski resorts on the map have snow in their 7-day forecast as of #{today}#{big.any? ? ", and #{big.size} #{big.size == 1 ? "expects" : "expect"} a foot or more" : ""}." } %>
+<% faqs << { question: "How often is the snow forecast map updated?", answer: "Every 6 hours. Each dot is the 7-day mid-mountain snow forecast for one resort, from Open-Meteo weather models. Tap a dot for the resort's full forecast." } %>
+<% faqs << { question: "Why do the colors on the map differ from a weather map?", answer: "Weather maps show snow for every town. This map only shows ski resorts, at mid-mountain elevation, where snow totals often run two to three times higher than in the valley below." } %>
+<% if @region_leaders.any? %>
+  <% faqs << { question: "Which state or province is getting the most snow this week?", answer: "#{@region_leaders.first[0]} has the snowiest resort this week: #{@region_leaders.first[1].name}, with #{inches(@totals[@region_leaders.first[1].id])} forecast over 7 days." } %>
+<% end %>
+
+<% content_for(:title, "Snow Forecast Map: Ski Resort Snow Totals This Week | SnowWay") %>
+<% content_for(:description, faqs.first[:answer].truncate(155)) %>
+<% content_for(:head) do %>
+  <%= stylesheet_link_tag "leaflet" %>
+  <style>.snow-map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.8) contrast(0.9); } .snow-map .leaflet-container { background: #0f172a; }</style>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "WebPage", "name" => "Snow Forecast Map", "url" => absolute_url(snow_map_path), "dateModified" => @updated_at&.iso8601 }.compact,
+        breadcrumb_schema([ [ "Snow Forecast Map", nil ] ]),
+        { "@type" => "ItemList", "name" => "Ski resorts with the most snow forecast this week",
+          "itemListElement" => @ranked.first(15).each_with_index.map { |r, i| { "@type" => "ListItem", "position" => i + 1, "name" => r.name, "url" => absolute_url("/resorts/#{r.slug}") } } },
+        faq_schema(faqs)
+      ].compact }) %>
+<% end %>
+
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Snow Forecast Map", nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Snow forecast map: ski resort snow totals for the next 7 days</h1>
+    <p class="text-slate-200 leading-relaxed mb-2"><%= faqs.first[:answer] %></p>
+    <p class="text-slate-400 text-xs mb-4">Updated <%= updated_label(@updated_at) %> · 7-day mid-mountain forecasts for <%= @resorts.size %> resorts from Open-Meteo</p>
+
+    <section class="mb-8" aria-label="Map of ski resorts colored by 7-day forecast snow">
+      <div data-controller="snow-map" data-snow-map-points-value="<%= points.to_json %>" class="relative snow-map">
+        <div data-snow-map-target="map" class="w-full h-[62vh] min-h-[360px] max-h-[640px] rounded-xl border border-slate-700 bg-slate-900 overflow-hidden z-0"></div>
+        <noscript><p class="text-slate-400 text-sm mt-2">The map needs JavaScript. The ranking below has the same numbers.</p></noscript>
+      </div>
+      <ul class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-xs text-slate-300" aria-label="Map legend">
+        <% [ [ "#475569", "No snow" ], [ "#a5f3fc", "Under 3\"" ], [ "#22d3ee", "3 to 6\"" ], [ "#0ea5e9", "6 to 12\"" ], [ "#6366f1", "12 to 24\"" ], [ "#e879f9", "24\" or more" ] ].each do |color, label| %>
+          <li class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded-full" style="background: <%= color %>"></span><%= label %></li>
+        <% end %>
+      </ul>
+    </section>
+
+    <h2 class="text-xl font-bold mb-4">Most snow in the next 7 days</h2>
+    <div class="mb-10">
+      <%= render "shared/snow_table", resorts: @ranked.first(15), totals: @totals, caption: "Top 15 ski resorts by 7-day forecast snowfall" %>
+    </div>
+
+    <% if @region_leaders.any? %>
+      <h2 class="text-xl font-bold mb-4">Snowiest resort in each state and province</h2>
+      <ul class="grid sm:grid-cols-2 gap-2 mb-10">
+        <% @region_leaders.first(20).each do |region, r| %>
+          <li class="bg-slate-800/40 border border-slate-700 rounded-lg px-3 py-2 text-sm flex justify-between gap-3">
+            <span><span class="text-slate-400"><%= region %>:</span> <%= link_to r.name, resort_path(r), class: "underline underline-offset-2 hover:text-cyan-300" %></span>
+            <span class="text-cyan-300 font-bold shrink-0"><%= inches(@totals[r.id]) %></span>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <section class="mb-10 text-sm">
+      <h2 class="text-xl font-bold mb-3">More ways to find the snow</h2>
+      <ul class="space-y-1">
+        <li><%= link_to "Where is it snowing this week: the full ranking and fresh snow in the last 48 hours", where_is_it_snowing_path, class: "inline-block py-1 text-cyan-300 underline underline-offset-2" %></li>
+        <li><%= link_to "This weekend's ski forecast, Friday to Sunday", weekend_forecast_path, class: "inline-block py-1 text-cyan-300 underline underline-offset-2" %></li>
+        <li><%= link_to "Powder day odds: how often each resort gets a powder day", "/powder-day-odds", class: "inline-block py-1 text-cyan-300 underline underline-offset-2" %></li>
+        <li><%= link_to "Put this forecast on your own site with the free widget", "/widget", class: "inline-block py-1 text-cyan-300 underline underline-offset-2" %></li>
+      </ul>
+    </section>
+
+    <%= render "shared/calendar_cta" %>
+    <%= render "shared/faq", faqs: faqs, heading: "Snow forecast map FAQ" %>
+  </main>
+  <%= render "shared/footer" %>
+</div>
