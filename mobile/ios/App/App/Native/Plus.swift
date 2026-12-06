@@ -1,0 +1,413 @@
+import PhotosUI
+import StoreKit
+import SwiftUI
+
+// SnowWay Plus: one subscription group (monthly, yearly with a 14-day trial) and a founding lifetime unlock.
+// StoreKit 2 decides who has Plus, on the phone; nothing free today ever moves behind it.
+// Product ids must match App Store Connect (and App/Plus.storekit, which Xcode uses for test purchases on Run).
+@MainActor @Observable
+final class PlusStore {
+    static let shared = PlusStore()
+    static let groupID = "21771234" // the subscription group id from App Store Connect (and Plus.storekit)
+    static let monthly = "app.snowway.plus.monthly"
+    static let yearly = "app.snowway.plus.annual"
+    static let lifetime = "app.snowway.plus.lifetime"
+
+    private(set) var isActive = UserDefaults.standard.bool(forKey: "snowway.plus") // last known, so it shows at once
+    private(set) var lifetimeProduct: Product?
+    private(set) var activePlan: String? // "monthly", "yearly" or "lifetime"
+    private var updates: Task<Void, Never>?
+
+    private init() {
+        updates = Task { [weak self] in
+            for await result in Transaction.updates { // renewals, refunds, purchases made on another device
+                if case .verified(let t) = result { await t.finish() }
+                await self?.refresh()
+            }
+        }
+        Task { await refresh(); await loadLifetime() }
+    }
+
+    // Who has Plus right now: any current, verified, unrevoked entitlement.
+    func refresh() async {
+        var plan: String?
+        for await result in Transaction.currentEntitlements {
+            guard case .verified(let t) = result, t.revocationDate == nil else { continue }
+            switch t.productID {
+            case Self.lifetime: plan = "lifetime"
+            case Self.yearly where plan != "lifetime": plan = "yearly"
+            case Self.monthly where plan == nil: plan = "monthly"
+            default: break
+            }
+        }
+        let was = isActive
+        activePlan = plan
+        isActive = plan != nil
+        UserDefaults.standard.set(isActive, forKey: "snowway.plus")
+        if isActive != was { Analytics.capture(isActive ? "plus_active" : "plus_ended", ["plan": plan ?? ""]) }
+    }
+
+    func loadLifetime() async {
+        lifetimeProduct = try? await Product.products(for: [Self.lifetime]).first
+    }
+
+    func buyLifetime() async -> Bool {
+        guard let product = lifetimeProduct else { return false }
+        Analytics.capture("plus_purchase_started", ["plan": "lifetime"])
+        guard case .success(.verified(let t)) = try? await product.purchase() else { return false }
+        await t.finish()
+        await refresh()
+        Analytics.capture("plus_purchased", ["plan": "lifetime"])
+        return true
+    }
+
+    func restore() async {
+        try? await AppStore.sync()
+        await refresh()
+    }
+}
+
+// What Plus adds, in one place: the subscribe sheet and the profile card both read it.
+enum PlusFeatures {
+    static let list: [(String, String, String)] = [
+        ("bell.badge.fill", "Alerts your way", "Every resort you follow, your own inch threshold, and a 5 AM overnight total on powder mornings."),
+        ("chart.bar.xaxis", "The deeper forecast", "14 days hour by hour, summit and mid-mountain every day, and powder odds past two weeks."),
+        ("figure.skiing.downhill", "Your whole season", "Every ski day with its snow, run by run replays, and season against season."),
+        ("heart.fill", "Body data", "Heart rate and effort on each run, and recovery the morning after, from Apple Health."),
+        ("person.3.fill", "Crew Plus", "One Plus member unlocks the crew extras for everyone: one lodging page, crew stats, trip history."),
+    ]
+}
+
+// The subscribe sheet: Apple's own subscription view (prices, trial, terms in the store's words), the founding
+// lifetime option under it, and restore.
+struct PlusSheet: View {
+    let from: String
+    @State private var plus = PlusStore.shared
+    @State private var buying = false
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        SubscriptionStoreView(groupID: PlusStore.groupID) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    HStack(spacing: 10) {
+                        Image(systemName: "snowflake").font(.title.weight(.bold)).foregroundStyle(Brand.snow)
+                        Text("SnowWay Plus").font(.largeTitle.weight(.heavy)).foregroundStyle(.white)
+                    }
+                    Text("Everything free stays free. Plus goes deeper.").font(.title3).foregroundStyle(Brand.muted)
+                    ForEach(PlusFeatures.list, id: \.1) { symbol, title, detail in
+                        HStack(alignment: .top, spacing: 14) {
+                            Image(systemName: symbol).font(.title3).foregroundStyle(Brand.snow).frame(width: 30)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(title).font(.headline).foregroundStyle(.white)
+                                Text(detail).font(.subheadline).foregroundStyle(Brand.muted).fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
+                }
+                .padding(.horizontal, 22).padding(.top, 28)
+                .frame(maxWidth: 560, alignment: .leading)
+                .frame(maxWidth: .infinity)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .background { SkyBackground(mood: .snowing, height: 420).ignoresSafeArea() }
+        }
+        .subscriptionStoreControlStyle(.prominentPicker)
+        .subscriptionStoreButtonLabel(.multiline)
+        .storeButton(.visible, for: .restorePurchases)
+        .storeButton(.visible, for: .cancellation)
+        .subscriptionStorePolicyDestination(url: NativeAPI.page("/terms"), for: .termsOfService)
+        .subscriptionStorePolicyDestination(url: NativeAPI.page("/privacy"), for: .privacyPolicy)
+        .safeAreaInset(edge: .bottom) {
+            if let life = plus.lifetimeProduct, !plus.isActive {
+                Button {
+                    buying = true
+                    Task { if await plus.buyLifetime() { dismiss() }; buying = false }
+                } label: {
+                    Text("Or once, for life: \(life.displayPrice) (founding season)").font(.footnote.weight(.semibold))
+                }
+                .disabled(buying)
+                .tint(.white)
+                .padding(.bottom, 6)
+            }
+        }
+        .onInAppPurchaseCompletion { _, result in
+            if case .success(.success) = result {
+                await plus.refresh()
+                Analytics.capture("plus_purchased", ["from": from])
+                dismiss()
+            }
+        }
+        .tint(Brand.snow)
+        .preferredColorScheme(.dark)
+        .onAppear { Analytics.capture("paywall_shown", ["from": from]) }
+    }
+}
+
+// MARK: - Profile
+
+// You: photo, first name and pass (what your crews see), Plus, and the app's settings and connections.
+@MainActor @Observable
+final class Profile {
+    static let shared = Profile()
+    var name: String = UserDefaults.standard.string(forKey: "snowway.profile.name") ?? "" {
+        didSet { UserDefaults.standard.set(name, forKey: "snowway.profile.name") }
+    }
+    private(set) var photo: UIImage? = Profile.loadPhoto()
+
+    private static var photoURL: URL {
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("profile.jpg")
+    }
+    private static func loadPhoto() -> UIImage? { (try? Data(contentsOf: photoURL)).flatMap(UIImage.init(data:)) }
+
+    func setPhoto(_ image: UIImage?) {
+        photo = image
+        if let data = image?.jpegData(compressionQuality: 0.85) { try? data.write(to: Self.photoURL, options: .completeFileProtection) }
+        else { try? FileManager.default.removeItem(at: Self.photoURL) }
+    }
+
+    var initial: String { name.trimmingCharacters(in: .whitespaces).prefix(1).uppercased() }
+}
+
+// The round picture at the top right of Powder: your photo, your initial, or a plain person.
+struct ProfileButton: View {
+    @State private var profile = Profile.shared
+    @State private var plus = PlusStore.shared
+    @State private var open = false
+
+    var body: some View {
+        Button { open = true } label: {
+            Group {
+                if let photo = profile.photo {
+                    Image(uiImage: photo).resizable().scaledToFill()
+                } else if !profile.initial.isEmpty {
+                    Text(profile.initial).font(.headline.weight(.heavy)).foregroundStyle(Brand.ink)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity).background(Brand.ice)
+                } else {
+                    Image(systemName: "person.fill").font(.body.weight(.semibold)).foregroundStyle(.white)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity).background(.white.opacity(0.1))
+                }
+            }
+            .frame(width: 38, height: 38)
+            .clipShape(Circle())
+            .overlay(Circle().strokeBorder(plus.isActive ? Brand.snow : .white.opacity(0.14), lineWidth: plus.isActive ? 2 : 1))
+            .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Your profile and settings")
+        .sheet(isPresented: $open) { ProfileView() }
+        #if DEBUG
+        .task { // screenshots: SNOWWAY_SHEET=profile (or plus) opens the profile
+            if ["profile", "plus"].contains(ProcessInfo.processInfo.environment["SNOWWAY_SHEET"] ?? "") { try? await Task.sleep(for: .seconds(1.5)); open = true }
+        }
+        #endif
+    }
+}
+
+struct ProfileView: View {
+    @State private var profile = Profile.shared
+    @State private var plus = PlusStore.shared
+    @State private var pass = PassChoice.saved
+    @State private var item: PhotosPickerItem?
+    @State private var showPlus = false
+    @State private var pickingAirport = false
+    @State private var restoring = false
+    @AppStorage(HomeAirport.key) private var homeAirport = ""
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 22) {
+                    header
+                    plusCard
+                    settings
+                    about
+                }
+                .padding()
+                .padding(.bottom, 24)
+                .readableColumn(560)
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .background { SkyBackground(mood: .bluebird, height: 360).ignoresSafeArea() }
+            .navigationTitle("You")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .sheet(isPresented: $showPlus) { PlusSheet(from: "profile") }
+            .sheet(isPresented: $pickingAirport) { AirportPicker() }
+            .onChange(of: item) { _, picked in
+                Task {
+                    guard let data = try? await picked?.loadTransferable(type: Data.self), let image = UIImage(data: data) else { return }
+                    profile.setPhoto(image.squareThumbnail(600))
+                    Analytics.capture("profile_photo_set")
+                }
+            }
+            .onAppear { Analytics.screen("profile") }
+            #if DEBUG
+            .task { if ProcessInfo.processInfo.environment["SNOWWAY_SHEET"] == "plus" { try? await Task.sleep(for: .seconds(1)); showPlus = true } }
+            #endif
+        }
+        .tint(.white)
+        .preferredColorScheme(.dark)
+    }
+
+    // Your photo (tap to change), your first name and your pass: what your crews see.
+    private var header: some View {
+        VStack(spacing: 14) {
+            PhotosPicker(selection: $item, matching: .images) {
+                ZStack(alignment: .bottomTrailing) {
+                    Group {
+                        if let photo = profile.photo {
+                            Image(uiImage: photo).resizable().scaledToFill()
+                        } else {
+                            Group {
+                                if profile.initial.isEmpty { Image(systemName: "person.fill").font(.system(size: 46)) }
+                                else { Text(profile.initial).font(.system(size: 44, weight: .heavy, design: .rounded)) }
+                            }
+                            .foregroundStyle(Brand.ink).frame(maxWidth: .infinity, maxHeight: .infinity).background(Brand.ice)
+                        }
+                    }
+                    .frame(width: 104, height: 104).clipShape(Circle())
+                    .overlay(Circle().strokeBorder(plus.isActive ? Brand.snow : .white.opacity(0.2), lineWidth: 3))
+                    Image(systemName: "camera.fill").font(.footnote.weight(.bold)).foregroundStyle(Brand.ink)
+                        .frame(width: 30, height: 30).background(.white, in: Circle())
+                }
+            }
+            .accessibilityLabel(profile.photo == nil ? "Add a photo" : "Change your photo")
+            TextField("", text: $profile.name, prompt: Text(verbatim: "Your first name").foregroundStyle(Brand.muted))
+                .font(.title2.weight(.bold)).multilineTextAlignment(.center).foregroundStyle(.white)
+                .textContentType(.givenName).submitLabel(.done)
+            if plus.isActive {
+                Label("Plus member", systemImage: "snowflake").font(.caption.weight(.heavy)).textCase(.uppercase)
+                    .foregroundStyle(Brand.ink).padding(.horizontal, 10).padding(.vertical, 5).background(Brand.snow, in: Capsule())
+            }
+            Text("Your crews see your photo, first name and pass.").font(.footnote).foregroundStyle(Brand.muted)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    @ViewBuilder private var plusCard: some View {
+        if plus.isActive {
+            HStack(spacing: 14) {
+                Image(systemName: "snowflake").font(.title2.weight(.bold)).foregroundStyle(Brand.snow)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("SnowWay Plus").font(.headline).foregroundStyle(.white)
+                    Text(plus.activePlan == "lifetime" ? "Founding member, for life. Thank you." : "Thanks for backing SnowWay.")
+                        .font(.subheadline).foregroundStyle(Brand.muted)
+                }
+                Spacer()
+                if plus.activePlan != "lifetime" {
+                    Button("Manage") { Task { await openManage() } }.font(.subheadline.weight(.semibold))
+                }
+            }
+            .padding(16).glassCard(20)
+        } else {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack(spacing: 8) {
+                    Image(systemName: "snowflake").foregroundStyle(Brand.snow)
+                    Text("SnowWay Plus").font(.headline).foregroundStyle(.white)
+                }
+                ForEach(PlusFeatures.list.prefix(3), id: \.1) { symbol, title, _ in
+                    Label(title, systemImage: symbol).font(.subheadline).foregroundStyle(.white)
+                }
+                Button { showPlus = true } label: { Text("See Plus") }
+                    .buttonStyle(PrimaryButtonStyle())
+            }
+            .padding(16).glassCard(20)
+        }
+    }
+
+    private var settings: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionLabel("Settings")
+            VStack(spacing: 0) {
+                row("ticket.fill", "Your pass") {
+                    Menu {
+                        Picker("Pass", selection: $pass) {
+                            ForEach(PassChoice.allCases) { Text($0 == .all ? "No pass, all resorts" : $0.label).tag($0) }
+                        }
+                    } label: {
+                        HStack(spacing: 4) {
+                            Text(pass == .all ? "None" : pass.label).foregroundStyle(Brand.muted)
+                            Image(systemName: "chevron.up.chevron.down").font(.caption).foregroundStyle(Brand.muted)
+                        }
+                    }
+                }
+                divider
+                Button { pickingAirport = true } label: {
+                    row("airplane", "Home airport") {
+                        Text(HomeAirport.find(homeAirport).map(\.code) ?? "Set").foregroundStyle(Brand.muted)
+                    }
+                }
+                .buttonStyle(.plain)
+                divider
+                Button {
+                    dismiss()
+                    AppShell.route("/notifications")
+                } label: {
+                    row("bell.badge.fill", "Alerts and notifications") { Image(systemName: "chevron.right").foregroundStyle(Brand.muted) }
+                }
+                .buttonStyle(.plain)
+            }
+            .glassCard(18)
+        }
+        .onChange(of: pass) { _, choice in
+            NativeAlerts.savePass(choice)
+            NotificationCenter.default.post(name: .snowWayPassChanged, object: nil)
+        }
+    }
+
+    private var about: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionLabel("About")
+            VStack(spacing: 0) {
+                Button {
+                    restoring = true
+                    Task { await plus.restore(); restoring = false }
+                } label: {
+                    row("arrow.clockwise", "Restore purchases") { if restoring { ProgressView() } }
+                }
+                .buttonStyle(.plain)
+                divider
+                Link(destination: NativeAPI.page("/privacy")) { row("hand.raised.fill", "Privacy") { Image(systemName: "arrow.up.right").foregroundStyle(Brand.muted) } }
+                divider
+                Link(destination: NativeAPI.page("/terms")) { row("doc.text", "Terms") { Image(systemName: "arrow.up.right").foregroundStyle(Brand.muted) } }
+            }
+            .glassCard(18)
+            Text("SnowWay \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")")
+                .font(.footnote).foregroundStyle(Brand.muted).frame(maxWidth: .infinity)
+        }
+    }
+
+    private var divider: some View { Divider().overlay(.white.opacity(0.1)).padding(.leading, 52) }
+
+    private func row<Trailing: View>(_ symbol: String, _ title: String, @ViewBuilder trailing: () -> Trailing) -> some View {
+        HStack(spacing: 14) {
+            Image(systemName: symbol).foregroundStyle(Brand.snow).frame(width: 24)
+            Text(title).foregroundStyle(.white)
+            Spacer()
+            trailing()
+        }
+        .padding(.horizontal, 14).padding(.vertical, 13)
+        .contentShape(Rectangle())
+    }
+
+    private func openManage() async {
+        guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene else { return }
+        try? await AppStore.showManageSubscriptions(in: scene)
+        await plus.refresh()
+    }
+}
+
+extension UIImage {
+    // A centered square, at most `side` pixels, for profile photos.
+    func squareThumbnail(_ side: CGFloat) -> UIImage {
+        let edge = min(size.width, size.height)
+        let crop = CGRect(x: (size.width - edge) / 2, y: (size.height - edge) / 2, width: edge, height: edge)
+        let target = CGSize(width: min(side, edge), height: min(side, edge))
+        return UIGraphicsImageRenderer(size: target).image { _ in
+            draw(in: CGRect(x: -crop.minX * target.width / edge, y: -crop.minY * target.height / edge,
+                            width: size.width * target.width / edge, height: size.height * target.height / edge))
+        }
+    }
+}

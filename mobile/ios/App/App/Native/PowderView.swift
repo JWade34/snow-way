@@ -60,6 +60,7 @@ struct PowderView: View {
                         Button { open(SnowMapView.route) } label: { Image(systemName: "map").headerCircle() }
                             .buttonStyle(.plain)
                             .accessibilityLabel("Snow map")
+                        ProfileButton()
                     }
                     SearchBox(prompt: "Find a resort", text: $query).padding(.horizontal)
                 }

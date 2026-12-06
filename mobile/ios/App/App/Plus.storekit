@@ -1,0 +1,96 @@
+{
+  "identifier": "AFC0E6B9-9E24-48ED-A9EC-3CD47B656BA5",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "39.99",
+      "familyShareable": true,
+      "internalID": "6741000003",
+      "localizations": [
+        {
+          "description": "SnowWay Plus for life. Founding season only.",
+          "displayName": "Founding lifetime",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "app.snowway.plus.lifetime",
+      "referenceName": "Plus founding lifetime",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "6840412790",
+    "_developerTeamID": "",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "21771234",
+      "localizations": [
+        {
+          "description": "",
+          "displayName": "SnowWay Plus",
+          "locale": "en_US"
+        }
+      ],
+      "name": "SnowWay Plus",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "14.99",
+          "familyShareable": true,
+          "groupNumber": 1,
+          "internalID": "6741000002",
+          "introductoryOffer": {
+            "internalID": "6741000012",
+            "paymentMode": "free",
+            "subscriptionPeriod": "P2W"
+          },
+          "localizations": [
+            {
+              "description": "Every Plus feature, billed once a year.",
+              "displayName": "Plus yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "app.snowway.plus.annual",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Plus annual",
+          "subscriptionGroupID": "21771234",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "1.99",
+          "familyShareable": true,
+          "groupNumber": 2,
+          "internalID": "6741000001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Every Plus feature, billed monthly.",
+              "displayName": "Plus monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "app.snowway.plus.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Plus monthly",
+          "subscriptionGroupID": "21771234",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}
