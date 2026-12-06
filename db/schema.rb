@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_05_030000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_010000) do
   create_table "affiliate_clicks", force: :cascade do |t|
     t.string "page_path", null: false
     t.string "merchant", null: false
@@ -71,6 +71,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_05_030000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["date", "metric", "dimension"], name: "index_app_store_stats_unique", unique: true
+  end
+
+  create_table "backlink_snapshots", force: :cascade do |t|
+    t.date "checked_on", null: false
+    t.integer "referring_domains", default: 0, null: false
+    t.integer "quality_domains", default: 0, null: false
+    t.json "domains", default: [], null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["checked_on"], name: "index_backlink_snapshots_on_checked_on", unique: true
   end
 
   create_table "crew_members", force: :cascade do |t|

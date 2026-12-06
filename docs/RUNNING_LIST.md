@@ -40,6 +40,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 | 21 | Next iOS build: add the Founding Member line to the App Review notes (already in docs/app-store-listing.md) | J | With the next build |
 
 ## Ongoing
+- Copilot check by hand once a month in Bing Webmaster (AI Performance, Pages tab). Next: early January.
 
 - Thursday: powder report post, weekend card, Reddit draft, 2 or 3 local press pitches (J).
 - Storm days: storm call card and a short video (J).
@@ -62,6 +63,11 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 - Partnerships with ski tracking apps; GPS tracking like Slopes.
 
 ## Done (recent)
+- 12/5 Christmas in Leavenworth (b01dbfa): awareness page, 60,500 December searches. Not a ski town; `nearby: true` in db/christmas_towns.yml switches wording to skiing nearby (Stevens Pass, Mission Ridge). First in the indexing queue. No Christkindlmarkt in 2026 and no tree-lighting ceremony; Leavenworth NYE had no 2026 source yet, recheck mid-December.
+- 12/5 Christmas push (28445c2): /best-ski-resorts-for-christmas got a 20-resort Christmas Day snow scorecard, towns compared, "open on Christmas Day" (9 sourced facts), picks, mid-page signup (1,072 to 2,410 words). Town pages got at-a-glance tables, dated event tables with Event markup, Christmas Day lift facts, getting there. 6 new towns: Stowe, Jackson Hole, Telluride, Big Bear, Banff, Winter Park (about 11,500 December searches). Open-now: 32 statuses re-verified 12/5, by-state table. Still unverified opening status: sun-peaks, mont-tremblant, stevens-pass, stratton, granite-peak, silverstar (recheck next week). Next: check town page rank and indexing around 12/15; Aspen 12 Days of Aspen had no 2026 source yet.
+- 12/5: Search Console indexing queue now goes highest value first (bin/index-priority, docs/growth/index-priority.tsv): score = this or next month's searches; Christmas-trip pages and gift guides pinned first through Dec 26 / Dec 20. Add a first_until date for any future seasonal push (Presidents' Day, spring break).
+- 12/5 late: robots.txt stops search crawlers on query-string URLs (Bing "limited crawl capacity"; the crawl-rate setting was already at max). 20 round-5 link emails sent by Justin. New pages: /snow-forecast-map ("snow forecast map" 22,200 searches in January) and /when-does-it-snow-in-new-england (NOAA GHCN-Daily, 16 stations, 20 ski areas). Tracking: weekly backlink snapshot (quality linking sites, baseline 5 of 74 on 12/5) and a per-push scoreboard (db/growth_initiatives.yml) in loop.json and the Monday email. 4 follow-up drafts for Dec 9-10; directory kit ready.
+- 12/5 night: Copilot read in Bing Webmaster: 390 citations through 12/2 (167 on 11/29), 75 to 79 a day, 31 pages. Most-cited are guides, drive routes, best-time pages and pass-price dates (docs/geo-checks/2026-12-05-copilot.md). Shipped 8 new drive routes (045ea8f): Montreal-Tremblant, LA-Big Bear, Reno-Mammoth, Calgary-Lake Louise, Denver-Beaver Creek, NY-Stowe, Las Vegas-Brian Head, Boise-Sun Valley. 11 more ranked in docs/growth/route-backlog.md; the Monday loop adds one a week.
 - 12/5 evening: Monday email and loop.json show signups by page every week (form page, first landing page, platform, busiest pages with none); the loop now makes up to 3 conversion fixes a week. New AI checks: Google AI Mode (live) and Grok (waits for XAI_API_KEY). Meta AI and DeepSeek have no web-search API, so only their visits are counted. Daily automatic indexing.
 - 12/5: Growth loop fixes (b0d8ab2). The ChatGPT citation check now runs through DataForSEO (the OpenAI spend cap failed every 11/29 check). AI-citation changes are measured by the citation check, and the five 11/29 fixes logged as "skipped" are live (scored from 12/30). The signup benchmark counts every page (it read 0 before). PostHog note marks the 12/4 to 12/5 tracking outage.
 

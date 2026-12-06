@@ -257,3 +257,74 @@ routes:
       city:
         minutes: 38
         miles: 32
+  montreal-to-mont-tremblant:
+    mont-tremblant:
+      airport:
+        minutes: 91
+        miles: 83
+      city:
+        minutes: 98
+        miles: 90
+  calgary-to-lake-louise:
+    lake-louise:
+      airport:
+        minutes: 122
+        miles: 118
+      city:
+        minutes: 116
+        miles: 114
+  los-angeles-to-big-bear:
+    bear-mountain:
+      airport:
+        minutes: 130
+        miles: 117
+      city:
+        minutes: 114
+        miles: 101
+    snow-summit:
+      airport:
+        minutes: 128
+        miles: 115
+      city:
+        minutes: 111
+        miles: 100
+  reno-to-mammoth:
+    mammoth-mountain:
+      airport:
+        minutes: 183
+        miles: 171
+      city:
+        minutes: 184
+        miles: 175
+  denver-to-beaver-creek:
+    beaver-creek:
+      airport:
+        minutes: 137
+        miles: 135
+      city:
+        minutes: 107
+        miles: 109
+  new-york-to-stowe:
+    stowe:
+      airport:
+        minutes: 345
+        miles: 340
+      city:
+        minutes: 343
+        miles: 336
+  las-vegas-to-brian-head:
+    brian-head:
+      airport:
+        minutes: 208
+        miles: 213
+      city:
+        minutes: 177
+        miles: 200
+  boise-to-sun-valley:
+    sun-valley:
+      airport:
+        minutes: 154
+        miles: 154
+      city:
+        minutes: 158
+        miles: 156

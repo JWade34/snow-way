@@ -113,6 +113,7 @@
         <h2 id="how-heading" class="text-xl font-bold mb-3 text-white">How this forecast works</h2>
         <p class="mb-2">Every 6 hours SnowWay pulls the weather-model forecast from Open-Meteo for two points at each resort: mid-mountain, where most skiing happens, and the summit. The ranking uses mid-mountain snow over the next 7 days. Past snow (24 hours, 48 hours, 7 days) comes from the same models, so treat it as an estimate, not a resort snow report.</p>
         <p>Snow days a season is different: it is measured, not modeled. It counts days with 1 inch or more of new snow at a NOAA co-op or CoCoRaHS weather station near the resort, November to April, over 10 winters (2015-16 to 2024-25). <%= link_to "Read the method", powder_study_path, class: "text-cyan-300 underline underline-offset-2" %>.</p>
+        <p class="mt-2">When does it snow here, month by month? <%= link_to "When does it snow in New England: 10 winters of NOAA station data", snow_timing_path("new-england"), class: "text-cyan-300 underline underline-offset-2" %>.</p>
       </section>
 
       <%= render "shared/faq", faqs: meta[:faqs], heading: "New England ski forecast FAQ" %>

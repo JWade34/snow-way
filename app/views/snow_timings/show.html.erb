@@ -98,6 +98,8 @@
       </div>
     <% end %>
 
+    <p class="text-slate-400 text-sm -mt-6 mb-10">Back east: <%= link_to "when it snows in New England", snow_timing_path("new-england"), class: "text-cyan-300 underline underline-offset-2" %>, from NOAA weather stations rather than SNOTEL.</p>
+
     <h2 class="text-xl font-bold mb-3">What this means for a trip</h2>
     <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-10">
       <li><strong class="text-white">Most snow:</strong> <%= t.month_name(s) %>. <% if best %>For the month with the best odds of a powder day, see the <%= link_to "best time to ski in #{t.name}", state_best_time_path(best), class: "text-cyan-300 underline underline-offset-2" %>.<% end %></li>

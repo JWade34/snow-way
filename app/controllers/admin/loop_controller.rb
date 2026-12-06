@@ -22,6 +22,8 @@ class Admin::LoopController < Admin::BaseController
       query_gaps: report.query_gaps(limit: 50),
       conversion: report.conversion_targets,
       signups_last_week: GrowthReport.last_week.signups_by_page,
+      initiatives: GrowthInitiative.all.map { |i| { key: i.key, name: i.name, launched_on: i.launched_on, goal: i.goal, paths: i.paths, stats: i.stats } },
+      backlinks: BacklinkSnapshot.order(:checked_on).last(8).map { |s| s.slice(:checked_on, :referring_domains, :quality_domains) },
       citation_gaps: GrowthReport.citation_gaps,
       ai: { referrals_28d: AiReferral.totals_by_source, top_pages_28d: AiReferral.top_pages,
             citations: AiCitationCheck.latest_run.map { |c| c.slice(:checked_on, :engine, :query, :cited, :mentioned, :snowway_urls, :error) } },

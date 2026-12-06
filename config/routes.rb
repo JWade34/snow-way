@@ -30,6 +30,7 @@ Rails.application.routes.draw do
   resources :weather, only: [ :index ]
 
   get "where-is-it-snowing" => "pages#where_is_it_snowing", as: :where_is_it_snowing
+  get "snow-forecast-map" => "pages#snow_map", as: :snow_map
   get "ski-forecast-this-weekend" => "pages#weekend", as: :weekend_forecast
   get ":region-ski-forecast-this-weekend" => "pages#weekend", as: :regional_weekend_forecast, constraints: { region: /colorado|utah|lake-tahoe|new-england|pacific-northwest/ }
   get "new-england" => "pages#new_england", as: :new_england
@@ -63,7 +64,7 @@ Rails.application.routes.draw do
   get "ski-pass-blackout-dates" => "pages#blackouts", as: :blackouts
   get "when-do-ski-pass-prices-go-up" => "pages#pass_price_dates", as: :pass_price_dates
   get "epic-day-pass" => "pages#epic_day_pass", as: :epic_day_pass
-  get "christmas-in-:town" => "christmas_towns#show", as: :christmas_town, constraints: { town: /aspen|breckenridge|lake-tahoe|vail|park-city/ }
+  get "christmas-in-:town" => "christmas_towns#show", as: :christmas_town, constraints: ->(req) { ChristmasTown.slugs.include?(req.path_parameters[:town]) }
   get "about" => "pages#about", as: :about
   get "sponsor" => "sponsors#show", as: :sponsor
   post "sponsor" => "sponsors#create"

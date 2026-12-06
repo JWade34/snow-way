@@ -16,6 +16,31 @@ class SitePagesTest < ActionDispatch::IntegrationTest
     SitePages.all_paths.each { |path| assert_includes response.body, "<loc>#{SitePages.url(path)}</loc>" }
   end
 
+  test "snow forecast map carries every mapped resort and loads Leaflet only there" do
+    get "/snow-forecast-map"
+    assert_response :success
+    points = JSON.parse(css_select("[data-snow-map-points-value]").first["data-snow-map-points-value"])
+    assert_equal Resort.where.not(latitude: nil).where.not(longitude: nil).count, points.size
+    assert points.all? { |p| p.key?("a") && p.key?("o") && p.key?("i") && p["s"].present? }
+    assert_select "link[href*=leaflet]"
+    assert_select "a[href='/snow-forecast-map']" # footer link
+    get "/where-is-it-snowing"
+    assert_select "link[href*=leaflet]", count: 0
+    assert_select "a[href='/snow-forecast-map']"
+  end
+
+  test "New England snow study renders from NOAA station data and is linked" do
+    get "/when-does-it-snow-in-new-england"
+    assert_response :success
+    assert_select "h1", "When does it snow in New England?"
+    assert_includes response.body, "January and February, almost equally"
+    assert_select "table tbody tr", minimum: 7
+    get "/new-england"
+    assert_select "a[href='/when-does-it-snow-in-new-england']"
+    get "/llms.txt"
+    assert_includes response.body, "/when-does-it-snow-in-new-england"
+  end
+
   test "IndexNow key file is served" do
     get "/#{IndexNow::KEY}.txt"
     assert_response :success

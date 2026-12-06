@@ -1,0 +1,1328 @@
+# "When does it snow in New England?" data study (/when-does-it-snow-in-new-england). Built 2026-12-05 from NOAA GHCN-Daily
+# station files (scripts kept out of the repo). New England has no SNOTEL stations, so this uses measured snowfall at
+# valley and base-area weather stations near each ski area, not the SNOTEL water used by the western studies.
+source:
+  dataset: NOAA NCEI Global Historical Climatology Network - Daily (GHCN-Daily), version 3, element SNOW (daily snowfall)
+  citation: 'Menne, M.J., et al. (2012): Global Historical Climatology Network - Daily (GHCN-Daily), Version 3. NOAA National Centers for Environmental Information. doi:10.7289/V5D21VHZ'
+  station_list: https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt
+  inventory: https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-inventory.txt
+  station_files: https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/<STATION_ID>.csv
+  unit_check: https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USC00276818&dataTypes=SNOW&startDate=2023-02-01&endDate=2023-02-12&units=standard&format=json
+  downloaded_on: '2026-12-05'
+method:
+  period: 10 seasons, 2015-07-01 to 2025-06-30. Months November to May.
+  units: GHCN station files store SNOW in millimeters. Each daily value was converted to inches (mm / 25.4, rounded to 0.1), matching the NCEI API standard units (checked on Pinkham Notch, Feb 2023).
+  quality: Days with a non-blank GHCN quality flag were dropped. Multi-day totals (MDSF) were not used, so only single-day reports count.
+  month_rule: A station-month counts only if it has 20 or more days with a SNOW report. snowfall_in is the average monthly total over those seasons.
+  snow_day_pct: Share of reported days in counted seasons with 1.0 inch or more of new snow.
+  station_rule: Each resort is paired with one station within about 20 km that has at least 7 counted seasons in every month Nov to May. Cooperative Observer (USC) stations were preferred over CoCoRaHS
+    volunteer sites because they had fuller records. Where two stations qualified, the closer one, or the one nearer the resort elevation, was chosen.
+  regional_average: Plain mean across the 16 distinct stations used for resorts. A station paired with two resorts counts once. Season total is the sum of the seven monthly means. Context stations are excluded.
+generated_on: '2026-12-05'
+stations:
+  USC00170583:
+    name: BETHEL 6 SSE, ME US
+    lat: 44.32
+    lon: -70.7568
+    elevation_ft: 790
+    counts_in_regional_average: true
+    resorts:
+    - sunday-river
+    pairing:
+      sunday-river:
+        distance_km: 18.8
+        resort_base_ft: 800
+        resort_summit_ft: 3140
+        station_minus_base_ft: -10
+        station_minus_summit_ft: -2350
+    months:
+      11:
+        snowfall_in: 7.3
+        snow_day_pct: 6.4
+        seasons: 9
+        reported_days: 267
+        snow_days: 17
+      12:
+        snowfall_in: 20.1
+        snow_day_pct: 14.5
+        seasons: 10
+        reported_days: 310
+        snow_days: 45
+      1:
+        snowfall_in: 24.8
+        snow_day_pct: 19.7
+        seasons: 10
+        reported_days: 310
+        snow_days: 61
+      2:
+        snowfall_in: 25.2
+        snow_day_pct: 22.1
+        seasons: 10
+        reported_days: 281
+        snow_days: 62
+      3:
+        snowfall_in: 18.9
+        snow_day_pct: 12.5
+        seasons: 10
+        reported_days: 304
+        snow_days: 38
+      4:
+        snowfall_in: 7.1
+        snow_day_pct: 6.2
+        seasons: 10
+        reported_days: 288
+        snow_days: 18
+      5:
+        snowfall_in: 0.7
+        snow_day_pct: 0.5
+        seasons: 7
+        reported_days: 217
+        snow_days: 1
+  USC00174324:
+    name: KINGFIELD, ME US
+    lat: 44.9595
+    lon: -70.1753
+    elevation_ft: 598
+    counts_in_regional_average: true
+    resorts:
+    - sugarloaf
+    pairing:
+      sugarloaf:
+        distance_km: 13.5
+        resort_base_ft: 1417
+        resort_summit_ft: 4237
+        station_minus_base_ft: -819
+        station_minus_summit_ft: -3639
+    months:
+      11:
+        snowfall_in: 7.2
+        snow_day_pct: 9.7
+        seasons: 8
+        reported_days: 236
+        snow_days: 23
+      12:
+        snowfall_in: 19.9
+        snow_day_pct: 15.4
+        seasons: 8
+        reported_days: 241
+        snow_days: 37
+      1:
+        snowfall_in: 20.2
+        snow_day_pct: 20.3
+        seasons: 9
+        reported_days: 271
+        snow_days: 55
+      2:
+        snowfall_in: 23.3
+        snow_day_pct: 23.0
+        seasons: 9
+        reported_days: 252
+        snow_days: 58
+      3:
+        snowfall_in: 16.4
+        snow_day_pct: 11.5
+        seasons: 9
+        reported_days: 278
+        snow_days: 32
+      4:
+        snowfall_in: 4.6
+        snow_day_pct: 6.2
+        seasons: 9
+        reported_days: 259
+        snow_days: 16
+      5:
+        snowfall_in: 0.2
+        snow_day_pct: 0.4
+        seasons: 9
+        reported_days: 275
+        snow_days: 1
+  USC00190190:
+    name: ASHBURNHAM, MA US
+    lat: 42.6178
+    lon: -71.9159
+    elevation_ft: 1108
+    counts_in_regional_average: true
+    resorts:
+    - wachusett-mountain
+    pairing:
+      wachusett-mountain:
+        distance_km: 13.1
+        resort_base_ft: 1000
+        resort_summit_ft: 2006
+        station_minus_base_ft: 108
+        station_minus_summit_ft: -898
+    months:
+      11:
+        snowfall_in: 2.1
+        snow_day_pct: 2.3
+        seasons: 10
+        reported_days: 300
+        snow_days: 7
+      12:
+        snowfall_in: 12.2
+        snow_day_pct: 10.3
+        seasons: 10
+        reported_days: 310
+        snow_days: 32
+      1:
+        snowfall_in: 14.8
+        snow_day_pct: 13.5
+        seasons: 10
+        reported_days: 310
+        snow_days: 42
+      2:
+        snowfall_in: 14.7
+        snow_day_pct: 15.2
+        seasons: 10
+        reported_days: 283
+        snow_days: 43
+      3:
+        snowfall_in: 12.6
+        snow_day_pct: 9.0
+        seasons: 10
+        reported_days: 310
+        snow_days: 28
+      4:
+        snowfall_in: 5.6
+        snow_day_pct: 5.7
+        seasons: 10
+        reported_days: 300
+        snow_days: 17
+      5:
+        snowfall_in: 0.0
+        snow_day_pct: 0.0
+        seasons: 10
+        reported_days: 310
+        snow_days: 0
+  USC00274218:
+    name: HOPKINTON LAKE, NH US
+    lat: 43.189
+    lon: -71.746
+    elevation_ft: 430
+    counts_in_regional_average: true
+    resorts:
+    - pats-peak
+    pairing:
+      pats-peak:
+        distance_km: 5.2
+        resort_base_ft: 690
+        resort_summit_ft: 1460
+        station_minus_base_ft: -260
+        station_minus_summit_ft: -1030
+    months:
+      11:
+        snowfall_in: 3.1
+        snow_day_pct: 3.3
+        seasons: 8
+        reported_days: 240
+        snow_days: 8
+      12:
+        snowfall_in: 14.7
+        snow_day_pct: 15.1
+        seasons: 8
+        reported_days: 232
+        snow_days: 35
+      1:
+        snowfall_in: 15.7
+        snow_day_pct: 14.4
+        seasons: 7
+        reported_days: 215
+        snow_days: 31
+      2:
+        snowfall_in: 15.5
+        snow_day_pct: 15.6
+        seasons: 8
+        reported_days: 225
+        snow_days: 35
+      3:
+        snowfall_in: 10.3
+        snow_day_pct: 8.4
+        seasons: 7
+        reported_days: 214
+        snow_days: 18
+      4:
+        snowfall_in: 4.0
+        snow_day_pct: 2.5
+        seasons: 7
+        reported_days: 203
+        snow_days: 5
+      5:
+        snowfall_in: 0.0
+        snow_day_pct: 0.0
+        seasons: 10
+        reported_days: 300
+        snow_days: 0
+  USC00274480:
+    name: LAKEPORT 2, NH US
+    lat: 43.54914
+    lon: -71.46456
+    elevation_ft: 500
+    counts_in_regional_average: true
+    resorts:
+    - gunstock
+    pairing:
+      gunstock:
+        distance_km: 8.0
+        resort_base_ft: 867
+        resort_summit_ft: 2267
+        station_minus_base_ft: -367
+        station_minus_summit_ft: -1767
+    months:
+      11:
+        snowfall_in: 2.6
+        snow_day_pct: 4.0
+        seasons: 10
+        reported_days: 300
+        snow_days: 12
+      12:
+        snowfall_in: 16.1
+        snow_day_pct: 14.8
+        seasons: 10
+        reported_days: 310
+        snow_days: 46
+      1:
+        snowfall_in: 16.0
+        snow_day_pct: 15.2
+        seasons: 10
+        reported_days: 309
+        snow_days: 47
+      2:
+        snowfall_in: 17.6
+        snow_day_pct: 21.9
+        seasons: 10
+        reported_days: 283
+        snow_days: 62
+      3:
+        snowfall_in: 12.2
+        snow_day_pct: 10.3
+        seasons: 10
+        reported_days: 310
+        snow_days: 32
+      4:
+        snowfall_in: 3.0
+        snow_day_pct: 3.0
+        seasons: 10
+        reported_days: 300
+        snow_days: 9
+      5:
+        snowfall_in: 0.1
+        snow_day_pct: 0.3
+        seasons: 10
+        reported_days: 310
+        snow_days: 1
+  USC00275868:
+    name: NEWPORT, NH US
+    lat: 43.3772
+    lon: -72.1812
+    elevation_ft: 770
+    counts_in_regional_average: true
+    resorts:
+    - mount-sunapee
+    pairing:
+      mount-sunapee:
+        distance_km: 9.7
+        resort_base_ft: 1230
+        resort_summit_ft: 2743
+        station_minus_base_ft: -460
+        station_minus_summit_ft: -1973
+    months:
+      11:
+        snowfall_in: 4.5
+        snow_day_pct: 5.3
+        seasons: 10
+        reported_days: 300
+        snow_days: 16
+      12:
+        snowfall_in: 15.8
+        snow_day_pct: 14.2
+        seasons: 10
+        reported_days: 310
+        snow_days: 44
+      1:
+        snowfall_in: 14.5
+        snow_day_pct: 14.8
+        seasons: 10
+        reported_days: 310
+        snow_days: 46
+      2:
+        snowfall_in: 17.1
+        snow_day_pct: 20.5
+        seasons: 10
+        reported_days: 283
+        snow_days: 58
+      3:
+        snowfall_in: 13.1
+        snow_day_pct: 9.7
+        seasons: 10
+        reported_days: 310
+        snow_days: 30
+      4:
+        snowfall_in: 4.0
+        snow_day_pct: 3.3
+        seasons: 9
+        reported_days: 270
+        snow_days: 9
+      5:
+        snowfall_in: 0.1
+        snow_day_pct: 0.0
+        seasons: 10
+        reported_days: 310
+        snow_days: 0
+  USC00275995:
+    name: NORTH CONWAY, NH US
+    lat: 44.0562
+    lon: -71.1297
+    elevation_ft: 522
+    counts_in_regional_average: true
+    resorts:
+    - attitash
+    - cranmore
+    pairing:
+      attitash:
+        distance_km: 8.6
+        resort_base_ft: 620
+        resort_summit_ft: 2280
+        station_minus_base_ft: -98
+        station_minus_summit_ft: -1758
+      cranmore:
+        distance_km: 1.6
+        resort_base_ft: 550
+        resort_summit_ft: 1670
+        station_minus_base_ft: -28
+        station_minus_summit_ft: -1148
+    months:
+      11:
+        snowfall_in: 4.4
+        snow_day_pct: 4.7
+        seasons: 10
+        reported_days: 300
+        snow_days: 14
+      12:
+        snowfall_in: 15.5
+        snow_day_pct: 12.3
+        seasons: 10
+        reported_days: 310
+        snow_days: 38
+      1:
+        snowfall_in: 18.8
+        snow_day_pct: 18.1
+        seasons: 10
+        reported_days: 310
+        snow_days: 56
+      2:
+        snowfall_in: 22.5
+        snow_day_pct: 20.1
+        seasons: 10
+        reported_days: 283
+        snow_days: 57
+      3:
+        snowfall_in: 13.9
+        snow_day_pct: 8.7
+        seasons: 10
+        reported_days: 309
+        snow_days: 27
+      4:
+        snowfall_in: 4.7
+        snow_day_pct: 3.7
+        seasons: 10
+        reported_days: 298
+        snow_days: 11
+      5:
+        snowfall_in: 0.1
+        snow_day_pct: 0.0
+        seasons: 10
+        reported_days: 310
+        snow_days: 0
+  USC00276818:
+    name: PINKHAM NOTCH, NH US
+    lat: 44.258
+    lon: -71.2525
+    elevation_ft: 2025
+    counts_in_regional_average: true
+    resorts:
+    - bretton-woods
+    - wildcat-mountain
+    pairing:
+      bretton-woods:
+        distance_km: 15.1
+        resort_base_ft: 1500
+        resort_summit_ft: 3100
+        station_minus_base_ft: 525
+        station_minus_summit_ft: -1075
+      wildcat-mountain:
+        distance_km: 1.5
+        resort_base_ft: 1950
+        resort_summit_ft: 4062
+        station_minus_base_ft: 75
+        station_minus_summit_ft: -2037
+    months:
+      11:
+        snowfall_in: 13.1
+        snow_day_pct: 13.0
+        seasons: 10
+        reported_days: 300
+        snow_days: 39
+      12:
+        snowfall_in: 26.7
+        snow_day_pct: 26.2
+        seasons: 10
+        reported_days: 309
+        snow_days: 81
+      1:
+        snowfall_in: 35.5
+        snow_day_pct: 31.7
+        seasons: 10
+        reported_days: 306
+        snow_days: 97
+      2:
+        snowfall_in: 31.4
+        snow_day_pct: 31.3
+        seasons: 10
+        reported_days: 281
+        snow_days: 88
+      3:
+        snowfall_in: 32.4
+        snow_day_pct: 24.1
+        seasons: 10
+        reported_days: 307
+        snow_days: 74
+      4:
+        snowfall_in: 11.8
+        snow_day_pct: 11.4
+        seasons: 10
+        reported_days: 298
+        snow_days: 34
+      5:
+        snowfall_in: 0.9
+        snow_day_pct: 0.6
+        seasons: 10
+        reported_days: 309
+        snow_days: 2
+  USC00431433:
+    name: CHITTENDEN, VT US
+    lat: 43.7063
+    lon: -72.9618
+    elevation_ft: 1163
+    counts_in_regional_average: true
+    resorts:
+    - killington
+    pairing:
+      killington:
+        distance_km: 16.1
+        resort_base_ft: 1165
+        resort_summit_ft: 4241
+        station_minus_base_ft: -2
+        station_minus_summit_ft: -3078
+    months:
+      11:
+        snowfall_in: 6.5
+        snow_day_pct: 7.0
+        seasons: 10
+        reported_days: 300
+        snow_days: 21
+      12:
+        snowfall_in: 14.7
+        snow_day_pct: 16.5
+        seasons: 10
+        reported_days: 310
+        snow_days: 51
+      1:
+        snowfall_in: 17.4
+        snow_day_pct: 20.1
+        seasons: 10
+        reported_days: 309
+        snow_days: 62
+      2:
+        snowfall_in: 18.4
+        snow_day_pct: 19.1
+        seasons: 10
+        reported_days: 283
+        snow_days: 54
+      3:
+        snowfall_in: 19.5
+        snow_day_pct: 14.7
+        seasons: 9
+        reported_days: 278
+        snow_days: 41
+      4:
+        snowfall_in: 2.7
+        snow_day_pct: 4.3
+        seasons: 10
+        reported_days: 299
+        snow_days: 13
+      5:
+        snowfall_in: 0.3
+        snow_day_pct: 0.6
+        seasons: 10
+        reported_days: 310
+        snow_days: 2
+  USC00434261:
+    name: JEFFERSONVILLE, VT US
+    lat: 44.5843
+    lon: -72.787
+    elevation_ft: 1163
+    counts_in_regional_average: true
+    resorts:
+    - smugglers-notch
+    - stowe
+    pairing:
+      smugglers-notch:
+        distance_km: 0.5
+        resort_base_ft: 1030
+        resort_summit_ft: 3640
+        station_minus_base_ft: 133
+        station_minus_summit_ft: -2477
+      stowe:
+        distance_km: 6.0
+        resort_base_ft: 1559
+        resort_summit_ft: 3719
+        station_minus_base_ft: -396
+        station_minus_summit_ft: -2556
+    months:
+      11:
+        snowfall_in: 13.1
+        snow_day_pct: 16.2
+        seasons: 10
+        reported_days: 296
+        snow_days: 48
+      12:
+        snowfall_in: 20.9
+        snow_day_pct: 26.4
+        seasons: 9
+        reported_days: 276
+        snow_days: 73
+      1:
+        snowfall_in: 35.8
+        snow_day_pct: 33.8
+        seasons: 10
+        reported_days: 305
+        snow_days: 103
+      2:
+        snowfall_in: 32.5
+        snow_day_pct: 34.0
+        seasons: 10
+        reported_days: 282
+        snow_days: 96
+      3:
+        snowfall_in: 27.0
+        snow_day_pct: 20.1
+        seasons: 10
+        reported_days: 309
+        snow_days: 62
+      4:
+        snowfall_in: 8.7
+        snow_day_pct: 10.4
+        seasons: 10
+        reported_days: 299
+        snow_days: 31
+      5:
+        snowfall_in: 0.6
+        snow_day_pct: 1.0
+        seasons: 10
+        reported_days: 310
+        snow_days: 3
+  USC00434942:
+    name: MARLBORO, VT US
+    lat: 42.88468
+    lon: -72.70932
+    elevation_ft: 1482
+    counts_in_regional_average: true
+    resorts:
+    - mount-snow
+    pairing:
+      mount-snow:
+        distance_km: 19.1
+        resort_base_ft: 1900
+        resort_summit_ft: 3600
+        station_minus_base_ft: -418
+        station_minus_summit_ft: -2118
+    months:
+      11:
+        snowfall_in: 4.8
+        snow_day_pct: 5.0
+        seasons: 8
+        reported_days: 221
+        snow_days: 11
+      12:
+        snowfall_in: 17.3
+        snow_day_pct: 14.6
+        seasons: 10
+        reported_days: 287
+        snow_days: 42
+      1:
+        snowfall_in: 18.1
+        snow_day_pct: 18.7
+        seasons: 10
+        reported_days: 289
+        snow_days: 54
+      2:
+        snowfall_in: 15.2
+        snow_day_pct: 16.7
+        seasons: 10
+        reported_days: 257
+        snow_days: 43
+      3:
+        snowfall_in: 15.5
+        snow_day_pct: 10.2
+        seasons: 10
+        reported_days: 283
+        snow_days: 29
+      4:
+        snowfall_in: 5.8
+        snow_day_pct: 5.4
+        seasons: 10
+        reported_days: 276
+        snow_days: 15
+      5:
+        snowfall_in: 0.1
+        snow_day_pct: 0.4
+        seasons: 9
+        reported_days: 252
+        snow_days: 1
+  USC00435490:
+    name: NASHVILLE 1 E, VT US
+    lat: 44.4497
+    lon: -72.9264
+    elevation_ft: 755
+    counts_in_regional_average: true
+    resorts:
+    - bolton-valley
+    pairing:
+      bolton-valley:
+        distance_km: 6.9
+        resort_base_ft: 1446
+        resort_summit_ft: 3150
+        station_minus_base_ft: -691
+        station_minus_summit_ft: -2395
+    months:
+      11:
+        snowfall_in: 10.8
+        snow_day_pct: 10.0
+        seasons: 10
+        reported_days: 300
+        snow_days: 30
+      12:
+        snowfall_in: 17.6
+        snow_day_pct: 19.7
+        seasons: 10
+        reported_days: 310
+        snow_days: 61
+      1:
+        snowfall_in: 28.8
+        snow_day_pct: 27.1
+        seasons: 10
+        reported_days: 310
+        snow_days: 84
+      2:
+        snowfall_in: 25.2
+        snow_day_pct: 23.3
+        seasons: 10
+        reported_days: 283
+        snow_days: 66
+      3:
+        snowfall_in: 23.6
+        snow_day_pct: 14.6
+        seasons: 10
+        reported_days: 308
+        snow_days: 45
+      4:
+        snowfall_in: 6.5
+        snow_day_pct: 6.1
+        seasons: 10
+        reported_days: 295
+        snow_days: 18
+      5:
+        snowfall_in: 0.7
+        snow_day_pct: 0.6
+        seasons: 10
+        reported_days: 310
+        snow_days: 2
+  USC00435982:
+    name: N SPRINGFIELD LAKE, VT US
+    lat: 43.3392
+    lon: -72.5056
+    elevation_ft: 560
+    counts_in_regional_average: true
+    resorts:
+    - okemo
+    pairing:
+      okemo:
+        distance_km: 18.4
+        resort_base_ft: 1144
+        resort_summit_ft: 3344
+        station_minus_base_ft: -584
+        station_minus_summit_ft: -2784
+    months:
+      11:
+        snowfall_in: 3.4
+        snow_day_pct: 3.3
+        seasons: 10
+        reported_days: 299
+        snow_days: 10
+      12:
+        snowfall_in: 13.0
+        snow_day_pct: 10.4
+        seasons: 10
+        reported_days: 298
+        snow_days: 31
+      1:
+        snowfall_in: 12.0
+        snow_day_pct: 11.6
+        seasons: 9
+        reported_days: 276
+        snow_days: 32
+      2:
+        snowfall_in: 13.3
+        snow_day_pct: 15.6
+        seasons: 10
+        reported_days: 276
+        snow_days: 43
+      3:
+        snowfall_in: 14.4
+        snow_day_pct: 7.4
+        seasons: 8
+        reported_days: 243
+        snow_days: 18
+      4:
+        snowfall_in: 2.0
+        snow_day_pct: 2.0
+        seasons: 10
+        reported_days: 300
+        snow_days: 6
+      5:
+        snowfall_in: 0.0
+        snow_day_pct: 0.0
+        seasons: 10
+        reported_days: 307
+        snow_days: 0
+  USC00436335:
+    name: PERU, VT US
+    lat: 43.26271
+    lon: -72.90553
+    elevation_ft: 1700
+    counts_in_regional_average: true
+    resorts:
+    - magic-mountain
+    - stratton
+    pairing:
+      magic-mountain:
+        distance_km: 12.8
+        resort_base_ft: 1350
+        resort_summit_ft: 2850
+        station_minus_base_ft: 350
+        station_minus_summit_ft: -1150
+      stratton:
+        distance_km: 16.6
+        resort_base_ft: 1872
+        resort_summit_ft: 3875
+        station_minus_base_ft: -172
+        station_minus_summit_ft: -2175
+    months:
+      11:
+        snowfall_in: 10.3
+        snow_day_pct: 10.1
+        seasons: 8
+        reported_days: 208
+        snow_days: 21
+      12:
+        snowfall_in: 21.0
+        snow_day_pct: 16.8
+        seasons: 10
+        reported_days: 292
+        snow_days: 49
+      1:
+        snowfall_in: 25.7
+        snow_day_pct: 26.0
+        seasons: 10
+        reported_days: 296
+        snow_days: 77
+      2:
+        snowfall_in: 25.1
+        snow_day_pct: 26.2
+        seasons: 10
+        reported_days: 271
+        snow_days: 71
+      3:
+        snowfall_in: 25.1
+        snow_day_pct: 17.7
+        seasons: 10
+        reported_days: 294
+        snow_days: 52
+      4:
+        snowfall_in: 7.8
+        snow_day_pct: 9.2
+        seasons: 9
+        reported_days: 262
+        snow_days: 24
+      5:
+        snowfall_in: 0.8
+        snow_day_pct: 1.0
+        seasons: 7
+        reported_days: 194
+        snow_days: 2
+  USC00437612:
+    name: SOUTH LINCOLN, VT US
+    lat: 44.0725
+    lon: -72.9736
+    elevation_ft: 1341
+    counts_in_regional_average: true
+    resorts:
+    - sugarbush
+    pairing:
+      sugarbush:
+        distance_km: 9.1
+        resort_base_ft: 1483
+        resort_summit_ft: 4083
+        station_minus_base_ft: -142
+        station_minus_summit_ft: -2742
+    months:
+      11:
+        snowfall_in: 12.5
+        snow_day_pct: 12.8
+        seasons: 10
+        reported_days: 281
+        snow_days: 36
+      12:
+        snowfall_in: 16.0
+        snow_day_pct: 16.6
+        seasons: 10
+        reported_days: 289
+        snow_days: 48
+      1:
+        snowfall_in: 22.1
+        snow_day_pct: 23.2
+        seasons: 9
+        reported_days: 259
+        snow_days: 60
+      2:
+        snowfall_in: 21.4
+        snow_day_pct: 23.6
+        seasons: 9
+        reported_days: 237
+        snow_days: 56
+      3:
+        snowfall_in: 21.6
+        snow_day_pct: 14.0
+        seasons: 8
+        reported_days: 229
+        snow_days: 32
+      4:
+        snowfall_in: 7.8
+        snow_day_pct: 8.1
+        seasons: 8
+        reported_days: 223
+        snow_days: 18
+      5:
+        snowfall_in: 1.1
+        snow_day_pct: 1.3
+        seasons: 10
+        reported_days: 308
+        snow_days: 4
+  USC00438640:
+    name: WAITSFIELD 2 SE, VT US
+    lat: 44.1756
+    lon: -72.7961
+    elevation_ft: 1142
+    counts_in_regional_average: true
+    resorts:
+    - mad-river-glen
+    pairing:
+      mad-river-glen:
+        distance_km: 10.1
+        resort_base_ft: 1600
+        resort_summit_ft: 3637
+        station_minus_base_ft: -458
+        station_minus_summit_ft: -2495
+    months:
+      11:
+        snowfall_in: 10.5
+        snow_day_pct: 11.9
+        seasons: 9
+        reported_days: 260
+        snow_days: 31
+      12:
+        snowfall_in: 15.1
+        snow_day_pct: 19.6
+        seasons: 9
+        reported_days: 235
+        snow_days: 46
+      1:
+        snowfall_in: 23.1
+        snow_day_pct: 28.3
+        seasons: 7
+        reported_days: 205
+        snow_days: 58
+      2:
+        snowfall_in: 22.2
+        snow_day_pct: 27.9
+        seasons: 7
+        reported_days: 190
+        snow_days: 53
+      3:
+        snowfall_in: 21.3
+        snow_day_pct: 15.5
+        seasons: 7
+        reported_days: 207
+        snow_days: 32
+      4:
+        snowfall_in: 8.4
+        snow_day_pct: 12.4
+        seasons: 7
+        reported_days: 186
+        snow_days: 23
+      5:
+        snowfall_in: 0.8
+        snow_day_pct: 0.8
+        seasons: 8
+        reported_days: 248
+        snow_days: 2
+  USW00014755:
+    name: MOUNT WASHINGTON, NH US
+    lat: 44.27018
+    lon: -71.30336
+    elevation_ft: 6272
+    counts_in_regional_average: false
+    note: Summit observatory, about 2,000 to 3,200 ft above any nearby ski summit. Context only.
+    resorts:
+    - wildcat-mountain
+    - bretton-woods
+    pairing:
+      wildcat-mountain:
+        distance_km: 5.4
+        resort_base_ft: 1950
+        resort_summit_ft: 4062
+        station_minus_base_ft: 4322
+        station_minus_summit_ft: 2210
+      bretton-woods:
+        distance_km: 11.1
+        resort_base_ft: 1500
+        resort_summit_ft: 3100
+        station_minus_base_ft: 4772
+        station_minus_summit_ft: 3172
+    months:
+      11:
+        snowfall_in: 35.6
+        snow_day_pct: 33.0
+        seasons: 10
+        reported_days: 300
+        snow_days: 99
+      12:
+        snowfall_in: 48.9
+        snow_day_pct: 41.0
+        seasons: 10
+        reported_days: 310
+        snow_days: 127
+      1:
+        snowfall_in: 46.0
+        snow_day_pct: 40.6
+        seasons: 10
+        reported_days: 310
+        snow_days: 126
+      2:
+        snowfall_in: 42.6
+        snow_day_pct: 44.9
+        seasons: 10
+        reported_days: 283
+        snow_days: 127
+      3:
+        snowfall_in: 46.5
+        snow_day_pct: 37.4
+        seasons: 10
+        reported_days: 310
+        snow_days: 116
+      4:
+        snowfall_in: 36.1
+        snow_day_pct: 31.0
+        seasons: 10
+        reported_days: 300
+        snow_days: 93
+      5:
+        snowfall_in: 14.6
+        snow_day_pct: 10.7
+        seasons: 10
+        reported_days: 309
+        snow_days: 33
+  US1VTOL0001:
+    name: WESTFIELD 0.7 WNW, VT US
+    lat: 44.8916
+    lon: -72.4435
+    elevation_ft: 1069
+    counts_in_regional_average: false
+    note: CoCoRaHS volunteer site. Fewer than 7 complete seasons in April and May. Months under 7 seasons left null.
+    resorts:
+    - jay-peak
+    pairing:
+      jay-peak:
+        distance_km: 6.2
+        resort_base_ft: 1815
+        resort_summit_ft: 3968
+        station_minus_base_ft: -746
+        station_minus_summit_ft: -2899
+    months:
+      11:
+        snowfall_in: 14.8
+        snow_day_pct: 18.1
+        seasons: 9
+        reported_days: 216
+        snow_days: 39
+      12:
+        snowfall_in: 28.0
+        snow_day_pct: 33.2
+        seasons: 9
+        reported_days: 256
+        snow_days: 85
+      1:
+        snowfall_in: 37.4
+        snow_day_pct: 37.7
+        seasons: 10
+        reported_days: 300
+        snow_days: 113
+      2:
+        snowfall_in: 29.9
+        snow_day_pct: 33.5
+        seasons: 10
+        reported_days: 272
+        snow_days: 91
+      3:
+        snowfall_in: 23.7
+        snow_day_pct: 23.0
+        seasons: 10
+        reported_days: 278
+        snow_days: 64
+      4:
+        snowfall_in: null
+        snow_day_pct: null
+        seasons: 5
+        reported_days: 113
+        snow_days: 12
+        partial_snowfall_in: 7.3
+        partial_snow_day_pct: 10.6
+      5:
+        snowfall_in: null
+        snow_day_pct: null
+        seasons: 2
+        reported_days: 42
+        snow_days: 0
+        partial_snowfall_in: 0.5
+        partial_snow_day_pct: 0.0
+  US1VTWR0006:
+    name: LUDLOW 3.4 S, VT US
+    lat: 43.3472
+    lon: -72.69677
+    elevation_ft: 1727
+    counts_in_regional_average: false
+    note: CoCoRaHS volunteer site closer to Okemo. Fewer than 7 complete seasons in Nov, Apr and May. Months under 7 seasons left null.
+    resorts:
+    - okemo
+    pairing:
+      okemo:
+        distance_km: 6.3
+        resort_base_ft: 1144
+        resort_summit_ft: 3344
+        station_minus_base_ft: 583
+        station_minus_summit_ft: -1617
+    months:
+      11:
+        snowfall_in: null
+        snow_day_pct: null
+        seasons: 5
+        reported_days: 120
+        snow_days: 11
+        partial_snowfall_in: 8.0
+        partial_snow_day_pct: 9.2
+      12:
+        snowfall_in: 16.9
+        snow_day_pct: 17.0
+        seasons: 9
+        reported_days: 235
+        snow_days: 40
+      1:
+        snowfall_in: 20.9
+        snow_day_pct: 22.3
+        seasons: 10
+        reported_days: 278
+        snow_days: 62
+      2:
+        snowfall_in: 22.0
+        snow_day_pct: 24.9
+        seasons: 10
+        reported_days: 257
+        snow_days: 64
+      3:
+        snowfall_in: 20.6
+        snow_day_pct: 17.6
+        seasons: 9
+        reported_days: 216
+        snow_days: 38
+      4:
+        snowfall_in: null
+        snow_day_pct: null
+        seasons: 5
+        reported_days: 106
+        snow_days: 10
+        partial_snowfall_in: 8.0
+        partial_snow_day_pct: 9.4
+      5:
+        snowfall_in: null
+        snow_day_pct: null
+        seasons: 0
+        reported_days: 0
+        snow_days: 0
+  US1MABE0024:
+    name: HANCOCK 3.6 NNE, MA US
+    lat: 42.5913
+    lon: -73.2953
+    elevation_ft: 1347
+    counts_in_regional_average: false
+    note: CoCoRaHS volunteer site. Only 1 to 3 complete seasons per month. Not usable.
+    resorts:
+    - jiminy-peak
+    pairing:
+      jiminy-peak:
+        distance_km: 4.1
+        resort_base_ft: 1260
+        resort_summit_ft: 2380
+        station_minus_base_ft: 87
+        station_minus_summit_ft: -1033
+    months:
+      11:
+        snowfall_in: null
+        snow_day_pct: null
+        seasons: 3
+        reported_days: 70
+        snow_days: 4
+        partial_snowfall_in: 5.8
+        partial_snow_day_pct: 5.7
+      12:
+        snowfall_in: null
+        snow_day_pct: null
+        seasons: 2
+        reported_days: 49
+        snow_days: 7
+        partial_snowfall_in: 13.5
+        partial_snow_day_pct: 14.3
+      1:
+        snowfall_in: null
+        snow_day_pct: null
+        seasons: 3
+        reported_days: 69
+        snow_days: 14
+        partial_snowfall_in: 18.3
+        partial_snow_day_pct: 20.3
+      2:
+        snowfall_in: null
+        snow_day_pct: null
+        seasons: 1
+        reported_days: 25
+        snow_days: 4
+        partial_snowfall_in: 11.5
+        partial_snow_day_pct: 16.0
+      3:
+        snowfall_in: null
+        snow_day_pct: null
+        seasons: 2
+        reported_days: 46
+        snow_days: 3
+        partial_snowfall_in: 5.8
+        partial_snow_day_pct: 6.5
+      4:
+        snowfall_in: null
+        snow_day_pct: null
+        seasons: 1
+        reported_days: 21
+        snow_days: 0
+        partial_snowfall_in: 0.0
+        partial_snow_day_pct: 0.0
+      5:
+        snowfall_in: null
+        snow_day_pct: null
+        seasons: 1
+        reported_days: 24
+        snow_days: 0
+        partial_snowfall_in: 0.0
+        partial_snow_day_pct: 0.0
+regional_average:
+  stations_counted: 16
+  station_ids:
+  - USC00170583
+  - USC00174324
+  - USC00190190
+  - USC00274218
+  - USC00274480
+  - USC00275868
+  - USC00275995
+  - USC00276818
+  - USC00431433
+  - USC00434261
+  - USC00434942
+  - USC00435490
+  - USC00435982
+  - USC00436335
+  - USC00437612
+  - USC00438640
+  months:
+    11:
+      snowfall_in: 7.3
+      snow_day_pct: 7.8
+      share_of_season_pct: 7.9
+    12:
+      snowfall_in: 17.3
+      snow_day_pct: 16.5
+      share_of_season_pct: 18.7
+    1:
+      snowfall_in: 21.5
+      snow_day_pct: 21.0
+      share_of_season_pct: 23.3
+    2:
+      snowfall_in: 21.3
+      snow_day_pct: 22.3
+      share_of_season_pct: 23.1
+    3:
+      snowfall_in: 18.6
+      snow_day_pct: 13.0
+      share_of_season_pct: 20.2
+    4:
+      snowfall_in: 5.9
+      snow_day_pct: 6.2
+      share_of_season_pct: 6.4
+    5:
+      snowfall_in: 0.4
+      snow_day_pct: 0.5
+      share_of_season_pct: 0.4
+  season_total_in: 92.3
+  snowiest_month: 1
+  station_snowiest_month_counts:
+    11: 0
+    12: 0
+    1: 9
+    2: 5
+    3: 2
+    4: 0
+    5: 0
+resorts_covered:
+- attitash
+- bolton-valley
+- bretton-woods
+- cranmore
+- gunstock
+- killington
+- mad-river-glen
+- magic-mountain
+- mount-snow
+- mount-sunapee
+- okemo
+- pats-peak
+- smugglers-notch
+- stowe
+- stratton
+- sugarbush
+- sugarloaf
+- sunday-river
+- wachusett-mountain
+- wildcat-mountain
+resorts_not_covered:
+- cannon-mountain
+- jay-peak
+- jiminy-peak
+- loon-mountain
+- waterville-valley

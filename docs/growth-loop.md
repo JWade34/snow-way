@@ -35,6 +35,16 @@ what already works, and every change must look solid on a phone and a desktop (`
    to see where the email box and affiliate links sit. Typical fixes: an email box (existing partial) right after the short answer
    when the only one is at the bottom of a long page; an affiliate link next to the sentence that recommends the product; a clearer
    button label. One move per page, never a pop-up, never weaken an existing call to action. Log as `kind: content`.
+4. **Score the growth pushes (loop.json `initiatives`, `backlinks`):** every push in db/growth_initiatives.yml shows
+   pages seen in search, impressions, clicks, signups, affiliate clicks and AI visits since launch and in the last 7 days.
+   Links: quality linking sites (spam score under 30) vs the launch baseline of 5 on 12/5. Add a row to the yml for every new push.
+   A search push with 0 of N pages seen in search after 14 days: request indexing for those pages first.
+4a. **Formats AI engines cite (from Bing AI Performance, docs/geo-checks/2026-12-05-copilot.md):** Copilot cites
+   how-to guides (ski trail ratings, camber vs rocker), drive routes (/getting-there), best-time pages and price-date pages,
+   not forecast pages. When choosing new pages, favor those formats: one new `/getting-there` route a week from
+   db/routes.yml (highest DataForSEO volume first, every fact sourced, then `bin/rails route_pages:drives`), and
+   answer-first explainers. Check that the most-cited pages carry the powder calendar box (`shared/calendar_cta`)
+   above the FAQ.
 4b. **Data study (one a week):** follow `docs/growth/data-studies.md`. Pick the next study from its backlog (or a
    better one from DataForSEO volume plus loop.json `query_gaps` / `citation_gaps`), build it answer-first from data in the
    repo or fetched sources only, link it from 2-3 related pages, and mark it shipped in the backlog. Seasonal studies
@@ -63,6 +73,8 @@ what already works, and every change must look solid on a phone and a desktop (`
 
 ## Monthly
 - ChatGPT citation check (same five questions, `docs/geo-checks/`). Note who gets cited and why.
+- Bing AI Performance (Copilot) read by hand: bing.com/webmasters, AI Performance, Pages tab. Save a dated note in
+  `docs/geo-checks/` (no API for this report).
 - Review slipping pages and seasonal timing (e.g. Southern Hemisphere guides before June, opening dates in October).
 
 ## Schedule (cloud routines, claude.ai/code/routines)

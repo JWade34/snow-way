@@ -3,9 +3,10 @@
 # Runs from launchd on Justin's Mac (~/Library/LaunchAgents/app.snowway.index-daily.plist). Needs the Mac awake,
 # Chrome open with the Claude extension, and Search Console signed in.
 #
-# Queue: ~/.config/snowway/index-queue.txt (one path per line, top goes first). New pages from the content log
-# on origin/main are added to the front each run. Results: ~/.config/snowway/index-done.log. Run log:
-# ~/.config/snowway/index-daily.log. Works through the queue until Google's daily quota stops it.
+# Queue: ~/.config/snowway/index-queue.txt (one path per line). New pages from the content log on origin/main are
+# added each run, then bin/index-priority sorts the queue by monthly searches, highest first.
+# Results: ~/.config/snowway/index-done.log. Run log: ~/.config/snowway/index-daily.log.
+# Works through the queue until Google's daily quota stops it.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -24,6 +25,9 @@ if git -C "$REPO" fetch -q origin main 2>/dev/null; then
         grep -qE " $path\$" "$DONE" || grep -qxF "$path" "$QUEUE" || { printf '%s\n' "$path" | cat - "$QUEUE" > "$QUEUE.tmp" && mv "$QUEUE.tmp" "$QUEUE"; }
       done
 fi
+
+# Highest value first: monthly searches per page (docs/growth/index-priority.tsv, then the content log).
+"$REPO/bin/index-priority" "$QUEUE" || true
 
 URLS="$(grep -v '^\s*$' "$QUEUE" | head -n "$BATCH" | sed 's#^#https://snowway.app#')"
 [ -z "$URLS" ] && { echo "$TODAY queue empty"; exit 0; }

@@ -65,3 +65,30 @@ los-angeles:
   airport_name: Los Angeles International Airport
   airport_coords: [33.9416, -118.4085]
   city_coords: [34.0522, -118.2437]
+montreal:
+  name: Montreal
+  airport: YUL
+  airport_name: Montréal-Trudeau International Airport
+  airport_coords: [45.4706, -73.7408]
+  city_coords: [45.5089, -73.5542]
+calgary:
+  name: Calgary
+  airport: YYC
+  airport_name: Calgary International Airport
+  airport_coords: [51.1139, -114.0203]
+  city_coords: [51.0475, -114.0625]
+las-vegas:
+  name: Las Vegas
+  airport: LAS
+  airport_name: Harry Reid International Airport
+  airport_coords: [36.0800, -115.1522]
+  city_coords: [36.1692, -115.1406]
+boise:
+  name: Boise
+  airport: BOI
+  airport_name: Boise Airport
+  airport_coords: [43.5644, -116.2228]
+  city_coords: [43.6158, -116.2017]
+# origin sources: https://en.wikipedia.org/wiki/Harry_Reid_International_Airport
+#   https://en.wikipedia.org/wiki/Las_Vegas  https://en.wikipedia.org/wiki/Boise_Airport
+#   https://en.wikipedia.org/wiki/Boise,_Idaho

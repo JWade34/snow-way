@@ -1138,3 +1138,517 @@ salt-lake-city-to-deer-valley:
     url: https://slcairport.com/parking-transportation/ground-transportation/
   - title: 'Visit Park City: Getting to Park City'
     url: https://www.visitparkcity.com/plan/getting-to-park-city/
+montreal-to-mont-tremblant:
+  origin: montreal
+  destination: Mont-Tremblant
+  resorts:
+  - mont-tremblant
+  via: Autoroute 15 and Route 117
+  main_route: Autoroute 15 (the Autoroute des Laurentides) north from Montreal across
+    Laval, past Boisbriand, Mirabel and Saint-Jérôme, then up through Saint-Sauveur,
+    Sainte-Adèle and Val-David. The autoroute ends near Sainte-Agathe-des-Monts. From
+    there Route 117, a four-lane divided highway, carries on north to Mont-Tremblant.
+    The resort is about 130 km northwest of Montreal.
+  winter_driving:
+  - 'Québec requires winter tires from December 1 to March 15 on every vehicle registered
+    in Québec, rental cars included. A winter tire must carry the winter tire pictogram
+    or be studded. The fine is $200 to $300 (CAD).'
+  - Vehicles registered outside Québec are exempt from the winter tire rule. The roads
+    don't change, so bring winter tires if you drive up from another province or the US.
+  - Studded tires are allowed on passenger vehicles from October 15 to May 1. Québec
+    advises waiting a few weeks after March 15 before switching back to all-season
+    or summer tires.
+  options:
+  - name: Montréal-Trudeau (YUL) to Mont-Tremblant shuttle
+    kind: shuttle
+    note: Run by Keolis with Tourisme Mont-Tremblant, sold through Orléans Express
+      and tremblant.ca. Last season it ran Thursday to Sunday, December 18 to April
+      5, with two round trips a day from Terminal 8, door 28 (arrivals level). In
+      2024-25 adult one-way fares started at $95 CAD, as listed. 2026-27 dates and
+      fares weren't readable on the official pages yet.
+    url: https://blogue.tremblant.ca/yul-tremblant-new-shuttle/
+  - name: Autobus Galland (Montréal to Mont-Laurier)
+    kind: bus
+    note: Intercity bus from the Gare d'autocars de Montréal (1717 rue Berri) up Route
+      117, stopping in Laval, Saint-Jérôme, Saint-Sauveur, Sainte-Adèle, Val-David
+      and Sainte-Agathe. Departures at 7:30 am and 2:30 pm daily reach Mont-Tremblant
+      (Shell, 231 rue de Saint-Jovite) at 10:20 am and 5:55 pm. The posted schedule
+      is dated August 21, 2022 and lists no fares, so confirm before you go.
+    url: https://www.galland-bus.com/en/schedules-and-routes/
+  tip: Rental cars registered in Québec must have winter tires from December 1, so
+    renting in Montreal covers the tire rule for you.
+  sources:
+  - title: 'Québec.ca: Requirements for winter tires'
+    url: https://www.quebec.ca/en/transports/traffic-road-safety/winter-road-safety/requirements-for-winter-tires
+  - title: 'Wikipedia: Quebec Autoroute 15'
+    url: https://en.wikipedia.org/wiki/Quebec_Autoroute_15
+  - title: 'Wikipedia: Quebec Route 117'
+    url: https://en.wikipedia.org/wiki/Quebec_Route_117
+  - title: 'Wikipedia: Mont Tremblant Resort'
+    url: https://en.wikipedia.org/wiki/Mont_Tremblant_Resort
+  - title: 'Tremblant blog: YUL to Tremblant shuttle, December 2025'
+    url: https://blogue.tremblant.ca/yul-tremblant-new-shuttle/
+  - title: 'Keolis: New service between Montréal airport and Tremblant, 2024'
+    url: https://www.keolisna.com/ca/newservicebetweenmontrealairporttremblant
+  - title: 'Autobus Galland: Schedules and routes'
+    url: https://www.galland-bus.com/en/schedules-and-routes/
+  - title: 'Autobus Galland: Montréal to Mont-Laurier schedule'
+    url: https://www.galland-bus.com/DATA/TRAJET/52~v~schedule-as-of-august-21st-2022.pdf
+calgary-to-lake-louise:
+  origin: calgary
+  destination: Lake Louise
+  resorts:
+  - lake-louise
+  via: Highway 1, the Trans-Canada
+  main_route: Highway 1 west from Calgary past the Highway 22 interchange for Cochrane
+    and the Highway 40 turnoff to Kananaskis, through Canmore and the Banff National
+    Park East Gate, past Banff and Castle Junction to the Lake Louise interchange.
+    The resort is at 1 Whitehorn Road, about 184 km west of Calgary.
+  winter_driving:
+  - Alberta does not require winter tires. Alberta Transportation recommends them,
+    and you are legally required to drive for road conditions. You can be ticketed
+    if you don't.
+  - 'Parks Canada requires snow tires or chains by law on the Icefields Parkway (Hwy
+    93N) and Hwy 93S in Banff from November 1 to March 31, or any time they are snow
+    or ice covered. West of Lake Louise, Highway 1 through Yoho in BC needs them from
+    October 1 to April 30.'
+  - Inside Banff National Park the limit is 90 km/h on major routes unless posted.
+    Parks Canada warns that roadside fencing does not keep all wildlife off the road.
+  options:
+  - name: Brewster Express
+    kind: bus
+    note: Daily from November 1, 2026 to April 30, 2027, stopping at Calgary Airport,
+      downtown Calgary, Canmore, Banff and Lake Louise. To Lake Louise it leaves the
+      airport at 9:30 am, 10:30 am, 2:00 pm and 6:30 pm, and downtown at 11:35 am,
+      2:35 pm and 5:35 pm. Fares aren't posted on the schedule page; round trips are
+      listed at 25% off.
+    url: https://www.pursuit.com/experiences/brewster-express/
+  - name: Lake Louise Ski Bus
+    kind: bus
+    note: Day trips from Calgary on set dates in 2026-27, starting November 27. Pickups
+      at Chinook LRT (6:45 am), 4 Ave and 3 St SW (7:05 am) and the McDonald's across
+      from WinSport (7:25 am); it leaves Lake Louise at 4:00 pm. Bus only is $55 CAD
+      same-day return or $40 one way; bus plus an adult lift ticket is $185, as listed.
+      Park passes are extra.
+    url: http://www.lakelouiseskibus.com/
+  - name: Lake Louise resort shuttles
+    kind: shuttle
+    note: Free winter shuttles from Banff hotels and from Lake Louise hotels to the
+      ski area, effective December 4, 2026. Banff pickups start at 7:20 am; returns
+      to Banff leave the resort from 12:15 pm to 6:00 pm.
+    url: https://www.skilouise.com/getting-here/by-shuttle/
+  tip: Adults need a Parks Canada pass in Banff National Park, $12.25 CAD a day as
+    listed. Kids 17 and under get in free.
+  sources:
+  - title: 'Alberta.ca: Safer winter highways'
+    url: https://www.alberta.ca/safer-winter-highways
+  - title: 'Parks Canada: Driving in Banff National Park'
+    url: https://parks.canada.ca/pn-np/ab/banff/securite-safety/conduite-driving
+  - title: 'Wikipedia: Alberta Highway 1'
+    url: https://en.wikipedia.org/wiki/Alberta_Highway_1
+  - title: 'Lake Louise Ski Resort: Getting here'
+    url: https://www.skilouise.com/getting-here/
+  - title: 'Lake Louise Ski Resort: By bus'
+    url: https://www.skilouise.com/getting-here/by-bus/
+  - title: 'Lake Louise Ski Resort: By shuttle'
+    url: https://www.skilouise.com/getting-here/by-shuttle/
+  - title: 'Pursuit: Brewster Express'
+    url: https://www.pursuit.com/experiences/brewster-express/
+  - title: Lake Louise Ski Bus
+    url: http://www.lakelouiseskibus.com/
+  - title: 'Parks Canada: Banff fees'
+    url: https://parks.canada.ca/pn-np/ab/banff/visit/tarifs-fees
+  - title: 'Parks Canada: Admission'
+    url: https://parks.canada.ca/voyage-travel/admission
+los-angeles-to-big-bear:
+  origin: los-angeles
+  destination: Big Bear Lake
+  resorts:
+  - bear-mountain
+  - snow-summit
+  via: I-10, SR-210 and SR-330
+  main_route: I-10 east toward Redlands, then SR-210 to SR-330 in Highland. SR-330
+    (City Creek Road) climbs about 15 miles to SR-18 in Running Springs. Then SR-18
+    east past Snow Valley and across Big Bear Dam into the City of Big Bear Lake.
+  winter_driving:
+  - 'California chain controls: R-1 means chains unless you have snow tires on at
+    least two drive wheels; R-2 means chains unless you have 4WD/AWD with snow tires
+    on all four; R-3 means chains on every vehicle. 4WD and AWD drivers still have
+    to carry chains.'
+  - Visit Big Bear says all drivers must carry chains or cables from November 1 through
+    April 25, and Caltrans can stop and check vehicles during storms. Studded tires
+    don't count as chains, and a rental company's no-chains rule is no excuse.
+  - Big Bear Mountain Resort says the SR-330 and SR-18 route can get very congested
+    on peak-season weekends. SR-38 through Redlands is less congested, has fewer
+    switchbacks and takes about 20 minutes longer.
+  - There are three ways up, and chains can be required on one and not another. Visit
+    Big Bear does not recommend SR-18 through Waterman Canyon in snow. Check Caltrans
+    QuickMap or call 800-427-7623.
+  options:
+  - name: Mountain Transit Route 5 (Off the Mountain)
+    kind: bus
+    note: Monday, Wednesday and Friday only. Uphill buses leave the San Bernardino
+      Transit Center at 10:15 am and 3:05 pm, stop at the Santa Fe Depot Metrolink
+      station 10 minutes later, and reach Big Bear about 11:45 am and 4:35 pm. $10
+      one way San Bernardino to Big Bear, as listed. Schedule posted for May 1 to
+      December 31, 2026; the 2027 schedule is not posted yet.
+    url: https://www.mountaintransit.org/routes/big-bear-otm-route-5/
+  - name: Sports Basement Ski Bus
+    kind: bus
+    note: To Snow Summit from South Bay, Long Beach or Orange County on select Saturdays
+      and Sundays, December 5, 2026 to March 28, 2027. $80 per seat per day, as listed
+      for the 2026-27 season.
+    url: https://www.bigbearmountainresort.com/transportation
+  tip: The resort does not put chains on for you and sells only a few at the Snow
+    Valley Sport Shop. Buy chains before you leave the valley and practice once at
+    home.
+  sources:
+  - title: 'Caltrans: Chain controls'
+    url: https://dot.ca.gov/travel/winter-driving-tips/chain-controls
+  - title: 'Wikipedia: California State Route 330'
+    url: https://en.wikipedia.org/wiki/California_State_Route_330
+  - title: 'Wikipedia: California State Route 18'
+    url: https://en.wikipedia.org/wiki/California_State_Route_18
+  - title: 'Visit Big Bear: Directions from Southern California'
+    url: https://www.bigbear.com/travel-tools/maps/from-so-cal/
+  - title: 'Visit Big Bear: Roads to Big Bear'
+    url: https://www.bigbear.com/roads-to-big-bear/
+  - title: 'Visit Big Bear: Winter driving safety'
+    url: https://www.bigbear.com/travel-tools/winter-driving-safety/
+  - title: 'Big Bear Mountain Resort: Getting here'
+    url: https://www.bigbearmountainresort.com/transportation
+  - title: 'Big Bear Mountain Resort: Plan ahead before traveling to the mountains'
+    url: https://www.bigbearmountainresort.com/transportation/highway-38-closure
+  - title: 'Big Bear Mountain Resort: Snow chains and cables'
+    url: https://www.bigbearmountainresort.com/transportation/snow-chains
+  - title: 'Mountain Transit: Big Bear OTM Route 5'
+    url: https://www.mountaintransit.org/routes/big-bear-otm-route-5/
+  - title: 'Mountain Transit: Fares and rates'
+    url: https://www.mountaintransit.org/fare-rates/
+reno-to-mammoth:
+  origin: reno
+  destination: Mammoth Lakes
+  resorts:
+  - mammoth-mountain
+  via: I-580 and US-395
+  main_route: I-580/US-395 south from Reno through Washoe Valley to Carson City, then
+    US-395 south through Minden and Gardnerville to the California line at Topaz Lake.
+    In California, US-395 crosses Devil's Gate Pass to Walker, then Bridgeport, Conway
+    Summit, Lee Vining and June Lake Junction, over Deadman Summit, and west on CA-203
+    into Mammoth Lakes.
+  winter_driving:
+  - 'California chain controls: R-1 means chains unless you have snow tires on at
+    least two drive wheels; R-2 means chains unless you have 4WD/AWD with snow tires
+    on all four; R-3 means chains on every vehicle. 4WD and AWD drivers still have
+    to carry chains.'
+  - US-395 climbs over Devil's Gate Pass (7,519 ft), Conway Summit (8,138 ft, the
+    highest point on any US highway in California) and Deadman Summit (about 8,040
+    ft) on the way to Mammoth.
+  - Caltrans closed the trans-Sierra passes for the winter on November 20, 2026, including
+    Sonora Pass (CA-108), Monitor Pass (CA-89) and Tioga Pass (CA-120 W at Lee Vining).
+    US-395 is the way in. CA-203 past Mammoth Mountain Lodge is also closed.
+  - Visit Mammoth warns that winter trips can mean snowstorms, chain controls and fast-changing
+    roads. Check Caltrans QuickMap or call 800-427-7623.
+  options:
+  - name: Eastern Sierra Transit 395 Reno
+    kind: bus
+    note: Daily bus from Reno to Mammoth Lakes. Southbound leaves the Reno-Sparks
+      Greyhound station at 1:30 pm and Reno airport (outside Door D) at 1:40 pm, stops
+      in Carson City, Walker, Bridgeport and Lee Vining, and reaches the Tavern Road
+      Park and Ride in Mammoth at 5:15 pm. $46 one way for adults, as listed on the
+      2025-26 winter map. Book online at least 2 hours ahead. No service on some holidays,
+      including Thanksgiving, Christmas and New Year's Day.
+    url: https://www.estransit.com/lone-pine-to-reno-395-north
+  tip: The bus leaves from Reno airport, so you can fly into Reno and reach Mammoth
+    without a car. Book ahead, since walk-on seats are limited.
+  sources:
+  - title: 'Caltrans: Chain controls'
+    url: https://dot.ca.gov/travel/winter-driving-tips/chain-controls
+  - title: 'Caltrans District 9: SR 120 W, SR 120 E, SR 158, SR 108 winter closure, 2026'
+    url: https://dot.ca.gov/caltrans-near-me/district-9/district-9-news/2026_11_20_sr120w_sr120e_sr158_sr108_winter_closure
+  - title: 'Wikipedia: U.S. Route 395 in Nevada'
+    url: https://en.wikipedia.org/wiki/U.S._Route_395_in_Nevada
+  - title: 'Wikipedia: U.S. Route 395 in California'
+    url: https://en.wikipedia.org/wiki/U.S._Route_395_in_California
+  - title: 'Visit Mammoth: Driving'
+    url: https://www.visitmammoth.com/travel-info/driving/
+  - title: 'Eastern Sierra Transit: Lone Pine to Reno (395 North)'
+    url: https://www.estransit.com/lone-pine-to-reno-395-north
+  - title: 'Eastern Sierra Transit: 395 Reno brochure'
+    url: https://www.estransit.com/hwy-395-reno-route
+  - title: 'Eastern Sierra Transit: 2026 winter transit map'
+    url: https://www.estransit.com/files/ed370f9e7/2026WinterTransitMap_Brochure.pdf
+# Researched 2026-12-05. Shared I-70 and Vermont facts are copied from
+# denver-to-vail, boston-to-stowe, burlington-to-stowe and new-york-to-killington,
+# with their sources.
+denver-to-beaver-creek:
+  origin: denver
+  destination: Beaver Creek
+  resorts:
+  - beaver-creek
+  via: I-70 over Vail Pass
+  main_route: I-70 west through the Eisenhower-Johnson Tunnel, past Frisco, over
+    Vail Pass (about 10,660 ft) and through Vail to exit 167 for Avon. From the exit,
+    go south through Avon's roundabouts to the Beaver Creek welcome gate. The resort
+    sits about 2 miles south of Avon.
+  winter_driving:
+  - 'Colorado''s Traction Law is enforced on I-70 between Morrison and Dotsero from
+    September 1 to May 31: tires need at least 3/16 inch of tread and must be all-weather
+    or winter tires (M+S or mountain-snowflake), or you must carry chains or an approved
+    traction device. AWD or 4WD is recommended.'
+  - 'In bad storms CDOT can call the Passenger Vehicle Chain Law, the last step before
+    a closure: every vehicle needs chains or an approved device.'
+  - CDOT says I-70 is busiest on holidays, school breaks and January and February
+    weekends. Westbound peaks Friday 2 to 7 pm; eastbound peaks Sunday 3 to 6 pm,
+    building from late morning.
+  options:
+  - name: Epic Mountain Express
+    kind: shuttle
+    note: Shared shuttles from Denver International Airport to Beaver Creek, with
+      hourly departures in winter. Listed at $79 to $139 per person each way in winter.
+      The 2026-27 Denver schedule runs November 15, 2026 to April 30, 2027. Private
+      rides are also offered.
+    url: https://www.epicmountainexpress.com/beaver-creek-shuttles
+  - name: Bustang West Line (CDOT)
+    kind: bus
+    note: Coach from Denver Union Station toward Glenwood Springs, with stops including
+      Federal Center, Idaho Springs, Frisco, Vail, Avon and Eagle.
+    url: https://www.ridebustang.com/
+  - name: Pegasus (CDOT)
+    kind: bus
+    note: Year-round express van from Union Station to Avon, stopping at Federal Center,
+      Idaho Springs, Frisco and Vail.
+    url: https://www.ridebustang.com/
+  - name: Avon Transit
+    kind: bus
+    note: Free buses around Avon, with a stop at the Elk Lot. Free resort shuttles
+      run from the Elk and Bear lots to the Covered Bridge in the village, 5:30 am
+      to 1 am daily.
+    url: https://www.beavercreek.com/explore-the-resort/planning-your-stay/getting-here
+  fly_closer:
+  - airport: Eagle County Regional (EGE)
+    note: About 30 minutes from Beaver Creek. The 2026-27 winter schedule lists flights
+      from cities including Atlanta (Delta), Chicago (United and American), Dallas/Fort
+      Worth (American) and Denver (United). Epic Mountain Express lists winter shuttles
+      from EGE at $49 to $69 per person.
+  tip: 'Winter day parking in the Elk and Bear lots is $13 per vehicle before 1 pm
+    and free after 1 pm. No overnight parking is allowed.'
+  sources:
+  - title: 'CDOT: Traction Law'
+    url: https://www.codot.gov/travel/winter-driving/tractionlaw
+  - title: 'CDOT: How to avoid I-70 ski traffic'
+    url: https://www.codot.gov/programs/dmo/how-to-avoid-i-70-ski-traffic-like-a-pro
+  - title: 'Wikipedia: Interstate 70 in Colorado'
+    url: https://en.wikipedia.org/wiki/Interstate_70_in_Colorado
+  - title: 'Wikipedia: Avon, Colorado'
+    url: https://en.wikipedia.org/wiki/Avon,_Colorado
+  - title: 'Beaver Creek: Getting here and parking'
+    url: https://www.beavercreek.com/explore-the-resort/planning-your-stay/getting-here
+  - title: 'Epic Mountain Express: Beaver Creek shuttles'
+    url: https://www.epicmountainexpress.com/beaver-creek-shuttles
+  - title: 'Epic Mountain Express: Schedules'
+    url: https://www.epicmountainexpress.com/schedules
+  - title: 'Wikipedia: Bustang'
+    url: https://en.wikipedia.org/wiki/Bustang
+  - title: 'Fly EGE: Seasonal schedule'
+    url: https://flyege.com/seasonal-schedule/
+new-york-to-stowe:
+  origin: new-york
+  destination: Stowe
+  resorts:
+  - stowe
+  via: I-95, I-91, I-89 and VT-100
+  main_route: 'One route: I-95 to New Haven, then I-91 north through Hartford and
+    Springfield and up the Connecticut River into Vermont. At White River Junction
+    take I-89 northwest through Montpelier to exit 10 at Waterbury, then VT-100 north
+    about 10 miles to Stowe village, where VT-108 (the Mountain Road) climbs to the
+    resort.'
+  winter_driving:
+  - VT-108 through Smugglers' Notch, above the resort, is too steep and winding to
+    plow and is closed from about late October to May. Come in from Waterbury on VT-100.
+  - 'VTrans follows a "safe roads at safe speeds" policy: expect snow on the road
+    during a storm, since roads aren''t bare until it ends. Interstates are cleared
+    before rural highways.'
+  - Plow routes can take 1.5 to 2 hours to loop, so slow down and check newengland511.org.
+  options:
+  - name: Amtrak Vermonter
+    kind: train
+    note: Daily train between Washington, DC and St. Albans through New York and Springfield.
+      It stops at Waterbury-Stowe station.
+    url: https://www.amtrak.com/vermonter-train
+  - name: RCT Route 100 Commuter
+    kind: bus
+    note: Weekday bus, no holidays, linking Waterbury and Stowe Town Hall. It lists
+      a Waterbury train station stop, but shows no time for it. It is commuter-timed,
+      so check that it lines up with your train.
+    url: https://www.riderct.org/route/route-100-commuter/
+  - name: Mountain Road Shuttle
+    kind: shuttle
+    note: Once you're in Stowe, this free shuttle loops through the village and up
+      the Mountain Road to the resort and Spruce Peak, November 27, 2026 to April
+      4, 2027.
+    url: https://gostowe.com/mountain-road-shuttle/
+  fly_closer:
+  - airport: Burlington International (BTV)
+    note: About 45 minutes from Stowe, with direct flights from New York JFK and LaGuardia
+      and from Newark.
+  tip: Leave VT-100 at Waterbury on the way home too; Smugglers' Notch stays gated
+    all winter.
+  sources:
+  - title: 'Wikipedia: Interstate 91'
+    url: https://en.wikipedia.org/wiki/Interstate_91
+  - title: 'Wikipedia: Interstate 89'
+    url: https://en.wikipedia.org/wiki/Interstate_89
+  - title: 'Wikipedia: Vermont Route 100'
+    url: https://en.wikipedia.org/wiki/Vermont_Route_100
+  - title: 'Wikipedia: Vermont Route 108'
+    url: https://en.wikipedia.org/wiki/Vermont_Route_108
+  - title: 'VTrans: Snow and ice control FAQ'
+    url: https://vtrans.vermont.gov/operations/winter-maintenance/faq
+  - title: Amtrak Vermonter
+    url: https://www.amtrak.com/vermonter-train
+  - title: 'RCT: Route 100 Commuter'
+    url: https://www.riderct.org/route/route-100-commuter/
+  - title: 'Go Stowe: Mountain Road Shuttle'
+    url: https://gostowe.com/mountain-road-shuttle/
+  - title: 'Go Stowe: Traveling to Stowe by air'
+    url: https://gostowe.com/traveling-to-stowe-by-air
+las-vegas-to-brian-head:
+  origin: las-vegas
+  destination: Brian Head
+  resorts:
+  - brian-head
+  via: I-15 and UT-143
+  main_route: I-15 north past Mesquite, through the Virgin River Gorge in the corner
+    of Arizona, then through St. George and Cedar City to exit 75 at Parowan. From
+    there UT-143 climbs about 14 miles up Parowan Canyon to Brian Head, Utah's highest
+    town at close to 10,000 feet.
+  winter_driving:
+  - 'Brian Head Resort says UDOT requires traction devices during severe winter weather.
+    When the rule is on, UDOT wants 3PMSF tires or chains on all drive tires for 2WD
+    cars, and M+S or 3PMSF tires or chains on two drive tires for 4WD and AWD.'
+  - UT-143 grades reach 13% in places, and RVs and semis are not recommended. Check
+    UDOT Traffic or dial 511 before you head up from Parowan.
+  - The National Park Service says UT-143 past Brian Head is plowed during daylight
+    hours, can be cut off briefly during and right after heavy storms, and snow tires
+    or chains are generally required from November 30 to March 1.
+  - UT-148 and the Rim Road through Cedar Breaks close for the winter, so UT-143 from
+    Parowan is the way in.
+  options:
+  - name: Salt Lake Express
+    kind: shuttle
+    note: Shuttle from the Las Vegas airport to Cedar City (Southern Utah University,
+      1001 W University Blvd). Three departures listed for December 6, 2026, at 12:30
+      am, 6:30 am and 1:00 pm. $64 per adult one way, as listed. You still need a ride
+      from Cedar City up to Brian Head.
+    url: https://saltlakeexpress.com/shuttle/las-vegas-to-cedar-city/
+  - name: St. George Shuttle
+    kind: shuttle
+    note: Runs from the Las Vegas airport to St. George 7 days a week, with stops in
+      Mesquite and Beaver Dam. Brian Head Resort lists it as serving Brian Head, but
+      the operator's site shows no Brian Head stop, so call 435-628-8320 to check.
+    url: https://www.stgshuttle.com/
+  - name: Brian Head Express Shuttle
+    kind: shuttle
+    note: Brian Head Resort lists it for daily round-trip shuttles from Cedar City to
+      the resort, plus rides to area lodging. Its site did not show a schedule or fares.
+    url: https://brianheadshuttle.com/
+  - name: Brian Head Drivers
+    kind: shuttle
+    note: Private rides to Brian Head from Cedar City, St. George, Las Vegas and Salt
+      Lake City airports. Local rides from $30 and 10% off round trips, as listed.
+      Open daily November through May.
+    url: https://www.brianheaddrivers.com/
+  fly_closer:
+  - airport: Cedar City Regional (CDC)
+    note: Delta Connection flies from Salt Lake City. Brian Head shuttles and private
+      drivers pick up in Cedar City.
+  tip: Brian Head says there is no public transit up the canyon, so if you take the
+    bus to Cedar City, book the last leg to the resort before you leave.
+  sources:
+  - title: 'Brian Head Resort: Getting here'
+    url: https://www.brianhead.com/getting-here/
+  - title: 'Brian Head Resort: Plan your trip, getting here'
+    url: https://www.brianhead.com/plan-your-trip/getting-here/
+  - title: 'Wikipedia: Utah State Route 143'
+    url: https://en.wikipedia.org/wiki/Utah_State_Route_143
+  - title: 'Wikipedia: Interstate 15 in Arizona'
+    url: https://en.wikipedia.org/wiki/Interstate_15_in_Arizona
+  - title: 'UDOT: Snow tire, chain and traction device requirements'
+    url: https://connect.udot.utah.gov/public/snow-tire-and-chain-up-requirements/
+  - title: 'Cedar Breaks National Monument: Winter access'
+    url: https://www.nps.gov/cebr/planyourvisit/winter-access.htm
+  - title: 'Town of Brian Head: Road conditions'
+    url: https://brianheadtown.utah.gov/road-conditions
+  - title: 'Salt Lake Express: Las Vegas to Cedar City'
+    url: https://saltlakeexpress.com/shuttle/las-vegas-to-cedar-city/
+  - title: St. George Shuttle
+    url: https://www.stgshuttle.com/
+  - title: Brian Head Drivers
+    url: https://www.brianheaddrivers.com/
+  - title: 'Wikipedia: Cedar City Regional Airport'
+    url: https://en.wikipedia.org/wiki/Cedar_City_Regional_Airport
+boise-to-sun-valley:
+  origin: boise
+  destination: Sun Valley
+  resorts:
+  - sun-valley
+  via: I-84, US-20 and ID-75
+  main_route: I-84 east to exit 95 at Mountain Home, then US-20 east over Cat Creek
+    Summit and through Fairfield to Timmerman Junction. Turn north on ID-75 through
+    Bellevue, Hailey and Ketchum, then take Sun Valley Road from Ketchum into Sun Valley.
+  winter_driving:
+  - ITD closes US-20 between Mountain Home and Fairfield in bad storms. In January
+    2024 whiteouts shut 36 miles from Anderson Dam Road to Fairfield overnight, and
+    in February 2025 ITD closed the road from Anderson Dam Road to Hill City for a
+    day of snow removal.
+  - An avalanche closed US-20 near Cat Creek Summit for about three hours in February
+    2019. ITD warns of gusty winds and drifting snow on this stretch.
+  - Visit Sun Valley says that if US-20 is snow covered or icy, stay on I-84 east to
+    US-26, then go north on ID-75 at Shoshone. Check 511.idaho.gov before you pick
+    a route.
+  options:
+  - name: Salt Lake Express
+    kind: shuttle
+    note: The Wood River Valley transportation list (updated August 5, 2026) names
+      it as the Boise to Sun Valley shuttle. It stops at the Sun Valley Resort front
+      door and at St. Luke's in Ketchum. We could not confirm a current Boise schedule
+      or fare, so check its site or call 208-405-0908.
+    url: https://saltlakeexpress.com/
+  - name: Sun Valley Resort airport shuttle
+    kind: shuttle
+    note: Free for resort guests from Friedman Memorial (SUN) in Hailey. Reserve with
+      Bell Service at (208) 622-2122 to be sure of a seat.
+    url: https://www.sunvalley.com/about/getting-here
+  fly_closer:
+  - airport: Friedman Memorial, Hailey (SUN)
+    note: Delta flies daily from Salt Lake City and United daily from Denver, year-round.
+      Winter 2026-27 adds Alaska from Seattle and San Diego, United from Los Angeles,
+      San Francisco and Chicago, Delta from Los Angeles and Seattle, and American from
+      Chicago and Phoenix (American runs December 17 to April 5). Schedule as listed
+      August 21, 2026.
+  tip: Sun Valley Express no longer runs between Boise and Sun Valley as of May 2026,
+    so older guides that list it are out of date.
+  sources:
+  - title: 'Wikipedia: U.S. Route 20 in Idaho'
+    url: https://en.wikipedia.org/wiki/U.S._Route_20_in_Idaho
+  - title: 'Wikipedia: Idaho State Highway 75'
+    url: https://en.wikipedia.org/wiki/Idaho_State_Highway_75
+  - title: 'Wikipedia: Fairfield, Idaho'
+    url: https://en.wikipedia.org/wiki/Fairfield,_Idaho
+  - title: 'ITD: US-20 closed for snow removal, Feb 2025'
+    url: https://itd.idaho.gov/news/itd-to-temporarily-close-section-of-us-20-tomorrow-for-snow-removal/
+  - title: 'Idaho Statesman via Yahoo: Whiteouts close US-20, Jan 2024'
+    url: https://www.yahoo.com/news/whiteout-conditions-close-stretch-idaho-000507818.html
+  - title: 'KTVB: Avalanche closes US-20, Feb 2019'
+    url: https://www.ktvb.com/article/traffic/avalanche-forces-closure-of-highway-between-mountain-home-and-fairfield/277-1394a056-3ace-40f1-9cb3-f60f9b31803a
+  - title: 'Visit Sun Valley: How to get to Sun Valley'
+    url: https://visitsunvalley.com/searching-for-sun-valley/how-to-get-to-sun-valley-idaho/
+  - title: 'Visit Sun Valley: Wood River Valley transportation information, Aug 2026'
+    url: https://visitsunvalley.com/wp-content/uploads/2026/08/WRV-Transportation-Information_updated-08.05.26.pdf
+  - title: 'Salt Lake Express: Sun Valley stop'
+    url: https://saltlakeexpress.com/destination/sun-valley-id/
+  - title: 'Sun Valley Resort: Getting here'
+    url: https://www.sunvalley.com/about/getting-here
+  - title: 'Fly Sun Valley Alliance: Winter 2026-27 nonstop schedule'
+    url: https://iflysun.com/wp-content/uploads/2026/08/FSVA_WinterSchedule_26_27-scaled.jpg
