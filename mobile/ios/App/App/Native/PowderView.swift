@@ -14,13 +14,25 @@ struct PowderView: View {
     @State private var query = ""
     @State private var results: [PowderRow] = []
     @State private var pickTick = 0
+    @State private var scrolled = false
     @Namespace private var zoom
 
     var body: some View {
         NavigationStack(path: $router.powderPath) {
             ScrollViewReader { proxy in
             ScrollView {
-                Color.clear.frame(height: 0).id("top")
+                VStack(spacing: 12) {
+                    TabTitle(title: "Powder", scrolled: $scrolled) {
+                        passMenu
+                        Button { router.powderPath.append(SnowMapView.route) } label: { Image(systemName: "map").headerCircle() }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel("Snow map")
+                    }
+                    SearchBox(prompt: "Find a resort", text: $query).padding(.horizontal)
+                }
+                .id("top") // tapping the tab again scrolls here
+                .readableColumn()
+                .padding(.bottom, 12)
                 if !query.isEmpty {
                     SearchResults(rows: results)
                 } else {
@@ -37,19 +49,12 @@ struct PowderView: View {
             }
             }
             .background(Brand.ink)
-            .navigationTitle("Powder")
+            .tabTitleBar("Powder", scrolled: scrolled)
             .navigationDestination(for: String.self) { slug in
                 if slug == SnowMapView.route { SnowMapView(store: store) }
                 else if slug.hasPrefix("open:") { ResortDetailView(slug: String(slug.dropFirst(5))) }
                 else { ResortDetailView(slug: slug).zoomDestination(slug, in: zoom) }
             }
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { router.powderPath.append(SnowMapView.route) } label: { Image(systemName: "map") }
-                        .accessibilityLabel("Snow map")
-                }
-            }
-            .searchable(text: $query, prompt: "Find a resort")
             .task(id: query) { await search() }
             .onReceive(NotificationCenter.default.publisher(for: .snowWayPassChanged)) { _ in Task { await store.follow() } }
             .refreshable { await store.load(force: true) }
@@ -81,13 +86,6 @@ struct PowderView: View {
 
     @ViewBuilder private var content: some View {
         VStack(spacing: 16) {
-            PassChips(selected: store.pass) { choice in
-                pickTick += 1
-                Analytics.capture("pass_picked", ["new_pass": choice.rawValue, "placement": "powder"])
-                Task { await store.choose(choice) }
-            }
-            .padding(.top, 4)
-
             switch store.phase {
             case .loading:
                 VStack(spacing: 16) {
@@ -105,6 +103,30 @@ struct PowderView: View {
         }
         .padding(.bottom, 24)
         .readableColumn()
+    }
+
+    // Your pass, on the title line: every resort, or only the ones your pass covers.
+    private var passMenu: some View {
+        Menu {
+            Picker("Pass", selection: Binding(get: { store.pass }, set: { choice in
+                pickTick += 1
+                Analytics.capture("pass_picked", ["new_pass": choice.rawValue, "placement": "powder"])
+                Task { await store.choose(choice) }
+            })) {
+                ForEach(PassChoice.allCases) { choice in
+                    Text(choice == .all ? "All resorts" : "\(choice.label) pass").tag(choice)
+                }
+            }
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "ticket.fill").foregroundStyle(Brand.snow)
+                Text(store.pass == .all ? "All resorts" : store.pass.label).foregroundStyle(.white).lineLimit(1)
+                Image(systemName: "chevron.down").font(.caption2.weight(.bold)).foregroundStyle(Brand.label)
+            }
+            .headerPill()
+        }
+        .accessibilityLabel("Pass: \(store.pass == .all ? "all resorts" : store.pass.label)")
+        .accessibilityHint("Show only resorts on your pass")
     }
 
     @ViewBuilder private var ranking: some View {

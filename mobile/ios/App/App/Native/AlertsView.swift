@@ -105,6 +105,7 @@ struct AlertsView: View {
     @State private var store = AlertsStore()
     @State private var crews = CrewsStore()
     @State private var path: [String] = []
+    @State private var scrolled = false
     @State private var adding = false
     @State private var pass: PassChoice = .saved
     @Environment(\.scenePhase) private var scenePhase
@@ -113,6 +114,7 @@ struct AlertsView: View {
     var body: some View {
         NavigationStack(path: $path) {
             ScrollView {
+                TabTitle(title: "Alerts", scrolled: $scrolled) { EmptyView() }.readableColumn()
                 VStack(alignment: .leading, spacing: 22) {
                     switch store.phase {
                     case .loading:
@@ -132,7 +134,7 @@ struct AlertsView: View {
             .onReceive(NotificationCenter.default.publisher(for: .snowWayTabReselected)) { note in
                 if note.object as? Int == 4 { path = [] } // tapping this tab again: back to its main screen
             }
-            .navigationTitle("Alerts")
+            .tabTitleBar("Alerts", scrolled: scrolled)
             .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug) }
             .toolbarBackground(.hidden, for: .navigationBar)
             .refreshable { await store.load() }

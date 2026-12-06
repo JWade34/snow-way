@@ -74,12 +74,21 @@ final class CrewsStore {
 // The Crew tab: your crews as cards (this week's pick, who's in), with sharing to the group chat up front.
 struct CrewsView: View {
     @State private var creating = false
+    @State private var scrolled = false
     @State private var store = CrewsStore()
     @State private var pasteMiss = false
     @State private var shareTick = 0
 
     var body: some View {
         ScrollView {
+            TabTitle(title: "Crew", scrolled: $scrolled) {
+                if !store.crews.isEmpty {
+                    Button { creating = true } label: { Image(systemName: "plus").headerCircle() }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Start a crew")
+                }
+            }
+            .readableColumn()
             VStack(spacing: 16) {
                 if !store.loaded {
                     Color.clear.frame(height: 0).onAppear { Analytics.screen("crew") }
@@ -110,6 +119,7 @@ struct CrewsView: View {
         .onReceive(NotificationCenter.default.publisher(for: .snowWayNewCrew)) { _ in AppShell.pendingNewCrew = false; creating = true }
         .task { if AppShell.pendingNewCrew { AppShell.pendingNewCrew = false; creating = true } }
         .background(Brand.ink)
+        .tabTitleBar("Crew", scrolled: scrolled)
         .tint(.white)
         .refreshable { await store.load() }
         .onAppear { Task { await store.load() } }

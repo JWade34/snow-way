@@ -91,11 +91,8 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         vc.hidesBar = ownStack
         let nav = UINavigationController(rootViewController: vc)
         nav.tabBarItem = UITabBarItem(title: title, image: UIImage(systemName: symbol), tag: 0)
-        // Powder and Near me use SwiftUI's own NavigationStack; the Crew list uses this one.
-        if !ownStack {
-            vc.title = title
-            nav.navigationBar.prefersLargeTitles = true
-        }
+        // Powder and Near me use SwiftUI's own NavigationStack; the Crew list uses this one, with its own big title
+        // row in the page (TabTitle), so the bar stays small and the title fades in as the page scrolls.
         return nav
     }
 

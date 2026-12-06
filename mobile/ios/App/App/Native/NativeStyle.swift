@@ -530,3 +530,86 @@ struct OfflineNote: View {
         .accessibilityElement(children: .combine)
     }
 }
+
+// A tab's big title with its controls on the same line, right side (the system's large title can't hold them).
+// Pair with .tabTitleBar(title, scrolled:) so the small title fades into the bar once this scrolls away.
+struct TabTitle<Trailing: View>: View {
+    let title: String
+    @Binding var scrolled: Bool
+    @ViewBuilder var trailing: Trailing
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 10) {
+            Text(title).font(.largeTitle.weight(.bold)).foregroundStyle(.white)
+                .lineLimit(1).minimumScaleFactor(0.8)
+                .accessibilityAddTraits(.isHeader)
+            Spacer(minLength: 12)
+            trailing
+        }
+        .padding(.horizontal, sizeClass == .regular ? 20 : 16) // lines up with the system's large titles
+        .padding(.top, -4)
+        .onGeometryChange(for: Bool.self) { $0.frame(in: .scrollView).maxY < 0 } action: { scrolled = $0 }
+    }
+}
+
+extension View {
+    // The bar above a TabTitle: empty until the big title scrolls away, then the small title, like the system's.
+    func tabTitleBar(_ title: String, scrolled: Bool) -> some View {
+        navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Text(title).font(.headline).foregroundStyle(.white)
+                        .opacity(scrolled ? 1 : 0).animation(.easeOut(duration: 0.15), value: scrolled)
+                        .accessibilityHidden(!scrolled)
+                }
+            }
+    }
+
+    // The capsule look for a control on a TabTitle line (a place, a pass).
+    func headerPill() -> some View {
+        font(.subheadline.weight(.semibold))
+            .padding(.horizontal, 12).padding(.vertical, 8)
+            .background(.white.opacity(0.1), in: Capsule())
+            .overlay(Capsule().strokeBorder(.white.opacity(0.14)))
+            .contentShape(Capsule())
+    }
+
+    // A round icon button on a TabTitle line (the snow map, "+").
+    func headerCircle() -> some View {
+        font(.body.weight(.semibold)).foregroundStyle(.white)
+            .frame(width: 38, height: 38)
+            .background(.white.opacity(0.1), in: Circle())
+            .overlay(Circle().strokeBorder(.white.opacity(0.14)))
+            .contentShape(Circle())
+    }
+}
+
+// The search box under a TabTitle: a soft capsule with a magnifier and a clear button.
+struct SearchBox: View {
+    let prompt: String
+    @Binding var text: String
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass").foregroundStyle(Brand.label)
+            TextField("", text: $text, prompt: Text(verbatim: prompt).foregroundStyle(Brand.muted))
+                .focused($focused)
+                .foregroundStyle(.white)
+                .submitLabel(.search)
+                .autocorrectionDisabled()
+            if !text.isEmpty {
+                Button { text = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Brand.label) }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Clear search")
+            }
+        }
+        .padding(.horizontal, 14).padding(.vertical, 11)
+        .background(.white.opacity(0.08), in: Capsule())
+        .overlay(Capsule().strokeBorder(.white.opacity(0.12)))
+        .contentShape(Capsule())
+        .onTapGesture { focused = true }
+    }
+}

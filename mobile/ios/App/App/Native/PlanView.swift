@@ -264,6 +264,7 @@ struct PlanView: View {
     @State private var startingTrip = false
     @State private var tripFailed = false
     @State private var tick = 0
+    @State private var scrolled = false
     @Namespace private var zoom
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -271,6 +272,7 @@ struct PlanView: View {
         NavigationStack(path: $path) {
             ScrollViewReader { proxy in
             ScrollView {
+                TabTitle(title: "Plan a trip", scrolled: $scrolled) { EmptyView() }.readableColumn()
                 VStack(alignment: .leading, spacing: 22) {
                     if !store.trips.isEmpty { yourTrips }
                     planner
@@ -308,7 +310,7 @@ struct PlanView: View {
                 store.crewToken = token
                 Task { await reload(all: true) }
             }
-            .navigationTitle("Plan a trip")
+            .tabTitleBar("Plan a trip", scrolled: scrolled)
             .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug).zoomDestination(slug, in: zoom) }
             .toolbarBackground(.hidden, for: .navigationBar)
             .refreshable { await reload(all: true, force: true) }

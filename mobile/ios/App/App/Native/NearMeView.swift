@@ -173,24 +173,13 @@ struct NearMeView: View {
     @State private var router = NativeRouter.shared
     @State private var picking = false
     @State private var scrolled = false
-    @Environment(\.horizontalSizeClass) private var sizeClass
     @Namespace private var zoom
 
     var body: some View {
         NavigationStack(path: $router.nearPath) {
             ScrollViewReader { proxy in
             ScrollView {
-                Color.clear.frame(height: 0).id("top")
-                // The big title with the place on the same line, right side (the system title can't hold a button).
-                HStack(alignment: .firstTextBaseline) {
-                    Text("Near me").font(.largeTitle.weight(.bold)).foregroundStyle(.white)
-                        .accessibilityAddTraits(.isHeader)
-                    Spacer(minLength: 12)
-                    placeButton
-                }
-                .padding(.horizontal, sizeClass == .regular ? 20 : 16) // lines up with the other tabs' big titles
-                .padding(.top, -4) // the same height as the other tabs' big titles
-                .onGeometryChange(for: Bool.self) { $0.frame(in: .scrollView).maxY < 0 } action: { scrolled = $0 }
+                TabTitle(title: "Near me", scrolled: $scrolled) { placeButton }.id("top") // tapping the tab again scrolls here
                 VStack(alignment: .leading, spacing: 14) {
                     switch store.phase {
                     case .loading:
@@ -216,13 +205,7 @@ struct NearMeView: View {
             }
             }
             .background(Brand.ink)
-            .navigationTitle("Near me")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .principal) { // the small title once the big one scrolls away, like the other tabs
-                    Text("Near me").font(.headline).foregroundStyle(.white).opacity(scrolled ? 1 : 0).animation(.easeOut(duration: 0.15), value: scrolled)
-                }
-            }
+            .tabTitleBar("Near me", scrolled: scrolled)
             .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug).zoomDestination(slug, in: zoom) }
             .refreshable { await store.refresh() }
             .onAppear { store.start(); Analytics.screen("near_me") }
@@ -249,14 +232,9 @@ struct NearMeView: View {
                 Text(name).foregroundStyle(.white).lineLimit(1)
                 Image(systemName: "chevron.down").font(.caption2.weight(.bold)).foregroundStyle(Brand.label)
             }
-            .font(.subheadline.weight(.semibold))
-            .padding(.horizontal, 12).padding(.vertical, 8)
-            .background(.white.opacity(0.1), in: Capsule())
-            .overlay(Capsule().strokeBorder(.white.opacity(0.14)))
-            .contentShape(Capsule())
+            .headerPill()
         }
         .buttonStyle(.plain)
-        .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + 6 } // sits centered on the title's line
         .accessibilityLabel("Showing mountains near \(name)")
         .accessibilityHint("Pick your location, a ski town or a resort")
     }
@@ -271,7 +249,7 @@ struct NearMeView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(store.locationOff ? "Location is off" : "Exact drive distances")
                         .font(.subheadline.weight(.bold)).foregroundStyle(.white)
-                    Text(store.locationOff ? "Turn it on in Settings for exact drive distances." : "Your location stays on your phone.")
+                    Text(store.locationOff ? "Turn it on in Settings for exact drive distances." : "Used only to find the mountains near you.")
                         .font(.footnote).foregroundStyle(Brand.label)
                 }
                 Spacer(minLength: 8)
