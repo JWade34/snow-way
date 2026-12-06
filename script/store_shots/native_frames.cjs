@@ -13,6 +13,7 @@ const ALERT = { title: 'Mt. Baker: 50" in the next 7 days', body: 'Snow starts M
 
 const DEVICES = [
   { key: "ios2-6.9", W: 1320, H: 2868, raw, frame: "phone", h1: 122, sub: 50, top: 760, dw: 1060, pad: 170 },
+  { key: "ios2-6.3", W: 1206, H: 2622, raw, frame: "phone", h1: 112, sub: 46, top: 700, dw: 968, pad: 156 },
   { key: "ios2-duo-outer", W: 1398, H: 2034, raw, frame: "phone", h1: 104, sub: 44, top: 540, dw: 940, pad: 120 },
   { key: "ios2-duo-inner", W: 2007, H: 2853, raw: rawPad, frame: "fold", h1: 150, sub: 60, top: 820, dw: 1700, pad: 190 },
   { key: "ios2-ipad-13", W: 2064, H: 2752, raw: rawPad, frame: "tablet", h1: 150, sub: 60, top: 780, dw: 1760, pad: 180 },

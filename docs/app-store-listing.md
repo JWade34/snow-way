@@ -103,8 +103,10 @@ without a pass. The current line is for everyone and holds the two strongest sea
 
 **Keywords:** the 1.0.3 string above stands.
 
-**Promotional text** (170 max, no review needed, 163 characters):
-> Rebuilt for 2.0: hour-by-hour forecasts, storm alerts that tell you first, and trip planning for your whole crew. Every ski resort ranked by the snow coming. Free.
+**Promotional text** (170 max, no review needed):
+> Rebuilt for 2.0: hour-by-hour forecasts, storm alerts that tell you first, and trip planning for your whole crew. Every ski resort, ranked by the snow that's coming.
+
+(No "free" or other price words in promo text, screenshots, name, subtitle or keywords: guideline 2.3.7.)
 
 **Next test:** once 2.0 is live, run Product Page Optimization (Apple's A/B test) on the icon, using the alternate
 icons already in the app, against the current one.
