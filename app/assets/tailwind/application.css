@@ -148,3 +148,36 @@ a[href$="/affiliate-disclosure"]:hover { opacity: 0.8; }
 .native-tabs input[type="text"], .native-tabs input[type="email"], .native-tabs input[type="search"], .native-tabs select {
   background-color: rgba(255, 255, 255, 0.08) !important; border-color: rgba(255, 255, 255, 0.14) !important; border-radius: 9999px !important;
 }
+
+/* ---- The app's look on the website (crew, trip and plan pages first) ----
+   A sky at the top of the page that matches the snow (storm, snowing, bluebird), glass cards, and the week as bars. */
+.sky { position: relative; isolation: isolate; }
+.sky::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 560px; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, var(--sky-top) 0, var(--sky-mid) 260px, rgba(15, 23, 42, 0) 560px);
+}
+.sky-storm { --sky-top: #3b4a6b; --sky-mid: #1e293b; }
+.sky-snowing { --sky-top: #2b4f7a; --sky-mid: #172a46; }
+.sky-bluebird { --sky-top: #1d6fb8; --sky-mid: #123a66; }
+.sky-cloudy { --sky-top: #334155; --sky-mid: #1e293b; }
+.glass {
+  background-color: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 1.5rem;
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+.snow-num {
+  background: linear-gradient(180deg, #fff 0%, #cffafe 45%, #22d3ee 100%); -webkit-background-clip: text; background-clip: text;
+  color: transparent; text-shadow: none; filter: drop-shadow(0 4px 14px rgba(34, 211, 238, 0.3));
+  font-variant-numeric: tabular-nums; letter-spacing: -0.03em; line-height: 1;
+}
+.snow-bars { display: flex; align-items: flex-end; gap: 6px; }
+.snow-bars span { width: 9px; border-radius: 9999px; background: linear-gradient(180deg, #a5f3fc, #22d3ee); }
+.snow-bars span.dry { height: 7px !important; background: rgba(255, 255, 255, 0.18); }
+.pill-btn {
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; border-radius: 9999px;
+  padding: 0.9rem 1.25rem; font-weight: 700; text-decoration: none; transition: transform 0.1s, background-color 0.15s;
+}
+.pill-btn:active { transform: scale(0.97); }
+.pill-btn.white { background: #fff; color: #0f172a; }
+.pill-btn.white:hover { background: #e2e8f0; }
+.pill-btn.quiet { background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid rgba(255, 255, 255, 0.13); }
+.pill-btn.quiet:hover { background: rgba(255, 255, 255, 0.14); }

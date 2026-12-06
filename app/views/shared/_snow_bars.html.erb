@@ -1,0 +1,7 @@
+<%# The week as bars, like the app: one bar per day, today first. Days with no snow are small dots. %>
+<% days = Array(days).first(7) %>
+<% top = [ days.max.to_f, 6.0 ].max %>
+<% height = local_assigns.fetch(:height, 36) %>
+<div class="snow-bars" style="height: <%= height %>px" role="img" aria-label="Snow by day for the next <%= days.size %> days: <%= days.map { |d| "#{d.round}\"" }.join(", ") %>">
+  <% days.each do |d| %><span class="<%= "dry" if d.to_f < 0.5 %>" style="height: <%= [ (d.to_f / top * height).round, 8 ].max %>px"></span><% end %>
+</div>

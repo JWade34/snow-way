@@ -1,4 +1,9 @@
 module ApplicationHelper
+  # The app's sky for a week of snow: a storm, snowing, or a bluebird week.
+  def sky_mood(week_inches)
+    week = week_inches.to_f
+    week >= 12 ? "storm" : week >= 1 ? "snowing" : "bluebird"
+  end
 # A resort name with the app's favorite star glued to its last word, so the star never wraps onto a line of its own.
 # On the website it's just the name.
 def name_with_star(resort)
