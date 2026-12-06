@@ -1,0 +1,23 @@
+#!/usr/bin/env ruby
+# Sorts the Search Console indexing queue (file given as ARGV[0]) highest value first, in place.
+# Value = monthly US searches for the page's main query: docs/growth/index-priority.tsv first, then the
+# "N US searches a month" figure in docs/growth/content-log.md, else 0. Ties keep their queue order.
+# Reads both files from origin/main when available (the launchd run may sit on an old checkout).
+repo = File.expand_path("..", __dir__)
+read = ->(f) { s = `git -C #{repo} show origin/main:#{f} 2>/dev/null`; $?.success? ? s : (File.read(File.join(repo, f)) rescue "") }
+
+scores = {}
+read.("docs/growth/content-log.md").each_line do |l|
+  path = l[/\A\| [0-9-]+ \| (\/[a-z0-9\/_-]+)/, 1] or next
+  n = l[/([0-9][0-9,]*) US searches a month/, 1] and scores[path] = n.delete(",").to_i
+end
+read.("docs/growth/index-priority.tsv").each_line do |l|
+  next if l.start_with?("#") || l.strip.empty?
+  path, n = l.split("\t")
+  scores[path] = n.to_i
+end
+
+queue = File.readlines(ARGV.fetch(0), chomp: true).reject { |l| l.strip.empty? }.uniq
+sorted = queue.each_with_index.sort_by { |p, i| [ -scores.fetch(p, 0), i ] }.map(&:first)
+File.write(ARGV[0], sorted.map { |p| "#{p}\n" }.join)
+sorted.first(Integer(ENV.fetch("SHOW", "0"))).each { |p| puts "#{scores.fetch(p, 0)}\t#{p}" }
