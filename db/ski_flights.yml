@@ -427,6 +427,20 @@ routes:
   seasonal: false
   season: operating now (SLC Nov 2026 schedule, not marked seasonal)
   source: https://slcairport.com/airlines-flights/flight-schedule/international-flights-by-airline/
+- from: IAH
+  to: DEN
+  airlines:
+  - United
+  seasonal: false
+  season: operating now (United schedule, confirmed by SnowWay 2026-12-05)
+  source: https://www.united.com
+- from: DFW
+  to: DEN
+  airlines:
+  - American
+  seasonal: false
+  season: operating now (American schedule, confirmed by SnowWay 2026-12-05)
+  source: https://www.aa.com
 airports:
   IAH: Houston George Bush Intercontinental
   HOU: Houston Hobby
