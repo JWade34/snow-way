@@ -24,6 +24,7 @@
 		A80EE24C1157BA907BA181CA /* NearMeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8EB7B640A498B6B819D6223 /* NearMeView.swift */; };
 		3C53CF271C3432363D869CC4 /* Plus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BEA1C47CA8F9097D8F6C5D6 /* Plus.swift */; };
 		740D9EF271A25B45F89F0465 /* Segmenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F6FFF0998DC90BD0C835ABD /* Segmenter.swift */; };
+		98A985D5379334227E3D313D /* TrailNamer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 672C32730B62B2050D7DB3B4 /* TrailNamer.swift */; };
 		C83DDAB9D8E6E387D147B4C8 /* RawLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 185026AE712ADB457FA39666 /* RawLog.swift */; };
 		C773E4E3BE0AEACFEF763DA8 /* Sample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DAFE0BA94D0F905DC6072C4 /* Sample.swift */; };
 		8498D1ED84454BBDF1972E76 /* SkiDayActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7590B203772C38CFD2A8F80 /* SkiDayActivity.swift */; };
@@ -166,6 +167,7 @@
 		D8EB7B640A498B6B819D6223 /* NearMeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/NearMeView.swift; sourceTree = "<group>"; };
 		7BEA1C47CA8F9097D8F6C5D6 /* Plus.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/Plus.swift; sourceTree = "<group>"; };
 		7F6FFF0998DC90BD0C835ABD /* Segmenter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ../TrackingKit/Sources/TrackingKit/Segmenter.swift; sourceTree = SOURCE_ROOT; };
+		672C32730B62B2050D7DB3B4 /* TrailNamer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ../TrackingKit/Sources/TrackingKit/TrailNamer.swift; sourceTree = SOURCE_ROOT; };
 		185026AE712ADB457FA39666 /* RawLog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ../TrackingKit/Sources/TrackingKit/RawLog.swift; sourceTree = SOURCE_ROOT; };
 		6DAFE0BA94D0F905DC6072C4 /* Sample.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ../TrackingKit/Sources/TrackingKit/Sample.swift; sourceTree = SOURCE_ROOT; };
 		B7590B203772C38CFD2A8F80 /* SkiDayActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/SkiDayActivity.swift; sourceTree = "<group>"; };
@@ -363,6 +365,7 @@
 				D8EB7B640A498B6B819D6223 /* NearMeView.swift */,
 				7BEA1C47CA8F9097D8F6C5D6 /* Plus.swift */,
 				7F6FFF0998DC90BD0C835ABD /* Segmenter.swift */,
+				672C32730B62B2050D7DB3B4 /* TrailNamer.swift */,
 				185026AE712ADB457FA39666 /* RawLog.swift */,
 				6DAFE0BA94D0F905DC6072C4 /* Sample.swift */,
 				B7590B203772C38CFD2A8F80 /* SkiDayActivity.swift */,
@@ -656,6 +659,7 @@
 				A80EE24C1157BA907BA181CA /* NearMeView.swift in Sources */,
 				3C53CF271C3432363D869CC4 /* Plus.swift in Sources */,
 				740D9EF271A25B45F89F0465 /* Segmenter.swift in Sources */,
+				98A985D5379334227E3D313D /* TrailNamer.swift in Sources */,
 				C83DDAB9D8E6E387D147B4C8 /* RawLog.swift in Sources */,
 				C773E4E3BE0AEACFEF763DA8 /* Sample.swift in Sources */,
 				8498D1ED84454BBDF1972E76 /* SkiDayActivity.swift in Sources */,

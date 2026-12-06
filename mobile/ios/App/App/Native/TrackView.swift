@@ -113,6 +113,9 @@ struct TrackView: View {
                     Circle().fill(Brand.snow).frame(width: 9, height: 9)
                         .phaseAnimator([1.0, 0.3]) { v, p in v.opacity(p) } animation: { _ in .easeInOut(duration: 0.9) }
                     Text(nowLabel).font(.subheadline.weight(.semibold)).foregroundStyle(Brand.ice)
+                    if let r = recorder.resort {
+                        Text("· \(r.name)").font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label).lineLimit(1)
+                    }
                 }
                 Spacer()
                 if let start = recorder.startedAt {
@@ -131,7 +134,7 @@ struct TrackView: View {
                     .contentTransition(.numericText()).padding(.top, 4)
             }
             .accessibilityElement(children: .combine)
-            SkiDayMap(paths: recorder.paths, live: true)
+            SkiDayMap(paths: recorder.paths, resort: recorder.resortMap, live: true)
                 .frame(height: 230)
                 .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
             HStack(spacing: 0) {
@@ -255,6 +258,7 @@ struct DayDetailView: View {
     var changed: () -> Void = {}
     @Environment(\.dismiss) private var dismiss
     @State private var confirmDelete = false
+    @State private var resortMap: ResortTrailMap?
 
     var body: some View {
         NavigationStack {
@@ -271,8 +275,8 @@ struct DayDetailView: View {
                         Text("\(Units.verticalUnit) down").font(.title3.weight(.bold)).foregroundStyle(Brand.label)
                     }
                     if let paths = day.paths, !paths.isEmpty {
-                        SkiDayMap(paths: paths)
-                            .frame(height: 260)
+                        SkiDayMap(paths: paths, resort: resortMap, labels: true)
+                            .frame(height: 320)
                             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                     }
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
@@ -291,15 +295,20 @@ struct DayDetailView: View {
                             SectionLabel("Runs")
                             VStack(spacing: 0) {
                                 ForEach(Array(day.runs.enumerated()), id: \.offset) { i, run in
-                                    HStack {
-                                        Text("\(i + 1)").font(.snowNumber(15, weight: .bold)).foregroundStyle(Brand.muted).frame(width: 26)
-                                        Text(run.start.formatted(date: .omitted, time: .shortened)).foregroundStyle(.white)
+                                    HStack(spacing: 10) {
+                                        TrailBadge(difficulty: run.difficulty, number: i + 1)
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text(run.name ?? "Run \(i + 1)").font(.body.weight(.semibold)).foregroundStyle(.white).lineLimit(1)
+                                            Text([run.start.formatted(date: .omitted, time: .shortened), run.lift.map { "from \($0)" }]
+                                                .compactMap { $0 }.joined(separator: " · "))
+                                                .font(.footnote).foregroundStyle(Brand.label).lineLimit(1)
+                                        }
                                         Spacer()
                                         Text(Units.vertical(run.verticalM)).font(.subheadline.weight(.semibold)).foregroundStyle(.white)
                                         Text(Units.speed(run.topSpeedMS)).font(.subheadline).foregroundStyle(Brand.label).frame(width: 70, alignment: .trailing)
                                     }
                                     .padding(.horizontal, 14).padding(.vertical, 11)
-                                    if i < day.runs.count - 1 { Divider().overlay(.white.opacity(0.08)).padding(.leading, 40) }
+                                    if i < day.runs.count - 1 { Divider().overlay(.white.opacity(0.08)).padding(.leading, 50) }
                                 }
                             }
                             .glassCard(18)
@@ -321,6 +330,7 @@ struct DayDetailView: View {
             .background { SkyBackground(mood: .bluebird, height: 360).ignoresSafeArea() }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .task { if let slug = day.resortSlug { resortMap = await ResortTrailMap.load(slug) } }
             .confirmationDialog("Delete this day?", isPresented: $confirmDelete, titleVisibility: .visible) {
                 Button("Delete", role: .destructive) { SkiDayStore.delete(day); changed(); dismiss() }
             } message: { Text("It's removed from SnowWay. A copy saved to Apple Health stays there.") }
@@ -378,28 +388,122 @@ struct TrackPermissionView: View {
 // The day on a map: runs in cyan, lifts in white dashes, everything else faint; live, it follows you.
 struct SkiDayMap: View {
     let paths: [SkiPath]
+    var resort: ResortTrailMap? = nil // the mountain's own lifts and trails, drawn underneath
     var live = false
+    var labels = false                // lift names (the day screen; the live card stays clean)
     @State private var position: MapCameraPosition = .automatic
 
     var body: some View {
         Map(position: $position) {
+            if let resort {
+                ForEach(Array(resort.runs.enumerated()), id: \.offset) { _, run in
+                    TrailStyle.polyline(run.coordinates, difficulty: run.difficulty)
+                }
+                ForEach(Array(resort.lifts.enumerated()), id: \.offset) { _, lift in
+                    MapPolyline(coordinates: lift.coordinates).stroke(.white.opacity(0.55), lineWidth: 1.5)
+                }
+                if labels {
+                    ForEach(Array(resort.lifts.enumerated()), id: \.offset) { _, lift in
+                        if let name = lift.name, let mid = lift.coordinates.dropFirst(lift.coordinates.count / 2).first {
+                            Annotation("", coordinate: mid) {
+                                Text(name).font(.system(size: 10, weight: .bold)).foregroundStyle(.white)
+                                    .padding(.horizontal, 5).padding(.vertical, 2)
+                                    .background(.black.opacity(0.55), in: Capsule())
+                            }
+                        }
+                    }
+                }
+            }
             ForEach(Array(paths.enumerated()), id: \.offset) { _, p in
                 let coords = p.points.map { CLLocationCoordinate2D(latitude: $0[0], longitude: $0[1]) }
                 switch p.kind {
                 case "run":
-                    MapPolyline(coordinates: coords).stroke(Brand.snow, style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
+                    MapPolyline(coordinates: coords).stroke(Brand.snow, style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
                 case "lift":
-                    MapPolyline(coordinates: coords).stroke(.white, style: StrokeStyle(lineWidth: 2.5, lineCap: .round, dash: [6, 5]))
+                    MapPolyline(coordinates: coords).stroke(.white, style: StrokeStyle(lineWidth: 3, lineCap: .round, dash: [6, 5]))
                 default:
-                    MapPolyline(coordinates: coords).stroke(.white.opacity(0.35), lineWidth: 2)
+                    MapPolyline(coordinates: coords).stroke(Brand.ice.opacity(0.5), lineWidth: 2.5)
                 }
             }
             if live { UserAnnotation() }
         }
         .mapStyle(.standard(elevation: .realistic, emphasis: .muted, pointsOfInterest: .excludingAll))
         .mapControls { if live { MapUserLocationButton() } }
-        .onAppear { if live { position = .userLocation(followsHeading: false, fallback: .automatic) } }
+        .onAppear {
+            if live { position = .userLocation(followsHeading: false, fallback: .automatic) }
+            else if let rect = dayRect { position = .rect(rect) } // your day, not the whole resort
+        }
+        .overlay(alignment: .bottomTrailing) { // ODbL attribution for the trail data
+            if resort != nil {
+                Text("Trails © OpenStreetMap").font(.system(size: 9, weight: .medium)).foregroundStyle(.white.opacity(0.6))
+                    .padding(.horizontal, 6).padding(.vertical, 3).background(.black.opacity(0.35), in: Capsule()).padding(6)
+            }
+        }
         .preferredColorScheme(.dark)
         .accessibilityLabel("Map of your day: \(paths.filter { $0.kind == "run" }.count) runs")
+    }
+
+    private var dayRect: MKMapRect? {
+        let pts = paths.flatMap(\.points).map { MKMapPoint(CLLocationCoordinate2D(latitude: $0[0], longitude: $0[1])) }
+        guard let first = pts.first else { return nil }
+        var rect = MKMapRect(origin: first, size: .init(width: 0, height: 0))
+        for p in pts.dropFirst() { rect = rect.union(MKMapRect(origin: p, size: .init(width: 0, height: 0))) }
+        let pad = max(rect.width, rect.height, 800) * 0.2
+        return rect.insetBy(dx: -pad, dy: -pad)
+    }
+}
+
+// Trail colors as people know them: green circle, blue square, black diamond (orange for off-piste/freeride).
+enum TrailStyle {
+    static func color(_ difficulty: String?) -> Color {
+        switch difficulty {
+        case "novice", "easy": Color(red: 0.30, green: 0.80, blue: 0.40)
+        case "intermediate": Color(red: 0.25, green: 0.55, blue: 1.0)
+        case "advanced", "expert", "extreme": .black
+        case "freeride": .orange
+        default: .gray
+        }
+    }
+
+    @MapContentBuilder
+    static func polyline(_ coords: [CLLocationCoordinate2D], difficulty: String?) -> some MapContent {
+        if ["advanced", "expert", "extreme"].contains(difficulty ?? "") { // black needs a light edge on a dark map
+            MapPolyline(coordinates: coords).stroke(.white.opacity(0.35), lineWidth: 3.5)
+        }
+        MapPolyline(coordinates: coords).stroke(color(difficulty).opacity(0.85), style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+    }
+}
+
+// The run's number on its trail color and shape, like the signs on the mountain.
+struct TrailBadge: View {
+    let difficulty: String?
+    let number: Int
+
+    var body: some View {
+        ZStack {
+            shape.fill(difficulty == nil ? Color.white.opacity(0.08) : TrailStyle.color(difficulty))
+            if ["advanced", "expert", "extreme"].contains(difficulty ?? "") { shape.stroke(.white.opacity(0.5), lineWidth: 1) }
+            Text("\(number)").font(.snowNumber(13, weight: .bold))
+                .foregroundStyle(difficulty == nil ? Brand.muted : .white)
+        }
+        .frame(width: 30, height: 30)
+        .accessibilityLabel("Run \(number)\(difficulty.map { ", \($0)" } ?? "")")
+    }
+
+    private var shape: AnyShape {
+        switch difficulty {
+        case "intermediate": AnyShape(RoundedRectangle(cornerRadius: 5))
+        case "advanced", "expert", "extreme": AnyShape(Diamond())
+        default: AnyShape(Circle())
+        }
+    }
+}
+
+struct Diamond: Shape {
+    func path(in r: CGRect) -> Path {
+        Path { p in
+            p.move(to: CGPoint(x: r.midX, y: r.minY)); p.addLine(to: CGPoint(x: r.maxX, y: r.midY))
+            p.addLine(to: CGPoint(x: r.midX, y: r.maxY)); p.addLine(to: CGPoint(x: r.minX, y: r.midY)); p.closeSubpath()
+        }
     }
 }

@@ -10,6 +10,7 @@ Rails.application.routes.draw do
     get "mine", action: :mine, as: :api_app_mine
     get "resorts/:slug", action: :resort, as: :api_app_resort
     get "resorts/:slug/forecast", action: :forecast, as: :api_app_resort_forecast
+    get "resorts/:slug/map", action: :map, as: :api_app_resort_map
     get "crews", action: :crews, as: :api_app_crews
     get "plan", action: :plan, as: :api_app_plan
     get "trips", action: :trips, as: :api_app_trips

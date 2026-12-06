@@ -163,4 +163,23 @@ class NativeAppApiTest < ActionDispatch::IntegrationTest
       assert_response :success
     end
   end
+
+  test "resort map serves the lifts and named runs from OpenStreetMap" do
+    get "/api/app/resorts/vail/map"
+    assert_response :success
+    body = response.parsed_body
+    assert_operator body["lifts"].size, :>, 10
+    assert_operator body["runs"].size, :>, 100
+    assert body["runs"].any? { |r| r["name"] == "Riva Ridge" }, "Vail's runs keep their names"
+    assert body["runs"].all? { |r| r["points"].size >= 2 && r["points"].first.size == 2 }
+    assert_match(/OpenStreetMap/, body["source"])
+    assert_match(/max-age=86400/, response.headers["Cache-Control"])
+  end
+
+  test "resort map is a 404 for unknown or unsafe slugs" do
+    get "/api/app/resorts/nowhere-at-all/map"
+    assert_response :not_found
+    get "/api/app/resorts/..%2Fresorts/map"
+    assert_response :not_found
+  end
 end

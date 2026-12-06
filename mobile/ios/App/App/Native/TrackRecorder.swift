@@ -15,6 +15,9 @@ struct SkiDay: Codable, Identifiable, Hashable {
         let verticalM: Double
         let topSpeedMS: Double
         let distanceM: Double
+        var name: String? = nil       // the trail, from the resort's map ("Riva Ridge")
+        var difficulty: String? = nil // OpenStreetMap's: novice, easy, intermediate, advanced, expert, freeride
+        var lift: String? = nil       // the lift ridden just before it
     }
     let id: UUID
     let sport: Sport
@@ -115,6 +118,9 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
     private(set) var paths: [SkiPath] = [] // the day so far, for the live map
     private(set) var movedM: Double = 0          // distance moved so far, so the screen counts up from the first steps
     private(set) var elevationM: Double?         // where you are now, above sea level
+    private(set) var resort: (name: String, slug: String)? // the mountain you're at (nearest within 20 miles)
+    private(set) var resortMap: ResortTrailMap?  // its lifts and trails, drawn under the live map
+    private var lookingUpResort = false
 
     private let manager = CLLocationManager()
     // Made only when a day starts: on some iOS versions just creating these can show the motion prompt.
@@ -152,6 +158,8 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
         stats = nil
         movedM = 0
         elevationM = nil
+        resort = nil
+        resortMap = nil
         paths = []
         now = .idle
         startedAt = .now
@@ -237,7 +245,45 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
         movedM = Self.moved(samples)
         let recent = samples.suffix(10).filter(\.hasGoodFix).map(\.gpsAltitude).sorted()
         if !recent.isEmpty { elevationM = recent[recent.count / 2] }
+        if resort == nil, !lookingUpResort, let fix = samples.last(where: \.hasGoodFix) { findResort(fix.lat, fix.lng) }
         SkiDayActivity.update(stats: stats, now: now, sport: sport, started: startedAt ?? .now)
+    }
+
+    // Which mountain you're at, from the first good fix, and its trail map (kept on the phone for no-signal days).
+    // Tries again on later measures if there was no signal or no resort yet (you started recording in the car).
+    private func findResort(_ lat: Double, _ lng: Double) {
+        lookingUpResort = true
+        Task {
+            defer { lookingUpResort = false }
+            guard let near = try? await NativeAPI.powder(pass: nil, near: (lat, lng), nearest: true, limit: 1).resorts.first,
+                  (near.miles ?? 99) <= 20, state == .recording else {
+                try? await Task.sleep(for: .seconds(60)) // don't ask again on every measure
+                return
+            }
+            resort = (near.name, near.slug)
+            resortMap = await ResortTrailMap.load(near.slug)
+        }
+    }
+
+    // Names each run (the trail you spent most of it on) and the lift you rode before it.
+    static func namedRuns(_ r: Segmenter.Result, _ samples: [Sample], map: ResortTrailMap?) -> [SkiDay.Run] {
+        let trails = map?.trailLines ?? [], lifts = map?.liftLines ?? []
+        func track(_ s: Segmenter.Segment) -> [(lat: Double, lng: Double)] {
+            let step = max(1, (s.end - s.start) / 60) // about 60 points is plenty to vote
+            return stride(from: s.start, through: s.end, by: step).map { samples[$0] }.filter(\.hasGoodFix).map { ($0.lat, $0.lng) }
+        }
+        var lastLift: String?
+        var out: [SkiDay.Run] = []
+        for seg in r.segments {
+            if seg.kind == .lift { lastLift = lifts.isEmpty ? nil : TrailNamer.name(track(seg), among: lifts, reach: 30)?.name }
+            guard seg.kind == .run else { continue }
+            let match = trails.isEmpty ? nil : TrailNamer.name(track(seg), among: trails)
+            out.append(.init(start: Date(timeIntervalSince1970: seg.startTime), end: Date(timeIntervalSince1970: seg.endTime),
+                             verticalM: seg.vertical, topSpeedMS: seg.topSpeed, distanceM: seg.distance,
+                             name: match?.name, difficulty: match?.detail, lift: lastLift))
+            lastLift = nil
+        }
+        return out
     }
 
     // Distance moved: only steps of 15 m or more from the last counted point, so GPS drift while standing adds nothing.
@@ -282,10 +328,12 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
 
         let result = Segmenter.segment(samples)
         let s = DayStats(result, samples: samples)
+        let resortName = resortName ?? resort?.name, resortSlug = resortSlug ?? resort?.slug
+        var map = resortMap
+        if map == nil, let resortSlug { map = await ResortTrailMap.load(resortSlug) }
         let route = stride(from: 0, to: samples.count, by: 10).map { [samples[$0].lat, samples[$0].lng] }
         var day = SkiDay(id: dayID, sport: sport, start: startedAt ?? .now, end: .now, resort: resortName, resortSlug: resortSlug,
-                         runs: result.runs.map { .init(start: Date(timeIntervalSince1970: $0.startTime), end: Date(timeIntervalSince1970: $0.endTime),
-                                                       verticalM: $0.vertical, topSpeedMS: $0.topSpeed, distanceM: $0.distance) },
+                         runs: Self.namedRuns(result, samples, map: map),
                          lifts: s.lifts, verticalM: s.vertical, topSpeedMS: s.topSpeed, skiDistanceM: s.skiDistance,
                          timeOnRunsS: s.timeOnRuns, timeOnLiftsS: s.timeOnLifts, timeInLinesS: s.timeInLines, route: route,
                          paths: Self.paths(result, samples), movedM: Self.moved(samples))
@@ -390,24 +438,91 @@ enum SkiHealth {
 #if DEBUG
 // A made-up day for screenshots and testing anywhere: laps with lift lines, chairs and runs, with GPS noise.
 enum DemoDay {
+    // Real Alta geometry from its OpenStreetMap trail map: Collins from the mid-station to the top, then down Mambo
+    // or Spring Valley back to the mid-station. The runs should come out named, with "from Collins".
+    static let collins: [(Double, Double)] = [(40.58089, -111.63797), (40.57254, -111.63175)]
+    static let mambo: [(Double, Double)] = [(40.5718, -111.6316), (40.57174, -111.63228), (40.57185, -111.63242), (40.57299, -111.63262),
+        (40.57305, -111.63273), (40.57306, -111.63292), (40.57296, -111.63354), (40.57261, -111.63412), (40.57242, -111.63468),
+        (40.57247, -111.63489), (40.57486, -111.63607), (40.57599, -111.63652), (40.5764, -111.6368), (40.57679, -111.63732),
+        (40.57731, -111.63783), (40.5778, -111.63805), (40.58086, -111.63812)]
+    static let springValley: [(Double, Double)] = [(40.57254, -111.63432), (40.57298, -111.63464), (40.57375, -111.63469),
+        (40.57481, -111.63525), (40.57696, -111.63591), (40.57746, -111.63615), (40.57844, -111.63621), (40.5789, -111.63662),
+        (40.57906, -111.63718), (40.58014, -111.63772), (40.58069, -111.63812)]
+
     static func make(laps: Int) -> [Sample] {
         var out: [Sample] = []
-        var t = Date.now.timeIntervalSince1970, lat = 40.58, alt = 0.0
-        func add(_ seconds: Int, _ vs: Double, _ speed: Double, _ m: Sample.Motion = .unknown) {
-            for _ in 0..<seconds {
-                t += 1; alt += vs; lat += max(0, speed * speed - vs * vs).squareRoot() / 111_000
-                out.append(Sample(time: t, lat: lat + Double.random(in: -0.00003...0.00003), lng: -111.64, horizontalAccuracy: 6,
-                                  gpsAltitude: 2600 + alt + Double.random(in: -6...6), speed: speed + Double.random(in: -0.3...0.3),
-                                  speedAccuracy: 0.8, baroAltitude: alt + Double.random(in: -0.3...0.3), motion: m))
+        var t = Date.now.timeIntervalSince1970, alt = 0.0
+        var here = collins[0]
+        func meters(_ a: (Double, Double), _ b: (Double, Double)) -> Double { groundDistance((a.0, a.1), (b.0, b.1)) }
+        func sample(_ p: (Double, Double), _ speed: Double, _ m: Sample.Motion) {
+            out.append(Sample(time: t, lat: p.0 + Double.random(in: -0.00003...0.00003), lng: p.1 + Double.random(in: -0.00003...0.00003),
+                              horizontalAccuracy: 6, gpsAltitude: 2600 + alt + Double.random(in: -6...6),
+                              speed: speed + Double.random(in: -0.3...0.3), speedAccuracy: 0.8,
+                              baroAltitude: alt + Double.random(in: -0.3...0.3), motion: m))
+        }
+        func stay(_ seconds: Int, _ m: Sample.Motion) { for _ in 0..<seconds { t += 1; sample(here, 0.2, m) } }
+        // Moves along a line at a speed, climbing or dropping `vertical` meters in total.
+        func follow(_ line: [(Double, Double)], speed: Double, vertical: Double) {
+            let legs = zip(line, line.dropFirst()).map { meters($0, $1) }
+            let total = legs.reduce(0, +), seconds = Int(total / speed)
+            for k in 1...seconds {
+                t += 1; alt += vertical / Double(seconds)
+                var d = total * Double(k) / Double(seconds), i = 0
+                while i < legs.count - 1 && d > legs[i] { d -= legs[i]; i += 1 }
+                let f = legs[i] > 0 ? min(1, d / legs[i]) : 1
+                here = (line[i].0 + (line[i + 1].0 - line[i].0) * f, line[i].1 + (line[i + 1].1 - line[i].1) * f)
+                sample(here, speed, .unknown)
             }
         }
         for i in 0..<laps {
-            add(150, 0, 0.2, .stationary)
-            add(200, 2.2, 4.5)
-            add(40, 0, 0.5, .walking)
-            add(260 + i * 20, -1.7, 11 + Double(i))
+            stay(150, .stationary)                          // lift line
+            follow(collins, speed: 4.5, vertical: 380)      // Collins up
+            stay(40, .walking)                              // off the chair
+            follow(i % 2 == 0 ? mambo : springValley, speed: 10 + Double(i), vertical: -380)
+            here = collins[0]
         }
         return out
     }
 }
 #endif
+
+// A resort's lifts and trails from OpenStreetMap (snowway.app/api/app/resorts/<slug>/map), kept on the phone so
+// the map and run names work with no signal on the mountain.
+struct ResortTrailMap: Codable {
+    struct Line: Codable {
+        let name: String?
+        let type: String?        // lifts: chair_lift, gondola, t-bar...
+        let difficulty: String?  // runs
+        let points: [[Double]]   // [lat, lng]
+        var coordinates: [CLLocationCoordinate2D] { points.map { CLLocationCoordinate2D(latitude: $0[0], longitude: $0[1]) } }
+    }
+    let lifts: [Line]
+    let runs: [Line]
+
+    var trailLines: [TrailLine] { runs.map { TrailLine(name: $0.name, detail: $0.difficulty, points: $0.points.map { ($0[0], $0[1]) }) } }
+    var liftLines: [TrailLine] { lifts.map { TrailLine(name: $0.name, detail: $0.type, points: $0.points.map { ($0[0], $0[1]) }) } }
+
+    private static func file(_ slug: String) -> URL {
+        let dir = SkiDayStore.folder.appendingPathComponent("ResortMaps", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir.appendingPathComponent("\(slug).json")
+    }
+
+    static func cached(_ slug: String) -> ResortTrailMap? {
+        guard let data = try? Data(contentsOf: file(slug)) else { return nil }
+        return try? JSONDecoder().decode(ResortTrailMap.self, from: data)
+    }
+
+    // The copy on the phone if it's under a week old, else a fresh one (falling back to the old copy offline).
+    static func load(_ slug: String) async -> ResortTrailMap? {
+        let url = file(slug)
+        let age = (try? url.resourceValues(forKeys: [.contentModificationDateKey]).contentModificationDate).map { Date.now.timeIntervalSince($0) }
+        if let age, age < 7 * 86_400, let map = cached(slug) { return map }
+        var parts = URLComponents(url: NativeAPI.base, resolvingAgainstBaseURL: false)!
+        parts.path = "/api/app/resorts/\(slug)/map"
+        guard let data = try? await NativeAPI.fetch(URLRequest(url: parts.url!, timeoutInterval: 20)),
+              let map = try? JSONDecoder().decode(ResortTrailMap.self, from: data) else { return cached(slug) }
+        try? data.write(to: url, options: .atomic)
+        return map
+    }
+}

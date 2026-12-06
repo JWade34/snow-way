@@ -60,6 +60,15 @@ module Api
       render json: card(r, Resort.projected_totals(days: 7), Resort.projected_totals(days: 3))
     end
 
+    # The resort's lifts and runs from OpenStreetMap (db/resort_maps, built by script/resort_maps.py), drawn under the
+    # tracker's day map and used to name runs. Changes only when we rebuild the files, so phones may cache it for a day.
+    def map
+      file = ResortMap.file(params[:slug])
+      return head :not_found unless file
+      expires_in 1.day, public: true
+      send_file file, type: "application/json", disposition: "inline"
+    end
+
     # Everything the native resort screen draws: 14 days of base and summit snow, temps and sky, plus the basics.
     def forecast
       r = Resort.find_by!(slug: params[:slug])

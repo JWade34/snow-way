@@ -1,0 +1,365 @@
+alyeska: Alyeska Resort (website, 0.0 km) -> 7 lifts, 70 runs
+arizona-snowbowl: Arizona Snowbowl (name 1.0, 1.2 km) -> 8 lifts, 52 runs
+bear-mountain: Bear Mountain, Snow Summit (website, 0.9 km) -> 26 lifts, 62 runs
+boreal: Boreal Mountain Resort (website, 0.4 km) -> 7 lifts, 27 runs
+china-peak: China Peak Mountain Resort (website, 0.9 km) -> 11 lifts, 108 runs
+dodge-ridge: Dodge Ridge Ski Area (website, 1.4 km) -> 11 lifts, 64 runs
+heavenly: Heavenly Mountain Resort (website, 0.2 km) -> 27 lifts, 141 runs
+homewood: Homewood Mountain Resort, Homewood Ski Area (website, 0.1 km) -> 7 lifts, 70 runs
+june-mountain: June Mountain (website, 1.1 km) -> 7 lifts, 33 runs
+kirkwood: Kirkwood Mountain Resort (website, 0.0 km) -> 13 lifts, 58 runs
+mammoth-mountain: Mammoth Mountain (website, 0.9 km) -> 28 lifts, 153 runs
+mountain-high: Mountain High (website, 0.8 km) -> 12 lifts, 43 runs
+northstar: Northstar at Tahoe Resort (website, 0.1 km) -> 20 lifts, 130 runs
+palisades-tahoe: Palisades Tahoe Alpine Meadows, Palisades Tahoe Olympic Valley (website, 0.1 km) -> 44 lifts, 228 runs
+sierra-at-tahoe: Sierra-at-Tahoe Ski Resort (website, 0.2 km) -> 13 lifts, 41 runs
+snow-summit: Bear Mountain, Snow Summit (website, 0.9 km) -> 26 lifts, 62 runs
+sugar-bowl: Christmas Tree Homesites, Sugar Bowl Resort (website, 0.1 km) -> 13 lifts, 95 runs
+arapahoe-basin: Arapahoe Basin (website, 0.2 km) -> 9 lifts, 112 runs
+aspen-snowmass: Aspen Snowmass, Buttermilk (website, 0.0 km) -> 27 lifts, 156 runs
+beaver-creek: Beaver Creek Resort (Arrowhead Mountain) (website, 1.1 km) -> 25 lifts, 249 runs
+breckenridge: Breckenridge Ski Resort (website, 2.6 km) -> 35 lifts, 189 runs
+copper-mountain: Copper Mountain (website, 0.4 km) -> 23 lifts, 157 runs
+crested-butte: Crested Butte Mountain Resort (website, 0.0 km) -> 15 lifts, 99 runs
+eldora: Eldora (website, 0.1 km) -> 10 lifts, 67 runs
+keystone: Keystone (website, 0.4 km) -> 20 lifts, 184 runs
+loveland: Loveland Basin Ski Area (website, 0.1 km) -> 7 lifts, 98 runs
+monarch-mountain: Monarch Mountain (website, 0.3 km) -> 9 lifts, 78 runs
+powderhorn: Powderhorn (website, 0.9 km) -> 5 lifts, 56 runs
+purgatory: Purgatory Resort (website, 0.2 km) -> 12 lifts, 96 runs
+ski-cooper: Ski Cooper (website, 0.0 km) -> 5 lifts, 48 runs
+steamboat: Steamboat Ski Resort (website, 0.1 km) -> 24 lifts, 198 runs
+sunlight-mountain: Sunlight Mountain Resort (website, 0.1 km) -> 3 lifts, 76 runs
+telluride: Telluride Ski Area (website, 0.3 km) -> 20 lifts, 162 runs
+vail: Vail (website, 0.1 km) -> 32 lifts, 324 runs
+winter-park: Winter Park Resort (website, 0.1 km) -> 25 lifts, 161 runs
+wolf-creek: Wolf Creek Ski Area (website, 0.3 km) -> 11 lifts, 140 runs
+bogus-basin: Bogus Basin Mountain Recreation Area (website, 0.6 km) -> 11 lifts, 119 runs
+brundage: Brundage Mountain (website, 0.2 km) -> 6 lifts, 100 runs
+lookout-pass: Lookout Pass (website, 0.5 km) -> 5 lifts, 55 runs
+schweitzer: Schweitzer Mountain Resort (website, 0.1 km) -> 10 lifts, 102 runs
+silver-mountain: Silver Mountain Resort (website, 0.5 km) -> 7 lifts, 80 runs
+sun-valley: Sun Valley - Bald Mountain, Sun Valley - Dollar Mountain (website, 0.5 km) -> 17 lifts, 171 runs
+tamarack: Tamarack Resort (website, 0.5 km) -> 7 lifts, 87 runs
+paoli-peaks: Paoli Peaks (website, 0.2 km) -> 6 lifts, 13 runs
+perfect-north-slopes: Perfect North Slopes (website, 0.2 km) -> 14 lifts, 21 runs
+sugarloaf: Sugarloaf, Sugarloaf Outdoor Center (website, 0.0 km) -> 15 lifts, 142 runs
+sunday-river: Sunday River (website, 1.6 km) -> 20 lifts, 146 runs
+jiminy-peak: Jiminy Peak Resort (website, 0.4 km) -> 8 lifts, 40 runs
+wachusett-mountain: Wachusett Mountain Ski Area (website, 0.7 km) -> 8 lifts, 42 runs
+boyne-mountain: Boyne Mountain (name 1.0, 0.4 km) -> 10 lifts, 59 runs
+crystal-mountain-michigan: Crystal Mountain (website, 0.0 km) -> 8 lifts, 58 runs
+mount-bohemia: Mount Bohemia, Voodoo Mountain (website, 0.0 km) -> 2 lifts, 21 runs
+nubs-nob: Nub's Nob (website, 0.1 km) -> 9 lifts, 40 runs
+the-highlands: Boyne Highlands Resort (name 1.0, 0.2 km) -> 7 lifts, 52 runs
+afton-alps: Afton Alps (website, 0.1 km) -> 20 lifts, 61 runs
+lutsen-mountains: Lutsen Mountains (website, 0.3 km) -> 8 lifts, 75 runs
+spirit-mountain: Spirit Mountain (website, 0.6 km) -> 8 lifts, 21 runs
+big-sky: Big Sky Resort (website, 0.5 km) -> 45 lifts, 452 runs
+bridger-bowl: Bridger Bowl (website, 0.7 km) -> 12 lifts, 64 runs
+discovery: Discovery Ski Area (website, 0.3 km) -> 8 lifts, 50 runs
+montana-snowbowl: Montana Snowbowl (website, 0.2 km) -> 6 lifts, 64 runs
+red-lodge-mountain: Red Lodge Mountain (website, 0.4 km) -> 7 lifts, 58 runs
+whitefish-mountain: Whitefish Mountain Resort (website, 0.8 km) -> 16 lifts, 138 runs
+diamond-peak: Diamond Peak (website, 0.4 km) -> 6 lifts, 31 runs
+lee-canyon: Lee Canyon (website, 0.1 km) -> 6 lifts, 30 runs
+mt-rose: Mount Rose Ski Tahoe (website, 0.6 km) -> 8 lifts, 66 runs
+attitash: Attitash Mountain Resort (website, 0.3 km) -> 8 lifts, 95 runs
+bretton-woods: Bretton Woods Ski Area (website, 1.4 km) -> 9 lifts, 90 runs
+cannon-mountain: Cannon Mountain (website, 0.2 km) -> 9 lifts, 109 runs
+cranmore: Cranmore Mountain Resort (website, 0.3 km) -> 8 lifts, 60 runs
+gunstock: Gunstock Recreation Area (website, 1.0 km) -> 6 lifts, 122 runs
+loon-mountain: Loon Mountain Resort (website, 0.4 km) -> 12 lifts, 83 runs
+mount-sunapee: Mount Sunapee (website, 0.7 km) -> 10 lifts, 77 runs
+pats-peak: Pats Peak (website, 0.3 km) -> 11 lifts, 39 runs
+waterville-valley: Waterville Valley Resort (website, 0.3 km) -> 10 lifts, 84 runs
+wildcat-mountain: Wildcat Mountain (website, 0.3 km) -> 4 lifts, 50 runs
+mountain-creek: Mountain Creek (website, 0.1 km) -> 11 lifts, 70 runs
+angel-fire: Angel Fire Resort (website, 0.2 km) -> 8 lifts, 101 runs
+red-river: Red River Ski Area (website, 0.7 km) -> 7 lifts, 85 runs
+sipapu: Sipapu Ski and Summer Resort (website, 0.0 km) -> 6 lifts, 37 runs
+ski-apache: Ski Apache (website, 1.2 km) -> 9 lifts, 45 runs
+ski-santa-fe: Ski Santa Fe, Santa Fe, Q38555 (website, 0.2 km) -> 7 lifts, 87 runs
+taos-ski-valley: Taos Ski Valley (website, 0.2 km) -> 14 lifts, 106 runs
+belleayre: Belleayre Mountain Ski Center (website, 0.2 km) -> 8 lifts, 69 runs
+gore-mountain: Gore Mountain (website, 0.5 km) -> 14 lifts, 106 runs
+greek-peak: Greek Peak Mountain Resort (name 1.0, 0.1 km) -> 9 lifts, 40 runs
+holiday-valley: Holiday Valley (website, 0.0 km) -> 13 lifts, 76 runs
+hunter-mountain: Hunter Mountain (website, 0.4 km) -> 10 lifts, 61 runs
+whiteface: Whiteface Mountain Ski Center (website, 0.9 km) -> 11 lifts, 85 runs
+windham-mountain: Windham Mountain Club (website, 0.3 km) -> 10 lifts, 54 runs
+beech-mountain: Beech Mountain Resort (website, 0.6 km) -> 8 lifts, 24 runs
+cataloochee: Cataloochee Ski Area (website, 0.1 km) -> 5 lifts, 32 runs
+sugar-mountain: Sugar Mountain Resort (website, 0.0 km) -> 8 lifts, 51 runs
+boston-mills-brandywine: Boston Mills Ski Resort, Brandywine Ski Resort (website, 0.1 km) -> 16 lifts, 17 runs
+mad-river-mountain: Mad River Mountain (website, 0.2 km) -> 11 lifts, 10 runs
+hoodoo: Hoodoo Ski Area (website, 0.3 km) -> 6 lifts, 47 runs
+mt-ashland: Mount Ashland (website, 0.4 km) -> 6 lifts, 70 runs
+mt-bachelor: Mt. Bachelor (website, 1.8 km) -> 15 lifts, 122 runs
+mt-hood-meadows: Mt. Hood Meadows Ski Resort (website, 0.4 km) -> 11 lifts, 95 runs
+timberline: Timberline Lodge Ski Area (website, 0.3 km) -> 12 lifts, 63 runs
+bear-creek: Bear Creek Mountain Resort Ski Slopes (website, 0.1 km) -> 6 lifts, 44 runs
+blue-mountain-pa: Blue Mountain Resort (website, 0.3 km) -> 15 lifts, 71 runs
+camelback: Camelback Mountain Resort (website, 0.4 km) -> 15 lifts, 74 runs
+elk-mountain: Elk Mountain Ski Resort (website, 0.2 km) -> 7 lifts, 55 runs
+jack-frost: Big Boulder Ski Resort Area, Jack Frost Mountain Resort (website, 0.2 km) -> 14 lifts, 81 runs
+liberty-mountain: Liberty Mountain Resort (website, 0.7 km) -> 8 lifts, 45 runs
+montage-mountain: Montage Mountain Ski Area (name 1.0, 0.2 km) -> 6 lifts, 50 runs
+roundtop: Roundtop Mountain Resort (name 1.0, 0.2 km) -> 9 lifts, 51 runs
+seven-springs: Seven Springs Mountain Resort (website, 0.5 km) -> 16 lifts, 93 runs
+shawnee-mountain: Shawnee Mountain (website, 0.3 km) -> 10 lifts, 54 runs
+whitetail: Whitetail Resort (website, 0.6 km) -> 8 lifts, 43 runs
+terry-peak: Terry Peak Ski Area (website, 0.0 km) -> 5 lifts, 28 runs
+ober-mountain: Ober Mountain (website, 0.3 km) -> 7 lifts, 21 runs
+alta: Alta Ski Area (website, 1.2 km) -> 11 lifts, 133 runs
+beaver-mountain: Beaver Mountain (website, 0.1 km) -> 6 lifts, 52 runs
+brian-head: Brian Head Resort (website, 0.2 km) -> 13 lifts, 71 runs
+brighton: Brighton Resort (website, 0.1 km) -> 8 lifts, 90 runs
+deer-valley: Deer Valley Resort (website, 0.1 km) -> 37 lifts, 349 runs
+park-city: Park City Mountain Resort (website, 0.1 km) -> 44 lifts, 394 runs
+powder-mountain: Powder Mountain Ski Resort (website, 1.0 km) -> 14 lifts, 155 runs
+snowbasin: Snowbasin Resort (website, 0.2 km) -> 13 lifts, 157 runs
+snowbird: Alta Ski Area, Snowbird (website, 0.6 km) -> 25 lifts, 338 runs
+solitude: Solitude Mountain Resort (website, 0.1 km) -> 9 lifts, 61 runs
+sundance: Sundance Resort (website, 0.5 km) -> 10 lifts, 79 runs
+bolton-valley: Bolton Valley Resort (website, 0.1 km) -> 6 lifts, 76 runs
+jay-peak: Jay Peak Resort (website, 0.3 km) -> 9 lifts, 79 runs
+killington: Killington Resort (website, 0.1 km) -> 22 lifts, 184 runs
+mad-river-glen: Mad River Glen (website, 0.1 km) -> 5 lifts, 77 runs
+magic-mountain: Magic Mountain Ski Area (website, 0.1 km) -> 6 lifts, 23 runs
+mount-snow: Mount Snow (website, 0.2 km) -> 19 lifts, 120 runs
+okemo: Okemo Mountain (website, 0.3 km) -> 21 lifts, 133 runs
+smugglers-notch: Smugglers' Notch Resort (website, 0.4 km) -> 9 lifts, 110 runs
+stowe: Stowe Mountain Resort (website, 0.3 km) -> 12 lifts, 147 runs
+stratton: Stratton Mountain Resort (website, 0.1 km) -> 17 lifts, 156 runs
+sugarbush: Sugarbush Resort (website, 0.5 km) -> 18 lifts, 142 runs
+massanutten: Massanutten Resort (website, 1.0 km) -> 9 lifts, 44 runs
+wintergreen: Wintergreen Ski Resort (website, 0.3 km) -> 9 lifts, 44 runs
+49-degrees-north: 49° North Mountain Resort (website, 0.0 km) -> 7 lifts, 86 runs
+crystal-mountain: Crystal Mountain (website, 0.2 km) -> 11 lifts, 88 runs
+mission-ridge: Mission Ridge (website, 0.1 km) -> 7 lifts, 53 runs
+mt-baker: Mt Baker (website, 0.4 km) -> 10 lifts, 47 runs
+mt-spokane: Mt. Spokane (website, 0.3 km) -> 8 lifts, 64 runs
+stevens-pass: Stevens Pass (website, 0.1 km) -> 14 lifts, 80 runs
+summit-at-snoqualmie: Alpental, Three Summits (website, 0.3 km) -> 26 lifts, 143 runs
+white-pass: White Pass Ski Area (website, 0.1 km) -> 8 lifts, 53 runs
+canaan-valley: Canaan Valley Resort, Canaan Valley Ski Resort (website, 0.1 km) -> 6 lifts, 77 runs
+snowshoe: Snowshoe Mountain (website, 1.4 km) -> 13 lifts, 122 runs
+timberline-mountain: Timberline Mountain (website, 0.7 km) -> 4 lifts, 46 runs
+granite-peak: Granite Peak Ski Area (website, 0.3 km) -> 7 lifts, 54 runs
+wilmot-mountain: Wilmot Mountain (website, 0.1 km) -> 13 lifts, 24 runs
+grand-targhee: Grand Targhee Resort (website, 0.4 km) -> 6 lifts, 94 runs
+jackson-hole: Jackson Hole Mountain Resort (website, 0.1 km) -> 17 lifts, 138 runs
+snow-king: Snow King Mountain (website, 0.0 km) -> 9 lifts, 39 runs
+banff-sunshine: Banff Sunshine Village (website, 0.1 km) -> 14 lifts, 157 runs
+castle-mountain: Castle Mountain Resort (website, 0.3 km) -> 7 lifts, 104 runs
+kicking-horse: Kicking Horse Resort (website, 0.2 km) -> 5 lifts, 57 runs
+lake-louise: Lake Louise Ski Area (website, 2.2 km) -> 13 lifts, 123 runs
+marmot-basin: Marmot Basin (website, 0.1 km) -> 6 lifts, 76 runs
+mt-norquay: Mt Norquay (website, 0.2 km) -> 7 lifts, 70 runs
+nakiska: Nakiska (website, 1.3 km) -> 7 lifts, 55 runs
+apex-mountain: Apex Mountain Resort (website, 0.4 km) -> 4 lifts, 70 runs
+big-white: Big White Ski Resort (website, 0.6 km) -> 16 lifts, 115 runs
+cypress-mountain: Cypress Mountain (website, 0.2 km) -> 7 lifts, 78 runs
+fernie: Fernie Alpine Resort (website, 0.2 km) -> 10 lifts, 120 runs
+grouse-mountain: Grouse Mountain (website, 0.1 km) -> 8 lifts, 51 runs
+mount-seymour: Mt Seymour (name 1.0, 0.1 km) -> 5 lifts, 69 runs
+mount-washington-alpine-resort: Mount Washington Alpine Resort (website, 0.2 km) -> 10 lifts, 210 runs
+panorama: Panorama Mountain Resort (website, 0.4 km) -> 10 lifts, 127 runs
+red-mountain: Red Mountain Resort (website, 1.0 km) -> 8 lifts, 90 runs
+revelstoke: Revelstoke Mountain Resort (website, 3.9 km) -> 7 lifts, 83 runs
+silverstar: Silver Star Mountain Resort (website, 1.2 km) -> 11 lifts, 190 runs
+sun-peaks: Drop Zone Terrain Park, Sun Peaks Resort (website, 2.2 km) -> 13 lifts, 260 runs
+whistler-blackcomb: Whistler Blackcomb (website, 0.5 km) -> 36 lifts, 649 runs
+whitewater: Whitewater Ski Resort (website, 0.5 km) -> 5 lifts, 92 runs
+blue-mountain-ontario: Blue Mountain Ski Resort (website, 0.1 km) -> 13 lifts, 60 runs
+mount-st-louis-moonstone: Mount St. Louis Moonstone (website, 0.1 km) -> 10 lifts, 41 runs
+le-massif: Le Massif (website, 0.5 km) -> 9 lifts, 83 runs
+mont-tremblant: Mont Tremblant Resort, Station Mont Tremblant (website, 0.4 km) -> 12 lifts, 145 runs
+mont-sainte-anne: Mont-Sainte-Anne (website, 0.2 km) -> 9 lifts, 67 runs
+mt-brighton: Mt Brighton (website, 0.1 km) -> 12 lifts, 19 runs
+pine-knob: Pine Knob Ski & Snowboard Resort (website, 0.1 km) -> 12 lifts, 13 runs
+alpine-valley-mi: Alpine Valley Ski Area (website, 0.3 km) -> 10 lifts, 18 runs
+mt-holly: Mt. Holly Ski & Snowboard Resort (website, 0.1 km) -> 15 lifts, 15 runs
+buck-hill: Buck Hill (website, 0.1 km) -> 12 lifts, 14 runs
+hyland-hills: Hyland Hills Ski Area (website, 0.1 km) -> 8 lifts, 13 runs
+welch-village: Welch Village (website, 0.2 km) -> 10 lifts, 52 runs
+trollhaugen: Trollhaugen Ski Area (website, 0.4 km) -> 9 lifts, 26 runs
+hidden-valley-pa: Hidden Valley Resort (website, 0.3 km) -> 7 lifts, 63 runs
+laurel-mountain: Laurel Mountain Ski Resort (website, 0.0 km) -> 2 lifts, 21 runs
+little-switzerland: Little Switzerland (website, 0.2 km) -> 8 lifts, 30 runs
+holimont: Holimont (website, 0.2 km) -> 6 lifts, 42 runs
+bristol-mountain: Bristol Mountain Ski Resort (website, 0.8 km) -> 6 lifts, 38 runs
+peek-n-peak: Peek'n Peak Ski Area (website, 0.0 km) -> 10 lifts, 25 runs
+alpine-valley-oh: Alpine Valley (website, 0.1 km) -> 5 lifts, 9 runs
+snow-trails: Snow Trails (website, 0.1 km) -> 8 lifts, 13 runs
+hidden-valley-mo: Hidden Valley (website, 0.2 km) -> 8 lifts, 13 runs
+kissing-bridge: Kissing Bridge (website, 0.0 km) -> 8 lifts, 34 runs
+wild-mountain: Wild Chutes Snow Tubing, Wild Mountain (website, 0.3 km) -> 10 lifts, 17 runs
+sunburst: Sunburst Ski Area (website, 0.2 km) -> 11 lifts, 12 runs
+alpine-valley-wi: Alpine Valley Resort (website, 0.1 km) -> 15 lifts, 22 runs
+mohawk-mountain: Mohawk Mountain Ski Area (website, 0.2 km) -> 7 lifts, 25 runs
+big-rock: Big Rock Mountain (website, 0.5 km) -> 4 lifts, 33 runs
+titcomb-mountain: Titcomb Mountain (website, 0.2 km) -> 3 lifts, 17 runs
+bousquet: Bousquet Mountain (website, 0.3 km) -> 4 lifts, 18 runs
+campton-mountain: Campton Mountain (website, 0.1 km) -> 2 lifts, 4 runs
+crotched-mountain: Crotched Mountain Ski & Ride (website, 0.6 km) -> 5 lifts, 22 runs
+mcintyre: McIntyre Ski Area (website, 0.1 km) -> 5 lifts, 18 runs
+ragged-mountain: Ragged Mountain Resort (website, 0.6 km) -> 5 lifts, 42 runs
+tenney-mountain: Tenney Mountain Resort (website, 0.6 km) -> 4 lifts, 55 runs
+whaleback: Whaleback Mountain (website, 0.2 km) -> 5 lifts, 37 runs
+saskadena-six: Saskadena Six (website, 0.2 km) -> 3 lifts, 65 runs
+wisp: Wisp Resort (website, 0.2 km) -> 12 lifts, 70 runs
+catamount: Catamount Mountain Resort (website, 0.5 km) -> 7 lifts, 44 runs
+plattekill-mountain: Plattekill Mountain Ski Area (website, 0.5 km) -> 2 lifts, 30 runs
+song-mountain: Song Mountain Resort (website, 0.4 km) -> 4 lifts, 26 runs
+west-mountain: West Mountain Ski Resort (website, 0.1 km) -> 6 lifts, 23 runs
+appalachian-ski-mountain: Appalachian Mountain Ski Area (website, 0.1 km) -> 6 lifts, 22 runs
+hatley-pointe: Hatley Pointe (website, 0.0 km) -> 4 lifts, 40 runs
+winterplace: Winterplace Ski Resort (website, 0.7 km) -> 10 lifts, 53 runs
+caberfae-peaks: Caberfae Peaks (website, 0.4 km) -> 5 lifts, 20 runs
+buena-vista: Buena Vista Ski Area (website, 0.2 km) -> 6 lifts, 19 runs
+detroit-mountain: Detroit Mountain (website, 0.2 km) -> 4 lifts, 19 runs
+giants-ridge: Giants Ridge Resort (website, 1.0 km) -> 9 lifts, 35 runs
+ski-gull: Mount Ski Gull (website, 0.3 km) -> 5 lifts, 11 runs
+frost-fire: Frost Fire Park (website, 0.1 km) -> 3 lifts, 9 runs
+cascade-mountain: Cascade Mountain (website, 0.2 km) -> 11 lifts, 48 runs
+christie-mountain: Christie Mountain Ski Area (website, 0.1 km) -> 5 lifts, 23 runs
+mountain-top-at-grand-geneva: The Mountain Top at Grand Geneva Resort & Spa (website, 0.0 km) -> 6 lifts, 16 runs
+kendall-mountain: Kendall Mountain Recreation Area (website, 0.1 km) -> 1 lifts, 10 runs
+soldier-mountain: Soldier Mountain Ski Area (website, 0.1 km) -> 3 lifts, 41 runs
+great-divide: Great Divide Ski Area (website, 0.5 km) -> 6 lifts, 109 runs
+showdown: Showdown (website, 0.2 km) -> 4 lifts, 42 runs
+sandia-peak: Sandia Peak Ski Area (website, 0.2 km) -> 6 lifts, 67 runs
+cherry-peak: Cherry Peak Ski Area (website, 0.1 km) -> 4 lifts, 37 runs
+snowy-range: Snowy Range (website, 0.2 km) -> 5 lifts, 35 runs
+white-pine: White Pine Resort (website, 0.1 km) -> 3 lifts, 29 runs
+eaglecrest: Eaglecrest Ski Area (website, 0.3 km) -> 3 lifts, 36 runs
+mt-baldy: Mt. Baldy (website, 0.9 km) -> 4 lifts, 29 runs
+tahoe-donner-downhill: Tahoe Donner Downhill Ski Area (website, 0.2 km) -> 5 lifts, 17 runs
+anthony-lakes: Anthony Lakes Mountain Resort (website, 0.1 km) -> 3 lifts, 23 runs
+ferguson-ridge: Ferguson Ridge Ski Area (website, 0.1 km) -> 2 lifts, 17 runs
+willamette-pass: Willamette Pass (website, 0.3 km) -> 6 lifts, 30 runs
+leavenworth-ski-hill: Leavenworth Ski Hill (website, 0.0 km) -> 4 lifts, 5 runs
+loup-loup-ski-bowl: Loup Loup Ski Bowl (website, 0.1 km) -> 3 lifts, 19 runs
+ski-bluewood: Bluewood (website, 0.6 km) -> 4 lifts, 29 runs
+chestnut-mountain: Chestnut Mountain Resort (website, 0.2 km) -> 8 lifts, 23 runs
+villa-olivia: Villa Olivia (website, 0.2 km) -> 5 lifts, 6 runs
+seven-oaks: Seven Oaks (website, 0.1 km) -> 4 lifts, 10 runs
+sundown-mountain: Sundown Mountain Resort (website, 0.2 km) -> 6 lifts, 16 runs
+bittersweet: Bittersweet (website, 0.3 km) -> 10 lifts, 15 runs
+marquette-mountain: Marquette Mountain (website, 0.0 km) -> 4 lifts, 29 runs
+mont-ripley: Mont Ripley Ski Area (website, 0.2 km) -> 4 lifts, 23 runs
+mt-zion: Mount Zion Ski Area (website, 0.1 km) -> 4 lifts, 14 runs
+norway-mountain: Norway Mountain Ski Resort (name 1.0, 0.2 km) -> 5 lifts, 24 runs
+pine-mountain: Pine Mountain Ski Hill (website, 0.3 km) -> 4 lifts, 27 runs
+porcupine-mountains: Porcupine Mountains Winter Sports Complex (website, 0.4 km) -> 3 lifts, 23 runs
+ski-brule: Ski Brule (website, 0.1 km) -> 12 lifts, 23 runs
+snow-snake: Snow Snake Ski & Golf (website, 1.0 km) -> 0 lifts, 0 runs
+snow-river-mountain: Black River Basin, Jackson Creek Summit (website, 1.7 km) -> 11 lifts, 52 runs
+timber-ridge: Timber Ridge Ski Area (website, 0.2 km) -> 9 lifts, 22 runs
+chester-bowl-park: Chester Bowl (name 0.5, 0.1 km) -> 1 lifts, 6 runs
+coffee-mill: Coffee Mill (name 1.0, 0.1 km) -> 3 lifts, 12 runs
+mount-kato: Mount Kato Ski Area (website, 0.2 km) -> 10 lifts, 38 runs
+huff-hills: Huff Hills Ski Resort (website, 0.0 km) -> 4 lifts, 19 runs
+great-bear-recreation-park: Great Bear Recreation Park (website, 0.5 km) -> 0 lifts, 0 runs
+bruce-mound: Bruce Mound Winter Sports Area (website, 0.1 km) -> 6 lifts, 8 runs
+devils-head: Devil's Head Ski Area (website, 0.4 km) -> 8 lifts, 23 runs
+mont-du-lac: Mont du Lac (website, 0.2 km) -> 4 lifts, 11 runs
+mt-ashwabay: ? (nearest, 0.3 km) -> 2 lifts, 12 runs
+mt-lacrosse: Mt. La Crosse (website, 0.1 km) -> 4 lifts, 23 runs
+nutt-hill: Nutt Hill (website, 0.0 km) -> 1 lifts, 5 runs
+tyrol-basin: Tyrol Basin Ski And Snowboard Area (website, 0.3 km) -> 5 lifts, 17 runs
+whitecap-mountains: Whitecap Mountain (website, 0.4 km) -> 6 lifts, 50 runs
+echo-mountain: Echo Mountain (name 1.0, 0.1 km) -> 2 lifts, 8 runs
+ski-granby-ranch: Granby Ranch (website, 0.5 km) -> 6 lifts, 42 runs
+kelly-canyon: Kelly Canyon Ski Resort (name 1.0, 0.1 km) -> 4 lifts, 56 runs
+pomerelle: Pomerelle Mountain Resort (name 1.0, 0.0 km) -> 3 lifts, 47 runs
+rotarun: Rotarun Ski Area (website, 0.1 km) -> 2 lifts, 11 runs
+snowhaven: Snowhaven (website, 0.2 km) -> 3 lifts, 9 runs
+maverick-mountain: Maverick Mountain Ski Area (website, 0.2 km) -> 1 lifts, 19 runs
+teton-pass: Teton Pass Ski Resort (website, 0.4 km) -> 3 lifts, 39 runs
+turner-mountain: Turner Mountain (website, 0.1 km) -> 1 lifts, 29 runs
+ski-cloudcroft: Ski Cloudcroft (website, 0.3 km) -> 2 lifts, 26 runs
+hogadon: Hogadon Basin Ski Area (name 1.0, 0.2 km) -> 2 lifts, 23 runs
+hilltop: Hilltop Ski Area (website, 0.0 km) -> 2 lifts, 14 runs
+mount-eyak: Mount Eyak Ski Area (website, 0.2 km) -> 2 lifts, 15 runs
+skeetawk: Skeetawk (website, 0.1 km) -> 1 lifts, 13 runs
+badger-pass: Badger Pass Ski Area (name 1.0, 0.3 km) -> 5 lifts, 10 runs
+bear-valley: Bear Valley (website, 0.1 km) -> 9 lifts, 61 runs
+granlibakken: Granlibakken (website, 0.0 km) -> 1 lifts, 1 runs
+snow-valley: Snow Valley Mountain Resort (nearest, 0.1 km) -> 13 lifts, 41 runs
+cooper-spur: Cooper Spur Ski Area (website, 0.0 km) -> 1 lifts, 9 runs
+mount-hood-skibowl: Mt. Hood Skibowl (website, 0.1 km) -> 9 lifts, 62 runs
+mount-southington: Mount Southington Ski Area (website, 0.1 km) -> 7 lifts, 12 runs
+ski-sundown: Ski Sundown (website, 0.2 km) -> 5 lifts, 16 runs
+big-moose: Big Moose Mountain Ski Area (name 1.0, 0.5 km) -> 2 lifts, 26 runs
+camden-snow-bowl: Camden Snow Bowl (website, 0.4 km) -> 4 lifts, 31 runs
+hermon-mountain: Hermon Mountain (website, 0.2 km) -> 2 lifts, 16 runs
+lost-valley: Lost Valley Ski Area (website, 0.2 km) -> 3 lifts, 26 runs
+mount-abram: Mount Abram (website, 0.4 km) -> 5 lifts, 44 runs
+quoggy-jo: Quoggy Jo Ski Center (website, 0.1 km) -> 1 lifts, 0 runs
+saddleback-maine: Saddleback Mountain (website, 0.6 km) -> 5 lifts, 74 runs
+berkshire-east: Berkshire East Ski Resort (website, 0.4 km) -> 6 lifts, 39 runs
+butternut: Ski Butternut (website, 0.4 km) -> 10 lifts, 21 runs
+nashoba-valley: Nashoba Valley Ski Area (website, 0.1 km) -> 12 lifts, 17 runs
+ski-bradford: Ski Bradford (website, 0.2 km) -> 9 lifts, 15 runs
+dartmouth-skiway: Dartmouth Skiway (name 1.0, 0.1 km) -> 4 lifts, 48 runs
+granite-gorge: Granite Gorge Ski Area (website, 0.2 km) -> 4 lifts, 14 runs
+king-pine: King Pine (website, 0.3 km) -> 5 lifts, 15 runs
+yawgoo-valley: Yawgoo Valley Ski Area (website, 0.0 km) -> 4 lifts, 13 runs
+ascutney-outdoors: Ascutney Outdoors (website, 0.4 km) -> 3 lifts, 26 runs
+bromley-mountain: Bromley Mountain Ski Resort;Bromley Mountain (website, 0.4 km) -> 8 lifts, 67 runs
+burke-mountain: Burke Mountain Resort (website, 0.4 km) -> 5 lifts, 59 runs
+cochrans: Cochran's Ski Area (website, 0.0 km) -> 3 lifts, 8 runs
+northeast-slopes: Northeast Slopes (website, 0.2 km) -> 3 lifts, 29 runs
+pico-mountain: Pico Mountain Resort (website, 0.5 km) -> 7 lifts, 69 runs
+quechee-lakes: Ski Quechee (website, 0.1 km) -> 3 lifts, 32 runs
+campgaw-mountain: Campgaw Mountain Ski Area (website, 0.1 km) -> 7 lifts, 13 runs
+dry-hill: Dry Hill Ski Area (website, 0.1 km) -> 4 lifts, 11 runs
+labrador-mountain: Labrador Mountain (website, 0.3 km) -> 5 lifts, 23 runs
+mount-peter: Mount Peter (website, 0.1 km) -> 6 lifts, 17 runs
+mccauley-mountain: McCauley Mountain Ski Area (website, 0.3 km) -> 5 lifts, 21 runs
+titus-mountain: Titus Mountain (website, 0.1 km) -> 9 lifts, 42 runs
+willard-mountain: Willard Mountain (website, 0.3 km) -> 5 lifts, 15 runs
+victor-constant: Victor Constant Ski Area (name 1.0, 0.1 km) -> 2 lifts, 7 runs
+blue-knob: Blue Knob (website, 0.3 km) -> 5 lifts, 49 runs
+mount-pleasant-of-edinboro: Mount Pleasant of Edinboro (website, 0.1 km) -> 4 lifts, 32 runs
+tussey-mountain: Tussey Mountain (website, 0.1 km) -> 4 lifts, 30 runs
+sapphire-valley: Sapphire Valley Ski Resort (website, 0.1 km) -> 3 lifts, 4 runs
+bryce: Bryce Resort (website, 0.1 km) -> 6 lifts, 27 runs
+niseko-united: ニセコユナイテッド, Niseko United (website, 0.1 km) -> 29 lifts, 182 runs
+rusutsu: ルスツリゾートスキー場, Rusutsu Resort Ski Area (website, 0.1 km) -> 18 lifts, 27 runs
+kiroro: キロロリゾート, Kiroro Resort (website, 0.2 km) -> 10 lifts, 46 runs
+furano: 富良野スキー場, Furano ski resort, ふらのスキー場 (website, 0.1 km) -> 10 lifts, 56 runs
+hakuba-valley: 白馬八方尾根, Hakuba Happo One (name 1.0, 0.1 km) -> 22 lifts, 43 runs
+nozawa-onsen: 野沢温泉スキー場, Nozawa Onsen (website, 0.1 km) -> 17 lifts, 55 runs
+myoko-suginohara: 妙高杉ノ原スキー場, Myoko Suginohara Ski Resort (name 1.0, 0.1 km) -> 5 lifts, 19 runs
+akakura-kanko: 赤倉観光リゾートスキー場, Akakura Kanko Ski Resort (website, 0.2 km) -> 8 lifts, 11 runs
+appi: 安比高原スキー場, Appi Kogen Ski Resort (website, 0.1 km) -> 8 lifts, 40 runs
+chamonix: Les Grands Montets (website, 5.9 km) -> 9 lifts, 46 runs
+val-disere: Tignes - Val d'Isère (name 1.0, 0.8 km) -> 84 lifts, 402 runs
+tignes: Tignes - Val d'Isère (name 1.0, 0.8 km) -> 84 lifts, 402 runs
+courchevel: Courchevel (name 1.0, 1.3 km) -> 58 lifts, 463 runs
+zermatt: Zermatt - Breuil-Cervinia, Breuil-Cervinia Ski Paradise (website, 0.1 km) -> 63 lifts, 343 runs
+verbier: 4 Vallées – Verbier/La Tzoumaz/Nendaz/Veysonnaz/Thyon (name 1.0, 3.7 km) -> 76 lifts, 347 runs
+st-moritz: Corviglia (website, 1.8 km) -> 49 lifts, 108 runs
+st-anton: St. Anton/St. Christoph/Stuben (name 0.5, 2.8 km) -> 40 lifts, 189 runs
+kitzbuhel: KitzSki (website, 0.6 km) -> 63 lifts, 433 runs
+ischgl: Silvretta Arena Ischgl/Samnaun (website, 4.9 km) -> 47 lifts, 523 runs
+cortina-dampezzo: Dolomiti Superski (website, 0.3 km) -> 485 lifts, 2102 runs
+val-gardena: Dolomiti Superski, Val Gardena, Gröden, Gherdëina (website, 0.7 km) -> 485 lifts, 2102 runs
+valle-nevado: El Colorado, Valle Nevado (website, 2.0 km) -> 31 lifts, 166 runs
+portillo: Portillo (website, 0.1 km) -> 14 lifts, 30 runs
+la-parva: La Parva (website, 2.2 km) -> 15 lifts, 93 runs
+el-colorado: El Colorado (website, 2.2 km) -> 14 lifts, 103 runs
+nevados-de-chillan: Nevados de Chillán (Formerly Termas de Chillán), Valle Hermoso (website, 0.1 km) -> 11 lifts, 43 runs
+corralco: Corralco (website, 1.0 km) -> 8 lifts, 30 runs
+cerro-catedral: Cerro Catedral (website, 0.2 km) -> 33 lifts, 101 runs
+las-lenas: Las Leñas (website, 0.1 km) -> 13 lifts, 33 runs
+chapelco: Chapelco Ski Resort (website, 0.1 km) -> 16 lifts, 41 runs
+cerro-castor: Cerro Castor (website, 0.1 km) -> 11 lifts, 44 runs
+thredbo: Thredbo Resort (website, 0.1 km) -> 15 lifts, 109 runs
+perisher: Perisher (website, 0.4 km) -> 45 lifts, 204 runs
+coronet-peak: Coronet Peak (website, 0.5 km) -> 8 lifts, 47 runs
+mt-hutt: Mount Hutt Ski Area (website, 0.2 km) -> 5 lifts, 36 runs
