@@ -226,7 +226,8 @@ struct WelcomeView: View {
             .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Example notification. \(sample.map { "\($0.name): \($0.week) inches this week" } ?? "Big storm coming to a resort near you")")
-            primary(working ? "One second…" : "Turn on powder alerts") {
+            // Apple 5.1.1(iv): one button that says Continue and goes straight to the system prompt. No "Not now".
+            primary(working ? "One second…" : "Continue") {
                 working = true
                 Task {
                     let on = await NativeAlerts.enable(resortId: nil)
@@ -236,7 +237,6 @@ struct WelcomeView: View {
                 }
             }
             .disabled(working)
-            Button("Not now") { Analytics.capture("welcome_alerts", ["result": "not_now"]); done() }.foregroundStyle(Brand.muted).padding(.top, 2)
         }
     }
 

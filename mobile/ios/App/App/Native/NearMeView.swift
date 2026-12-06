@@ -274,7 +274,7 @@ struct NearMeView: View {
                         .font(.footnote).foregroundStyle(Brand.label)
                 }
                 Spacer(minLength: 8)
-                Button(store.locationOff ? "Settings" : "Allow") {
+                Button(store.locationOff ? "Settings" : "Continue") { // 5.1.1(iv): not "Allow", which reads as the system prompt
                     if store.locationOff {
                         if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
                     } else {
