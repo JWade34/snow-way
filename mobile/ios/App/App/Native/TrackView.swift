@@ -1,4 +1,5 @@
 import CoreLocation
+import MapKit
 import SwiftUI
 
 // The Ski tab: start a day, watch it live, then your days. Free keeps this week's days in full; Plus keeps the
@@ -128,6 +129,9 @@ struct TrackView: View {
                 Text("vertical today").font(.subheadline.weight(.semibold)).foregroundStyle(.white)
             }
             .accessibilityElement(children: .combine)
+            SkiDayMap(paths: recorder.paths, live: true)
+                .frame(height: 230)
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
             HStack(spacing: 0) {
                 liveStat("\(s?.runs ?? 0)", (s?.runs ?? 0) == 1 ? "Run" : "Runs")
                 liveStat(Units.speedNumber(s?.topSpeed ?? 0), "Top \(Units.speedUnit)")
@@ -257,6 +261,11 @@ struct DayDetailView: View {
                             LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
                         Text("\(Units.verticalUnit) down").font(.title3.weight(.bold)).foregroundStyle(Brand.label)
                     }
+                    if let paths = day.paths, !paths.isEmpty {
+                        SkiDayMap(paths: paths)
+                            .frame(height: 260)
+                            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                    }
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                         ReportTile(value: "\(day.runs.count)", title: day.runs.count == 1 ? "Run" : "Runs")
                         ReportTile(value: Units.speed(day.topSpeedMS), title: "Top speed")
@@ -350,5 +359,34 @@ struct TrackPermissionView: View {
         .preferredColorScheme(.dark)
         .presentationDetents([.large])
         .interactiveDismissDisabled()
+    }
+}
+
+// The day on a map: runs in cyan, lifts in white dashes, everything else faint; live, it follows you.
+struct SkiDayMap: View {
+    let paths: [SkiPath]
+    var live = false
+    @State private var position: MapCameraPosition = .automatic
+
+    var body: some View {
+        Map(position: $position) {
+            ForEach(Array(paths.enumerated()), id: \.offset) { _, p in
+                let coords = p.points.map { CLLocationCoordinate2D(latitude: $0[0], longitude: $0[1]) }
+                switch p.kind {
+                case "run":
+                    MapPolyline(coordinates: coords).stroke(Brand.snow, style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
+                case "lift":
+                    MapPolyline(coordinates: coords).stroke(.white, style: StrokeStyle(lineWidth: 2.5, lineCap: .round, dash: [6, 5]))
+                default:
+                    MapPolyline(coordinates: coords).stroke(.white.opacity(0.35), lineWidth: 2)
+                }
+            }
+            if live { UserAnnotation() }
+        }
+        .mapStyle(.standard(elevation: .realistic, emphasis: .muted, pointsOfInterest: .excludingAll))
+        .mapControls { if live { MapUserLocationButton() } }
+        .onAppear { if live { position = .userLocation(followsHeading: false, fallback: .automatic) } }
+        .preferredColorScheme(.dark)
+        .accessibilityLabel("Map of your day: \(paths.filter { $0.kind == "run" }.count) runs")
     }
 }

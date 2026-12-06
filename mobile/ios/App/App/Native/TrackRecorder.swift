@@ -32,6 +32,13 @@ struct SkiDay: Codable, Identifiable, Hashable {
     var timeInLinesS: Double
     var route: [[Double]] // [lat, lng], about one point per 10 seconds, for the map
     var savedToHealth = false
+    var paths: [SkiPath]? = nil // the day as colored pieces (runs, lifts, the rest), for the map (2.1)
+}
+
+// A piece of the day for the map: what it was, and its points ([lat, lng], about every 3 seconds).
+struct SkiPath: Codable, Hashable {
+    let kind: String // "run", "lift", "liftLine", "idle", "transport"
+    let points: [[Double]]
 }
 
 // Feet and mph in the US, meters and km/h elsewhere (Settings can say otherwise later).
@@ -104,6 +111,7 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
     private(set) var now: Segmenter.Kind = .idle // what you're doing right now
     private(set) var lastDay: SkiDay?            // the day just finished, for the summary
     private(set) var permissionProblem: String?
+    private(set) var paths: [SkiPath] = [] // the day so far, for the live map
 
     private let manager = CLLocationManager()
     // Made only when a day starts: on some iOS versions just creating these can show the motion prompt.
@@ -219,7 +227,17 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
         let result = Segmenter.segment(samples)
         stats = DayStats(result, samples: samples)
         now = result.segments.last?.kind ?? .idle
+        paths = Self.paths(result, samples)
         SkiDayActivity.update(stats: stats, now: now, sport: sport, started: startedAt ?? .now)
+    }
+
+    // The day as colored pieces for the map, about one point every 3 seconds (only good GPS fixes).
+    static func paths(_ r: Segmenter.Result, _ samples: [Sample]) -> [SkiPath] {
+        r.segments.map { seg in
+            let pts = stride(from: seg.start, through: seg.end, by: 3).map { samples[$0] }.filter(\.hasGoodFix).map { [$0.lat, $0.lng] }
+            return SkiPath(kind: seg.kind.rawValue, points: pts)
+        }
+        .filter { $0.points.count > 1 }
     }
 
     // Ends the day: the final measure, save it on the phone, then to Apple Health.
@@ -248,7 +266,8 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
                          runs: result.runs.map { .init(start: Date(timeIntervalSince1970: $0.startTime), end: Date(timeIntervalSince1970: $0.endTime),
                                                        verticalM: $0.vertical, topSpeedMS: $0.topSpeed, distanceM: $0.distance) },
                          lifts: s.lifts, verticalM: s.vertical, topSpeedMS: s.topSpeed, skiDistanceM: s.skiDistance,
-                         timeOnRunsS: s.timeOnRuns, timeOnLiftsS: s.timeOnLifts, timeInLinesS: s.timeInLines, route: route)
+                         timeOnRunsS: s.timeOnRuns, timeOnLiftsS: s.timeOnLifts, timeInLinesS: s.timeInLines, route: route,
+                         paths: Self.paths(result, samples))
         SkiDayStore.save(day)
         Analytics.capture("ski_day_ended", ["sport": sport.rawValue, "runs": s.runs, "minutes": Int(s.dayLength / 60)])
         SkiDayActivity.end()
