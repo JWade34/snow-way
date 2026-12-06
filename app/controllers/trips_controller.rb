@@ -90,6 +90,10 @@ class TripsController < ApplicationController
       me_id: @me&.id, status: @status, creator: @me.present? && @trip.created_by_id == @me.id,
       statuses: TripRsvp::STATUSES.map { |k, v| { key: k, label: v } },
       going: going.map(&:display_name), waiting: waiting.map(&:display_name),
+      # The app says "You" instead of your own name (or "A friend"), then everyone else who's in.
+      # People with no name are counted, not called "A friend".
+      going_me: @me.present? && going.include?(@me), going_others: (going - [ @me ]).filter_map { |m| m.name.presence },
+      going_unnamed: (going - [ @me ]).count { |m| m.name.blank? },
       stay_path: "/resorts/#{@trip.resort.slug}/stay?checkin=#{@trip.starts_on.iso8601}&checkout=#{@trip.ends_on.iso8601}&adults=#{@trip.adults}&utm_source=ios_app&utm_medium=app&utm_campaign=trip",
       calendar_url: trip_calendar_url(@trip.token, host: "snowway.app", protocol: "https")
     }

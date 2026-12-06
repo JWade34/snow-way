@@ -36,9 +36,17 @@ struct PlanFeed: Decodable {
     let month: String
     let maxDays: Int
     let places: [String]?
+    let placeResorts: [PlaceGroup]?
     let picks: [Pick]
+    struct PlaceGroup: Codable, Hashable, Identifiable {
+        struct Resort: Codable, Hashable, Identifiable { let name: String; let slug: String; var id: String { slug } }
+        let state: String
+        let resorts: [Resort]
+        var id: String { state }
+    }
     enum CodingKeys: String, CodingKey {
         case when, forecast, month, places, picks
+        case placeResorts = "place_resorts"
         case dateOptions = "date_options"
         case whereLabel = "where_label"
         case whereMissed = "where_missed"
@@ -80,6 +88,7 @@ final class PlanStore {
     var phase: Phase = .loading
     var feed: PlanFeed?
     var places: [String] = []
+    var placeResorts: [PlanFeed.PlaceGroup] = []
     var trips: [TripSummary] = []
     var guides: GuideList?
 
@@ -96,6 +105,7 @@ final class PlanStore {
         if let saved = SavedCopy.read(PlanFeed.self, SavedCopy.key("plan_api_app_plan", query())) {
             feed = saved
             places = saved.places ?? []
+            placeResorts = saved.placeResorts ?? []
             phase = .loaded
         }
         guides = SavedCopy.read(GuideList.self, SavedCopy.key("plan_api_app_guides", []))
@@ -125,6 +135,7 @@ final class PlanStore {
             feed = f
             feedQuery = items
             if let p = f.places { places = p }
+            if let g = f.placeResorts { placeResorts = g }
             phase = .loaded
         } catch {
             if feed == nil { phase = .failed }
@@ -307,7 +318,7 @@ struct PlanView: View {
                 }
             }
             #endif
-            .sheet(isPresented: $choosingPlace) { PlacePicker(places: store.places, current: store.place) { picked in
+            .sheet(isPresented: $choosingPlace) { PlacePicker(places: store.places, groups: store.placeResorts, current: store.place) { picked in
                 store.place = picked
                 change()
             } }
@@ -361,7 +372,7 @@ struct PlanView: View {
                             .frame(width: 44, height: 44).background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
                         VStack(alignment: .leading, spacing: 2) {
                             Text("\(trip.resort), \(trip.dates)").font(.body.weight(.bold)).foregroundStyle(.white)
-                            Text("\(trip.countdown) · \(trip.going) of \(trip.members) in").font(.subheadline).foregroundStyle(Brand.label)
+                            Text("\(trip.countdown) · \(trip.members <= 1 ? "just you so far" : "\(trip.going) of \(trip.members) in")").font(.subheadline).foregroundStyle(Brand.label)
                             if !trip.waiting.isEmpty {
                                 Text("Next: get \(trip.waiting.formatted(.list(type: .and))) in").font(.subheadline.weight(.semibold)).foregroundStyle(Brand.amber)
                             }
@@ -382,20 +393,19 @@ struct PlanView: View {
 
     // MARK: The planner
 
-    // One sentence you can tap: "Best bet [this weekend] [anywhere] for [me, any pass]". Most people never change it,
-    // so it reads as the question the picks below answer; each underlined part opens its choices.
+    // Three rows you can tap: When, Where, Who. Most people never change them, so they read as the question the
+    // picks below answer; each row opens its choices.
     private var planner: some View {
         VStack(alignment: .leading, spacing: 10) {
-            FlowLayout(spacing: 8, lineSpacing: 10) {
-                Text("Best bet").foregroundStyle(.white)
+            VStack(spacing: 0) {
                 whenToken
+                Divider().overlay(.white.opacity(0.12)).padding(.leading, 56)
                 whereToken
-                Text("for").foregroundStyle(.white)
+                Divider().overlay(.white.opacity(0.12)).padding(.leading, 56)
                 whoToken
             }
-            .font(.title3.weight(.bold))
+            .glassCard(22)
             .padding(.horizontal)
-            .accessibilityElement(children: .contain)
             if store.feed?.whereMissed == true {
                 Text("We couldn't find \"\(store.place)\". Showing the best picks anywhere.").font(.footnote).foregroundStyle(Brand.amber)
                     .padding(.horizontal)
@@ -406,11 +416,11 @@ struct PlanView: View {
     private var whenText: String {
         guard let w = store.feed?.when else { return "this weekend" }
         if w.key == "custom" { return dateRange(w) }
-        return w.label.prefix(1).lowercased() + w.label.dropFirst()
+        return w.label
     }
 
     private var whenToken: some View {
-        Button { choosingDates = true } label: { SentenceToken(text: whenText) }
+        Button { choosingDates = true } label: { PlannerRow(label: "When", value: whenText, symbol: "calendar") }
             .buttonStyle(.plain)
             .accessibilityLabel("When: \(whenText)")
             .accessibilityHint("Pick a weekend or your own dates")
@@ -418,7 +428,7 @@ struct PlanView: View {
 
     private var whereToken: some View {
         Button { choosingPlace = true } label: {
-            SentenceToken(text: store.place.isEmpty || store.feed?.whereMissed == true ? "anywhere" : "in \(store.place)")
+            PlannerRow(label: "Where", value: store.place.isEmpty || store.feed?.whereMissed == true ? "Anywhere" : store.place, symbol: "mappin.and.ellipse")
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Where: \(store.place.isEmpty ? "anywhere" : store.place)")
@@ -426,8 +436,10 @@ struct PlanView: View {
     }
 
     private var whoText: String {
-        if let t = store.crewToken, let crew = crews.crews.first(where: { $0.token == t }) { return crew.name }
-        return store.pass == .all ? "me" : "me on \(store.pass.label)"
+        if let t = store.crewToken, let crew = crews.crews.first(where: { $0.token == t }) {
+            return "\(crew.name) (\(crew.members.count) \(crew.members.count == 1 ? "person" : "people"))"
+        }
+        return store.pass == .all ? "Just me, any mountain" : "Just me, on \(store.pass.label)"
     }
 
     private var whoToken: some View {
@@ -457,7 +469,7 @@ struct PlanView: View {
                 }
             }
         } label: {
-            SentenceToken(text: whoText)
+            PlannerRow(label: "Who", value: whoText, symbol: "person.2.fill")
         }
         .accessibilityLabel("Who's going: \(whoText)")
         .accessibilityHint("Just you on a pass, or one of your crews")
@@ -700,51 +712,63 @@ struct PlanView: View {
 // A choice chip: white when picked.
 private struct PlacePicker: View {
     let places: [String]
+    let groups: [PlanFeed.PlaceGroup]
     let current: String
     let pick: (String) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
-    @State private var resorts: [PowderRow] = []
 
-    private var states: [String] {
+    // Every resort, under its state (A to Z). Typing narrows it: a state that matches keeps all its resorts, and
+    // otherwise only the resorts whose names match stay.
+    private var shown: [PlanFeed.PlaceGroup] {
+        let all = groups.isEmpty ? places.map { PlanFeed.PlaceGroup(state: $0, resorts: []) } : groups
         let q = query.trimmingCharacters(in: .whitespaces)
-        return q.isEmpty ? places : places.filter { $0.localizedCaseInsensitiveContains(q) }
+        guard !q.isEmpty else { return all }
+        return all.compactMap { g in
+            if g.state.localizedCaseInsensitiveContains(q) { return g }
+            let hits = g.resorts.filter { $0.name.localizedCaseInsensitiveContains(q) }
+            return hits.isEmpty ? nil : PlanFeed.PlaceGroup(state: g.state, resorts: hits)
+        }
     }
 
     var body: some View {
         NavigationStack {
-            List {
-                Button { choose("") } label: { row("Anywhere", symbol: "globe.americas.fill", on: current.isEmpty) }
-                    .listRowBackground(Color.white.opacity(0.06))
-                if !resorts.isEmpty {
-                    Section("Resorts") {
-                        ForEach(resorts) { r in
-                            Button { choose(r.name) } label: { row(r.name, detail: r.region, symbol: "mountain.2.fill", on: current == r.name) }
+            ScrollViewReader { proxy in
+                List {
+                    if query.isEmpty {
+                        Button { choose("") } label: { row("Anywhere", symbol: "globe.americas.fill", on: current.isEmpty) }
+                            .listRowBackground(Color.white.opacity(0.06))
+                    }
+                    ForEach(shown) { g in
+                        Section {
+                            Button { choose(g.state) } label: {
+                                row("All of \(g.state)", detail: g.resorts.isEmpty ? nil : "\(g.resorts.count) resort\(g.resorts.count == 1 ? "" : "s")",
+                                    symbol: "map", on: current == g.state)
+                            }
+                            ForEach(g.resorts) { r in
+                                Button { choose(r.name) } label: { row(r.name, symbol: "mountain.2.fill", on: current == r.name) }
+                            }
+                        } header: {
+                            Text(g.state).id(g.state)
                         }
                         .listRowBackground(Color.white.opacity(0.06))
+                    }
+                    if shown.isEmpty {
+                        Text("No resort or state matches \"\(query)\".").foregroundStyle(Brand.muted)
+                            .listRowBackground(Color.clear)
                     }
                 }
-                if !states.isEmpty {
-                    Section("States and provinces") {
-                        ForEach(states, id: \.self) { s in
-                            Button { choose(s) } label: { row(s, symbol: "map", on: current == s) }
-                        }
-                        .listRowBackground(Color.white.opacity(0.06))
-                    }
+                .scrollContentBackground(.hidden)
+                .background(Brand.ink)
+                .task { // open on the place you picked last
+                    guard !current.isEmpty, let g = groups.first(where: { $0.state == current || $0.resorts.contains { $0.name == current } }) else { return }
+                    try? await Task.sleep(for: .milliseconds(150))
+                    proxy.scrollTo(g.state, anchor: .top)
                 }
             }
-            .scrollContentBackground(.hidden)
-            .background(Brand.ink)
             .navigationTitle("Where")
             .navigationBarTitleDisplayMode(.inline)
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "A resort or a state")
-            .task(id: query) {
-                let q = query.trimmingCharacters(in: .whitespaces)
-                guard q.count >= 2 else { resorts = []; return }
-                try? await Task.sleep(for: .milliseconds(250))
-                guard !Task.isCancelled else { return }
-                resorts = Array(((try? await NativeAPI.search(q)) ?? []).prefix(8))
-            }
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search resorts or states")
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } } }
         }
         .tint(.white)
@@ -766,6 +790,7 @@ private struct PlacePicker: View {
             Spacer()
             if on { Image(systemName: "checkmark").foregroundStyle(.white) }
         }
+        .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(on ? .isSelected : [])
     }
@@ -845,18 +870,24 @@ private struct DatesPicker: View {
 }
 
 // One tappable part of the planner sentence: the word in a soft pill with a small arrow.
-private struct SentenceToken: View {
-    let text: String
+// One row of the planner card: an icon, a small label, the choice, and a chevron.
+private struct PlannerRow: View {
+    let label: String
+    let value: String
+    let symbol: String
     var body: some View {
-        HStack(spacing: 5) {
-            Text(text)
-            Image(systemName: "chevron.down").font(.footnote.weight(.heavy)).foregroundStyle(Brand.label)
+        HStack(spacing: 14) {
+            Image(systemName: symbol).font(.body.weight(.semibold)).foregroundStyle(Brand.snow).frame(width: 28)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(label).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(Brand.label)
+                Text(value).font(.body.weight(.bold)).foregroundStyle(.white).lineLimit(2)
+            }
+            Spacer(minLength: 8)
+            Image(systemName: "chevron.up.chevron.down").font(.footnote.weight(.semibold)).foregroundStyle(Brand.muted)
         }
-        .foregroundStyle(.white)
-        .padding(.horizontal, 12).padding(.vertical, 4)
-        .background(.white.opacity(0.14), in: Capsule())
-        .overlay(Capsule().strokeBorder(.white.opacity(0.18)))
-        .contentShape(Capsule())
+        .padding(.horizontal, 14).padding(.vertical, 12)
+        .frame(minHeight: 56)
+        .contentShape(Rectangle())
     }
 }
 

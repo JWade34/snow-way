@@ -23,6 +23,7 @@ struct ResortDetailView: View {
     @State private var alertOn = false
     @State private var alertBusy = false
     @State private var alertDenied = false
+    @State private var alertFailed = false
     @State private var shown = 0 // the big number counts up from 0
     @State private var selected: SnowDay? // the day under your finger on the chart
     @State private var rumbled = false
@@ -189,6 +190,9 @@ struct ResortDetailView: View {
     }
 
     private func loadAlert() async {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["SNOWWAY_DEMO_ALERTS"] == "full" { alertOn = true; return } // screenshots
+        #endif
         guard NativeAlerts.token != nil else { return }
         let alerts = await NativeAlerts.current()
         var id = forecast?.id
@@ -199,14 +203,20 @@ struct ResortDetailView: View {
     private func toggleAlert(_ f: ResortForecast) {
         guard let id = f.id else { return }
         alertBusy = true
+        alertFailed = false
         Task {
             if alertOn {
-                if await NativeAlerts.turnOff(.init(resortId: id, crewToken: nil, thresholdInches: nil, label: "")) { alertOn = false } // the website's switch follows
+                if await NativeAlerts.turnOff(.init(resortId: id, crewToken: nil, thresholdInches: nil, label: "")) { // the website's switch follows
+                    withAnimation(.snappy) { alertOn = false }
+                } else {
+                    alertFailed = true
+                }
             } else if await NativeAlerts.enable(resortId: id) {
-                alertOn = true
+                withAnimation(.snappy) { alertOn = true }
                 Analytics.capture("alert_turned_on", ["resort": f.slug, "from": "resort"])
             } else {
                 alertDenied = await NativeAlerts.permission() == .denied
+                alertFailed = !alertDenied // never a tap that does nothing: say it didn't work
             }
             alertBusy = false
         }
@@ -378,20 +388,45 @@ struct ResortDetailView: View {
                 StormStayCard(resort: f.name, stay: s) { openStay(stay(f, from: "storm_card")) }
                     .onAppear { Analytics.once("storm_stay_shown", ["resort": f.slug], key: f.slug) }
             }
-            Button { toggleAlert(f) } label: {
-                HStack(spacing: 8) {
-                    if alertBusy { ProgressView().tint(alertOn ? .white : Brand.ink) }
-                    Label(alertOn ? "\(f.name) alerts are on" : "Get \(f.name) powder alerts",
-                          systemImage: alertOn ? "bell.fill" : "bell.badge.fill")
-                        .contentTransition(.symbolEffect(.replace))
-                }
-            }
-            .buttonStyle(PrimaryButtonStyle(filled: !alertOn))
-            .disabled(alertBusy)
-            .accessibilityHint(alertOn ? "Turns off \(f.name) alerts" : "A notification when a big storm lines up here")
             if alertOn {
-                Text("We'll notify you when \(f.name) has a big storm in the forecast. Tap again to turn off.")
-                    .font(.footnote).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
+                // On: a clear "done" state, not a button that just looks a little different.
+                HStack(spacing: 12) {
+                    Image(systemName: "bell.and.waves.left.and.right.fill").font(.title3).foregroundStyle(Brand.ink)
+                        .frame(width: 40, height: 40).background(Brand.ice, in: Circle())
+                        .symbolEffect(.bounce, value: alertOn)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Powder alerts on").font(.headline).foregroundStyle(.white)
+                        Text("We'll tell you when a big storm lines up at \(f.name).").font(.subheadline).foregroundStyle(Brand.label)
+                    }
+                    Spacer(minLength: 4)
+                    Button { toggleAlert(f) } label: {
+                        if alertBusy { ProgressView().tint(.white) } else { Text("Turn off").font(.subheadline.weight(.semibold)) }
+                    }
+                    .foregroundStyle(Brand.label)
+                    .disabled(alertBusy)
+                    .accessibilityHint("Turns off \(f.name) alerts")
+                }
+                .padding(14)
+                .glassCard(18)
+                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Brand.ice.opacity(0.5), lineWidth: 1.5))
+                .transition(.scale(scale: 0.96).combined(with: .opacity))
+            } else {
+                Button { toggleAlert(f) } label: {
+                    HStack(spacing: 8) {
+                        if alertBusy { ProgressView().tint(Brand.ink) }
+                        Label("Get \(f.name) powder alerts", systemImage: "bell.badge.fill")
+                    }
+                }
+                .buttonStyle(PrimaryButtonStyle())
+                .disabled(alertBusy)
+                .accessibilityHint("A notification when a big storm lines up here")
+                .transition(.opacity)
+            }
+            if alertFailed {
+                Text("That didn't go through. Check your connection and try again.")
+                    .font(.footnote.weight(.semibold)).foregroundStyle(Brand.amber).multilineTextAlignment(.center)
+            }
+            if alertOn {
                 if !emailSaved {
                     EmailSignup(placement: "resort_alert", resortId: f.id,
                                 detail: "Get \(f.name) storm alerts by email too, plus the Thursday Powder Report. Unsubscribe anytime.",
