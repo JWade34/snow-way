@@ -56,11 +56,11 @@ struct PowderView: View {
             ScrollView {
                 VStack(spacing: 12) {
                     TabTitle(title: "Powder", scrolled: $scrolled) {
-                        passMenu
-                        Button { open(SnowMapView.route) } label: { Image(systemName: "map").headerCircle() }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel("Snow map")
-                        ProfileButton()
+                        // The full pass pill when it fits; a shorter one when the text is big.
+                        ViewThatFits(in: .horizontal) {
+                            HStack(spacing: 10) { passMenu(compact: false); mapButton; ProfileButton() }
+                            HStack(spacing: 8) { passMenu(compact: true); mapButton; ProfileButton() }
+                        }
                     }
                     SearchBox(prompt: "Find a resort", text: $query).padding(.horizontal)
                 }
@@ -142,8 +142,14 @@ struct PowderView: View {
     }
 
     // Your pass, on the title line: every resort, or only the ones your pass covers.
-    private var passMenu: some View {
-        PassMenu(selected: store.pass) { choice in
+    private var mapButton: some View {
+        Button { open(SnowMapView.route) } label: { Image(systemName: "map").headerCircle() }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Snow map")
+    }
+
+    private func passMenu(compact: Bool) -> some View {
+        PassMenu(selected: store.pass, compact: compact) { choice in
             pickTick += 1
             Analytics.capture("pass_picked", ["new_pass": choice.rawValue, "placement": "powder"])
             Task { await store.choose(choice) }

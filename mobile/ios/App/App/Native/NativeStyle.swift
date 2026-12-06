@@ -51,6 +51,7 @@ struct SnowBars: View {
 // Your pass as one pill with a menu: "All resorts" or "Ikon". Replaces a row of chips that ran off the screen.
 struct PassMenu: View {
     let selected: PassChoice
+    var compact = false // tight title rows (big text): no ticket icon, "All" for all resorts
     let choose: (PassChoice) -> Void
 
     var body: some View {
@@ -62,8 +63,8 @@ struct PassMenu: View {
             }
         } label: {
             HStack(spacing: 6) {
-                Image(systemName: "ticket.fill").foregroundStyle(Brand.snow)
-                Text(selected == .all ? "All resorts" : selected == .mountainCollective ? "Mtn Collective" : selected.label)
+                if !compact { Image(systemName: "ticket.fill").foregroundStyle(Brand.snow) }
+                Text(selected == .all ? (compact ? "All" : "All resorts") : selected == .mountainCollective ? (compact ? "MC" : "Mtn Collective") : selected.label)
                     .foregroundStyle(.white).lineLimit(1).fixedSize() // short labels, never cut off
                 Image(systemName: "chevron.down").font(.caption2.weight(.bold)).foregroundStyle(Brand.label)
             }
@@ -577,8 +578,9 @@ struct TabTitle<Trailing: View>: View {
                                                   : AnyLayout(HStackLayout(alignment: .center, spacing: 10))
         layout {
             Text(title).font(.largeTitle.weight(.bold)).foregroundStyle(.white)
-                .lineLimit(typeSize.isAccessibilitySize ? 2 : 1).minimumScaleFactor(0.8)
-                .layoutPriority(1) // the title wins; a long place name in a pill shortens instead
+                .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
+                .fixedSize(horizontal: !typeSize.isAccessibilitySize, vertical: false) // the title is never cut off
+                .layoutPriority(1)
                 .accessibilityAddTraits(.isHeader)
             if !typeSize.isAccessibilitySize { Spacer(minLength: 12) }
             HStack(spacing: 10) { trailing }
