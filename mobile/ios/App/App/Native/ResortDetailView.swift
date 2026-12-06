@@ -18,6 +18,7 @@ struct ResortDetailView: View {
     @State private var summit = false
     @State private var stayURL: URL?
     @State private var outside: URL? // flights and the resort's own report, in the in-app browser
+    @State private var showingGear = false
     @State private var pickingAirport = false
     @AppStorage(HomeAirport.key) private var homeAirport = ""
     @State private var alertOn = false
@@ -113,6 +114,7 @@ struct ResortDetailView: View {
             let env = ProcessInfo.processInfo.environment
             if let i = env["SNOWWAY_SCRUB"].flatMap(Int.init), i < f.days.count { selected = f.snowDays(summit: false)[i] }
             if let target = env["SNOWWAY_SCROLL"] { try? await Task.sleep(for: .seconds(1)); proxy.scrollTo(target, anchor: .top) }
+            if env["SNOWWAY_SHEET"] == "gear" { try? await Task.sleep(for: .seconds(1)); showingGear = true } // screenshots
         }
         #endif
         }
@@ -139,6 +141,9 @@ struct ResortDetailView: View {
         .sensoryFeedback(.success, trigger: alertOn) { _, on in on }
         .sheet(item: $stayURL) { url in SafariSheet(url: url).ignoresSafeArea() }
         .sheet(item: $outside) { url in SafariSheet(url: url).ignoresSafeArea() }
+        .sheet(isPresented: $showingGear) {
+            if let f = forecast, let gear = f.gear { GearSheet(resort: f.name, slug: f.slug, gear: gear) }
+        }
         .sheet(isPresented: $pickingAirport) { AirportPicker() }
         .sensoryFeedback(.selection, trigger: summit)
         .onChange(of: selected) { _, day in
@@ -149,13 +154,15 @@ struct ResortDetailView: View {
     }
 
     @ViewBuilder private func footer(_ f: ResortForecast) -> some View {
-        // A real row, the same size as Flights: what to bring for this week's weather, on the full page.
-        Button { AppShell.openWeb("/resorts/\(f.slug)") } label: {
+        // A real row, the same size as Flights: what to bring for this week's weather, in a native sheet.
+        Button {
+            if f.gear != nil { showingGear = true } else { AppShell.openWeb("/resorts/\(f.slug)") }
+        } label: {
             HStack(spacing: 12) {
                 Image(systemName: "backpack.fill").font(.title3).foregroundStyle(.white).frame(width: 30)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Gear for this week").font(.body.weight(.semibold)).foregroundStyle(.white)
-                    Text("What to bring, and the full resort page").font(.footnote).foregroundStyle(Brand.label)
+                    Text(f.gear?.sets.first?.title ?? "What to bring this week").font(.footnote).foregroundStyle(Brand.label).lineLimit(1)
                 }
                 Spacer(minLength: 4)
                 Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Brand.muted)
@@ -521,8 +528,13 @@ struct ResortDetailView: View {
                     }
                 }
                 let links: [(String, String, () -> Void)] = [
-                    r.webcamsPath.map { path in ("Webcams", "web.camera", { AppShell.openWeb(path) }) },
-                    r.trailMapPath.map { path in ("Trail map", "map", { AppShell.openWeb(path) }) },
+                    // The resort's own pages, straight in the in-app browser (older server answers: our page about them).
+                    r.webcamsUrl.flatMap(URL.init(string:)).map { url in ("Webcams", "web.camera", {
+                        Analytics.capture("webcams_tapped", ["resort": f.slug]); outside = url }) }
+                        ?? r.webcamsPath.map { path in ("Webcams", "web.camera", { AppShell.openWeb(path) }) },
+                    r.trailMapUrl.flatMap(URL.init(string:)).map { url in ("Trail map", "map", {
+                        Analytics.capture("trail_map_tapped", ["resort": f.slug]); outside = url }) }
+                        ?? r.trailMapPath.map { path in ("Trail map", "map", { AppShell.openWeb(path) }) },
                     r.officialUrl.flatMap(URL.init(string:)).map { url in ("Official", "arrow.up.right.square", {
                         Analytics.capture("official_report_tapped", ["resort": f.slug])
                         outside = url
@@ -708,4 +720,69 @@ struct SafariSheet: UIViewControllerRepresentable {
         return vc
     }
     func updateUIViewController(_ vc: SFSafariViewController, context: Context) {}
+}
+
+// Gear for this week at a resort, matched to the forecast. Each item opens the shop in the in-app browser (the
+// affiliate link still counts); the guide opens in the app. The disclosure is always on screen.
+struct GearSheet: View {
+    let resort: String
+    let slug: String
+    let gear: ResortForecast.Gear
+    @Environment(\.dismiss) private var dismiss
+    @State private var shop: URL?
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    Text(gear.note).font(.subheadline).foregroundStyle(Brand.label)
+                    ForEach(gear.sets, id: \.title) { set in
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text(set.title).font(.headline).foregroundStyle(.white)
+                            VStack(spacing: 0) {
+                                ForEach(Array(set.items.enumerated()), id: \.element.label) { i, item in
+                                    Button {
+                                        Analytics.capture("gear_tapped", ["resort": slug, "item": item.label, "from": "gear_sheet"])
+                                        shop = URL(string: item.url)
+                                    } label: {
+                                        HStack {
+                                            Text(item.label.prefix(1).uppercased() + item.label.dropFirst()).foregroundStyle(.white)
+                                            Spacer()
+                                            Image(systemName: "arrow.up.right").font(.footnote.weight(.semibold)).foregroundStyle(Brand.muted)
+                                        }
+                                        .padding(.horizontal, 16).padding(.vertical, 13)
+                                        .contentShape(Rectangle())
+                                    }
+                                    .buttonStyle(.plain)
+                                    if i < set.items.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 16) }
+                                }
+                            }
+                            .glassCard(18)
+                            if let guide = set.guide {
+                                Button {
+                                    dismiss()
+                                    AppShell.openWeb(guide.path)
+                                } label: {
+                                    Label(guide.label, systemImage: "book").font(.subheadline.weight(.semibold))
+                                }
+                                .tint(Brand.snow)
+                            }
+                        }
+                    }
+                    Text("Shopping links may earn SnowWay a commission.").font(.caption).foregroundStyle(Brand.muted)
+                }
+                .padding()
+                .readableColumn(560)
+            }
+            .background(Brand.ink)
+            .navigationTitle("Gear for \(resort)")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .sheet(item: $shop) { url in SafariSheet(url: url).ignoresSafeArea() }
+        }
+        .tint(.white)
+        .preferredColorScheme(.dark)
+        .presentationDetents([.medium, .large])
+        .onAppear { Analytics.screen("gear", ["resort": slug]) }
+    }
 }

@@ -23,6 +23,18 @@ class NativeAppApiTest < ActionDispatch::IntegrationTest
     assert_kind_of Array, body["passes"]
   end
 
+  test "the forecast carries this week's gear, matched to the snow" do
+    vail = resorts(:vail)
+    vail.snow_forecasts.where(forecast_date: Resort.forecast_window(days: 14)).delete_all
+    vail.snow_forecasts.create!(forecast_date: Date.current + 1, snowfall_inches: 12, temp_high_f: 30, temp_low_f: 20)
+    get "/api/app/resorts/vail/forecast"
+    gear = response.parsed_body["gear"]
+    assert_equal "Storm coming: gear for a powder week", gear["sets"].first["title"]
+    assert gear["sets"].first["items"].all? { |i| i["url"].start_with?("https://") }
+    assert_equal "/guides/how-to-ski-powder", gear["sets"].first["guide"]["path"]
+    assert_match "12 inches", gear["note"]
+  end
+
   test "the forecast says when the next snow starts, from the hourly forecast" do
     vail = resorts(:vail)
     now = Time.current.beginning_of_hour

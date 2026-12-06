@@ -78,6 +78,7 @@ module Api
         storm_stay: Affiliate.storm(ResortSummary.new(r))&.then { |st| { peak: st[:peak].iso8601, checkin: st[:checkin].iso8601, checkout: st[:checkout].iso8601 } },
         updated_at: rows.maximum(:updated_at),
         report: report_json(r),
+        gear: gear_json(r),
         hours: hours_json(r),
         days: rows.map { |d|
           { date: d.forecast_date.iso8601, snow_in: d.snowfall_inches.to_f.round(1), summit_in: d.snowfall_summit_inches&.to_f&.round(1),
@@ -222,7 +223,23 @@ module Api
         base_ft: r.elevation_base,
         official_url: r.website_url.presence,
         webcams_path: ("/resorts/#{r.slug}/webcams" if links["webcams"]),
-        trail_map_path: ("/resorts/#{r.slug}/trail-map" if links["trail_map"])
+        trail_map_path: ("/resorts/#{r.slug}/trail-map" if links["trail_map"]),
+        # 2.1: the resort's own webcams and trail map, opened straight in the in-app browser.
+        webcams_url: links["webcams"], trail_map_url: links["trail_map"]
+      }.compact
+    end
+
+    # This week's gear at the resort, matched to the forecast (the same picks as the resort page).
+    def gear_json(r)
+      gear = ConditionsGear.new(ResortSummary.new(r))
+      note = gear.storm? ? "Matched to the #{gear.summary.total.round} inches in the forecast" : "Matched to this week's weather"
+      note += " and lows near #{gear.coldest}°F" if gear.cold? && gear.coldest
+      {
+        note: note + ".",
+        sets: gear.sets.map { |g|
+          { title: g.title, items: g.items.map { |label, query| { label: label, url: Affiliate.gear_url(query) } },
+            guide: { label: g.guide_label, path: "/guides/#{g.guide_slug}" } }
+        }
       }
     end
 

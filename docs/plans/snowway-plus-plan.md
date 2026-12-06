@@ -75,6 +75,11 @@ Once tracking is built, don't hold back: data and GPS tracking are how SnowWay s
   - Health data stays on the phone, never goes to PostHog, email or ads (guideline 5.1.3). The privacy label adds
     Health and Fitness.
 - **Profile with photo and gear closet** is free (it makes crews feel personal). Season stats live there.
+- **Profile ideas (Justin, 12/6):** your photo at the top right of Powder opens your profile. Settings, integrations
+  (Apple Health, Strava, home airport, pass, notifications) and Plus live behind it. Crew members can see each other's
+  profiles (only inside a crew): photo, pass, home mountain, gear closet, days this season, best powder day. Make it
+  engaging, like a trading card for skiers. Sharing gear closets inside a crew is a good start (what everyone rides,
+  "who has a spare pair of goggles").
 
 ## Price and offers
 

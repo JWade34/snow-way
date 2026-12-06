@@ -83,6 +83,7 @@ struct ResortForecast: Codable, Hashable {
     let stormStay: StormStay?
     let days: [Day]
     let report: Report? // missing from copies saved before 2.0's snow report
+    let gear: Gear?     // missing from copies saved before 2.1
     let hours: [Hour]?
 
     // The snow report tiles: new snow, snow on the ground at one station, right now, and the resort's own pages.
@@ -98,11 +99,23 @@ struct ResortForecast: Codable, Hashable {
         let officialUrl: String?
         let webcamsPath: String?
         let trailMapPath: String?
+        let webcamsUrl: String?  // the resort's own webcams page (2.1)
+        let trailMapUrl: String? // the resort's own trail map (2.1)
         enum CodingKeys: String, CodingKey {
             case season, sky
             case last24hIn = "last_24h_in", last7DaysIn = "last_7_days_in", depthIn = "depth_in", depthStation = "depth_station"
             case windMph = "wind_mph", baseFt = "base_ft", officialUrl = "official_url", webcamsPath = "webcams_path", trailMapPath = "trail_map_path"
+            case webcamsUrl = "webcams_url", trailMapUrl = "trail_map_url"
         }
+    }
+
+    // This week's gear, matched to the forecast: a storm, a cold week, or a bright dry one.
+    struct Gear: Codable, Hashable {
+        struct Item: Codable, Hashable { let label: String; let url: String }
+        struct Guide: Codable, Hashable { let label: String; let path: String }
+        struct GearSet: Codable, Hashable { let title: String; let items: [Item]; let guide: Guide? }
+        let note: String
+        let sets: [GearSet]
     }
 
     // Three hours at mid-mountain. "at" is when the block starts (so passed blocks drop off), "t" the resort's clock.
@@ -160,7 +173,7 @@ struct ResortForecast: Codable, Hashable {
         case snowStartsAt = "snow_starts_at"
         case snowingNow = "snowing_now"
         case stormStay = "storm_stay"
-        case report, hours
+        case report, hours, gear
     }
 
     var hasSummit: Bool { days.contains { ($0.summitIn ?? 0) > 0 } }
