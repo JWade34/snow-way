@@ -502,16 +502,22 @@ struct ResortDetailView: View {
         if let r = f.report {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Snow report").font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(Brand.label)
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: typeSize.isAccessibilitySize ? 1 : 2), spacing: 10) {
-                    ReportTile(value: (r.last24hIn ?? 0).inchesText, title: "New snow, 24 hrs", snow: (r.last24hIn ?? 0) > 0)
-                    if let week = r.last7DaysIn { ReportTile(value: week.inchesText, title: "Past 7 days", snow: week > 0) }
-                    if let depth = r.depthIn {
-                        ReportTile(value: depth.inches, title: "On the ground", detail: r.depthStation.map { "\($0) station" })
-                    }
-                    if let season = r.season { ReportTile(value: f.status ?? "", title: season, small: true) }
-                    if let wind = r.windMph { ReportTile(value: "\(wind) mph", title: "Wind now", detail: r.sky) }
-                    if let summitFt = f.summitFt {
-                        ReportTile(value: "\(summitFt.formatted())′", title: "Summit", detail: r.baseFt.map { "Base \($0.formatted())′" })
+                // Tiles two across; with an odd count the last one spans the row (no empty gap).
+                let tiles: [ReportTile] = [
+                    ReportTile(value: (r.last24hIn ?? 0).inchesText, title: "New snow, 24 hrs", snow: (r.last24hIn ?? 0) > 0),
+                    r.last7DaysIn.map { ReportTile(value: $0.inchesText, title: "Past 7 days", snow: $0 > 0) },
+                    r.depthIn.map { ReportTile(value: $0.inches, title: "On the ground", detail: r.depthStation.map { "\($0) station" }) },
+                    r.season.map { ReportTile(value: f.status ?? "", title: $0, small: true) },
+                    r.windMph.map { ReportTile(value: "\($0) mph", title: "Wind now", detail: r.sky) },
+                    f.summitFt.map { ReportTile(value: "\($0.formatted())′", title: "Summit", detail: r.baseFt.map { "Base \($0.formatted())′" }) },
+                ].compactMap { $0 }
+                let across = typeSize.isAccessibilitySize ? 1 : 2
+                VStack(spacing: 10) {
+                    ForEach(Array(stride(from: 0, to: tiles.count, by: across)), id: \.self) { i in
+                        HStack(alignment: .top, spacing: 10) {
+                            ForEach(i..<min(i + across, tiles.count), id: \.self) { j in tiles[j] }
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 let links: [(String, String, () -> Void)] = [
@@ -668,6 +674,7 @@ struct ReportTile: View {
         }
         .frame(maxWidth: .infinity, minHeight: 64, alignment: .topLeading)
         .padding(12)
+        .frame(maxHeight: .infinity, alignment: .top) // same height as its neighbor in the row
         .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .accessibilityElement(children: .combine)
     }

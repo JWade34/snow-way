@@ -48,6 +48,31 @@ struct SnowBars: View {
     }
 }
 
+// Your pass as one pill with a menu: "All resorts" or "Ikon". Replaces a row of chips that ran off the screen.
+struct PassMenu: View {
+    let selected: PassChoice
+    let choose: (PassChoice) -> Void
+
+    var body: some View {
+        Menu {
+            Picker("Pass", selection: Binding(get: { selected }, set: { if $0 != selected { choose($0) } })) {
+                ForEach(PassChoice.allCases) { choice in
+                    Text(choice == .all ? "All resorts" : "\(choice.label) pass").tag(choice)
+                }
+            }
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "ticket.fill").foregroundStyle(Brand.snow)
+                Text(selected == .all ? "All resorts" : selected.label).foregroundStyle(.white).lineLimit(1)
+                Image(systemName: "chevron.down").font(.caption2.weight(.bold)).foregroundStyle(Brand.label)
+            }
+            .headerPill()
+        }
+        .accessibilityLabel("Pass: \(selected == .all ? "all resorts" : selected.label)")
+        .accessibilityHint("Show only resorts on your pass")
+    }
+}
+
 struct PassChips: View {
     let selected: PassChoice
     let choose: (PassChoice) -> Void

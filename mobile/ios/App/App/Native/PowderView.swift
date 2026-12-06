@@ -107,26 +107,11 @@ struct PowderView: View {
 
     // Your pass, on the title line: every resort, or only the ones your pass covers.
     private var passMenu: some View {
-        Menu {
-            Picker("Pass", selection: Binding(get: { store.pass }, set: { choice in
-                pickTick += 1
-                Analytics.capture("pass_picked", ["new_pass": choice.rawValue, "placement": "powder"])
-                Task { await store.choose(choice) }
-            })) {
-                ForEach(PassChoice.allCases) { choice in
-                    Text(choice == .all ? "All resorts" : "\(choice.label) pass").tag(choice)
-                }
-            }
-        } label: {
-            HStack(spacing: 6) {
-                Image(systemName: "ticket.fill").foregroundStyle(Brand.snow)
-                Text(store.pass == .all ? "All resorts" : store.pass.label).foregroundStyle(.white).lineLimit(1)
-                Image(systemName: "chevron.down").font(.caption2.weight(.bold)).foregroundStyle(Brand.label)
-            }
-            .headerPill()
+        PassMenu(selected: store.pass) { choice in
+            pickTick += 1
+            Analytics.capture("pass_picked", ["new_pass": choice.rawValue, "placement": "powder"])
+            Task { await store.choose(choice) }
         }
-        .accessibilityLabel("Pass: \(store.pass == .all ? "all resorts" : store.pass.label)")
-        .accessibilityHint("Show only resorts on your pass")
     }
 
     @ViewBuilder private var ranking: some View {

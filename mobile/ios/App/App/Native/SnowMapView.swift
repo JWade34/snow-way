@@ -41,10 +41,12 @@ struct SnowMapView: View {
             MapScaleView()
         }
         .safeAreaInset(edge: .top) {
-            PassChips(selected: pass) { choice in
-                guard choice != pass else { return }
-                Task { await store.choose(choice) }
+            HStack {
+                PassMenu(selected: pass) { choice in Task { await store.choose(choice) } }
+                    .background(.ultraThinMaterial, in: Capsule()) // readable over the map
+                Spacer()
             }
+            .padding(.horizontal)
             .padding(.vertical, 8)
         }
         .safeAreaInset(edge: .bottom) {
