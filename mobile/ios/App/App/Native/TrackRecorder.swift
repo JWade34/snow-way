@@ -296,9 +296,10 @@ enum SkiHealth {
     static var shareTypes: Set<HKSampleType> {
         [HKObjectType.workoutType(), HKSeriesType.workoutRoute(), HKQuantityType(.distanceDownhillSnowSports)]
     }
+    // Only what the tracker uses today. Heart rate, HRV and sleep are asked for later, by the body data feature itself,
+    // when the person turns it on (fewer switches now, and Apple asks apps to request only what they use).
     static var readTypes: Set<HKObjectType> {
-        [HKObjectType.workoutType(), HKSeriesType.workoutRoute(), HKQuantityType(.heartRate), HKQuantityType(.restingHeartRate),
-         HKQuantityType(.heartRateVariabilitySDNN), HKCategoryType(.sleepAnalysis)]
+        [HKObjectType.workoutType(), HKSeriesType.workoutRoute()]
     }
 
     static func requestAccess() async -> Bool {

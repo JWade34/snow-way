@@ -43,7 +43,7 @@
 		<true/>
 	</dict>
 	<key>NSHealthShareUsageDescription</key>
-	<string>SnowWay reads your ski workouts and heart rate to show your season and effort on each run.</string>
+	<string>SnowWay reads your ski workouts to show your season.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>SnowWay saves each ski day to Apple Health as a workout with its route.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
