@@ -325,6 +325,9 @@ struct TrackPermissionView: View {
             }
             .font(.subheadline).foregroundStyle(.white)
             Spacer()
+            // Apple's Health sheet has two steps people miss (its Allow stays gray until a choice is made).
+            Text("Next, Apple asks two quick things: turn on the switches, then pick All Recorded Data and tap Allow.")
+                .font(.footnote).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
             Button {
                 working = true
                 Task {
