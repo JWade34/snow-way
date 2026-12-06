@@ -127,6 +127,8 @@ struct TrackView: View {
                     Text(Units.verticalUnit).font(.title3.weight(.bold)).foregroundStyle(Brand.label)
                 }
                 Text("vertical today").font(.subheadline.weight(.semibold)).foregroundStyle(.white)
+                Text(movedLine).font(.footnote.weight(.semibold)).monospacedDigit().foregroundStyle(Brand.label)
+                    .contentTransition(.numericText()).padding(.top, 4)
             }
             .accessibilityElement(children: .combine)
             SkiDayMap(paths: recorder.paths, live: true)
@@ -153,6 +155,13 @@ struct TrackView: View {
         .padding(18)
         .glassCard(24)
         .animation(.snappy, value: s?.runs)
+    }
+
+    // Counts up from the first steps, even before the first run.
+    private var movedLine: String {
+        var parts = ["\(Units.distance(recorder.movedM)) moved"]
+        if let e = recorder.elevationM { parts.append("\(Units.vertical(e)) elevation") }
+        return parts.joined(separator: " · ")
     }
 
     private var nowLabel: String {
@@ -252,7 +261,7 @@ struct DayDetailView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(day.resort ?? "Ski day").font(.largeTitle.weight(.heavy)).foregroundStyle(.white)
+                        Text(day.resort ?? "\(day.sport.label) day").font(.largeTitle.weight(.heavy)).foregroundStyle(.white)
                         Text(day.start.formatted(.dateTime.weekday(.wide).month().day()) + " · " + day.sport.label)
                             .font(.subheadline).foregroundStyle(Brand.label)
                     }
@@ -269,7 +278,11 @@ struct DayDetailView: View {
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                         ReportTile(value: "\(day.runs.count)", title: day.runs.count == 1 ? "Run" : "Runs")
                         ReportTile(value: Units.speed(day.topSpeedMS), title: "Top speed")
-                        ReportTile(value: Units.distance(day.skiDistanceM), title: "On runs")
+                        if let moved = day.movedM {
+                            ReportTile(value: Units.distance(moved), title: "Distance", detail: "\(Units.distance(day.skiDistanceM)) on runs")
+                        } else {
+                            ReportTile(value: Units.distance(day.skiDistanceM), title: "On runs")
+                        }
                         ReportTile(value: Units.duration(day.end.timeIntervalSince(day.start)), title: "Day",
                                    detail: "\(Units.duration(day.timeOnLiftsS)) on lifts, \(Units.duration(day.timeInLinesS)) in line")
                     }
@@ -295,7 +308,7 @@ struct DayDetailView: View {
                     Label(day.savedToHealth ? "Saved to Apple Health" : "Not in Apple Health (turn it on in Settings > Health)",
                           systemImage: day.savedToHealth ? "heart.fill" : "heart.slash")
                         .font(.footnote.weight(.semibold)).foregroundStyle(day.savedToHealth ? Brand.ice : Brand.muted)
-                    ShareLink(item: "\(day.resort ?? "Ski day"): \(Units.vertical(day.verticalM)) of vertical, \(day.runs.count) runs, top speed \(Units.speed(day.topSpeedMS)). Tracked with SnowWay https://snowway.app") {
+                    ShareLink(item: "\(day.resort ?? "\(day.sport.label) day"): \(Units.vertical(day.verticalM)) of vertical, \(day.runs.count) runs, top speed \(Units.speed(day.topSpeedMS)). Tracked with SnowWay https://snowway.app") {
                         Label("Share your day", systemImage: "square.and.arrow.up")
                     }
                     .buttonStyle(PrimaryButtonStyle())

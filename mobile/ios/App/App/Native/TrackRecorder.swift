@@ -33,6 +33,7 @@ struct SkiDay: Codable, Identifiable, Hashable {
     var route: [[Double]] // [lat, lng], about one point per 10 seconds, for the map
     var savedToHealth = false
     var paths: [SkiPath]? = nil // the day as colored pieces (runs, lifts, the rest), for the map (2.1)
+    var movedM: Double? = nil   // every meter you moved all day, runs or not
 }
 
 // A piece of the day for the map: what it was, and its points ([lat, lng], about every 3 seconds).
@@ -112,6 +113,8 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
     private(set) var lastDay: SkiDay?            // the day just finished, for the summary
     private(set) var permissionProblem: String?
     private(set) var paths: [SkiPath] = [] // the day so far, for the live map
+    private(set) var movedM: Double = 0          // distance moved so far, so the screen counts up from the first steps
+    private(set) var elevationM: Double?         // where you are now, above sea level
 
     private let manager = CLLocationManager()
     // Made only when a day starts: on some iOS versions just creating these can show the motion prompt.
@@ -147,6 +150,9 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
         dayID = UUID()
         samples = []
         stats = nil
+        movedM = 0
+        elevationM = nil
+        paths = []
         now = .idle
         startedAt = .now
         writer = try? RawLogWriter(url: SkiDayStore.rawLog(dayID))
@@ -228,7 +234,22 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
         stats = DayStats(result, samples: samples)
         now = result.segments.last?.kind ?? .idle
         paths = Self.paths(result, samples)
+        movedM = Self.moved(samples)
+        let recent = samples.suffix(10).filter(\.hasGoodFix).map(\.gpsAltitude).sorted()
+        if !recent.isEmpty { elevationM = recent[recent.count / 2] }
         SkiDayActivity.update(stats: stats, now: now, sport: sport, started: startedAt ?? .now)
+    }
+
+    // Distance moved: only steps of 15 m or more from the last counted point, so GPS drift while standing adds nothing.
+    static func moved(_ samples: [Sample]) -> Double {
+        var total = 0.0
+        var anchor: Sample?
+        for s in samples where s.hasGoodFix {
+            guard let a = anchor else { anchor = s; continue }
+            let d = groundDistance((a.lat, a.lng), (s.lat, s.lng))
+            if d >= 15 { total += d; anchor = s }
+        }
+        return total
     }
 
     // The day as colored pieces for the map, about one point every 3 seconds (only good GPS fixes).
@@ -267,7 +288,7 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
                                                        verticalM: $0.vertical, topSpeedMS: $0.topSpeed, distanceM: $0.distance) },
                          lifts: s.lifts, verticalM: s.vertical, topSpeedMS: s.topSpeed, skiDistanceM: s.skiDistance,
                          timeOnRunsS: s.timeOnRuns, timeOnLiftsS: s.timeOnLifts, timeInLinesS: s.timeInLines, route: route,
-                         paths: Self.paths(result, samples))
+                         paths: Self.paths(result, samples), movedM: Self.moved(samples))
         SkiDayStore.save(day)
         Analytics.capture("ski_day_ended", ["sport": sport.rawValue, "runs": s.runs, "minutes": Int(s.dayLength / 60)])
         SkiDayActivity.end()
