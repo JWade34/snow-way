@@ -173,9 +173,30 @@ struct NearMeView: View {
     @State private var router = NativeRouter.shared
     @State private var picking = false
     @State private var scrolled = false
+    @State private var selected: String? // iPad: the resort on the right
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @Namespace private var zoom
 
+    // iPad: the list on the left and the chosen resort on the right. iPhone: one screen at a time.
     var body: some View {
+        if sizeClass == .regular {
+            HStack(spacing: 0) {
+                list.frame(width: 440)
+                Divider().overlay(.white.opacity(0.1)).ignoresSafeArea()
+                NavigationStack {
+                    if let slug = selected ?? store.rows.first?.slug { ResortDetailView(slug: slug).id(slug) }
+                    else { ContentUnavailableView("Pick a resort", systemImage: "location", description: Text("Its forecast shows here.")) }
+                }
+                .environment(\.horizontalSizeClass, .compact)
+                .frame(maxWidth: .infinity)
+            }
+            .background(Brand.ink)
+        } else {
+            list
+        }
+    }
+
+    private var list: some View {
         NavigationStack(path: $router.nearPath) {
             ScrollViewReader { proxy in
             ScrollView {
@@ -189,7 +210,7 @@ struct NearMeView: View {
                     case .loaded:
                         locationCard
                         heading
-                        list
+                        rows
                     }
                 }
                 .padding(.bottom, 24)
@@ -289,12 +310,19 @@ struct NearMeView: View {
         .padding(.top, 6)
     }
 
-    @ViewBuilder private var list: some View {
+    @ViewBuilder private var rows: some View {
         let maxDay = store.rows.compactMap { $0.dailyIn?.max() }.max() ?? 1
         LazyVStack(spacing: 0) {
             ForEach(Array(store.rows.enumerated()), id: \.element.id) { index, row in
-                NavigationLink(value: row.slug) { RankRow(rank: index + 1, row: row, maxDay: maxDay) }
-                    .buttonStyle(.plain)
+                Group {
+                    if sizeClass == .regular {
+                        Button { selected = row.slug } label: { RankRow(rank: index + 1, row: row, maxDay: maxDay) }
+                            .background((selected ?? store.rows.first?.slug) == row.slug ? Color.white.opacity(0.08) : .clear)
+                    } else {
+                        NavigationLink(value: row.slug) { RankRow(rank: index + 1, row: row, maxDay: maxDay) }
+                    }
+                }
+                .buttonStyle(.plain)
                     .zoomSource(row.slug, in: zoom)
                 if index < store.rows.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 56) }
             }

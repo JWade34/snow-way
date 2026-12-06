@@ -34,6 +34,9 @@ a time. Each one is finished only when its "Done means" checks all pass on a rea
    (Icon Composer); a real iPad layout (list and resort side by side); Lock Screen and StandBy widgets, Control
    Center control, storm Live Activity, Watch complications, Siri and Shortcuts actions.
    Done means: each one works on device and appears in the App Store listing.
+   **Done 12/6:** already in place: Icon Composer icon with a dark variant, Home Screen, Lock Screen and StandBy widgets,
+   Watch complications, Control Center control, Siri and Shortcuts intents, storm Live Activity, system Liquid Glass
+   cards. Added: iPad list-and-detail layout on Powder and Near me (the resort fills the right pane).
 4. **Accessibility and languages (4).** Audio Graphs on every snow chart, VoiceOver labels audited, largest text
    sizes, Reduce Motion, contrast. Spanish, French and Japanese.
    Done means: a VoiceOver walk of every tab, and each language checked by a native speaker before shipping.

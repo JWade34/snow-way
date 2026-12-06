@@ -15,16 +15,49 @@ struct PowderView: View {
     @State private var results: [PowderRow] = []
     @State private var pickTick = 0
     @State private var scrolled = false
+    @State private var selected: String? // iPad: the resort (or the snow map) on the right
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @Namespace private var zoom
 
+    // iPad: the list on the left and the chosen resort on the right, like Mail. iPhone: one screen at a time.
     var body: some View {
+        if sizeClass == .regular {
+            HStack(spacing: 0) {
+                list.frame(width: 440)
+                Divider().overlay(.white.opacity(0.1)).ignoresSafeArea()
+                NavigationStack { detail(selected ?? store.rows.first?.slug) }
+                    .environment(\.horizontalSizeClass, .compact) // the pane is phone-wide: the resort's one-column layout
+                    .frame(maxWidth: .infinity)
+            }
+            .background(Brand.ink)
+        } else {
+            list
+        }
+    }
+
+    // Opens a resort: on iPad in the right pane, on iPhone pushed with the zoom.
+    private func open(_ slug: String) {
+        if sizeClass == .regular { selected = slug } else { router.powderPath.append(slug) }
+    }
+
+    @ViewBuilder private func detail(_ slug: String?) -> some View {
+        if slug == SnowMapView.route {
+            SnowMapView(store: store)
+        } else if let slug {
+            ResortDetailView(slug: slug).id(slug)
+        } else {
+            ContentUnavailableView("Pick a resort", systemImage: "snowflake", description: Text("Its forecast shows here."))
+        }
+    }
+
+    private var list: some View {
         NavigationStack(path: $router.powderPath) {
             ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 12) {
                     TabTitle(title: "Powder", scrolled: $scrolled) {
                         passMenu
-                        Button { router.powderPath.append(SnowMapView.route) } label: { Image(systemName: "map").headerCircle() }
+                        Button { open(SnowMapView.route) } label: { Image(systemName: "map").headerCircle() }
                             .buttonStyle(.plain)
                             .accessibilityLabel("Snow map")
                     }
@@ -34,7 +67,7 @@ struct PowderView: View {
                 .readableColumn()
                 .padding(.bottom, 12)
                 if !query.isEmpty {
-                    SearchResults(rows: results)
+                    SearchResults(rows: results, open: sizeClass == .regular ? { selected = $0 } : nil)
                 } else {
                     content
                 }
@@ -117,7 +150,7 @@ struct PowderView: View {
     @ViewBuilder private var ranking: some View {
         let snowing = store.rows.filter { $0.week > 0 }
         if let top = store.rows.first, top.week > 0 {
-            HeroCard(row: top, pass: store.pass) { router.powderPath.append(top.slug) }
+            HeroCard(row: top, pass: store.pass) { open(top.slug) }
                 .zoomSource(top.slug, in: zoom, radius: 28)
                 .snowPile(top.mood.pileDepth, radius: 28) // outside the zoom's clip, so it can sit on top
                 .padding(.top, top.mood.pileDepth * 0.5)
@@ -150,8 +183,9 @@ struct PowderView: View {
     private func rankList(_ rows: [PowderRow], start: Int, maxDay: Double) -> some View {
         LazyVStack(spacing: 0) {
             ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
-                NavigationLink(value: row.slug) { RankRow(rank: index + start, row: row, maxDay: maxDay) }
+                Button { open(row.slug) } label: { RankRow(rank: index + start, row: row, maxDay: maxDay) }
                     .buttonStyle(.plain)
+                    .background(sizeClass == .regular && (selected ?? store.rows.first?.slug) == row.slug ? Color.white.opacity(0.08) : .clear)
                     .zoomSource(row.slug, in: zoom)
                 if index < rows.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 56) }
             }
@@ -282,11 +316,11 @@ struct RankRow: View {
 
 struct SearchResults: View {
     let rows: [PowderRow]
+    var open: ((String) -> Void)? = nil // iPad: show the resort in the right pane instead of pushing
     var body: some View {
         LazyVStack(alignment: .leading, spacing: 0) {
             ForEach(rows) { row in
-                NavigationLink(value: SnowMapView.plain(row.slug)) {
-                    HStack {
+                let label = HStack {
                         VStack(alignment: .leading) {
                             Text(row.name).font(.body.weight(.semibold)).foregroundStyle(.white)
                             Text(row.region).font(.footnote).foregroundStyle(Brand.muted)
@@ -296,8 +330,11 @@ struct SearchResults: View {
                     }
                     .padding(.horizontal).padding(.vertical, 12)
                     .contentShape(Rectangle())
+                if let open {
+                    Button { open(row.slug) } label: { label }.buttonStyle(.plain)
+                } else {
+                    NavigationLink(value: SnowMapView.plain(row.slug)) { label }.buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
                 Divider().overlay(Brand.line).padding(.leading)
             }
         }
