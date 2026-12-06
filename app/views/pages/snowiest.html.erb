@@ -13,6 +13,20 @@
     <% faqs << { question: "What is the snowiest ski resort in #{state}?", answer: "#{r.name} reports the most snow in #{state}: about #{d["inches"]} inches a year on average." } %>
   <% end %>
 <% end %>
+<%# Colorado: resort-reported averages next to USDA SNOTEL measured new snow (SnowTiming), for "snowiest ski resorts in Colorado". -%>
+<% co_reported = @ranked.select { |r, _| r.state_province == "Colorado" } %>
+<% co_measured = @colorado ? @colorado.resort_rows.map { |r, _, _, total, _| [ r, total ] } : [] %>
+<% co_water = co_measured.to_h { |r, total| [ r.slug, total ] } %>
+<% co_answer = nil %>
+<% if co_reported.size > 2 && co_measured.size > 2 %>
+  <% (rt, rd), (mt, mw), (m2, mw2) = co_reported.first, co_measured[0], co_measured[1] %>
+  <% co_answer = if rt == mt
+       "#{rt.name} is the snowiest ski resort in Colorado on both counts. It reports about #{rd["inches"]} inches of snow a year, the most in the state, and its USDA snow station measured #{mw} inches of new-snow water a season (November to May), #{((mw / mw2 - 1) * 100).round}% more than the next resort, #{m2.name} (#{mw2} in)."
+     else
+       "#{rt.name} reports the most snow in Colorado, about #{rd["inches"]} inches a year. Measured at USDA snow stations, #{mt.name} gets the most new snow: #{mw} inches of water a season (November to May), ahead of #{m2.name} (#{mw2} in)."
+     end %>
+  <% faqs << { question: "Which Colorado ski resorts get the most snow?", answer: "By resort-reported average snowfall: #{co_reported.first(5).map { |r, d| "#{r.name} (#{d["inches"]} in)" }.to_sentence}. By new snow measured at USDA snow stations, 2015-16 to 2024-25: #{co_measured.first(3).map { |r, w| "#{r.name} (#{w} in of water a season)" }.to_sentence}." } %>
+<% end %>
 <% faqs.insert([ faqs.size, 1 ].min, { question: "Which ski resort is getting the most snow this week?", answer: leader && @totals[leader.id].to_f > 0 ? "As of #{today}, #{leader.name} leads North America with #{inches(@totals[leader.id])} of snow forecast over the next 7 days, followed by #{@week[1..2].map { |r| "#{r.name} (#{inches(@totals[r.id])})" }.to_sentence}." : "As of #{today}, no North American resort has significant new snow in its 7-day forecast." }) %>
 <% content_for(:title, "Snowiest Ski Resorts in North America, Ranked | SnowWay") %>
 <% content_for(:description, "The snowiest ski resorts in the US and Canada ranked by resort-reported average annual snowfall, with sources, plus where it's snowing most this week.") %>
@@ -47,6 +61,28 @@
         <li><%= link_to resort_path(r), class: "flex items-center justify-between bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 hover:border-cyan-500 rounded-lg px-4 py-3 transition" do %><span><span class="text-slate-400 mr-2"><%= i + 1 %>.</span><span class="font-semibold"><%= r.name %></span> <span class="text-slate-400 text-sm"><%= r.state_province %></span></span><span class="text-cyan-300 font-bold"><%= inches(@totals[r.id]) %></span><% end %></li>
       <% end %>
     </ol>
+
+    <% if co_answer %>
+      <section id="colorado" class="mb-10 scroll-mt-20" aria-labelledby="colorado-heading">
+        <h2 id="colorado-heading" class="text-xl font-bold mb-2">Snowiest ski resorts in Colorado</h2>
+        <p class="text-slate-200 leading-relaxed mb-3"><%= co_answer %></p>
+        <p class="text-slate-400 text-sm mb-4">Two measures side by side: the average each resort reports, and the new snow USDA snow stations on or near each mountain actually measured over 10 winters. Snow water is the water in the new snow, which compares storms fairly whether the snow was light or heavy. Updated <%= Date.parse(SnowTiming.data["generated_on"].to_s).strftime("%B %-d, %Y") %>.</p>
+        <div class="overflow-x-auto border border-slate-700 rounded-xl mb-3">
+          <table class="w-full text-sm">
+            <caption class="sr-only">Colorado ski resorts ranked by reported average snowfall, with USDA measured new-snow water</caption>
+            <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2">#</th><th scope="col" class="px-3 py-2">Resort</th><th scope="col" class="px-3 py-2 text-right">Reported avg</th><th scope="col" class="px-3 py-2 text-right">Measured water</th><th scope="col" class="px-3 py-2 hidden sm:table-cell">USDA station</th></tr></thead>
+            <tbody class="divide-y divide-slate-800">
+              <% co_reported.each_with_index do |(r, d), i| %>
+                <% st = co_water[r.slug] && PowderOdds.station(r) %>
+                <tr><td class="px-3 py-2 text-slate-400"><%= i + 1 %></td><th scope="row" class="px-3 py-2 text-left font-semibold"><%= link_to r.name, resort_path(r), class: "hover:text-cyan-300" %></th><td class="px-3 py-2 text-right font-bold text-cyan-300"><%= d["inches"] %>"</td><td class="px-3 py-2 text-right text-slate-200"><%= co_water[r.slug] ? "#{co_water[r.slug]} in" : "No station" %></td><td class="px-3 py-2 text-slate-400 text-xs hidden sm:table-cell"><%= st ? "#{st["name"]}, #{number_with_delimiter(st["elev"])} ft" : "" %></td></tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-slate-400 text-sm mb-4">Reported averages: each resort's figure as published (sources in the full table below), checked <%= AverageSnowfall.checked_on %>. Measured water: average November-May new-snow water at one hand-matched <a href="https://wcc.sc.egov.usda.gov" rel="nofollow noopener" target="_blank" class="underline underline-offset-2">USDA NRCS SNOTEL</a> station per resort, 2015-16 to 2024-25. Stations sit at one elevation, so a station lower than the summit can read less than the resort reports. Month by month: <%= link_to "when does it snow in Colorado", snow_timing_path(@colorado), class: "text-cyan-300 underline underline-offset-2" %>.</p>
+        <%= render "shared/alert_form", resort: co_measured.first[0] %>
+      </section>
+    <% end %>
 
     <% if @ranked.any? %>
       <h2 class="text-xl font-bold mb-2">Snowiest resorts by average annual snowfall</h2>

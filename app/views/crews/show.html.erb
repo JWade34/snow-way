@@ -57,7 +57,76 @@
       <% end %>
     </section>
 <% end %>
-<div class="min-h-screen">
+<% show_lead = lead && (home || lead[1].to_i.positive?) %>
+<% answers = show_lead ? @crew.rsvps(lead[0]) : {} %>
+<% mine = show_lead && @me ? @me.rsvp_for(lead[0]) : nil %>
+<% rsvp_buttons = nil %>
+<% if show_lead %><% rsvp_buttons = capture do %>
+  <%= form_with url: crew_rsvp_path(@crew.token), class: "grid grid-cols-3 gap-2" do %>
+    <input type="hidden" name="resort_id" value="<%= lead[0].id %>">
+    <% CrewMember::RSVPS.each do |key, label| %>
+      <button type="submit" name="rsvp" value="<%= key %>" aria-pressed="<%= mine == key %>" data-haptic="selection" data-capture="crew_rsvp"
+              class="rounded-full px-3 py-3 text-sm font-semibold cursor-pointer transition <%= key == "in" ? "bg-white text-slate-900" : "bg-white/10 text-white border border-white/15" %> aria-pressed:ring-2 aria-pressed:ring-cyan-300"><%= label %></button>
+    <% end %>
+  <% end %>
+<% end %><% end %>
+<%# The crew's mountain this week: name on the left, the week's snow big on the right, the days as bars. %>
+<% lead_card = capture do %>
+  <% if show_lead %>
+    <%= link_to resort_path(lead[0]), class: "glass block p-5 mb-5 no-underline hover:border-white/30 transition" do %>
+      <p class="text-slate-300 text-xs font-bold uppercase tracking-widest mb-1"><%= lead[1].to_i >= 12 ? "Storm on " : "" %><%= home ? (lead[1].to_i >= 12 ? "our mountain" : "Our mountain") : (lead[1].to_i >= 12 ? "this week's pick" : "This week's pick") %></p>
+      <div class="flex items-end justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-2xl font-extrabold text-white leading-tight"><%= lead[0].name %></p>
+          <p class="text-slate-400 text-sm"><%= [ lead[0].state_province, lead[0].country ].compact_blank.uniq.join(", ") %><% if lead[0].current_temp_f %> · <%= lead[0].current_temp_f %>°F now<% end %></p>
+        </div>
+        <div class="text-right shrink-0">
+          <p class="snow-num text-5xl sm:text-6xl font-extrabold"><%= lead[1] %>"</p>
+          <p class="text-slate-400 text-xs font-semibold mt-1">next 7 days</p>
+        </div>
+      </div>
+      <% if @lead_days.present? %><div class="mt-4"><%= render "shared/snow_bars", days: @lead_days, height: 34 %></div><% end %>
+    <% end %>
+  <% end %>
+<% end %>
+<%# "Who's in?": big until you answer, then one line (tap Change to answer again). %>
+<% whos_in = capture do %>
+  <% if show_lead && @me && mine.nil? %>
+    <section id="whos-in" class="glass scroll-mt-6 p-5 mb-5">
+      <h2 class="text-xl font-bold mb-1">Who's in for <%= lead[0].name %>?</h2>
+      <p class="text-slate-400 text-sm mb-4"><%= lead[1] %>" of snow in the next 7 days. Answers reset after a week.</p>
+      <%= rsvp_buttons %>
+      <% if answers.any? %><p class="text-slate-400 text-sm mt-3"><%= CrewMember::RSVPS.filter_map { |k, l| answers[k] && "#{l}: #{answers[k].map(&:display_name).to_sentence}" }.join(" · ") %></p><% end %>
+    </section>
+  <% elsif show_lead && (@me || answers.any?) %>
+    <details id="whos-in" class="glass scroll-mt-6 px-5 py-4 mb-5">
+      <summary class="flex items-center gap-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+        <span class="flex-1 min-w-0 text-sm"><span class="font-semibold text-white"><%= answers["in"] ? "In: #{answers["in"].map(&:display_name).to_sentence}" : "Nobody's said they're in yet" %></span><% others = CrewMember::RSVPS.except("in").filter_map { |k, l| answers[k] && "#{l}: #{answers[k].map(&:display_name).to_sentence}" } %><% if others.any? %><span class="block text-slate-400"><%= others.join(" · ") %></span><% end %></span>
+        <% if @me %><span class="text-sm font-semibold text-slate-300 underline underline-offset-2">Change</span><% end %>
+      </summary>
+      <% if @me %><div class="mt-4"><%= rsvp_buttons %></div><% end %>
+    </details>
+  <% end %>
+<% end %>
+<%# Members: the next trip, and the two next steps: plan a trip together, or find rooms for everyone (our stay page earns). %>
+<% trip_actions = capture do %>
+  <% if @me %>
+    <div class="space-y-2 mb-8">
+      <% if @next_trip %>
+        <%= link_to trip_page_path(@next_trip.token), class: "glass flex items-center gap-3 px-4 py-3 no-underline hover:border-white/30 transition" do %>
+          <span aria-hidden="true" class="grid place-items-center w-9 h-9 rounded-full bg-white text-slate-900 text-lg">⛷️</span>
+          <span class="flex-1 min-w-0"><span class="block text-white font-semibold truncate"><%= @next_trip.resort.name %>, <%= @next_trip.dates_label %></span><span class="block text-slate-400 text-sm"><%= @next_trip.countdown_label %> · <%= @next_trip.going.size %> in</span></span>
+          <span aria-hidden="true" class="text-slate-400">›</span>
+        <% end %>
+      <% end %>
+      <%= link_to plan_path(crew: @crew.token), class: "pill-btn white" do %>📅 Plan a trip with this crew<% end %>
+      <% if show_lead %>
+        <%= link_to stay_resort_path(lead[0], adults: [ @crew.members.size, 2 ].max, utm_source: "crew_page", utm_medium: "web"), class: "pill-btn quiet" do %>🛏️ Rooms near <%= lead[0].name %> for the crew<% end %>
+      <% end %>
+    </div>
+  <% end %>
+<% end %>
+<div class="min-h-screen sky sky-<%= lead ? sky_mood(lead[1]) : "cloudy" %>">
   <%= render "shared/header" %>
   <main id="main" class="max-w-2xl mx-auto px-4 sm:px-6 py-8">
     <%# Centered header: crew name and who's in. Rename, home mountain and Leave live under one "Crew settings" toggle. %>
@@ -141,19 +210,14 @@
       <%= get_app_card %>
     <% end %>
 
-    <%# Members: sharing to the group chat is the main thing to do here, so it comes first. %>
+    <%# Members: who's in, the crew's mountain, then trips and sharing (the app's order). %>
+    <%= whos_in if @me && mine.nil? %>
+    <%= lead_card %>
+    <%= whos_in unless @me && mine.nil? %>
+    <%= trip_actions %>
     <%= invite_box if @me %>
 
     <%= get_app_card unless guest %>
-
-    <% if lead && (home || lead[1].to_i.positive?) %>
-      <%= link_to resort_path(lead[0]), class: "block text-center rounded-2xl bg-slate-800/60 border border-cyan-500/40 hover:border-cyan-400 p-5 mb-8 no-underline transition" do %>
-        <p class="text-amber-300 text-xs font-bold uppercase tracking-widest mb-1"><%= home ? "Our mountain" : "This week's powder pick" %></p>
-        <p class="text-2xl font-extrabold text-white"><%= lead[0].name %></p>
-        <p class="text-6xl font-extrabold text-cyan-300 my-1"><%= lead[1] %>"</p>
-        <p class="text-slate-400 text-sm">snow in the next 7 days · <%= lead[2] %>" in the next 3<% if lead[0].current_temp_f %> · <%= lead[0].current_temp_f %>°F now<% end %></p>
-      <% end %>
-    <% end %>
 
     <%# Came from "Got a crew invite?": they're probably already in, so their name comes first. %>
     <% if !@me && params[:find] && @crew.members.any? %>
@@ -212,13 +276,13 @@
         <% else %>Your passes don't share a resort, so here are the snowiest resorts on any crew pass.<% end %>
       </p>
       <% if @ranking.any? %>
-        <ol class="space-y-2">
+        <ol class="glass divide-y divide-white/10 overflow-hidden">
           <% @ranking.each_with_index do |(resort, week, three), i| %>
             <li>
-              <%= link_to resort_path(resort), class: "flex items-center gap-3 rounded-xl bg-slate-800/50 border border-slate-700 hover:border-cyan-400 px-4 py-3 no-underline transition" do %>
+              <%= link_to resort_path(resort), class: "flex items-center gap-3 px-4 py-3 no-underline hover:bg-white/5 transition" do %>
                 <span class="text-slate-500 font-bold w-5"><%= i + 1 %></span>
                 <span class="flex-1 min-w-0"><span class="block text-white font-semibold truncate"><%= resort.name %></span><span class="block text-slate-400 text-xs"><%= [ resort.state_province, resort.country ].compact_blank.uniq.join(", ") %> · <%= three %>" next 3 days</span></span>
-                <span class="text-cyan-300 text-2xl font-extrabold"><%= week %>"</span>
+                <span class="snow-num text-2xl font-extrabold"><%= week %>"</span>
               <% end %>
             </li>
           <% end %>
@@ -229,35 +293,6 @@
       <% end %>
     </section>
 
-    <% if lead && (home || lead[1].positive?) %>
-      <% answers = @crew.rsvps(lead[0]) %>
-      <% mine = @me&.rsvp_for(lead[0]) %>
-      <section id="whos-in" class="scroll-mt-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5 mb-8">
-        <h2 class="text-xl font-bold mb-1">Who's in for <%= lead[0].name %>?</h2>
-        <p class="text-slate-400 text-sm mb-3"><%= lead[1] %>" of snow forecast in the next 7 days. Answers reset after a week.</p>
-        <% if @me %>
-          <%= form_with url: crew_rsvp_path(@crew.token), class: "flex flex-wrap gap-2 mb-3" do %>
-            <input type="hidden" name="resort_id" value="<%= lead[0].id %>">
-            <% CrewMember::RSVPS.each do |key, label| %>
-              <button type="submit" name="rsvp" value="<%= key %>" aria-pressed="<%= mine == key %>" data-haptic="selection" data-capture="crew_rsvp"
-                      class="rounded-full border border-slate-600 px-4 py-2.5 text-sm font-semibold text-slate-200 cursor-pointer transition aria-pressed:bg-cyan-400 aria-pressed:text-slate-900 aria-pressed:border-cyan-400"><%= label %></button>
-            <% end %>
-          <% end %>
-        <% else %>
-          <p class="text-slate-400 text-sm mb-3">Join the crew to answer.</p>
-        <% end %>
-        <% if answers.any? %>
-          <ul class="space-y-1 text-sm">
-            <% CrewMember::RSVPS.each do |key, label| %>
-              <% next unless answers[key] %>
-              <li><span class="font-semibold text-white"><%= label %>:</span> <span class="text-slate-300"><%= answers[key].map(&:display_name).to_sentence %></span></li>
-            <% end %>
-          </ul>
-        <% else %>
-          <p class="text-slate-500 text-sm">No answers yet.</p>
-        <% end %>
-      </section>
-    <% end %>
 
     <% if flash[:crew_email] %><div hidden data-controller="identify" data-identify-id-value="<%= flash[:crew_email] %>"></div><% end %>
     <% if @me %>

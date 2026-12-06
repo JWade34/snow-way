@@ -68,6 +68,8 @@ class CrewsController < ApplicationController
     @lead = @crew.lead
     return render(json: native_crew_page) if request.format.json? # the iPhone app's native crew screen
     @top = @lead&.first
+    @lead_days = @lead && @lead[0].snow_forecasts.where(forecast_date: Resort.forecast_window(days: 7)).order(:forecast_date).pluck(:snowfall_inches).map(&:to_f)
+    @next_trip = @crew.trips.upcoming.includes(:resort, :rsvps).first if @me
     @inviter = @crew.members.find_by(id: params[:from]) unless @me # invite links carry ?from=<member id>
     # A friend opening an invite: counted on the server (ad blockers can't hide it), then the page joins them
     # right away from its script (crew_autojoin_controller.js), so tapping "Get the app" can't lose the crew.

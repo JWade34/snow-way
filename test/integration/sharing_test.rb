@@ -57,7 +57,7 @@ class SharingTest < ActionDispatch::IntegrationTest
     assert_redirected_to "/crew/#{crew.token}#whos-in"
     follow_redirect!
     assert_select "#whos-in button[aria-pressed=true][value=in]"
-    assert_select "#whos-in li", text: /I'm in: Jo/
+    assert_select "#whos-in summary", text: /In: Jo/ # answered: one line, Change opens the buttons
 
     viewer = open_session
     viewer.get "/crew/#{crew.token}"
