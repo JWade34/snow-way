@@ -1,0 +1,164 @@
+# Nonstop flights from Mexico to ski gateways, winter 2026-27 (checked 2026-12-05). Most schedules come from
+# FlightConnections route pages showing December 2026 calendars; "operating now" means no end date was published.
+# Used by /esquiar-desde-mexico.
+checked_on: '2026-12-05'
+routes:
+- from: MEX
+  to: DEN
+  airlines:
+  - Aeromexico
+  - United
+  - Volaris
+  seasonal: false
+  season: operating now (about 30 flights a week in Dec 2026)
+  source: https://www.flightconnections.com/flights-from-mex-to-den
+  temporada: Opera ahora, unos 30 vuelos por semana
+- from: MEX
+  to: SLC
+  airlines:
+  - Aeromexico
+  - Delta
+  seasonal: false
+  season: operating now (11 flights a week in Dec 2026)
+  source: https://www.flightconnections.com/flights-from-mex-to-slc
+  temporada: Opera ahora, 11 vuelos por semana
+- from: MEX
+  to: YVR
+  airlines:
+  - Aeromexico
+  - Air Canada
+  - Flair
+  seasonal: false
+  season: operating now (23 flights a week in Dec 2026)
+  source: https://www.flightconnections.com/flights-from-mex-to-yvr
+  temporada: Opera ahora, 23 vuelos por semana
+- from: MEX
+  to: YYC
+  airlines:
+  - WestJet
+  seasonal: false
+  season: operating now (6 flights a week in Dec 2026, overnight)
+  source: https://www.flightconnections.com/flights-from-mex-to-yyc
+  temporada: Opera ahora, 6 vuelos por semana (nocturno)
+- from: GDL
+  to: DEN
+  airlines:
+  - Aeromexico
+  - Volaris
+  seasonal: false
+  season: operating now (10 flights a week in Dec 2026)
+  source: https://www.flightconnections.com/flights-from-gdl-to-den
+  temporada: Opera ahora, 10 vuelos por semana
+- from: GDL
+  to: SLC
+  airlines:
+  - Aeromexico
+  - Volaris
+  seasonal: false
+  season: operating now (11 flights a week in Dec 2026)
+  source: https://www.flightconnections.com/flights-from-gdl-to-slc
+  temporada: Opera ahora, 11 vuelos por semana
+- from: GDL
+  to: RNO
+  airlines:
+  - Volaris
+  seasonal: false
+  season: operating now (5 flights a week in Dec 2026)
+  source: https://www.flightconnections.com/flights-from-gdl-to-rno
+  temporada: Opera ahora, 5 vuelos por semana
+- from: GDL
+  to: YVR
+  airlines:
+  - Flair
+  seasonal: false
+  season: operating now (3 flights a week in Dec 2026)
+  source: https://www.flightconnections.com/flights-from-gdl-to-yvr
+  temporada: Opera ahora, 3 vuelos por semana
+- from: MTY
+  to: DEN
+  airlines:
+  - Aeromexico
+  - Viva Aerobus
+  seasonal: false
+  season: operating now (about 4 flights a week in Dec 2026)
+  source: https://www.flightconnections.com/flights-from-mty-to-den
+  temporada: Opera ahora, unos 4 vuelos por semana
+- from: MTY
+  to: YVR
+  airlines:
+  - Air Canada
+  seasonal: true
+  season: 2026-12-03 to 2027-04-24, Tue/Thu/Sat
+  source: https://604now.com/air-canada-new-routes-vancouver-latin-america-2026/
+  temporada: Del 3 de diciembre de 2026 al 24 de abril de 2027 (mar, jue, sáb)
+- from: QRO
+  to: DEN
+  airlines:
+  - Volaris
+  seasonal: false
+  season: year-round, twice weekly, since 2026-06-03
+  source: https://airwaysmag.com/new-post/volaris-denver-queretaro-flights
+  temporada: Todo el año, 2 vuelos por semana
+- from: CUU
+  to: DEN
+  airlines:
+  - Volaris
+  seasonal: false
+  season: operating now (3 flights a week in Dec 2026)
+  source: https://www.flightconnections.com/flights-from-cuu-to-den
+  temporada: Opera ahora, 3 vuelos por semana
+- from: BJX
+  to: YVR
+  airlines:
+  - Flair
+  seasonal: false
+  season: weekly since 2026-10-03; filed schedule shown through 2027-03-11
+  source: https://www.aeroroutes.com/eng/260429-f84q26bjx
+  temporada: Semanal, con horario publicado hasta el 11 de marzo de 2027
+- from: CUN
+  to: DEN
+  airlines:
+  - United
+  - Southwest
+  seasonal: false
+  season: operating now (about 29 flights a week in Dec 2026; Frontier listed as starting
+    in March)
+  source: https://www.flightconnections.com/flights-from-cun-to-den
+  temporada: Opera ahora, unos 29 vuelos por semana
+- from: CUN
+  to: YYC
+  airlines:
+  - Air Canada
+  seasonal: true
+  season: 2026-12-11 to 2027-04-11, Mon/Wed/Fri/Sun
+  source: https://www.travelweek.ca/?p=189152
+  temporada: Del 11 de diciembre de 2026 al 11 de abril de 2027 (lun, mié, vie, dom)
+- from: PVR
+  to: YYC
+  airlines:
+  - Air Canada
+  seasonal: true
+  season: 2026-12-10 to 2027-04-10, Tue/Thu/Sat
+  source: https://www.travelweek.ca/?p=189152
+  temporada: Del 10 de diciembre de 2026 al 10 de abril de 2027 (mar, jue, sáb)
+airports:
+  MEX: Ciudad de México (AICM)
+  GDL: Guadalajara
+  MTY: Monterrey
+  QRO: Querétaro
+  CUU: Chihuahua
+  BJX: León/Bajío
+  CUN: Cancún
+  PVR: Puerto Vallarta
+  DEN: Denver
+  SLC: Salt Lake City
+  RNO: Reno
+  YVR: Vancouver
+  YYC: Calgary
+peak_sources:
+- https://www.vaildaily.com/news/late-easter-brings-decent-news-for-lodging-reservations-in-vail/
+- https://www.vaildaily.com/news/vail-doesnt-take-mexican-business-for-granted/
+- https://www.vaildaily.com/news/mexicans-flocking-to-rolls-royce-of-skiing-in-vail/
+- https://www.publimetro.com.mx/plus/2026/07/01/denver-mas-cerca-de-los-mexicanos-con-esta-nueva-ruta-podras-conocer-este-destino/
+spanish_clinic: https://www.winterparkresort.com/things-to-do/events/spanish-clinic-4
+aspen_mexico: https://aspensnowmass.com/international/mexico

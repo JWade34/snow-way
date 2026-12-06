@@ -55,6 +55,7 @@ Rails.application.routes.draw do
   get "best-ski-resorts-for-christmas" => "pages#christmas", as: :christmas_skiing
   get "white-christmas-odds" => "pages#white_christmas", as: :white_christmas
   get "ski-resorts-open-now" => "pages#open_now", as: :open_now
+  get "esquiar-desde-mexico" => "pages#mexico", as: :mexico_skiing
   get "ski-pass-blackout-dates" => "pages#blackouts", as: :blackouts
   get "when-do-ski-pass-prices-go-up" => "pages#pass_price_dates", as: :pass_price_dates
   get "epic-day-pass" => "pages#epic_day_pass", as: :epic_day_pass
