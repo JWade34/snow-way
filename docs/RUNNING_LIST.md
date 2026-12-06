@@ -61,6 +61,10 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 
 - **SnowWay marketing agent (J asked 12/5, remind him).** One agent that owns every growth goal: SEO, GEO and AEO, email outreach, affiliate goals, subscriptions and founding-member revenue, list growth. It would sit on top of the Monday loop, the daily content routine and the Monday email, set weekly targets and report against them. Plan it together when Justin is ready.
 
+- **Free year of Plus for early crews (Justin's idea, 12/5).** Offer the 1 or 2 crews already using the app (people
+  Justin doesn't know) SnowWay Plus free for a year in exchange for feedback. Reach them through a crew member who gave
+  an email, or a note on their crew page if nobody did. Use Apple offer codes when Plus ships (2.1). They become the
+  first testers and, if they like it, the first reviews.
 - **Skier profiles and a gear closet (Justin's idea, 12/5).** Each crew member gets a profile: their own photo (in
   place of the initial circle on crew pages), home mountain and pass. Later a gear closet: their skis, boards and boots,
   to track and show off to friends and the crew. Natural home for Amazon gear links and for SnowWay Plus tracking
