@@ -16,7 +16,13 @@
 <% ikon = nearby.map(&:first).select { |r| r.pass_label.to_s.include?("Ikon") } %>
 <% closest_drive = drive.(closest) %>
 <% faqs = [] %>
+<% today = Date.current %>
+<% status = ->(r) { st = r.season_status(today); next unless st; next if r.opening_status == "scheduled" && r.opening_date <= today; st[:label] } %>
+<% checked_open = Resort.openings_checked_on %>
+<% open_now = nearby.map(&:first).select { |r| r.opening_status == "opened" } %>
+<% opening_soon = nearby.map(&:first).select { |r| r.opening_status != "opened" && r.opening_date && r.opening_date > today } %>
 <% faqs << { question: "What is the closest ski resort to #{city}?", answer: closest_drive ? "#{closest.name} is the closest ski resort to #{city}, about #{fmt.(closest_drive["minutes"])} by car (#{closest_drive["miles"]} road miles from #{@hub.airport}) without traffic." : "#{closest.name} is the closest ski resort SnowWay tracks to #{city}, about #{closest_mi} miles in a straight line from #{@hub.airport}. Driving distance is longer." } %>
+<% if open_now.any? || opening_soon.any? %><% faqs << { question: "Are ski resorts near #{city} open right now?", answer: [ (open_now.any? ? "Yes. As of #{(checked_open || today).strftime("%B %-d, %Y")}, these ski resorts near #{city} are open: #{open_now.map(&:name).to_sentence}." : "Not yet, as of #{(checked_open || today).strftime("%B %-d, %Y")}."), (opening_soon.any? ? "Opening soon: #{opening_soon.sort_by(&:opening_date).map { |r| "#{r.name} (#{r.opening_date.strftime("%B %-d")})" }.to_sentence}." : nil) ].compact.join(" ") } %><% end %>
 <% faqs << { question: "Which ski resort near #{city} is getting the most snow this week?", answer: @totals.fetch(snowiest.id, 0.0) > 0 ? "As of #{Date.current.strftime("%B %-d, %Y")}, #{snowiest.name} has the most snow forecast near #{city}: #{inches(@totals[snowiest.id])} over the next 7 days." : "As of #{Date.current.strftime("%B %-d, %Y")}, none of the ski resorts near #{city} have new snow in the 7-day forecast." } %>
 <% if best_day %><% faqs << { question: "What is the best day trip ski resort from #{city}?", answer: "For the most terrain on a day trip, #{best_day.name} has the biggest vertical drop (#{number_with_delimiter(best_day.vertical_drop)} ft) of the resorts within about 2.5 hours of #{city}, roughly #{fmt.(drive.(best_day)["minutes"])} each way. #{day_trips.size > 1 ? "Other day trips: #{(day_trips.map(&:first) - [ best_day ]).first(4).map(&:name).to_sentence}." : ""}".strip } %><% end %>
 <% if best_weekend %><% faqs << { question: "Where should I ski for a weekend trip from #{city}?", answer: "For a weekend, #{best_weekend.name} is the biggest mountain within about 4.5 hours of #{city} (#{number_with_delimiter(best_weekend.vertical_drop)} ft of vertical, about #{fmt.(drive.(best_weekend)["minutes"])} away). #{weekend.size > 1 ? "Also worth the drive: #{(weekend.map(&:first) - [ best_weekend ]).first(4).map(&:name).to_sentence}." : ""}".strip } %><% end %>
@@ -63,14 +69,14 @@
     <h2 class="text-xl font-bold mb-4">Ski resorts near <%= city %>, by drive time</h2>
     <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
       <table class="w-full text-sm">
-        <caption class="sr-only">Ski resorts near <%= city %> by distance with 7-day snow forecast</caption>
+        <caption class="sr-only">Ski resorts near <%= city %> by drive time, with open status, 7-day snow forecast, summit and pass</caption>
         <thead class="bg-slate-800/70 text-slate-300 text-left">
           <tr><th scope="col" class="px-3 py-2">Resort</th><th scope="col" class="px-3 py-2 text-right">Drive</th><th scope="col" class="px-3 py-2 text-right">7-day snow</th><th scope="col" class="px-3 py-2 text-right hidden sm:table-cell">Summit</th><th scope="col" class="px-3 py-2 hidden sm:table-cell">Pass</th></tr>
         </thead>
         <tbody class="divide-y divide-slate-800">
           <% nearby.each do |r, mi| %>
             <tr class="hover:bg-slate-800/40">
-              <th scope="row" class="px-3 py-2 text-left font-semibold"><%= link_to r.name, resort_path(r), class: "hover:text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %><span class="block text-xs text-slate-400 font-normal"><%= r.state_province %></span></th>
+              <th scope="row" class="px-3 py-2 text-left font-semibold"><%= link_to r.name, resort_path(r), class: "hover:text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %><span class="block text-xs text-slate-400 font-normal"><%= r.state_province %><% if (lbl = status.(r)) %> · <span class="whitespace-nowrap <%= lbl == "Open" ? "text-emerald-300 font-semibold" : "text-slate-300" %>"><%= lbl %></span><% end %></span></th>
               <td class="px-3 py-2 text-right text-slate-200 whitespace-nowrap"><% if (d = drive.(r)) %><%= fmt.(d["minutes"]) %><span class="block text-xs text-slate-400"><%= d["miles"] %> mi</span><% else %>~<%= mi %> mi<% end %></td>
               <td class="px-3 py-2 text-right font-bold text-cyan-300"><%= inches(@totals.fetch(r.id, 0.0)) %></td>
               <td class="px-3 py-2 text-right text-slate-300 hidden sm:table-cell"><%= number_with_delimiter(r.elevation_summit) %> ft</td>

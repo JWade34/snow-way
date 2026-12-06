@@ -1432,6 +1432,142 @@ resorts:
     3: 25
     4: 12
     5: 8
+  alpine-valley-mi:
+    11: 4
+    12: 6
+    1: 6
+    2: 9
+    3: 5
+    4: 4
+    5: 0
+  alpine-valley-oh:
+    11: 7
+    12: 8
+    1: 12
+    2: 10
+    3: 5
+    4: 4
+    5: 1
+  bristol-mountain:
+    11: 6
+    12: 7
+    1: 11
+    2: 12
+    3: 7
+    4: 4
+    5: 0
+  buck-hill:
+    11: 5
+    12: 7
+    1: 7
+    2: 9
+    3: 6
+    4: 3
+    5: 0
+  hidden-valley-mo:
+    11: 1
+    12: 1
+    1: 4
+    2: 5
+    3: 0
+    4: 1
+    5: 0
+  hidden-valley-pa:
+    11: 3
+    12: 9
+    1: 18
+    2: 10
+    3: 6
+    4: 3
+    5: 1
+  holimont:
+    11: 11
+    12: 15
+    1: 18
+    2: 15
+    3: 8
+    4: 7
+    5: 1
+  hyland-hills:
+    11: 5
+    12: 7
+    1: 6
+    2: 8
+    3: 6
+    4: 4
+    5: 0
+  laurel-mountain:
+    11: 2
+    12: 8
+    1: 14
+    2: 10
+    3: 6
+    4: 4
+    5: 1
+  little-switzerland:
+    11: 3
+    12: 7
+    1: 10
+    2: 7
+    3: 7
+    4: 4
+    5: 0
+  mt-brighton:
+    11: 3
+    12: 5
+    1: 7
+    2: 8
+    3: 4
+    4: 3
+    5: 0
+  mt-holly:
+    11: 4
+    12: 6
+    1: 6
+    2: 9
+    3: 5
+    4: 3
+    5: 0
+  peek-n-peak:
+    11: 13
+    12: 19
+    1: 21
+    2: 18
+    3: 8
+    4: 7
+    5: 1
+  pine-knob:
+    11: 4
+    12: 6
+    1: 6
+    2: 9
+    3: 5
+    4: 3
+    5: 0
+  snow-trails:
+    11: 2
+    12: 5
+    1: 7
+    2: 7
+    3: 3
+    4: 2
+    5: 0
+  trollhaugen:
+    11: 4
+    12: 9
+    1: 7
+    2: 8
+    3: 7
+    4: 5
+    5: 0
+  welch-village:
+    11: 4
+    12: 8
+    1: 8
+    2: 9
+    3: 6
+    4: 3
+    5: 0
 source: Open-Meteo historical weather (ERA5-based), July 2015 to June 2025, mid-mountain
   elevation; a fresh-snow day is 1 inch or more of modeled snowfall
-generated_on: '2026-11-07'
+generated_on: '2026-12-05'

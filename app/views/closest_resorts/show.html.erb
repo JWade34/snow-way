@@ -12,6 +12,12 @@
   <% near_answer = near.size > 1 ? "#{near.size} ski resorts are within about 2.5 hours of #{pl.name} by car: #{near.map { |s| "#{s.resort.name} (#{dur.(s.minutes)})" }.to_sentence}." : "The nearest ski resort to #{pl.name} is #{n.resort.name}, about #{dur.(n.minutes)} by car; the next are #{stops[1..2].map { |s| "#{s.resort.name} (#{dur.(s.minutes)})" }.to_sentence}." %>
   <% answer = "#{near_answer} The closest is #{n.resort.name} in #{n.resort.state_province}, about #{dur.(n.minutes)} (#{n.miles} miles)." %>
 <% end %>
+<% flights = pl.near? ? [] : SkiFlights.for(pl.cities) %>
+<% fly_codes = SkiFlights.codes(pl.cities) %>
+<% if flights.any? %>
+  <% towns = flights.filter_map { |d| SkiFlights::TOWNS[d.code] } %>
+  <% fly_answer = "Yes. This winter there are nonstop flights from #{pl.name} (#{fly_codes.to_sentence}) to #{flights.size} ski airports#{towns.any? ? ", including the airports for #{towns.first(8).to_sentence}" : ""}. #{n.minutes > 480 ? "Most #{pl.name} skiers fly rather than drive #{dur.(n.minutes)}." : "The closest ski area, #{n.resort.name}, is a #{dur.(n.minutes)} drive; for big mountains and reliable snow, most people fly west."}" %>
+<% end %>
 <% faqs = [ { question: pl.near? ? "What ski resorts are near #{pl.name}?" : "What is the closest ski resort to #{pl.name}?", answer: answer } ] %>
 <% faqs << { question: "What is the closest ski resort to #{pl.name}?", answer: "#{n.resort.name} in #{n.resort.state_province}, about #{dur.(n.minutes)} by car (#{n.miles} miles) from downtown #{pl.name}." } if pl.near? %>
 <% if pl.near? && (epic = stops.find { |s| s.resort.on_epic? }) %><% faqs << { question: "What is the closest Epic Pass resort to #{pl.name}?", answer: "#{epic.resort.name}, about #{dur.(epic.minutes)} by car." } %><% end %>
@@ -25,8 +31,9 @@
   <% end %>
 <% end %>
 <% faqs << { question: "Which ski resort near #{pl.name} has the most snow this week?", answer: "As of #{Date.current.strftime("%B %-d")}, #{snowiest.resort.name} has the most snow in the 7-day forecast of the resorts on this page: #{inches(@totals.fetch(snowiest.resort.id, 0.0))}." } if snowiest && @totals.fetch(snowiest.resort.id, 0.0) > 0 %>
-<% faqs << { question: "Is it faster to fly?", answer: "For drives over about 8 hours, usually. #{n.resort.name}'s nearest major airport is #{n.resort.nearest_airport_code}. Flight links below search flights into it." } if n.minutes > 480 && n.resort.nearest_airport_code %>
-<% content_for(:title, pl.near? ? fit_title("Ski Resorts Near #{pl.name}: #{stops.size} Closest by Drive Time | SnowWay", "Ski Resorts Near #{pl.name} (Drive Times) | SnowWay") : fit_title("Closest Ski Resort to #{pl.name}: #{n.resort.name} (#{n.minutes / 60} Hr Drive) | SnowWay", "Closest Ski Resort to #{pl.name} (Drive Times) | SnowWay")) %>
+<% faqs << { question: "Can you fly nonstop from #{pl.name} to a ski resort?", answer: fly_answer } if flights.any? %>
+<% faqs << { question: "Is it faster to fly?", answer: "For drives over about 8 hours, usually. #{n.resort.name}'s nearest major airport is #{n.resort.nearest_airport_code}. Flight links below search flights into it." } if flights.empty? && n.minutes > 480 && n.resort.nearest_airport_code %>
+<% content_for(:title, pl.near? ? fit_title("Ski Resorts Near #{pl.name}: #{stops.size} Closest by Drive Time | SnowWay", "Ski Resorts Near #{pl.name} (Drive Times) | SnowWay") : fit_title("Closest Ski Resort to #{pl.name}: #{n.resort.name.sub(/ \(.*\)\z/, "")} (#{n.minutes / 60} Hr Drive) | SnowWay", "Closest Ski Resort to #{pl.name} (Drive Times) | SnowWay")) %>
 <% content_for(:description, "#{answer} The #{stops.size} nearest ski resorts to #{pl.name} by real driving time, with this week's snow.".truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
@@ -45,22 +52,54 @@
     <%= render "shared/byline", date: Date.current %>
     <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5"><p class="text-slate-200 leading-relaxed"><%= answer %></p></section>
 
-    <h2 class="text-xl font-bold mb-3">Nearest ski resorts by drive time</h2>
-    <ol class="space-y-2 mb-3">
-      <% stops.each_with_index do |s, i| %>
-        <li><%= link_to resort_path(s.resort), class: "flex justify-between gap-3 bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 hover:border-cyan-500 rounded-lg px-4 py-3 transition" do %>
-          <span><span class="font-semibold"><%= i + 1 %>. <%= s.resort.name %></span><span class="block text-xs text-slate-400"><%= s.resort.state_province %> · <%= s.miles %> mi<% if pl.state? %> from <%= s.from %><% end %><% if s.resort.vertical_drop %> · <%= number_with_delimiter(s.resort.vertical_drop) %> ft vertical<% end %></span></span>
-          <span class="text-right self-center shrink-0 whitespace-nowrap"><span class="font-bold text-white"><%= dur.(s.minutes) %></span><span class="block text-xs text-cyan-300"><%= inches(@totals.fetch(s.resort.id, 0.0)) %> 7-day</span></span>
-        <% end %></li>
-      <% end %>
-    </ol>
-    <p class="text-xs text-slate-400 mb-8">Drive times are typical times without traffic or snow, from OpenStreetMap routing (OSRM)<%= pl.state? ? ", measured from #{pl.cities.map { |c| pl.city_name(c) }.to_sentence}" : " from downtown #{pl.name}" %>. Winter roads can add hours: check conditions before you go.</p>
+    <% if flights.any? %>
+      <h2 id="fly" class="text-xl font-bold mb-2 scroll-mt-20">Flying to ski from <%= pl.name %></h2>
+      <p class="text-slate-300 mb-4"><%= fly_answer %> Ski-town airports land you closest to the lifts; Denver and Salt Lake City have the most flights, then a 45 minute to 2 hour drive to the slopes.</p>
+      <div class="overflow-x-auto border border-slate-700 rounded-xl mb-3">
+        <table class="w-full text-sm">
+          <caption class="sr-only">Nonstop flights from <%= pl.name %> to ski airports, winter <%= SkiFlights.checked_on.year %>-<%= (SkiFlights.checked_on.year + 1) % 100 %></caption>
+          <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2">Fly into</th><th scope="col" class="px-3 py-2">Nonstop from</th></tr></thead>
+          <tbody class="divide-y divide-slate-800">
+            <% flights.each do |d| %>
+              <tr>
+                <th scope="row" class="px-3 py-2 text-left font-semibold align-top w-1/2"><%= d.name %> <span class="text-slate-400 font-normal">(<%= d.code %>)</span><% if (sv = SkiFlights::SERVES[d.code]) %><span class="block text-xs text-slate-400 font-normal"><%= sv %></span><% end %></th>
+                <td class="px-3 py-2 text-slate-300 align-top">
+                  <% d.routes.each do |r| %>
+                    <span class="block"><strong class="text-white"><%= r["from"] %></strong> · <%= SkiFlights.airlines(r) %> <span class="text-slate-400 text-xs">(<%= SkiFlights.season(r) %>, <%= link_to "source", r["source"], rel: "noopener nofollow", target: "_blank", class: "underline" %>)</span></span>
+                  <% end %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-sm text-slate-400 mb-8">Routes checked <%= SkiFlights.checked_on.strftime("%B %-d, %Y") %> against airline, airport and resort air-program schedules. Seasonal flights may not run every day; check the airline before you plan around one.</p>
+    <% end %>
+
+    <h2 class="text-xl font-bold mb-3"><%= flights.any? ? "If you drive: nearest ski resorts" : "Nearest ski resorts by drive time" %></h2>
+    <div class="overflow-x-auto border border-slate-700 rounded-xl mb-3">
+      <table class="w-full text-sm">
+        <caption class="sr-only">Nearest ski resorts to <%= pl.name %> by drive time, with distance, vertical, pass and this week's snow</caption>
+        <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2">Resort</th><th scope="col" class="px-3 py-2 text-right">Drive</th><th scope="col" class="px-3 py-2 text-right">7-day snow</th><th scope="col" class="px-3 py-2 hidden sm:table-cell">Pass</th></tr></thead>
+        <tbody class="divide-y divide-slate-800">
+          <% stops.each_with_index do |s, i| %>
+            <tr>
+              <th scope="row" class="px-3 py-2 text-left font-semibold"><%= i + 1 %>. <%= link_to s.resort.name, resort_path(s.resort), class: "hover:text-cyan-300 underline underline-offset-2" %><span class="block text-xs text-slate-400 font-normal"><%= s.resort.state_province %><% if pl.state? %> · from <%= s.from %><% end %><% if s.resort.vertical_drop %> · <%= number_with_delimiter(s.resort.vertical_drop) %> ft vertical<% end %></span></th>
+              <td class="px-3 py-2 text-right whitespace-nowrap"><span class="font-bold text-white"><%= dur.(s.minutes) %></span><span class="block text-xs text-slate-400"><%= s.miles %> mi</span></td>
+              <td class="px-3 py-2 text-right font-bold text-cyan-300"><%= inches(@totals.fetch(s.resort.id, 0.0)) %></td>
+              <td class="px-3 py-2 text-slate-300 hidden sm:table-cell"><%= { "epic" => "Epic", "ikon" => "Ikon" }.fetch(s.resort.pass.to_s, "Independent") %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-sm text-slate-400 mb-8">Drive times are typical times without traffic or snow, from OpenStreetMap routing (OSRM)<%= pl.state? ? ", measured from #{pl.cities.map { |c| pl.city_name(c) }.to_sentence}" : " from downtown #{pl.name}" %>. Winter roads can add hours: check conditions before you go.</p>
 
     <%= render "shared/trip_deals", resort: n.resort, heading: "Plan a trip to #{n.resort.name}" %>
     <%= render "shared/inline_signup" %>
     <%= render "shared/faq", faqs: faqs, heading: "Skiing near #{pl.name}: questions" %>
 
     <h2 class="text-lg font-bold mb-2">Ski resorts near other places</h2>
-    <p class="text-sm mb-8"><%= safe_join(pl.others.map { |o| link_to(o.name, o.path, class: "text-cyan-300 underline underline-offset-2") }, " · ") %> · <%= link_to "Ski resorts near me", near_me_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "Winter driving to ski resorts", "/guides/winter-driving-to-ski-resorts", class: "text-cyan-300 underline underline-offset-2" %></p>
+    <p class="text-sm mb-8"><%= safe_join(pl.others.map { |o| link_to(o.name, o.link_path, class: "text-cyan-300 underline underline-offset-2") }, " · ") %> · <%= link_to "Ski resorts near me", near_me_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "Winter driving to ski resorts", "/guides/winter-driving-to-ski-resorts", class: "text-cyan-300 underline underline-offset-2" %></p>
   </main>
 </div>

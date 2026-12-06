@@ -23,7 +23,8 @@ module AppLook
   class Canvas
     attr_reader :image, :width, :height
 
-    def initialize(width, height, mood: :snowing, flakes: nil)
+    def initialize(width, height, mood: :snowing, flakes: nil, flake_size: 1.5..4.0)
+      @flake_size = flake_size
       @width, @height = width, height
       # Dark like the website (easy to read on a phone): the mood is only a tint at the top.
       top = SKY.fetch(mood, SKY[:snowing]).each_with_index.map { |v, i| (v * 0.55 + INK[i] * 0.45).round }
@@ -35,10 +36,11 @@ module AppLook
     # Text at x, y (top left, or top right with align: :right, or centered on x with :center). gradient: true fades
     # the glyphs white to ice to cyan from top to bottom, like the app's big numbers. Returns the text's size.
     def text(str, x, y, size:, weight: "Bold", color: WHITE, width: nil, align: :left, gradient: false, opacity: 1.0)
+      gradient = [ WHITE, ICE, SNOW ] if gradient == true
       t = glyphs(str, size, weight, width: width)
       alpha = t.extract_band(3)
       alpha = (alpha * opacity).cast(:uchar) if opacity < 1
-      fill = gradient ? fade(t.width, t.height, [ WHITE, ICE, SNOW ]) : solid(t.width, t.height, color)
+      fill = gradient ? fade(t.width, t.height, gradient) : solid(t.width, t.height, color)
       x -= t.width if align == :right
       x -= t.width / 2 if align == :center
       paste(fill.bandjoin(alpha), x, y)
@@ -50,7 +52,7 @@ module AppLook
     # A mountain range across the bottom. points: [x as a share of the width, height in px from the bottom], peaks and
     # saddles in order; straight slopes between them with a little smoothed roughness. snow: how deep the white caps are
     # (0 for none), and only the high ground gets it, so a bigger storm reads as more snow on the peaks.
-    def mountains(points, color:, snow: 0, seed: 1)
+    def mountains(points, color:, snow: 0, seed: 1, snow_color: WHITE)
       rng = Random.new(seed)
       pts = points.map { |px, h| [ px * @width, h.to_f ] }
       pts = [ [ -10.0, pts.first[1] ] ] + pts + [ [ @width + 10.0, pts.last[1] ] ]
@@ -80,7 +82,7 @@ module AppLook
       end
       under = Vips::Image.new_from_array([ bottom ]).cast(:float).replicate(1, @height)
       cap = ((y >= ridge) & (y < under)).ifthenelse(255, 0).cast(:uchar)
-      paste(solid(@width, @height, WHITE).bandjoin((cap * 0.94).cast(:uchar)), 0, 0)
+      paste(solid(@width, @height, snow_color).bandjoin((cap * 0.94).cast(:uchar)), 0, 0)
     end
 
     # Big soft flakes up front (blurred), for depth. More for a bigger storm.
@@ -101,7 +103,8 @@ module AppLook
     end
 
     # The SnowWay wordmark: SNOW in white, WAY in cyan.
-    def wordmark(x, y, size: 34)
+    def wordmark(x, y, size: 34, align: :left)
+      x -= text_width("SNOWWAY", size, "ExtraBold") / 2 if align == :center
       w = text("SNOW", x, y, size: size, weight: "ExtraBold").first
       text("WAY", x + w, y, size: size, weight: "ExtraBold", color: SNOW)
     end
@@ -120,6 +123,7 @@ module AppLook
       pad = (size * 0.75).round
       w, h = tw + pad * 2, th + (size * 0.55).round * 2
       x -= w if align == :right
+      x -= w / 2 if align == :center
       paste(rounded(w, h, h / 2, fill, 1.0), x, y)
       text(str, x + pad, y + (h - th) / 2, size: size, weight: "ExtraBold", color: ink)
       w
@@ -161,7 +165,7 @@ module AppLook
       rng = Random.new(42)
       dots = Vips::Image.black(@width, @height)
       count.times do
-        r = rng.rand(1.5..4.0)
+        r = rng.rand(@flake_size)
         dots = dots.draw_circle(rng.rand(40..110), rng.rand(@width), rng.rand(@height), r.round, fill: true)
       end
       paste(solid(@width, @height, WHITE).bandjoin(dots.cast(:uchar)), 0, 0)

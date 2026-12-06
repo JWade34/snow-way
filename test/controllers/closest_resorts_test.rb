@@ -21,15 +21,16 @@ class ClosestResortsTest < ActionDispatch::IntegrationTest
   end
 
   test "big-city pages live at ski-resorts-near-<city>, list nearby resorts, and the closest-to URL redirects there" do
-    denver = ClosestResorts.find("denver")
-    skip "no drive data" unless denver.nearest
-    get "/ski-resorts-near-denver"
+    chicago = ClosestResorts.find("chicago")
+    skip "no drive data" unless chicago.nearest
+    get "/ski-resorts-near-chicago"
     assert_response :success
-    assert_select "h1", "Ski resorts near Denver"
-    assert_select ".tldr", /within about 2.5 hours of Denver/
-    assert_includes response.body, "What is the closest ski resort to Denver?"
+    assert_select "h1", "Ski resorts near Chicago"
+    assert_includes response.body, "What is the closest ski resort to Chicago?"
+    get "/closest-ski-resort-to-chicago"
+    assert_redirected_to "/ski-resorts-near-chicago"
     get "/closest-ski-resort-to-denver"
-    assert_redirected_to "/ski-resorts-near-denver"
+    assert_redirected_to "/ski-resorts-near/denver"
     get "/closest-ski-resort-to-dallas"
     assert_response :success
   end
@@ -39,5 +40,27 @@ class ClosestResortsTest < ActionDispatch::IntegrationTest
     skip "no drive data" unless texas.nearest
     best = texas.cities.filter_map { |c| ClosestResorts.times.dig(c, texas.nearest.resort.slug, "minutes") }.min
     assert_equal best, texas.nearest.minutes
+  end
+
+  test "a near city with an older hub page redirects there; cities without one keep their own page" do
+    get "/ski-resorts-near-denver"
+    assert_redirected_to "/ski-resorts-near/denver"
+    assert_response :moved_permanently
+    get "/ski-resorts-near-colorado-springs"
+    assert_response :success
+    assert_select "table caption", /Colorado Springs/
+    refute_includes SitePages.all_paths, "/ski-resorts-near-denver"
+  end
+
+  test "warm-city pages show sourced nonstop flights to ski airports" do
+    skip "no drive data" unless ClosestResorts.find("houston").nearest
+    get "/closest-ski-resort-to-houston"
+    assert_response :success
+    assert_select "#fly", /Flying to ski from Houston/
+    assert_select "table caption", /Nonstop flights from Houston/
+    assert_includes response.body, "Can you fly nonstop from Houston to a ski resort?"
+    assert SkiFlights.data["routes"].all? { |r| r["source"].to_s.start_with?("http") }
+    get "/ski-resorts-near-chicago"
+    assert_select "#fly", false
   end
 end
