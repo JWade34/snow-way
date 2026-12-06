@@ -37,6 +37,13 @@ struct SkiDay: Codable, Identifiable, Hashable {
     var savedToHealth = false
     var paths: [SkiPath]? = nil // the day as colored pieces (runs, lifts, the rest), for the map (2.1)
     var movedM: Double? = nil   // every meter you moved all day, runs or not
+    var peakElevationM: Double? = nil // highest point of the day, above sea level
+    var timeline: [Block]? = nil      // the day in order: runs, lifts, lines, rest (for the day bar)
+    struct Block: Codable, Hashable {
+        let kind: String // run, lift, liftLine, idle, transport
+        let start: Date
+        let end: Date
+    }
 }
 
 // A piece of the day for the map: what it was, and its points ([lat, lng], about every 3 seconds).
@@ -286,6 +293,13 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
         return out
     }
 
+    // The day's high point from GPS altitude (a 9-sample median, so one bad reading can't set it).
+    static func peak(_ samples: [Sample]) -> Double? {
+        let alts = samples.filter(\.hasGoodFix).map(\.gpsAltitude)
+        guard alts.count >= 9 else { return alts.max() }
+        return Segmenter.median(alts, radius: 4).max()
+    }
+
     // Distance moved: only steps of 15 m or more from the last counted point, so GPS drift while standing adds nothing.
     // Time in a car (the drive up the canyon) doesn't count: it's distance on your feet, skis or a lift.
     static func moved(_ samples: [Sample], _ r: Segmenter.Result) -> Double {
@@ -336,11 +350,14 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
         var map = resortMap
         if map == nil, let resortSlug { map = await ResortTrailMap.load(resortSlug) }
         let route = stride(from: 0, to: samples.count, by: 10).map { [samples[$0].lat, samples[$0].lng] }
-        var day = SkiDay(id: dayID, sport: sport, start: startedAt ?? .now, end: .now, resort: resortName, resortSlug: resortSlug,
+        var day = SkiDay(id: dayID, sport: sport, start: startedAt ?? .now, end: max(.now, Date(timeIntervalSince1970: samples.last?.time ?? 0)), resort: resortName, resortSlug: resortSlug,
                          runs: Self.namedRuns(result, samples, map: map),
                          lifts: s.lifts, verticalM: s.vertical, topSpeedMS: s.topSpeed, skiDistanceM: s.skiDistance,
                          timeOnRunsS: s.timeOnRuns, timeOnLiftsS: s.timeOnLifts, timeInLinesS: s.timeInLines, route: route,
-                         paths: Self.paths(result, samples), movedM: Self.moved(samples, result))
+                         paths: Self.paths(result, samples), movedM: Self.moved(samples, result),
+                         peakElevationM: Self.peak(samples),
+                         timeline: result.segments.map { .init(kind: $0.kind.rawValue, start: Date(timeIntervalSince1970: $0.startTime),
+                                                               end: Date(timeIntervalSince1970: $0.endTime)) })
         SkiDayStore.save(day)
         Analytics.capture("ski_day_ended", ["sport": sport.rawValue, "runs": s.runs, "minutes": Int(s.dayLength / 60)])
         SkiDayActivity.end()

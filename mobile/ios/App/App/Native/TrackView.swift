@@ -260,8 +260,13 @@ struct DayDetailView: View {
     @State private var confirmDelete = false
     @State private var resortMap: ResortTrailMap?
 
+    private var tallestName: String? {
+        day.runs.max { $0.verticalM < $1.verticalM }?.name
+    }
+
     var body: some View {
         NavigationStack {
+            ScrollViewReader { reader in
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     VStack(alignment: .leading, spacing: 4) {
@@ -269,27 +274,25 @@ struct DayDetailView: View {
                         Text(day.start.formatted(.dateTime.weekday(.wide).month().day()) + " · " + day.sport.label)
                             .font(.subheadline).foregroundStyle(Brand.label)
                     }
+                    if let paths = day.paths, !paths.isEmpty {
+                        SkiDayMap(paths: paths, resort: resortMap, labels: true)
+                            .frame(height: 360)
+                            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                    }
                     HStack(alignment: .lastTextBaseline, spacing: 6) {
                         Text(Units.verticalNumber(day.verticalM)).font(.snowNumber(64)).foregroundStyle(
                             LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
                         Text("\(Units.verticalUnit) down").font(.title3.weight(.bold)).foregroundStyle(Brand.label)
                     }
-                    if let paths = day.paths, !paths.isEmpty {
-                        SkiDayMap(paths: paths, resort: resortMap, labels: true)
-                            .frame(height: 320)
-                            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                    }
+                    DayStatStrip(day: day)
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
-                        ReportTile(value: "\(day.runs.count)", title: day.runs.count == 1 ? "Run" : "Runs")
                         ReportTile(value: Units.speed(day.topSpeedMS), title: "Top speed")
-                        if let moved = day.movedM {
-                            ReportTile(value: Units.distance(moved), title: "Distance", detail: "\(Units.distance(day.skiDistanceM)) on runs")
-                        } else {
-                            ReportTile(value: Units.distance(day.skiDistanceM), title: "On runs")
-                        }
-                        ReportTile(value: Units.duration(day.end.timeIntervalSince(day.start)), title: "Day",
-                                   detail: "\(Units.duration(day.timeOnLiftsS)) on lifts, \(Units.duration(day.timeInLinesS)) in line")
+                        ReportTile(value: day.runs.map(\.verticalM).max().map(Units.vertical) ?? "–", title: "Tallest run",
+                                   detail: tallestName)
+                        ReportTile(value: day.peakElevationM.map(Units.vertical) ?? "–", title: "Highest point")
+                        ReportTile(value: day.runs.map(\.distanceM).max().map(Units.distance) ?? "–", title: "Longest run")
                     }
+                    if let timeline = day.timeline, !timeline.isEmpty { DayTimeline(day: day, blocks: timeline).id("timeline") }
                     if !day.runs.isEmpty {
                         VStack(alignment: .leading, spacing: 10) {
                             SectionLabel("Runs")
@@ -331,6 +334,14 @@ struct DayDetailView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .task { if let slug = day.resortSlug { resortMap = await ResortTrailMap.load(slug) } }
+            #if DEBUG
+            .task { // SNOWWAY_SCROLL=day: screenshots of the lower half
+                if ProcessInfo.processInfo.environment["SNOWWAY_SCROLL"] == "day" {
+                    try? await Task.sleep(for: .seconds(1.5)); withAnimation { reader.scrollTo("timeline", anchor: .top) }
+                }
+            }
+            #endif
+            }
             .confirmationDialog("Delete this day?", isPresented: $confirmDelete, titleVisibility: .visible) {
                 Button("Delete", role: .destructive) { SkiDayStore.delete(day); changed(); dismiss() }
             } message: { Text("It's removed from SnowWay. A copy saved to Apple Health stays there.") }
@@ -505,5 +516,91 @@ struct Diamond: Shape {
             p.move(to: CGPoint(x: r.midX, y: r.minY)); p.addLine(to: CGPoint(x: r.maxX, y: r.midY))
             p.addLine(to: CGPoint(x: r.midX, y: r.maxY)); p.addLine(to: CGPoint(x: r.minX, y: r.midY)); p.closeSubpath()
         }
+    }
+}
+
+// Runs, distance and time in one strip, like the top of a race result.
+struct DayStatStrip: View {
+    let day: SkiDay
+    var body: some View {
+        HStack(spacing: 0) {
+            item("\(day.runs.count)", day.runs.count == 1 ? "run" : "runs")
+            Divider().frame(height: 34).overlay(.white.opacity(0.15))
+            item(Units.distance(day.movedM ?? day.skiDistanceM), "distance")
+            Divider().frame(height: 34).overlay(.white.opacity(0.15))
+            item(Units.duration(day.end.timeIntervalSince(day.start)), "on the mountain")
+        }
+        .padding(.vertical, 12)
+        .glassCard(18)
+    }
+    private func item(_ value: String, _ label: String) -> some View {
+        VStack(spacing: 2) {
+            Text(value).font(.snowNumber(22, weight: .bold)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.7)
+            Text(label).font(.caption.weight(.semibold)).foregroundStyle(Brand.label).lineLimit(1).minimumScaleFactor(0.8)
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+// Where the day went: minutes riding, on lifts and resting, and the day as one bar in order.
+struct DayTimeline: View {
+    let day: SkiDay
+    let blocks: [SkiDay.Block]
+
+    private func total(_ kinds: Set<String>) -> Double {
+        blocks.filter { kinds.contains($0.kind) }.reduce(0) { $0 + $1.end.timeIntervalSince($1.start) }
+    }
+    static func color(_ kind: String) -> Color {
+        switch kind {
+        case "run": Brand.snow
+        case "lift": .white.opacity(0.55)
+        case "liftLine": Color(red: 1.0, green: 0.72, blue: 0.3)
+        default: .white.opacity(0.12)
+        }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            SectionLabel("Your day")
+            HStack(spacing: 0) {
+                part("figure.skiing.downhill", "Riding", total(["run"]), Brand.snow)
+                part("cablecar.fill", "Lifts", total(["lift"]), .white.opacity(0.75))
+                part("hourglass", "In line", total(["liftLine"]), Color(red: 1.0, green: 0.72, blue: 0.3))
+                part("cup.and.saucer.fill", "Resting", total(["idle", "transport"]), Brand.label)
+            }
+            GeometryReader { geo in
+                let start = blocks.first!.start, span = max(1, blocks.last!.end.timeIntervalSince(start))
+                ZStack(alignment: .leading) {
+                    Capsule().fill(.white.opacity(0.06))
+                    ForEach(Array(blocks.enumerated()), id: \.offset) { _, b in
+                        Rectangle().fill(Self.color(b.kind))
+                            .frame(width: max(2, geo.size.width * b.end.timeIntervalSince(b.start) / span))
+                            .offset(x: geo.size.width * b.start.timeIntervalSince(start) / span)
+                    }
+                }
+                .clipShape(Capsule())
+            }
+            .frame(height: 14)
+            HStack {
+                Text(blocks.first!.start.formatted(date: .omitted, time: .shortened))
+                Spacer()
+                Text(blocks.last!.end.formatted(date: .omitted, time: .shortened))
+            }
+            .font(.caption2.weight(.semibold)).foregroundStyle(Brand.muted)
+        }
+        .padding(16)
+        .glassCard(20)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func part(_ symbol: String, _ label: String, _ seconds: Double, _ tint: Color) -> some View {
+        VStack(spacing: 6) {
+            Image(systemName: symbol).font(.headline).foregroundStyle(tint)
+                .frame(width: 40, height: 40).background(tint.opacity(0.16), in: Circle())
+            Text(Units.duration(seconds)).font(.snowNumber(16, weight: .bold)).foregroundStyle(.white)
+            Text(label).font(.caption2.weight(.semibold)).foregroundStyle(Brand.label)
+        }
+        .frame(maxWidth: .infinity)
     }
 }
