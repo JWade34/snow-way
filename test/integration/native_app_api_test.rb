@@ -40,6 +40,23 @@ class NativeAppApiTest < ActionDispatch::IntegrationTest
     assert_equal [ nil, false ], vail.reload.snow_start
   end
 
+  test "the forecast has the snow report and the hours in 3-hour blocks for the native resort screen" do
+    vail = resorts(:vail)
+    now = Time.current.beginning_of_hour
+    hours = (0..5).map { |i| { "t" => "2026-12-05T#{format("%02d", 8 + i)}:00", "at" => (now + i.hours).to_i, "temp_f" => 20 + i,
+                              "snow_in" => i == 1 ? 0.4 : 0.1, "rain" => false, "code" => 73, "wind_mph" => 9 } }
+    vail.update_columns(hourly_forecast: hours + [ { "t" => "old", "snow_in" => 1.0 } ])
+    get "/api/app/resorts/vail/forecast"
+    body = response.parsed_body
+    assert_equal 2, body["hours"].size, "two whole blocks; the stray row without a time is left out"
+    first = body["hours"].first
+    assert_equal [ (now).to_i, "2026-12-05T08:00", 20, 0.6, false ], first.values_at("at", "t", "temp_f", "snow_in", "rain")
+    assert first["sky"].present?
+    report = body["report"]
+    assert report.key?("last_24h_in")
+    assert_equal vail.elevation_base, report["base_ft"]
+  end
+
   test "native tab bar builds get the site without its own tab bar; older app builds keep it" do
     get "/crew/new", headers: { "User-Agent" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS) SnowWayTabs/1" }
     assert_select "nav.app-tabs", false

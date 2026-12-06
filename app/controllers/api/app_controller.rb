@@ -77,6 +77,8 @@ module Api
         # The lodging window around the biggest snow day (the same dates the resort's places-to-stay page uses).
         storm_stay: Affiliate.storm(ResortSummary.new(r))&.then { |st| { peak: st[:peak].iso8601, checkin: st[:checkin].iso8601, checkout: st[:checkout].iso8601 } },
         updated_at: rows.maximum(:updated_at),
+        report: report_json(r),
+        hours: hours_json(r),
         days: rows.map { |d|
           { date: d.forecast_date.iso8601, snow_in: d.snowfall_inches.to_f.round(1), summit_in: d.snowfall_summit_inches&.to_f&.round(1),
             high_f: d.temp_high_f, low_f: d.temp_low_f, wind_mph: d.wind_max_mph, sky: WeatherData::WEATHER_CODES.dig(d.weather_code, :description) }
@@ -202,6 +204,37 @@ module Api
       { slug: r.slug, name: r.name, region: region(r), next_3_days_in: three[r.id].to_f.round, next_7_days_in: week[r.id].to_f.round,
         temp_f: r.current_temp_f, url: "https://snowway.app/resorts/#{r.slug}",
         lat: r.latitude&.to_f&.round(4), lng: r.longitude&.to_f&.round(4) }
+    end
+
+    # The snow report tiles, as on the resort page: new snow, snow on the ground (one station), now, and the links.
+    def report_json(r)
+      summary = ResortSummary.new(r)
+      station = r.snow_depth_station
+      links = ResortLinks.for(r)
+      now = summary.conditions?
+      {
+        last_24h_in: summary.last_24h, last_7_days_in: summary.last_7_days,
+        depth_in: (r.snow_depth_in if station), depth_station: station&.dig("name"),
+        season: r.season_status&.dig(:detail),
+        wind_mph: (r.current_wind_mph if now), sky: (summary.weather_description if now),
+        base_ft: r.elevation_base,
+        official_url: r.website_url.presence,
+        webcams_path: ("/resorts/#{r.slug}/webcams" if links["webcams"]),
+        trail_map_path: ("/resorts/#{r.slug}/trail-map" if links["trail_map"])
+      }
+    end
+
+    # The next 3 days at mid-mountain in 3-hour blocks, as on the resort page. "at" is the block's start (Unix
+    # seconds, so the app can drop blocks that have passed), "t" is resort local time for the labels.
+    def hours_json(r)
+      hours = Array(r.hourly_forecast)
+      hours.each_slice(3).filter_map { |block|
+        h = block.first
+        next unless h["t"] && h["at"]
+        snow = block.sum { |x| x["snow_in"].to_f }.round(1)
+        { at: h["at"], t: h["t"], temp_f: h["temp_f"], snow_in: snow, rain: snow.zero? && block.any? { |x| x["rain"] },
+          wind_mph: h["wind_mph"], sky: WeatherData::WEATHER_CODES.dig(h["code"], :description) }
+      }
     end
 
     def region(r) = [ r.state_province, r.country ].compact_blank.uniq.join(", ")

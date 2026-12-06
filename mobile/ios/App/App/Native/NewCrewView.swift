@@ -209,7 +209,7 @@ struct NewCrewView: View {
             request.setValue("SnowWay/2 (iPhone) SnowWayApp/1.0 (iOS) SnowWayTabs/1", forHTTPHeaderField: "User-Agent")
             request.httpBody = form.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B").data(using: .utf8)
             await CrewPageStore.addCrewCookies(to: &request) // so a double tap gets back the crew it just made
-            let result = try? await URLSession.shared.data(for: request)
+            let result = try? await NativeAPI.session.data(for: request)
             if let http = result?.1 as? HTTPURLResponse { await NativeAPI.adoptCookies(from: http) } // the crew is on the phone now
             working = false
             guard let (data, response) = result, (response as? HTTPURLResponse)?.statusCode == 200,

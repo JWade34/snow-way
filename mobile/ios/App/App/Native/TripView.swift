@@ -60,7 +60,7 @@ final class TripStore {
         var request = URLRequest(url: url("/trip/\(token)"), cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         await CrewPageStore.addCrewCookies(to: &request)
-        let result = try? await URLSession.shared.data(for: request)
+        let result = try? await NativeAPI.session.data(for: request)
         let status = (result?.1 as? HTTPURLResponse)?.statusCode
         if status == 404 || status == 410 { // not a connection problem: the trip isn't there any more
             page = nil; gone = true; failed = false

@@ -160,14 +160,8 @@ struct AlertsView: View {
         resortsCard
         if !crews.crews.isEmpty { crewsCard }
         passCard
+        HomeAirportCard()
         AppIconChoice()
-        Button { AppShell.openWeb("/notifications") } label: {
-            Label("Home airport and more settings", systemImage: "airplane")
-                .font(.subheadline.weight(.semibold))
-                .frame(maxWidth: .infinity).padding(.vertical, 6)
-        }
-        .glassButton()
-        .accessibilityHint("Opens the full settings page")
     }
 
     // Before iOS has asked, a soft ask with an example. After a no, the way to Settings.
@@ -486,7 +480,9 @@ struct AppIconChoice: View {
         return Button {
             guard !on else { return }
             UIApplication.shared.setAlternateIconName(name) { error in
-                if error == nil {
+                // iOS doesn't promise this runs on the main thread.
+                Task { @MainActor in
+                    guard error == nil else { return }
                     current = name
                     Analytics.capture("app_icon_changed", ["icon": label.lowercased()])
                 }
@@ -502,5 +498,176 @@ struct AppIconChoice: View {
         .buttonStyle(.plain)
         .accessibilityLabel("\(label) app icon")
         .accessibilityAddTraits(on ? .isSelected : [])
+    }
+}
+
+// The home airport: where flight links start ("AUS to EGE"). Kept on the phone and mirrored into the website's own
+// storage (localStorage homeAirport), so the resort pages' flight links agree with the native screens.
+enum HomeAirport {
+    struct Airport: Hashable, Identifiable {
+        let code: String, city: String, region: String, lat: Double, lon: Double
+        var id: String { code }
+    }
+
+    static let key = "snowway.homeAirport"
+
+    // The same airports, in the same groups, as the website's picker (geolocation_controller.js).
+    static let all: [Airport] = [
+        .init(code: "LAX", city: "Los Angeles", region: "West Coast", lat: 33.9425, lon: -118.4081),
+        .init(code: "SFO", city: "San Francisco", region: "West Coast", lat: 37.6213, lon: -122.3790),
+        .init(code: "SEA", city: "Seattle", region: "West Coast", lat: 47.4502, lon: -122.3088),
+        .init(code: "PDX", city: "Portland", region: "West Coast", lat: 45.5898, lon: -122.5951),
+        .init(code: "SAN", city: "San Diego", region: "West Coast", lat: 32.7338, lon: -117.1933),
+        .init(code: "OAK", city: "Oakland", region: "West Coast", lat: 37.7126, lon: -122.2197),
+        .init(code: "SJC", city: "San Jose", region: "West Coast", lat: 37.3639, lon: -121.9289),
+        .init(code: "SMF", city: "Sacramento", region: "West Coast", lat: 38.6954, lon: -121.5908),
+        .init(code: "LAS", city: "Las Vegas", region: "West Coast", lat: 36.0840, lon: -115.1537),
+        .init(code: "PHX", city: "Phoenix", region: "West Coast", lat: 33.4373, lon: -112.0078),
+        .init(code: "DEN", city: "Denver", region: "Mountain", lat: 39.8561, lon: -104.6737),
+        .init(code: "SLC", city: "Salt Lake City", region: "Mountain", lat: 40.7899, lon: -111.9791),
+        .init(code: "ORD", city: "Chicago", region: "Midwest", lat: 41.9742, lon: -87.9073),
+        .init(code: "MSP", city: "Minneapolis", region: "Midwest", lat: 44.8848, lon: -93.2223),
+        .init(code: "DTW", city: "Detroit", region: "Midwest", lat: 42.2162, lon: -83.3554),
+        .init(code: "DFW", city: "Dallas", region: "South", lat: 32.8998, lon: -97.0403),
+        .init(code: "ATL", city: "Atlanta", region: "South", lat: 33.6407, lon: -84.4277),
+        .init(code: "MIA", city: "Miami", region: "South", lat: 25.7959, lon: -80.2870),
+        .init(code: "AUS", city: "Austin", region: "South", lat: 30.1975, lon: -97.6664),
+        .init(code: "CLT", city: "Charlotte", region: "South", lat: 35.2140, lon: -80.9431),
+        .init(code: "JFK", city: "New York", region: "East Coast", lat: 40.6413, lon: -73.7781),
+        .init(code: "EWR", city: "Newark", region: "East Coast", lat: 40.6895, lon: -74.1745),
+        .init(code: "BOS", city: "Boston", region: "East Coast", lat: 42.3656, lon: -71.0096),
+        .init(code: "PHL", city: "Philadelphia", region: "East Coast", lat: 39.8744, lon: -75.2424),
+        .init(code: "IAD", city: "Washington DC", region: "East Coast", lat: 38.9531, lon: -77.4565),
+        .init(code: "YVR", city: "Vancouver", region: "Canada", lat: 49.1967, lon: -123.1815),
+        .init(code: "YYC", city: "Calgary", region: "Canada", lat: 51.1215, lon: -114.0076),
+        .init(code: "YEG", city: "Edmonton", region: "Canada", lat: 53.3097, lon: -113.5792)
+    ]
+    static let regions = ["West Coast", "Mountain", "Midwest", "South", "East Coast", "Canada"]
+
+    static var saved: Airport? { UserDefaults.standard.string(forKey: key).flatMap(find) }
+    static func find(_ code: String) -> Airport? { all.first { $0.code == code } }
+
+    @MainActor static func save(_ airport: Airport, from: String) {
+        UserDefaults.standard.set(airport.code, forKey: key)
+        AppShell.current?.web.webView?.evaluateJavaScript("try{localStorage.setItem('homeAirport','\(airport.code)')}catch(e){}")
+        Analytics.capture("home_airport_set", ["airport": airport.code, "from": from])
+    }
+
+    // One set on the website before 2.0 (or in a web page since): adopt it so the native screens agree.
+    @MainActor static func adoptFromWeb() async {
+        guard UserDefaults.standard.string(forKey: key) == nil,
+              let code = try? await AppShell.current?.web.webView?.evaluateJavaScript("localStorage.getItem('homeAirport')") as? String,
+              find(code) != nil else { return }
+        UserDefaults.standard.set(code, forKey: key)
+    }
+
+    static func nearest(lat: Double, lon: Double) -> Airport {
+        func miles(_ a: Airport) -> Double {
+            let r = 3959.0, d = Double.pi / 180
+            let dLat = (a.lat - lat) * d, dLon = (a.lon - lon) * d
+            let h = sin(dLat / 2) * sin(dLat / 2) + cos(lat * d) * cos(a.lat * d) * sin(dLon / 2) * sin(dLon / 2)
+            return 2 * r * atan2(sqrt(h), sqrt(1 - h))
+        }
+        return all.min { miles($0) < miles($1) }!
+    }
+}
+
+struct HomeAirportCard: View {
+    @AppStorage(HomeAirport.key) private var code = ""
+    @State private var picking = false
+
+    var body: some View {
+        Button { picking = true } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "airplane.departure").font(.title3).foregroundStyle(.white).frame(width: 30)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Home airport").font(.body.weight(.semibold)).foregroundStyle(.white)
+                    Text("Flight links on resort screens start here").font(.footnote).foregroundStyle(Brand.label)
+                }
+                Spacer()
+                Text(HomeAirport.find(code)?.code ?? "Choose").font(.body.weight(.semibold)).foregroundStyle(code.isEmpty ? Brand.label : .white)
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Brand.muted)
+            }
+            .padding(16)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .glassCard(22)
+        .accessibilityLabel("Home airport, \(HomeAirport.find(code).map { "\($0.city), \($0.code)" } ?? "not set")")
+        .accessibilityHint("Choose the airport flight links start from")
+        .sheet(isPresented: $picking) { AirportPicker() }
+        .task { await HomeAirport.adoptFromWeb() }
+        #if DEBUG
+        .task { if ProcessInfo.processInfo.environment["SNOWWAY_SHEET"] == "airport" { picking = true } } // screenshots
+        #endif
+    }
+}
+
+struct AirportPicker: View {
+    @Environment(\.dismiss) private var dismiss
+    @AppStorage(HomeAirport.key) private var code = ""
+    @State private var locating = false
+    @State private var problem: String?
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    Button { Task { await locate() } } label: {
+                        HStack {
+                            Label("Use my location", systemImage: "location.fill").foregroundStyle(.white)
+                            Spacer()
+                            if locating { ProgressView() }
+                        }
+                    }
+                    .disabled(locating)
+                } footer: {
+                    if let problem { Text(problem).foregroundStyle(Brand.amber) }
+                }
+                ForEach(HomeAirport.regions, id: \.self) { region in
+                    Section(region) {
+                        ForEach(HomeAirport.all.filter { $0.region == region }) { a in
+                            Button { pick(a, from: "list") } label: {
+                                HStack {
+                                    Text(a.city).foregroundStyle(.white)
+                                    Spacer()
+                                    Text(a.code).font(.body.weight(.semibold)).foregroundStyle(Brand.label).monospaced()
+                                    if a.code == code { Image(systemName: "checkmark").font(.body.weight(.bold)).foregroundStyle(Brand.snow) }
+                                }
+                                .contentShape(Rectangle())
+                            }
+                            .accessibilityAddTraits(a.code == code ? .isSelected : [])
+                        }
+                    }
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(Brand.ink)
+            .navigationTitle("Home airport")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { Button("Done") { dismiss() } } }
+            .sensoryFeedback(.selection, trigger: code)
+        }
+        .tint(.white)
+        .preferredColorScheme(.dark)
+        .presentationDetents([.medium, .large])
+    }
+
+    private func pick(_ a: HomeAirport.Airport, from: String) {
+        code = a.code
+        HomeAirport.save(a, from: from)
+        dismiss()
+    }
+
+    private func locate() async {
+        locating = true
+        problem = nil
+        defer { locating = false }
+        do {
+            let spot = try await OneShotLocation().get()
+            pick(HomeAirport.nearest(lat: spot.coordinate.latitude, lon: spot.coordinate.longitude), from: "location")
+        } catch {
+            problem = "Couldn't find your location. Pick your airport below."
+        }
     }
 }

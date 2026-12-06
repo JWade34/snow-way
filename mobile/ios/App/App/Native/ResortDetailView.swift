@@ -17,6 +17,9 @@ struct ResortDetailView: View {
     @State private var failed = false
     @State private var summit = false
     @State private var stayURL: URL?
+    @State private var outside: URL? // flights and the resort's own report, in the in-app browser
+    @State private var pickingAirport = false
+    @AppStorage(HomeAirport.key) private var homeAirport = ""
     @State private var alertOn = false
     @State private var alertBusy = false
     @State private var alertDenied = false
@@ -48,7 +51,10 @@ struct ResortDetailView: View {
                         }
                         .frame(maxWidth: .infinity)
                         VStack(alignment: .leading, spacing: 20) {
+                            hourly(f)
                             dayList(f)
+                            snowReport(f)
+                            gettingThere(f)
                             footer(f)
                         }
                         .frame(width: 360)
@@ -64,7 +70,10 @@ struct ResortDetailView: View {
                         chart(f)
                         facts(f)
                         actions(f).id("actions")
+                        hourly(f)
                         dayList(f)
+                        snowReport(f).id("report")
+                        gettingThere(f)
                         footer(f)
                     }
                     .padding()
@@ -102,7 +111,7 @@ struct ResortDetailView: View {
             guard let f = forecast else { return }
             let env = ProcessInfo.processInfo.environment
             if let i = env["SNOWWAY_SCRUB"].flatMap(Int.init), i < f.days.count { selected = f.snowDays(summit: false)[i] }
-            if env["SNOWWAY_SCROLL"] == "actions" { try? await Task.sleep(for: .seconds(1)); proxy.scrollTo("actions", anchor: .top) }
+            if let target = env["SNOWWAY_SCROLL"] { try? await Task.sleep(for: .seconds(1)); proxy.scrollTo(target, anchor: .top) }
         }
         #endif
         }
@@ -128,6 +137,8 @@ struct ResortDetailView: View {
         .task { await loadAlert() }
         .sensoryFeedback(.success, trigger: alertOn) { _, on in on }
         .sheet(item: $stayURL) { url in SafariSheet(url: url).ignoresSafeArea() }
+        .sheet(item: $outside) { url in SafariSheet(url: url).ignoresSafeArea() }
+        .sheet(isPresented: $pickingAirport) { AirportPicker() }
         .sensoryFeedback(.selection, trigger: summit)
         .onChange(of: selected) { _, day in
             guard day != nil, !scrubbed, let f = forecast else { return }
@@ -138,7 +149,7 @@ struct ResortDetailView: View {
 
     @ViewBuilder private func footer(_ f: ResortForecast) -> some View {
         Button { AppShell.openWeb("/resorts/\(f.slug)") } label: {
-            Label("Hourly forecast, snow report and trip planning", systemImage: "safari")
+            Label("Gear for this week and the full page", systemImage: "safari")
                 .font(.subheadline.weight(.semibold))
         }
         .tint(.white)
@@ -411,6 +422,112 @@ struct ResortDetailView: View {
         }
     }
 
+    // The next 3 days at mid-mountain, 3 hours at a time, on the resort's own clock.
+    @ViewBuilder private func hourly(_ f: ResortForecast) -> some View {
+        let blocks = f.hoursAhead
+        if !blocks.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Hour by hour").font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(Brand.label)
+                    Spacer()
+                    Text("Mid-mountain, resort time").font(.caption2).foregroundStyle(Brand.muted)
+                }
+                .padding(.horizontal, 16)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    LazyHStack(alignment: .top, spacing: 4) {
+                        ForEach(Array(blocks.enumerated()), id: \.element.id) { index, h in
+                            let newDay = index == 0 || blocks[index - 1].t.prefix(10) != h.t.prefix(10)
+                            HourColumn(hour: h, dayLabel: newDay ? (index == 0 ? "Today" : h.weekday) : nil,
+                                       first: index == 0)
+                        }
+                    }
+                    .padding(.horizontal, 12)
+                }
+                .scrollClipDisabled()
+            }
+            .padding(.vertical, 14)
+            .glassCard(22)
+        }
+    }
+
+    // The snow report: new snow, snow on the ground at the nearest station, right now, and the resort's own pages.
+    @ViewBuilder private func snowReport(_ f: ResortForecast) -> some View {
+        if let r = f.report {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Snow report").font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(Brand.label)
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                    ReportTile(value: (r.last24hIn ?? 0).inchesText, title: "New snow, 24 hrs", snow: (r.last24hIn ?? 0) > 0)
+                    if let week = r.last7DaysIn { ReportTile(value: week.inchesText, title: "Past 7 days", snow: week > 0) }
+                    if let depth = r.depthIn {
+                        ReportTile(value: depth.inches, title: "On the ground", detail: r.depthStation.map { "\($0) station" })
+                    }
+                    if let season = r.season { ReportTile(value: f.status ?? "", title: season, small: true) }
+                    if let wind = r.windMph { ReportTile(value: "\(wind) mph", title: "Wind now", detail: r.sky) }
+                    if let summitFt = f.summitFt {
+                        ReportTile(value: "\(summitFt.formatted())′", title: "Summit", detail: r.baseFt.map { "Base \($0.formatted())′" })
+                    }
+                }
+                let links: [(String, String, () -> Void)] = [
+                    r.webcamsPath.map { path in ("Webcams", "web.camera", { AppShell.openWeb(path) }) },
+                    r.trailMapPath.map { path in ("Trail map", "map", { AppShell.openWeb(path) }) },
+                    r.officialUrl.flatMap(URL.init(string:)).map { url in ("Official", "arrow.up.right.square", {
+                        Analytics.capture("official_report_tapped", ["resort": f.slug])
+                        outside = url
+                    }) }
+                ].compactMap { $0 }
+                if !links.isEmpty {
+                    HStack(spacing: 8) {
+                        ForEach(links, id: \.0) { title, symbol, go in
+                            Button(action: go) {
+                                Label(title, systemImage: symbol).font(.subheadline.weight(.semibold)).labelStyle(.titleAndIcon)
+                                    .lineLimit(1).minimumScaleFactor(0.8)
+                                    .frame(maxWidth: .infinity).padding(.vertical, 4)
+                            }
+                            .glassButton()
+                        }
+                    }
+                }
+                Text("Modeled at mid-mountain\(f.midFt.map { " (\($0.formatted()) ft)" } ?? "") from Open-Meteo. Snow on the ground is natural snow at one station, not the groomed base. Lifts open and base depth are on the official report.")
+                    .font(.caption2).foregroundStyle(Brand.muted)
+            }
+            .padding(16)
+            .glassCard(22)
+        }
+    }
+
+    // Flights to the resort's airport from your home airport, in the in-app browser. No home airport yet: ask once.
+    @ViewBuilder private func gettingThere(_ f: ResortForecast) -> some View {
+        if let to = f.airport {
+            let from = HomeAirport.find(homeAirport)
+            HStack(spacing: 12) {
+                Image(systemName: "airplane").font(.title3).foregroundStyle(.white).frame(width: 30)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(from.map { "\($0.code) to \(to)" } ?? "Fly into \(to)").font(.body.weight(.semibold)).foregroundStyle(.white)
+                    Button(from == nil ? "Set your home airport" : "From \(from!.city) · change") { pickingAirport = true }
+                        .font(.footnote).foregroundStyle(Brand.label).buttonStyle(.plain)
+                }
+                Spacer()
+                Button("Flights") {
+                    Analytics.capture("flights_tapped", ["resort": f.slug, "from": from?.code ?? ""])
+                    outside = flights(to: to, from: from?.code, f)
+                }
+                .font(.subheadline.weight(.semibold))
+                .glassButton()
+            }
+            .padding(16)
+            .glassCard(22)
+        }
+    }
+
+    // The same search the resort page links: storm dates when there is a storm, else 2 to 5 days out.
+    private func flights(to: String, from: String?, _ f: ResortForecast) -> URL {
+        let day = NativeAPI.dayFormatter
+        let depart = f.stormStay?.checkin ?? day.string(from: Calendar.current.date(byAdding: .day, value: 2, to: .now)!)
+        let back = f.stormStay?.checkout ?? day.string(from: Calendar.current.date(byAdding: .day, value: 5, to: .now)!)
+        let route = from.map { "\($0)-\(to)" } ?? to
+        return URL(string: "https://www.kayak.com/flights/\(route)/\(depart)/\(back)?sort=bestflight_a")!
+    }
+
     @ViewBuilder private func dayList(_ f: ResortForecast) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("Day by day").font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(Brand.label).padding(.bottom, 6)
@@ -451,6 +568,54 @@ struct ResortDetailView: View {
                 AccessibilityRotorEntry("\(day.day.formatted(.dateTime.weekday(.wide))), \((summit ? (day.summitIn ?? day.snowIn) : day.snowIn).inchesText)", id: day.id, in: rotor)
             }
         }
+    }
+}
+
+// Three hours: the time, the sky, the temperature, the snow (cyan) and the wind. The first block of each day says which day.
+struct HourColumn: View {
+    let hour: ResortForecast.Hour
+    let dayLabel: String?
+    let first: Bool
+
+    var body: some View {
+        VStack(spacing: 6) {
+            Text(dayLabel ?? " ").font(.caption2.weight(.heavy)).textCase(.uppercase).foregroundStyle(dayLabel == nil ? .clear : .white)
+            Text(first ? "Now" : hour.timeLabel).font(.caption.weight(.semibold)).foregroundStyle(Brand.label)
+            Image(systemName: Sky.symbol(hour.sky, snow: hour.snowIn * 8)) // 3 hours, so a day's worth of snow reads the same
+                .symbolRenderingMode(.multicolor).font(.title3).frame(height: 26)
+            Text(hour.tempF.map { "\($0)°" } ?? "–").font(.subheadline.weight(.semibold)).foregroundStyle(.white).monospacedDigit()
+            Text(hour.snowIn > 0 ? hour.snowIn.inchesText : (hour.rain ? "rain" : "–"))
+                .font(.snowNumber(15, weight: .bold))
+                .foregroundStyle(hour.snowIn > 0 ? Brand.snow : Brand.muted)
+            Text(hour.windMph.map { "\($0) mph" } ?? "").font(.caption2).foregroundStyle(Brand.muted).lineLimit(1)
+        }
+        .frame(width: 56)
+        .padding(.vertical, 8)
+        .background(first ? Color.white.opacity(0.08) : .clear, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(dayLabel.map { "\($0), " } ?? "")\(first ? "now" : hour.timeLabel): \(hour.tempF.map { "\($0) degrees" } ?? ""), \(hour.snowIn > 0 ? "\(hour.snowIn.inchesText) of snow" : hour.rain ? "rain" : "no snow"), wind \(hour.windMph ?? 0) miles an hour")
+    }
+}
+
+// One snow report tile: a big value and what it is.
+struct ReportTile: View {
+    let value: String
+    let title: String
+    var detail: String?
+    var snow = false
+    var small = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(value).font(small ? .title3.weight(.bold) : .snowNumber(26, weight: .bold))
+                .foregroundStyle(snow ? Brand.snow : .white).lineLimit(1).minimumScaleFactor(0.6)
+            Text(title).font(.caption.weight(.semibold)).foregroundStyle(Brand.label).lineLimit(2)
+            if let detail { Text(detail).font(.caption2).foregroundStyle(Brand.muted).lineLimit(2) }
+        }
+        .frame(maxWidth: .infinity, minHeight: 64, alignment: .topLeading)
+        .padding(12)
+        .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityElement(children: .combine)
     }
 }
 

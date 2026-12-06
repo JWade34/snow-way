@@ -82,6 +82,66 @@ struct ResortForecast: Codable, Hashable {
     let snowingNow: Bool?
     let stormStay: StormStay?
     let days: [Day]
+    let report: Report? // missing from copies saved before 2.0's snow report
+    let hours: [Hour]?
+
+    // The snow report tiles: new snow, snow on the ground at one station, right now, and the resort's own pages.
+    struct Report: Codable, Hashable {
+        let last24hIn: Double?
+        let last7DaysIn: Double?
+        let depthIn: Int?
+        let depthStation: String?
+        let season: String?
+        let windMph: Int?
+        let sky: String?
+        let baseFt: Int?
+        let officialUrl: String?
+        let webcamsPath: String?
+        let trailMapPath: String?
+        enum CodingKeys: String, CodingKey {
+            case season, sky
+            case last24hIn = "last_24h_in", last7DaysIn = "last_7_days_in", depthIn = "depth_in", depthStation = "depth_station"
+            case windMph = "wind_mph", baseFt = "base_ft", officialUrl = "official_url", webcamsPath = "webcams_path", trailMapPath = "trail_map_path"
+        }
+    }
+
+    // Three hours at mid-mountain. "at" is when the block starts (so passed blocks drop off), "t" the resort's clock.
+    struct Hour: Codable, Hashable, Identifiable {
+        let at: Int
+        let t: String
+        let tempF: Int?
+        let snowIn: Double
+        let rain: Bool
+        let windMph: Int?
+        let sky: String?
+        var id: Int { at }
+        var date: Date { Date(timeIntervalSince1970: TimeInterval(at)) }
+        // "2026-12-05T14:00" read as the resort's own clock: "2 PM", and the day it falls on.
+        var local: Date? { Hour.localFormatter.date(from: t) }
+        var timeLabel: String { local.map { Hour.label("h a", $0) } ?? "" }  // "2 PM"
+        var weekday: String { local.map { Hour.label("EEE", $0) } ?? "" }    // "Sat"
+        private static func label(_ format: String, _ date: Date) -> String {
+            let f = DateFormatter()
+            f.locale = Locale(identifier: "en_US")
+            f.timeZone = TimeZone(identifier: "UTC") // t is already the resort's clock
+            f.dateFormat = format
+            return f.string(from: date)
+        }
+        static let localFormatter: DateFormatter = {
+            let f = DateFormatter()
+            f.locale = Locale(identifier: "en_US_POSIX")
+            f.timeZone = TimeZone(identifier: "UTC")
+            f.dateFormat = "yyyy-MM-dd'T'HH:mm"
+            return f
+        }()
+        enum CodingKeys: String, CodingKey { case at, t, rain, sky; case tempF = "temp_f", snowIn = "snow_in", windMph = "wind_mph" }
+    }
+
+    // The blocks still ahead (the feed is cached for the day, so the phone drops the ones that have passed).
+    var hoursAhead: [Hour] {
+        let now = Date.now.timeIntervalSince1970
+        return (hours ?? []).filter { TimeInterval($0.at) + 3 * 3600 > now }
+    }
 
     // The lodging window around the biggest snow day (the same dates the places-to-stay page uses).
     struct StormStay: Codable, Hashable { let peak: String; let checkin: String; let checkout: String }
@@ -100,6 +160,7 @@ struct ResortForecast: Codable, Hashable {
         case snowStartsAt = "snow_starts_at"
         case snowingNow = "snowing_now"
         case stormStay = "storm_stay"
+        case report, hours
     }
 
     var hasSummit: Bool { days.contains { ($0.summitIn ?? 0) > 0 } }
@@ -114,7 +175,20 @@ struct ResortForecast: Codable, Hashable {
     }
 }
 
+// Requests that carry the crew cookies by hand: a redirect to another host never takes them along.
+final class SameHostCookies: NSObject, URLSessionTaskDelegate {
+    func urlSession(_ session: URLSession, task: URLSessionTask, willPerformHTTPRedirection response: HTTPURLResponse,
+                    newRequest request: URLRequest, completionHandler: @escaping (URLRequest?) -> Void) {
+        var next = request
+        if request.url?.host != task.originalRequest?.url?.host { next.setValue(nil, forHTTPHeaderField: "Cookie") }
+        completionHandler(next)
+    }
+}
+
 enum NativeAPI {
+    // The app's own requests to snowway.app (shared cache and settings, plus the redirect rule above).
+    static let session = URLSession(configuration: .default, delegate: SameHostCookies(), delegateQueue: nil)
+
     // Debug builds can point at a local server: SNOWWAY_BASE=http://localhost:3200 (see mobile/README.md).
     static var base: URL { SnowWayAPI.base }
 
@@ -223,7 +297,7 @@ enum NativeAPI {
         for (attempt, wait) in waits.enumerated() {
             if attempt > 0 { try await Task.sleep(for: .seconds(wait)) }
             do {
-                let (data, response) = try await URLSession.shared.data(for: request)
+                let (data, response) = try await NativeAPI.session.data(for: request)
                 guard let http = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }
                 await adoptCookies(from: http) // crew cookies the server set go where the web view and crew screens read them
                 if http.statusCode == 200 || http.statusCode == 304 { return (data, http) }

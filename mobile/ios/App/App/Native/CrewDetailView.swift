@@ -108,7 +108,7 @@ final class CrewPageStore {
         request.setValue("1", forHTTPHeaderField: "X-SnowWay-Native")
         request.httpBody = (form.percentEncodedQuery ?? "").replacingOccurrences(of: "+", with: "%2B").data(using: .utf8)
         await Self.addCrewCookies(to: &request)
-        guard let (data, response) = try? await URLSession.shared.data(for: request) else { return (false, "That didn't go through. Check your connection.") }
+        guard let (data, response) = try? await NativeAPI.session.data(for: request) else { return (false, "That didn't go through. Check your connection.") }
         if let http = response as? HTTPURLResponse { await NativeAPI.adoptCookies(from: http) }
         let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { return (false, json?["error"] as? String ?? "That didn't work. Try again.") }

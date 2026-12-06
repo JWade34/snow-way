@@ -107,7 +107,8 @@ struct CrewsView: View {
                 Task { try? await Task.sleep(for: .seconds(1.5)); await store.load() } // after the web view remembers it
             }
         }
-        .onReceive(NotificationCenter.default.publisher(for: .snowWayNewCrew)) { _ in creating = true }
+        .onReceive(NotificationCenter.default.publisher(for: .snowWayNewCrew)) { _ in AppShell.pendingNewCrew = false; creating = true }
+        .task { if AppShell.pendingNewCrew { AppShell.pendingNewCrew = false; creating = true } }
         .background(Brand.ink)
         .tint(.white)
         .refreshable { await store.load() }

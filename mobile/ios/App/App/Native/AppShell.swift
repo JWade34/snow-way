@@ -9,6 +9,7 @@ import WebKit
 // the first second. Every tab is a navigation stack, so a resort link tapped on a web page opens the native forecast.
 final class AppShell: UITabBarController, UITabBarControllerDelegate {
     private(set) static weak var current: AppShell?
+    static var pendingNewCrew = false // a "start a crew" link the Crew tab hasn't opened yet
     static var pendingPath: String?
 
     let web = SnowWayViewController()
@@ -215,6 +216,8 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         } else if clean == "/crew/new" {
             selectedIndex = 2
             crewNav.popToRootViewController(animated: false)
+            // The Crew tab may not exist yet on a cold launch: it also checks this flag when it appears.
+            AppShell.pendingNewCrew = true
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { NotificationCenter.default.post(name: .snowWayNewCrew, object: nil) }
         } else if clean == "/crew" {
             selectedIndex = 2

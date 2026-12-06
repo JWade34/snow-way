@@ -18,11 +18,13 @@ final class NearMeStore: NSObject, CLLocationManagerDelegate {
     private var spot: CLLocationCoordinate2D?
 
     // The last list and how it was found, on screen before the first frame.
-    private struct Snapshot: Codable { let rows: [PowderRow]; let far: Bool; let place: String; let located: Bool }
+    private struct Snapshot: Codable { let rows: [PowderRow]; let far: Bool; let place: String; let located: Bool; var pass: String? = nil }
+    private static var passKey: String { PassChoice.saved.rawValue }
 
     override init() {
         super.init()
-        if let saved = SavedCopy.read(Snapshot.self, "near-last") {
+        // Only a list made for the pass you have now (a list for another pass would flash the wrong resorts).
+        if let saved = SavedCopy.read(Snapshot.self, "near-last"), saved.pass == Self.passKey {
             rows = saved.rows
             farAway = saved.far
             source = saved.located ? .located : .guess(saved.place)
@@ -60,7 +62,8 @@ final class NearMeStore: NSObject, CLLocationManagerDelegate {
     private func load(_ c: CLLocationCoordinate2D, source: Source) async {
         if rows.isEmpty { phase = .loading }
         do {
-            let pass = PassChoice.saved.apiValue
+            let choice = PassChoice.saved
+            let pass = choice.apiValue
             var feed = try await NativeAPI.powder(pass: pass, near: (c.latitude, c.longitude), limit: 30)
             var far = false
             if feed.resorts.count < 4 {
@@ -72,7 +75,7 @@ final class NearMeStore: NSObject, CLLocationManagerDelegate {
             farAway = far
             self.source = source
             let place: String = if case .guess(let city) = source { city } else { "your area" }
-            if let data = try? JSONEncoder().encode(Snapshot(rows: rows, far: far, place: place, located: source == .located)) {
+            if let data = try? JSONEncoder().encode(Snapshot(rows: rows, far: far, place: place, located: source == .located, pass: choice.rawValue)) {
                 SavedCopy.write(data, as: "near-last")
             }
             SeenRows.remember(rows)
@@ -179,6 +182,7 @@ struct NearMeView: View {
             .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug).zoomDestination(slug, in: zoom) }
             .refreshable { await store.refresh() }
             .onAppear { store.start(); Analytics.screen("near_me") }
+            .onReceive(NotificationCenter.default.publisher(for: .snowWayPassChanged)) { _ in Task { await store.refresh() } }
             .animation(.snappy, value: store.source)
         }
         .tint(.white)
