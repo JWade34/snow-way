@@ -1,0 +1,135 @@
+<% hs = HolidaySnow %>
+<% h = hs.holiday(@key) %>
+<% other = hs.all.find { |x| x.key != @key } %>
+<% rows = hs.rows(@key) %>
+<% st = hs.stations(rows) %>
+<% faqs = hs.faqs(@key) %>
+<% years = hs.range(@key) %>
+<% n = hs.last_year(@key) - hs.first_year(@key) + 1 %>
+<% wk = h.next_weekend %>
+<% days_out = (wk.first - Date.current).to_i %>
+<% top = rows.first %>
+<% content_for(:title, fit_title("#{h.name} Skiing #{wk.last.year}: Where the Snow Is Best | SnowWay", "#{h.name} Skiing #{wk.last.year} | SnowWay")) %>
+<% content_for(:description, "Best ski resorts for #{h.name} #{wk.last.year} (#{wk.first.strftime("%b %-d")}-#{wk.last.strftime("%-d")}), from #{n} years of measured snow: #{top.resort.name} had #{hs::DEEP}+ inches in #{top.deep}% of years. Odds for #{rows.size} resorts.".truncate(160, separator: " ")) %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "Article", "headline" => "#{h.name} skiing: where the snow is best", "description" => hs.answer(@key), "url" => absolute_url(h.path),
+          "author" => author_schema, "publisher" => { "@id" => "https://snowway.app/#organization" }, "isPartOf" => { "@id" => "https://snowway.app/#website" },
+          "dateModified" => hs.updated_on.iso8601, "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
+        breadcrumb_schema([ [ "#{h.name} skiing", nil ] ]),
+        faq_schema(faqs),
+        { "@type" => "Dataset", "name" => "#{h.name} snow at western US ski resorts",
+          "description" => "Snow depth on the Saturday of #{h.name} and new snow on Saturday, Sunday or Monday at #{rows.size} ski resorts' USDA SNOTEL snow stations, every year from #{years}.",
+          "url" => absolute_url(h.path), "creator" => { "@id" => "https://snowway.app/#organization" }, "license" => "https://creativecommons.org/licenses/by/4.0/",
+          "temporalCoverage" => "#{hs.first_year(@key)}/#{hs.last_year(@key)}", "spatialCoverage" => "Western United States",
+          "variableMeasured" => [ "Snow depth on the Saturday of the holiday weekend (inches)", "Days with new snow over the 3-day weekend" ], "isBasedOn" => [ "https://wcc.sc.egov.usda.gov" ] }
+      ] }) %>
+<% end %>
+
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "#{h.name} skiing", nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= h.name %> skiing: where the snow is best</h1>
+    <%= render "shared/byline", date: hs.updated_on %>
+
+    <section class="tldr mb-3 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
+      <p class="text-slate-200 leading-relaxed"><%= hs.answer(@key) %></p>
+    </section>
+    <p class="text-slate-400 text-sm mb-8">Measured on the mountain at USDA snow stations, every <%= h.name %> from <%= years %>. <a href="#how-we-count" class="underline underline-offset-2">How we count</a></p>
+
+    <section class="mb-10 border border-cyan-500/30 bg-slate-800/50 rounded-xl p-5">
+      <h2 class="text-xl font-bold mb-2"><%= h.name %> <%= wk.last.year %>: <%= wk.first.strftime("%B %-d") %> to <%= wk.last.strftime("%-d") %></h2>
+      <% if days_out.between?(0, 6) %>
+        <% snowing = Resort.north_america.to_a.select { |r| @totals.fetch(r.id, 0.0) > 0 }.sort_by { |r| -@totals[r.id] }.first(5) %>
+        <% if snowing.any? %>
+          <p class="text-slate-300 mb-3">The 7-day forecast now covers the weekend. Most snow coming:</p>
+          <ol class="list-decimal pl-5 space-y-1 text-slate-200 mb-3">
+            <% snowing.each do |r| %>
+              <li><%= link_to r.name, resort_path(r), class: "text-cyan-300 underline underline-offset-2" %> <span class="text-slate-400">(<%= r.state_province %>)</span>: <strong><%= inches(@totals[r.id]) %></strong></li>
+            <% end %>
+          </ol>
+        <% else %>
+          <p class="text-slate-300 mb-3">No resort SnowWay tracks has snow in the 7-day forecast right now.</p>
+        <% end %>
+      <% else %>
+        <p class="text-slate-300 mb-3"><%= h.blurb %>. The forecast reaches the weekend about a week out, around <%= (wk.first - 7).strftime("%B %-d") %>. Until then, the odds below are the best guide.</p>
+      <% end %>
+      <p class="text-slate-300">Live forecast: <%= link_to "where it's snowing this week", where_is_it_snowing_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "weekend forecast", "/ski-forecast-this-weekend", class: "text-cyan-300 underline underline-offset-2" %></p>
+    </section>
+
+    <h2 class="text-xl font-bold mb-3"><%= h.name %> snow by region</h2>
+    <div class="overflow-x-auto border border-slate-700 rounded-xl mb-3">
+      <table class="w-full text-sm">
+        <caption class="sr-only">Share of <%= h.name %>s with <%= hs::DEEP %>+ inches of snow on the ground and with new snow, by region</caption>
+        <thead class="bg-slate-800/70 text-slate-300 text-left">
+          <tr>
+            <th scope="col" class="px-3 py-2">Region</th>
+            <th scope="col" class="px-3 py-2 text-right"><%= hs::DEEP %>"+ on the ground</th>
+            <th scope="col" class="px-3 py-2 text-right">New snow</th>
+            <th scope="col" class="px-3 py-2 text-right hidden sm:table-cell">Typical depth</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800">
+          <% hs.regions(@key).each do |name, list, count, deep, fresh, med| %>
+            <tr>
+              <th scope="row" class="px-3 py-2 text-left font-semibold"><%= name %> <span class="text-slate-400 text-xs font-normal">(<%= pluralize(list.size, "resort") %>)</span></th>
+              <td class="px-3 py-2 text-right font-bold text-cyan-300"><%= deep %>%</td>
+              <td class="px-3 py-2 text-right font-bold"><%= fresh %>%</td>
+              <td class="px-3 py-2 text-right text-slate-300 hidden sm:table-cell"><%= med %> in</td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-slate-400 text-sm mb-10">Share of years (<%= years %>) at the average station in each region. "New snow" means about an inch or more fell on Saturday, Sunday or Monday.</p>
+
+    <%= render "shared/inline_signup", magnet: "powder-calendar", id: "holiday-#{@key}" %>
+
+    <h2 class="text-xl font-bold mb-2"><%= h.name %> snow at every resort</h2>
+    <p class="text-slate-400 text-sm mb-4">Best odds of a deep, fresh weekend first. <%= hs::DEEP %> inches on the ground on Saturday covers most terrain; <%= hs::BASE %> inches is a solid base for groomed runs.</p>
+    <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
+      <table class="w-full text-sm">
+        <caption class="sr-only"><%= h.name %> snow depth and new snow at each ski resort with a USDA snow station, <%= years %></caption>
+        <thead class="bg-slate-800/70 text-slate-300 text-left">
+          <tr>
+            <th scope="col" class="px-3 py-2">Resort</th>
+            <th scope="col" class="px-3 py-2 text-right"><%= hs::DEEP %>"+</th>
+            <th scope="col" class="px-3 py-2 text-right">New snow</th>
+            <th scope="col" class="px-3 py-2 text-right">Typical</th>
+            <th scope="col" class="px-3 py-2 text-right hidden sm:table-cell"><%= hs::BASE %>"+</th>
+            <th scope="col" class="px-3 py-2 text-right hidden sm:table-cell">Range</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800">
+          <% rows.each do |r| %>
+            <tr>
+              <th scope="row" class="px-3 py-2 text-left font-semibold"><%= link_to r.resort.name, resort_path(r.resort), class: "hover:text-cyan-300" %> <span class="block text-slate-400 text-xs font-normal"><%= r.resort.state_province %></span></th>
+              <td class="px-3 py-2 text-right font-bold text-cyan-300"><%= r.deep %>%</td>
+              <td class="px-3 py-2 text-right font-bold"><%= r.fresh %>%</td>
+              <td class="px-3 py-2 text-right text-slate-300 whitespace-nowrap"><%= r.median %> in</td>
+              <td class="px-3 py-2 text-right text-slate-300 hidden sm:table-cell"><%= r.base %>%</td>
+              <td class="px-3 py-2 text-right text-slate-400 hidden sm:table-cell whitespace-nowrap"><%= r.low %>-<%= r.high %> in</td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="text-xl font-bold mb-3">Ski passes on <%= h.name %> <%= wk.last.year %></h2>
+    <p class="text-slate-300 mb-3"><%= h.passes %></p>
+    <p class="text-slate-400 text-sm mb-10">Every pass and resort: <%= link_to "ski pass blackout dates 2026-27", blackouts_path, class: "text-cyan-300 underline underline-offset-2" %>. Rules can change; confirm with your pass before you go.</p>
+
+    <h2 class="text-xl font-bold mb-3">Planning a <%= h.name %> ski trip</h2>
+    <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-10">
+      <li><strong class="text-white">Best odds:</strong> <%= rows.first(3).map { |r| r.resort.name }.to_sentence %> had the deepest, freshest <%= h.name %>s from <%= years %>.</li>
+      <li><strong class="text-white">It's a busy weekend:</strong> 3-day weekends bring holiday lift ticket prices and crowds. Book lodging early and buy lift tickets online ahead. See <%= link_to "when to book a ski trip", "/guides/best-time-to-book-a-ski-trip", class: "text-cyan-300 underline underline-offset-2" %>.</li>
+      <li><strong class="text-white">Get a heads-up:</strong> a free powder alert emails you when real snow is headed to the resorts you pick.</li>
+      <li><strong class="text-white">The other big weekend:</strong> <%= link_to "#{other.name} skiing", other.path, class: "text-cyan-300 underline underline-offset-2" %>, with the same <%= n %> years of snow data.</li>
+    </ul>
+
+    <%= render "shared/faq", faqs: faqs, heading: "#{h.name} skiing: quick answers" %>
+
+    <p id="how-we-count" class="text-slate-400 text-sm mb-6 scroll-mt-20">How we count: <%= hs.data["source"] %> Each resort is matched by hand to one USDA SNOTEL station on the mountain or in the same drainage. Resorts that share a station are listed separately but counted once in averages (<%= st.size %> stations). Eastern and Midwest resorts have no SNOTEL stations, so they aren't in this study yet. Resorts without a suitable station are left out rather than estimated. Data: <a href="https://wcc.sc.egov.usda.gov" rel="nofollow noopener" class="underline underline-offset-2">USDA NRCS Snow Survey</a>.</p>
+  </main>
+</div>

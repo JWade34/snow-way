@@ -110,6 +110,13 @@ class PagesController < ApplicationController
     raise ActiveRecord::RecordNotFound if WhiteChristmas.rows.empty?
   end
 
+  # MLK and Presidents' Day weekend snow studies (HolidaySnow, db/holiday_snow.yml).
+  def holiday_snow
+    @key = params[:holiday].presence_in(HolidaySnow::HOLIDAYS.keys) or raise ActiveRecord::RecordNotFound
+    raise ActiveRecord::RecordNotFound if HolidaySnow.rows(@key).empty?
+    @totals = Resort.projected_totals
+  end
+
   def open_now
     @totals = Resort.projected_totals
     @resorts = Resort.north_america.where.not(opening_date: nil).to_a

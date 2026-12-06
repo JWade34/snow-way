@@ -60,6 +60,8 @@ Rails.application.routes.draw do
   get "ski-resort-opening-dates" => "pages#opening_dates", as: :opening_dates
   get "best-ski-resorts-for-christmas" => "pages#christmas", as: :christmas_skiing
   get "white-christmas-odds" => "pages#white_christmas", as: :white_christmas
+  get "mlk-weekend-skiing" => "pages#holiday_snow", defaults: { holiday: "mlk" }, as: :mlk_skiing
+  get "presidents-day-weekend-skiing" => "pages#holiday_snow", defaults: { holiday: "presidents" }, as: :presidents_day_skiing
   get "ski-resorts-open-now" => "pages#open_now", as: :open_now
   get "esquiar-desde-mexico" => "pages#mexico", as: :mexico_skiing
   get "ski-pass-blackout-dates" => "pages#blackouts", as: :blackouts
@@ -145,7 +147,7 @@ Rails.application.routes.draw do
   get "share/crew/:token.png" => "og_images#share_crew", as: :crew_share_image, constraints: { token: /[a-z0-9]{8}/ }
   # The same square crew picture as the group-chat link preview (/og/ is open in robots.txt, so X and Facebook fetch it).
   get "og/crews/:token.png" => "og_images#share_crew", as: :crew_og_image, defaults: { size: "square" }, constraints: { token: /[a-z0-9]{8}/ }
-  get "social/:kind.png" => "og_images#social", as: :social_card, constraints: { kind: /report|brand|calendar|tip|storm|regions/ }
+  get "social/:kind.png" => "og_images#social", as: :social_card, constraints: { kind: /report|brand|calendar|tip|storm|regions|pass/ }
 
   get "sitemap.xml" => "sitemaps#index", defaults: { format: :xml }
   post "webhooks/resend" => "webhooks/resend#create", as: :resend_webhook

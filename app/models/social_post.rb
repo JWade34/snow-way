@@ -60,6 +60,20 @@ class SocialPost < ApplicationRecord
     "https://snowway.app#{path}?utm_source=share&utm_medium=social&utm_campaign=#{kind}_card"
   end
 
+  def self.pass_link(pass)
+    path = pass == "mountain_collective" ? "/mountain-collective-resorts" : "/#{pass}-pass-resorts"
+    "https://snowway.app#{path}?utm_source=share&utm_medium=social&utm_campaign=#{pass}_card"
+  end
+
+  def self.pass_caption(data)
+    name = SocialCard::PASSES.fetch(data["pass"])
+    name += " Pass" unless data["pass"] == "mountain_collective"
+    top = data["top"]
+    return "No #{name} resorts have snow in the 7-day forecast yet. We'll call it when that changes.\n\nEvery #{name} resort, ranked: #{pass_link(data["pass"])}" if top.empty?
+    lines = top.each_with_index.map { |r, i| "#{i + 1}. #{r["name"]} (#{r["region"]}) #{r["inches"].to_f.round}\"" }
+    "Got the #{name}? Here's where to use it this week ❄️\n\n#{lines.join("\n")}\n\nEvery #{name} resort, ranked by 7-day snow: #{pass_link(data["pass"])}\n\n#{HASHTAGS["report"]}"
+  end
+
   def self.storm_caption(data)
     top = data["top"].first(5)
     return "No big storms in the next 3 days. We'll call the next one as soon as it lines up.\n\n#{share_link(:storm)}" if top.empty?
