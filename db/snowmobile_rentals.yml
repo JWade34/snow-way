@@ -2681,3 +2681,42 @@ greenville:
   - https://legislature.maine.gov/statutes/12/title12sec13106-A.html
   - https://en.wikipedia.org/wiki/Greenville,_Maine
   research_notes: []
+valdez:
+  name: Valdez
+  state: Alaska
+  latitude: 61.1299
+  longitude: -146.3494
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Valdez%2C%20Alaska
+  resorts: []
+  checked_on: '2026-12-06'
+  why: Valdez trails start right from town (Valdez Glacier, Robe Lake, Hogback, Solomon
+    Gulch), and Thompson Pass in the Chugach Mountains is about 10 minutes up the Richardson
+    Highway.
+  season: Black Ops Valdez's 2027 season runs February 21 to May 2.
+  license_rule:
+  license_source:
+  trail_pass:
+  trail_pass_source:
+  operators:
+  - name: Black Ops Valdez
+    url: https://blackopsvaldez.com/sled-tours
+    kind: guided tour
+    price_note: Full-day guided snowmobile tour $395, half day $295 (machine included,
+      2-person minimum). Extra passenger $195. Snowcat and sled skiing $350 per person
+      (about 6 runs).
+    price_from_usd: 395
+    per: day
+    includes: Snowmobile, helmet, avalanche beacon, harness, pack, shovel and probe.
+    min_age_driver:
+    source: https://blackopsvaldez.com/sled-tours
+  sources:
+  - https://blackopsvaldez.com/sled-tours
+  - https://blackopsvaldez.com/snowcat-and-sled-skiing
+  - https://blackopsvaldez.com/heli-skiing
+  - https://visitvaldez.com/things-to-do/snowmobiling
+  research_notes:
+  - Season dates from the 2027 week list on /heli-skiing (week 1 Feb 21, week 10 ends May 2);
+    the owner's 12/6 email to Justin gives the same dates. Sled tours are also run on heli
+    weather days. No driver age or license rule found. Searched for other Valdez sled outfitters
+    12/6; Visit Valdez names Black Ops and Alaska Snowboard Guides, but ASG's site lists heli
+    trips only. Alaska Backcountry Adventure Tours is in Palmer, not Valdez.
