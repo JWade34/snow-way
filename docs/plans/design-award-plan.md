@@ -27,6 +27,9 @@ a time. Each one is finished only when its "Done means" checks all pass on a rea
    screen). Crew screens fully native. Lodging and flights stay on snowway.app pages in the in-app browser (Stay22
    only pays on our pages), shown as a booking handoff, not as part of the app.
    Done means: no screen built from a web view except the booking handoff; email capture still measured.
+   **Done 12/6:** gear is a native sheet (one shared gear model for site and app), webcams and trail maps open the
+   resort's own pages in the in-app browser, guides open in a reader skin (no breadcrumbs, system font, app colors,
+   the title fades into the bar on scroll, a share button), booking stays on our pages. Email forms in guides kept.
 3. **Apple's look and platform (3).** System Liquid Glass instead of hand-made glass; icon in dark, tinted and clear
    (Icon Composer); a real iPad layout (list and resort side by side); Lock Screen and StandBy widgets, Control
    Center control, storm Live Activity, Watch complications, Siri and Shortcuts actions.

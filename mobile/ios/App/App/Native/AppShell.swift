@@ -370,9 +370,51 @@ final class WebTabHost: UIViewController {
         shell.attachWeb(to: self)
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        guard !isTabRoot, let web = shell.web.webView else { return }
+        // Like a native screen: the page's title fades into the bar once its own big title scrolls away.
+        scrollWatch = web.scrollView.observe(\.contentOffset, options: [.new]) { [weak self] view, _ in
+            MainActor.assumeIsolated { self?.showTitle(view.contentOffset.y > 140) }
+        }
+        navigationItem.rightBarButtonItem = UIBarButtonItem(image: UIImage(systemName: "square.and.arrow.up"), primaryAction: UIAction { [weak self] _ in
+            self?.share()
+        })
+        navigationItem.rightBarButtonItem?.accessibilityLabel = "Share"
+    }
+
+    private var scrollWatch: NSKeyValueObservation?
+    private var titleShown = false
+
+    private func showTitle(_ on: Bool) {
+        guard on != titleShown else { return }
+        titleShown = on
+        // "How to Ski Powder: Technique and Gear | SnowWay" -> "How to Ski Powder"
+        let full = shell.web.webView?.title ?? ""
+        let short = full.components(separatedBy: " | ").first?.components(separatedBy: ": ").first ?? full
+        let fade = CATransition()
+        fade.duration = 0.15
+        navigationController?.navigationBar.layer.add(fade, forKey: "title")
+        navigationItem.title = on ? short : nil
+    }
+
+    // The page's public address (no app tags), in the share sheet.
+    private func share() {
+        guard let url = shell.web.webView?.url, var parts = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return }
+        parts.queryItems = parts.queryItems?.filter { !$0.name.hasPrefix("utm_") }
+        if parts.queryItems?.isEmpty == true { parts.queryItems = nil }
+        parts.scheme = "https"; parts.host = "snowway.app"; parts.port = nil
+        guard let clean = parts.url else { return }
+        Analytics.capture("page_shared", ["path": clean.path])
+        let sheet = UIActivityViewController(activityItems: [clean], applicationActivities: nil)
+        sheet.popoverPresentationController?.barButtonItem = navigationItem.rightBarButtonItem
+        present(sheet, animated: true)
+    }
+
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         lastURL = shell.web.webView?.url
+        scrollWatch = nil
     }
 }
 

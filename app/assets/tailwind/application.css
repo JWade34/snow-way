@@ -134,6 +134,12 @@ a[href$="/affiliate-disclosure"]:hover { opacity: 0.8; }
 .native-tabs [data-install-target="button"],
 .native-tabs a[href="/app"], .native-tabs a[href^="/app?"] { display: none !important; }
 .native-tabs h1, .native-tabs h2, .native-tabs h3 { letter-spacing: -0.01em; }
+/* Reader: the bar above shows the title and a back button, so no breadcrumb trail; links in the text are quiet white
+   underlines, not web-blue. */
+.native-tabs nav[aria-label="Breadcrumb"] { display: none !important; }
+.native-tabs main p a:not([class*="bg-"]), .native-tabs main li a:not([class*="bg-"]) {
+  color: #fff !important; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.35); text-underline-offset: 3px;
+}
 /* Actions are white capsules, like the app's buttons. */
 .native-tabs a.bg-cyan-400, .native-tabs button.bg-cyan-400, .native-tabs input[type="submit"].bg-cyan-400 {
   background-color: #fff !important; color: #0f172a !important; border-radius: 9999px !important;
