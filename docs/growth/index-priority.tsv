@@ -1,80 +1,82 @@
-# Search Console indexing priority. bin/index-daily requests the queue highest score first.
-# Score = average US Google searches a month for the page's main query (DataForSEO Google Ads volume, date checked).
-# Pages not listed here use the "N US searches a month" figure from docs/growth/content-log.md, else 0.
-# path	monthly_searches	query	checked_on
-/resorts/vail/weather	60500	vail weather	2026-12-05
-/resorts/arapahoe-basin	60500	arapahoe basin	2026-12-05
-/guides/snowboard-jacket	27100	snowboard jacket	2026-12-05
-/snowboard-size-chart	22200	snowboard size chart	2026-12-05
-/resorts/whistler-blackcomb/weather	18100	whistler weather	2026-12-05
-/ski-resorts/new-hampshire	14800	new hampshire ski resorts	2026-12-05
-/ski-boot-size-chart	12100	ski boot size chart	2026-12-05
-/resorts/keystone/weather	12100	keystone weather	2026-12-05
-/ski-resorts/west-virginia	12100	west virginia ski resorts	2026-12-05
-/ski-resorts/idaho	9900	idaho ski resorts	2026-12-05
-/ski-resorts/pennsylvania	9900	pennsylvania ski resorts	2026-12-05
-/resorts/mt-norquay	6600	mt norquay	2026-12-05
-/epic-day-pass	6600	epic day pass	2026-12-05
-/ski-resorts/wyoming	5400	wyoming ski resorts	2026-12-05
-/ski-resorts/washington	4400	washington ski resorts	2026-12-05
-/ski-resorts/southern-california	4400	southern california ski resorts	2026-12-05
-/snow-forecast-map	3600	snow forecast map	2026-12-05
-/guides/goofy-vs-regular	2400	goofy vs regular	2026-12-05
-/ski-resorts/massachusetts	1900	massachusetts ski resorts	2026-12-05
-/ski-resorts-near/seattle	1900	ski resorts near seattle	2026-12-05
-/guides/gifts-for-snowboarders	1900	gifts for snowboarders	2026-12-05
-/guides/gifts-for-skiers	1600	gifts for skiers	2026-12-05
-/when-does-it-snow-in-colorado	1300	when does it snow in colorado	2026-12-05
-/best-ski-resorts-in-new-england	1300	best ski resorts in new england	2026-12-05
-/ski-resorts-near/montreal	1300	ski resorts near montreal	2026-12-05
-/ski-resorts-near/washington-dc	1300	ski resorts near washington dc	2026-12-05
-/resorts/jackson-hole/where-to-stay	1300	where to stay in jackson hole	2026-12-05
+# Search Console indexing priority. bin/index-priority sorts the queue highest score first before each run.
+# Score = the most US Google searches the page's main query gets in the current month or the next one (last
+# year's monthly figures), so pages that peak now or soon go first. No monthly figures: the yearly average.
+# Source: DataForSEO Google Ads search volume, checked_on date. Pages not listed use the "N US searches a month"
+# figure in docs/growth/content-log.md, else 0.
+# path	avg_monthly_searches	query	checked_on	jan,feb,...,dec
+/resorts/vail/weather	60500	vail weather	2026-12-05	90500,90500,74000,49500,40500,27100,33100,33100,40500,40500,60500,110000
+/resorts/arapahoe-basin	60500	arapahoe basin	2026-12-05	90500,74000,90500,49500,49500,9900,14800,18100,22200,74000,90500,90500
+/guides/snowboard-jacket	27100	snowboard jacket	2026-12-05	60500,33100,9900,4400,4400,3600,5400,9900,14800,27100,74000,90500
+/snowboard-size-chart	22200	snowboard size chart	2026-12-05	60500,33100,12100,3600,2900,3600,5400,8100,8100,9900,49500,74000
+/resorts/whistler-blackcomb/weather	18100	whistler weather	2026-12-05	27100,27100,27100,9900,8100,14800,18100,14800,14800,6600,12100,27100
+/ski-resorts/new-hampshire	14800	new hampshire ski resorts	2026-12-05	60500,22200,9900,4400,3600,3600,5400,6600,6600,9900,14800,49500
+/ski-boot-size-chart	12100	ski boot size chart	2026-12-05	40500,18100,8100,2400,1600,1600,2400,3600,4400,6600,27100,33100
+/resorts/keystone/weather	12100	keystone weather	2026-12-05	27100,27100,22200,3600,2900,2900,4400,3600,3600,6600,18100,27100
+/ski-resorts/west-virginia	12100	west virginia ski resorts	2026-12-05	27100,18100,6600,3600,3600,3600,4400,5400,6600,9900,33100,33100
+/ski-resorts/idaho	9900	idaho ski resorts	2026-12-05	22200,12100,8100,4400,4400,4400,5400,6600,6600,8100,12100,18100
+/ski-resorts/pennsylvania	9900	pennsylvania ski resorts	2026-12-05	22200,14800,5400,2400,1900,1900,2900,3600,5400,6600,14800,27100
+/resorts/mt-norquay	6600	mt norquay	2026-12-05	12100,8100,6600,4400,3600,4400,5400,5400,4400,3600,8100,12100
+/epic-day-pass	6600	epic day pass	2026-12-05	8100,5400,5400,2400,1900,880,1300,3600,8100,8100,22200,18100
+/ski-resorts/wyoming	5400	wyoming ski resorts	2026-12-05	9900,8100,5400,2400,2900,2400,2900,3600,4400,5400,6600,14800
+/ski-resorts/washington	4400	washington ski resorts	2026-12-05	8100,4400,4400,1900,1000,1300,4400,4400,2400,2900,6600,12100
+/ski-resorts/southern-california	4400	southern california ski resorts	2026-12-05	1900,1600,720,480,390,320,320,390,480,720,9900,33100
+/snow-forecast-map	3600	snow forecast map	2026-12-05	22200,4400,1600,320,140,70,70,170,390,590,5400,6600
+/guides/goofy-vs-regular	2400	goofy vs regular	2026-12-05	3600,9900,1600,1000,1300,1300,1300,1300,1300,1600,1900,2900
+/ski-resorts/massachusetts	1900	massachusetts ski resorts	2026-12-05	5400,3600,1300,590,480,480,480,720,880,1300,1900,4400
+/ski-resorts-near/seattle	1900	ski resorts near seattle	2026-12-05	3600,2400,1600,880,590,480,590,880,1000,1600,3600,4400
+/guides/gifts-for-snowboarders	1900	gifts for snowboarders	2026-12-05	1600,1000,590,320,320,210,260,320,590,1300,5400,12100
+/guides/gifts-for-skiers	1600	gifts for skiers	2026-12-05	720,590,320,210,170,170,210,210,390,1000,4400,9900
+/when-does-it-snow-in-colorado	1300	when does it snow in colorado	2026-12-05	1300,590,480,480,720,880,1000,1600,1900,2400,2400,1600
+/best-ski-resorts-in-new-england	1300	best ski resorts in new england	2026-12-05	2900,2400,880,320,260,260,480,590,720,880,1900,2900
+/ski-resorts-near/montreal	1300	ski resorts near montreal	2026-12-05	2400,1900,1000,480,320,320,480,720,880,1000,2400,2900
+/ski-resorts-near/washington-dc	1300	ski resorts near washington dc	2026-12-05	4400,2400,480,320,390,170,260,480,720,1000,1900,3600
+/resorts/jackson-hole/where-to-stay	1300	where to stay in jackson hole	2026-12-05	1600,1300,1300,1300,1300,1600,1300,1300,1000,1000,880,1300
 /getting-there/boise-to-sun-valley	1000	boise to sun valley	2026-12-05
-/ski-resorts-near/los-angeles	880	ski resorts near los angeles	2026-12-05
-/getting-there/montreal-to-mont-tremblant	880	montreal to mont tremblant	2026-12-05
-/ski-resorts/alberta	720	alberta ski resorts	2026-12-05
-/ski-resorts-near/reno-lake-tahoe	720	ski resorts near reno	2026-12-05
-/ski-resorts-near/toronto	720	ski resorts near toronto	2026-12-05
-/guides/winter-driving-to-ski-resorts	720	winter driving tips	2026-12-05
-/resorts/st-moritz	720	st moritz ski	2026-12-05
-/getting-there/los-angeles-to-big-bear	720	los angeles to big bear	2026-12-05
-/best-time-to-ski-in-colorado	590	best time to ski in colorado	2026-12-05
-/ski-resorts-near/vancouver	590	ski resorts near vancouver	2026-12-05
-/ski-resorts-near/bozeman	590	ski resorts near bozeman	2026-12-05
-/ski-resorts/new-jersey	590	new jersey ski resorts	2026-12-05
-/getting-there/reno-to-mammoth	590	reno to mammoth	2026-12-05
-/getting-there/calgary-to-lake-louise	590	calgary to lake louise	2026-12-05
-/guides/how-to-ski-powder	480	how to ski powder	2026-12-05
-/guides/how-to-carve-on-a-snowboard	480	how to carve on a snowboard	2026-12-05
-/resorts/big-sky/where-to-stay	480	where to stay in big sky	2026-12-05
-/getting-there/denver-to-beaver-creek	480	denver to beaver creek	2026-12-05
-/getting-there/new-york-to-stowe	480	new york to stowe	2026-12-05
-/guides/ski-rack-roof-box	320	ski roof box	2026-12-05
-/compare/vail-vs-beaver-creek	320	vail vs beaver creek	2026-12-05
-/getting-there/las-vegas-to-brian-head	320	las vegas to brian head	2026-12-05
-/ski-resorts-near/albuquerque-santa-fe	210	ski resorts near albuquerque	2026-12-05
-/guides/vermont-ski-resorts-for-families	210	vermont ski resorts for families	2026-12-05
-/compare/jackson-hole-vs-big-sky	210	jackson hole vs big sky	2026-12-05
-/resorts/crested-butte/where-to-stay	170	where to stay in crested butte	2026-12-05
-/weather	140	ski weather	2026-12-05
-/best-time-to-ski-in-utah	140	best time to ski in utah	2026-12-05
-/ski-trip-planner	140	ski trip planner	2026-12-05
-/guides/trip-planning	140	ski trip planning	2026-12-05
-/guides/snowboarding	90	snowboarding guide	2026-12-05
-/guides/comparisons	90	ski resort comparison	2026-12-05
-/resorts/snowshoe/where-to-stay	70	where to stay at snowshoe	2026-12-05
-/ski-resorts-near/edmonton	50	ski resorts near edmonton	2026-12-05
-/best-time-to-ski-in-new-mexico	30	best time to ski in new mexico	2026-12-05
-/best-time-to-ski-in-montana	20	best time to ski in montana	2026-12-05
-/compare/winter-park-vs-copper	20	winter park vs copper	2026-12-05
+/ski-resorts-near/los-angeles	880	ski resorts near los angeles	2026-12-05	1900,1600,720,480,390,320,320,390,590,880,1600,2400
+/getting-there/montreal-to-mont-tremblant	880	montreal to mont tremblant	2026-12-05	1600,1000,880,480,590,590,590,720,880,880,1000,1600
+/ski-resorts/alberta	720	alberta ski resorts	2026-12-05	1300,1000,720,480,480,320,320,390,480,590,720,1000
+/ski-resorts-near/reno-lake-tahoe	720	ski resorts near reno	2026-12-05	1000,880,390,260,170,140,210,1900,480,480,720,1300
+/ski-resorts-near/toronto	720	ski resorts near toronto	2026-12-05	1600,1000,590,320,170,170,260,320,390,720,1300,1600
+/guides/winter-driving-to-ski-resorts	720	winter driving tips	2026-12-05	1900,720,880,210,140,140,110,170,210,480,1600,2400
+/resorts/st-moritz	720	st moritz ski	2026-12-05	1600,1000,720,260,260,170,320,480,590,880,1300,1900
+/getting-there/los-angeles-to-big-bear	720	los angeles to big bear	2026-12-05	1000,880,590,480,480,480,590,720,590,590,1000,1300
+/best-time-to-ski-in-colorado	590	best time to ski in colorado	2026-12-05	1000,590,320,260,210,260,390,590,590,590,880,1000
+/ski-resorts-near/vancouver	590	ski resorts near vancouver	2026-12-05	1000,720,590,390,320,260,320,480,390,480,880,1300
+/ski-resorts-near/bozeman	590	ski resorts near bozeman	2026-12-05	1000,880,720,320,260,260,390,480,390,720,720,1000
+/ski-resorts/new-jersey	590	new jersey ski resorts	2026-12-05	1600,1000,480,170,140,170,140,260,260,320,590,1300
+/getting-there/reno-to-mammoth	590	reno to mammoth	2026-12-05	880,880,590,590,480,480,590,590,590,480,590,720
+/getting-there/calgary-to-lake-louise	590	calgary to lake louise	2026-12-05	720,720,720,590,720,880,880,720,590,390,480,590
+/guides/how-to-ski-powder	480	how to ski powder	2026-12-05	1600,1600,720,140,70,30,40,40,70,110,210,880
+/guides/how-to-carve-on-a-snowboard	480	how to carve on a snowboard	2026-12-05	1300,1000,880,320,90,140,210,50,90,140,260,880
+/resorts/big-sky/where-to-stay	480	where to stay in big sky	2026-12-05	720,480,390,320,320,260,390,390,390,320,590,720
+/getting-there/denver-to-beaver-creek	480	denver to beaver creek	2026-12-05	880,590,480,260,260,320,320,390,390,390,720,720
+/getting-there/new-york-to-stowe	480	new york to stowe	2026-12-05	880,480,320,170,210,210,320,480,590,390,590,720
+/guides/ski-rack-roof-box	320	ski roof box	2026-12-05	590,390,210,110,140,140,140,210,260,320,480,590
+/compare/vail-vs-beaver-creek	320	vail vs beaver creek	2026-12-05	590,480,320,110,110,110,170,210,260,260,390,590
+/getting-there/las-vegas-to-brian-head	320	las vegas to brian head	2026-12-05	720,390,320,110,140,170,210,210,170,260,390,720
+/ski-resorts-near/albuquerque-santa-fe	210	ski resorts near albuquerque	2026-12-05	480,320,140,90,90,90,90,110,140,260,320,590
+/guides/vermont-ski-resorts-for-families	210	vermont ski resorts for families	2026-12-05	590,320,170,90,50,70,70,90,110,140,480,480
+/compare/jackson-hole-vs-big-sky	210	jackson hole vs big sky	2026-12-05	390,320,320,140,110,110,170,170,140,170,260,320
+/resorts/crested-butte/where-to-stay	170	where to stay in crested butte	2026-12-05	170,110,140,210,260,320,260,170,170,90,110,110
+/weather	140	ski weather	2026-12-05	480,320,170,70,50,20,50,30,50,70,110,320
+/best-time-to-ski-in-utah	140	best time to ski in utah	2026-12-05	210,110,70,50,50,70,110,90,110,140,210,260
+/ski-trip-planner	140	ski trip planner	2026-12-05	260,170,110,70,90,70,70,90,170,170,210,260
+/guides/trip-planning	140	ski trip planning	2026-12-05	260,170,110,70,90,70,70,90,170,170,210,260
+/guides/snowboarding	90	snowboarding guide	2026-12-05	210,170,50,20,30,30,40,20,50,90,110,210
+/guides/comparisons	90	ski resort comparison	2026-12-05	260,140,90,40,20,20,40,40,40,50,140,210
+/resorts/snowshoe/where-to-stay	70	where to stay at snowshoe	2026-12-05	170,90,20,10,20,20,40,40,50,70,110,170
+/ski-resorts-near/edmonton	50	ski resorts near edmonton	2026-12-05	110,90,70,40,40,20,20,30,20,70,90,90
+/best-time-to-ski-in-new-mexico	30	best time to ski in new mexico	2026-12-05	50,20,20,10,10,10,10,30,20,20,70,70
+/best-time-to-ski-in-montana	20	best time to ski in montana	2026-12-05	40,30,10,10,10,10,20,10,30,30,40,40
+/compare/winter-park-vs-copper	20	winter park vs copper	2026-12-05	40,30,30,10,10,10,10,10,10,10,30,50
 /when-does-it-snow-in-new-england	10	when does it snow in new england	2026-12-05
 /night-skiing-in-alberta	10	night skiing alberta	2026-12-05
 /night-skiing-in-ontario	10	night skiing ontario	2026-12-05
-/night-skiing-in-quebec	10	night skiing quebec	2026-12-05
+/night-skiing-in-quebec	10	night skiing quebec	2026-12-05	30,20,20,0,0,10,10,10,10,10,10,10
 /best-time-to-ski-in-california	10	best time to ski in california	2026-12-05
 /best-time-to-ski-in-washington	10	best time to ski in washington	2026-12-05
 /resorts/stowe/best-time-to-ski	10	best time to ski stowe	2026-12-05
-/compare/keystone-vs-copper	10	keystone vs copper	2026-12-05
+/compare/keystone-vs-copper	10	keystone vs copper	2026-12-05	20,20,20,10,10,10,10,10,20,10,10,30
 /widget	10	ski resort widget	2026-12-05
 /night-skiing-in-tennessee	0	night skiing tennessee (no Google Ads data)	2026-12-05
 /night-skiing-in-indiana	0	night skiing indiana (no Google Ads data)	2026-12-05

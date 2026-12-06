@@ -1,8 +1,11 @@
 #!/usr/bin/env ruby
 # Sorts the Search Console indexing queue (file given as ARGV[0]) highest value first, in place.
-# Value = monthly US searches for the page's main query: docs/growth/index-priority.tsv first, then the
-# "N US searches a month" figure in docs/growth/content-log.md, else 0. Ties keep their queue order.
+# Value = US searches for the page's main query, from docs/growth/index-priority.tsv: the larger of this month and
+# next month (last year's monthly figures), so pages that peak now or soon go first; the yearly average when there
+# are no monthly figures. Pages not in the file use the content log's "N US searches a month", else 0.
+# Ties keep their queue order.
 # Reads both files from origin/main when available (the launchd run may sit on an old checkout).
+require "date"
 repo = File.expand_path("..", __dir__)
 read = ->(f) { s = `git -C #{repo} show origin/main:#{f} 2>/dev/null`; $?.success? ? s : (File.read(File.join(repo, f)) rescue "") }
 
@@ -13,8 +16,10 @@ read.("docs/growth/content-log.md").each_line do |l|
 end
 read.("docs/growth/index-priority.tsv").each_line do |l|
   next if l.start_with?("#") || l.strip.empty?
-  path, n = l.split("\t")
-  scores[path] = n.to_i
+  path, avg, _query, _checked, months = l.chomp.split("\t")
+  m = months.to_s.split(",").map(&:to_i)
+  now = Date.today.month
+  scores[path] = m.size == 12 ? [ m[now - 1], m[now % 12] ].max : avg.to_i
 end
 
 queue = File.readlines(ARGV.fetch(0), chomp: true).reject { |l| l.strip.empty? }.uniq
