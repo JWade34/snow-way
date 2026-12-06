@@ -172,6 +172,7 @@ struct NearMeView: View {
     @State private var store = NearMeStore()
     @State private var router = NativeRouter.shared
     @State private var picking = false
+    @State private var scrolled = false
     @Namespace private var zoom
 
     var body: some View {
@@ -179,6 +180,16 @@ struct NearMeView: View {
             ScrollViewReader { proxy in
             ScrollView {
                 Color.clear.frame(height: 0).id("top")
+                // The big title with the place on the same line, right side (the system title can't hold a button).
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Near me").font(.largeTitle.weight(.bold)).foregroundStyle(.white)
+                        .accessibilityAddTraits(.isHeader)
+                    Spacer(minLength: 12)
+                    placeButton
+                }
+                .padding(.horizontal)
+                .padding(.top, -4) // the same height as the other tabs' big titles
+                .onGeometryChange(for: Bool.self) { $0.frame(in: .scrollView).maxY < 0 } action: { scrolled = $0 }
                 VStack(alignment: .leading, spacing: 14) {
                     switch store.phase {
                     case .loading:
@@ -205,7 +216,12 @@ struct NearMeView: View {
             }
             .background(Brand.ink)
             .navigationTitle("Near me")
-            .toolbar { ToolbarItem(placement: .topBarTrailing) { placeButton } } // stays put as the list scrolls
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) { // the small title once the big one scrolls away, like the other tabs
+                    Text("Near me").font(.headline).foregroundStyle(.white).opacity(scrolled ? 1 : 0).animation(.easeOut(duration: 0.15), value: scrolled)
+                }
+            }
             .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug).zoomDestination(slug, in: zoom) }
             .refreshable { await store.refresh() }
             .onAppear { store.start(); Analytics.screen("near_me") }
@@ -229,12 +245,17 @@ struct NearMeView: View {
         return Button { picking = true } label: {
             HStack(spacing: 6) {
                 Image(systemName: symbol).foregroundStyle(Brand.snow)
-                Text(name).foregroundStyle(.white).lineLimit(1).frame(maxWidth: 150)
+                Text(name).foregroundStyle(.white).lineLimit(1)
                 Image(systemName: "chevron.down").font(.caption2.weight(.bold)).foregroundStyle(Brand.label)
             }
             .font(.subheadline.weight(.semibold))
-            .padding(.horizontal, 4)
+            .padding(.horizontal, 12).padding(.vertical, 8)
+            .background(.white.opacity(0.1), in: Capsule())
+            .overlay(Capsule().strokeBorder(.white.opacity(0.14)))
+            .contentShape(Capsule())
         }
+        .buttonStyle(.plain)
+        .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + 6 } // sits centered on the title's line
         .accessibilityLabel("Showing mountains near \(name)")
         .accessibilityHint("Pick your location, a ski town or a resort")
     }
@@ -281,7 +302,7 @@ struct NearMeView: View {
         return VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.title3.weight(.bold)).foregroundStyle(.white)
             if store.farAway {
-                Text(store.home == nil ? "Nearest first. Far from the snow? Pick a ski town, top right." : "Nearest first, with this week's snow.")
+                Text(store.home == nil ? "Nearest first. Far from the snow? Tap My location to pick a ski town." : "Nearest first, with this week's snow.")
                     .font(.footnote).foregroundStyle(Brand.label)
             }
         }
