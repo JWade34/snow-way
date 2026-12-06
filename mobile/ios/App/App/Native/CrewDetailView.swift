@@ -203,7 +203,7 @@ struct CrewDetailView: View {
             Text(p.name).font(.largeTitle.weight(.heavy)).multilineTextAlignment(.center)
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 6) { memberChips(p) }   // one line, centered
-                FlowLayout(spacing: 6, lineSpacing: 6) { memberChips(p) }
+                memberSummary(p)                        // too many for one line: faces and a count, never two rows
             }
             .fixedSize(horizontal: false, vertical: true)
         }
@@ -221,6 +221,41 @@ struct CrewDetailView: View {
                     .padding(.horizontal, 12).padding(.vertical, 6)
                     .background(.white.opacity(m.me ? 0.16 : 0.08), in: Capsule())
                 }
+    }
+
+    // Overlapping initials (you in white) and one line: "5 skiers · 3 Ikon, 1 Epic, 1 Indy".
+    private func memberSummary(_ p: CrewPage) -> some View {
+        let shown = Array(p.members.sorted { $0.me && !$1.me }.prefix(7))
+        let extra = p.members.count - shown.count
+        return VStack(spacing: 8) {
+            HStack(spacing: -10) {
+                ForEach(shown) { m in face(String(m.name.prefix(1)).uppercased(), me: m.me) }
+                if extra > 0 { face("+\(extra)", me: false, more: true) }
+            }
+            Text(passLine(p.members)).font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(p.members.map { "\($0.name), \($0.pass)" }.joined(separator: "; "))
+    }
+
+    private func face(_ text: String, me: Bool, more: Bool = false) -> some View {
+        let fill: Color = more ? Color.white.opacity(0.16) : (me ? Color.white : Brand.ice)
+        return Text(text).font(more ? .subheadline.weight(.bold) : .headline.weight(.heavy))
+            .foregroundStyle(more ? Color.white : Brand.ink)
+            .frame(width: 40, height: 40).background(fill, in: Circle())
+            .overlay(Circle().strokeBorder(Brand.ink, lineWidth: 3))
+    }
+
+    // "5 skiers · 3 Ikon, 1 Epic, 1 Indy": the biggest group first.
+    private func passLine(_ members: [CrewPage.Member]) -> String {
+        var counts: [String: Int] = [:]
+        for m in members { counts[m.pass, default: 0] += 1 }
+        let sorted = counts.sorted { a, b in a.value != b.value ? a.value > b.value : a.key < b.key }
+        let parts = sorted.map { pair -> String in
+            let label = pair.key == "No pass" ? "no pass" : pair.key
+            return "\(pair.value) \(label)"
+        }
+        return "\(members.count) skiers · " + parts.joined(separator: ", ")
     }
 
     // Not answered yet: the question, big, near the top.

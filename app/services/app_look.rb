@@ -47,6 +47,59 @@ module AppLook
 
     def text_width(str, size, weight = "Bold") = glyphs(str, size, weight).width
 
+    # A mountain range across the bottom. points: [x as a share of the width, height in px from the bottom], peaks and
+    # saddles in order; straight slopes between them with a little smoothed roughness. snow: how deep the white caps are
+    # (0 for none), and only the high ground gets it, so a bigger storm reads as more snow on the peaks.
+    def mountains(points, color:, snow: 0, seed: 1)
+      rng = Random.new(seed)
+      pts = points.map { |px, h| [ px * @width, h.to_f ] }
+      pts = [ [ -10.0, pts.first[1] ] ] + pts + [ [ @width + 10.0, pts.last[1] ] ]
+      knots = (0..(@width / 10 + 2)).map { rng.rand(-4.0..4.0) } # roughness every 10px, joined smoothly
+      heights = (0...@width).map do |x|
+        a, b = pts.each_cons(2).find { |(x1, _), (x2, _)| x >= x1 && x <= x2 }
+        t = (x - a[0]) / (b[0] - a[0])
+        k = x / 10.0
+        noise = knots[k.floor] + (knots[k.floor + 1] - knots[k.floor]) * (k - k.floor)
+        a[1] + (b[1] - a[1]) * t + noise
+      end
+      top = heights.map { |h| @height - h } # the ridge's y at each x
+      y = Vips::Image.xyz(@width, @height)[1]
+      ridge = Vips::Image.new_from_array([ top ]).cast(:float).replicate(1, @height)
+      paste(solid(@width, @height, color).bandjoin((y >= ridge).ifthenelse(255, 0).cast(:uchar)), 0, 0)
+      return unless snow.positive?
+
+      # Caps on the top part of each slope: deepest at the summit, thinning to nothing at the snow line.
+      high, low = top.min, top.max
+      line = high + (low - high) * 0.55
+      ragged = (0..(@width / 14 + 2)).map { rng.rand(-1.0..1.0) }
+      bottom = top.each_with_index.map do |ty, x|
+        next ty if ty >= line
+        k = x / 14.0
+        edge = ragged[k.floor] + (ragged[k.floor + 1] - ragged[k.floor]) * (k - k.floor)
+        ty + snow * ((line - ty) / (line - high)) ** 0.6 + edge * snow * 0.22
+      end
+      under = Vips::Image.new_from_array([ bottom ]).cast(:float).replicate(1, @height)
+      cap = ((y >= ridge) & (y < under)).ifthenelse(255, 0).cast(:uchar)
+      paste(solid(@width, @height, WHITE).bandjoin((cap * 0.94).cast(:uchar)), 0, 0)
+    end
+
+    # Big soft flakes up front (blurred), for depth. More for a bigger storm.
+    def big_flakes(count, seed: 7)
+      return unless count.positive?
+      rng = Random.new(seed)
+      dots = Vips::Image.black(@width, @height)
+      count.times { dots = dots.draw_circle(rng.rand(120..200), rng.rand(@width), rng.rand(@height), rng.rand(6..11), fill: true) }
+      paste(solid(@width, @height, WHITE).bandjoin(dots.gaussblur(2.2).cast(:uchar)), 0, 0)
+    end
+
+    # A soft glow (a radial fade of one color), e.g. a moon or the light behind a storm.
+    def glow(cx, cy, radius, color, strength: 0.35)
+      xy = Vips::Image.xyz(@width, @height)
+      d = (((xy[0] - cx) ** 2 + (xy[1] - cy) ** 2) ** 0.5) / radius.to_f
+      alpha = (clamp(d * -1 + 1) ** 2 * (255 * strength)).cast(:uchar)
+      paste(solid(@width, @height, color).bandjoin(alpha), 0, 0)
+    end
+
     # The SnowWay wordmark: SNOW in white, WAY in cyan.
     def wordmark(x, y, size: 34)
       w = text("SNOW", x, y, size: size, weight: "ExtraBold").first
