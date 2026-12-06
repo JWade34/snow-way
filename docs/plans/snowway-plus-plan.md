@@ -59,6 +59,23 @@ Once tracking is built, don't hold back: data and GPS tracking are how SnowWay s
    odds past 14 days).
 7. Crew Plus: one dated lodging page for the whole crew, everyone's alerts on one storm, crew trip history.
 
+## Decisions, 12/6 (Justin)
+
+- **Crews stay free to see.** Everyone in a crew sees the plan, who's going, the crew's resorts and the social feed.
+  Plus is "one pays, the crew benefits": if any member has Plus, the crew gets the crew Plus features (one lodging page,
+  everyone's alerts on one storm, trip history, crew season stats). The organizer is the one who pays; everyone else
+  sees it and wants it for themselves.
+- **Apple Health connects from the start**, from the Profile screen (never during setup), with a "Continue" screen
+  before Apple's prompt. Read-only at first: ski workouts the Apple Watch already saves (check exactly what the Workout
+  app's downhill snow sports workout records before building), heart rate, and HRV and sleep for recovery.
+  - **Free:** your ski days this season, each matched with the snow that day ("4 days. Best: Alta, 14 inches new").
+  - **Plus:** heart rate and effort per day, recovery the morning after, season vs season, insights joined with the
+    snow, and later per-run detail from our own tracker. Locked cards show a blurred preview built from the person's
+    real data, with one line saying what it is, and open the Plus sheet when tapped.
+  - Health data stays on the phone, never goes to PostHog, email or ads (guideline 5.1.3). The privacy label adds
+    Health and Fitness.
+- **Profile with photo and gear closet** is free (it makes crews feel personal). Season stats live there.
+
 ## Price and offers
 
 | Option | Price | Notes |

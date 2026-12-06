@@ -5,11 +5,12 @@ a time. Each one is finished only when its "Done means" checks all pass on a rea
 
 ## How Plus and the money fit (decided first, because it shapes every screen)
 
-- The app earns through SnowWay Plus and contextual affiliate links, not through upsell cards. Email capture stays
-  aggressive on the website (unknown visitors) and calm in the app (app users are already reachable by push).
-- In the app, email appears in two places only: the Alerts tab ("get it by email too") and right after someone turns
-  on their first alert. Check PostHog first for how many app signups the Powder list card brings in.
-- The tip jar and the Founding Member link go away when Plus ships. The founding lifetime plan replaces both.
+- **Justin, 12/6: keep the in-app email signups and the tip jar.** Few users yet, so no data to say they cost
+  anything, and emails matter more right now. Make them look native and calm (part of the polish pass), not remove them.
+- Plus adds every feature in docs/plans/snowway-plus-plan.md. Nothing free today goes behind it.
+- Crews are social and free to view. Plus is "one pays, the crew benefits": a crew with one Plus member gets the crew
+  Plus features for everyone in it (details in the Plus plan).
+- Apple Health connects from the start (in Profile, asked in context), with one useful thing free and the rest in Plus.
 - Affiliate links stay where they are useful: the storm rooms card, Places to stay, flights, gear. Never in a list.
 - Plus lives in one place (a profile button on Powder) plus a small "Plus" badge where a limit is hit. No pop-ups.
 - The signature storm moment stays free: it is the thing people share.
@@ -17,7 +18,7 @@ a time. Each one is finished only when its "Done means" checks all pass on a rea
 ## The list, in working order
 
 1. **Polish pass and clutter (5, 7).** Every screen at iPhone mini to Pro Max, iPad, largest text, Reduce Motion,
-   offline, empty and loading states. Remove the Powder list email card (if PostHog agrees). Powder pass row into a
+   offline, empty and loading states. The email cards and tip jar restyled to feel native (kept). Powder pass row into a
    title-line pill, "+" on Crew.
    Done means: a screenshot audit of every screen in each state with no truncation, no duplicate actions, no odd data.
 2. **No web pages inside the app (2).** Guides and articles render natively from snowway.app's content (a reader
