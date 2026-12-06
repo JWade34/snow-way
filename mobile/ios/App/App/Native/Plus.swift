@@ -1,3 +1,4 @@
+import UserNotifications
 import PhotosUI
 import StoreKit
 import SwiftUI
@@ -78,32 +79,59 @@ enum PlusFeatures {
     ]
 }
 
-// The subscribe sheet: Apple's own subscription view (prices, trial, terms in the store's words), the founding
-// lifetime option under it, and restore.
+// The subscribe sheet. Research (docs/plans/plus-purchase-flow.md): a headline that fits why you came, an honest
+// 3-step trial timeline, yearly first, and Apple's own sheet for prices and terms. After a purchase it turns into the
+// welcome: a short snow burst, what you just unlocked, and one next step.
 struct PlusSheet: View {
     let from: String
     @State private var plus = PlusStore.shared
     @State private var buying = false
+    @State private var welcomed = false
     @Environment(\.dismiss) private var dismiss
 
+    // The headline matches the moment that opened the sheet.
+    private var headline: String {
+        switch from {
+        case "alerts": "Get the 5 AM call for every mountain"
+        case "season": "Your season, run by run"
+        case "health": "See your heart on every run"
+        case "forecast": "Two weeks, hour by hour"
+        default: "Go deeper on every storm"
+        }
+    }
+
     var body: some View {
+        if welcomed {
+            PlusWelcome(from: from) { dismiss() }
+        } else {
+            store
+        }
+    }
+
+    private var store: some View {
         SubscriptionStoreView(groupID: PlusStore.groupID) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    HStack(spacing: 10) {
-                        Image(systemName: "snowflake").font(.title.weight(.bold)).foregroundStyle(Brand.snow)
-                        Text("SnowWay Plus").font(.largeTitle.weight(.heavy)).foregroundStyle(.white)
+                VStack(alignment: .leading, spacing: 20) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "snowflake").font(.headline.weight(.bold)).foregroundStyle(Brand.snow)
+                        Text("SnowWay Plus").font(.headline.weight(.heavy)).foregroundStyle(Brand.snow).textCase(.uppercase)
                     }
-                    Text("Everything free stays free. Plus goes deeper.").font(.title3).foregroundStyle(Brand.muted)
-                    ForEach(PlusFeatures.list, id: \.1) { symbol, title, detail in
-                        HStack(alignment: .top, spacing: 14) {
-                            Image(systemName: symbol).font(.title3).foregroundStyle(Brand.snow).frame(width: 30)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(title).font(.headline).foregroundStyle(.white)
-                                Text(detail).font(.subheadline).foregroundStyle(Brand.muted).fixedSize(horizontal: false, vertical: true)
-                            }
+                    Text(headline).font(.largeTitle.weight(.heavy)).foregroundStyle(.white).fixedSize(horizontal: false, vertical: true)
+                    VStack(alignment: .leading, spacing: 12) {
+                        ForEach(PlusFeatures.list.prefix(4), id: \.1) { symbol, title, _ in
+                            Label { Text(title).foregroundStyle(.white) } icon: { Image(systemName: symbol).foregroundStyle(Brand.snow) }
+                                .font(.body.weight(.semibold))
                         }
                     }
+                    // The honest timeline: no surprise charge (fewer refunds, more trust).
+                    VStack(alignment: .leading, spacing: 0) {
+                        step("lock.open.fill", "Today", "Everything in Plus unlocks.", last: false)
+                        step("bell.fill", "Day 12", "We remind you the trial is ending.", last: false)
+                        step("checkmark.seal.fill", "Day 14", "Your plan starts. Cancel anytime before, in Settings.", last: true)
+                    }
+                    .padding(16)
+                    .glassCard(20)
+                    Text("Everything free in SnowWay stays free.").font(.footnote).foregroundStyle(Brand.muted)
                 }
                 .padding(.horizontal, 22).padding(.top, 28)
                 .frame(maxWidth: 560, alignment: .leading)
@@ -122,25 +150,153 @@ struct PlusSheet: View {
             if let life = plus.lifetimeProduct, !plus.isActive {
                 Button {
                     buying = true
-                    Task { if await plus.buyLifetime() { dismiss() }; buying = false }
+                    Task {
+                        if await plus.buyLifetime() { withAnimation(.snappy) { welcomed = true } }
+                        buying = false
+                    }
                 } label: {
-                    Text("Or once, for life: \(life.displayPrice) (founding season)").font(.footnote.weight(.semibold))
+                    Text("Founding lifetime: \(life.displayPrice), one time").font(.footnote.weight(.semibold))
                 }
                 .disabled(buying)
                 .tint(.white)
                 .padding(.bottom, 6)
             }
         }
-        .onInAppPurchaseCompletion { _, result in
-            if case .success(.success) = result {
+        .onInAppPurchaseCompletion { product, result in
+            if case .success(.success(let verification)) = result {
                 await plus.refresh()
-                Analytics.capture("plus_purchased", ["from": from])
-                dismiss()
+                if case .verified(let t) = verification, t.offerType == .introductory { // a free trial started
+                    PlusReminder.schedule(trialEnds: t.expirationDate)
+                }
+                Analytics.capture("plus_purchased", ["from": from, "plan": product.id])
+                withAnimation(.snappy) { welcomed = true }
             }
         }
         .tint(Brand.snow)
         .preferredColorScheme(.dark)
         .onAppear { Analytics.capture("paywall_shown", ["from": from]) }
+    }
+
+    private func step(_ symbol: String, _ when: String, _ what: String, last: Bool) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            VStack(spacing: 0) {
+                Image(systemName: symbol).font(.footnote.weight(.bold)).foregroundStyle(Brand.ink)
+                    .frame(width: 28, height: 28).background(Brand.snow, in: Circle())
+                if !last { Rectangle().fill(Brand.snow.opacity(0.35)).frame(width: 2, height: 22) }
+            }
+            VStack(alignment: .leading, spacing: 1) {
+                Text(when).font(.subheadline.weight(.bold)).foregroundStyle(.white)
+                Text(what).font(.subheadline).foregroundStyle(Brand.muted).fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.top, 4)
+        }
+    }
+}
+
+// Right after buying: celebrate briefly, say what just unlocked, a note from Justin, one next step. No upsell.
+struct PlusWelcome: View {
+    let from: String
+    let done: () -> Void
+    @State private var burst = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        ZStack {
+            SkyBackground(mood: .snowing, height: 520).ignoresSafeArea()
+            if !reduceMotion { SnowBurst(trigger: burst).ignoresSafeArea().allowsHitTesting(false) }
+            ScrollView {
+                VStack(spacing: 22) {
+                    Image(systemName: "snowflake").font(.system(size: 64, weight: .bold)).foregroundStyle(Brand.snow)
+                        .symbolEffect(.bounce, value: burst)
+                        .padding(.top, 48)
+                    VStack(spacing: 6) {
+                        Text("You're in.").font(.largeTitle.weight(.heavy)).foregroundStyle(.white)
+                        Text("Welcome to SnowWay Plus.").font(.title3.weight(.semibold)).foregroundStyle(Brand.ice)
+                    }
+                    VStack(alignment: .leading, spacing: 14) {
+                        ForEach(PlusFeatures.list.prefix(3), id: \.1) { symbol, title, detail in
+                            HStack(alignment: .top, spacing: 12) {
+                                Image(systemName: "checkmark.circle.fill").foregroundStyle(Brand.snow).font(.title3)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(title).font(.headline).foregroundStyle(.white)
+                                    Text(detail).font(.subheadline).foregroundStyle(Brand.muted).fixedSize(horizontal: false, vertical: true)
+                                }
+                            }
+                        }
+                    }
+                    .padding(18)
+                    .glassCard(22)
+                    // A note from Justin (his words; he approves the copy).
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("Thanks for backing SnowWay. Go find the deep days.").font(.body.italic()).foregroundStyle(.white)
+                        Text("Justin").font(.subheadline.weight(.semibold)).foregroundStyle(Brand.muted)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 4)
+                    Button {
+                        Analytics.capture("plus_next_step", ["from": from])
+                        done()
+                        AppShell.route("/notifications")
+                    } label: { Label("Set up your powder alerts", systemImage: "bell.badge.fill") }
+                        .buttonStyle(PrimaryButtonStyle())
+                    Button("Done", action: done).font(.subheadline.weight(.semibold)).tint(.white)
+                }
+                .padding(.horizontal, 22)
+                .padding(.bottom, 30)
+                .frame(maxWidth: 520)
+                .frame(maxWidth: .infinity)
+            }
+        }
+        .preferredColorScheme(.dark)
+        .sensoryFeedback(.success, trigger: burst)
+        .onAppear {
+            burst += 1
+            Analytics.screen("plus_welcome", ["from": from])
+        }
+    }
+}
+
+// A short burst of snow: cyan and white flakes fall and fade over about 1.2 seconds.
+struct SnowBurst: View {
+    let trigger: Int
+    @State private var start = Date.distantPast
+    private let flakes: [(x: Double, size: Double, speed: Double, drift: Double, cyan: Bool)] = (0..<90).map { i in
+        var g = SystemRandomNumberGenerator()
+        _ = i
+        return (Double.random(in: 0...1, using: &g), Double.random(in: 3...9, using: &g), Double.random(in: 0.6...1.3, using: &g),
+                Double.random(in: -40...40, using: &g), Bool.random(using: &g))
+    }
+
+    var body: some View {
+        TimelineView(.animation) { context in
+            let t = context.date.timeIntervalSince(start)
+            Canvas { gc, size in
+                guard t >= 0, t < 1.6 else { return }
+                for f in flakes {
+                    let y = -20 + t * f.speed * size.height * 0.8
+                    let x = f.x * size.width + f.drift * t
+                    let alpha = max(0, 1 - t / 1.6)
+                    gc.opacity = alpha
+                    gc.fill(Path(ellipseIn: CGRect(x: x, y: y, width: f.size, height: f.size)),
+                            with: .color(f.cyan ? Brand.snow : .white))
+                }
+            }
+        }
+        .onChange(of: trigger, initial: true) { _, _ in start = .now }
+    }
+}
+
+// The day-12 reminder: 2 days before a trial ends, a plain note (no surprise charges).
+enum PlusReminder {
+    static func schedule(trialEnds: Date?) {
+        guard let ends = trialEnds, let fire = Calendar.current.date(byAdding: .day, value: -2, to: ends), fire > .now else { return }
+        let content = UNMutableNotificationContent()
+        content.title = "Your Plus trial ends in 2 days"
+        content.body = "Keep it, or cancel anytime in Settings before then."
+        let comps = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: fire)
+        let request = UNNotificationRequest(identifier: "plus-trial-reminder",
+                                            content: content, trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false))
+        UNUserNotificationCenter.current().add(request)
     }
 }
 
@@ -174,6 +330,7 @@ struct ProfileButton: View {
     @State private var profile = Profile.shared
     @State private var plus = PlusStore.shared
     @State private var open = false
+    @State private var welcome = false // DEBUG screenshots only
 
     var body: some View {
         Button { open = true } label: {
@@ -199,7 +356,9 @@ struct ProfileButton: View {
         #if DEBUG
         .task { // screenshots: SNOWWAY_SHEET=profile (or plus) opens the profile
             if ["profile", "plus"].contains(ProcessInfo.processInfo.environment["SNOWWAY_SHEET"] ?? "") { try? await Task.sleep(for: .seconds(1.5)); open = true }
+            if ProcessInfo.processInfo.environment["SNOWWAY_SHEET"] == "welcome" { try? await Task.sleep(for: .seconds(1.5)); welcome = true }
         }
+        .sheet(isPresented: $welcome) { PlusWelcome(from: "profile") { welcome = false } }
         #endif
     }
 }
