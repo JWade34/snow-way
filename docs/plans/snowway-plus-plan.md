@@ -69,6 +69,7 @@ Once tracking is built, don't hold back: data and GPS tracking are how SnowWay s
 
 - **Free trial:** 14 days on the annual. Longer trials convert better in the research (17 to 32 days: 42.5% median),
   but a ski season is short, so 14 days is the middle ground. Worth testing 30 days in a later season.
+- **First crews free for a year (Justin, 12/5):** offer codes to the crews already using the app, for feedback.
 - **No public 50% sales.** Use Apple's quieter tools instead: win-back offers (iOS 18+) in November for people who
   canceled in spring, offer codes for shops, friends and creators, and promotional offers for crew leaders.
 - **Money:** under the Small Business Program we keep 85% from the first payment, about $1.69 of $1.99.
