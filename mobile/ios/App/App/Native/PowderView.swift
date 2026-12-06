@@ -296,14 +296,16 @@ struct RankRow: View {
     let rank: Int
     let row: PowderRow
     let maxDay: Double
+    var pinned = false // the place you picked on Near me: a pin instead of a rank
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         HStack(spacing: 12) {
-            Text("\(rank)")
-                .font(.snowNumber(15, weight: .bold))
-                .foregroundStyle(Brand.muted)
-                .frame(width: 28)
+            Group {
+                if pinned { Image(systemName: "mappin.circle.fill").font(.title3).foregroundStyle(Brand.snow) }
+                else { Text("\(rank)").font(.snowNumber(15, weight: .bold)).foregroundStyle(Brand.muted) }
+            }
+            .frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
                 Text(row.name).font(.body.weight(.semibold)).foregroundStyle(.white).lineLimit(typeSize.isAccessibilitySize ? 3 : 2) // wraps, never cut off
                 Text(row.miles.map { "\(row.region) · \($0) mi" } ?? row.region).font(.footnote).foregroundStyle(Brand.muted).lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
@@ -319,7 +321,7 @@ struct RankRow: View {
         .padding(.vertical, 12)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Number \(rank), \(row.name), \(row.region). \(row.week) inches in the next 7 days.")
+        .accessibilityLabel("\(pinned ? "Your mountain" : "Number \(rank)"), \(row.name), \(row.region). \(row.week) inches in the next 7 days.")
     }
 }
 

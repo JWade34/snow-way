@@ -22,6 +22,11 @@ final class NearMeStore: NSObject, CLLocationManagerDelegate {
     var farAway = false // nothing within 300 miles: the list is the closest mountains, nearest first
     var rows: [PowderRow] = []
     var updatedAt: Date?
+    // The resort at the place you picked (within 10 miles of it), shown first. Only for a picked place.
+    var pinned: PowderRow? {
+        guard home != nil, case .chosen = source else { return nil }
+        return rows.filter { ($0.miles ?? 99) <= 10 }.min { ($0.miles ?? 99) < ($1.miles ?? 99) }
+    }
     private let manager = CLLocationManager()
     private var spot: CLLocationCoordinate2D?
 
@@ -313,24 +318,35 @@ struct NearMeView: View {
 
     @ViewBuilder private var rows: some View {
         let maxDay = store.rows.compactMap { $0.dailyIn?.max() }.max() ?? 1
+        let pinned = store.pinned
+        let rest = store.rows.filter { $0.slug != pinned?.slug }
         LazyVStack(spacing: 0) {
-            ForEach(Array(store.rows.enumerated()), id: \.element.id) { index, row in
-                Group {
-                    if sizeClass == .regular {
-                        Button { selected = row.slug } label: { RankRow(rank: index + 1, row: row, maxDay: maxDay) }
-                            .background((selected ?? store.rows.first?.slug) == row.slug ? Color.white.opacity(0.08) : .clear)
-                    } else {
-                        NavigationLink(value: row.slug) { RankRow(rank: index + 1, row: row, maxDay: maxDay) }
-                    }
-                }
-                .buttonStyle(.plain)
-                    .zoomSource(row.slug, in: zoom)
-                if index < store.rows.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 56) }
+            // The place you picked comes first, then a heavier line, then everything nearby by most snow.
+            if let pinned {
+                row(pinned, rank: 0, maxDay: maxDay, pinned: true)
+                Rectangle().fill(.white.opacity(0.28)).frame(height: 2)
+            }
+            ForEach(Array(rest.enumerated()), id: \.element.id) { index, row in
+                self.row(row, rank: index + 1, maxDay: maxDay)
+                if index < rest.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 56) }
             }
         }
         .glassCard(22)
         .padding(.horizontal)
         UpdatedLine(date: store.updatedAt).padding(.horizontal).frame(maxWidth: .infinity)
+    }
+
+    private func row(_ row: PowderRow, rank: Int, maxDay: Double, pinned: Bool = false) -> some View {
+        Group {
+            if sizeClass == .regular {
+                Button { selected = row.slug } label: { RankRow(rank: rank, row: row, maxDay: maxDay, pinned: pinned) }
+                    .background((selected ?? store.rows.first?.slug) == row.slug ? Color.white.opacity(0.08) : .clear)
+            } else {
+                NavigationLink(value: row.slug) { RankRow(rank: rank, row: row, maxDay: maxDay, pinned: pinned) }
+            }
+        }
+        .buttonStyle(.plain)
+        .zoomSource(row.slug, in: zoom)
     }
 }
 
