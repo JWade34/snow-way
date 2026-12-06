@@ -120,12 +120,9 @@ struct PlusSheet: View {
                         Text("SnowWay Plus").font(.headline.weight(.heavy)).foregroundStyle(Brand.snow).textCase(.uppercase)
                     }
                     Text(headline).font(.largeTitle.weight(.heavy)).foregroundStyle(.white).fixedSize(horizontal: false, vertical: true)
-                    VStack(alignment: .leading, spacing: 12) {
-                        ForEach(PlusFeatures.list.prefix(4), id: \.1) { symbol, title, _ in
-                            Label { Text(title).foregroundStyle(.white) } icon: { Image(systemName: symbol).foregroundStyle(Brand.snow) }
-                                .font(.body.weight(.semibold))
-                        }
-                    }
+                    PlusCompare()
+                    Text("A whole season of Plus costs less than one lift ticket.")
+                        .font(.subheadline.weight(.semibold)).foregroundStyle(Brand.ice)
                     // The honest timeline: no surprise charge (fewer refunds, more trust).
                     VStack(alignment: .leading, spacing: 0) {
                         step("lock.open.fill", "Today", "Everything in Plus unlocks.", last: false)
@@ -194,6 +191,58 @@ struct PlusSheet: View {
             .padding(.top, 4)
         }
     }
+}
+
+// Free vs Plus, side by side: everything free first (it's a lot, and it stays free), then what Plus adds.
+struct PlusCompare: View {
+    private let rows: [(String, String, String)] = [ // feature, free, plus ("✓" or words)
+        ("Every resort ranked by snow", "✓", "✓"),
+        ("7-day forecast and snow map", "✓", "✓"),
+        ("Crews and trip planning", "✓", "✓"),
+        ("Widgets, Watch and Siri", "✓", "✓"),
+        ("Hour by hour", "3 days", "14 days"),
+        ("Powder alerts", "3 resorts", "Every resort"),
+        ("Your own inches per resort", "", "✓"),
+        ("The 5 AM powder call", "", "✓"),
+    ]
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Spacer()
+                Text("Free").frame(width: 76)
+                Text("Plus").foregroundStyle(Brand.snow).frame(width: 84)
+            }
+            .font(.caption.weight(.heavy)).textCase(.uppercase).foregroundStyle(Brand.muted)
+            .padding(.bottom, 8)
+            ForEach(Array(rows.enumerated()), id: \.offset) { i, row in
+                HStack {
+                    Text(row.0).font(.subheadline).foregroundStyle(.white).fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 6)
+                    cell(row.1, plus: false).frame(width: 76)
+                    cell(row.2, plus: true).frame(width: 84)
+                }
+                .padding(.vertical, 9)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(row.0): free \(spoken(row.1)), Plus \(spoken(row.2))")
+                if i < rows.count - 1 { Divider().overlay(.white.opacity(0.08)) }
+            }
+        }
+        .padding(16)
+        .glassCard(20)
+    }
+
+    @ViewBuilder private func cell(_ v: String, plus: Bool) -> some View {
+        if v == "✓" {
+            Image(systemName: "checkmark.circle.fill").foregroundStyle(plus ? Brand.snow : .white.opacity(0.75))
+        } else if v.isEmpty {
+            Text("–").foregroundStyle(Brand.muted)
+        } else {
+            Text(v).font(.caption.weight(.bold)).foregroundStyle(plus ? Brand.snow : .white.opacity(0.8)).multilineTextAlignment(.center)
+        }
+    }
+
+    private func spoken(_ v: String) -> String { v == "✓" ? "included" : v.isEmpty ? "not included" : v }
 }
 
 // Right after buying: celebrate briefly, say what just unlocked, a note from Justin, one next step. No upsell.
@@ -469,9 +518,8 @@ struct ProfileView: View {
                     Image(systemName: "snowflake").foregroundStyle(Brand.snow)
                     Text("SnowWay Plus").font(.headline).foregroundStyle(.white)
                 }
-                ForEach(PlusFeatures.list.prefix(3), id: \.1) { symbol, title, _ in
-                    Label(title, systemImage: symbol).font(.subheadline).foregroundStyle(.white)
-                }
+                Text("You already get a lot, free. Plus goes deeper.").font(.subheadline).foregroundStyle(Brand.muted)
+                PlusCompare()
                 Button { showPlus = true } label: { Text("See Plus") }
                     .buttonStyle(PrimaryButtonStyle())
             }
