@@ -95,7 +95,7 @@
       <h2 class="text-xl font-bold mb-3">How we rank</h2>
       <ul class="text-sm text-slate-300 space-y-2 list-disc pl-5">
         <li><strong class="text-white">Snow days (40%):</strong> days with 1"+ of new snow, November to April, from our <%= link_to "powder day odds study", powder_study_path, class: "text-cyan-300 underline underline-offset-2" %>.</li>
-        <li><strong class="text-white">Average snowfall (30%):</strong> resort-reported annual totals with sources, from our <%= link_to "snowiest ski resorts", snowiest_resorts_path, class: "text-cyan-300 underline underline-offset-2" %> list.</li>
+        <li><strong class="text-white">Average snowfall (30%):</strong> resort-reported annual totals with sources, from our <%= link_to "snowiest ski resorts", snowiest_resorts_path, class: "text-cyan-300 underline underline-offset-2" %> list.<% if b.name.to_s.include?("Colorado") %> See the <%= link_to "snowiest ski resorts in Colorado", snowiest_resorts_path(anchor: "colorado"), class: "text-cyan-300 underline underline-offset-2" %>, reported and measured side by side.<% end %></li>
         <li><strong class="text-white">Vertical drop (30%):</strong> summit minus base elevation.</li>
         <li>Each measure is scaled from the lowest to the highest resort in this list, then weighted. Resorts missing too much data aren't ranked. Price, crowds, terrain mix and lodging aren't scored, so use the picks above and each resort's page for those.</li>
       </ul>

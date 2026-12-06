@@ -45,6 +45,7 @@ class PagesController < ApplicationController
     @totals = Resort.projected_totals.slice(*Resort.north_america.ids)
     @week = Resort.where(id: @totals.sort_by { |_, v| -v }.first(10).map(&:first)).to_a.sort_by { |r| -@totals[r.id] }
     @updated_at = SnowForecast.maximum(:created_at)
+    @colorado = SnowTiming.for_state("Colorado")
   end
 
   def ikon_vs_epic

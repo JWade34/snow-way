@@ -62,7 +62,7 @@
     <%= render "shared/inline_signup", magnet: "powder-calendar", id: "snow-timing" %>
 
     <h2 class="text-xl font-bold mb-2">Snowiest month at each <%= t.name %> resort</h2>
-    <p class="text-slate-400 text-sm mb-4">Resorts with the most measured new snow first. The snowiest month differs from resort to resort.</p>
+    <p class="text-slate-400 text-sm mb-4">Resorts with the most measured new snow first. The snowiest month differs from resort to resort.<% if t.name == "Colorado" %> Ranked against the totals resorts report: <%= link_to "snowiest ski resorts in Colorado", snowiest_resorts_path(anchor: "colorado"), class: "text-cyan-300 underline underline-offset-2" %>.<% end %></p>
     <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
       <table class="w-full text-sm">
         <caption class="sr-only">Snowiest month and November-May new-snow water at each <%= t.name %> ski resort with a snow station</caption>
