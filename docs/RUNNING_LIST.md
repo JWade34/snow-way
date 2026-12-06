@@ -79,6 +79,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 - **Affiliate revenue on admin (later, Justin asked 12/5):** clicks are already tracked by merchant and page. Build revenue when the first commission shows in any network dashboard: start with a monthly manual entry per program (Stay22, Impact/REI, AvantLink, Amazon), then pull reports by API for the biggest earner. Goal: revenue per click by page, to steer content.
 
 ## Done (recent)
+- 12/6 app polish (build 6): Plan recommends only open, in-season resorts, closest first on snow ties (no more Argentina in December); planner is one slim When/Where/Who bar; resort page has one rooms button when a storm card shows, whole Webcams/Trail map words, Gear as a full row; Near me lets you pick your location, a ski town or a resort (Plan uses it too); forecast refresh retries failed resorts; "every 6 hours" promise dropped. Check after deploy: how many resorts fail each refresh (logs).
 - 12/6: 130 more local ski areas nationwide (365 resorts), Buffalo/Chicago/Detroit/Milwaukee/St. Louis city pages, Spanish /esquiar-desde-mexico, 14 more opening statuses, single-point forecasts for small hills (Open-Meteo budget).
 - 12/5 night: App Store 2.0 screenshots for every size (6.9", 6.3", Duo outer and inner, iPad 13") with pop-out cards;
   share images redone (data-first link preview and alert picture, cyan poster for Save image and crew cards); Plan
