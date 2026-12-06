@@ -19,6 +19,26 @@ Research date: 2026-11-07. Every contact below was read off the business's or ou
 
 | Date sent | Name / outlet | Section (widget, press, podcast, directory) | Contact used | Draft used | Follow-up sent | Reply? | Result (embedded, linked, story, booked, no) | Notes |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-05 | NBC5 WPTZ, Blake McQueary | press | blake.mcqueary@hearst.com | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | NHPR, Dan Tuohy | press | dtuohy@nhpr.org | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | Concord Monitor, Alexander Rapp | press | sports@cmonitor.com | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | KPCW, Kristine Weller | press | news@kpcw.org | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | KUTV 2News weather desk | TV weather | weather@kutv2.com | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | Utah Public Radio, Colette Czarnecki | press | colette.czarnecki@usu.edu | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | NMCC Ski Club | resource page | VicePresident@nmccskiclub.org | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | Frederick Ski Club, Ron Kaltenbaugh | resource page | webmaster@FrederickSkiClub.com | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | Portland Nordic Club | resource page | website@pdxnordic.org | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | Kongsberger Ski Club, Keith Ritland | resource page | webmaster@kongsbergers.org | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | conSKIerge | resource page | hello@conskierge.ski | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | Cape Cod Ski Club | widget | capecodskiclub@gmail.com | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | Cascade Backcountry Alliance, Will Russack | resource page | info@cascadebackcountryalliance.com | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | Peak Planning and Creative, Cassie Markham | roundup | cassie@peakplanningcreative.com | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | YOLO Snow Club | roundup | hello@yolosnowclub.com | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | Retire Fearless, David Bolton | roundup | contact@retirefearless.com | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | WeatherBrains | podcast | email@weatherbrains.com | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | Coyote Gulch, John Orr | newsletter | jworr@fastmail.com | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | Invisible Waters, Daniel Rothberg | newsletter | danielrothbergwrites@gmail.com | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
+| 2026-12-05 | Washington State Climate Office | newsletter | climate@atmos.washington.edu | Round 5 (docs/outreach/2026-12-05-round5.md) | | | | Sent by Justin, confirmed in jm Sent |
 | 2026-12-03 | Tahoe Daily Tribune, Victoria Mastrocola | press | Vmastrocola@swiftcom.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Sent by Justin. Tahoe storm stories. Email seen on outlet staff/contact page 12/3 |
 | 2026-12-03 | Sierra Sun, Petra Molina | press | pmolina@sierrasun.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Sent by Justin. Truckee angle. Email seen on outlet staff/contact page 12/3 |
 | 2026-12-03 | Moonshine Ink, Alex Hoeft | press | alex@moonshineink.com | Round 3 data study (Tahoe/Colorado when-does-it-snow) | | | | Sent by Justin. El Niño piece. Email seen on outlet staff/contact page 12/3 |
