@@ -35,6 +35,10 @@ what already works, and every change must look solid on a phone and a desktop (`
    to see where the email box and affiliate links sit. Typical fixes: an email box (existing partial) right after the short answer
    when the only one is at the bottom of a long page; an affiliate link next to the sentence that recommends the product; a clearer
    button label. One move per page, never a pop-up, never weaken an existing call to action. Log as `kind: content`.
+4. **Score the growth pushes (loop.json `initiatives`, `backlinks`):** every push in db/growth_initiatives.yml shows
+   pages seen in search, impressions, clicks, signups, affiliate clicks and AI visits since launch and in the last 7 days.
+   Links: quality linking sites (spam score under 30) vs the launch baseline of 5 on 12/5. Add a row to the yml for every new push.
+   A search push with 0 of N pages seen in search after 14 days: request indexing for those pages first.
 4a. **Formats AI engines cite (from Bing AI Performance, docs/geo-checks/2026-12-05-copilot.md):** Copilot cites
    how-to guides (ski trail ratings, camber vs rocker), drive routes (/getting-there), best-time pages and price-date pages,
    not forecast pages. When choosing new pages, favor those formats: one new `/getting-there` route a week from

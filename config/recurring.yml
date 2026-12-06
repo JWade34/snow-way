@@ -47,6 +47,10 @@ production:
     class: AiCitationJob
     queue: default
     schedule: every sunday at 9pm America/Denver
+  backlink_snapshot:
+    class: BacklinkSnapshotJob
+    queue: default
+    schedule: every sunday at 8pm America/Denver
   growth_weekly_email:
     command: "GrowthMailer.weekly.deliver_now"
     queue: default

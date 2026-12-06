@@ -17,6 +17,15 @@ Signups from shares: <%= sb[:share_signups] %> (<%= psb[:share_signups] %>)
 Sent to forecasters: <%= sb[:forecaster_clicks].map { |k, v| "#{k} #{v}" }.join(", ") %>
 <% end -%>
 
+Growth pushes, scored since launch (db/growth_initiatives.yml):
+<% GrowthInitiative.all.each do |i| s = i.stats -%>
+<% if i.goal == "links" -%>
+  <%= i.name %>: <%= s[:quality_domains] ? "#{s[:quality_domains]} quality linking sites (was #{s[:baseline]} at launch, #{s[:all_domains]} counting spam)#{"; new: " + s[:new_this_week].first(6).join(", ") if s[:new_this_week].present?}" : s[:note] %>
+<% else -%>
+  <%= i.name %> (day <%= s[:days_live] %>): <%= s[:pages_in_search] %> pages seen in search, <%= s[:impressions] %> impressions, <%= s[:clicks] %> clicks, <%= s[:signups] %> signups, <%= s[:affiliate_clicks] %> affiliate clicks, <%= s[:ai_visits] %> AI visits. Last 7 days: <%= s[:last_7_days][:impressions] %> impressions, <%= s[:last_7_days][:clicks] %> clicks
+<% end -%>
+<% end -%>
+
 <% su = @report.signups_by_page -%>
 Signups by page this week: <%= su[:total] %> signups, <%= su[:per_100_clicks] %> per 100 search clicks<%= " (" + su[:by_platform].map { |k, v| "#{k} #{v}" }.join(", ") + ")" if su[:by_platform].any? %>
 <% su[:by_page].each do |path, n| %>  <%= path %>: <%= n %>

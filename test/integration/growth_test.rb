@@ -393,4 +393,39 @@ class GrowthTest < ActionDispatch::IntegrationTest
     assert_match "Visits from shares: 1 (0) · storm_card 1", body
     assert_match "Sent to forecasters: seth's weather reports 1", body
   end
+  test "backlink snapshot counts quality sites and lists ones that are new since last week" do
+    BacklinkSnapshot.create!(checked_on: Date.new(2026, 12, 6), referring_domains: 74, quality_domains: 1, domains: [ { "domain" => "justinmckelvey.com" } ])
+    calls = []
+    fake = lambda do |path, task|
+      calls << task
+      assert_equal "backlinks/referring_domains/live", path
+      if task[:filters]
+        { "result" => [ { "total_count" => 2, "items" => [ { "domain" => "summitdaily.com", "first_seen" => "2026-12-10 08:00:00 +00:00" }, { "domain" => "justinmckelvey.com", "first_seen" => "2026-05-06" } ] } ] }
+      else
+        { "result" => [ { "total_count" => 80 } ] }
+      end
+    end
+    AiCitations.stub(:dataforseo?, true) do
+      AiCitations.stub(:dataforseo, fake) { BacklinkSnapshot.record!(Date.new(2026, 12, 13)) }
+    end
+    snap = BacklinkSnapshot.latest
+    assert_equal [ 80, 2 ], [ snap.referring_domains, snap.quality_domains ]
+    assert_equal [ "<", 30 ], calls.last[:filters].last(2)
+    assert_equal [ "summitdaily.com" ], snap.new_domains.map { |d| d["domain"] }
+
+    links = GrowthInitiative.all.find { |i| i.goal == "links" }
+    assert_equal 2, links.stats[:quality_domains]
+    assert_equal 2 - links.baseline, links.stats[:change]
+  end
+
+  test "growth initiatives score their pages since launch and show in the Monday email" do
+    map = GrowthInitiative.all.find { |i| i.key == "snow-map" }
+    SearchStat.create!(date: map.launched_on + 1, source: "google", page: "/snow-forecast-map", query: "", clicks: 3, impressions: 40)
+    Subscriber.create!(email: "map@snowfan.net", page_path: "/snow-forecast-map", created_at: (map.launched_on + 1).noon)
+    s = map.stats(map.launched_on + 3)
+    assert_equal [ 40, 3, 1, "1 of 1" ], [ s[:impressions], s[:clicks], s[:signups], s[:pages_in_search] ]
+    body = GrowthMailer.weekly.body.encoded
+    assert_includes body, "Growth pushes, scored since launch"
+    assert_includes body, "Snow forecast map"
+  end
 end

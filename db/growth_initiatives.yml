@@ -1,0 +1,37 @@
+# Growth pushes we score every week (Monday email and /admin/loop.json "initiatives"). Add one when a push ships.
+# goal: search (pages to rank and get cited) or links (quality sites linking to snowway.app, from BacklinkSnapshot).
+# baseline: the number on launch day, so the score is a change, not a guess.
+- key: drive-routes-2026-12
+  name: 8 new drive routes (Copilot cites routes most)
+  launched_on: "2026-12-05"
+  goal: search
+  paths:
+  - /getting-there/montreal-to-mont-tremblant
+  - /getting-there/los-angeles-to-big-bear
+  - /getting-there/reno-to-mammoth
+  - /getting-there/calgary-to-lake-louise
+  - /getting-there/denver-to-beaver-creek
+  - /getting-there/new-york-to-stowe
+  - /getting-there/las-vegas-to-brian-head
+  - /getting-there/boise-to-sun-valley
+- key: snow-map
+  name: Snow forecast map
+  launched_on: "2026-12-05"
+  goal: search
+  paths:
+  - /snow-forecast-map
+- key: snow-timing-studies
+  name: When-does-it-snow data studies
+  launched_on: "2026-12-03"
+  goal: search
+  paths:
+  - /when-does-it-snow-in-colorado
+  - /when-does-it-snow-in-lake-tahoe
+  - /when-does-it-snow-in-utah
+  - /when-does-it-snow-in-washington
+  - /when-does-it-snow-in-new-england
+- key: link-outreach-2026-12
+  name: Link outreach (press, clubs, roundups; 42 emails 12/3 to 12/5)
+  launched_on: "2026-12-03"
+  goal: links
+  baseline: 5
