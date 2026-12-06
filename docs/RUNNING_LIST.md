@@ -20,6 +20,10 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 | 8 | Season scoreboard in the Monday email (shares, crews, forecaster clicks, founding members) | C | Done 12/4 |
 | 9 | Delete `APNS_ENV` on Railway (pushes retry the test server first) | J | Waiting |
 | 10 | Google Play: wait for review. Claude then checks the pre-launch report | J then C | Submitted 12/4 |
+| 11 | Put the 2.0 server changes live: merge `native-ios` into main and push (the auto-mode check blocked Claude's push, so it's Justin's command or approval). No migrations | J | Ready, 338 tests green |
+| 12 | iPhone 2.0 to TestFlight, after #11: Claude points the app at snowway.app, archives and uploads; App Store privacy answers updated (email, product interaction); submit checklist | C then J | Waiting on #11 |
+| 13 | Website matches the app (branch `web-match`, on top of `native-ios`). Crew, trip and Plan pages done (sky, glass cards, the week as bars, white buttons, who's in on top). Resort pages and homepage built but need Justin's OK (protected winners). After each ships: a week of PostHog (signups, affiliate clicks, crew and trip answers) and Search Console; A/B test the homepage and resort pages | C, J approves | Built 12/5, before/after screenshots sent |
+| 14 | Native home airport setting and resort hourly forecast + snow report in the app (still web pages with the app skin) | C | Next |
 
 ## Next (before the January search peak)
 
