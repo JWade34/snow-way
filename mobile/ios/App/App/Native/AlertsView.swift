@@ -77,7 +77,8 @@ final class AlertsStore {
         defer { busy.remove(alert.id) }
         failedAction = !(await NativeAlerts.enable(resortId: resortId, threshold: threshold, overnight: overnight))
         if let s = await NativeAlerts.settings() { settings = s }
-        Analytics.capture("alert_tuned", ["threshold": threshold ?? 0, "overnight": overnight ?? false])
+        Analytics.capture("plus_feature_used", ["feature": overnight != nil ? "overnight" : "inches",
+                                                 "threshold": threshold ?? 0, "overnight": overnight ?? false])
     }
 
     func set(_ setting: String, on: Bool) async {
@@ -326,7 +327,7 @@ struct AlertsView: View {
             }
             Button {
                 if NativeAlerts.canAddResortAlert || store.resorts.count < NativeAlerts.freeResortAlerts { adding = true }
-                else { plusFrom = "alerts" } // a 4th resort: Plus follows every resort
+                else { PlusStore.gate("alerts_limit"); plusFrom = "alerts_limit" } // a 4th resort: Plus follows every resort
             } label: {
                 Label("Add a resort", systemImage: "plus.circle.fill").font(.body.weight(.semibold)).foregroundStyle(.white)
                     .frame(maxWidth: .infinity, alignment: .leading).padding(.vertical, 14)
@@ -351,10 +352,11 @@ struct AlertsView: View {
                         }
                     } label: { tuningPill("snowflake", "\(inches)″+ in 3 days", on: true, locked: false) }
                 } else {
-                    Button { plusFrom = "alerts" } label: { tuningPill("snowflake", "\(inches)″+ in 3 days", on: true, locked: true) }
+                    Button { PlusStore.gate("alerts_inches"); plusFrom = "alerts_inches" } label: { tuningPill("snowflake", "\(inches)″+ in 3 days", on: true, locked: true) }
                 }
                 Button {
-                    if plus.isActive { Task { await store.update(alert, overnight: !overnight) } } else { plusFrom = "alerts" }
+                    if plus.isActive { Task { await store.update(alert, overnight: !overnight) } }
+                    else { PlusStore.gate("alerts_overnight"); plusFrom = "alerts_overnight" }
                 } label: { tuningPill("sunrise.fill", "5 AM overnight total", on: overnight && plus.isActive, locked: !plus.isActive) }
             }
             .buttonStyle(.plain)

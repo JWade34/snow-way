@@ -25,6 +25,7 @@ enum Analytics {
         properties["$lib"] = "snowway-ios"
         properties["app_version"] = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
         properties["pass"] = PassChoice.saved.rawValue
+        properties["plus"] = UserDefaults.standard.bool(forKey: "snowway.plus") // every event splits by Plus vs free
         #if DEBUG
         // Test builds only print, so they never mix into the real numbers (SNOWWAY_ANALYTICS=1 sends for real).
         guard ProcessInfo.processInfo.environment["SNOWWAY_ANALYTICS"] != nil else {

@@ -143,8 +143,8 @@ struct ResortDetailView: View {
         .sensoryFeedback(.success, trigger: alertOn) { _, on in on }
         .sheet(item: $stayURL) { url in SafariSheet(url: url).ignoresSafeArea() }
         .sheet(item: $outside) { url in SafariSheet(url: url).ignoresSafeArea() }
-        .sheet(isPresented: $showPlus) { PlusSheet(from: "alerts") }
-        .sheet(isPresented: $showPlusForecast) { PlusSheet(from: "forecast") }
+        .sheet(isPresented: $showPlus) { PlusSheet(from: "alerts_limit") }
+        .sheet(isPresented: $showPlusForecast) { PlusSheet(from: "forecast_hourly") }
         .sheet(isPresented: $showingGear) {
             if let f = forecast, let gear = f.gear { GearSheet(resort: f.name, slug: f.slug, gear: gear) }
         }
@@ -234,9 +234,11 @@ struct ResortDetailView: View {
                     alertFailed = true
                 }
             } else if !NativeAlerts.canAddResortAlert {
+                PlusStore.gate("alerts_limit")
                 showPlus = true // a 4th resort: Plus follows every resort
             } else if await NativeAlerts.enable(resortId: id) {
                 NativeAlerts.resortAlertCount += 1
+                if NativeAlerts.resortAlertCount > NativeAlerts.freeResortAlerts { Analytics.capture("plus_feature_used", ["feature": "extra_resort_alert"]) }
                 withAnimation(.snappy) { alertOn = true }
                 Analytics.capture("alert_turned_on", ["resort": f.slug, "from": "resort"])
             } else {
@@ -508,7 +510,7 @@ struct ResortDetailView: View {
                         if !plusActive && all.count > blocks.count {
                             // The rest of the two weeks, with how much snow is in it, behind one tap.
                             let later = all.dropFirst(blocks.count).reduce(0) { $0 + $1.snowIn }
-                            Button { showPlusForecast = true } label: {
+                            Button { PlusStore.gate("forecast_hourly"); showPlusForecast = true } label: {
                                 VStack(spacing: 6) {
                                     Text("PLUS").font(.system(size: 10, weight: .heavy)).foregroundStyle(Brand.ink)
                                         .padding(.horizontal, 6).padding(.vertical, 2).background(Brand.snow, in: Capsule())

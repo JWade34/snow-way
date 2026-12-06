@@ -48,7 +48,11 @@ final class PlusStore {
         activePlan = plan
         isActive = plan != nil
         UserDefaults.standard.set(isActive, forKey: "snowway.plus")
-        if isActive != was { Analytics.capture(isActive ? "plus_active" : "plus_ended", ["plan": plan ?? ""]) }
+        if isActive != was {
+            // On the person too, so any PostHog chart can split Plus vs free.
+            Analytics.capture(isActive ? "plus_active" : "plus_ended",
+                              ["plan": plan ?? "", "$set": ["plus": isActive, "plus_plan": plan ?? "none"]])
+        }
     }
 
     func loadLifetime() async {
@@ -58,7 +62,9 @@ final class PlusStore {
     func buyLifetime() async -> Bool {
         guard let product = lifetimeProduct else { return false }
         Analytics.capture("plus_purchase_started", ["plan": "lifetime"])
-        guard case .success(.verified(let t)) = try? await product.purchase() else { return false }
+        let result = try? await product.purchase(options: Self.purchaseOptions)
+        Analytics.capture("plus_purchase_result", ["plan": "lifetime", "result": Self.describe(result)])
+        guard case .success(.verified(let t)) = result else { return false }
         await t.finish()
         await refresh()
         Analytics.capture("plus_purchased", ["plan": "lifetime"])
@@ -68,7 +74,28 @@ final class PlusStore {
     func restore() async {
         try? await AppStore.sync()
         await refresh()
+        Analytics.capture("plus_restore", ["found": isActive])
     }
+
+    // Ties each purchase to this install, so Apple's server notices (renewals, cancels, refunds) reach the same
+    // PostHog person as the app's own events.
+    static var purchaseOptions: Set<Product.PurchaseOption> {
+        UUID(uuidString: Analytics.installId).map { [.appAccountToken($0)] } ?? []
+    }
+
+    static func describe(_ r: Product.PurchaseResult?) -> String {
+        switch r {
+        case .success(.verified): "success"
+        case .success(.unverified): "unverified"
+        case .userCancelled: "cancelled"
+        case .pending: "pending"
+        case .none: "failed"
+        @unknown default: "other"
+        }
+    }
+
+    // Someone reached for something Plus does: the gate, before the sheet opens.
+    static func gate(_ name: String) { Analytics.capture("plus_gate_hit", ["gate": name]) }
 }
 
 // What Plus adds, in one place: the subscribe sheet and the profile card both read it.
@@ -90,15 +117,17 @@ struct PlusSheet: View {
     @State private var plus = PlusStore.shared
     @State private var buying = false
     @State private var welcomed = false
+    @State private var purchased = false
+    @State private var opened = Date.now
     @Environment(\.dismiss) private var dismiss
 
     // The headline matches the moment that opened the sheet.
     private var headline: String {
         switch from {
-        case "alerts": "Get the 5 AM call for every mountain"
+        case _ where from.hasPrefix("alerts"): "Get the 5 AM call for every mountain"
         case "season": "Your season, run by run"
         case "health": "See your heart on every run"
-        case "forecast": "Two weeks, hour by hour"
+        case _ where from.hasPrefix("forecast"): "Two weeks, hour by hour"
         default: "Go deeper on every storm"
         }
     }
@@ -162,19 +191,38 @@ struct PlusSheet: View {
                 .padding(.bottom, 6)
             }
         }
+        .inAppPurchaseOptions { _ in PlusStore.purchaseOptions }
+        .onInAppPurchaseStart { product in
+            Analytics.capture("plus_purchase_started", ["from": from, "plan": product.id])
+        }
         .onInAppPurchaseCompletion { product, result in
+            let outcome: Product.PurchaseResult? = try? result.get()
+            Analytics.capture("plus_purchase_result", ["from": from, "plan": product.id, "result": PlusStore.describe(outcome)])
             if case .success(.success(let verification)) = result {
                 await plus.refresh()
+                var trial = false
                 if case .verified(let t) = verification, t.offerType == .introductory { // a free trial started
+                    trial = true
                     PlusReminder.schedule(trialEnds: t.expirationDate)
+                    Analytics.capture("trial_started", ["from": from, "plan": product.id])
                 }
-                Analytics.capture("plus_purchased", ["from": from, "plan": product.id])
+                purchased = true
+                Analytics.capture("plus_purchased", ["from": from, "plan": product.id, "trial": trial,
+                                                     "price": NSDecimalNumber(decimal: product.price).doubleValue,
+                                                     "currency": product.priceFormatStyle.currencyCode,
+                                                     "seconds_to_buy": Int(Date.now.timeIntervalSince(opened))])
                 withAnimation(.snappy) { welcomed = true }
             }
         }
         .tint(Brand.snow)
         .preferredColorScheme(.dark)
-        .onAppear { Analytics.capture("paywall_shown", ["from": from]) }
+        .onAppear {
+            opened = .now
+            Analytics.capture("paywall_shown", ["from": from])
+        }
+        .onDisappear {
+            Analytics.capture("paywall_closed", ["from": from, "purchased": purchased, "seconds_open": Int(Date.now.timeIntervalSince(opened))])
+        }
     }
 
     private func step(_ symbol: String, _ when: String, _ what: String, last: Bool) -> some View {
@@ -520,7 +568,7 @@ struct ProfileView: View {
                 }
                 Text("You already get a lot, free. Plus goes deeper.").font(.subheadline).foregroundStyle(Brand.muted)
                 PlusCompare()
-                Button { showPlus = true } label: { Text("See Plus") }
+                Button { PlusStore.gate("profile_card"); showPlus = true } label: { Text("See Plus") }
                     .buttonStyle(PrimaryButtonStyle())
             }
             .padding(16).glassCard(20)
