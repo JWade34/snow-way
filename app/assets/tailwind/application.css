@@ -156,10 +156,11 @@ a[href$="/affiliate-disclosure"]:hover { opacity: 0.8; }
   content: ""; position: absolute; inset: 0 0 auto 0; height: 560px; z-index: -1; pointer-events: none;
   background: linear-gradient(180deg, var(--sky-top) 0, var(--sky-mid) 260px, rgba(15, 23, 42, 0) 560px);
 }
-.sky-storm { --sky-top: #3b4a6b; --sky-mid: #1e293b; }
-.sky-snowing { --sky-top: #2b4f7a; --sky-mid: #172a46; }
-.sky-bluebird { --sky-top: #1d6fb8; --sky-mid: #123a66; }
-.sky-cloudy { --sky-top: #334155; --sky-mid: #1e293b; }
+/* Kept dark (Justin, 12/5: the dark site reads best on a phone): the snow only tints the top of the page. */
+.sky-storm { --sky-top: #27334e; --sky-mid: #172033; }
+.sky-snowing { --sky-top: #1e3656; --sky-mid: #13223a; }
+.sky-bluebird { --sky-top: #174878; --sky-mid: #112d50; }
+.sky-cloudy { --sky-top: #232f42; --sky-mid: #182235; }
 .glass {
   background-color: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.13); border-radius: 1.5rem;
   -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
