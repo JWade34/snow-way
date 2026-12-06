@@ -98,13 +98,10 @@ page views). The page converts; the first glance (icon, name, subtitle, first 3 
 (lock screen alert with the real alert picture)  4. The deepest snow near you  5. Ski with your whole crew  6. Pick the
 best weekend to go (Plan).
 
-**Subtitle** (30 max), recommended: `Powder Alerts for Your Pass` (27). Says what you get and who it's for (Epic, Ikon,
-Indy skiers). Keeps "powder" and "alerts" in the indexed subtitle; "report" moves to the keyword field.
-Alternative that keeps today's words: `Snow Report & Powder Alerts` (live now).
-**Judgment:** Apple can't A/B test the subtitle, so watch impressions and page views for 2 weeks after the change.
+**Subtitle** (30 max): keep `Snow Report & Powder Alerts` (live). Justin, 12/5: "for your pass" would turn away skiers
+without a pass. The current line is for everyone and holds the two strongest search phrases. The screenshots carry the pitch.
 
-**Keywords** with that subtitle (95 characters): `epic,ikon,indy,report,resort,conditions,snowboard,snowfall,colorado,utah,tahoe,crew,trip,skiing`
-(drops "pass", now in the subtitle, and "storm").
+**Keywords:** the 1.0.3 string above stands.
 
 **Promotional text** (170 max, no review needed, 163 characters):
 > Rebuilt for 2.0: hour-by-hour forecasts, storm alerts that tell you first, and trip planning for your whole crew. Every ski resort ranked by the snow coming. Free.
