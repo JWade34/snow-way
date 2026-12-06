@@ -35,10 +35,11 @@ module AppLook
     # Text at x, y (top left, or top right with align: :right, or centered on x with :center). gradient: true fades
     # the glyphs white to ice to cyan from top to bottom, like the app's big numbers. Returns the text's size.
     def text(str, x, y, size:, weight: "Bold", color: WHITE, width: nil, align: :left, gradient: false, opacity: 1.0)
+      gradient = [ WHITE, ICE, SNOW ] if gradient == true
       t = glyphs(str, size, weight, width: width)
       alpha = t.extract_band(3)
       alpha = (alpha * opacity).cast(:uchar) if opacity < 1
-      fill = gradient ? fade(t.width, t.height, [ WHITE, ICE, SNOW ]) : solid(t.width, t.height, color)
+      fill = gradient ? fade(t.width, t.height, gradient) : solid(t.width, t.height, color)
       x -= t.width if align == :right
       x -= t.width / 2 if align == :center
       paste(fill.bandjoin(alpha), x, y)
@@ -50,7 +51,7 @@ module AppLook
     # A mountain range across the bottom. points: [x as a share of the width, height in px from the bottom], peaks and
     # saddles in order; straight slopes between them with a little smoothed roughness. snow: how deep the white caps are
     # (0 for none), and only the high ground gets it, so a bigger storm reads as more snow on the peaks.
-    def mountains(points, color:, snow: 0, seed: 1)
+    def mountains(points, color:, snow: 0, seed: 1, snow_color: WHITE)
       rng = Random.new(seed)
       pts = points.map { |px, h| [ px * @width, h.to_f ] }
       pts = [ [ -10.0, pts.first[1] ] ] + pts + [ [ @width + 10.0, pts.last[1] ] ]
@@ -80,7 +81,7 @@ module AppLook
       end
       under = Vips::Image.new_from_array([ bottom ]).cast(:float).replicate(1, @height)
       cap = ((y >= ridge) & (y < under)).ifthenelse(255, 0).cast(:uchar)
-      paste(solid(@width, @height, WHITE).bandjoin((cap * 0.94).cast(:uchar)), 0, 0)
+      paste(solid(@width, @height, snow_color).bandjoin((cap * 0.94).cast(:uchar)), 0, 0)
     end
 
     # Big soft flakes up front (blurred), for depth. More for a bigger storm.

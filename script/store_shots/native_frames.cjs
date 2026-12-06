@@ -12,8 +12,8 @@ const [raw, out, rawPad] = process.argv.slice(2)
 const ALERT = { title: 'Mt. Baker: 50" in the next 7 days', body: 'Snow starts Monday around 5 PM. Tuesday is the big day, about 22".' }
 
 const DEVICES = [
-  { key: "ios2-6.9", W: 1320, H: 2868, raw, frame: "phone", h1: 122, sub: 50, top: 860, dw: 1060, pad: 170 },
-  { key: "ios2-duo-outer", W: 1398, H: 2034, raw, frame: "phone", h1: 104, sub: 44, top: 600, dw: 940, pad: 120 },
+  { key: "ios2-6.9", W: 1320, H: 2868, raw, frame: "phone", h1: 122, sub: 50, top: 760, dw: 1060, pad: 170 },
+  { key: "ios2-duo-outer", W: 1398, H: 2034, raw, frame: "phone", h1: 104, sub: 44, top: 540, dw: 940, pad: 120 },
   { key: "ios2-duo-inner", W: 2007, H: 2853, raw: rawPad, frame: "fold", h1: 150, sub: 60, top: 820, dw: 1700, pad: 190 },
   { key: "ios2-ipad-13", W: 2064, H: 2752, raw: rawPad, frame: "tablet", h1: 150, sub: 60, top: 780, dw: 1760, pad: 180 },
 ]
@@ -24,12 +24,12 @@ const icon = uri("public/icon.png")
 
 // Headline (one word in cyan), the line under it, and what's on the phone.
 const SLIDES = [
-  { name: "powder", h1: "Where's the <em>powder</em> this week?", sub: "Every ski resort ranked by the snow that's coming." },
-  { name: "resort", h1: "See the storm <em>before</em> it hits", sub: "Day by day and hour by hour, mid-mountain and summit." },
+  { name: "powder", pop: [48, 905, 1272, 1640], h1: "Where's the <em>powder</em> this week?", sub: "Every ski resort ranked by the snow that's coming." },
+  { name: "resort", pop: [20, 700, 1300, 1170], h1: "See the storm <em>before</em> it hits", sub: "Day by day and hour by hour, mid-mountain and summit." },
   { name: "alert", h1: "Know first when it <em>dumps</em>", sub: "An alert when a big storm lines up at your mountain.", lock: true },
-  { name: "near", h1: "The deepest snow <em>near you</em>", sub: "Every resort within a drive, most snow first." },
-  { name: "crewdetail", h1: "Ski with your <em>whole crew</em>", sub: "One link for the group chat. See where you can all ski." },
-  { name: "plan", h1: "Pick the <em>best weekend</em> to go", sub: "Pick your dates. We rank where the snow will be." },
+  { name: "near", pop: [48, 690, 1272, 1245], h1: "The deepest snow <em>near you</em>", sub: "Every resort within a drive, most snow first." },
+  { name: "crewdetail", pop: [48, 885, 1272, 1525], k: 1.1, h1: "Ski with your <em>whole crew</em>", sub: "One link for the group chat. See where you can all ski." },
+  { name: "plan", pop: [48, 545, 1272, 1100], k: 1.1, h1: "Pick the <em>best weekend</em> to go", sub: "Pick your dates. We rank where the snow will be." },
 ]
 
 const flakes = Array.from({ length: 90 }, (_, i) => {
@@ -59,6 +59,20 @@ const lockScreen = (d) => `<div class="lock" style="zoom:${(d.dw - 2 * bez(d)) /
     <p>Mt. Baker, Whistler Blackcomb and Crystal Mountain lead the week.</p>
   </div></div>`
 
+// The key card, lifted out of the phone: bigger, with a cyan glow, over the same spot on the screen.
+const popOut = (s, d) => {
+  if (!s.pop || d.frame !== "phone") return ""
+  const [x1, y1, x2, y2] = s.pop, k = s.k || 1.24
+  const f = (d.dw - 2 * bez(d)) / 1320 // screen pixels per capture pixel
+  const w = (x2 - x1) * f * k, h = (y2 - y1) * f * k
+  const left = (d.W - d.dw) / 2 + bez(d) + x1 * f - ((x2 - x1) * f * (k - 1)) / 2
+  const top = d.top + bez(d) + y1 * f - 6 // grows down and sideways, never over the text above it
+  const img = uri(path.join(d.raw, s.name + ".png"))
+  return `<div class="pop" style="left:${left}px;top:${top}px;width:${w}px;height:${h}px;
+    background-image:url(${img});background-size:${1320 * f * k}px auto;background-position:${-x1 * f * k}px ${-y1 * f * k}px;
+    border-radius:${Math.round(34 * f * k)}px"></div>`
+}
+
 const bez = (d) => (d.frame === "phone" ? Math.round(d.dw * 0.0245) : Math.round(d.dw * 0.02))
 const page = (s, d) => `<!doctype html><html><head><style>
 @font-face { font-family: Jakarta; src: url(${font}) format("woff2"); font-weight: 200 800; }
@@ -79,6 +93,10 @@ h1 em { font-style: normal; background: linear-gradient(180deg, #fff 0%, #a5f3fc
 .screen { position: relative; width: 100%; height: 100%;
   border-radius: ${d.frame === "phone" ? Math.round(d.dw * 0.119) : Math.round(d.dw * 0.035)}px; overflow: hidden; background: #0f172a; }
 .screen > img.app { width: 100%; display: block; }
+.pop { position: absolute; z-index: 5; background-repeat: no-repeat;
+  box-shadow: 0 0 0 3px rgba(103,232,249,.55), 0 30px 90px rgba(0,0,0,.55), 0 0 140px rgba(34,211,238,.45); }
+.halo { position: absolute; z-index: 1; left: 50%; transform: translateX(-50%); width: 120%; height: 900px; top: ${d.top - 200}px;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(34,211,238,.22), rgba(34,211,238,0)); pointer-events: none; }
 .crease { position: absolute; z-index: 4; top: 0; bottom: 0; left: 50%; width: 3px; transform: translateX(-50%);
   background: linear-gradient(90deg, rgba(0,0,0,.25), rgba(255,255,255,.08), rgba(0,0,0,.25)); }
 .lock { position: absolute; top: 0; left: 0; width: ${d.frame === "phone" ? 1008 : 1500}px; height: 4000px; }
@@ -100,9 +118,9 @@ h1 em { font-style: normal; background: linear-gradient(180deg, #fff 0%, #a5f3fc
 .acts div { padding: 36px 42px; font-size: 42px; font-weight: 600; border-top: 2px solid rgba(148,163,184,.2); }
 .acts div:first-child { border-top: 0; }
 </style></head><body>
-<div class="flakes">${flakes}</div>${ridge}
+<div class="flakes">${flakes}</div>${ridge}<div class="halo"></div>
 <div class="copy"><h1>${s.h1}</h1><div class="sub">${s.sub}</div></div>
-<div class="phone"><div class="screen">${s.lock ? lockScreen(d) : `<img class="app" src="${uri(path.join(d.raw, s.name + ".png"))}">`}${d.frame === "fold" ? '<div class="crease"></div>' : ""}</div></div>
+<div class="phone"><div class="screen">${s.lock ? lockScreen(d) : `<img class="app" src="${uri(path.join(d.raw, s.name + ".png"))}">`}${d.frame === "fold" ? '<div class="crease"></div>' : ""}</div></div>${popOut(s, d)}
 </body></html>`
 
 ;(async () => {
