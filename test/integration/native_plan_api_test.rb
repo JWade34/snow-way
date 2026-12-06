@@ -26,6 +26,31 @@ class NativePlanApiTest < ActionDispatch::IntegrationTest
     assert body["date_options"].any?
   end
 
+  test "picks are open resorts in season, and the same snow ranks the closest first" do
+    travel_to Date.new(2026, 12, 10) do
+      starts = Date.current + 2
+      alyeska = resorts(:alyeska)
+      far_south = Resort.create!(name: "Cerro Test", slug: "cerro-test", state_province: "Tierra del Fuego", country: "Argentina",
+                                 latitude: -54.7, longitude: -68.0, nearest_airport_code: "USH", opening_status: "opened", opening_date: Date.new(2026, 6, 15))
+      [ @vail, alyeska, far_south ].each { |r| r.snow_forecasts.create!(forecast_date: starts, snowfall_inches: 6) }
+      @vail.update!(opening_status: "opened", opening_date: Date.new(2026, 11, 20))
+      alyeska.update!(opening_status: "opened", opening_date: Date.new(2026, 11, 28))
+      later = resorts(:breckenridge)
+      later.update!(opening_status: "scheduled", opening_date: starts + 5)
+      later.snow_forecasts.create!(forecast_date: starts, snowfall_inches: 20)
+
+      params = { starts_on: starts.iso8601, ends_on: (starts + 1).iso8601 }
+      get "/api/app/plan", params: params.merge(lat: 39.7, lng: -105.0) # Denver
+      slugs = response.parsed_body["picks"].map { |p| p["slug"] }
+      assert_equal %w[vail alyeska], slugs.first(2), "same snow: the closer one first"
+      assert_not_includes slugs, "cerro-test", "the other hemisphere's summer"
+      assert_not_includes slugs, later.slug, "opens after the trip starts"
+
+      get "/api/app/plan", params: params.merge(lat: 61.2, lng: -149.9) # Anchorage
+      assert_equal "alyeska", response.parsed_body["picks"].first["slug"]
+    end
+  end
+
   test "a typed resort leads as your pick, and a miss says so" do
     get "/api/app/plan", params: { where: "Vail" }
     body = response.parsed_body

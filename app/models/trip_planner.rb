@@ -32,8 +32,9 @@ class TripPlanner
   attr_reader :starts_on, :ends_on
 
   # where: a resort (it leads, with the best others in its state after it) or a state/province (ranks only there).
-  def initialize(starts_on:, ends_on:, crew: nil, pass: nil, resort: nil, state: nil)
-    @starts_on, @ends_on, @crew, @pass, @resort, @state = starts_on, ends_on, crew, pass, resort, state
+  # near: [lat, lng] of whoever is asking. Resorts with the same snow then rank closest first.
+  def initialize(starts_on:, ends_on:, crew: nil, pass: nil, resort: nil, state: nil, near: nil)
+    @starts_on, @ends_on, @crew, @pass, @resort, @state, @near = starts_on, ends_on, crew, pass, resort, state, near
   end
 
   # What someone typed in "Where": [resort, nil], [nil, state] or [nil, nil] for anywhere.
@@ -57,8 +58,15 @@ class TripPlanner
       pick = pick_for(r)
       next if pick.value.nil? || (!forecast? && pick.value.zero?)
       next if pick.covered.zero? && group_passes.compact.any?
+      next unless in_season?(r) # lifts are closed (the other hemisphere's summer)
+      next if open_by_start?(r) == false # known not to be open yet on day one
       pick
-    }.sort_by { |p| [ p.everyone? ? 0 : 1, -p.value, p.resort.name ] }
+    }
+    # Early season (October to December), only resorts we know are open, or will be by day one. Ones with no opening
+    # news fill in only when none are known open, e.g. a state of small hills nobody reports on. From January on,
+    # nearly everything is running, so no news is fine.
+    known = early_season? ? ranked.select { |p| open_by_start?(p.resort) } : []
+    ranked = (known.any? ? known : ranked).sort_by { |p| [ p.everyone? ? 0 : 1, -p.value, miles(p.resort), p.resort.name ] }
     ([ (pick_for(@resort) if @resort) ].compact + ranked).first(limit)
   end
 
@@ -70,6 +78,28 @@ class TripPlanner
   end
 
   private
+
+  def in_season?(r)
+    months = (starts_on..ends_on).map(&:month).uniq
+    (months & r.ski_season_months).any?
+  end
+
+  # true: open now, or set to open by the first day. false: known to open later (or delayed with no date).
+  # nil: no opening news for this resort.
+  def open_by_start?(r)
+    case r.opening_status
+    when "opened" then true
+    when "scheduled" # a date already behind us that nobody confirmed is no news
+      r.opening_date.present? && r.opening_date >= Date.current ? r.opening_date <= starts_on : nil
+    when "delayed" then r.opening_date.present? && r.opening_date > Date.current && r.opening_date <= starts_on
+    end
+  end
+
+  def early_season? = [ 10, 11, 12 ].include?(starts_on.month)
+
+  def miles(r)
+    @near && r.latitude ? r.miles_from(*@near) : 0
+  end
 
   def forecast_totals
     SnowForecast.where(forecast_date: starts_on..ends_on).group(:resort_id).sum(:snowfall_inches)

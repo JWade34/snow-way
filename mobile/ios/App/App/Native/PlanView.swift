@@ -1,3 +1,4 @@
+import CoreLocation
 import SwiftUI
 
 // The Plan tab, native: "where should we go, and when?" Your crew trips first, then the planner (dates, where, who's
@@ -98,6 +99,7 @@ final class PlanStore {
     var place = "" // "" = anywhere
     var crewToken: String? // nil = just me
     var pass: PassChoice = .saved
+    private let near = CLLocationManager().location?.coordinate ?? TimeZoneCity.guess().coordinate // read once per launch
 
     // The last answer to the current question is on screen before the first frame; load() then only asks the
     // server when it's due.
@@ -123,6 +125,10 @@ final class PlanStore {
         if !place.isEmpty { items.append(URLQueryItem(name: "where", value: place)) }
         if let crewToken { items.append(URLQueryItem(name: "crew", value: crewToken)) }
         else if let p = pass.apiValue { items.append(URLQueryItem(name: "pass", value: p)) }
+        // Roughly where you are (the last fix if location is on, else the time zone's city), to the nearest ~7 miles:
+        // resorts with the same snow then rank closest first.
+        items += [URLQueryItem(name: "lat", value: String(format: "%.1f", near.latitude)),
+                  URLQueryItem(name: "lng", value: String(format: "%.1f", near.longitude))]
         return items
     }
 
@@ -264,8 +270,8 @@ struct PlanView: View {
                     results
                     if let g = store.guides { guides(g).id("guides") }
                 }
-                .padding(.vertical)
-                .padding(.bottom, 24)
+                .padding(.top, 4)
+                .padding(.bottom, 40)
                 .readableColumn()
             }
             #if DEBUG
@@ -395,14 +401,28 @@ struct PlanView: View {
 
     // Three rows you can tap: When, Where, Who. Most people never change them, so they read as the question the
     // picks below answer; each row opens its choices.
+    // One slim bar, three parts side by side (the rows come back at the biggest text sizes, where they'd squeeze).
     private var planner: some View {
         VStack(alignment: .leading, spacing: 10) {
-            VStack(spacing: 0) {
-                whenToken
-                Divider().overlay(.white.opacity(0.12)).padding(.leading, 56)
-                whereToken
-                Divider().overlay(.white.opacity(0.12)).padding(.leading, 56)
-                whoToken
+            Group {
+                if typeSize.isAccessibilitySize {
+                    VStack(spacing: 0) {
+                        whenToken(compact: false)
+                        Divider().overlay(.white.opacity(0.12)).padding(.leading, 56)
+                        whereToken(compact: false)
+                        Divider().overlay(.white.opacity(0.12)).padding(.leading, 56)
+                        whoToken(compact: false)
+                    }
+                } else {
+                    HStack(spacing: 0) {
+                        whenToken(compact: true)
+                        Divider().overlay(.white.opacity(0.14)).padding(.vertical, 12)
+                        whereToken(compact: true)
+                        Divider().overlay(.white.opacity(0.14)).padding(.vertical, 12)
+                        whoToken(compact: true)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                }
             }
             .glassCard(22)
             .padding(.horizontal)
@@ -419,16 +439,20 @@ struct PlanView: View {
         return w.label
     }
 
-    private var whenToken: some View {
-        Button { choosingDates = true } label: { PlannerRow(label: "When", value: whenText, symbol: "calendar") }
+    private func whenToken(compact: Bool) -> some View {
+        Button { choosingDates = true } label: {
+            if compact { PlannerChip(label: "When", value: whenText) } else { PlannerRow(label: "When", value: whenText, symbol: "calendar") }
+        }
             .buttonStyle(.plain)
             .accessibilityLabel("When: \(whenText)")
             .accessibilityHint("Pick a weekend or your own dates")
     }
 
-    private var whereToken: some View {
+    private var whereText: String { store.place.isEmpty || store.feed?.whereMissed == true ? "Anywhere" : store.place }
+
+    private func whereToken(compact: Bool) -> some View {
         Button { choosingPlace = true } label: {
-            PlannerRow(label: "Where", value: store.place.isEmpty || store.feed?.whereMissed == true ? "Anywhere" : store.place, symbol: "mappin.and.ellipse")
+            if compact { PlannerChip(label: "Where", value: whereText) } else { PlannerRow(label: "Where", value: whereText, symbol: "mappin.and.ellipse") }
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Where: \(store.place.isEmpty ? "anywhere" : store.place)")
@@ -442,7 +466,13 @@ struct PlanView: View {
         return store.pass == .all ? "Just me, any mountain" : "Just me, on \(store.pass.label)"
     }
 
-    private var whoToken: some View {
+    // The short form for the slim bar.
+    private var whoShort: String {
+        if let t = store.crewToken, let crew = crews.crews.first(where: { $0.token == t }) { return crew.name }
+        return store.pass == .all ? "Just me" : "Me, \(store.pass.label)"
+    }
+
+    private func whoToken(compact: Bool) -> some View {
         Menu {
             Section("Just me, on my pass") {
                 ForEach(PassChoice.allCases) { choice in
@@ -469,7 +499,7 @@ struct PlanView: View {
                 }
             }
         } label: {
-            PlannerRow(label: "Who", value: whoText, symbol: "person.2.fill")
+            if compact { PlannerChip(label: "Who", value: whoShort) } else { PlannerRow(label: "Who", value: whoText, symbol: "person.2.fill") }
         }
         .accessibilityLabel("Who's going: \(whoText)")
         .accessibilityHint("Just you on a pass, or one of your crews")
@@ -869,7 +899,26 @@ private struct DatesPicker: View {
     }
 }
 
-// One tappable part of the planner sentence: the word in a soft pill with a small arrow.
+// One part of the slim planner bar: a small label with a down arrow, the choice under it.
+private struct PlannerChip: View {
+    let label: String
+    let value: String
+    var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            HStack(spacing: 3) {
+                Text(label).textCase(.uppercase)
+                Image(systemName: "chevron.down").imageScale(.small)
+            }
+            .font(.caption2.weight(.bold)).foregroundStyle(Brand.label)
+            Text(value).font(.subheadline.weight(.bold)).foregroundStyle(.white)
+                .lineLimit(1).minimumScaleFactor(0.75)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 14).padding(.vertical, 12)
+        .contentShape(Rectangle())
+    }
+}
+
 // One row of the planner card: an icon, a small label, the choice, and a chevron.
 private struct PlannerRow: View {
     let label: String

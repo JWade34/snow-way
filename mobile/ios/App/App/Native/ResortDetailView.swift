@@ -149,12 +149,22 @@ struct ResortDetailView: View {
     }
 
     @ViewBuilder private func footer(_ f: ResortForecast) -> some View {
+        // A real row, the same size as Flights: what to bring for this week's weather, on the full page.
         Button { AppShell.openWeb("/resorts/\(f.slug)") } label: {
-            Label("Gear for this week and the full page", systemImage: "safari")
-                .font(.subheadline.weight(.semibold))
+            HStack(spacing: 12) {
+                Image(systemName: "backpack.fill").font(.title3).foregroundStyle(.white).frame(width: 30)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Gear for this week").font(.body.weight(.semibold)).foregroundStyle(.white)
+                    Text("What to bring, and the full resort page").font(.footnote).foregroundStyle(Brand.label)
+                }
+                Spacer(minLength: 4)
+                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Brand.muted)
+            }
+            .padding(16)
+            .contentShape(Rectangle())
         }
-        .tint(.white)
-        .frame(maxWidth: .infinity)
+        .buttonStyle(.plain)
+        .glassCard(22)
         UpdatedLine(date: NativeAPI.parseStamp(f.updatedAt)).frame(maxWidth: .infinity)
     }
 
@@ -443,11 +453,13 @@ struct ResortDetailView: View {
                 .font(.footnote.weight(.semibold)).foregroundStyle(Brand.amber)
             }
             (typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))) {
-                Button { openStay(stay(f, from: "resort")) } label: {
-                    Label("Places to stay", systemImage: "bed.double.fill").font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: .infinity).padding(.vertical, 6)
+                if f.stormStay == nil { // with a storm, the storm card above is the one way to rooms
+                    Button { openStay(stay(f, from: "resort")) } label: {
+                        Label("Places to stay", systemImage: "bed.double.fill").font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity).padding(.vertical, 6)
+                    }
+                    .glassButton()
                 }
-                .glassButton()
                 ShareLink(item: NativeAPI.shareURL("/resorts/\(f.slug)"), message: Text(shareLine(f))) {
                     Label("Send to crew", systemImage: "person.2.fill").font(.subheadline.weight(.semibold))
                         .frame(maxWidth: .infinity).padding(.vertical, 6)
@@ -511,14 +523,21 @@ struct ResortDetailView: View {
                     }) }
                 ].compactMap { $0 }
                 if !links.isEmpty {
-                    HStack(spacing: 8) {
+                    // Icon over the word, so three fit side by side with every word whole.
+                    HStack(spacing: 10) {
                         ForEach(links, id: \.0) { title, symbol, go in
                             Button(action: go) {
-                                Label(title, systemImage: symbol).font(.subheadline.weight(.semibold)).labelStyle(.titleAndIcon)
-                                    .lineLimit(1).minimumScaleFactor(0.8)
-                                    .frame(maxWidth: .infinity).padding(.vertical, 4)
+                                VStack(spacing: 6) {
+                                    Image(systemName: symbol).font(.title3)
+                                    Text(title).font(.footnote.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.85)
+                                }
+                                .foregroundStyle(.white)
+                                .frame(maxWidth: .infinity).padding(.vertical, 12)
+                                .background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(.white.opacity(0.12)))
+                                .contentShape(Rectangle())
                             }
-                            .glassButton()
+                            .buttonStyle(.plain)
                         }
                     }
                 }

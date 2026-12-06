@@ -110,7 +110,8 @@ module Api
       resort, state = TripPlanner.resolve_where(where)
       crew = Crew.includes(:members).find_by(token: params[:crew].to_s) if params[:crew].to_s.match?(/\A[a-z0-9]{8}\z/)
       pass = params[:pass].presence_in(Resort::PICKABLE_PASSES.keys)
-      planner = TripPlanner.new(starts_on: chosen.starts_on, ends_on: chosen.ends_on, crew: crew, pass: pass, resort: resort, state: state)
+      near = [ params[:lat].to_f, params[:lng].to_f ] if params[:lat].present? && params[:lng].present?
+      planner = TripPlanner.new(starts_on: chosen.starts_on, ends_on: chosen.ends_on, crew: crew, pass: pass, resort: resort, state: state, near: near)
       picks = planner.picks(limit: params.fetch(:limit, 8).to_i.clamp(1, 20))
       render json: {
         date_options: options.map { |o| date_json(o) },
