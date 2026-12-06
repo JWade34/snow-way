@@ -79,7 +79,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 - SnowWay Pro (paid tier). Founding members get it free.
 - College ski clubs, ski clubs and shops: free crews, widget and counter cards.
 - New England study and backlink round 5.
-- Partnerships with ski tracking apps; GPS tracking like Slopes.
+- GPS tracking like Slopes: BUILT 12/6 (2.1). Live map, distance moved and elevation, resort lifts and trails for 363 resorts (OpenStreetMap via OpenSkiMap, script/resort_maps.py; rebuild a few times a season), runs named by trail. Next: rename old days from their raw logs, Watch app, snow match. Partnerships with other tracking apps: later.
 
 - **Affiliate revenue on admin (later, Justin asked 12/5):** clicks are already tracked by merchant and page. Build revenue when the first commission shows in any network dashboard: start with a monthly manual entry per program (Stay22, Impact/REI, AvantLink, Amazon), then pull reports by API for the biggest earner. Goal: revenue per click by page, to steer content.
 
