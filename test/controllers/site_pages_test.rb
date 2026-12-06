@@ -16,6 +16,19 @@ class SitePagesTest < ActionDispatch::IntegrationTest
     SitePages.all_paths.each { |path| assert_includes response.body, "<loc>#{SitePages.url(path)}</loc>" }
   end
 
+  test "snow forecast map carries every mapped resort and loads Leaflet only there" do
+    get "/snow-forecast-map"
+    assert_response :success
+    points = JSON.parse(css_select("[data-snow-map-points-value]").first["data-snow-map-points-value"])
+    assert_equal Resort.where.not(latitude: nil).where.not(longitude: nil).count, points.size
+    assert points.all? { |p| p.key?("a") && p.key?("o") && p.key?("i") && p["s"].present? }
+    assert_select "link[href*=leaflet]"
+    assert_select "a[href='/snow-forecast-map']" # footer link
+    get "/where-is-it-snowing"
+    assert_select "link[href*=leaflet]", count: 0
+    assert_select "a[href='/snow-forecast-map']"
+  end
+
   test "IndexNow key file is served" do
     get "/#{IndexNow::KEY}.txt"
     assert_response :success

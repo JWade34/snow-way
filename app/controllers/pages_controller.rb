@@ -13,6 +13,21 @@ class PagesController < ApplicationController
     @updated_at = SnowForecast.maximum(:created_at)
   end
 
+  # Every tracked resort on a map, colored by its 7-day forecast snow. The ranking under the map is plain HTML so search
+  # engines and AI tools read the same numbers the map shows.
+  def snow_map
+    @totals = Resort.projected_totals
+    @resorts = Resort.where.not(latitude: nil).where.not(longitude: nil).to_a
+    na_ids = Resort.north_america.pluck(:id).to_set
+    @north_america = @resorts.select { |r| na_ids.include?(r.id) }
+    @ranked = @north_america.sort_by { |r| -@totals.fetch(r.id, 0.0) }
+    @region_leaders = @north_america.group_by(&:state_province)
+      .map { |region, rs| [ region, rs.max_by { |r| @totals.fetch(r.id, 0.0) } ] }
+      .select { |_, r| @totals.fetch(r.id, 0.0) > 0 }
+      .sort_by { |_, r| -@totals.fetch(r.id, 0.0) }
+    @updated_at = SnowForecast.maximum(:created_at)
+  end
+
   def weekend
     @weekend = WeekendForecast.new(region: params[:region])
   end
