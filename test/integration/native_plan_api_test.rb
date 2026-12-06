@@ -20,6 +20,9 @@ class NativePlanApiTest < ActionDispatch::IntegrationTest
     assert_equal 9, body["picks"].first["value"]
     assert_equal "forecast", body["picks"].first["kind"]
     assert_includes body["places"], "Colorado"
+    colorado = body["place_resorts"].find { |g| g["state"] == "Colorado" }
+    assert_includes colorado["resorts"].map { |r| r["slug"] }, "vail"
+    assert_equal colorado["resorts"].map { |r| r["name"] }.sort, colorado["resorts"].map { |r| r["name"] }
     assert body["date_options"].any?
   end
 
@@ -97,12 +100,16 @@ class NativePlanApiTest < ActionDispatch::IntegrationTest
     assert_equal "in", body["status"]
     assert body["creator"]
     assert_equal 1, body["going"].size
+    assert body["going_me"], "the maker is the one who's in, so the app can say You"
+    assert_equal [], body["going_others"]
     assert_match %r{\A/resorts/vail/stay\?checkin=#{starts.iso8601}}, body["stay_path"]
 
     post "/trip/#{token}/rsvp", params: { status: "maybe" }, headers: native
     assert_equal true, response.parsed_body["ok"]
     get "/trip/#{token}", headers: { "Accept" => "application/json" }
     assert_equal "maybe", response.parsed_body["status"]
+    assert_not response.parsed_body["going_me"]
+    assert_equal 0, response.parsed_body["going_unnamed"]
 
     delete "/trip/#{token}", headers: native
     assert_equal true, response.parsed_body["ok"]

@@ -121,6 +121,7 @@ module Api
         month: Date::MONTHNAMES[chosen.starts_on.month],
         max_days: Trip::MAX_DAYS,
         places: (Resort.distinct.order(:state_province).pluck(:state_province).compact if params[:places].present?),
+        place_resorts: (place_resorts if params[:places].present?),
         picks: picks.map { |p|
           { slug: p.resort.slug, name: p.resort.name, region: region(p.resort), airport: p.resort.nearest_airport_code,
             kind: p.kind.to_s, value: p.value, coverage: p.coverage_label, everyone: p.everyone?, your_pick: p.resort == resort }
@@ -235,6 +236,12 @@ module Api
         { at: h["at"], t: h["t"], temp_f: h["temp_f"], snow_in: snow, rain: snow.zero? && block.any? { |x| x["rain"] },
           wind_mph: h["wind_mph"], sky: WeatherData::WEATHER_CODES.dig(h["code"], :description) }
       }
+    end
+
+    # Every resort, grouped by state or province (A to Z), for the Plan tab's "Where" picker.
+    def place_resorts
+      Resort.where.not(state_province: [ nil, "" ]).order(:state_province, :name).pluck(:state_province, :name, :slug)
+        .group_by(&:first).map { |state, rows| { state: state, resorts: rows.map { |_, name, slug| { name: name, slug: slug } } } }
     end
 
     def region(r) = [ r.state_province, r.country ].compact_blank.uniq.join(", ")

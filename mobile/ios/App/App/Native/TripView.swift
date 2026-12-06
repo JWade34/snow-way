@@ -30,6 +30,9 @@ struct TripPage: Codable {
     let creator: Bool
     let statuses: [Option]
     let going: [String]
+    var goingMe: Bool?
+    var goingOthers: [String]?
+    var goingUnnamed: Int?
     let waiting: [String]
     let stayPath: String
     let calendarUrl: String
@@ -37,6 +40,7 @@ struct TripPage: Codable {
     enum CodingKeys: String, CodingKey {
         case token, title, url, resort, crew, dates, countdown, over, adults, forecast, status, creator, statuses, going, waiting
         case shareUrl = "share_url", shareText = "share_text", forecastInches = "forecast_inches", oddsPercent = "odds_percent"
+        case goingMe = "going_me", goingOthers = "going_others", goingUnnamed = "going_unnamed"
         case oddsMonth = "odds_month", forecastFrom = "forecast_from", meId = "me_id", stayPath = "stay_path", calendarUrl = "calendar_url"
     }
 }
@@ -237,15 +241,24 @@ struct TripView: View {
     private func whosIn(_ p: TripPage) -> some View {
         HStack(spacing: 12) {
             HStack(spacing: -8) {
-                ForEach(Array(p.going.prefix(6).enumerated()), id: \.offset) { _, name in
+                if p.goingMe == true {
+                    Image(systemName: "person.fill").font(.headline).foregroundStyle(Brand.ink)
+                        .frame(width: 38, height: 38).background(.white, in: Circle())
+                        .overlay(Circle().strokeBorder(Brand.ink, lineWidth: 3))
+                }
+                ForEach(0..<min(p.goingUnnamed ?? 0, 3), id: \.self) { _ in
+                    Image(systemName: "person.fill").font(.subheadline).foregroundStyle(Brand.ink)
+                        .frame(width: 38, height: 38).background(Brand.ice, in: Circle())
+                        .overlay(Circle().strokeBorder(Brand.ink, lineWidth: 3))
+                }
+                ForEach(Array(others(p).prefix(5).enumerated()), id: \.offset) { _, name in
                     Text(String(name.prefix(1)).uppercased()).font(.headline.weight(.heavy)).foregroundStyle(Brand.ink)
                         .frame(width: 38, height: 38).background(Brand.ice, in: Circle())
                         .overlay(Circle().strokeBorder(Brand.ink, lineWidth: 3))
                 }
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text(p.going.isEmpty ? "Nobody's in yet" : "\(p.going.count) in: \(p.going.formatted(.list(type: .and)))")
-                    .font(.headline)
+                Text(goingLine(p)).font(.headline)
                 if !p.waiting.isEmpty {
                     Text("Waiting on \(p.waiting.formatted(.list(type: .and)))").font(.subheadline).foregroundStyle(Brand.label)
                 }
@@ -253,6 +266,22 @@ struct TripView: View {
             Spacer(minLength: 0)
         }
         .accessibilityElement(children: .combine)
+    }
+
+    // Who's in, without you (older servers send only the full list).
+    private func others(_ p: TripPage) -> [String] { p.goingOthers ?? p.going }
+
+    // "Just you so far", "You and Sam are in", "Sam and 1 more are in", "1 person is in", "Nobody's in yet".
+    private func goingLine(_ p: TripPage) -> String {
+        var names = others(p)
+        let unnamed = p.goingUnnamed ?? 0
+        if unnamed > 0 { names.append(names.isEmpty && p.goingMe != true ? "\(unnamed) \(unnamed == 1 ? "person" : "people")" : "\(unnamed) more") }
+        if p.goingMe == true {
+            return names.isEmpty ? "Just you so far" : "You and \(names.formatted(.list(type: .and))) are in"
+        }
+        if names.isEmpty { return "Nobody's in yet" }
+        let solo = names.count == 1 && !(unnamed > 1 && others(p).isEmpty)
+        return "\(names.formatted(.list(type: .and))) \(solo ? "is" : "are") in"
     }
 
     // Not answered (or changing): the question, big.

@@ -1,16 +1,11 @@
 require "vips"
 
-# 1200x630 social share card for a resort: name, 7-day snow total, rank.
-# Uses the bundled Plus Jakarta Sans (installed by the Dockerfile), falling back to DejaVu Sans.
+# 1200x630 link preview for a resort (iMessage, Slack, X), in the app's look: the sky matches the snow, the 7-day total
+# as a big number in whole inches (the same number the app and the share text use), the week as bars in a glass card,
+# and the rank as a white pill.
 class OgImage
   WIDTH = 1200
   HEIGHT = 630
-  # In production the Dockerfile installs vendor/fonts system-wide; elsewhere a system sans-serif is used.
-  FONT_FAMILY = "Plus Jakarta Sans, DejaVu Sans, sans-serif".freeze
-  BG = [ 15, 23, 42 ].freeze        # slate-900
-  CYAN = [ 34, 211, 238 ].freeze    # cyan-400
-  WHITE = [ 255, 255, 255 ].freeze
-  MUTED = [ 148, 163, 184 ].freeze  # slate-400
 
   def initialize(summary)
     @summary = summary
@@ -18,41 +13,41 @@ class OgImage
   end
 
   def to_png
-    image = Vips::Image.black(WIDTH, HEIGHT, bands: 3).new_from_image(BG).copy(interpretation: :srgb)
-    image = draw(image, "SNOW", 72, 56, size: 40, weight: "ExtraBold", color: WHITE)
-    image = draw(image, "WAY", 72 + text_width("SNOW", 40, "ExtraBold"), 56, size: 40, weight: "ExtraBold", color: CYAN)
-    image = draw(image, "#{@resort.name} snow forecast", 72, 170, size: 60, weight: "Bold", color: WHITE, width: WIDTH - 144)
-    image = draw(image, @resort.location, 72, 262, size: 32, weight: "Medium", color: MUTED)
-    image = draw(image, "#{@summary.total}\"", 72, 330, size: 150, weight: "ExtraBold", color: CYAN)
-    image = draw(image, "mid-mountain snow, next 7 days", 72, 520, size: 34, weight: "SemiBold", color: WHITE)
-    if @summary.summit_total > @summary.total
-      image = draw(image, "#{@summary.summit_total}\" at the summit", WIDTH - 72, 470, size: 30, weight: "Bold", color: CYAN, align: :right)
-    end
-    if @summary.total > 0
-      image = draw(image, "##{@summary.rank} of #{@summary.ranked_count} resorts", WIDTH - 72, 56, size: 34, weight: "Bold", color: MUTED, align: :right)
-    end
-    image = draw(image, "snowway.app", WIDTH - 72, 560, size: 28, weight: "SemiBold", color: MUTED, align: :right)
-    image.write_to_buffer(".png", compression: 9)
+    days = week
+    total = @summary.total.round
+    c = AppLook::Canvas.new(WIDTH, HEIGHT, mood: AppLook.mood(week: total, three: days.first(3).sum, today: days.first.to_f))
+
+    c.wordmark(64, 54, size: 34)
+    c.pill("##{@summary.rank} of #{@summary.ranked_count} resorts", 704, 48, size: 24, align: :right) if total.positive?
+
+    # Left: where, then the number.
+    _, name_h = c.text(@resort.name, 64, 132, size: name_size, weight: "ExtraBold", width: 600)
+    c.text(@resort.location, 64, 132 + name_h + 10, size: 30, weight: "SemiBold", color: AppLook::LABEL)
+    c.text("#{total}\"", 58, 300, size: 176, weight: "ExtraBold", gradient: true)
+    c.text("of snow in the next 7 days", 66, 518, size: 32, weight: "Bold")
+
+    # Right: the week, day by day.
+    c.glass(752, 48, 384, 470, radius: 36)
+    c.text("NEXT 7 DAYS", 784, 82, size: 22, weight: "ExtraBold", color: AppLook::LABEL)
+    c.bars(days, day_letters, 784, 132, 320, 300, label_size: 22)
+    summit = @summary.summit_total.round
+    note = summit > total ? "#{summit}\" at the summit" : "mid-mountain"
+    c.text(note, 784, 462, size: 24, weight: "Bold", color: summit > total ? AppLook::ICE : AppLook::LABEL)
+
+    c.text("snowway.app", 1136, 552, size: 26, weight: "Bold", color: AppLook::LABEL, align: :right)
+    c.to_png
   end
 
   private
 
-  def text_image(str, size, weight, width: nil)
-    opts = { font: "#{FONT_FAMILY} #{weight} #{size}", rgba: true, dpi: 72 }
-    opts[:width] = width if width
-    Vips::Image.text(str, **opts)
+  def name_size = @resort.name.length > 18 ? 54 : 66
+
+  # Inches for each of the next 7 days (mid-mountain), the same days as the 7-day total.
+  def week
+    window = Resort.forecast_window(days: 7).to_a
+    by_day = @resort.snow_forecasts.where(forecast_date: window).pluck(:forecast_date, :snowfall_inches).to_h
+    window.map { |d| by_day[d].to_f }
   end
 
-  def text_width(str, size, weight)
-    text_image(str, size, weight).width
-  end
-
-  def draw(image, str, x, y, size:, weight:, color:, width: nil, align: :left)
-    text = text_image(str, size, weight, width: width)
-    # Recolor the rendered glyphs, keeping their alpha for anti-aliasing.
-    alpha = text.extract_band(3)
-    colored = text.extract_band(0, n: 3).new_from_image(color).copy(interpretation: :srgb).bandjoin(alpha)
-    x -= text.width if align == :right
-    image.composite2(colored, :over, x: x, y: y).flatten
-  end
+  def day_letters = Resort.forecast_window(days: 7).map { |d| d == Date.current ? "Now" : d.strftime("%a")[0] }
 end
