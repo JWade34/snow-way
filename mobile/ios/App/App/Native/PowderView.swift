@@ -262,7 +262,7 @@ struct RankRow: View {
                 .foregroundStyle(Brand.muted)
                 .frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
-                Text(row.name).font(.body.weight(.semibold)).foregroundStyle(.white).lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
+                Text(row.name).font(.body.weight(.semibold)).foregroundStyle(.white).lineLimit(typeSize.isAccessibilitySize ? 3 : 2) // wraps, never cut off
                 Text(row.miles.map { "\(row.region) · \($0) mi" } ?? row.region).font(.footnote).foregroundStyle(Brand.muted).lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
             }
             Spacer(minLength: 8)

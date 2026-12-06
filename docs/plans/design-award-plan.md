@@ -21,6 +21,8 @@ a time. Each one is finished only when its "Done means" checks all pass on a rea
    offline, empty and loading states. The email cards and tip jar restyled to feel native (kept). Powder pass row into a
    title-line pill, "+" on Crew.
    Done means: a screenshot audit of every screen in each state with no truncation, no duplicate actions, no odd data.
+   **Done 12/6:** all tabs share one title row (controls on the title line), audited at normal and largest text, offline,
+   iPhone 16e, Pro Max and iPad 13. Tip jar lives only on web pages (About, Founding Member), kept as Justin asked.
 2. **No web pages inside the app (2).** Guides and articles render natively from snowway.app's content (a reader
    screen). Crew screens fully native. Lodging and flights stay on snowway.app pages in the in-app browser (Stay22
    only pays on our pages), shown as a booking handoff, not as part of the app.
