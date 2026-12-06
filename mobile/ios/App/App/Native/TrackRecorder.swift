@@ -65,6 +65,11 @@ enum Units {
     static func speed(_ ms: Double) -> String { "\(Int((imperial ? ms * 2.23694 : ms * 3.6).rounded())) \(imperial ? "mph" : "km/h")" }
     static func speedNumber(_ ms: Double) -> String { "\(Int((imperial ? ms * 2.23694 : ms * 3.6).rounded()))" }
     static var speedUnit: String { imperial ? "mph" : "km/h" }
+    // Big totals, short: 132.7K ft, 40.4K m (under 10,000 in full).
+    static func shortVertical(_ m: Double) -> String {
+        let v = imperial ? m * 3.28084 : m
+        return v < 10_000 ? "\(Int(v.rounded()).formatted()) \(verticalUnit)" : String(format: "%.1fK %@", v / 1000, verticalUnit)
+    }
     static func distance(_ m: Double) -> String { imperial ? String(format: "%.1f mi", m / 1609.34) : String(format: "%.1f km", m / 1000) }
     static func duration(_ s: Double) -> String {
         let m = Int(s / 60)

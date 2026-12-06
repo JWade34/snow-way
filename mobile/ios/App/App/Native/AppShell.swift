@@ -36,7 +36,7 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         nearNav = hostedNav(NearMeView(), title: "Near me", symbol: "location.fill", ownStack: true)
         crewNav = hostedNav(CrewsView(), title: "Crew", symbol: "person.2.fill", ownStack: false)
         planNav = hostedNav(PlanView(), title: "Plan", symbol: "map.fill", ownStack: true)
-        skiNav = hostedNav(TrackView(), title: "Ski", symbol: "figure.skiing.downhill", ownStack: true)
+        skiNav = hostedNav(TrackView(), title: "Track", symbol: "figure.skiing.downhill", ownStack: true)
         viewControllers = [powderNav, nearNav, skiNav, crewNav, planNav]
         tabBar.tintColor = .white
 

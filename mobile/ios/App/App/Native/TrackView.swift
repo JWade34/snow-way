@@ -2,7 +2,7 @@ import CoreLocation
 import MapKit
 import SwiftUI
 
-// The Ski tab: start a day, watch it live, then your days. Free keeps this week's days in full; Plus keeps the
+// The Track tab: start a day, watch it live, then your days. Free keeps this week's days in full; Plus keeps the
 // whole season (older days show their date with a Plus badge, never deleted, so upgrading later shows everything).
 struct TrackView: View {
     @State private var recorder = TrackRecorder.shared
@@ -14,13 +14,14 @@ struct TrackView: View {
     @State private var confirmEnd = false
     @State private var showing: SkiDay?
     @State private var showPlus = false
+    @State private var trips: [TripSummary] = []
 
     private let freeWindow: TimeInterval = 7 * 24 * 3600
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                TabTitle(title: "Ski", scrolled: $scrolled) { EmptyView() }.readableColumn()
+                TabTitle(title: "Track", scrolled: $scrolled) { EmptyView() }.readableColumn()
                 VStack(alignment: .leading, spacing: 22) {
                     if recorder.state == .idle { startCard } else { liveCard }
                     if let problem = recorder.permissionProblem {
@@ -36,7 +37,7 @@ struct TrackView: View {
                 .readableColumn()
             }
             .background { SkyBackground(mood: recorder.state == .idle ? .bluebird : .snowing, height: 420).ignoresSafeArea() }
-            .tabTitleBar("Ski", scrolled: scrolled)
+            .tabTitleBar("Track", scrolled: scrolled)
             .sheet(isPresented: $asking) {
                 TrackPermissionView {
                     asking = false
@@ -200,27 +201,169 @@ struct TrackView: View {
 
     // MARK: Days
 
+    // MARK: Logbook
+
+    // Your skiing, like a trophy case: lifetime totals, where you've skied, your next trip, then each season.
     @ViewBuilder private var daysList: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            SectionLabel("Your days")
+        VStack(alignment: .leading, spacing: 22) {
+            if !days.isEmpty { lifetime }
+            upcoming
             if days.isEmpty {
-                Text("Your ski days show here: runs, vertical and top speed for each one.").font(.subheadline).foregroundStyle(Brand.label)
+                VStack(alignment: .leading, spacing: 10) {
+                    SectionLabel("Your days")
+                    Text("Your ski days show here: runs, vertical and top speed for each one, season by season.")
+                        .font(.subheadline).foregroundStyle(Brand.label)
+                }
+            } else {
+                ForEach(seasons, id: \.start) { season in seasonSection(season) }
+                if !plus.isActive && days.contains(where: { Date.now.timeIntervalSince($0.start) > freeWindow }) {
+                    Text("Free keeps this week's days. Plus keeps every season.").font(.footnote).foregroundStyle(Brand.muted)
+                }
+            }
+        }
+        .task { await loadTrips() }
+    }
+
+    private var lifetime: some View {
+        let vertical = days.reduce(0) { $0 + $1.verticalM }
+        let places = Set(days.compactMap(\.resort)).count
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 0) {
+                logStat("\(days.count)", days.count == 1 ? "day" : "days")
+                Divider().frame(height: 34).overlay(.white.opacity(0.15))
+                logStat(Units.shortVertical(vertical), "vertical")
+                Divider().frame(height: 34).overlay(.white.opacity(0.15))
+                logStat("\(places)", places == 1 ? "mountain" : "mountains")
+            }
+            if !pins.isEmpty {
+                Map(initialPosition: pinsRegion, interactionModes: []) {
+                    ForEach(pins, id: \.name) { pin in
+                        Annotation(pin.name, coordinate: pin.coordinate) {
+                            Image(systemName: "mappin.circle.fill").font(.title3).foregroundStyle(Brand.snow)
+                                .background(Circle().fill(Brand.ink).padding(2))
+                        }
+                    }
+                }
+                .mapStyle(.standard(elevation: .flat, emphasis: .muted, pointsOfInterest: .excludingAll))
+                .frame(height: 170)
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .allowsHitTesting(false)
+                .accessibilityLabel("Map of where you've skied: \(pins.map(\.name).formatted(.list(type: .and)))")
+            }
+        }
+        .padding(16)
+        .glassCard(22)
+    }
+
+    private func logStat(_ value: String, _ label: String) -> some View {
+        VStack(spacing: 2) {
+            Text(value).font(.snowNumber(24, weight: .bold)).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.7)
+            Text(label).font(.caption.weight(.semibold)).foregroundStyle(Brand.label)
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+    }
+
+    // The region around your mountains, never closer than a few states across (one pin would zoom to the parking lot).
+    private var pinsRegion: MapCameraPosition {
+        let lats = pins.map(\.coordinate.latitude), lngs = pins.map(\.coordinate.longitude)
+        guard let minLat = lats.min(), let maxLat = lats.max(), let minLng = lngs.min(), let maxLng = lngs.max() else { return .automatic }
+        let center = CLLocationCoordinate2D(latitude: (minLat + maxLat) / 2, longitude: (minLng + maxLng) / 2)
+        return .region(MKCoordinateRegion(center: center, span: MKCoordinateSpan(latitudeDelta: max(8, (maxLat - minLat) * 1.6),
+                                                                                  longitudeDelta: max(12, (maxLng - minLng) * 1.6))))
+    }
+
+    // One pin per mountain, where the day started.
+    private var pins: [(name: String, coordinate: CLLocationCoordinate2D)] {
+        var seen = Set<String>(), out: [(name: String, coordinate: CLLocationCoordinate2D)] = []
+        for day in days {
+            guard let name = day.resort, !seen.contains(name), let p = day.route.first, p.count == 2 else { continue }
+            seen.insert(name)
+            out.append((name, CLLocationCoordinate2D(latitude: p[0], longitude: p[1])))
+        }
+        return out
+    }
+
+    // Your crews' trips coming up (from the Plan tab), or a nudge to plan one.
+    @ViewBuilder private var upcoming: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionLabel("Upcoming")
+            if trips.isEmpty {
+                Button { AppShell.route("/plan") } label: {
+                    Label("Plan your next trip", systemImage: "plus.circle.fill").font(.headline).foregroundStyle(Brand.snow)
+                        .frame(maxWidth: .infinity, alignment: .leading).padding(16)
+                }
+                .buttonStyle(.plain)
+                .glassCard(20)
             } else {
                 VStack(spacing: 0) {
-                    ForEach(Array(days.enumerated()), id: \.element.id) { i, day in
-                        let locked = !plus.isActive && Date.now.timeIntervalSince(day.start) > freeWindow
-                        Button {
-                            if locked { PlusStore.gate("season_day"); showPlus = true } else { showing = day }
-                        } label: { DayRow(day: day, locked: locked) }
+                    ForEach(Array(trips.prefix(3).enumerated()), id: \.element.id) { i, trip in
+                        Button { AppShell.openTrip(trip.token) } label: {
+                            HStack(spacing: 14) {
+                                Image(systemName: "airplane").font(.title3).foregroundStyle(Brand.snow)
+                                    .frame(width: 44, height: 44).background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(trip.resort).font(.body.weight(.semibold)).foregroundStyle(.white)
+                                    Text("\(trip.dates) · \(trip.crew)").font(.footnote).foregroundStyle(Brand.label).lineLimit(1)
+                                }
+                                Spacer()
+                                Text(trip.countdown).font(.subheadline.weight(.bold)).foregroundStyle(Brand.ice)
+                            }
+                            .padding(.horizontal, 14).padding(.vertical, 12).contentShape(Rectangle())
+                        }
                         .buttonStyle(.plain)
-                        if i < days.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 60) }
+                        if i < min(trips.count, 3) - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 72) }
                     }
                 }
                 .glassCard(20)
-                if !plus.isActive && days.contains(where: { Date.now.timeIntervalSince($0.start) > freeWindow }) {
-                    Text("Free keeps this week's days. Plus keeps your whole season.").font(.footnote).foregroundStyle(Brand.muted)
+            }
+        }
+    }
+
+    private func loadTrips() async {
+        let tokens = await CrewsStore.tokens()
+        guard !tokens.isEmpty else { trips = []; return }
+        struct List: Decodable { let trips: [TripSummary] }
+        trips = (try? await NativeAPI.get("/api/app/trips", [URLQueryItem(name: "tokens", value: tokens.joined(separator: ","))], as: List.self))?.trips ?? []
+    }
+
+    // Seasons run August to July ("2026/27"), newest first.
+    private struct Season { let start: Date; let days: [SkiDay]
+        var label: String {
+            let y = Calendar.current.component(.year, from: start)
+            return "\(y)/\(String(format: "%02d", (y + 1) % 100)) season"
+        }
+    }
+    private var seasons: [Season] {
+        let cal = Calendar.current
+        let grouped = Dictionary(grouping: days) { day -> Date in
+            let c = cal.dateComponents([.year, .month], from: day.start)
+            let year = (c.month ?? 1) >= 8 ? c.year! : c.year! - 1
+            return cal.date(from: DateComponents(year: year, month: 8, day: 1))!
+        }
+        return grouped.map { Season(start: $0.key, days: $0.value.sorted { $0.start > $1.start }) }.sorted { $0.start > $1.start }
+    }
+
+    private func seasonSection(_ season: Season) -> some View {
+        let vertical = season.days.reduce(0) { $0 + $1.verticalM }
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(season.label.capitalized(with: nil)).font(.title3.weight(.bold)).foregroundStyle(.white)
+                Spacer()
+                Text("\(season.days.count) \(season.days.count == 1 ? "day" : "days") · \(Units.shortVertical(vertical))")
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
+            }
+            VStack(spacing: 0) {
+                ForEach(Array(season.days.enumerated()), id: \.element.id) { i, day in
+                    let locked = !plus.isActive && Date.now.timeIntervalSince(day.start) > freeWindow
+                    Button {
+                        if locked { PlusStore.gate("season_day"); showPlus = true } else { showing = day }
+                    } label: { DayRow(day: day, locked: locked) }
+                    .buttonStyle(.plain)
+                    if i < season.days.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 60) }
                 }
             }
+            .glassCard(20)
         }
     }
 }

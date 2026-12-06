@@ -206,7 +206,7 @@ struct WelcomeView: View {
         }
     }
 
-    // Location: the closest mountains on Near me, and ski days on the Ski tab. One Continue, straight to Apple's prompt
+    // Location: the closest mountains on Near me, and ski days on the Track tab. One Continue, straight to Apple's prompt
     // (5.1.1(iv)); skipped when it was already answered.
     private var locationStep: some View {
         VStack(spacing: 18) {

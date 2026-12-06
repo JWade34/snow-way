@@ -422,7 +422,7 @@ struct CrewDetailView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("This season").font(.title3.weight(.bold))
             if rows.isEmpty {
-                Text("Record your ski days on the Ski tab and the crew's days and vertical stack up here.")
+                Text("Record your ski days on the Track tab and the crew's days and vertical stack up here.")
                     .font(.subheadline).foregroundStyle(Brand.label).padding(16).frame(maxWidth: .infinity, alignment: .leading).glassCard(20)
             } else {
                 VStack(spacing: 0) {
