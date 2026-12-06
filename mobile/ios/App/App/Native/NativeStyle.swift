@@ -63,7 +63,8 @@ struct PassMenu: View {
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: "ticket.fill").foregroundStyle(Brand.snow)
-                Text(selected == .all ? "All resorts" : selected.label).foregroundStyle(.white).lineLimit(1)
+                Text(selected == .all ? "All resorts" : selected == .mountainCollective ? "Mtn Collective" : selected.label)
+                    .foregroundStyle(.white).lineLimit(1).fixedSize() // short labels, never cut off
                 Image(systemName: "chevron.down").font(.caption2.weight(.bold)).foregroundStyle(Brand.label)
             }
             .headerPill()
@@ -77,9 +78,9 @@ struct PassChips: View {
     let selected: PassChoice
     let choose: (PassChoice) -> Void
 
+    // Wraps to a second line instead of running off the screen.
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+        FlowLayout(spacing: 8, lineSpacing: 8) {
                 ForEach(PassChoice.allCases) { choice in
                     let on = choice == selected
                     Button { choose(choice) } label: {
@@ -96,9 +97,8 @@ struct PassChips: View {
                     .accessibilityLabel(choice == .all ? "All resorts" : "\(choice.label) pass")
                 }
                 .animation(.snappy, value: selected)
-            }
-            .padding(.horizontal)
         }
+        .padding(.horizontal)
     }
 }
 
@@ -516,7 +516,7 @@ struct WaitingForConnection: View {
         VStack(spacing: 14) {
             HStack(spacing: 8) {
                 Image(systemName: "antenna.radiowaves.left.and.right").symbolEffect(.pulse, options: .repeating)
-                Text("Waiting for a connection. \(what.prefix(1).uppercased() + what.dropFirst()) loads on its own when you're back online.")
+                Text("Waiting for a connection. \(what.prefix(1).uppercased() + what.dropFirst()) will load on its own when you're back online.")
                     .multilineTextAlignment(.leading)
             }
             .font(.subheadline)
@@ -577,6 +577,7 @@ struct TabTitle<Trailing: View>: View {
         layout {
             Text(title).font(.largeTitle.weight(.bold)).foregroundStyle(.white)
                 .lineLimit(typeSize.isAccessibilitySize ? 2 : 1).minimumScaleFactor(0.8)
+                .layoutPriority(1) // the title wins; a long place name in a pill shortens instead
                 .accessibilityAddTraits(.isHeader)
             if !typeSize.isAccessibilitySize { Spacer(minLength: 12) }
             HStack(spacing: 10) { trailing }

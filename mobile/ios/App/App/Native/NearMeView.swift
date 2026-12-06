@@ -179,7 +179,7 @@ struct NearMeView: View {
         NavigationStack(path: $router.nearPath) {
             ScrollViewReader { proxy in
             ScrollView {
-                TabTitle(title: "Near me", scrolled: $scrolled) { placeButton }.id("top") // tapping the tab again scrolls here
+                TabTitle(title: "Near me", scrolled: $scrolled) { placeButton }.readableColumn().id("top") // tapping the tab again scrolls here
                 VStack(alignment: .leading, spacing: 14) {
                     switch store.phase {
                     case .loading:
@@ -223,7 +223,7 @@ struct NearMeView: View {
         let (symbol, name): (String, String) = switch store.source {
         case .located: ("location.fill", "My location")
         case .chosen(let n): ("mappin.circle.fill", n)
-        case .guess(let city): ("location", "Near \(city)")
+        case .guess(let city): ("location", city.isEmpty ? "Your area" : "Near \(city)")
         case .denied: ("location.slash", "Your area")
         }
         return Button { picking = true } label: {

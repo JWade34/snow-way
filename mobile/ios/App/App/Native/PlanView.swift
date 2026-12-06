@@ -446,7 +446,7 @@ struct PlanView: View {
     }
 
     private var whenText: String {
-        guard let w = store.feed?.when else { return "this weekend" }
+        guard let w = store.feed?.when else { return "This weekend" }
         if w.key == "custom" { return dateRange(w) }
         return w.label
     }
