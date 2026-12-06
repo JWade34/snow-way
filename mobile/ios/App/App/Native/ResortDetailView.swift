@@ -502,7 +502,7 @@ struct ResortDetailView: View {
         if let r = f.report {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Snow report").font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(Brand.label)
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: typeSize.isAccessibilitySize ? 1 : 2), spacing: 10) {
                     ReportTile(value: (r.last24hIn ?? 0).inchesText, title: "New snow, 24 hrs", snow: (r.last24hIn ?? 0) > 0)
                     if let week = r.last7DaysIn { ReportTile(value: week.inchesText, title: "Past 7 days", snow: week > 0) }
                     if let depth = r.depthIn {
@@ -663,8 +663,8 @@ struct ReportTile: View {
         VStack(alignment: .leading, spacing: 3) {
             Text(value).font(small ? .title3.weight(.bold) : .snowNumber(26, weight: .bold))
                 .foregroundStyle(snow ? Brand.snow : .white).lineLimit(1).minimumScaleFactor(0.6)
-            Text(title).font(.caption.weight(.semibold)).foregroundStyle(Brand.label).lineLimit(2)
-            if let detail { Text(detail).font(.caption2).foregroundStyle(Brand.muted).lineLimit(2) }
+            Text(title).font(.caption.weight(.semibold)).foregroundStyle(Brand.label).fixedSize(horizontal: false, vertical: true)
+            if let detail { Text(detail).font(.caption2).foregroundStyle(Brand.muted).fixedSize(horizontal: false, vertical: true) }
         }
         .frame(maxWidth: .infinity, minHeight: 64, alignment: .topLeading)
         .padding(12)

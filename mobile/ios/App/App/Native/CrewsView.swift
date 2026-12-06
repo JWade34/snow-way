@@ -171,11 +171,18 @@ struct CrewCard: View {
         VStack(alignment: .leading, spacing: 16) {
             Button { AppShell.openCrew(crew.token) } label: {
                 VStack(alignment: .leading, spacing: 14) {
-                    HStack(spacing: 10) {
-                        Text(crew.name).font(.title2.weight(.bold)).foregroundStyle(.white).lineLimit(1)
-                        Spacer()
-                        faces
-                        Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Brand.label)
+                    // The name and faces on one line when they fit, else the faces under the whole name.
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 10) {
+                            Text(crew.name).font(.title2.weight(.bold)).foregroundStyle(.white).fixedSize()
+                            Spacer(minLength: 8)
+                            faces
+                            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Brand.label)
+                        }
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(crew.name).font(.title2.weight(.bold)).foregroundStyle(.white).fixedSize(horizontal: false, vertical: true)
+                            faces
+                        }
                     }
                     if let pick = crew.pick {
                         HStack(alignment: .lastTextBaseline) {
@@ -260,6 +267,7 @@ struct CrewCard: View {
                     .frame(width: 28, height: 28).background(.white.opacity(0.2), in: Circle())
             }
         }
+        .dynamicTypeSize(.large) // fixed-size circles: the letters stay inside them at every text size
         .accessibilityHidden(true)
     }
 }

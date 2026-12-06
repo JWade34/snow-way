@@ -232,6 +232,7 @@ struct CrewDetailView: View {
                 ForEach(shown) { m in face(String(m.name.prefix(1)).uppercased(), me: m.me) }
                 if extra > 0 { face("+\(extra)", me: false, more: true) }
             }
+            .dynamicTypeSize(.large) // fixed-size circles: the letters stay inside them at every text size
             Text(passLine(p.members)).font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
         }
         .accessibilityElement(children: .ignore)

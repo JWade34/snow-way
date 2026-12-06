@@ -941,7 +941,7 @@ private struct PlannerRow: View {
             Image(systemName: symbol).font(.body.weight(.semibold)).foregroundStyle(Brand.snow).frame(width: 28)
             VStack(alignment: .leading, spacing: 2) {
                 Text(label).font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(Brand.label)
-                Text(value).font(.body.weight(.bold)).foregroundStyle(.white).lineLimit(2)
+                Text(value).font(.body.weight(.bold)).foregroundStyle(.white).lineLimit(4)
             }
             Spacer(minLength: 8)
             Image(systemName: "chevron.up.chevron.down").font(.footnote.weight(.semibold)).foregroundStyle(Brand.muted)

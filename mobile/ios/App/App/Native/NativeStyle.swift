@@ -15,8 +15,12 @@ enum Brand {
 }
 
 extension Font {
+    // Big rounded numbers. They grow with the person's text size like everything else, up to half again as big
+    // (past that the big hero numbers would push everything off the screen).
     static func snowNumber(_ size: CGFloat, weight: Font.Weight = .heavy) -> Font {
-        .system(size: size, weight: weight, design: .rounded).monospacedDigit()
+        let traits = UITraitCollection(preferredContentSizeCategory: UIApplication.shared.preferredContentSizeCategory)
+        let scaled = min(UIFontMetrics(forTextStyle: .body).scaledValue(for: size, compatibleWith: traits), size * 1.5)
+        return .system(size: scaled, weight: weight, design: .rounded).monospacedDigit()
     }
 }
 
@@ -274,6 +278,7 @@ struct SnowChart: View {
             }
         }
         .chartXSelection(value: $rawSelection)
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge) // axis labels stay readable, not overlapping (the numbers are in the list too)
         .chartYScale(domain: 0...top * 1.08)
         .chartXAxis {
             if showAxes {
@@ -538,15 +543,21 @@ struct TabTitle<Trailing: View>: View {
     @Binding var scrolled: Bool
     @ViewBuilder var trailing: Trailing
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(alignment: .center, spacing: 10) {
+        // The biggest text sizes: the controls get their own line under the title, so neither gets cut off.
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+                                                  : AnyLayout(HStackLayout(alignment: .center, spacing: 10))
+        layout {
             Text(title).font(.largeTitle.weight(.bold)).foregroundStyle(.white)
-                .lineLimit(1).minimumScaleFactor(0.8)
+                .lineLimit(typeSize.isAccessibilitySize ? 2 : 1).minimumScaleFactor(0.8)
                 .accessibilityAddTraits(.isHeader)
-            Spacer(minLength: 12)
-            trailing
+            if !typeSize.isAccessibilitySize { Spacer(minLength: 12) }
+            HStack(spacing: 10) { trailing }
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, sizeClass == .regular ? 20 : 16) // lines up with the system's large titles
         .padding(.top, -4)
         .onGeometryChange(for: Bool.self) { $0.frame(in: .scrollView).maxY < 0 } action: { scrolled = $0 }
