@@ -79,9 +79,9 @@ struct UpdatedLine: View {
     var body: some View {
         Group {
             if let date {
-                Text("Updated \(date, format: .relative(presentation: .named)) · Forecasts from Open-Meteo, every 6 hours")
+                Text("Updated \(date, format: .relative(presentation: .named)) · Forecasts from Open-Meteo")
             } else {
-                Text("Forecasts from Open-Meteo, updated every 6 hours")
+                Text("Forecasts from Open-Meteo")
             }
         }
         .font(.footnote)

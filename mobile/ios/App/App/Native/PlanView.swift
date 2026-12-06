@@ -99,7 +99,14 @@ final class PlanStore {
     var place = "" // "" = anywhere
     var crewToken: String? // nil = just me
     var pass: PassChoice = .saved
-    private let near = CLLocationManager().location?.coordinate ?? TimeZoneCity.guess().coordinate // read once per launch
+    // Where ties go to the closest: the place picked on Near me, else the phone's last fix, else the time zone's city.
+    private let near: CLLocationCoordinate2D = {
+        if let data = UserDefaults.standard.data(forKey: NearMeStore.homeKey),
+           let home = try? JSONDecoder().decode(NearMeStore.Home.self, from: data) {
+            return CLLocationCoordinate2D(latitude: home.lat, longitude: home.lng)
+        }
+        return CLLocationManager().location?.coordinate ?? TimeZoneCity.guess().coordinate
+    }()
 
     // The last answer to the current question is on screen before the first frame; load() then only asks the
     // server when it's due.

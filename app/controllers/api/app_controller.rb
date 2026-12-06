@@ -44,7 +44,7 @@ module Api
       week = Resort.projected_totals(days: 7)
       list = scope.limit(500).to_a
       list = list.sort_by { |r| -week[r.id].to_f } if q.blank?
-      render json: { resorts: list.first(q.present? ? 25 : 50).map { |r| { slug: r.slug, name: r.name, region: region(r) } } }
+      render json: { resorts: list.first(q.present? ? 25 : 50).map { |r| { slug: r.slug, name: r.name, region: region(r), lat: r.latitude&.to_f&.round(4), lng: r.longitude&.to_f&.round(4) } } }
     end
 
     # "My mountains" on the app home: the starred resorts, in the order given (home mountain first).

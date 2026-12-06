@@ -51,6 +51,13 @@ class NativePlanApiTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "resort search carries coordinates, for picking a place on Near me" do
+    get "/api/app/resorts", params: { q: "Vail" }
+    vail = response.parsed_body["resorts"].find { |r| r["slug"] == "vail" }
+    assert_in_delta @vail.latitude.to_f, vail["lat"], 0.001
+    assert_in_delta @vail.longitude.to_f, vail["lng"], 0.001
+  end
+
   test "a typed resort leads as your pick, and a miss says so" do
     get "/api/app/plan", params: { where: "Vail" }
     body = response.parsed_body

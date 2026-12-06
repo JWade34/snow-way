@@ -6,10 +6,12 @@ class RefreshSnowForecastsJob < ApplicationJob
     Rails.logger.info "Starting snow forecast refresh..."
 
     scope = resort_ids ? Resort.where(id: resort_ids) : Resort.all
+    failed = []
     scope.find_each do |resort|
       begin
         SnowForecast.refresh_forecasts_for!(resort)
       rescue => e
+        failed << resort
         Rails.logger.error "Failed to refresh forecasts for #{resort.name}: #{e.message}"
       end
 
@@ -17,7 +19,17 @@ class RefreshSnowForecastsJob < ApplicationJob
       sleep 0.2
     end
 
-    Rails.logger.info "Snow forecast refresh complete!"
+    # One more slow pass for the ones that failed (usually a brief rate limit), so a resort's forecast doesn't sit
+    # a whole cycle old.
+    still = failed.reject do |resort|
+      sleep 2
+      SnowForecast.refresh_forecasts_for!(resort)
+      true
+    rescue => e
+      Rails.logger.error "Retry failed for #{resort.name}: #{e.message}"
+      false
+    end
+    Rails.logger.info "Snow forecast refresh complete! #{failed.size} retried, #{still.size} still failed"
     Rails.cache.write(Api::AppController::REFRESHED_KEY, Time.current) if resort_ids.nil? # the app feed's version
 
     # New pages go to IndexNow right away; forecast pages are resubmitted once a day.

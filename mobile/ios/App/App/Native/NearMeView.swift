@@ -7,7 +7,15 @@ import SwiftUI
 @MainActor @Observable
 final class NearMeStore: NSObject, CLLocationManagerDelegate {
     enum Phase: Equatable { case loading, loaded, failed }
-    enum Source: Equatable { case guess(String), located, denied }
+    enum Source: Equatable { case guess(String), located, denied, chosen(String) }
+
+    // A place you picked (a ski town or a resort) instead of where the phone is. Saved on this phone.
+    struct Home: Codable, Equatable { let name: String; let lat: Double; let lng: Double }
+    static let homeKey = "snowway.nearHome"
+    private(set) var home: Home? = {
+        guard let data = UserDefaults.standard.data(forKey: homeKey) else { return nil }
+        return try? JSONDecoder().decode(Home.self, from: data)
+    }()
 
     var phase: Phase = .loading
     var source: Source = .guess("")
@@ -27,7 +35,7 @@ final class NearMeStore: NSObject, CLLocationManagerDelegate {
         if let saved = SavedCopy.read(Snapshot.self, "near-last"), saved.pass == Self.passKey {
             rows = saved.rows
             farAway = saved.far
-            source = saved.located ? .located : .guess(saved.place)
+            source = home.map { .chosen($0.name) } ?? (saved.located ? .located : .guess(saved.place))
             phase = .loaded
         }
         manager.delegate = self
@@ -38,6 +46,7 @@ final class NearMeStore: NSObject, CLLocationManagerDelegate {
     var locationOff: Bool { [.denied, .restricted].contains(manager.authorizationStatus) }
 
     func start() {
+        if let home { Task { await load(CLLocationCoordinate2D(latitude: home.lat, longitude: home.lng), source: .chosen(home.name)) }; return }
         switch manager.authorizationStatus {
         case .authorizedWhenInUse, .authorizedAlways:
             if spot == nil { manager.requestLocation() }
@@ -49,13 +58,26 @@ final class NearMeStore: NSObject, CLLocationManagerDelegate {
 
     func ask() { manager.requestWhenInUseAuthorization() }
 
+    // Pick a place (nil: back to where the phone is).
+    func choose(_ place: Home?) {
+        home = place
+        if let place, let data = try? JSONEncoder().encode(place) { UserDefaults.standard.set(data, forKey: Self.homeKey) }
+        else { UserDefaults.standard.removeObject(forKey: Self.homeKey) }
+        rows = []
+        spot = nil
+        phase = .loading
+        if place == nil, canAsk { ask() }
+        start()
+    }
+
     func refresh() async {
-        if let spot { await load(spot, source: .located) } else { await loadGuess() }
+        if let home { await load(CLLocationCoordinate2D(latitude: home.lat, longitude: home.lng), source: .chosen(home.name)) }
+        else if let spot { await load(spot, source: .located) } else { await loadGuess() }
     }
 
     private func loadGuess() async {
         let guess = TimeZoneCity.guess()
-        guard spot == nil else { return }
+        guard spot == nil, home == nil else { return }
         await load(guess.coordinate, source: locationOff ? .denied : .guess(guess.name))
     }
 
@@ -71,10 +93,11 @@ final class NearMeStore: NSObject, CLLocationManagerDelegate {
                 far = true
             }
             guard source == .located || spot == nil else { return } // a real location already won
+            if home != nil, case .chosen = source {} else if home != nil { return } // a picked place wins
             rows = feed.resorts
             farAway = far
             self.source = source
-            let place: String = if case .guess(let city) = source { city } else { "your area" }
+            let place: String = switch source { case .guess(let city), .chosen(let city): city; default: "your area" }
             if let data = try? JSONEncoder().encode(Snapshot(rows: rows, far: far, place: place, located: source == .located, pass: choice.rawValue)) {
                 SavedCopy.write(data, as: "near-last")
             }
@@ -90,6 +113,7 @@ final class NearMeStore: NSObject, CLLocationManagerDelegate {
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         let status = manager.authorizationStatus
         Task { @MainActor in
+            guard self.home == nil else { return }
             if status == .authorizedWhenInUse || status == .authorizedAlways { manager.requestLocation() }
             else if status == .denied || status == .restricted, self.spot == nil { await self.loadGuess() }
         }
@@ -98,6 +122,7 @@ final class NearMeStore: NSObject, CLLocationManagerDelegate {
     nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let c = locations.last?.coordinate else { return }
         Task { @MainActor in
+            guard self.home == nil else { return }
             self.spot = c
             await self.load(c, source: .located)
         }
@@ -146,6 +171,7 @@ enum TimeZoneCity {
 struct NearMeView: View {
     @State private var store = NearMeStore()
     @State private var router = NativeRouter.shared
+    @State private var picking = false
     @Namespace private var zoom
 
     var body: some View {
@@ -160,6 +186,7 @@ struct NearMeView: View {
                     case .failed:
                         WaitingForConnection(what: "nearby resorts", rows: 6) { await store.refresh() }.padding(.top, 8)
                     case .loaded:
+                        placeButton
                         locationCard
                         heading
                         list
@@ -184,13 +211,42 @@ struct NearMeView: View {
             .onAppear { store.start(); Analytics.screen("near_me") }
             .onReceive(NotificationCenter.default.publisher(for: .snowWayPassChanged)) { _ in Task { await store.refresh() } }
             .animation(.snappy, value: store.source)
+            .sheet(isPresented: $picking) {
+                NearPlacePicker(current: store.home) { store.choose($0) }
+            }
         }
         .tint(.white)
     }
 
-    // Before we know where you are: a short, friendly ask. Location off: how to turn it on. Located: nothing.
+    // Where the list is measured from, and the way to change it (live far from snow? pick Vail or Denver).
+    private var placeButton: some View {
+        let (symbol, name): (String, String) = switch store.source {
+        case .located: ("location.fill", "My location")
+        case .chosen(let n): ("mappin.circle.fill", n)
+        case .guess(let city): ("location", "Near \(city)")
+        case .denied: ("location.slash", "Your area")
+        }
+        return Button { picking = true } label: {
+            HStack(spacing: 8) {
+                Image(systemName: symbol).foregroundStyle(Brand.snow)
+                Text(name).foregroundStyle(.white).lineLimit(1)
+                Image(systemName: "chevron.down").font(.caption.weight(.bold)).foregroundStyle(Brand.label)
+            }
+            .font(.subheadline.weight(.semibold))
+            .padding(.horizontal, 14).padding(.vertical, 9)
+            .background(.white.opacity(0.1), in: Capsule())
+            .overlay(Capsule().strokeBorder(.white.opacity(0.14)))
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal)
+        .padding(.top, 2)
+        .accessibilityLabel("Showing mountains near \(name)")
+        .accessibilityHint("Pick your location, a ski town or a resort")
+    }
+
+    // Before we know where you are: a short, friendly ask. Location off: how to turn it on. Located or picked: nothing.
     @ViewBuilder private var locationCard: some View {
-        if store.source != .located {
+        if store.source != .located, store.home == nil {
             HStack(spacing: 14) {
                 Image(systemName: store.locationOff ? "location.slash.fill" : "location.fill")
                     .font(.title3).foregroundStyle(.white)
@@ -223,14 +279,15 @@ struct NearMeView: View {
     private var heading: some View {
         let place: String = switch store.source {
         case .located: "you"
-        case .guess(let city): city
+        case .guess(let city), .chosen(let city): city
         case .denied: "your area"
         }
         let title = store.farAway ? "The closest mountains to \(place)" : (store.source == .located ? "Within 300 miles, most snow first" : "Near \(place), most snow first")
         return VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.title3.weight(.bold)).foregroundStyle(.white)
             if store.farAway {
-                Text("Nearest first, with this week's snow.").font(.footnote).foregroundStyle(Brand.label)
+                Text(store.home == nil ? "Nearest first. Far from the snow? Tap the place above to pick a ski town." : "Nearest first, with this week's snow.")
+                    .font(.footnote).foregroundStyle(Brand.label)
             }
         }
         .padding(.horizontal)
@@ -250,5 +307,87 @@ struct NearMeView: View {
         .glassCard(22)
         .padding(.horizontal)
         UpdatedLine(date: store.updatedAt).padding(.horizontal).frame(maxWidth: .infinity)
+    }
+}
+
+// Where Near me measures from: your location, a ski town, or any resort.
+private struct NearPlacePicker: View {
+    let current: NearMeStore.Home?
+    let pick: (NearMeStore.Home?) -> Void
+    @Environment(\.dismiss) private var dismiss
+    @State private var query = ""
+    @State private var results: [PowderRow] = []
+
+    private static let towns: [(String, String, Double, Double)] = [
+        ("Denver", "Colorado Rockies", 39.74, -104.99), ("Vail", "Colorado", 39.64, -106.37),
+        ("Salt Lake City", "Utah's Wasatch", 40.76, -111.89), ("Lake Tahoe", "California and Nevada", 39.10, -120.03),
+        ("Jackson Hole", "Wyoming", 43.48, -110.76), ("Bozeman", "Montana", 45.68, -111.04),
+        ("Seattle", "Washington Cascades", 47.61, -122.33), ("Vancouver", "BC Coast Mountains", 49.28, -123.12),
+        ("Burlington", "Vermont", 44.48, -73.21), ("Albuquerque", "New Mexico", 35.08, -106.65)
+    ]
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if query.trimmingCharacters(in: .whitespaces).count < 2 {
+                    Section {
+                        Button { choose(nil) } label: {
+                            row("location.fill", "My location", "Where your phone is", on: current == nil)
+                        }
+                    }
+                    Section("Ski towns") {
+                        ForEach(Self.towns, id: \.0) { name, detail, lat, lng in
+                            Button { choose(.init(name: name, lat: lat, lng: lng)) } label: {
+                                row("mappin.circle.fill", name, detail, on: current?.name == name)
+                            }
+                        }
+                    }
+                } else {
+                    Section("Resorts") {
+                        ForEach(results.filter { $0.lat != nil && $0.lng != nil }) { r in
+                            Button { choose(.init(name: r.name, lat: r.lat!, lng: r.lng!)) } label: {
+                                row("mountain.2.fill", r.name, r.region, on: current?.name == r.name)
+                            }
+                        }
+                        if results.isEmpty { Text("No resorts match \"\(query)\"").foregroundStyle(Brand.label) }
+                    }
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(Brand.ink)
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search resorts")
+            .task(id: query) {
+                let q = query.trimmingCharacters(in: .whitespaces)
+                guard q.count >= 2 else { results = []; return }
+                try? await Task.sleep(for: .milliseconds(250))
+                guard !Task.isCancelled else { return }
+                results = (try? await NativeAPI.search(q)) ?? []
+            }
+            .navigationTitle("Show mountains near")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
+        }
+        .tint(.white)
+        .preferredColorScheme(.dark)
+        .presentationDetents([.large])
+    }
+
+    private func choose(_ home: NearMeStore.Home?) {
+        Analytics.capture("near_place_picked", ["place": home?.name ?? "my_location"])
+        pick(home)
+        dismiss()
+    }
+
+    private func row(_ symbol: String, _ title: String, _ detail: String, on: Bool) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: symbol).foregroundStyle(Brand.snow).frame(width: 26)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title).foregroundStyle(.white)
+                Text(detail).font(.footnote).foregroundStyle(Brand.label)
+            }
+            Spacer()
+            if on { Image(systemName: "checkmark").foregroundStyle(Brand.snow).fontWeight(.semibold) }
+        }
+        .contentShape(Rectangle())
     }
 }
