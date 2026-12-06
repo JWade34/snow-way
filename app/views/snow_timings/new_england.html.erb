@@ -1,0 +1,100 @@
+<% t = @study %>
+<% s = t.snowiest_month %>
+<% faqs = t.faqs %>
+<% lo, hi = t.elevations.minmax %>
+<% content_for(:title, "When Does It Snow in New England? Ski Snow by Month | SnowWay") %>
+<% content_for(:description, "New England's ski areas get the most snow in January and February, about #{(t.month(1)["share_of_season_pct"] + t.month(2)["share_of_season_pct"]).round}% of the season. 10 winters of NOAA station data by month.".truncate(160, separator: " ")) %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "Article", "headline" => "When does it snow in New England? Month-by-month snow data", "description" => t.answer, "url" => absolute_url(t.path),
+          "author" => author_schema, "publisher" => { "@id" => "https://snowway.app/#organization" }, "isPartOf" => { "@id" => "https://snowway.app/#website" },
+          "dateModified" => t.updated_on.iso8601, "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
+        breadcrumb_schema([ [ "New England", "/new-england" ], [ "When does it snow in New England", nil ] ]),
+        faq_schema(faqs),
+        { "@type" => "Dataset", "name" => "When it snows near New England ski areas, by month",
+          "description" => "Average monthly snowfall, share of the season and share of days with 1 inch or more of new snow, November to May, at #{t.station_count} NOAA GHCN-Daily weather stations near #{t.resorts.size} ski areas in Vermont, New Hampshire, Maine and Massachusetts, 10 winters (2015-16 to 2024-25).",
+          "url" => absolute_url(t.path), "creator" => { "@id" => "https://snowway.app/#organization" }, "license" => "https://creativecommons.org/licenses/by/4.0/",
+          "temporalCoverage" => "2015-07-01/2025-06-30", "spatialCoverage" => "New England",
+          "variableMeasured" => [ "Average snowfall (inches) per month", "Percent of days with 1 inch or more of new snow" ],
+          "isBasedOn" => [ "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily" ] }
+      ] }) %>
+<% end %>
+
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "New England", new_england_path ], [ "When does it snow", nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">When does it snow in New England?</h1>
+    <%= render "shared/byline", date: t.updated_on %>
+
+    <section class="tldr mb-3 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
+      <p class="text-slate-200 leading-relaxed"><%= t.answer %></p>
+    </section>
+    <p class="text-slate-400 text-sm mb-8">Measured at NOAA weather stations from <%= number_with_delimiter(lo) %> to <%= number_with_delimiter(hi) %> feet, in the valleys and at base areas near each ski area. The slopes above them get more snow, but the months line up. <a href="#how-we-count" class="underline underline-offset-2">How we count</a></p>
+
+    <h2 class="text-xl font-bold mb-3">New England snow by month</h2>
+    <div class="overflow-x-auto border border-slate-700 rounded-xl mb-3">
+      <table class="w-full text-sm">
+        <caption class="sr-only">How often and how much it snows near New England ski areas, by month</caption>
+        <thead class="bg-slate-800/70 text-slate-300 text-left">
+          <tr>
+            <th scope="col" class="px-3 py-2">Month</th>
+            <th scope="col" class="px-3 py-2 text-right">Days with new snow</th>
+            <th scope="col" class="px-3 py-2 text-right">Share of season's snow</th>
+            <th scope="col" class="px-3 py-2 text-right hidden sm:table-cell">Average snowfall</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800">
+          <% NewEnglandSnowfall::MONTHS.each do |m| %>
+            <% row = t.month(m) %>
+            <tr class="<%= m == s ? "bg-cyan-500/10" : "" %>">
+              <th scope="row" class="px-3 py-2 text-left font-semibold"><%= t.month_name(m) %><% if m == s %> <span class="text-xs text-cyan-300 font-bold">snowiest</span><% end %></th>
+              <td class="px-3 py-2 text-right whitespace-nowrap"><span class="font-bold <%= m == s ? "text-cyan-300" : "" %>"><%= row["snow_day_pct"].round %>%</span> <span class="text-slate-400 text-xs">(<%= t.snow_days(m) %> of <%= NewEnglandSnowfall::DAYS[m] %>)</span></td>
+              <td class="px-3 py-2 text-right font-bold <%= m == s ? "text-cyan-300" : "" %>"><%= row["share_of_season_pct"].round %>%</td>
+              <td class="px-3 py-2 text-right text-slate-300 hidden sm:table-cell"><%= row["snowfall_in"] %> in</td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-slate-400 text-sm mb-10">Averages across <%= t.station_count %> weather stations near <%= t.resorts.size %> ski areas, 2015-16 to 2024-25. "Days with new snow" counts days with an inch or more. January was the snowiest month at <%= t.snowiest_counts[1] %> of the <%= t.station_count %> stations, February at <%= t.snowiest_counts[2] %> and March at <%= t.snowiest_counts[3] %>.</p>
+
+    <%= render "shared/inline_signup", magnet: "powder-calendar", id: "snow-timing" %>
+
+    <h2 class="text-xl font-bold mb-2">Snowiest month near each ski area</h2>
+    <p class="text-slate-400 text-sm mb-4">Snowiest season first. Each ski area uses its closest weather station with a full record; the distance and how far it sits below the base are listed so you can judge the match.</p>
+    <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
+      <table class="w-full text-sm">
+        <caption class="sr-only">Snowiest month and November-May snowfall at the weather station near each New England ski area</caption>
+        <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2">Ski area</th><th scope="col" class="px-3 py-2">Snowiest month</th><th scope="col" class="px-3 py-2 text-right">Season snow</th><th scope="col" class="px-3 py-2 hidden sm:table-cell">Station</th></tr></thead>
+        <tbody class="divide-y divide-slate-800">
+          <% t.resort_rows.each do |r, st, m, total, pair| %>
+            <% gap = pair["station_minus_base_ft"].to_i %>
+            <tr>
+              <th scope="row" class="px-3 py-2 text-left font-semibold"><%= link_to r.name, best_time_resort_path(r), class: "hover:text-cyan-300" %></th>
+              <td class="px-3 py-2 text-slate-300"><%= t.month_name(m) %></td>
+              <td class="px-3 py-2 text-right font-bold text-cyan-300"><%= total.round %> in</td>
+              <td class="px-3 py-2 text-slate-400 text-xs hidden sm:table-cell"><%= st["name"].sub(/, [A-Z]{2} US\z/, "").titleize %>, <%= pair["distance_km"] %> km, <%= gap.zero? ? "level with the base" : "#{number_with_delimiter(gap.abs)} ft #{gap.negative? ? "below" : "above"} the base" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="text-xl font-bold mb-3">What this means for a trip</h2>
+    <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-10">
+      <li><strong class="text-white">Most snow:</strong> January and February, nearly tied. Book mid-January to late February for the best natural snow.</li>
+      <li><strong class="text-white">Bigger storms:</strong> March has fewer snow days than February but almost as much snow, so a March nor'easter can still bring a big powder day.</li>
+      <li><strong class="text-white">Early season:</strong> November gets <%= t.month(11)["share_of_season_pct"].round %>% of the season's snow, so early trips depend on snowmaking. Check <%= link_to "ski resort opening dates", opening_dates_path, class: "text-cyan-300 underline underline-offset-2" %> before you book.</li>
+      <li><strong class="text-white">This week:</strong> the <%= link_to "New England ski report", new_england_path, class: "text-cyan-300 underline underline-offset-2" %> ranks every resort by the next 7 days of snow, and the <%= link_to "New England weekend forecast", "/new-england-ski-forecast-this-weekend", class: "text-cyan-300 underline underline-offset-2" %> covers Friday to Sunday.</li>
+    </ul>
+
+    <% if SnowTiming.all.any? %>
+      <p class="text-slate-300 text-sm mb-10">Out west: <%= safe_join(SnowTiming.all.map { |x| link_to("when it snows in #{x.name}", snow_timing_path(x), class: "text-cyan-300 underline underline-offset-2") }, ", ") %>. Those studies use USDA SNOTEL stations on the mountains, so their numbers aren't directly comparable with these.</p>
+    <% end %>
+
+    <%= render "shared/faq", faqs: faqs, heading: "When does it snow in New England: quick answers" %>
+
+    <p id="how-we-count" class="text-slate-400 text-sm mb-6 scroll-mt-20">How we count: NOAA NCEI Global Historical Climatology Network daily records (element SNOW), July 2015 to June 2025. Days with a quality flag are dropped. A station-month counts only with 20 or more days reported, and each station has 7 to 10 counted winters per month. Each ski area is paired with one station within about 20 km; a station shared by two ski areas counts once, so the regional averages use <%= t.station_count %> stations for <%= t.resorts.size %> ski areas: <%= t.resorts.map(&:name).to_sentence %>. <%= t.uncovered.map(&:name).to_sentence %> had no nearby station with a full record and are left out. The stations average about <%= number_with_delimiter((t.elevations.sum / t.elevations.size.to_f).round(-2).to_i) %> feet, below the lifts, so totals run low compared with what falls on the slopes. Mount Washington's summit observatory is left out of the averages because it sits far above any ski area. Data: <a href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily" rel="nofollow noopener" class="underline underline-offset-2">NOAA NCEI GHCN-Daily</a>.</p>
+  </main>
+</div>

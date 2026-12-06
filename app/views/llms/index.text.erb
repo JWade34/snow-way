@@ -51,6 +51,8 @@ As of <%= Date.current.strftime("%B %-d, %Y") %>. Full data with per-resort answ
 <% SnowTiming.all.each do |t| %>
 - [When does it snow in <%= t.name %>?](https://snowway.app<%= t.path %>): <%= t.month_name(t.snowiest_month) %> is snowiest, with <%= t.share[t.snowiest_month] %>% of the November-May new snow; new snow on <%= t.odds[t.snowiest_month] %>% of its days, measured at <%= t.stations.size %> ski-area USDA SNOTEL stations over 10 seasons
 <% end %>
+<% ne = NewEnglandSnowfall.new %>
+- [When does it snow in New England?](https://snowway.app<%= ne.path %>): January (<%= ne.month(1)["share_of_season_pct"].round %>%) and February (<%= ne.month(2)["share_of_season_pct"].round %>%) bring nearly half the season's snow; March <%= ne.month(3)["share_of_season_pct"].round %>% in fewer, bigger storms; measured at <%= ne.station_count %> NOAA GHCN-Daily weather stations near <%= ne.resorts.size %> ski areas over 10 winters
 
 ## Best places to ski by month (ranked by how often it snows, 10 seasons measured at USDA snow stations)
 <% SkiMonth.all.each do |m| %><% r, o = m.ranked.first %>
