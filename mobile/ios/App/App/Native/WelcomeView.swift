@@ -45,6 +45,7 @@ struct WelcomeView: View {
                             switch step {
                             case 0: intro
                             case 1: passStep
+                            case 2: locationStep
                             default: alertsStep
                             }
                         }
@@ -84,7 +85,7 @@ struct WelcomeView: View {
 
     private var progress: some View {
         HStack(spacing: 6) {
-            ForEach(0..<3) { i in
+            ForEach(0..<4) { i in
                 Capsule().fill(i <= step ? Color.white : Color.white.opacity(0.18)).frame(height: 4)
             }
         }
@@ -203,6 +204,32 @@ struct WelcomeView: View {
             }
             primary("Continue") { pass.save(); next() }
         }
+    }
+
+    // Location: the closest mountains on Near me, and ski days on the Ski tab. One Continue, straight to Apple's prompt
+    // (5.1.1(iv)); skipped when it was already answered.
+    private var locationStep: some View {
+        VStack(spacing: 18) {
+            Image(systemName: "location.fill").font(.system(size: 44)).foregroundStyle(Brand.snow)
+            Text("The deepest snow near you").font(.largeTitle.weight(.heavy)).multilineTextAlignment(.center)
+            Text("Your location finds the closest mountains, and records your runs when you start a ski day.")
+                .font(.title3).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
+            primary(working ? "One second…" : "Continue") {
+                working = true
+                Task {
+                    let recorder = TrackRecorder.shared
+                    if recorder.locationUndecided {
+                        recorder.askLocation()
+                        for _ in 0..<240 where recorder.locationUndecided { try? await Task.sleep(for: .milliseconds(250)) }
+                    }
+                    Analytics.capture("welcome_location", ["result": recorder.locationAllowed ? "on" : "declined"])
+                    working = false
+                    next()
+                }
+            }
+            .disabled(working)
+        }
+        .onAppear { if !TrackRecorder.shared.locationUndecided { next() } } // already answered: nothing to ask
     }
 
     private var alertsStep: some View {

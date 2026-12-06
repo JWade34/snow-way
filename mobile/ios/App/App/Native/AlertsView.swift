@@ -47,7 +47,7 @@ final class AlertsStore {
         phase = .loaded
         if let data = try? JSONEncoder().encode(Snapshot(settings: settings, inbox: inbox)) { SavedCopy.write(data, as: "alerts") }
         // Seen only when someone is actually looking at the Alerts tab (it reloads in the background too).
-        guard AppShell.current?.selectedIndex == 4 else { return }
+        guard AlertsBadge.shared.open else { return }
         if !fresh.isEmpty { await NativeAlerts.markSeen() }
         AppShell.current?.setAlertsBadge(0)
     }
@@ -119,7 +119,16 @@ final class AlertsStore {
     #endif
 }
 
+// Unseen alerts (a dot on your profile picture) and whether the Alerts sheet is open (only then are they "seen").
+@MainActor @Observable
+final class AlertsBadge {
+    static let shared = AlertsBadge()
+    var unseen = 0
+    var open = false
+}
+
 struct AlertsView: View {
+    var onDone: (() -> Void)? = nil // set when shown as a sheet (2.1: Alerts lives in your profile)
     @AppStorage("snowway.emailSaved") private var emailSaved = false
     @State private var store = AlertsStore()
     @State private var crews = CrewsStore()
@@ -154,9 +163,11 @@ struct AlertsView: View {
             }
             .background { SkyBackground(mood: .cloudy, height: 360).ignoresSafeArea() }
             .onReceive(NotificationCenter.default.publisher(for: .snowWayTabReselected)) { note in
-                if note.object as? Int == 4 { path = [] } // tapping this tab again: back to its main screen
+                _ = note // Alerts is a sheet now (no tab to tap again)
             }
             .tabTitleBar("Alerts", scrolled: scrolled)
+            .toolbar { if let onDone { ToolbarItem(placement: .confirmationAction) { Button("Done", action: onDone) } } }
+            .onDisappear { AlertsBadge.shared.open = false }
             .sheet(isPresented: plusShown) { PlusSheet(from: plusFrom ?? "alerts") }
             .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug) }
             .toolbarBackground(.hidden, for: .navigationBar)

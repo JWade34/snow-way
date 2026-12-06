@@ -431,6 +431,7 @@ struct ProfileButton: View {
     @State private var plus = PlusStore.shared
     @State private var open = false
     @State private var welcome = false // DEBUG screenshots only
+    @State private var badge = AlertsBadge.shared
 
     var body: some View {
         Button { open = true } label: {
@@ -448,6 +449,9 @@ struct ProfileButton: View {
             .frame(width: 38, height: 38)
             .clipShape(Circle())
             .overlay(Circle().strokeBorder(plus.isActive ? Brand.snow : .white.opacity(0.14), lineWidth: plus.isActive ? 2 : 1))
+            .overlay(alignment: .topTrailing) { // unseen alerts
+                if badge.unseen > 0 { Circle().fill(.red).frame(width: 11, height: 11).overlay(Circle().strokeBorder(Brand.ink, lineWidth: 2)).offset(x: 2, y: -2) }
+            }
             .contentShape(Circle())
         }
         .buttonStyle(.plain)
@@ -603,7 +607,15 @@ struct ProfileView: View {
                     dismiss()
                     AppShell.route("/notifications")
                 } label: {
-                    row("bell.badge.fill", "Alerts and notifications") { Image(systemName: "chevron.right").foregroundStyle(Brand.muted) }
+                    row("bell.badge.fill", "Alerts and notifications") {
+                        HStack(spacing: 6) {
+                            if AlertsBadge.shared.unseen > 0 {
+                                Text("\(AlertsBadge.shared.unseen)").font(.caption.weight(.bold)).foregroundStyle(.white)
+                                    .padding(.horizontal, 7).padding(.vertical, 2).background(.red, in: Capsule())
+                            }
+                            Image(systemName: "chevron.right").foregroundStyle(Brand.muted)
+                        }
+                    }
                 }
                 .buttonStyle(.plain)
             }

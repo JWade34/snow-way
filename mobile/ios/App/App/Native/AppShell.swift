@@ -17,7 +17,9 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
     private var nearNav: UINavigationController!
     private var crewNav: UINavigationController!
     private var planNav: UINavigationController!
-    private var alertsNav: UINavigationController!
+    private var skiNav: UINavigationController!
+    // Tab positions (2.1: Ski in the middle; Alerts moved into your profile as a sheet).
+    enum Tab { static let powder = 0, near = 1, ski = 2, crew = 3, plan = 4 }
     private var bridge: WebTabHost! // never on screen: holds the web view until a page shows it
     private var urlObserver: NSKeyValueObservation?
     private var quietUntil = Date.distantPast // page changes we started ourselves aren't "a notification opened a page"
@@ -34,8 +36,8 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         nearNav = hostedNav(NearMeView(), title: "Near me", symbol: "location.fill", ownStack: true)
         crewNav = hostedNav(CrewsView(), title: "Crew", symbol: "person.2.fill", ownStack: false)
         planNav = hostedNav(PlanView(), title: "Plan", symbol: "map.fill", ownStack: true)
-        alertsNav = hostedNav(AlertsView(), title: "Alerts", symbol: "bell.fill", ownStack: true)
-        viewControllers = [powderNav, nearNav, crewNav, planNav, alertsNav]
+        skiNav = hostedNav(TrackView(), title: "Ski", symbol: "figure.skiing.downhill", ownStack: true)
+        viewControllers = [powderNav, nearNav, skiNav, crewNav, planNav]
         tabBar.tintColor = .white
 
         // Start the web view now (off screen), so push registration and notification taps work from the first second.
@@ -176,7 +178,7 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
     // A crew's page: the native screen, in the Crew tab.
     static func openCrew(_ token: String) {
         guard let shell = current, ready(shell.crewNav) else { return }
-        shell.selectedIndex = 2
+        shell.selectedIndex = Tab.crew
         shell.crewNav.pushViewController(BarHost(rootView: CrewDetailView(token: token).preferredColorScheme(.dark)), animated: true)
     }
 
@@ -202,7 +204,7 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
             NativeRouter.shared.powderPath = []
         } else if parts.count == 2, parts[0] == "resorts", !path.contains("#") {
             // Inside a web tab, the forecast opens right there; otherwise on the Powder tab.
-            if let nav = selectedNav, nav === crewNav || nav === planNav || nav === alertsNav {
+            if let nav = selectedNav, nav === crewNav || nav === planNav || nav === skiNav {
                 nav.pushViewController(BarHost(rootView: ResortDetailView(slug: parts[1]).preferredColorScheme(.dark)), animated: true)
             } else {
                 selectedIndex = 0
@@ -210,14 +212,17 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
             }
         } else if clean == "/ski-resorts-near-me" {
             selectedIndex = 1
+        } else if clean == "/ski" || clean.hasPrefix("/ski/") {
+            selectedIndex = Tab.ski
+            skiNav.popToRootViewController(animated: false)
         } else if clean == "/crew/new" {
-            selectedIndex = 2
+            selectedIndex = Tab.crew
             crewNav.popToRootViewController(animated: false)
             // The Crew tab may not exist yet on a cold launch: it also checks this flag when it appears.
             AppShell.pendingNewCrew = true
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { NotificationCenter.default.post(name: .snowWayNewCrew, object: nil) }
         } else if clean == "/crew" {
-            selectedIndex = 2
+            selectedIndex = Tab.crew
             crewNav.popToRootViewController(animated: false)
         } else if parts.count == 2, parts[0] == "trip", parts[1].count == 8, !path.contains("?"), !path.contains("#") {
             Self.openTrip(parts[1]) // a trip link (notification, Siri): the native trip screen in the current tab
@@ -226,19 +231,18 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
             crewNav.popToRootViewController(animated: false)
             Self.openCrew(parts[1])
         } else if clean.hasPrefix("/crew/") {
-            selectedIndex = 2
+            selectedIndex = Tab.crew
             crewNav.popToRootViewController(animated: false)
             crewNav.pushViewController(WebTabHost(shell: self, root: path), animated: false)
         } else if clean.hasPrefix("/notifications") {
-            // The native Alerts tab (it lists recent alerts and every setting).
-            selectedIndex = 4
-            alertsNav.popToRootViewController(animated: false)
+            // Alerts (recent alerts and every setting), over whatever tab is showing.
+            presentAlerts()
         } else if clean == "/plan" && !path.contains("?") {
-            selectedIndex = 3
+            selectedIndex = Tab.plan
             planNav.popToRootViewController(animated: false)
         } else {
             // Any other page (a trip, a guide, a deal): on the Plan tab, over the native planner.
-            selectedIndex = 3
+            selectedIndex = Tab.plan
             planNav.popToRootViewController(animated: false)
             planNav.pushViewController(WebTabHost(shell: self, root: path), animated: false)
         }
@@ -252,8 +256,20 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         }
     }
 
+    // The unseen count shows as a dot on your profile picture (Alerts lives in the profile now).
     func setAlertsBadge(_ count: Int) {
-        alertsNav?.tabBarItem.badgeValue = count > 0 ? String(count) : nil
+        AlertsBadge.shared.unseen = count
+    }
+
+    // Alerts as a sheet over the current tab.
+    func presentAlerts() {
+        guard presentedViewController == nil || presentedViewController?.isBeingDismissed == true else {
+            presentedViewController?.dismiss(animated: false) { [weak self] in self?.presentAlerts() }
+            return
+        }
+        let host = UIHostingController(rootView: AlertsView(onDone: { [weak self] in self?.dismiss(animated: true) }).preferredColorScheme(.dark))
+        AlertsBadge.shared.open = true
+        present(host, animated: true)
     }
 
     // MARK: The shared web view
@@ -314,7 +330,7 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         if path.hasPrefix("/notifications") || path == "/plan" { route(full); return } // native screens
         if path.hasPrefix("/crew") { route(full); return }
         // The page already loaded: show it on the Plan tab without loading it again.
-        selectedIndex = 3
+        selectedIndex = Tab.plan
         planNav.popToRootViewController(animated: false)
         let host = WebTabHost(shell: self, root: full)
         host.lastURL = url

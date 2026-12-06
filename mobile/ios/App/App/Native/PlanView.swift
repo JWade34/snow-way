@@ -294,7 +294,7 @@ struct PlanView: View {
             }
             .background { SkyBackground(mood: .bluebird, height: 420).ignoresSafeArea() }
             .onReceive(NotificationCenter.default.publisher(for: .snowWayTabReselected)) { note in
-                if note.object as? Int == 3 { path = [] } // tapping this tab again: back to its main screen
+                if note.object as? Int == AppShell.Tab.plan { path = [] } // tapping this tab again: back to its main screen
             }
             .onReceive(NotificationCenter.default.publisher(for: .snowWayTripsChanged)) { _ in
                 store.madeHere = [:]

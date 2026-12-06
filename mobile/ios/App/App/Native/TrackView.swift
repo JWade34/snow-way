@@ -1,0 +1,351 @@
+import CoreLocation
+import SwiftUI
+
+// The Ski tab: start a day, watch it live, then your days. Free keeps this week's days in full; Plus keeps the
+// whole season (older days show their date with a Plus badge, never deleted, so upgrading later shows everything).
+struct TrackView: View {
+    @State private var recorder = TrackRecorder.shared
+    @State private var plus = PlusStore.shared
+    @State private var sport: SkiDay.Sport = SkiDay.Sport(rawValue: UserDefaults.standard.string(forKey: "snowway.track.sport") ?? "") ?? .ski
+    @State private var days: [SkiDay] = SkiDayStore.all()
+    @State private var scrolled = false
+    @State private var asking = false
+    @State private var confirmEnd = false
+    @State private var showing: SkiDay?
+    @State private var showPlus = false
+
+    private let freeWindow: TimeInterval = 7 * 24 * 3600
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                TabTitle(title: "Ski", scrolled: $scrolled) { EmptyView() }.readableColumn()
+                VStack(alignment: .leading, spacing: 22) {
+                    if recorder.state == .idle { startCard } else { liveCard }
+                    if let problem = recorder.permissionProblem {
+                        Button(problem) {
+                            if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                        }
+                        .font(.footnote.weight(.semibold)).foregroundStyle(Brand.amber)
+                    }
+                    daysList
+                }
+                .padding(.horizontal)
+                .padding(.bottom, 40)
+                .readableColumn()
+            }
+            .background { SkyBackground(mood: recorder.state == .idle ? .bluebird : .snowing, height: 420).ignoresSafeArea() }
+            .tabTitleBar("Ski", scrolled: scrolled)
+            .sheet(isPresented: $asking) {
+                TrackPermissionView {
+                    asking = false
+                    recorder.start(sport)
+                }
+            }
+            .sheet(item: $showing) { day in DayDetailView(day: day) { days = SkiDayStore.all() } }
+            .sheet(isPresented: $showPlus) { PlusSheet(from: "season") }
+            .confirmationDialog("End your ski day?", isPresented: $confirmEnd, titleVisibility: .visible) {
+                Button("End and save") { Task { await end() } }
+                Button("Keep recording", role: .cancel) {}
+            } message: { Text("It saves to your days and to Apple Health.") }
+            .onChange(of: recorder.lastDay) { _, day in
+                guard let day else { return }
+                days = SkiDayStore.all()
+                showing = day
+                recorder.clearLastDay()
+            }
+            .onAppear {
+                days = SkiDayStore.all()
+                Analytics.screen("ski")
+                #if DEBUG
+                if ProcessInfo.processInfo.environment["SNOWWAY_REPLAY"] != nil { recorder.replayDemo() }
+                #endif
+            }
+        }
+        .tint(.white)
+    }
+
+    // MARK: Start
+
+    private var startCard: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("Record your day").font(.title2.weight(.bold)).foregroundStyle(.white)
+            Text("Runs, vertical and top speed, counted for you. Phone in your pocket, screen off. Saved to Apple Health.")
+                .font(.subheadline).foregroundStyle(Brand.label).fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 8) {
+                ForEach(SkiDay.Sport.allCases, id: \.self) { s in
+                    let on = sport == s
+                    Button {
+                        withAnimation(.snappy) { sport = s }
+                        UserDefaults.standard.set(s.rawValue, forKey: "snowway.track.sport")
+                    } label: {
+                        Label(s.label, systemImage: s.symbol).font(.subheadline.weight(.semibold))
+                            .padding(.horizontal, 14).padding(.vertical, 9)
+                            .foregroundStyle(on ? Brand.ink : .white)
+                            .background(on ? Color.white : Color.white.opacity(0.08), in: Capsule())
+                            .overlay(Capsule().strokeBorder(on ? .clear : .white.opacity(0.14)))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(on ? .isSelected : [])
+                }
+            }
+            .sensoryFeedback(.selection, trigger: sport)
+            Button {
+                if recorder.locationUndecided || UserDefaults.standard.object(forKey: "snowway.track.asked") == nil { asking = true }
+                else { recorder.start(sport) }
+            } label: {
+                Label("Start \(sport == .ski ? "ski" : "snowboard") day", systemImage: "record.circle")
+            }
+            .buttonStyle(PrimaryButtonStyle())
+        }
+        .padding(18)
+        .glassCard(24)
+    }
+
+    // MARK: Live
+
+    private var liveCard: some View {
+        let s = recorder.stats
+        return VStack(alignment: .leading, spacing: 18) {
+            HStack {
+                HStack(spacing: 8) {
+                    Circle().fill(Brand.snow).frame(width: 9, height: 9)
+                        .phaseAnimator([1.0, 0.3]) { v, p in v.opacity(p) } animation: { _ in .easeInOut(duration: 0.9) }
+                    Text(nowLabel).font(.subheadline.weight(.semibold)).foregroundStyle(Brand.ice)
+                }
+                Spacer()
+                if let start = recorder.startedAt {
+                    Text(start, style: .timer).monospacedDigit().font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
+                }
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(alignment: .lastTextBaseline, spacing: 6) {
+                    Text(Units.verticalNumber(s?.vertical ?? 0)).font(.snowNumber(76)).foregroundStyle(
+                        LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                        .contentTransition(.numericText())
+                    Text(Units.verticalUnit).font(.title3.weight(.bold)).foregroundStyle(Brand.label)
+                }
+                Text("vertical today").font(.subheadline.weight(.semibold)).foregroundStyle(.white)
+            }
+            .accessibilityElement(children: .combine)
+            HStack(spacing: 0) {
+                liveStat("\(s?.runs ?? 0)", (s?.runs ?? 0) == 1 ? "Run" : "Runs")
+                liveStat(Units.speedNumber(s?.topSpeed ?? 0), "Top \(Units.speedUnit)")
+                liveStat("\(s?.lifts ?? 0)", (s?.lifts ?? 0) == 1 ? "Lift" : "Lifts")
+                liveStat(Units.duration(s?.timeInLines ?? 0), "In line")
+            }
+            .padding(.vertical, 12)
+            .glassCard(18)
+            Button { confirmEnd = true } label: {
+                Group {
+                    if recorder.state == .finishing { ProgressView().tint(.white) } else { Label("End day", systemImage: "stop.fill") }
+                }
+                .font(.headline)
+                .frame(maxWidth: .infinity).padding(.vertical, 8)
+            }
+            .glassButton()
+            .disabled(recorder.state == .finishing)
+        }
+        .padding(18)
+        .glassCard(24)
+        .animation(.snappy, value: s?.runs)
+    }
+
+    private var nowLabel: String {
+        switch recorder.now {
+        case .run: "On a run"
+        case .lift: "On a lift"
+        case .liftLine: "In line"
+        case .transport: "Driving"
+        case .idle: recorder.stats == nil ? "Recording" : "Stopped"
+        }
+    }
+
+    private func liveStat(_ value: String, _ label: String) -> some View {
+        VStack(spacing: 2) {
+            Text(value).font(.snowNumber(24, weight: .bold)).foregroundStyle(.white).contentTransition(.numericText()).lineLimit(1).minimumScaleFactor(0.7)
+            Text(label).font(.caption.weight(.semibold)).foregroundStyle(Brand.label).lineLimit(1).minimumScaleFactor(0.8)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private func end() async {
+        // The nearest resort names the day (within about 20 miles).
+        var name: String?, slug: String?
+        if let spot = CLLocationManager().location?.coordinate,
+           let near = try? await NativeAPI.powder(pass: nil, near: (spot.latitude, spot.longitude), nearest: true, limit: 1).resorts.first,
+           (near.miles ?? 99) <= 20 {
+            name = near.name
+            slug = near.slug
+        }
+        await recorder.stop(resortName: name, resortSlug: slug)
+    }
+
+    // MARK: Days
+
+    @ViewBuilder private var daysList: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SectionLabel("Your days")
+            if days.isEmpty {
+                Text("Your ski days show here: runs, vertical and top speed for each one.").font(.subheadline).foregroundStyle(Brand.label)
+            } else {
+                VStack(spacing: 0) {
+                    ForEach(Array(days.enumerated()), id: \.element.id) { i, day in
+                        let locked = !plus.isActive && Date.now.timeIntervalSince(day.start) > freeWindow
+                        Button {
+                            if locked { PlusStore.gate("season_day"); showPlus = true } else { showing = day }
+                        } label: { DayRow(day: day, locked: locked) }
+                        .buttonStyle(.plain)
+                        if i < days.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 60) }
+                    }
+                }
+                .glassCard(20)
+                if !plus.isActive && days.contains(where: { Date.now.timeIntervalSince($0.start) > freeWindow }) {
+                    Text("Free keeps this week's days. Plus keeps your whole season.").font(.footnote).foregroundStyle(Brand.muted)
+                }
+            }
+        }
+    }
+}
+
+struct DayRow: View {
+    let day: SkiDay
+    var locked = false
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: day.sport.symbol).font(.title3).foregroundStyle(Brand.snow)
+                .frame(width: 44, height: 44).background(.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(day.resort ?? day.start.formatted(.dateTime.weekday(.wide))).font(.body.weight(.semibold)).foregroundStyle(.white)
+                Text(day.start.formatted(.dateTime.month(.abbreviated).day().year())).font(.footnote).foregroundStyle(Brand.label)
+            }
+            Spacer()
+            if locked {
+                Text("PLUS").font(.system(size: 10, weight: .heavy)).foregroundStyle(Brand.ink)
+                    .padding(.horizontal, 6).padding(.vertical, 3).background(Brand.snow, in: Capsule())
+            } else {
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text(Units.vertical(day.verticalM)).font(.subheadline.weight(.bold)).foregroundStyle(.white)
+                    Text("\(day.runs.count) \(day.runs.count == 1 ? "run" : "runs")").font(.footnote).foregroundStyle(Brand.label)
+                }
+            }
+        }
+        .padding(14)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+    }
+}
+
+// The day, after it ends (and from Your days): the big numbers, every run, and that it's in Apple Health.
+struct DayDetailView: View {
+    let day: SkiDay
+    var changed: () -> Void = {}
+    @Environment(\.dismiss) private var dismiss
+    @State private var confirmDelete = false
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(day.resort ?? "Ski day").font(.largeTitle.weight(.heavy)).foregroundStyle(.white)
+                        Text(day.start.formatted(.dateTime.weekday(.wide).month().day()) + " · " + day.sport.label)
+                            .font(.subheadline).foregroundStyle(Brand.label)
+                    }
+                    HStack(alignment: .lastTextBaseline, spacing: 6) {
+                        Text(Units.verticalNumber(day.verticalM)).font(.snowNumber(64)).foregroundStyle(
+                            LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                        Text("\(Units.verticalUnit) down").font(.title3.weight(.bold)).foregroundStyle(Brand.label)
+                    }
+                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
+                        ReportTile(value: "\(day.runs.count)", title: day.runs.count == 1 ? "Run" : "Runs")
+                        ReportTile(value: Units.speed(day.topSpeedMS), title: "Top speed")
+                        ReportTile(value: Units.distance(day.skiDistanceM), title: "On runs")
+                        ReportTile(value: Units.duration(day.end.timeIntervalSince(day.start)), title: "Day",
+                                   detail: "\(Units.duration(day.timeOnLiftsS)) on lifts, \(Units.duration(day.timeInLinesS)) in line")
+                    }
+                    if !day.runs.isEmpty {
+                        VStack(alignment: .leading, spacing: 10) {
+                            SectionLabel("Runs")
+                            VStack(spacing: 0) {
+                                ForEach(Array(day.runs.enumerated()), id: \.offset) { i, run in
+                                    HStack {
+                                        Text("\(i + 1)").font(.snowNumber(15, weight: .bold)).foregroundStyle(Brand.muted).frame(width: 26)
+                                        Text(run.start.formatted(date: .omitted, time: .shortened)).foregroundStyle(.white)
+                                        Spacer()
+                                        Text(Units.vertical(run.verticalM)).font(.subheadline.weight(.semibold)).foregroundStyle(.white)
+                                        Text(Units.speed(run.topSpeedMS)).font(.subheadline).foregroundStyle(Brand.label).frame(width: 70, alignment: .trailing)
+                                    }
+                                    .padding(.horizontal, 14).padding(.vertical, 11)
+                                    if i < day.runs.count - 1 { Divider().overlay(.white.opacity(0.08)).padding(.leading, 40) }
+                                }
+                            }
+                            .glassCard(18)
+                        }
+                    }
+                    Label(day.savedToHealth ? "Saved to Apple Health" : "Not in Apple Health (turn it on in Settings > Health)",
+                          systemImage: day.savedToHealth ? "heart.fill" : "heart.slash")
+                        .font(.footnote.weight(.semibold)).foregroundStyle(day.savedToHealth ? Brand.ice : Brand.muted)
+                    ShareLink(item: "\(day.resort ?? "Ski day"): \(Units.vertical(day.verticalM)) of vertical, \(day.runs.count) runs, top speed \(Units.speed(day.topSpeedMS)). Tracked with SnowWay https://snowway.app") {
+                        Label("Share your day", systemImage: "square.and.arrow.up")
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
+                    Button("Delete this day", role: .destructive) { confirmDelete = true }
+                        .font(.footnote).frame(maxWidth: .infinity)
+                }
+                .padding()
+                .readableColumn(560)
+            }
+            .background { SkyBackground(mood: .bluebird, height: 360).ignoresSafeArea() }
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+            .confirmationDialog("Delete this day?", isPresented: $confirmDelete, titleVisibility: .visible) {
+                Button("Delete", role: .destructive) { SkiDayStore.delete(day); changed(); dismiss() }
+            } message: { Text("It's removed from SnowWay. A copy saved to Apple Health stays there.") }
+            .onAppear { Analytics.screen("ski_day") }
+        }
+        .tint(.white)
+        .preferredColorScheme(.dark)
+    }
+}
+
+// Before the system asks for location (and Health): one screen, one Continue button (Apple 5.1.1(iv)).
+struct TrackPermissionView: View {
+    let done: () -> Void
+    @State private var working = false
+
+    var body: some View {
+        VStack(spacing: 22) {
+            Image(systemName: "figure.skiing.downhill").font(.system(size: 54)).foregroundStyle(Brand.snow).padding(.top, 40)
+            Text("Count every run").font(.largeTitle.weight(.heavy)).multilineTextAlignment(.center)
+            VStack(alignment: .leading, spacing: 14) {
+                Label("Your location records your runs, even with the screen off. It stays on your phone.", systemImage: "location.fill")
+                Label("Apple Health saves each day as a workout with its route.", systemImage: "heart.fill")
+                Label("Motion and the barometer count your vertical.", systemImage: "barometer")
+            }
+            .font(.subheadline).foregroundStyle(.white)
+            Spacer()
+            Button {
+                working = true
+                Task {
+                    UserDefaults.standard.set(true, forKey: "snowway.track.asked")
+                    // Location first; wait for the answer before Apple's Health sheet, so the two never collide.
+                    if TrackRecorder.shared.locationUndecided {
+                        TrackRecorder.shared.askLocation()
+                        for _ in 0..<240 where TrackRecorder.shared.locationUndecided { try? await Task.sleep(for: .milliseconds(250)) }
+                    }
+                    _ = await SkiHealth.requestAccess()
+                    working = false
+                    done()
+                }
+            } label: { Text("Continue") }
+                .buttonStyle(PrimaryButtonStyle())
+                .disabled(working)
+        }
+        .padding(24)
+        .background { SkyBackground(mood: .bluebird, height: 420).ignoresSafeArea() }
+        .preferredColorScheme(.dark)
+        .presentationDetents([.large])
+        .interactiveDismissDisabled()
+    }
+}
