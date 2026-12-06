@@ -4512,6 +4512,99 @@
     10: 0.1
     11: 8.9
     12: 13.6
+# Kissing Bridge: USGS 3DEP terrain at the Central Lodge and South Chair top. Others: skiresort.info, matched by USGS.
+- name: Kissing Bridge
+  slug: kissing-bridge
+  latitude: 42.599852
+  longitude: -78.652771
+  nearest_airport_code: BUF
+  state_province: New York
+  country: USA
+  elevation_base: 1235
+  elevation_summit: 1771
+  website_url: https://www.kissingbridge.com/
+  monthly_snow_share:
+    1: 24.3
+    2: 19.4
+    3: 12.5
+    4: 7.8
+    5: 0.5
+    6: 0.0
+    7: 0.0
+    8: 0.0
+    9: 0.0
+    10: 0.6
+    11: 14.2
+    12: 20.5
+- name: Wild Mountain
+  slug: wild-mountain
+  latitude: 45.4890664
+  longitude: -92.7054814
+  nearest_airport_code: MSP
+  state_province: Minnesota
+  country: USA
+  elevation_base: 784
+  elevation_summit: 1053
+  website_url: https://www.wildmountain.com/
+  monthly_snow_share:
+    1: 15.4
+    2: 16.5
+    3: 17.2
+    4: 11.8
+    5: 0.6
+    6: 0.0
+    7: 0.0
+    8: 0.0
+    9: 0.0
+    10: 4.7
+    11: 12.7
+    12: 21.0
+- name: Sunburst
+  slug: sunburst
+  latitude: 43.4933301
+  longitude: -88.2227818
+  nearest_airport_code: MKE
+  state_province: Wisconsin
+  country: USA
+  elevation_base: 974
+  elevation_summit: 1171
+  website_url: https://skisunburst.com/
+  monthly_snow_share:
+    1: 23.4
+    2: 19.3
+    3: 16.3
+    4: 10.5
+    5: 0.8
+    6: 0.0
+    7: 0.0
+    8: 0.0
+    9: 0.0
+    10: 1.9
+    11: 7.7
+    12: 20.1
+- name: Alpine Valley (Wisconsin)
+  slug: alpine-valley-wi
+  latitude: 42.7355634
+  longitude: -88.4276062
+  nearest_airport_code: MKE
+  state_province: Wisconsin
+  country: USA
+  elevation_base: 833
+  elevation_summit: 1122
+  website_url: https://www.alpinevalleyresort.com/
+  monthly_snow_share:
+    1: 27.4
+    2: 18.2
+    3: 14.0
+    4: 9.7
+    5: 0.1
+    6: 0.0
+    7: 0.0
+    8: 0.0
+    9: 0.0
+    10: 1.9
+    11: 8.7
+    12: 19.9
 # International resorts (grouped by country, ranked separately from North America).
 - name: Niseko United
   slug: niseko-united

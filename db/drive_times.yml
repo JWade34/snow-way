@@ -1134,18 +1134,21 @@ hubs:
     snowshoe:
       minutes: 207
       miles: 195
-    holimont:
-      minutes: 204
-      miles: 204
     holiday-valley:
       minutes: 208
       miles: 206
+    holimont:
+      minutes: 204
+      miles: 204
     liberty-mountain:
       minutes: 213
       miles: 199
     massanutten:
       minutes: 279
       miles: 266
+    kissing-bridge:
+      minutes: 220
+      miles: 222
     roundtop:
       minutes: 215
       miles: 221
@@ -1207,6 +1210,19 @@ hubs:
     montage-mountain:
       minutes: 257
       miles: 235
+  chicago:
+    wilmot-mountain:
+      minutes: 72
+      miles: 49
+    alpine-valley-wi:
+      minutes: 97
+      miles: 73
+    little-switzerland:
+      minutes: 128
+      miles: 114
+    sunburst:
+      minutes: 137
+      miles: 123
   minneapolis:
     hyland-hills:
       minutes: 16
@@ -1223,6 +1239,9 @@ hubs:
     trollhaugen:
       minutes: 67
       miles: 63
+    wild-mountain:
+      minutes: 74
+      miles: 65
     spirit-mountain:
       minutes: 148
       miles: 155
@@ -1300,6 +1319,9 @@ hubs:
     holimont:
       minutes: 194
       miles: 191
+    kissing-bridge:
+      minutes: 209
+      miles: 209
   toronto:
     mount-st-louis-moonstone:
       minutes: 86
@@ -1307,6 +1329,9 @@ hubs:
     blue-mountain-ontario:
       minutes: 106
       miles: 81
+    kissing-bridge:
+      minutes: 128
+      miles: 124
     holimont:
       minutes: 146
       miles: 145

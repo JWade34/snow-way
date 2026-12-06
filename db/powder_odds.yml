@@ -1568,6 +1568,38 @@ resorts:
     3: 6
     4: 3
     5: 0
+  alpine-valley-wi:
+    11: 3
+    12: 6
+    1: 9
+    2: 6
+    3: 5
+    4: 3
+    5: 0
+  kissing-bridge:
+    11: 12
+    12: 18
+    1: 21
+    2: 16
+    3: 8
+    4: 8
+    5: 0
+  sunburst:
+    11: 3
+    12: 8
+    1: 9
+    2: 7
+    3: 7
+    4: 5
+    5: 0
+  wild-mountain:
+    11: 5
+    12: 7
+    1: 5
+    2: 8
+    3: 8
+    4: 5
+    5: 0
 source: Open-Meteo historical weather (ERA5-based), July 2015 to June 2025, mid-mountain
   elevation; a fresh-snow day is 1 inch or more of modeled snowfall
 generated_on: '2026-12-05'

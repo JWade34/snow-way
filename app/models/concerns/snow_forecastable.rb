@@ -4,6 +4,8 @@ require "json"
 module SnowForecastable
   extend ActiveSupport::Concern
 
+  SMALL_HILL_VERTICAL_FT = 800
+
   class_methods do
     # One request returns two points: mid-mountain (the headline number) and the summit.
     def fetch_forecasts_from_api(resort)
@@ -11,12 +13,15 @@ module SnowForecastable
 
       mid_meters = (resort.mid_elevation.to_f * 0.3048).round
       summit_meters = (resort.elevation_summit.to_f * 0.3048).round
+      # Small hills (under 800 ft of vertical): mid and summit forecasts are nearly identical, so one point
+      # halves the Open-Meteo calls (free tier, 10,000 a day).
+      points = resort.elevation_summit.to_i - resort.elevation_base.to_i < SMALL_HILL_VERTICAL_FT ? [ mid_meters ] : [ mid_meters, summit_meters ]
 
       uri = URI("https://api.open-meteo.com/v1/forecast")
       uri.query = URI.encode_www_form(
-        latitude: [ resort.latitude, resort.latitude ].join(","),
-        longitude: [ resort.longitude, resort.longitude ].join(","),
-        elevation: [ mid_meters, summit_meters ].join(","),
+        latitude: points.map { resort.latitude }.join(","),
+        longitude: points.map { resort.longitude }.join(","),
+        elevation: points.join(","),
         daily: "precipitation_sum,temperature_2m_mean,snowfall_sum,temperature_2m_max,temperature_2m_min,weather_code,wind_speed_10m_max",
         hourly: "temperature_2m,precipitation,snowfall,weather_code,wind_speed_10m",
         current: "temperature_2m,wind_speed_10m,weather_code",
@@ -28,7 +33,8 @@ module SnowForecastable
       response = Net::HTTP.get_response(uri)
       return [] unless response.is_a?(Net::HTTPSuccess)
 
-      mid, summit = JSON.parse(response.body)
+      body = JSON.parse(response.body)
+      mid, summit = body.is_a?(Array) ? body : [ body, body ]
       return [] unless mid.is_a?(Hash) && summit.is_a?(Hash)
 
       store_current_conditions(resort, mid["current"])

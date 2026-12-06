@@ -344,9 +344,15 @@ cities:
     wilmot-mountain:
       minutes: 72
       miles: 65
+    alpine-valley-wi:
+      minutes: 99
+      miles: 89
     little-switzerland:
       minutes: 119
       miles: 120
+    sunburst:
+      minutes: 128
+      miles: 128
     mt-brighton:
       minutes: 237
       miles: 261
@@ -362,21 +368,15 @@ cities:
     perfect-north-slopes:
       minutes: 259
       miles: 274
-    paoli-peaks:
-      minutes: 270
-      miles: 277
     pine-knob:
       minutes: 270
       miles: 299
+    paoli-peaks:
+      minutes: 270
+      miles: 277
     crystal-mountain-michigan:
       minutes: 278
       miles: 306
-    mad-river-mountain:
-      minutes: 283
-      miles: 273
-    hidden-valley-mo:
-      minutes: 304
-      miles: 326
   boston:
     wachusett-mountain:
       minutes: 67
@@ -769,6 +769,9 @@ cities:
     mt-brighton:
       minutes: 264
       miles: 284
+    alpine-valley-wi:
+      minutes: 266
+      miles: 270
     boston-mills-brandywine:
       minutes: 277
       miles: 303
@@ -781,9 +784,6 @@ cities:
     little-switzerland:
       minutes: 288
       miles: 300
-    pine-knob:
-      minutes: 296
-      miles: 332
   detroit:
     pine-knob:
       minutes: 40
@@ -825,6 +825,12 @@ cities:
     little-switzerland:
       minutes: 34
       miles: 28
+    sunburst:
+      minutes: 43
+      miles: 37
+    alpine-valley-wi:
+      minutes: 44
+      miles: 38
     wilmot-mountain:
       minutes: 58
       miles: 51
@@ -840,24 +846,55 @@ cities:
     trollhaugen:
       minutes: 304
       miles: 329
-    hyland-hills:
-      minutes: 306
-      miles: 344
     buck-hill:
       minutes: 306
       miles: 345
+    wild-mountain:
+      minutes: 322
+      miles: 341
     mt-brighton:
       minutes: 325
       miles: 353
     alpine-valley-mi:
       minutes: 341
       miles: 363
-    mt-holly:
-      minutes: 343
-      miles: 376
-    perfect-north-slopes:
-      minutes: 346
-      miles: 366
+  buffalo:
+    kissing-bridge:
+      minutes: 37
+      miles: 31
+    holimont:
+      minutes: 56
+      miles: 52
+    holiday-valley:
+      minutes: 57
+      miles: 53
+    peek-n-peak:
+      minutes: 97
+      miles: 89
+    bristol-mountain:
+      minutes: 115
+      miles: 105
+    alpine-valley-oh:
+      minutes: 170
+      miles: 172
+    greek-peak:
+      minutes: 179
+      miles: 171
+    boston-mills-brandywine:
+      minutes: 196
+      miles: 201
+    elk-mountain:
+      minutes: 248
+      miles: 242
+    hidden-valley-pa:
+      minutes: 252
+      miles: 268
+    pine-knob:
+      minutes: 259
+      miles: 275
+    seven-springs:
+      minutes: 259
+      miles: 269
   st-louis:
     hidden-valley-mo:
       minutes: 37
@@ -868,12 +905,18 @@ cities:
     perfect-north-slopes:
       minutes: 300
       miles: 329
+    alpine-valley-wi:
+      minutes: 309
+      miles: 344
     wilmot-mountain:
       minutes: 310
       miles: 334
     little-switzerland:
       minutes: 358
       miles: 401
+    sunburst:
+      minutes: 367
+      miles: 410
     mad-river-mountain:
       minutes: 375
       miles: 405
@@ -889,9 +932,3 @@ cities:
     ober-mountain:
       minutes: 475
       miles: 528
-    alpine-valley-mi:
-      minutes: 487
-      miles: 537
-    mt-holly:
-      minutes: 489
-      miles: 551

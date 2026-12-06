@@ -416,9 +416,9 @@ resorts:
       ; https://mountaincollective.com/
     other_passes:
     - mountain_collective
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-28
+    opening_status: opened
+    opening_source: https://snowbrains.com/where-to-ski-in-the-northeast-resorts-open-and-planned-opening-dates-for-december-2026/
   mt-bachelor:
     pass: ikon
     pass_note: 7 days on Ikon Pass, 5 on Ikon Base Pass
@@ -850,9 +850,9 @@ resorts:
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-15
+    opening_status: opened
+    opening_source: https://www.dcski.com/articles/1865
   belleayre:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
@@ -1043,9 +1043,9 @@ resorts:
     pass_note: Unlimited on Epic Pass and Epic Local Pass
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-05
+    opening_status: opened
+    opening_source: https://www.skinh.com/conditions
   mount-sunapee:
     pass: epic
     pass_note: Unlimited on Epic Pass and Epic Local Pass
@@ -1061,9 +1061,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-28
+    opening_status: opened
+    opening_source: https://snowbrains.com/where-to-ski-in-the-northeast-resorts-open-and-planned-opening-dates-for-december-2026/
   cranmore:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
@@ -1087,9 +1087,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-12
+    opening_status: scheduled
+    opening_source: https://www.skinh.com/conditions
   bolton-valley:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; on Indy Pass
@@ -1549,9 +1549,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-11
+    opening_status: scheduled
+    opening_source: https://visitpenticton.com/news-winter-season-2027/
   mount-washington-alpine-resort:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; on Indy Pass
@@ -1823,9 +1823,9 @@ resorts:
     pass_note:
     pass_source: https://www.buckhill.com/
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-28
+    opening_status: opened
+    opening_source: https://www.skicentral.com/minnesota-skireport.html
   hyland-hills:
     pass: independent
     pass_note: Two days on Indy Base Pass
@@ -1840,9 +1840,9 @@ resorts:
     pass_note:
     pass_source: https://www.welchvillage.com/
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-11-29
+    opening_status: opened
+    opening_source: https://www.skicentral.com/minnesota-skireport.html
   trollhaugen:
     pass: independent
     pass_note:
@@ -1919,6 +1919,43 @@ resorts:
     pass: epic
     pass_note: Epic Pass resort (Vail Resorts)
     pass_source: https://www.epicpass.com/
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  kissing-bridge:
+    pass: independent
+    pass_note: Not on the Ikon destinations list. Epic list page sat behind a Vail waiting
+      room and was not read.
+    pass_source: https://www.ikonpass.com/en/destinations
+    other_passes: []
+    opening_date:
+    opening_status:
+    opening_source:
+  wild-mountain:
+    pass: independent
+    pass_note: Not on the Ikon destinations list or the Indy Pass resort list. Epic
+      list page sat behind a Vail waiting room and was not read.
+    pass_source: https://www.ikonpass.com/en/destinations
+    other_passes: []
+    opening_date: 2026-11-14
+    opening_status: opened
+    opening_source: https://www.skicentral.com/minnesota-skireport.html
+  sunburst:
+    pass: independent
+    pass_note: On Indy Pass. Not on the Ikon destinations list. Epic list page sat behind
+      a Vail waiting room and was not read.
+    pass_source: https://www.indyskipass.com/our-resorts/sunburst-ski-area
+    other_passes:
+    - indy
+    opening_date: 2026-11-27
+    opening_status: opened
+    opening_source: https://www.skicentral.com/wisconsin-skireport.html
+  alpine-valley-wi:
+    pass: independent
+    pass_note: Not on the Ikon destinations list or the Indy Pass resort list. Epic
+      list page sat behind a Vail waiting room and was not read.
+    pass_source: https://www.ikonpass.com/en/destinations
     other_passes: []
     opening_date:
     opening_status:
