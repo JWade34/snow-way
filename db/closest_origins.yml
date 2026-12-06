@@ -1,5 +1,5 @@
 # Cities and states for "closest ski resort to <place>" pages. City coordinates are city-center values from each
-# city's Wikipedia article (checked 2026-11-29; near: cities added 2026-12-04 from the Wikipedia API). A state page
+# city's Wikipedia article (checked 2026-11-29; near: cities added 2026-12-04 and 2026-12-05 from the Wikipedia API). A state page
 # groups its cities. near: true cities live at /ski-resorts-near-<city> ("ski resorts near Denver" is searched far
 # more than "closest ski resort to Denver"); the rest at /closest-ski-resort-to-<place>.
 # Drive times: bin/rails resorts:closest writes db/closest_resorts.yml (OSRM, same method as db/drive_times.yml).
@@ -21,6 +21,16 @@ cities:
   seattle: { name: Seattle, state: Washington, lat: 47.6039, lon: -122.33, near: true }
   los-angeles: { name: Los Angeles, state: California, lat: 34.05, lon: -118.25, near: true }
   phoenix: { name: Phoenix, state: Arizona, lat: 33.4483, lon: -112.0739, near: true }
+  colorado-springs: { name: Colorado Springs, state: Colorado, lat: 38.8578, lon: -104.6058, near: true }
+  san-francisco: { name: San Francisco, state: California, lat: 37.7775, lon: -122.4164, near: true }
+  san-diego: { name: San Diego, state: California, lat: 32.715, lon: -117.1625, near: true }
+  nashville: { name: Nashville, state: Tennessee, lat: 36.1622, lon: -86.7744, near: true }
+  columbus-ohio: { name: "Columbus, Ohio", state: Ohio, lat: 39.9622, lon: -83.0006, near: true }
+  cincinnati: { name: Cincinnati, state: Ohio, lat: 39.1, lon: -84.5125, near: true }
+  indianapolis: { name: Indianapolis, state: Indiana, lat: 39.7686, lon: -86.1581, near: true }
+  detroit: { name: Detroit, state: Michigan, lat: 42.3317, lon: -83.0458, near: true }
+  milwaukee: { name: Milwaukee, state: Wisconsin, lat: 43.05, lon: -87.95, near: true }
+  st-louis: { name: St. Louis, state: Missouri, lat: 38.6272, lon: -90.1978, near: true }
 states:
   texas: { name: Texas, cities: [dallas, houston, austin, san-antonio] }
   florida: { name: Florida, cities: [jacksonville, orlando, tampa, miami] }

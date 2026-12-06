@@ -28,6 +28,17 @@ class ClosestResorts
   def state? = cities.size > 1
   def path = near? ? "/ski-resorts-near-#{slug}" : "/closest-ski-resort-to-#{slug}"
 
+  # A near: city that already has a ski hub page (/ski-resorts-near/denver, older and ranking) redirects there, so the
+  # two pages don't compete for the same search (12/5). Only Chicago and Phoenix keep their own near page.
+  def self.hub_slugs
+    key = [ Resort.count, Resort.maximum(:updated_at) ] # hub pages depend on the resort data, so recompute when it changes
+    @hub_slugs = nil unless @hub_key == key
+    @hub_key = key
+    @hub_slugs ||= SkiHub.all.map(&:slug)
+  end
+  def hub_slug = (slug if near? && self.class.hub_slugs.include?(slug))
+  def link_path = hub_slug ? "/ski-resorts-near/#{hub_slug}" : path
+
   # Resorts within this many minutes count as "near" in the answer.
   NEAR_MINUTES = 150
   def within(minutes = NEAR_MINUTES) = stops.select { |s| s.minutes <= minutes }
