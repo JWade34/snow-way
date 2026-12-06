@@ -186,7 +186,6 @@ struct NearMeView: View {
                     case .failed:
                         WaitingForConnection(what: "nearby resorts", rows: 6) { await store.refresh() }.padding(.top, 8)
                     case .loaded:
-                        placeButton
                         locationCard
                         heading
                         list
@@ -206,6 +205,7 @@ struct NearMeView: View {
             }
             .background(Brand.ink)
             .navigationTitle("Near me")
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { placeButton } } // stays put as the list scrolls
             .navigationDestination(for: String.self) { slug in ResortDetailView(slug: slug).zoomDestination(slug, in: zoom) }
             .refreshable { await store.refresh() }
             .onAppear { store.start(); Analytics.screen("near_me") }
@@ -227,19 +227,14 @@ struct NearMeView: View {
         case .denied: ("location.slash", "Your area")
         }
         return Button { picking = true } label: {
-            HStack(spacing: 8) {
+            HStack(spacing: 6) {
                 Image(systemName: symbol).foregroundStyle(Brand.snow)
-                Text(name).foregroundStyle(.white).lineLimit(1)
-                Image(systemName: "chevron.down").font(.caption.weight(.bold)).foregroundStyle(Brand.label)
+                Text(name).foregroundStyle(.white).lineLimit(1).frame(maxWidth: 150)
+                Image(systemName: "chevron.down").font(.caption2.weight(.bold)).foregroundStyle(Brand.label)
             }
             .font(.subheadline.weight(.semibold))
-            .padding(.horizontal, 14).padding(.vertical, 9)
-            .background(.white.opacity(0.1), in: Capsule())
-            .overlay(Capsule().strokeBorder(.white.opacity(0.14)))
+            .padding(.horizontal, 4)
         }
-        .buttonStyle(.plain)
-        .padding(.horizontal)
-        .padding(.top, 2)
         .accessibilityLabel("Showing mountains near \(name)")
         .accessibilityHint("Pick your location, a ski town or a resort")
     }
@@ -286,7 +281,7 @@ struct NearMeView: View {
         return VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.title3.weight(.bold)).foregroundStyle(.white)
             if store.farAway {
-                Text(store.home == nil ? "Nearest first. Far from the snow? Tap the place above to pick a ski town." : "Nearest first, with this week's snow.")
+                Text(store.home == nil ? "Nearest first. Far from the snow? Pick a ski town, top right." : "Nearest first, with this week's snow.")
                     .font(.footnote).foregroundStyle(Brand.label)
             }
         }
