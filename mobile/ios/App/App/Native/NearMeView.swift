@@ -173,6 +173,7 @@ struct NearMeView: View {
     @State private var router = NativeRouter.shared
     @State private var picking = false
     @State private var scrolled = false
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @Namespace private var zoom
 
     var body: some View {
@@ -187,7 +188,7 @@ struct NearMeView: View {
                     Spacer(minLength: 12)
                     placeButton
                 }
-                .padding(.horizontal)
+                .padding(.horizontal, sizeClass == .regular ? 20 : 16) // lines up with the other tabs' big titles
                 .padding(.top, -4) // the same height as the other tabs' big titles
                 .onGeometryChange(for: Bool.self) { $0.frame(in: .scrollView).maxY < 0 } action: { scrolled = $0 }
                 VStack(alignment: .leading, spacing: 14) {

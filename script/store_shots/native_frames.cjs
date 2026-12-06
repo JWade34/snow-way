@@ -30,7 +30,7 @@ const SLIDES = [
   { name: "alert", h1: "Know first when it <em>dumps</em>", sub: "An alert when a big storm lines up at your mountain.", lock: true },
   { name: "near", pop: [48, 690, 1272, 1245], h1: "The deepest snow <em>near you</em>", sub: "Every resort within a drive, most snow first." },
   { name: "crewdetail", pop: [48, 885, 1272, 1525], k: 1.1, h1: "Ski with your <em>whole crew</em>", sub: "One link for the group chat. See where you can all ski." },
-  { name: "plan", pop: [48, 545, 1272, 1100], k: 1.1, h1: "Pick the <em>best weekend</em> to go", sub: "Pick your dates. We rank where the snow will be." },
+  { name: "plan", pop: [48, 760, 1272, 1575], k: 1.1, h1: "Pick the <em>best weekend</em> to go", sub: "Pick your dates. We rank where the snow will be." },
 ]
 
 const flakes = Array.from({ length: 90 }, (_, i) => {

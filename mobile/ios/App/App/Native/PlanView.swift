@@ -322,6 +322,9 @@ struct PlanView: View {
             #endif
             .onAppear { Analytics.screen("plan") }
             #if DEBUG
+            .task { // screenshots: SNOWWAY_PLAN_WHEN=next-weekend picks those dates
+                if let key = ProcessInfo.processInfo.environment["SNOWWAY_PLAN_WHEN"] { store.whenKey = key; await reload(all: false) }
+            }
             .task { // screenshots: SNOWWAY_SHEET=place or dates opens that picker
                 try? await Task.sleep(for: .seconds(1.5))
                 switch ProcessInfo.processInfo.environment["SNOWWAY_SHEET"] {
