@@ -60,7 +60,7 @@
          </BuildableReference>
       </BuildableProductRunnable>
       <StoreKitConfigurationFileReference
-         identifier = "../App/Plus.storekit">
+         identifier = "../../App/Plus.storekit">
       </StoreKitConfigurationFileReference>
    </LaunchAction>
    <ProfileAction

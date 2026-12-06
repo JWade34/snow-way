@@ -516,22 +516,24 @@ struct ProfileView: View {
 
     // Your photo (tap to change), your first name and your pass: what your crews see.
     private var header: some View {
-        VStack(spacing: 14) {
+        // Read here, not inside the picker's label (that closure isn't on the main actor).
+        let photo = profile.photo, initial = profile.initial, active = plus.isActive
+        return VStack(spacing: 14) {
             PhotosPicker(selection: $item, matching: .images) {
                 ZStack(alignment: .bottomTrailing) {
                     Group {
-                        if let photo = profile.photo {
+                        if let photo {
                             Image(uiImage: photo).resizable().scaledToFill()
                         } else {
                             Group {
-                                if profile.initial.isEmpty { Image(systemName: "person.fill").font(.system(size: 46)) }
-                                else { Text(profile.initial).font(.system(size: 44, weight: .heavy, design: .rounded)) }
+                                if initial.isEmpty { Image(systemName: "person.fill").font(.system(size: 46)) }
+                                else { Text(initial).font(.system(size: 44, weight: .heavy, design: .rounded)) }
                             }
                             .foregroundStyle(Brand.ink).frame(maxWidth: .infinity, maxHeight: .infinity).background(Brand.ice)
                         }
                     }
                     .frame(width: 104, height: 104).clipShape(Circle())
-                    .overlay(Circle().strokeBorder(plus.isActive ? Brand.snow : .white.opacity(0.2), lineWidth: 3))
+                    .overlay(Circle().strokeBorder(active ? Brand.snow : .white.opacity(0.2), lineWidth: 3))
                     Image(systemName: "camera.fill").font(.footnote.weight(.bold)).foregroundStyle(Brand.ink)
                         .frame(width: 30, height: 30).background(.white, in: Circle())
                 }
