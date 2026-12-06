@@ -6,21 +6,22 @@
 <% going, waiting = @trip.going, @trip.waiting %>
 <% odds = @trip.powder_odds unless @trip.forecast? %>
 <% forecast_from = @trip.ends_on - (Trip::FORECAST_DAYS - 1) %>
-<% share_text = "#{@trip.title}, #{@trip.dates_label}. #{going.size} of us are in. Who's coming?" %>
-<div class="min-h-screen">
+<% share_text = "#{"#{@crew.name}: " unless @crew.name == @trip.title}#{@trip.resort.name}, #{@trip.dates_label}. #{going.size} of us #{going.size == 1 ? "is" : "are"} in. Who's coming?" %>
+<% trip_inches = @trip.forecast? ? @trip.forecast_inches.to_i : 0 %>
+<div class="min-h-screen sky sky-<%= @trip.forecast? ? sky_mood(trip_inches) : "snowing" %>">
   <%= render "shared/header" %>
   <main id="main" class="max-w-xl mx-auto pb-10">
     <section aria-label="Snow and countdown" class="relative h-64 sm:h-72 bg-slate-900 bg-cover bg-center sm:rounded-b-2xl overflow-hidden" style="background-image: url(<%= image_path("trip-hero.jpg") %>)">
       <span class="absolute top-4 right-4 rounded-full bg-slate-900/90 px-3 py-1.5 text-sm font-extrabold text-white"><%= @trip.countdown_label %></span>
-      <div class="absolute inset-x-3 bottom-3 rounded-2xl bg-slate-900/90 px-4 py-3">
+      <div class="absolute inset-x-3 bottom-3 glass !bg-slate-900/75 px-4 py-3">
         <p class="text-xs font-extrabold tracking-widest text-cyan-100 uppercase"><%= @trip.resort.name %> · <%= @trip.dates_label %></p>
         <% if @trip.forecast? && @trip.forecast_inches.positive? %>
-          <p class="flex items-end gap-2"><span class="text-5xl font-extrabold text-white leading-none"><%= @trip.forecast_inches %>"</span><span class="text-sm font-bold text-cyan-100 pb-1">forecast for your dates</span></p>
+          <p class="flex items-end gap-2"><span class="snow-num text-6xl font-extrabold"><%= @trip.forecast_inches %>"</span><span class="text-sm font-bold text-cyan-100 pb-1">forecast for your dates</span></p>
         <% elsif @trip.forecast? %>
           <p class="text-2xl font-extrabold text-white mt-1">No new snow in the forecast yet</p>
           <p class="text-xs text-slate-400 mt-1">We'll tell the crew if a storm shows up for your dates.</p>
         <% elsif odds %>
-          <p class="flex items-end gap-2"><span class="text-5xl font-extrabold text-white leading-none"><%= odds[0] %>%</span><span class="text-sm font-bold text-cyan-100 pb-1">of <%= Date::MONTHNAMES[@trip.starts_on.month] %> days get 1" or more of new snow</span></p>
+          <p class="flex items-end gap-2"><span class="snow-num text-6xl font-extrabold"><%= odds[0] %>%</span><span class="text-sm font-bold text-cyan-100 pb-1">of <%= Date::MONTHNAMES[@trip.starts_on.month] %> days get 1" or more of new snow</span></p>
           <p class="text-xs text-slate-400 mt-1">Measured at a nearby snow station. The live forecast starts <%= forecast_from.strftime("%b %-d") %>.</p>
         <% else %>
           <p class="text-lg font-extrabold text-white"><%= @crew.name %></p>
@@ -51,7 +52,7 @@
       </section>
 
       <% unless @status %>
-        <%= form_with url: trip_rsvp_path(@trip.token), class: "rounded-2xl bg-cyan-400/10 border border-cyan-400/40 p-4 space-y-4" do %>
+        <%= form_with url: trip_rsvp_path(@trip.token), class: "glass p-5 space-y-4" do %>
           <h2 class="text-xl font-extrabold text-white"><%= @inviter ? "#{@inviter.display_name} invited you" : "Coming on this trip?" %></h2>
           <% if @inviter %><input type="hidden" name="from" value="<%= @inviter.id %>"><% end %>
           <% unless @me %>
@@ -62,8 +63,8 @@
             <%= render "crews/pass_picker" %>
           <% end %>
           <div class="flex gap-2">
-            <button type="submit" name="status" value="in" data-haptic="success" class="flex-[2] min-h-[52px] rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-extrabold text-lg cursor-pointer">I'm in</button>
-            <button type="submit" name="status" value="maybe" formnovalidate class="flex-1 min-h-[52px] rounded-xl border border-slate-600 text-white font-bold cursor-pointer">Maybe</button>
+            <button type="submit" name="status" value="in" data-haptic="success" class="flex-[2] min-h-[52px] rounded-full bg-white hover:bg-slate-200 text-slate-900 font-extrabold text-lg cursor-pointer">I'm in</button>
+            <button type="submit" name="status" value="maybe" formnovalidate class="flex-1 min-h-[52px] rounded-full bg-white/10 border border-white/15 text-white font-bold cursor-pointer">Maybe</button>
           </div>
           <% if !@me && @crew.members.any? %>
             <div class="pt-3 border-t border-slate-700/60">
@@ -81,19 +82,19 @@
       <% if @me %>
         <div data-controller="share" data-share-url-value="<%= share_url %>" data-share-text-value="<%= share_text %>" data-share-placement-value="trip">
           <% if waiting.any? || going.size < 2 %>
-            <button type="button" data-action="share#share" data-share-target="native" hidden class="w-full flex items-center justify-between rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-900 px-4 py-3 cursor-pointer">
+            <button type="button" data-action="share#share" data-share-target="native" hidden class="w-full flex items-center justify-between rounded-full bg-white hover:bg-slate-200 text-slate-900 px-5 py-3 cursor-pointer">
               <span class="text-left"><span class="block text-[11px] font-extrabold tracking-widest">NEXT STEP</span><span class="text-base font-extrabold"><%= waiting.any? ? "Get #{waiting.map(&:display_name).first(2).to_sentence} in" : "Invite the crew" %></span></span>
               <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
             </button>
           <% else %>
-            <a href="#stay" class="w-full flex items-center justify-between rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-900 px-4 py-3 no-underline">
+            <a href="#stay" class="w-full flex items-center justify-between rounded-full bg-white hover:bg-slate-200 text-slate-900 px-5 py-3 no-underline">
               <span><span class="block text-[11px] font-extrabold tracking-widest">NEXT STEP</span><span class="text-base font-extrabold">Book a place for <%= @trip.adults %></span></span>
               <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
             </a>
           <% end %>
           <div class="mt-2 flex gap-2">
-            <a href="sms:&body=<%= ERB::Util.url_encode("#{share_text} #{share_url}") %>" data-share-target="sms" hidden data-action="share#track" data-method="sms" class="flex-1 text-center rounded-xl border border-slate-600 py-2.5 text-sm font-bold text-white no-underline">Text the group</a>
-            <button type="button" data-action="share#copy" class="flex-1 rounded-xl border border-slate-600 py-2.5 text-sm font-bold text-white cursor-pointer"><span data-share-target="copyLabel">Copy trip link</span></button>
+            <a href="sms:&body=<%= ERB::Util.url_encode("#{share_text} #{share_url}") %>" data-share-target="sms" hidden data-action="share#track" data-method="sms" class="flex-1 text-center rounded-full bg-white/10 border border-white/15 py-2.5 text-sm font-bold text-white no-underline">Text the group</a>
+            <button type="button" data-action="share#copy" class="flex-1 rounded-full bg-white/10 border border-white/15 py-2.5 text-sm font-bold text-white cursor-pointer"><span data-share-target="copyLabel">Copy trip link</span></button>
           </div>
         </div>
         <% if @status %>
@@ -107,10 +108,10 @@
 
       <section id="stay" data-booking data-placement="trip_stay" aria-labelledby="stay-h" class="space-y-2">
         <h2 id="stay-h" class="text-lg font-extrabold text-white">Places to stay</h2>
-        <a href="<%= Affiliate.vrbo_url(@trip.resort, checkin: @trip.starts_on, checkout: @trip.ends_on, adults: @trip.adults) %>" target="_blank" rel="sponsored nofollow noopener" class="flex items-center justify-between rounded-xl bg-slate-800/60 border border-slate-600 hover:border-cyan-400 px-4 py-3 no-underline text-white font-bold">Condos for <%= @trip.adults %> near <%= @trip.resort.name %><span aria-hidden="true">›</span></a>
-        <a href="<%= Affiliate.hotels_url(@trip.resort, checkin: @trip.starts_on, checkout: @trip.ends_on, adults: @trip.adults) %>" target="_blank" rel="sponsored nofollow noopener" class="flex items-center justify-between rounded-xl bg-slate-800/60 border border-slate-600 hover:border-cyan-400 px-4 py-3 no-underline text-white font-bold">Hotels, <%= @trip.dates_label %><span aria-hidden="true">›</span></a>
+        <a href="<%= Affiliate.vrbo_url(@trip.resort, checkin: @trip.starts_on, checkout: @trip.ends_on, adults: @trip.adults) %>" target="_blank" rel="sponsored nofollow noopener" class="glass flex items-center justify-between !rounded-2xl hover:border-white/30 px-4 py-3.5 no-underline text-white font-bold">Condos for <%= @trip.adults %> near <%= @trip.resort.name %><span aria-hidden="true">›</span></a>
+        <a href="<%= Affiliate.hotels_url(@trip.resort, checkin: @trip.starts_on, checkout: @trip.ends_on, adults: @trip.adults) %>" target="_blank" rel="sponsored nofollow noopener" class="glass flex items-center justify-between !rounded-2xl hover:border-white/30 px-4 py-3.5 no-underline text-white font-bold">Hotels, <%= @trip.dates_label %><span aria-hidden="true">›</span></a>
         <% to = @trip.resort.nearest_airport_code; from = @me&.home_airport %>
-        <a href="<%= Affiliate.flights_url(to, checkin: @trip.starts_on, checkout: @trip.ends_on, from: from) %>" target="_blank" rel="sponsored nofollow noopener" class="flex items-center justify-between rounded-xl bg-slate-800/60 border border-slate-600 hover:border-cyan-400 px-4 py-3 no-underline text-white font-bold"><%= from && from != to ? "Your flight: #{from} to #{to}" : "Flights to #{to}" %><span aria-hidden="true">›</span></a>
+        <a href="<%= Affiliate.flights_url(to, checkin: @trip.starts_on, checkout: @trip.ends_on, from: from) %>" target="_blank" rel="sponsored nofollow noopener" class="glass flex items-center justify-between !rounded-2xl hover:border-white/30 px-4 py-3.5 no-underline text-white font-bold"><%= from && from != to ? "Your flight: #{from} to #{to}" : "Flights to #{to}" %><span aria-hidden="true">›</span></a>
         <% if @me %>
           <%= form_with url: trip_airport_path(@trip.token), class: "flex items-center gap-2 text-sm" do %>
             <label for="home_airport" class="text-slate-400"><%= from ? "Flying from" : "Flying? Your airport" %></label>
