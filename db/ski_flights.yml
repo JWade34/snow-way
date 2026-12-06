@@ -1,0 +1,477 @@
+# Nonstop flights from warm-weather cities to ski airports, winter 2026-27. Every route cites the airline, airport
+# or resort air-program page it came from (checked 2026-12-05). Used by the closest-ski-resort pages for Texas,
+# Georgia and Florida, where most skiers fly. origins maps each city page to its airports.
+checked_on: '2026-12-05'
+routes:
+- from: IAH
+  to: ASE
+  airlines:
+  - United
+  seasonal: true
+  season: Dec 1, 2026 to Apr 4, 2027
+  source: https://aspenchamber.org/plan-trip/get-here/by-air/aspen-flight-info/
+  note: Aspen airport closes Apr 4 to Nov 19, 2027 for runway work.
+- from: IAH
+  to: DRO
+  airlines:
+  - United
+  seasonal: true
+  season: Dec 19, 2026 to Mar 27, 2027
+  source: https://airlinegeeks.com/2026/09/02/united-expands-route-with-new-seasonal-flights/
+- from: IAH
+  to: EGE
+  airlines:
+  - United
+  seasonal: true
+  season:
+  source: https://flyege.com/flights-airlines/airlines-destinations/
+  note: Listed as United seasonal; United 477 from Houston on the airport's live board
+    Dec 2026 (https://flyege.com/). No published end date found.
+- from: IAH
+  to: GUC
+  airlines:
+  - United
+  seasonal: true
+  season: Dec 17, 2026 to Mar 27, 2027
+  source: https://gunnisoncrestedbutte.com/?p=15
+- from: IAH
+  to: HDN
+  airlines:
+  - United
+  seasonal: true
+  season: Dec 17, 2026 to Mar 27, 2027
+  source: https://flysteamboat.com/flight-schedule/
+- from: IAH
+  to: JAC
+  airlines:
+  - United
+  seasonal: true
+  season: Dec 17, 2026 to Mar 27, 2027
+  source: https://www.jacksonholeairport.com/wp-content/uploads/2026/10/2026-2027-Winter-Flight-Schedule-JAC.pdf
+- from: IAH
+  to: MTJ
+  airlines:
+  - United
+  seasonal: true
+  season: Dec 17, 2026 to Mar 27, 2027
+  source: https://coloradoflights.org/wp-content/uploads/2026/08/CFA_FlightSchedule_W2627_01.pdf
+- from: IAH
+  to: SLC
+  airlines:
+  - Delta
+  seasonal: false
+  season: operating now (SLC Nov 2026 schedule, not marked seasonal)
+  source: https://slcairport.com/airlines-flights/flight-schedule/domestic-flights-by-airline/
+  note: 6 daily flights on 2 or 3 carriers; only Delta is readable from the table.
+- from: HOU
+  to: DEN
+  airlines:
+  - Southwest
+  seasonal: false
+  season: operating now, fares on sale into 2027
+  source: https://www.southwest.com/thmpg/flights-from-HOU-to-DEN.html
+- from: HOU
+  to: SLC
+  airlines:
+  - Southwest
+  seasonal: false
+  season: operating now (Southwest route page, daily)
+  source: https://www.southwest.com/en/flights/flights-from-houston-hobby-to-salt-lake-city
+- from: DFW
+  to: ASE
+  airlines:
+  - American
+  seasonal: false
+  season: year-round, through Apr 4, 2027 (airport closure)
+  source: https://aspenchamber.org/plan-trip/get-here/by-air/aspen-flight-info/
+- from: DFW
+  to: BOI
+  airlines:
+  - American
+  seasonal: false
+  season: year-round
+  source: https://www.iflyboise.com/travel-planner/nonstop-destinations
+- from: DFW
+  to: BZN
+  airlines:
+  - American
+  seasonal: false
+  season: year-round
+  source: https://bozemanairport.com/
+- from: DFW
+  to: DRO
+  airlines:
+  - American
+  seasonal: false
+  season: year-round
+  source: https://www.flydurango.com/
+  note: Airport page lists DFW year-round daily; airline per https://airlinegeeks.com/2026/09/02/united-expands-route-with-new-seasonal-flights/
+- from: DFW
+  to: EGE
+  airlines:
+  - American
+  seasonal: false
+  season: year-round
+  source: https://flyege.com/flights-airlines/airlines-destinations/
+  note: Also on the airport's Nov 2026 to Apr 2027 schedule at https://flyege.com/flights-airlines/seasonal-schedule/
+- from: DFW
+  to: GUC
+  airlines:
+  - American
+  seasonal: true
+  season: Dec 18, 2026 to Apr 5, 2027
+  source: https://gunnisoncrestedbutte.com/?p=15
+- from: DFW
+  to: HDN
+  airlines:
+  - American
+  seasonal: true
+  season: Dec 17, 2026 to Apr 5, 2027
+  source: https://flysteamboat.com/flight-schedule/
+- from: DFW
+  to: JAC
+  airlines:
+  - American
+  seasonal: true
+  season: Dec 17, 2026 to Apr 5, 2027
+  source: https://www.jacksonholeairport.com/wp-content/uploads/2026/10/2026-2027-Winter-Flight-Schedule-JAC.pdf
+- from: DFW
+  to: MTJ
+  airlines:
+  - American
+  seasonal: false
+  season: year-round
+  source: https://coloradoflights.org/wp-content/uploads/2026/08/CFA_FlightSchedule_W2627_01.pdf
+- from: DFW
+  to: RNO
+  airlines:
+  - American
+  seasonal: false
+  season: year-round
+  source: https://www.renoairport.com/flights/non-stop-destinations/
+- from: DFW
+  to: SAF
+  airlines: []
+  seasonal: false
+  season: year-round
+  source: https://flysantafe.com/flights/airlines/
+  note: Airport lists DFW with multiple daily flights but does not name the airline
+    on the page.
+- from: DFW
+  to: SLC
+  airlines:
+  - American
+  - Delta
+  seasonal: false
+  season: operating now (SLC Nov 2026 schedule, not marked seasonal)
+  source: https://slcairport.com/airlines-flights/flight-schedule/domestic-flights-by-airline/
+- from: DAL
+  to: DEN
+  airlines:
+  - Southwest
+  seasonal: false
+  season: operating now, fares on sale into 2027
+  source: https://www.southwest.com/thmpg/flights-from-DAL-to-DEN.html
+- from: DAL
+  to: HDN
+  airlines:
+  - Southwest
+  seasonal: true
+  season: Dec 18, 2026 to Apr 5, 2027
+  source: https://flysteamboat.com/flight-schedule/
+- from: DAL
+  to: MTJ
+  airlines:
+  - Southwest
+  seasonal: true
+  season: Dec 18, 2026 to Mar 27, 2027
+  source: https://coloradoflights.org/wp-content/uploads/2026/08/CFA_FlightSchedule_W2627_01.pdf
+- from: DAL
+  to: SLC
+  airlines:
+  - Southwest
+  seasonal: false
+  season: operating now (Southwest route page, daily)
+  source: https://www.southwest.com/en/flights/flights-from-dallas-to-salt-lake-city
+- from: AUS
+  to: ASE
+  airlines:
+  - American
+  seasonal: true
+  season: Dec 17, 2026 to Apr 4, 2027
+  source: https://aspenchamber.org/plan-trip/get-here/by-air/aspen-flight-info/
+- from: AUS
+  to: BZN
+  airlines:
+  - Delta
+  seasonal: true
+  season: Dec 19, 2026 to Mar 28, 2027
+  source: https://news.delta.com/desert-escapes-mountain-adventures-delta-adds-phoenix-flights-and-expands-bozeman-service-austin
+- from: AUS
+  to: DEN
+  airlines:
+  - Delta
+  - Frontier
+  - Southwest
+  - United
+  seasonal: false
+  season: year-round (airport list, June 2026)
+  source: https://www.flyaustin.com/nonstop-flights-out-aus
+- from: AUS
+  to: HDN
+  airlines:
+  - Southwest
+  seasonal: true
+  season: Mar 11, 2027 to Apr 5, 2027
+  source: https://flysteamboat.com/flight-schedule/
+- from: AUS
+  to: MTJ
+  airlines:
+  - Southwest
+  seasonal: true
+  season: Mar 11, 2027 to Apr 5, 2027
+  source: https://coloradoflights.org/wp-content/uploads/2026/08/CFA_FlightSchedule_W2627_01.pdf
+- from: AUS
+  to: RNO
+  airlines:
+  - Southwest
+  seasonal: false
+  season: year-round
+  source: https://www.renoairport.com/flights/non-stop-destinations/
+- from: AUS
+  to: SLC
+  airlines:
+  - Delta
+  seasonal: false
+  season: operating now (SLC Nov 2026 schedule, not marked seasonal)
+  source: https://slcairport.com/airlines-flights/flight-schedule/domestic-flights-by-airline/
+  note: 4 daily flights; Delta has 3; the second carrier is not readable from the
+    table.
+- from: SAT
+  to: DEN
+  airlines:
+  - Southwest
+  seasonal: false
+  season: operating now, fares on sale into 2027
+  source: https://www.southwest.com/thmpg/flights-from-SAT-to-DEN.html
+  note: Other carriers likely; only Southwest confirmed.
+- from: SAT
+  to: SLC
+  airlines:
+  - Delta
+  seasonal: false
+  season: operating now (SLC Nov 2026 schedule, not marked seasonal)
+  source: https://slcairport.com/airlines-flights/flight-schedule/domestic-flights-by-airline/
+- from: ATL
+  to: ASE
+  airlines:
+  - Delta
+  seasonal: false
+  season: year-round, through Apr 4, 2027 (airport closure)
+  source: https://aspenchamber.org/plan-trip/get-here/by-air/aspen-flight-info/
+- from: ATL
+  to: BOI
+  airlines:
+  - Delta
+  seasonal: false
+  season: year-round
+  source: https://www.iflyboise.com/travel-planner/nonstop-destinations
+- from: ATL
+  to: BZN
+  airlines:
+  - Delta
+  seasonal: false
+  season: year-round
+  source: https://bozemanairport.com/
+- from: ATL
+  to: DEN
+  airlines:
+  - Southwest
+  seasonal: false
+  season: operating now, fares on sale into 2027
+  source: https://www.southwest.com/thmpg/flights-from-ATL-to-DEN.html
+  note: Delta, Frontier and United likely too; only Southwest confirmed on a fetched
+    page.
+- from: ATL
+  to: EGE
+  airlines:
+  - Delta
+  seasonal: true
+  season:
+  source: https://flyege.com/flights-airlines/seasonal-schedule/
+  note: Shown in the Jan, Feb and Mar 2027 tables; exact start and end dates not shown.
+- from: ATL
+  to: HDN
+  airlines:
+  - Delta
+  seasonal: true
+  season: Dec 19, 2026 to Mar 28, 2027
+  source: https://flysteamboat.com/flight-schedule/
+- from: ATL
+  to: JAC
+  airlines:
+  - Delta
+  seasonal: true
+  season: Dec 19, 2026 to Mar 28, 2027
+  source: https://www.jacksonholeairport.com/wp-content/uploads/2026/10/2026-2027-Winter-Flight-Schedule-JAC.pdf
+- from: ATL
+  to: MTJ
+  airlines:
+  - Delta
+  seasonal: true
+  season: Dec 19, 2026 to Mar 28, 2027
+  source: https://coloradoflights.org/wp-content/uploads/2026/08/CFA_FlightSchedule_W2627_01.pdf
+- from: ATL
+  to: RNO
+  airlines:
+  - Delta
+  seasonal: false
+  season: year-round
+  source: https://www.renoairport.com/flights/non-stop-destinations/
+- from: ATL
+  to: SLC
+  airlines:
+  - Delta
+  seasonal: false
+  season: operating now (SLC Nov 2026 schedule, not marked seasonal)
+  source: https://slcairport.com/airlines-flights/flight-schedule/domestic-flights-by-airline/
+- from: MCO
+  to: DEN
+  airlines:
+  - Frontier
+  - Southwest
+  - United
+  seasonal: false
+  season: operating now (airport US service page, 2026)
+  source: https://flymco.com/us-service/
+- from: MCO
+  to: SLC
+  airlines:
+  - Delta
+  seasonal: false
+  season: operating now (SLC Nov 2026 schedule, not marked seasonal)
+  source: https://slcairport.com/airlines-flights/flight-schedule/domestic-flights-by-airline/
+- from: MIA
+  to: DEN
+  airlines:
+  - American
+  - Frontier
+  - United
+  - Southwest
+  seasonal: false
+  season: operating now (MIA Cities Served, Nov 2026)
+  source: https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20November%202026.pdf
+- from: MIA
+  to: SLC
+  airlines:
+  - Delta
+  seasonal: false
+  season: operating now (SLC Nov 2026 schedule, not marked seasonal)
+  source: https://slcairport.com/airlines-flights/flight-schedule/domestic-flights-by-airline/
+- from: FLL
+  to: DEN
+  airlines:
+  - Southwest
+  seasonal: false
+  season: operating now, fares on sale into 2027
+  source: https://www.southwest.com/thmpg/flights-from-FLL-to-DEN.html
+  note: Other carriers likely; only Southwest confirmed.
+- from: FLL
+  to: HDN
+  airlines:
+  - JetBlue
+  seasonal: true
+  season: Jan 30, 2027 to Mar 27, 2027
+  source: https://flysteamboat.com/flight-schedule/
+- from: FLL
+  to: SLC
+  airlines:
+  - Delta
+  seasonal: false
+  season: operating now (SLC Nov 2026 schedule, not marked seasonal)
+  source: https://slcairport.com/airlines-flights/flight-schedule/domestic-flights-by-airline/
+- from: TPA
+  to: DEN
+  airlines:
+  - Southwest
+  seasonal: false
+  season: operating now, fares on sale into 2027
+  source: https://www.southwest.com/thmpg/flights-from-TPA-to-DEN.html
+  note: Other carriers likely; only Southwest confirmed.
+- from: TPA
+  to: SLC
+  airlines:
+  - Delta
+  seasonal: false
+  season: operating now (SLC Nov 2026 schedule, not marked seasonal)
+  source: https://slcairport.com/airlines-flights/flight-schedule/domestic-flights-by-airline/
+- from: MEX
+  to: SLC
+  airlines:
+  - Delta
+  seasonal: false
+  season: operating now (SLC Nov 2026 schedule, not marked seasonal)
+  source: https://slcairport.com/airlines-flights/flight-schedule/international-flights-by-airline/
+- from: GDL
+  to: RNO
+  airlines:
+  - Volaris
+  seasonal: false
+  season: year-round
+  source: https://www.renoairport.com/flights/non-stop-destinations/
+- from: GDL
+  to: SLC
+  airlines:
+  - Aeromexico
+  - Volaris
+  seasonal: false
+  season: operating now (SLC Nov 2026 schedule, not marked seasonal)
+  source: https://slcairport.com/airlines-flights/flight-schedule/international-flights-by-airline/
+airports:
+  IAH: Houston George Bush Intercontinental
+  HOU: Houston Hobby
+  DFW: Dallas/Fort Worth International
+  DAL: Dallas Love Field
+  AUS: Austin-Bergstrom International
+  SAT: San Antonio International
+  ATL: Atlanta Hartsfield-Jackson International
+  MCO: Orlando International
+  MIA: Miami International
+  FLL: Fort Lauderdale-Hollywood International
+  TPA: Tampa International
+  MEX: Mexico City International (Benito Juarez)
+  GDL: Guadalajara International
+  ASE: Aspen/Pitkin County (Aspen and Snowmass)
+  BOI: Boise (Bogus Basin)
+  BZN: Bozeman Yellowstone International (Big Sky)
+  DEN: Denver International
+  DRO: Durango-La Plata County (Purgatory)
+  EGE: Eagle County (Vail and Beaver Creek)
+  GUC: Gunnison-Crested Butte Regional
+  HDN: Yampa Valley, Hayden (Steamboat)
+  JAC: Jackson Hole
+  MTJ: Montrose Regional (Telluride)
+  RNO: Reno-Tahoe International (Lake Tahoe)
+  SAF: Santa Fe Regional
+  SLC: Salt Lake City International
+origins:
+  houston:
+  - IAH
+  - HOU
+  dallas:
+  - DFW
+  - DAL
+  austin:
+  - AUS
+  san-antonio:
+  - SAT
+  atlanta:
+  - ATL
+  orlando:
+  - MCO
+  miami:
+  - MIA
+  - FLL
+  tampa:
+  - TPA
+  jacksonville: []

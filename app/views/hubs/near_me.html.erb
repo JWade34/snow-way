@@ -44,7 +44,7 @@
       <% end %>
     </ul>
     <h2 class="text-xl font-bold mb-3">Closest ski resorts to Texas, Florida and Atlanta</h2>
-    <p class="text-sm mb-10"><%= safe_join(ClosestResorts.all.map { |o| link_to(o.near? ? "Ski resorts near #{o.name}" : "Closest to #{o.name}", o.path, class: "text-cyan-300 underline underline-offset-2") }, " · ") %></p>
+    <p class="text-sm mb-10"><%= safe_join(ClosestResorts.all.reject(&:hub_slug).map { |o| link_to(o.near? ? "Ski resorts near #{o.name}" : "Closest to #{o.name}", o.path, class: "text-cyan-300 underline underline-offset-2") }, " · ") %></p>
     <%= render "shared/faq", faqs: faqs, heading: "Finding ski resorts near you" %>
   </main>
 </div>

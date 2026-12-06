@@ -87,7 +87,7 @@ As of <%= Date.current.strftime("%B %-d, %Y") %>. Full data with per-resort answ
 <% SnowmobileTown.all.reject(&:thin?).each do |t| %>- [Snowmobile rentals in <%= t.place %>](https://snowway.app<%= t.path %>): <%= t.summary %>
 <% end %>
 ## Closest ski resorts by real drive time (OSRM)
-<% ClosestResorts.all.each do |c| %><% n = c.nearest or next %>- [Closest ski resort to <%= c.name %>](https://snowway.app<%= c.path %>): <%= n.resort.name %>, <%= n.resort.state_province %>, about <%= ClosestResorts.duration(n.minutes) %> by car
+<% ClosestResorts.all.reject(&:hub_slug).each do |c| %><% n = c.nearest or next %>- [Closest ski resort to <%= c.name %>](https://snowway.app<%= c.path %>): <%= n.resort.name %>, <%= n.resort.state_province %>, about <%= ClosestResorts.duration(n.minutes) %> by car
 <% end %>
 ## Winter trips (sourced lists and ski-town guides)
 <% { "winter_vacations" => "Best winter vacations in the US", "ski_towns" => "Best ski towns in the US", "beginner_resorts" => "Best ski resorts for beginners", "hot_springs" => "Hot springs in Colorado" }.each do |key, label| %><% next if TravelList.list(key).empty? %>

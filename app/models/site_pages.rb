@@ -84,7 +84,7 @@ module SitePages
   end
 
   def closest_paths
-    ClosestResorts.all.select(&:nearest).map(&:path)
+    ClosestResorts.all.select(&:nearest).reject(&:hub_slug).map(&:path)
   end
 
   def bike_park_paths
