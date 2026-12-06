@@ -12,6 +12,7 @@ class CrewMember < ApplicationRecord
   validates :rsvp, inclusion: { in: RSVPS.keys }, allow_nil: true
   validates :home_airport, format: { with: /\A[A-Z]{3}\z/ }, allow_nil: true
   has_many :trip_rsvps, dependent: :destroy
+  has_many :ski_days, class_name: "CrewSkiDay", dependent: :destroy
   has_many :created_trips, class_name: "Trip", foreign_key: :created_by_id, inverse_of: :created_by, dependent: :nullify
 
   # Optional email for trip and crew updates (asked after joining, never required). Unsubscribe is per member.

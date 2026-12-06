@@ -94,6 +94,7 @@ Rails.application.routes.draw do
   post "crew/:token/leave" => "crews#leave", as: :crew_leave, constraints: { token: /[a-z0-9]{8}/ }
   post "crew/:token/rename" => "crews#rename", as: :crew_rename, constraints: { token: /[a-z0-9]{8}/ }
   post "crew/:token/rsvp" => "crews#rsvp", as: :crew_rsvp, constraints: { token: /[a-z0-9]{8}/ }
+  post "crew/:token/days" => "crews#ski_day", as: :crew_ski_day, constraints: { token: /[a-z0-9]{8}/ }
   post "crew/:token/email" => "crews#email", as: :crew_email, constraints: { token: /[a-z0-9]{8}/ }
   match "crew-emails/:email_token/unsubscribe" => "crews#unsubscribe", via: [ :get, :post ], as: :crew_unsubscribe
   post "crew/:token/home" => "crews#home", as: :crew_home, constraints: { token: /[a-z0-9]{8}/ }

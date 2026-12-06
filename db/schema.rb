@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_165838) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_000100) do
   create_table "affiliate_clicks", force: :cascade do |t|
     t.string "page_path", null: false
     t.string "merchant", null: false
@@ -104,6 +104,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_165838) do
     t.index ["crew_id"], name: "index_crew_members_on_crew_id"
     t.index ["email_token"], name: "index_crew_members_on_email_token", unique: true
     t.index ["invited_by_id"], name: "index_crew_members_on_invited_by_id"
+  end
+
+  create_table "crew_ski_days", force: :cascade do |t|
+    t.integer "crew_member_id", null: false
+    t.string "day_id", null: false
+    t.integer "resort_id"
+    t.date "skied_on", null: false
+    t.datetime "started_at", null: false
+    t.datetime "ended_at", null: false
+    t.string "sport", default: "ski", null: false
+    t.float "vertical_m", default: 0.0, null: false
+    t.integer "runs", default: 0, null: false
+    t.float "top_speed_ms", default: 0.0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["crew_member_id", "day_id"], name: "index_crew_ski_days_on_crew_member_id_and_day_id", unique: true
+    t.index ["crew_member_id"], name: "index_crew_ski_days_on_crew_member_id"
+    t.index ["resort_id", "skied_on"], name: "index_crew_ski_days_on_resort_id_and_skied_on"
+    t.index ["resort_id"], name: "index_crew_ski_days_on_resort_id"
   end
 
   create_table "crews", force: :cascade do |t|
@@ -413,6 +432,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_165838) do
   end
 
   add_foreign_key "crew_members", "crews"
+  add_foreign_key "crew_ski_days", "crew_members"
+  add_foreign_key "crew_ski_days", "resorts"
   add_foreign_key "crews", "resorts", column: "home_resort_id"
   add_foreign_key "live_activities", "resorts"
   add_foreign_key "push_subscriptions", "crews"

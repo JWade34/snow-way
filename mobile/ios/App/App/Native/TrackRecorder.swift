@@ -39,6 +39,8 @@ struct SkiDay: Codable, Identifiable, Hashable {
     var movedM: Double? = nil   // every meter you moved all day, runs or not
     var peakElevationM: Double? = nil // highest point of the day, above sea level
     var timeline: [Block]? = nil      // the day in order: runs, lifts, lines, rest (for the day bar)
+    var rodeWith: [String]? = nil     // crew members who skied the same resort at the same time
+    var sharedWithCrews: Bool? = nil  // its totals reached your crews (retried until they do)
     struct Block: Codable, Hashable {
         let kind: String // run, lift, liftLine, idle, transport
         let start: Date
@@ -365,6 +367,7 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
             day.savedToHealth = true
             SkiDayStore.save(day)
         }
+        if let rode = await CrewDays.share(day) { day.rodeWith = rode; day.sharedWithCrews = true; SkiDayStore.save(day) }
         lastDay = day
         samples = []
         stats = nil
@@ -545,5 +548,55 @@ struct ResortTrailMap: Codable {
               let map = try? JSONDecoder().decode(ResortTrailMap.self, from: data) else { return cached(slug) }
         try? data.write(to: url, options: .atomic)
         return map
+    }
+}
+
+// Shares a day's totals with your crews (resort, date, times, vertical, runs, top speed: never the route) and gets
+// back who you rode with. Sent again when the day is opened, so friends who save their day later show up.
+@MainActor
+enum CrewDays {
+    static let shareKey = "snowway.shareDaysWithCrews"
+    static var sharing: Bool { UserDefaults.standard.object(forKey: shareKey) as? Bool ?? true }
+
+    // nil when it couldn't reach any crew (no signal): the day stays unshared and is tried again later.
+    static func share(_ day: SkiDay) async -> [String]? {
+        guard sharing else { return nil }
+        let tokens = await CrewsStore.tokens()
+        guard !tokens.isEmpty else { return [] }
+        let iso = ISO8601DateFormatter()
+        let fields: [String: String] = [
+            "day_id": day.id.uuidString, "started_at": iso.string(from: day.start), "ended_at": iso.string(from: day.end),
+            "skied_on": NativeAPI.dayFormatter.string(from: day.start), "resort_slug": day.resortSlug ?? "", "sport": day.sport.rawValue,
+            "vertical_m": String(Int(day.verticalM)), "runs": String(day.runs.count), "top_speed_ms": String(format: "%.1f", day.topSpeedMS),
+        ]
+        var form = URLComponents()
+        form.queryItems = fields.map { URLQueryItem(name: $0.key, value: $0.value) }
+        let body = (form.percentEncodedQuery ?? "").replacingOccurrences(of: "+", with: "%2B").data(using: .utf8)
+        var names: [String] = [], reached = false
+        for token in tokens {
+            var parts = URLComponents(url: NativeAPI.base, resolvingAgainstBaseURL: false)!
+            parts.path = "/crew/\(token)/days"
+            var request = URLRequest(url: parts.url!, timeoutInterval: 15)
+            request.httpMethod = "POST"
+            request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+            request.setValue("application/json", forHTTPHeaderField: "Accept")
+            request.setValue("1", forHTTPHeaderField: "X-SnowWay-Native")
+            request.httpBody = body
+            await CrewPageStore.addCrewCookies(to: &request)
+            guard let data = try? await NativeAPI.fetch(request),
+                  let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { continue }
+            reached = true
+            for n in json["rode_with"] as? [String] ?? [] where !names.contains(n) { names.append(n) }
+        }
+        if reached { Analytics.capture("ski_day_shared", ["crews": tokens.count, "rode_with": names.count]) }
+        return reached ? names : nil
+    }
+
+    // Days from the last two weeks that never reached the crews (ended with no signal): try again.
+    static func retryUnshared() async {
+        guard sharing else { return }
+        for var day in SkiDayStore.all() where day.sharedWithCrews != true && day.start > .now.addingTimeInterval(-14 * 86_400) {
+            if let rode = await share(day) { day.rodeWith = rode; day.sharedWithCrews = true; SkiDayStore.save(day) }
+        }
     }
 }

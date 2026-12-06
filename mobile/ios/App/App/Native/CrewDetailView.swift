@@ -41,9 +41,12 @@ struct CrewPage: Codable {
     let rsvps: [String: [String]]
     let rankingTitle: String
     let ranking: [Resort]
+    struct SeasonRow: Codable, Hashable { let name: String; let days: Int; let verticalM: Double; let me: Bool
+        enum CodingKeys: String, CodingKey { case name, days, me; case verticalM = "vertical_m" } }
+    var season: [SeasonRow]? // this season's ski days and vertical per member who recorded (most vertical first)
 
     enum CodingKeys: String, CodingKey {
-        case token, name, url, home, creator, members, lead, rsvps, ranking
+        case token, name, url, home, creator, members, lead, rsvps, ranking, season
         case homeName = "home_name", emailsOn = "emails_on"
         case inviteText = "invite_text", meId = "me_id", rsvpOptions = "rsvp_options", myRsvp = "my_rsvp", rankingTitle = "ranking_title"
     }
@@ -150,6 +153,7 @@ struct CrewDetailView: View {
     init(token: String) { _store = State(initialValue: CrewPageStore(token: token)) }
 
     var body: some View {
+        ScrollViewReader { reader in
         ScrollView {
             if let p = store.page {
                 VStack(alignment: .leading, spacing: 20) {
@@ -158,6 +162,7 @@ struct CrewDetailView: View {
                     if let lead = p.lead { leadCard(p, lead) }
                     if let lead = p.lead, p.meId != nil, p.myRsvp != nil, !changing { whosInLine(p, lead) }
                     tripActions(p)
+                    seasonBoard(p).id("season")
                     invite(p)
                     ranking(p)
                     if !emailSaved {
@@ -189,6 +194,14 @@ struct CrewDetailView: View {
         .animation(.snappy, value: changing)
         .tint(.white)
         .preferredColorScheme(.dark)
+        #if DEBUG
+        .task { // SNOWWAY_SCROLL=season: screenshots of the crew leaderboard
+            if ProcessInfo.processInfo.environment["SNOWWAY_SCROLL"] == "season" {
+                try? await Task.sleep(for: .seconds(2)); withAnimation { reader.scrollTo("season", anchor: .top) }
+            }
+        }
+        #endif
+        }
     }
 
     private var mood: SkyMood {
@@ -401,6 +414,36 @@ struct CrewDetailView: View {
         }
         .padding(18)
         .glassCard(22)
+    }
+
+    // The crew's season: days and vertical from everyone's recorded ski days. A nudge to record when it's empty.
+    @ViewBuilder private func seasonBoard(_ p: CrewPage) -> some View {
+        let rows = p.season ?? []
+        VStack(alignment: .leading, spacing: 8) {
+            Text("This season").font(.title3.weight(.bold))
+            if rows.isEmpty {
+                Text("Record your ski days on the Ski tab and the crew's days and vertical stack up here.")
+                    .font(.subheadline).foregroundStyle(Brand.label).padding(16).frame(maxWidth: .infinity, alignment: .leading).glassCard(20)
+            } else {
+                VStack(spacing: 0) {
+                    ForEach(Array(rows.enumerated()), id: \.offset) { i, r in
+                        HStack(spacing: 12) {
+                            Text("\(i + 1)").font(.snowNumber(15, weight: .bold)).foregroundStyle(i == 0 ? Brand.snow : Brand.muted).frame(width: 24)
+                            Text(r.me ? "\(r.name) (you)" : r.name).font(.body.weight(.semibold)).foregroundStyle(.white).lineLimit(1)
+                            Spacer()
+                            VStack(alignment: .trailing, spacing: 1) {
+                                Text(Units.vertical(r.verticalM)).font(.snowNumber(17, weight: .bold)).foregroundStyle(.white)
+                                Text("\(r.days) \(r.days == 1 ? "day" : "days")").font(.caption).foregroundStyle(Brand.label)
+                            }
+                        }
+                        .padding(.horizontal, 14).padding(.vertical, 11)
+                        .accessibilityElement(children: .combine)
+                        if i < rows.count - 1 { Divider().overlay(.white.opacity(0.08)).padding(.leading, 50) }
+                    }
+                }
+                .glassCard(20)
+            }
+        }
     }
 
     @ViewBuilder private func ranking(_ p: CrewPage) -> some View {

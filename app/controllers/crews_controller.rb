@@ -5,8 +5,8 @@ class CrewsController < ApplicationController
   skip_forgery_protection only: :unsubscribe # one-click unsubscribe POSTs from mail clients
   # The iPhone app's native "Start a crew" (no page or cookie to carry a form token). It gets back a one-time claim
   # link that its web view opens, so the crew is remembered on the phone exactly like a crew made on the website.
-  skip_forgery_protection only: [ :create, :rsvp, :leave, :rename, :email, :home ], if: -> { request.headers["X-SnowWay-Native"] == "1" }
-  before_action :find_crew, only: [ :show, :join, :leave, :rename, :rsvp, :home, :claim, :email, :get_app ]
+  skip_forgery_protection only: [ :create, :rsvp, :leave, :rename, :email, :home, :ski_day ], if: -> { request.headers["X-SnowWay-Native"] == "1" }
+  before_action :find_crew, only: [ :show, :join, :leave, :rename, :rsvp, :home, :claim, :email, :get_app, :ski_day ]
   before_action :resort_names, only: [ :new, :show ]
 
   # The app's Crew tab: every crew you're in on this device, newest first. None yet: start one.
@@ -150,6 +150,24 @@ class CrewsController < ApplicationController
     redirect_to crew_page_path(@crew.token, anchor: "whos-in")
   end
 
+  # The app shares a finished ski day's totals with the crew (sent again later to refresh who you rode with).
+  # Answers with the crew members who skied the same resort the same day at overlapping times.
+  def ski_day
+    me = @crew.members.find_by(member_token: cookies.signed[cookie_key])
+    return render(json: { ok: false }, status: :forbidden) unless me
+    day = me.ski_days.find_or_initialize_by(day_id: params[:day_id].to_s)
+    started = Time.zone.parse(params[:started_at].to_s) rescue nil
+    ended = Time.zone.parse(params[:ended_at].to_s) rescue nil
+    resort = Resort.find_by(slug: params[:resort_slug].presence)
+    local_date = Date.parse(params[:skied_on].to_s) rescue started&.to_date
+    day.assign_attributes(resort: resort, started_at: started, ended_at: ended, skied_on: local_date,
+                          sport: params[:sport].presence_in(CrewSkiDay::SPORTS) || "ski",
+                          vertical_m: params[:vertical_m].to_f, runs: params[:runs].to_i, top_speed_ms: params[:top_speed_ms].to_f)
+    return render(json: { ok: false, error: day.errors.full_messages.first }, status: :unprocessable_entity) unless day.save
+    track_crew("crew_ski_day", @crew, me) if day.previously_new_record?
+    render json: { ok: true, rode_with: day.rode_with.map(&:display_name) }
+  end
+
   def rename
     me = @crew.members.find_by(member_token: cookies.signed[cookie_key])
     name = params[:name].to_s.strip.gsub(/[<>]/, "").truncate(40, omission: "")
@@ -197,7 +215,8 @@ class CrewsController < ApplicationController
       rsvps: lead ? @crew.rsvps(lead[0]).transform_values { |ms| ms.map(&:display_name) } : {},
       ranking_title: @crew.home_resort ? "Or chase the powder" : "Where you can all ski this week",
       overlap: @crew.overlap?,
-      ranking: @ranking.map { |r, week, three| card.(r, week, three) }
+      ranking: @ranking.map { |r, week, three| card.(r, week, three) },
+      season: CrewSkiDay.leaderboard(@crew).map { |r| { name: r[:member].display_name, days: r[:days], vertical_m: r[:vertical_m], me: r[:member] == @me } }
     }
   end
 

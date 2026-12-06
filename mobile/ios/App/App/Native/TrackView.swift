@@ -55,6 +55,7 @@ struct TrackView: View {
                 showing = day
                 recorder.clearLastDay()
             }
+            .task { await CrewDays.retryUnshared(); days = SkiDayStore.all() } // days that ended with no signal
             .onAppear {
                 days = SkiDayStore.all()
                 Analytics.screen("ski")
@@ -259,9 +260,67 @@ struct DayDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var confirmDelete = false
     @State private var resortMap: ResortTrailMap?
+    @State private var rodeWith: [String]?
+    @State private var crews = CrewsStore()
+    @State private var startingCrew = false
 
     private var tallestName: String? {
         day.runs.max { $0.verticalM < $1.verticalM }?.name
+    }
+
+    // Rode with: crew members tagged automatically, and one tap to tag (invite) whoever else you skied with.
+    private var rodeWithCard: some View {
+        let names = rodeWith ?? []
+        return VStack(alignment: .leading, spacing: 10) {
+            SectionLabel("Rode with")
+            VStack(alignment: .leading, spacing: 14) {
+                if names.isEmpty {
+                    Text("Tag the friends you skied with. They get your crew link, and when you both record, SnowWay tags you together and puts your days side by side.")
+                        .font(.subheadline).foregroundStyle(Brand.label)
+                } else {
+                    HStack(spacing: -8) {
+                        ForEach(names.prefix(5), id: \.self) { n in
+                            Text(String(n.prefix(1)).uppercased()).font(.subheadline.weight(.heavy)).foregroundStyle(Brand.ink)
+                                .frame(width: 36, height: 36).background(Brand.ice, in: Circle()).overlay(Circle().stroke(Brand.ink, lineWidth: 2))
+                        }
+                    }
+                    .accessibilityHidden(true)
+                    Text(names.formatted(.list(type: .and))).font(.body.weight(.semibold)).foregroundStyle(.white)
+                }
+                tagButton
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .glassCard(20)
+        }
+    }
+
+    private func tagText(_ crew: CrewSummary) -> String {
+        let place = day.resort ?? "the mountain"
+        let when = Calendar.current.isDateInToday(day.start) ? "today" : day.start.formatted(.dateTime.weekday(.wide))
+        return "Fun riding \(place) with you \(when)! \(Units.vertical(day.verticalM)) down. Join our SnowWay crew so our days show up together: \(crew.url)"
+    }
+
+    @ViewBuilder private var tagButton: some View {
+        let label = Label("Tag who you rode with", systemImage: "person.badge.plus").font(.headline).frame(maxWidth: .infinity)
+        if crews.crews.count == 1, let crew = crews.crews.first {
+            ShareLink(item: tagText(crew)) { label }
+                .buttonStyle(PrimaryButtonStyle())
+                .simultaneousGesture(TapGesture().onEnded { Analytics.capture("ski_day_tag", ["crews": 1]) })
+        } else if crews.crews.count > 1 {
+            Menu {
+                ForEach(crews.crews) { crew in
+                    ShareLink(item: tagText(crew)) { Text(crew.name) }
+                }
+            } label: { label }
+                .buttonStyle(PrimaryButtonStyle())
+                .simultaneousGesture(TapGesture().onEnded { Analytics.capture("ski_day_tag", ["crews": crews.crews.count]) })
+        } else {
+            Button { startingCrew = true; Analytics.capture("ski_day_tag", ["crews": 0]) } label: {
+                Label("Start a crew and tag them", systemImage: "person.badge.plus").font(.headline).frame(maxWidth: .infinity)
+            }
+            .buttonStyle(PrimaryButtonStyle())
+        }
     }
 
     var body: some View {
@@ -317,13 +376,15 @@ struct DayDetailView: View {
                             .glassCard(18)
                         }
                     }
+                    rodeWithCard
                     Label(day.savedToHealth ? "Saved to Apple Health" : "Not in Apple Health (turn it on in Settings > Health)",
                           systemImage: day.savedToHealth ? "heart.fill" : "heart.slash")
                         .font(.footnote.weight(.semibold)).foregroundStyle(day.savedToHealth ? Brand.ice : Brand.muted)
                     ShareLink(item: "\(day.resort ?? "\(day.sport.label) day"): \(Units.vertical(day.verticalM)) of vertical, \(day.runs.count) runs, top speed \(Units.speed(day.topSpeedMS)). Tracked with SnowWay https://snowway.app") {
-                        Label("Share your day", systemImage: "square.and.arrow.up")
+                        Label("Share your day", systemImage: "square.and.arrow.up").font(.headline)
+                            .frame(maxWidth: .infinity).padding(.vertical, 8)
                     }
-                    .buttonStyle(PrimaryButtonStyle())
+                    .glassButton()
                     Button("Delete this day", role: .destructive) { confirmDelete = true }
                         .font(.footnote).frame(maxWidth: .infinity)
                 }
@@ -334,6 +395,22 @@ struct DayDetailView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .task { if let slug = day.resortSlug { resortMap = await ResortTrailMap.load(slug) } }
+            .task { // who you rode with: friends may have saved their day since this one
+                rodeWith = day.rodeWith
+                await crews.load()
+                if let rode = await CrewDays.share(day) {
+                    rodeWith = rode
+                    var updated = day; updated.rodeWith = rode; updated.sharedWithCrews = true
+                    SkiDayStore.save(updated)
+                }
+            }
+            .sheet(isPresented: $startingCrew) {
+                NewCrewView { token in
+                    startingCrew = false
+                    guard token != nil else { return }
+                    Task { try? await Task.sleep(for: .seconds(1.5)); await crews.load(); if let rode = await CrewDays.share(day) { rodeWith = rode } }
+                }
+            }
             #if DEBUG
             .task { // SNOWWAY_SCROLL=day: screenshots of the lower half
                 if ProcessInfo.processInfo.environment["SNOWWAY_SCROLL"] == "day" {

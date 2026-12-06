@@ -46,7 +46,7 @@ final class CrewsStore {
     }
 
     // The crews this phone is in: the web view keeps a crew_<token> cookie for each one.
-    func load() async {
+    static func tokens() async -> [String] {
         let host = SnowWayAPI.base.host ?? "snowway.app"
         let cookies = await WKWebsiteDataStore.default().httpCookieStore.allCookies()
         var tokens = cookies.filter { $0.name.hasPrefix("crew_") && CrewPageStore.belongs($0, to: host) }
@@ -54,6 +54,11 @@ final class CrewsStore {
         #if DEBUG
         if let demo = ProcessInfo.processInfo.environment["SNOWWAY_DEMO_CREWS"] { tokens = demo.components(separatedBy: ",") } // screenshots
         #endif
+        return Array(Set(tokens)).sorted()
+    }
+
+    func load() async {
+        let tokens = await Self.tokens()
         guard !tokens.isEmpty else { crews = []; loaded = true; SavedCopy.write(Data("[]".utf8), as: "crews"); return }
         struct List: Decodable { let crews: [CrewSummary] }
         var parts = URLComponents(url: SnowWayAPI.base, resolvingAgainstBaseURL: false)!
