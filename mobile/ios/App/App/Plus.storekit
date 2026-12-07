@@ -2,18 +2,18 @@
   "identifier": "AFC0E6B9-9E24-48ED-A9EC-3CD47B656BA5",
   "nonRenewingSubscriptions": [
     {
-      "displayPrice": "2.99",
+      "displayPrice": "4.99",
       "familyShareable": false,
       "internalID": "6741000004",
       "localizations": [
         {
-          "description": "Every Plus feature for 24 hours.",
-          "displayName": "Plus Day Pass",
+          "description": "Every Plus feature for 7 days.",
+          "displayName": "Plus Trip Pass",
           "locale": "en_US"
         }
       ],
-      "productID": "app.snowway.plus.daypass",
-      "referenceName": "Plus Day Pass",
+      "productID": "app.snowway.plus.trippass",
+      "referenceName": "Plus Trip Pass",
       "type": "NonRenewingSubscription"
     }
   ],
@@ -64,7 +64,7 @@
           "introductoryOffer": {
             "internalID": "6741000012",
             "paymentMode": "free",
-            "subscriptionPeriod": "P2W"
+            "subscriptionPeriod": "P1W"
           },
           "localizations": [
             {
@@ -76,28 +76,6 @@
           "productID": "app.snowway.plus.annual",
           "recurringSubscriptionPeriod": "P1Y",
           "referenceName": "Plus annual",
-          "subscriptionGroupID": "21771234",
-          "type": "RecurringSubscription",
-          "winbackOffers": []
-        },
-        {
-          "adHocOffers": [],
-          "codeOffers": [],
-          "displayPrice": "1.99",
-          "familyShareable": true,
-          "groupNumber": 2,
-          "internalID": "6741000001",
-          "introductoryOffer": null,
-          "localizations": [
-            {
-              "description": "Every Plus feature, billed monthly.",
-              "displayName": "Plus monthly",
-              "locale": "en_US"
-            }
-          ],
-          "productID": "app.snowway.plus.monthly",
-          "recurringSubscriptionPeriod": "P1M",
-          "referenceName": "Plus monthly",
           "subscriptionGroupID": "21771234",
           "type": "RecurringSubscription",
           "winbackOffers": []

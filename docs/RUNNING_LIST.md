@@ -43,7 +43,7 @@ project 342148), so about 0.4%.
 | A1 | Permission screens with a picture of the payoff: example ski day on the location and Track permission screens (the alerts step already had a sample alert) | C | Done 12/7, in 2.0 |
 | A2 | "Start ski day" in Control Center, the Action button, Siri and Shortcuts; resort name and distance on the Lock Screen tracker; "My Season" widget (Home and Lock Screen) | C | Done 12/7, in 2.0 |
 | A3 | Logbook: one bar per day colored by resort; lift rides in the lifetime card | C | Done 12/7, in 2.0 |
-| A4 | Plus Day Pass (24 hours of Plus, non-renewing, $2.99; "see the year" card on the second pass). Justin creates the product in App Store Connect | C built 12/7, J creates product | In 2.0 |
+| A4 | Plus lineup for trip skiers (J 12/7: most people ski one trip a year): Trip Pass (7 days of Plus, non-renewing, $4.99, "see the year" card on the second), yearly $14.99 at a "founding price" with a 7-day trial, founding lifetime $39.99, no monthly, no Day Pass. Free keeps your last 7 ski days for good (was 7 calendar days). Season logbook added to the Plus list. Raise yearly later and keep early subscribers at their price. Justin creates the products in App Store Connect | C built 12/7, J creates products | In 2.0 |
 | A5 | Email ask on the Plus welcome screen (Thursday Powder Report, placement plus_welcome) | C | Done 12/7, in 2.0 |
 | A6 | Reported conditions like OnTheSnow (24-hour snow, base, lifts open) | C researches a permitted source first | Later |
 | A7 | Strava-style challenges (100K vertical, 5 mountains, crew vs crew) | C | Later, once enough people track (J 12/7: don't overload) |

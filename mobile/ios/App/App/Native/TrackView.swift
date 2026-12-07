@@ -16,7 +16,12 @@ struct TrackView: View {
     @State private var showPlus = false
     @State private var trips: [TripSummary] = []
 
-    private let freeWindow: TimeInterval = 7 * 24 * 3600
+    // Free keeps your last 7 ski days, open for good: a once-a-year trip never locks. Plus keeps every season.
+    private static let freeDays = 7
+    private func locked(_ day: SkiDay) -> Bool {
+        guard !plus.isActive else { return false }
+        return days.filter { $0.start > day.start }.count >= Self.freeDays
+    }
 
     var body: some View {
         NavigationStack {
@@ -238,8 +243,8 @@ struct TrackView: View {
                 }
             } else {
                 ForEach(seasons, id: \.start) { season in seasonSection(season) }
-                if !plus.isActive && days.contains(where: { Date.now.timeIntervalSince($0.start) > freeWindow }) {
-                    Text("Free keeps this week's days. Plus keeps every season.").font(.footnote).foregroundStyle(Brand.muted)
+                if !plus.isActive && days.count > Self.freeDays {
+                    Text("Free keeps your last \(Self.freeDays) ski days. Plus keeps every season.").font(.footnote).foregroundStyle(Brand.muted)
                 }
             }
         }
@@ -381,7 +386,7 @@ struct TrackView: View {
             if season.days.count > 1 { SeasonBars(days: season.days.reversed()) }
             VStack(spacing: 0) {
                 ForEach(Array(season.days.enumerated()), id: \.element.id) { i, day in
-                    let locked = !plus.isActive && Date.now.timeIntervalSince(day.start) > freeWindow
+                    let locked = locked(day)
                     Button {
                         if locked { PlusStore.gate("season_day"); showPlus = true } else { showing = day }
                     } label: { DayRow(day: day, locked: locked) }
