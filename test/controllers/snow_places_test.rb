@@ -51,6 +51,15 @@ class SnowPlacesTest < ActionDispatch::IntegrationTest
     assert_select "a[href='/vail-pass-snow-forecast']"
   end
 
+  test "mountain pass hub ranks every pass and links state conditions" do
+    PlaceForecast.stub(:for, DAYS) { get "/mountain-pass-weather" }
+    assert_response :success
+    SnowPlace.all.each { |pl| assert_select "a[href='#{pl.path}']" }
+    assert_select "a[href='https://wsdot.com/travel/real-time/mountainpasses/snoqualmie']"
+    assert_select "script[type='application/ld+json']", text: /Where do I check Washington mountain pass conditions/
+    assert_select "footer a[href='/mountain-pass-weather']"
+  end
+
   test "unknown places are not routed" do
     get "/nowhere-snow-forecast"
     assert_response :not_found

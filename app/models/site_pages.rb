@@ -93,7 +93,7 @@ module SitePages
   end
 
   def all_paths
-    static_paths + ChristmasTown.all.map(&:path) + SnowPlace.all.map(&:path) + optional_paths + night_skiing_paths + snowmobile_paths + closest_paths + bike_park_paths + resort_paths + comparison_paths + month_paths + travel_paths + trip_route_paths + region_paths + hub_paths + guide_paths + report_paths
+    static_paths + ChristmasTown.all.map(&:path) + [ "/mountain-pass-weather" ] + SnowPlace.all.map(&:path) + optional_paths + night_skiing_paths + snowmobile_paths + closest_paths + bike_park_paths + resort_paths + comparison_paths + month_paths + travel_paths + trip_route_paths + region_paths + hub_paths + guide_paths + report_paths
   end
 
   def url(path)

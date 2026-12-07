@@ -1,0 +1,57 @@
+<% places = @places %>
+<% top = places.first(3).select { |pl| pl.week_total >= 1 } %>
+<% by_state = places.group_by { |pl| pl.data["state"] }.sort_by { |state, list| [ -list.size, state ] } %>
+<% faqs = [] %>
+<% faqs << { question: "Which mountain passes get the most snow this week?", answer: "#{top.map { |pl| "#{pl.name} (#{inches(pl.week_total)})" }.to_sentence} have the most snow in the 7-day forecast, out of #{places.size} passes SnowWay tracks." } if top.any? %>
+<% by_state.each do |state, list| %>
+  <% faqs << { question: "Where do I check #{state} mountain pass conditions?", answer: "#{list.map(&:road_conditions_label).compact.uniq.to_sentence} #{list.map(&:road_conditions_label).compact.uniq.size == 1 ? "has" : "have"} official closures, chain rules and cameras. SnowWay has the snow forecast for #{list.map(&:name).to_sentence}." } %>
+<% end %>
+<% faqs << { question: "How does SnowWay forecast snow at a mountain pass?", answer: "Each pass page uses the Open-Meteo forecast at the summit's coordinates, updated every 6 hours, plus measured snow on the ground from the nearest USDA SNOTEL station where there is one." } %>
+<% content_for(:title, fit_title("Mountain Pass Weather & Pass Conditions: Snow This Week | SnowWay", "Mountain Pass Weather & Pass Conditions | SnowWay")) %>
+<% content_for(:description, "Mountain pass weather for #{places.size} passes in Washington, Oregon, Colorado, California and more: 7-day snow forecast at each summit, ranked, with links to official pass conditions.".truncate(158, separator: " ")) %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "ItemList", "name" => "Mountain passes by 7-day snow forecast", "itemListElement" => places.each_with_index.map { |pl, i| { "@type" => "ListItem", "position" => i + 1, "name" => "#{pl.name}, #{pl.data["state"]}", "url" => absolute_url(pl.path) } } },
+        breadcrumb_schema([ [ "Mountain Pass Weather", nil ] ]), faq_schema(faqs) ] }) %>
+<% end %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Mountain Pass Weather", nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Mountain pass weather and conditions</h1>
+    <%= render "shared/byline", date: Date.current %>
+    <section class="tldr mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
+      <p class="text-slate-200 leading-relaxed"><strong>SnowWay's short answer:</strong> <%= faqs.first[:answer] if top.any? %> Each pass below has its own 7-day snow forecast at the summit, highs and lows, wind, measured snow depth and a link to the state's official road conditions.</p>
+      <p class="text-slate-400 text-xs mt-3">Forecast from Open-Meteo at each summit, updated every 6 hours. Always check the state DOT for closures and chain rules before you drive.</p>
+    </section>
+
+    <h2 class="text-xl font-bold mb-3">Most snow this week</h2>
+    <ol class="space-y-2 mb-10">
+      <% places.each_with_index do |pl, i| %>
+        <li><%= link_to pl.path, class: "flex justify-between items-center gap-3 bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 rounded-lg px-4 py-2" do %>
+          <span><span class="text-slate-500 mr-2"><%= i + 1 %>.</span><span class="font-semibold"><%= pl.name %></span> <span class="text-xs text-slate-400"><%= pl.data["state"] %> · <%= number_with_delimiter(pl.elevation_ft) %> ft</span></span>
+          <span class="text-cyan-300 font-bold whitespace-nowrap"><%= pl.days.any? ? inches(pl.week_total) : "–" %> <span class="text-xs text-slate-400 font-normal">7-day</span></span>
+        <% end %></li>
+      <% end %>
+    </ol>
+
+    <h2 class="text-xl font-bold mb-3">Pass conditions by state</h2>
+    <% by_state.each do |state, list| %>
+      <h3 class="font-bold mt-6 mb-2"><%= state %> mountain passes</h3>
+      <p class="text-slate-300 text-sm mb-2">Official conditions: <%= safe_join(list.map { |pl| [ pl.road_conditions_url, pl.road_conditions_label ] }.uniq.map { |u, l| link_to(l, u, target: "_blank", rel: "noopener", class: "text-cyan-300 underline underline-offset-2") }, " · ") %></p>
+      <ul class="text-sm text-slate-300 space-y-1 mb-2">
+        <% list.each do |pl| %><li><%= link_to "#{pl.name} weather", pl.path, class: "text-cyan-300 underline underline-offset-2" %>: <%= pl.intro %></li><% end %>
+      </ul>
+    <% end %>
+
+    <div class="mt-10"><%= render "shared/inline_signup", magnet: "powder-calendar", id: "mountain-passes" %></div>
+
+    <section class="my-10 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
+      <h2 class="text-xl font-bold mb-2">Run a lodge, shop or guide service near a pass?</h2>
+      <p class="text-slate-300 mb-3">Put your pass's snow forecast on your site for free. It updates itself every 6 hours.</p>
+      <%= link_to "Get the free widget", "/widget#place-widget-heading", class: "inline-block bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-4 py-2" %>
+    </section>
+
+    <%= render "shared/faq", faqs: faqs, heading: "Mountain pass weather: quick answers" %>
+  </main>
+</div>

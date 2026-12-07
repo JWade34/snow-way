@@ -27,12 +27,12 @@
           "publisher" => { "@id" => "https://snowway.app/#organization" }, "dateModified" => Date.current.iso8601,
           "about" => { "@type" => "Place", "name" => pl.place, "geo" => { "@type" => "GeoCoordinates", "latitude" => pl.latitude, "longitude" => pl.longitude, "elevation" => "#{pl.elevation_ft} ft" } },
           "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
-        breadcrumb_schema([ [ "Snow Forecast Map", "/snow-forecast-map" ], [ "#{pl.name} snow forecast", nil ] ]), faq_schema(faqs) ] }) %>
+        breadcrumb_schema([ [ "Mountain Pass Weather", "/mountain-pass-weather" ], [ "#{pl.name} snow forecast", nil ] ]), faq_schema(faqs) ] }) %>
 <% end %>
 <div class="min-h-screen">
   <%= render "shared/header" %>
   <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
-    <%= render "shared/breadcrumbs", crumbs: [ [ "Snow Forecast Map", "/snow-forecast-map" ], [ "#{pl.name} snow forecast", nil ] ] %>
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Mountain Pass Weather", "/mountain-pass-weather" ], [ "#{pl.name} snow forecast", nil ] ] %>
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= pl.name %> weather and snow forecast</h1>
     <%= render "shared/byline", date: Date.current %>
     <section class="tldr mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
