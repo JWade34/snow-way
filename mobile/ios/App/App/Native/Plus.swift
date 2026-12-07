@@ -575,6 +575,7 @@ struct ProfileView: View {
     @State private var pass = PassChoice.saved
     @State private var item: PhotosPickerItem?
     @State private var showPlus = false
+    @AppStorage(CrewDays.shareKey) private var shareDays = true
     @State private var pickingAirport = false
     @State private var restoring = false
     @AppStorage(HomeAirport.key) private var homeAirport = ""
@@ -648,7 +649,7 @@ struct ProfileView: View {
                 Label("Plus member", systemImage: "snowflake").font(.caption.weight(.heavy)).textCase(.uppercase)
                     .foregroundStyle(Brand.ink).padding(.horizontal, 10).padding(.vertical, 5).background(Brand.snow, in: Capsule())
             }
-            Text("Your crews see your photo, first name and pass.").font(.footnote).foregroundStyle(Brand.muted)
+            Text("Your crews see your first name and pass. Your photo stays on this phone.").font(.footnote).foregroundStyle(Brand.muted)
         }
         .frame(maxWidth: .infinity)
     }
@@ -722,9 +723,17 @@ struct ProfileView: View {
                     }
                 }
                 .buttonStyle(.plain)
+                divider
+                // Totals only (resort, date, vertical, runs, top speed), never the route. On unless you turn it off.
+                row("person.3.fill", "Share ski days with my crews") {
+                    Toggle("", isOn: $shareDays).labelsHidden().tint(Brand.snow)
+                }
             }
             .glassCard(18)
+            Text("Crews see each day's resort, vertical, runs and top speed on their leaderboard. Never your route.")
+                .font(.footnote).foregroundStyle(Brand.muted).padding(.horizontal, 4)
         }
+        .onChange(of: shareDays) { _, on in Analytics.capture("crew_day_sharing", ["on": on]) }
         .onChange(of: pass) { _, choice in
             NativeAlerts.savePass(choice)
             NotificationCenter.default.post(name: .snowWayPassChanged, object: nil)

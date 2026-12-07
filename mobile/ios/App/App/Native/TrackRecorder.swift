@@ -440,15 +440,11 @@ enum SkiHealth {
     static var shareTypes: Set<HKSampleType> {
         [HKObjectType.workoutType(), HKSeriesType.workoutRoute(), HKQuantityType(.distanceDownhillSnowSports)]
     }
-    // Only what the tracker uses today. Heart rate, HRV and sleep are asked for later, by the body data feature itself,
-    // when the person turns it on (fewer switches now, and Apple asks apps to request only what they use).
-    static var readTypes: Set<HKObjectType> {
-        [HKObjectType.workoutType(), HKSeriesType.workoutRoute()]
-    }
-
+    // Write only: SnowWay saves your days to Health and reads nothing back (Apple asks apps to request only what they
+    // use). Heart rate and past workouts are asked for later, by the features that use them, when you turn them on.
     static func requestAccess() async -> Bool {
         guard available else { return false }
-        do { try await store.requestAuthorization(toShare: shareTypes, read: readTypes); return true } catch { return false }
+        do { try await store.requestAuthorization(toShare: shareTypes, read: []); return true } catch { return false }
     }
 
     static func save(_ day: SkiDay, samples: [Sample]) async -> Bool {

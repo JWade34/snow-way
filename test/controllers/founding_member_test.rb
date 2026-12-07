@@ -39,6 +39,13 @@ class FoundingMemberTest < ActionDispatch::IntegrationTest
       get about_path, headers: android
       assert_select "a[href*='buy.stripe.com']", 0
       assert_select "a[href*='founding-member']", 0
+      iphone = { "User-Agent" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS)" } # Plus is sold through Apple there
+      get founding_member_path, headers: iphone
+      assert_select "a[href*='buy.stripe.com']", 0
+      assert_select "p", /SnowWay Plus is in your profile/
+      get about_path, headers: iphone
+      assert_select "a[href*='buy.stripe.com']", 0
+      assert_select "a[href*='founding-member']", 0
       get founding_member_path # the website still sells it
       assert_select "a[href*='buy.stripe.com']"
     end

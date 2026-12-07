@@ -111,7 +111,7 @@
         <h2 id="footer-maker" class="text-xl font-extrabold text-white mb-1">Hi, I'm Justin.</h2>
         <p class="text-slate-300 text-sm leading-relaxed mb-4">I built SnowWay because finding the deep days shouldn't take ten browser tabs. It's free, with no ads and no account.</p>
         <div class="space-y-2">
-          <% if TipJar.enabled? && !android_app? %>
+          <% if TipJar.enabled? && !native_app? %>
             <div data-tip-jar class="flex flex-col sm:flex-row sm:flex-wrap gap-2">
               <% TipJar.options.each_with_index do |o, i| %>
                 <a href="<%= o.url %>" target="_blank" rel="noopener" data-tip="<%= o.key %>" data-placement="footer"
@@ -121,7 +121,7 @@
               <% end %>
             </div>
           <% end %>
-          <% if FoundingOffer.enabled? && !android_app? %>
+          <% if FoundingOffer.enabled? && !native_app? %>
             <p data-tip-jar class="text-sm text-slate-300"><%= link_to "Become a founding member", founding_member_path(from: "footer"), class: "font-semibold text-cyan-300 underline underline-offset-4" %> and get Pro free when it launches.</p>
           <% end %>
           <div class="flex items-center justify-center sm:justify-start gap-6">

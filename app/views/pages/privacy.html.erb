@@ -1,5 +1,5 @@
 <% content_for(:title, "Privacy Policy | SnowWay") %>
-<% content_for(:description, "What SnowWay collects and why: your email if you sign up, anonymous usage analytics, and affiliate link clicks. No accounts, no selling your data.") %>
+<% content_for(:description, "What SnowWay collects and why: your email if you sign up, usage analytics, ski days you record in the app, and Plus purchases through Apple. No accounts, no selling your data.") %>
 <% content_for(:head) do %><%= json_ld({ "@context" => "https://schema.org", "@graph" => [ breadcrumb_schema([ [ "Privacy Policy", nil ] ]) ] }) %><% end %>
 <div class="min-h-screen">
   <%= render "shared/header" %>
@@ -7,9 +7,9 @@
     <%= render "shared/breadcrumbs", crumbs: [ [ "Privacy Policy", nil ] ] %>
     <article class="guide">
       <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Privacy policy</h1>
-      <p class="text-slate-400 text-sm">Last updated <time datetime="2026-12-04">December 4, 2026</time>. This policy covers snowway.app and the SnowWay apps for iPhone and Android.</p>
+      <p class="text-slate-400 text-sm">Last updated <time datetime="2026-12-07">December 7, 2026</time>. This policy covers snowway.app and the SnowWay apps for iPhone and Android.</p>
 
-      <div class="tldr"><p><strong>Short version:</strong> you don't need an account to use SnowWay. If you sign up for emails, we keep your email address to send them. We use analytics to see which pages people use. We never sell your personal information.</p></div>
+      <div class="tldr"><p><strong>Short version:</strong> you don't need an account to use SnowWay. If you sign up for emails, we keep your email address to send them. Ski days you record stay on your phone and in Apple Health, and only their totals go to crews you're in, if you allow it. We use analytics to see which features people use. We never sell your personal information, and Health data is never used for ads.</p></div>
 
       <h2>Who we are</h2>
       <p>SnowWay is run by Justin McKelvey through Fast City LLC. Questions about this policy or your data: email <a href="mailto:support@snowway.app">support@snowway.app</a>.</p>
@@ -36,20 +36,34 @@
       <h3>In the iPhone app</h3>
       <ul>
         <li><strong>Storm tracker:</strong> on iOS 17.2 and later, the app gives us a token Apple uses to show a storm tracker on your Lock Screen when a resort you follow has a big storm coming. It contains no personal information.</li>
-        <li><strong>Powder near me:</strong> if you ask Siri for powder near you, the app sends your approximate location to snowway.app in that one request to find nearby resorts. We don't store it or log it.</li>
+        <li><strong>Near me and Siri:</strong> when you use Near me or ask Siri for powder near you, the app sends your location to snowway.app in that request to find nearby resorts. We don't store it or log it.</li>
         <li><strong>Siri, widgets and Spotlight</strong> use public forecast data. Resorts you open are offered in iPhone search, which stays on your device.</li>
+        <li><strong>Your profile:</strong> your photo stays on your phone. Your first name and pass are shared with crews you're in.</li>
       </ul>
+
+      <h3>If you record a ski day</h3>
+      <p>Recording only happens after you tap Start, and stops when you end the day.</p>
+      <ul>
+        <li><strong>On your phone:</strong> while a day is recording, the app uses your location (also when the screen is off), the barometer and motion to count your runs, lifts, vertical and speed. The recording, your route and your runs are saved on your phone. Deleting a day or the app removes them.</li>
+        <li><strong>Apple Health:</strong> if you allow it, each day is saved to Apple Health as a downhill skiing or snowboarding workout with its route and ski distance. SnowWay only saves to Health; it doesn't read your Health data. Nothing from Health is sent to us, sold or used for advertising.</li>
+        <li><strong>Which mountain you're at:</strong> when a day starts, the app sends your location to snowway.app to find the nearest resort and download its trail map. We don't store it or log it.</li>
+        <li><strong>Crews:</strong> if you're in a crew, each day's totals (resort, date, start and end time, ski or snowboard, vertical, runs and top speed) are sent to your crews and shown on the crew's season leaderboard with your first name. Your route and location are never shared. Turn this off in the app under Profile, Settings, "Share ski days with my crews".</li>
+        <li><strong>Rode with:</strong> when you tag a friend on a day, we store the first name you type or pick, your first name and that day's totals, to make a link you send them. If you pick a friend from Contacts, only their first name reaches us. Their phone number is used on your phone to open Messages and is never sent to us.</li>
+      </ul>
+
+      <h3>If you buy SnowWay Plus</h3>
+      <p>Plus is sold through Apple, and Apple handles payment; we never see your card or your Apple ID. Apple tells us when a purchase, trial, renewal, cancellation or refund happens, tied to a random ID made by the app, not to your name. We use that to unlock Plus and to count sales, and it goes into our analytics with the same random ID. Manage or cancel a subscription in your iPhone's Settings, under your name, then Subscriptions.</p>
 
       <h3>When you use the site or app</h3>
       <ul>
-        <li><strong>Analytics:</strong> we use PostHog to count page views and clicks and see how people use the site. PostHog receives things like the pages you visit, the link that brought you here, your browser and device type, and an approximate location from your IP address. It uses a cookie or local storage to recognize a returning browser. It does not receive your name or email address. If you give us your email (for alerts, the weekly report or crew updates), we connect your analytics to a coded ID made from your email, so we can see, for example, which page you signed up from and which of our emails you opened. PostHog gets that coded ID, never the address, and the ID can't be turned back into your email without a key only we hold.</li>
+        <li><strong>Analytics:</strong> we use PostHog to count page views, screens and taps and see how people use the site and apps. The apps send these with a random ID made on your device, along with the app version, your pass and whether you have Plus. PostHog receives things like the pages you visit, the link that brought you here, your browser and device type, and an approximate location from your IP address. It uses a cookie or local storage to recognize a returning browser. It does not receive your name or email address. If you give us your email (for alerts, the weekly report or crew updates), we connect your analytics to a coded ID made from your email, so we can see, for example, which page you signed up from and which of our emails you opened. PostHog gets that coded ID, never the address, and the ID can't be turned back into your email without a key only we hold.</li>
         <li><strong>Affiliate link clicks:</strong> when you click a gear or travel link, we record the page, the store and the link text so we know which links are useful. This isn't tied to you.</li>
         <li><strong>Where visitors come from:</strong> we count visits referred by AI tools like ChatGPT, by date and page only.</li>
         <li><strong>Server logs:</strong> our hosting provider keeps standard logs (IP address, browser and pages requested) for security and troubleshooting.</li>
       </ul>
 
       <h3>Your location</h3>
-      <p>Some pages can use your device's location to find resorts or airports near you, only if you allow it. That location is used in your browser to sort the list. It is not sent to us.</p>
+      <p>On the website, some pages can use your device's location to find resorts or airports near you, only if you allow it. That location is used in your browser to sort the list. It is not sent to us. In the iPhone app, see Near me and ski days above.</p>
 
       <h3>Stored on your device</h3>
       <p>Your browser keeps a few small settings on your device, like your packing checklist progress and which promos you've closed. If you install the app, it saves a small offline page so you see a message instead of an error when you have no signal.</p>
@@ -73,7 +87,7 @@
       </ul>
 
       <h2>How long we keep it</h2>
-      <p>We keep your email address while you're subscribed. If you unsubscribe, we keep a record of that so we don't email you again, and we delete it if you ask.</p>
+      <p>We keep your email address while you're subscribed. If you unsubscribe, we keep a record of that so we don't email you again, and we delete it if you ask. Ski day totals shared with a crew stay on the crew's leaderboard while you're in the crew; leave the crew, or email us, and we delete them.</p>
 
       <h2>Changes</h2>
       <p>If this policy changes, we'll update it here and change the date at the top.</p>

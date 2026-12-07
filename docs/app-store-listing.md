@@ -109,8 +109,8 @@ without a pass. The current line is for everyone and holds the two strongest sea
 
 **Keywords:** the 1.0.3 string above stands.
 
-**Promotional text** (170 max, no review needed):
-> Rebuilt for 2.0: hour-by-hour forecasts, storm alerts that tell you first, and trip planning for your whole crew. Every ski resort, ranked by the snow that's coming.
+**Promotional text** (170 max, no review needed; 141 chars):
+> New in 2.0: track your ski day with runs, vertical and top speed, send it to your crew, and see where the powder is this week at 365 resorts.
 
 (No "free" or other price words in promo text, screenshots, name, subtitle or keywords: guideline 2.3.7.)
 
@@ -136,35 +136,51 @@ or repeats the category (Weather). Live values checked on apps.apple.com 2026-12
 (Leave out competitor names such as OpenSnow; Apple can reject them. Epic, Ikon and Indy are pass names the app
 really filters by, and were approved in 1.0.)
 
-**Description** (first line changes with 1.0.3, approved 2026-12-03; paste the whole thing in App Store Connect):
-> Find the ski resort getting the most snow, on your pass. SnowWay ranks 365 ski resorts by the next 7 days of forecast snow and backs it with 10 winters of measured snow data. Free, no account.
+**Description** (2.0, written 2026-12-07; paste the whole thing in App Store Connect):
+> Find the ski resort getting the most snow, on your pass, then track every run when you get there. SnowWay ranks 365 ski resorts by the next 7 days of forecast snow and backs it with 10 winters of measured snow data. No account needed.
+>
+> TRACK YOUR SKI DAY
+> • Tap Start and put your phone away. SnowWay counts your runs, lifts, vertical and top speed
+> • Your route on the resort's trail map, each run named by trail, and the lift you took
+> • Live on your Lock Screen and Dynamic Island. Start from Control Center, the Action button or Siri
+> • Saves each day to Apple Health as a workout with its route
+> • Send a picture of your day to the group chat
 >
 > POWDER ALERTS
-> • A notification when a big storm lines up at your resort, with a forecast picture and a Places to stay button
+> • A notification when a big storm lines up at your resort, with a forecast picture
 > • Big storms (18"+) break through Focus so you don't miss them
 >
 > YOUR PASS, YOUR CREW
 > • Pick Epic, Ikon, Indy or Mountain Collective and see the powder you can ski first
-> • Ski crews: one link for the group chat. Everyone adds their pass and sees where you can all ski
->
-> AT A GLANCE
-> • Home Screen and Lock Screen widgets, and a Control Center button
-> • Siri: "Where's the powder in SnowWay?"
-> • Apple Watch app and watch face complication
+> • Ski crews: one link for the group chat. See where you can all ski, and a season leaderboard
+> • Tag the friends you rode with, even if they're not on SnowWay yet
 >
 > PLAN THE TRIP
-> • 7 and 14-day snow forecasts, summit totals and hourly weather for every resort
+> • 7 and 14-day snow forecasts, summit totals and hour-by-hour weather for every resort
+> • Pick your dates and see where the snow will be
 > • Resorts near you, or near any ski town you're heading to
-> • Places to stay and flights for powder weeks
 >
-> FREE, NO ACCOUNT
-> Every forecast is free. No sign-up, no paywall.
+> AT A GLANCE
+> • Home Screen and Lock Screen widgets, including your season
+> • Apple Watch app and watch face complication
+> • Made for iPad, with the list and the forecast side by side
+>
+> SNOWWAY PLUS
+> The forecasts, alerts for 3 resorts, crews and ski day tracking are free. Plus adds alerts for every resort, 14 days hour by hour, the 5 AM overnight snow total and every season in your logbook (free keeps your last 7 ski days).
+> • Yearly: auto-renewing subscription with a free trial for new subscribers
+> • Trip Pass: 7 days of Plus, does not renew
+> • Founding lifetime: one payment
+> Payment is charged to your Apple ID. The yearly plan renews unless you turn off auto-renew at least 24 hours before the end of the period. Manage or cancel in Settings > your name > Subscriptions.
+>
+> Terms of Use: https://snowway.app/terms
+> Privacy Policy: https://snowway.app/privacy
 >
 > Forecasts come from weather models and change, especially beyond a few days. Always check the resort's own snow report before you drive.
 
 **Category:** Weather (primary), Sports (secondary).
 **Age rating:** 13+ (No or None everywhere except "Infrequent" alcohol references, for the "Buy the après round" tip).
-**Price:** Free. In-App Purchases: none.
+**Price:** Free, with In-App Purchases (SnowWay Plus: `app.snowway.plus.annual`, `app.snowway.plus.trippass`, `app.snowway.plus.lifetime`).
+**License Agreement:** Apple's standard EULA (leave the default). Our terms add to it and are linked in the description.
 **Copyright:** 2026 Fast City LLC.
 **Support URL:** https://snowway.app/about  **Marketing URL:** https://snowway.app/app  **Privacy:** https://snowway.app/privacy
 
@@ -186,29 +202,41 @@ After launch, test screenshot 1 with App Store Connect's Product Page Optimizati
 
 ### What's New in 2.0 (paste into "What's New in This Version")
 > SnowWay 2.0 is rebuilt from the ground up.
-> - Hour-by-hour forecasts at mid-mountain and the summit, with the storm drawn day by day.
-> - Storm alerts that tell you first when a big one lines up at your mountain.
-> - Plan a trip: pick your dates and we rank the open resorts where the snow will be, closest first.
-> - Near me: the deepest snow within a drive, or pick a ski town if you live far from the mountains.
-> - Ski crews: one link for the group chat, then see where everyone's passes work.
+> - Track your ski day: runs, lifts, vertical and top speed, your route on the trail map, live on your Lock Screen, saved to Apple Health.
+> - Send a picture of your day to the group chat, and tag who you rode with.
+> - Your season: every day and every mountain, plus a My Season widget.
+> - Crews get a season leaderboard.
+> - Hour-by-hour forecasts at mid-mountain and the summit, and storm alerts that tell you first.
+> - Plan a trip: pick your dates and see where the snow will be.
+> - SnowWay Plus: alerts for every resort, 14 days hour by hour, the overnight total and every season. Try it for a week with a Trip Pass.
+> - Made for iPad.
 
 ### App Review notes (paste into "Notes" in App Store Connect)
-> SnowWay is free and needs no account. Everything works without signing in.
-> Notifications: open any resort and tap "Get <resort> powder alerts". A welcome notification arrives right away.
-> Widgets: Powder Now and My Resort. Siri: "Where's the powder in SnowWay?". Apple Watch app included.
-> Ski crews: tap the Crew tab, make a crew, and share the link.
-> Tip jar: on the US storefront only, an optional "Buy me a hot chocolate" link opens Stripe in Safari, as allowed for US apps under guideline 3.1.1(a). It's hidden on other storefronts. It unlocks nothing in the app.
-> Founding Member: on the US storefront only, an optional link opens a one-time Stripe checkout in Safari, as allowed for US apps under guideline 3.1.1(a). It's hidden on other storefronts. Today it unlocks nothing in the app; members get SnowWay Pro when it launches.
-> Version 2.0 is rebuilt in SwiftUI: Powder, Near me, Crew, Plan and Alerts are native screens. Some guide and article pages still open snowway.app's own pages inside the app. Native features: notifications, widgets, Siri, Live Activities, Watch.
-> Location is optional. Near me asks only after the person taps Continue, and works without it (it guesses a city from the time zone, or the person picks a ski town or resort, top right).
+> SnowWay needs no account. Everything works without signing in.
+>
+> SKI DAY TRACKER (Track tab): tap "Start ski day". A screen with one Continue button explains the next requests, then iOS asks for location (When In Use), Motion and Apple Health. Recording only runs between Start and End day. The "location" background mode keeps recording while the phone is in a pocket with the screen off during a day the person started; iOS shows the location indicator the whole time. Runs are counted only from downhill movement on a mountain, so indoors the day records time and distance but no runs. Tap "End day" to see the summary, the share picture and the Apple Health save.
+> APPLE HEALTH: write only. Each day is saved as a Downhill Skiing or Snowboarding workout with its route and ski distance. The app reads no Health data. Health data never leaves the device.
+> CONTACTS: "Add who you rode with" uses Apple's contact picker (no Contacts permission). Only the first name is sent to our server; the phone number only fills in the Messages recipient.
+> SNOWWAY PLUS (in-app purchase): tap the profile picture (top right of any tab), then See Plus. Products: yearly with a 1-week free trial (app.snowway.plus.annual), Trip Pass, 7 days, non-renewing (app.snowway.plus.trippass), founding lifetime (app.snowway.plus.lifetime). Restore Purchases is on the Plus screen and in the profile. Plus unlocks: alerts for more than 3 resorts, 14 days hour by hour (free shows 3), the 5 AM overnight total, and ski days older than the last 7.
+> NO OTHER PAYMENTS: the app has no tip jar or outside payment links. Pages from snowway.app shown in the app hide them.
+> NOTIFICATIONS: open any resort and tap "Get <resort> powder alerts". A welcome notification arrives right away.
+> CREWS: Crew tab > make a crew, share the link. Day totals (never the route) are shared with your crews; Profile > Settings > "Share ski days with my crews" turns it off.
+> ALSO: widgets (Powder Now, My Resort, My Season), Control Center "Start ski day", Siri ("Where's the powder in SnowWay?"), Live Activities, Apple Watch app (snowiest resorts this week), iPad split view.
+> Location is optional. Near me works without it (pick a ski town or resort, top right).
 
-### App Privacy ("nutrition label")
-- Contact Info > Email Address: collected, linked to the user (it is their email), not used for tracking. Purpose: App Functionality.
-- Usage Data > Product Interaction: collected, not linked to identity, not used for tracking. Purpose: Analytics.
-- Identifiers > Device ID: collected, not linked, not for tracking. Purpose: Analytics.
-- Location > Coarse Location: collected, not linked, not for tracking. Purposes: App Functionality (Near me distances, and Plan
-  sends a rounded location, about 7 miles, so equal-snow resorts rank closest first) and Analytics.
-- Tracking: **No.** (No data is combined with other companies' data for ads.)
+### App Privacy ("nutrition label") for 2.0 (updated 2026-12-07)
+Tracking: **No** for every type (nothing is combined with other companies' data for ads; no ad SDKs).
+All types below: **Linked to the user** (since 12/4 analytics joins one profile once someone gives an email).
+- Contact Info > **Email Address**: App Functionality, Developer's Advertising or Marketing, Analytics.
+- Contact Info > **Name** (the first name you type for crews and "rode with"): App Functionality.
+- Health & Fitness > **Fitness** (ski day totals sent to your crews: resort, date, vertical, runs, top speed): App Functionality.
+- Location > **Coarse Location**: App Functionality, Analytics. (Precise location for Near me and finding the resort is used in the request and not stored or logged, so Apple doesn't count it as collected.)
+- Purchases > **Purchase History** (Apple's subscription notices, tied to a random app ID): App Functionality, Analytics.
+- User Content > **Other User Content** (crew names, friends' first names on tags): App Functionality.
+- Identifiers > **Device ID** (random install ID for analytics and purchases): App Functionality, Analytics.
+- Usage Data > **Product Interaction**: Analytics.
+Not collected: Health (Apple Health data stays on the device), Photos (profile photo stays on the device), Contacts
+(only a first name the person picks, counted under Name/Other User Content), Precise Location, Financial Info (Apple handles payment).
 
 ## Assets
 

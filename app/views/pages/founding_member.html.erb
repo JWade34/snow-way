@@ -21,6 +21,8 @@
       </ul>
       <% if android_app? %>
         <p class="text-slate-300">Founding memberships are not available in the Android app.</p>
+      <% elsif native_app? %>
+        <p class="text-slate-300">In the iPhone app, SnowWay Plus is in your profile (tap your photo at the top of any tab).</p>
       <% elsif FoundingOffer.enabled? %>
         <div data-tip-jar>
           <a href="<%= FoundingOffer.checkout_url(placement: params[:from].presence || "page") %>" target="_blank" rel="noopener" data-tip="founding" data-placement="<%= params[:from].presence || "page" %>"
