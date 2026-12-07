@@ -376,3 +376,243 @@ rogers-pass:
   sources:
   - https://en.wikipedia.org/wiki/Rogers_Pass_(British_Columbia)
   - https://www.drivebc.ca/
+
+santiam-pass:
+  name: Santiam Pass
+  state: Oregon
+  latitude: 44.3883
+  longitude: -121.845
+  coords_source: https://en.wikipedia.org/wiki/Santiam_Pass
+  elevation_ft: 4817
+  checked_on: '2026-12-07'
+  intro: Santiam Pass is a 4,817-foot pass in the Oregon Cascades where U.S. 20 crosses between Linn and Jefferson counties,
+    between Salem and Sisters.
+  facts:
+  - label: Elevation
+    text: 4,817 feet
+    source: https://en.wikipedia.org/wiki/Santiam_Pass
+  road: U.S. 20 crosses the Cascades at Santiam Pass, past Hoodoo ski area.
+  road_source: https://en.wikipedia.org/wiki/Santiam_Pass
+  road_conditions_url: https://tripcheck.com/
+  road_conditions_label: ODOT TripCheck road conditions
+  station:
+    triplet: 526:OR:SNTL
+    name: Hogg Pass
+    elevation_ft: 4800
+    miles: 2
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=526
+  resorts:
+  - hoodoo
+  sources:
+  - https://en.wikipedia.org/wiki/Santiam_Pass
+  - https://tripcheck.com/
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=526
+siskiyou-pass:
+  name: Siskiyou Pass
+  state: Oregon
+  latitude: 42.0606
+  longitude: -122.6058
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Siskiyou%20Summit%2C%20Oregon
+  elevation_ft: 4310
+  checked_on: '2026-12-07'
+  intro: Siskiyou Summit, often called Siskiyou Pass, is the 4,310-foot high point of Interstate 5, in Oregon's Siskiyou Mountains
+    about 4 miles north of the California border.
+  facts:
+  - label: Elevation
+    text: 4,310 feet
+    source: https://en.wikipedia.org/wiki/Siskiyou_Summit
+  - label: Highest point on I-5
+    text: 4,310 feet at Siskiyou Summit
+    source: https://en.wikipedia.org/wiki/Siskiyou_Summit
+  road: Interstate 5 crosses Siskiyou Summit between Ashland, Oregon, and Yreka, California. The historic Siskiyou Pass on
+    old U.S. 99 is just west of the summit.
+  road_source: https://en.wikipedia.org/wiki/Siskiyou_Summit
+  road_conditions_url: https://tripcheck.com/
+  road_conditions_label: ODOT TripCheck road conditions
+  resorts: []
+  sources:
+  - https://en.wikipedia.org/wiki/Siskiyou_Summit
+  - https://tripcheck.com/
+white-pass:
+  name: White Pass
+  state: Washington
+  latitude: 46.6383
+  longitude: -121.39
+  coords_source: https://en.wikipedia.org/wiki/White_Pass_(Washington)
+  elevation_ft: 4500
+  checked_on: '2026-12-07'
+  intro: White Pass is a 4,500-foot pass in the Washington Cascades where U.S. 12 crosses between Lewis and Yakima counties,
+    south of Mount Rainier.
+  facts:
+  - label: Elevation
+    text: 4,500 feet
+    source: https://en.wikipedia.org/wiki/White_Pass_(Washington)
+  road: U.S. 12 crosses the Cascades at White Pass, past White Pass ski area.
+  road_source: https://en.wikipedia.org/wiki/White_Pass_(Washington)
+  road_conditions_url: https://wsdot.com/travel/real-time/mountainpasses/white
+  road_conditions_label: WSDOT White Pass report
+  station:
+    triplet: 863:WA:SNTL
+    name: White Pass E.S.
+    elevation_ft: 4440
+    miles: 0
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=863
+  resorts:
+  - white-pass
+  sources:
+  - https://en.wikipedia.org/wiki/White_Pass_(Washington)
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=863
+  - https://wsdot.com/travel/real-time/mountainpasses/white
+lookout-pass:
+  name: Lookout Pass
+  state: Idaho
+  latitude: 47.455
+  longitude: -115.695
+  coords_source: https://en.wikipedia.org/wiki/Lookout_Pass
+  elevation_ft: 4710
+  checked_on: '2026-12-07'
+  intro: Lookout Pass is a 4,710-foot pass in the Bitterroot Range where Interstate 90 crosses between Shoshone County, Idaho,
+    and Mineral County, Montana.
+  facts:
+  - label: Elevation
+    text: 4,710 feet
+    source: https://en.wikipedia.org/wiki/Lookout_Pass
+  road: Interstate 90 crosses the Idaho-Montana line at Lookout Pass, past Lookout Pass ski area.
+  road_source: https://en.wikipedia.org/wiki/Lookout_Pass
+  road_conditions_url: https://511.idaho.gov/
+  road_conditions_label: Idaho 511 road conditions
+  station:
+    triplet: 594:ID:SNTL
+    name: Lookout
+    elevation_ft: 5180
+    miles: 1
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=594
+  resorts:
+  - lookout-pass
+  sources:
+  - https://511.idaho.gov/
+  - https://en.wikipedia.org/wiki/Lookout_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=594
+lolo-pass:
+  name: Lolo Pass
+  state: Idaho
+  latitude: 46.635
+  longitude: -114.58
+  coords_source: https://en.wikipedia.org/wiki/Lolo_Pass_(Idaho–Montana)
+  elevation_ft: 5233
+  checked_on: '2026-12-07'
+  intro: Lolo Pass is a 5,233-foot pass in the Bitterroot Mountains where U.S. 12 crosses between Idaho County, Idaho, and
+    Missoula County, Montana.
+  facts:
+  - label: Elevation
+    text: 5,233 feet
+    source: https://en.wikipedia.org/wiki/Lolo_Pass_(Idaho–Montana)
+  road: U.S. 12 crosses Lolo Pass between Lolo, Montana, and the Lochsa River in Idaho.
+  road_source: https://en.wikipedia.org/wiki/Lolo_Pass_(Idaho–Montana)
+  road_conditions_url: https://www.mdt.mt.gov/travinfo/
+  road_conditions_label: Montana road conditions
+  station:
+    triplet: 588:ID:SNTL
+    name: Lolo Pass
+    elevation_ft: 5280
+    miles: 0
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=588
+  resorts: []
+  sources:
+  - https://en.wikipedia.org/wiki/Lolo_Pass_(Idaho–Montana)
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=588
+  - https://www.mdt.mt.gov/travinfo/
+blewett-pass:
+  name: Blewett Pass
+  state: Washington
+  latitude: 47.3353
+  longitude: -120.5789
+  coords_source: https://en.wikipedia.org/wiki/Blewett_Pass
+  elevation_ft: 4124
+  checked_on: '2026-12-07'
+  intro: Blewett Pass is a 4,124-foot pass in the Wenatchee Mountains where U.S. 97 crosses between Kittitas and Chelan counties,
+    Washington.
+  facts:
+  - label: Elevation
+    text: 4,124 feet
+    source: https://en.wikipedia.org/wiki/Blewett_Pass
+  road: U.S. 97 crosses Blewett Pass between Cle Elum and Wenatchee.
+  road_source: https://en.wikipedia.org/wiki/Blewett_Pass
+  road_conditions_url: https://wsdot.com/travel/real-time/mountainpasses/blewett
+  road_conditions_label: WSDOT Blewett Pass report
+  station:
+    triplet: 352:WA:SNTL
+    name: Blewett Pass
+    elevation_ft: 4240
+    miles: 5
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=352
+  resorts: []
+  sources:
+  - https://en.wikipedia.org/wiki/Blewett_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=352
+  - https://wsdot.com/travel/real-time/mountainpasses/blewett
+government-camp:
+  name: Government Camp
+  town: true
+  state: Oregon
+  latitude: 45.3022
+  longitude: -121.7525
+  coords_source: https://en.wikipedia.org/wiki/Government_Camp,_Oregon
+  elevation_ft: 3891
+  checked_on: '2026-12-07'
+  intro: Government Camp is a 3,891-foot village on the south side of Mount Hood, on U.S. 26 east of Portland.
+  facts:
+  - label: Elevation
+    text: 3,891 feet
+    source: https://en.wikipedia.org/wiki/Government_Camp,_Oregon
+  - label: Average snowfall
+    text: 232.5 inches a year (1991-2020 normals)
+    source: https://en.wikipedia.org/wiki/Government_Camp,_Oregon
+  road: U.S. 26 runs through Government Camp, with Mt. Hood Skibowl in town and Timberline Lodge up the road.
+  road_source: https://en.wikipedia.org/wiki/Government_Camp,_Oregon
+  road_conditions_url: https://tripcheck.com/
+  road_conditions_label: ODOT TripCheck road conditions
+  station:
+    triplet: 651:OR:SNTL
+    name: Mt Hood Test Site
+    elevation_ft: 5380
+    miles: 2
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=651
+  resorts:
+  - mount-hood-skibowl
+  - timberline
+  - mt-hood-meadows
+  sources:
+  - https://en.wikipedia.org/wiki/Government_Camp,_Oregon
+  - https://tripcheck.com/
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=651
+willamette-pass:
+  name: Willamette Pass
+  state: Oregon
+  latitude: 43.6003
+  longitude: -122.0381
+  coords_source: https://en.wikipedia.org/wiki/Willamette_Pass
+  elevation_ft: 5128
+  checked_on: '2026-12-07'
+  intro: Willamette Pass is a 5,128-foot pass in the Oregon Cascades where Oregon Route 58 crosses between Lane and Klamath
+    counties, southeast of Eugene.
+  facts:
+  - label: Elevation
+    text: 5,128 feet
+    source: https://en.wikipedia.org/wiki/Willamette_Pass
+  road: Oregon Route 58 crosses the Cascades at Willamette Pass, past Willamette Pass ski area.
+  road_source: https://en.wikipedia.org/wiki/Willamette_Pass
+  road_conditions_url: https://tripcheck.com/
+  road_conditions_label: ODOT TripCheck road conditions
+  station:
+    triplet: 388:OR:SNTL
+    name: Cascade Summit
+    elevation_ft: 5100
+    miles: 1
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=388
+  resorts:
+  - willamette-pass
+  sources:
+  - https://en.wikipedia.org/wiki/Willamette_Pass
+  - https://tripcheck.com/
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=388

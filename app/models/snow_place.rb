@@ -26,6 +26,7 @@ class SnowPlace
   def elevation_ft = data["elevation_ft"]
   def checked_on = Date.parse(data["checked_on"].to_s)
   %w[intro road road_source road_conditions_url road_conditions_label activities activities_source].each { |k| define_method(k) { data[k].presence } }
+  def town? = data["town"] == true
   def facts = Array(data["facts"])
   def resorts = @resorts ||= Resort.where(slug: Array(data["resorts"])).index_by(&:slug).values_at(*Array(data["resorts"])).compact
   def average_snowfall = facts.find { |f| f["label"] == "Average snowfall" }

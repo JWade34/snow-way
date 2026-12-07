@@ -17,7 +17,7 @@
 <% faqs << { question: "How much snow is on the ground at #{pl.name}?", answer: "#{measured_line} Station snow is natural snow at one spot. #{gap_line}" } if measured_line %>
 <% faqs << { question: "How much snow does #{pl.name} get a year?", answer: "#{avg["text"].sub(/\.\z/, "")}. #{pl.facts.select { |f| f["label"].start_with?("Snowiest") }.map { |f| "#{f["label"]}: #{f["text"]}." }.join(" ")}" } if avg %>
 <% faqs << { question: "How high is #{pl.name}?", answer: "#{number_with_delimiter(pl.elevation_ft)} feet. #{pl.intro}" } if pl.elevation_ft %>
-<% faqs << { question: "Is #{pl.name} open in winter?", answer: "#{pl.road} Check #{road_label.sub(/ (road conditions|report)\z/i, "")} for chain rules, closures and current conditions before you drive." } if pl.road %>
+<% faqs << { question: pl.town? ? "What are the roads like to #{pl.name} in winter?" : "Is #{pl.name} open in winter?", answer: "#{pl.road} Check #{road_label.sub(/ (road conditions|report)\z/i, "")} for chain rules, closures and current conditions before you drive." } if pl.road %>
 <% faqs << { question: "What can you do at #{pl.name} in winter?", answer: pl.activities } if pl.activities %>
 <% content_for(:title, fit_title("#{pl.name} Weather & Snow Forecast: 7-Day Snow, Snow Depth | SnowWay", "#{pl.name} Weather & Snow Forecast | SnowWay", "#{pl.name} Snow Forecast | SnowWay")) %>
 <% content_for(:description, "#{pl.name} weather and snow forecast: #{forecast_line || "7-day snow, highs, lows and wind"} Measured snow depth, road conditions and snow facts.".truncate(158, separator: " ")) %>
@@ -73,7 +73,7 @@
     <% end %>
 
     <% if pl.road %>
-      <h2 class="text-xl font-bold mb-3">Driving <%= pl.name %></h2>
+      <h2 class="text-xl font-bold mb-3">Driving <%= pl.town? ? "to " : "" %><%= pl.name %></h2>
       <p class="text-slate-300 mb-3"><%= pl.road %> <%= link_to "Source", pl.road_source, target: "_blank", rel: "nofollow noopener", class: "text-xs text-slate-400 underline" %></p>
       <p class="mb-8"><a href="<%= pl.road_conditions_url %>" target="_blank" rel="noopener" class="inline-block bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 font-semibold"><%= road_label %> ↗</a></p>
     <% end %>
