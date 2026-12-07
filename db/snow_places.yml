@@ -616,3 +616,255 @@ willamette-pass:
   - https://en.wikipedia.org/wiki/Willamette_Pass
   - https://tripcheck.com/
   - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=388
+
+cajon-pass:
+  name: Cajon Pass
+  state: California
+  latitude: 34.3494
+  longitude: -117.4464
+  coords_source: https://en.wikipedia.org/wiki/Cajon_Pass
+  elevation_ft: 3777
+  checked_on: '2026-12-07'
+  intro: Cajon Pass is a 3,777-foot pass between the San Gabriel and San Bernardino mountains in Southern California. Interstate
+    15 crosses the nearby Cajon Summit, which is where this forecast is centered.
+  facts:
+  - label: Elevation
+    text: 3,777 feet
+    source: https://en.wikipedia.org/wiki/Cajon_Pass
+  road: Interstate 15 crosses Cajon Summit between the Inland Empire and Victorville, and State Route 138 runs through Cajon
+    Pass itself.
+  road_source: https://en.wikipedia.org/wiki/Cajon_Pass
+  road_conditions_url: https://quickmap.dot.ca.gov/
+  road_conditions_label: Caltrans QuickMap road conditions
+  resorts: []
+  sources:
+  - https://en.wikipedia.org/wiki/Cajon_Pass
+  - https://quickmap.dot.ca.gov/
+monarch-pass:
+  name: Monarch Pass
+  state: Colorado
+  latitude: 38.4967
+  longitude: -106.3256
+  coords_source: https://en.wikipedia.org/wiki/Monarch_Pass
+  elevation_ft: 11312
+  checked_on: '2026-12-07'
+  intro: Monarch Pass is an 11,312-foot pass on the Continental Divide in Colorado, where U.S. 50 crosses between Salida and
+    Gunnison.
+  facts:
+  - label: Elevation
+    text: 11,312 feet
+    source: https://en.wikipedia.org/wiki/Monarch_Pass
+  road: U.S. 50 crosses Monarch Pass, just above Monarch Mountain ski area.
+  road_source: https://en.wikipedia.org/wiki/Monarch_Pass
+  road_conditions_url: https://www.cotrip.org/
+  road_conditions_label: COtrip road conditions
+  station:
+    triplet: 701:CO:SNTL
+    name: Porphyry Creek
+    elevation_ft: 10790
+    miles: 1
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=701
+  resorts:
+  - monarch-mountain
+  sources:
+  - https://en.wikipedia.org/wiki/Monarch_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=701
+  - https://www.cotrip.org/
+raton-pass:
+  name: Raton Pass
+  state: New Mexico
+  latitude: 36.9911
+  longitude: -104.4867
+  coords_source: https://en.wikipedia.org/wiki/Raton_Pass
+  elevation_ft: 7834
+  checked_on: '2026-12-07'
+  intro: Raton Pass is a 7,834-foot pass on the Colorado-New Mexico border, where Interstate 25 crosses between Trinidad,
+    Colorado, and Raton, New Mexico.
+  facts:
+  - label: Elevation
+    text: 7,834 feet
+    source: https://en.wikipedia.org/wiki/Raton_Pass
+  road: Interstate 25 crosses Raton Pass on the Colorado-New Mexico line.
+  road_source: https://en.wikipedia.org/wiki/Raton_Pass
+  road_conditions_url: https://nmroads.com/
+  road_conditions_label: NMRoads road conditions
+  resorts: []
+  sources:
+  - https://en.wikipedia.org/wiki/Raton_Pass
+  - https://nmroads.com/
+la-veta-pass:
+  name: La Veta Pass
+  state: Colorado
+  latitude: 37.6139
+  longitude: -105.1892
+  coords_source: https://en.wikipedia.org/wiki/La_Veta_Pass
+  elevation_ft: 9413
+  checked_on: '2026-12-07'
+  intro: North La Veta Pass is a 9,413-foot pass in Colorado's Sangre de Cristo Mountains, where U.S. 160 crosses between
+    Walsenburg and the San Luis Valley.
+  facts:
+  - label: Elevation
+    text: 9,413 feet
+    source: https://en.wikipedia.org/wiki/La_Veta_Pass
+  - label: Old La Veta Pass
+    text: The original pass, about 1.6 miles southwest, is now an unpaved back road
+    source: https://en.wikipedia.org/wiki/La_Veta_Pass
+  road: U.S. 160 crosses North La Veta Pass between Walsenburg and Fort Garland.
+  road_source: https://en.wikipedia.org/wiki/La_Veta_Pass
+  road_conditions_url: https://www.cotrip.org/
+  road_conditions_label: COtrip road conditions
+  resorts: []
+  sources:
+  - https://en.wikipedia.org/wiki/La_Veta_Pass
+  - https://www.cotrip.org/
+echo-summit:
+  name: Echo Summit
+  state: California
+  latitude: 38.813
+  longitude: -120.03
+  coords_source: https://en.wikipedia.org/wiki/Echo_Summit
+  elevation_ft: 7382
+  checked_on: '2026-12-07'
+  intro: Echo Summit is a 7,382-foot pass in the Sierra Nevada where U.S. 50 crosses on the way from Sacramento to South Lake
+    Tahoe.
+  facts:
+  - label: Elevation
+    text: 7,382 feet
+    source: https://en.wikipedia.org/wiki/Echo_Summit
+  road: U.S. 50 crosses Echo Summit just west of South Lake Tahoe, near Sierra-at-Tahoe.
+  road_source: https://en.wikipedia.org/wiki/Echo_Summit
+  road_conditions_url: https://quickmap.dot.ca.gov/
+  road_conditions_label: Caltrans QuickMap road conditions
+  station:
+    triplet: 463:CA:SNTL
+    name: Echo Peak
+    elevation_ft: 7650
+    miles: 4
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=463
+  resorts:
+  - sierra-at-tahoe
+  sources:
+  - https://en.wikipedia.org/wiki/Echo_Summit
+  - https://quickmap.dot.ca.gov/
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=463
+chinook-pass:
+  name: Chinook Pass
+  state: Washington
+  latitude: 46.8717
+  longitude: -121.5155
+  coords_source: https://en.wikipedia.org/wiki/Chinook_Pass
+  elevation_ft: 5430
+  checked_on: '2026-12-07'
+  intro: Chinook Pass is a 5,430-foot pass in the Washington Cascades on State Route 410, between Enumclaw and Naches on the
+    east edge of Mount Rainier National Park.
+  facts:
+  - label: Elevation
+    text: 5,430 feet
+    source: https://en.wikipedia.org/wiki/Chinook_Pass
+  - label: Winter closure
+    text: Usually closed from November to mid-May because of heavy snow and avalanche danger
+    source: https://en.wikipedia.org/wiki/Chinook_Pass
+  road: State Route 410 over Chinook Pass usually closes in November and reopens around mid-May. In winter, use White Pass
+    (U.S. 12) or Snoqualmie Pass (I-90) instead.
+  road_source: https://en.wikipedia.org/wiki/Chinook_Pass
+  road_conditions_url: https://wsdot.com/travel/real-time/mountainpasses/
+  road_conditions_label: WSDOT mountain pass reports
+  station:
+    triplet: 1085:WA:SNTL
+    name: Cayuse Pass
+    elevation_ft: 5260
+    miles: 1
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=1085
+  resorts: []
+  sources:
+  - https://en.wikipedia.org/wiki/Chinook_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=1085
+  - https://wsdot.com/travel/real-time/mountainpasses/
+rabbit-ears-pass:
+  name: Rabbit Ears Pass
+  state: Colorado
+  latitude: 40.3847
+  longitude: -106.6117
+  coords_source: https://en.wikipedia.org/wiki/Rabbit_Ears_Pass
+  elevation_ft: 9426
+  checked_on: '2026-12-07'
+  intro: Rabbit Ears Pass is a 9,426-foot pass on the Continental Divide in Colorado, where U.S. 40 crosses east of Steamboat
+    Springs.
+  facts:
+  - label: Elevation
+    text: 9,426 feet
+    source: https://en.wikipedia.org/wiki/Rabbit_Ears_Pass
+  road: U.S. 40 crosses Rabbit Ears Pass between Kremmling and Steamboat Springs.
+  road_source: https://en.wikipedia.org/wiki/Rabbit_Ears_Pass
+  road_conditions_url: https://www.cotrip.org/
+  road_conditions_label: COtrip road conditions
+  station:
+    triplet: 408:CO:SNTL
+    name: Columbine
+    elevation_ft: 9170
+    miles: 1
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=408
+  resorts:
+  - steamboat
+  sources:
+  - https://en.wikipedia.org/wiki/Rabbit_Ears_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=408
+  - https://www.cotrip.org/
+big-bear:
+  name: Big Bear
+  state: California
+  town: true
+  latitude: 34.2439
+  longitude: -116.9114
+  coords_source: https://en.wikipedia.org/wiki/Big_Bear_Lake,_California
+  elevation_ft: 6752
+  checked_on: '2026-12-07'
+  intro: Big Bear Lake is a 6,752-foot mountain town in the San Bernardino Mountains, home to the Bear Mountain and Snow Summit
+    ski areas.
+  facts:
+  - label: Elevation
+    text: 6,752 feet
+    source: https://en.wikipedia.org/wiki/Big_Bear_Lake,_California
+  road: Caltrans posts chain controls and closures for the mountain highways into Big Bear on QuickMap.
+  road_source: https://en.wikipedia.org/wiki/Big_Bear_Lake,_California
+  road_conditions_url: https://quickmap.dot.ca.gov/
+  road_conditions_label: Caltrans QuickMap road conditions
+  resorts:
+  - snow-summit
+  - bear-mountain
+  sources:
+  - https://en.wikipedia.org/wiki/Big_Bear_Lake,_California
+  - https://quickmap.dot.ca.gov/
+flagstaff:
+  name: Flagstaff
+  state: Arizona
+  town: true
+  latitude: 35.1806
+  longitude: -111.62
+  coords_source: https://en.wikipedia.org/wiki/Flagstaff,_Arizona
+  elevation_ft: 6821
+  checked_on: '2026-12-07'
+  intro: Flagstaff is a 6,821-foot city in northern Arizona, below Arizona Snowbowl on the San Francisco Peaks.
+  facts:
+  - label: Elevation
+    text: 6,821 feet
+    source: https://en.wikipedia.org/wiki/Flagstaff,_Arizona
+  - label: Snow
+    text: One of the snowiest cities in the U.S.; ranked third-snowiest in 2020 on 2018-19 NOAA data
+    source: https://en.wikipedia.org/wiki/Flagstaff,_Arizona
+  road: Interstate 40 and Interstate 17 meet in Flagstaff. AZ511 posts closures and conditions.
+  road_source: https://en.wikipedia.org/wiki/Flagstaff,_Arizona
+  road_conditions_url: https://www.az511.gov/
+  road_conditions_label: AZ511 road conditions
+  station:
+    triplet: 1121:AZ:SNTL
+    name: Fort Valley
+    elevation_ft: 7360
+    miles: 9
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=1121
+  resorts:
+  - arizona-snowbowl
+  sources:
+  - https://en.wikipedia.org/wiki/Flagstaff,_Arizona
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=1121
+  - https://www.az511.gov/

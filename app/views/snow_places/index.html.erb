@@ -1,4 +1,5 @@
-<% places = @places %>
+<% towns = @places.select(&:town?) %>
+<% places = @places.reject(&:town?) %>
 <% top = places.first(3).select { |pl| pl.week_total >= 1 } %>
 <% by_state = places.group_by { |pl| pl.data["state"] }.sort_by { |state, list| [ -list.size, state ] } %>
 <% faqs = [] %>
@@ -34,6 +35,13 @@
         <% end %></li>
       <% end %>
     </ol>
+
+    <% if towns.any? %>
+      <h2 class="text-xl font-bold mb-3">Mountain towns</h2>
+      <ul class="space-y-2 mb-10">
+        <% towns.each do |pl| %><li><%= link_to pl.path, class: "flex justify-between items-center gap-3 bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 rounded-lg px-4 py-2" do %><span><span class="font-semibold"><%= pl.name %></span> <span class="text-xs text-slate-400"><%= pl.data["state"] %> · <%= number_with_delimiter(pl.elevation_ft) %> ft</span></span><span class="text-cyan-300 font-bold whitespace-nowrap"><%= pl.days.any? ? inches(pl.week_total) : "–" %> <span class="text-xs text-slate-400 font-normal">7-day</span></span><% end %></li><% end %>
+      </ul>
+    <% end %>
 
     <h2 class="text-xl font-bold mb-3">Pass conditions by state</h2>
     <% by_state.each do |state, list| %>
