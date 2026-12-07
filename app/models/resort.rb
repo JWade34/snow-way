@@ -320,12 +320,15 @@ class Resort < ApplicationRecord
   end
 
   # Straight-line miles, good enough to sort "near me" (drive time is longer).
-  def miles_from(lat, lng)
+  def miles_from(lat, lng) = exact_miles_from(lat, lng).round
+
+  # Unrounded, for sorting: neighbors like Alta and Snowbird are both "1 mile" from the Collins lift.
+  def exact_miles_from(lat, lng)
     rad = Math::PI / 180
     dlat = (latitude.to_f - lat) * rad
     dlng = (longitude.to_f - lng) * rad
     a = Math.sin(dlat / 2)**2 + Math.cos(lat * rad) * Math.cos(latitude.to_f * rad) * Math.sin(dlng / 2)**2
-    (3958.8 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).round
+    3958.8 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
   end
 
   def on_epic?

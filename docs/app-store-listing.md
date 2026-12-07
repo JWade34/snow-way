@@ -92,11 +92,17 @@ No to all.
 Why: App Store Connect, Nov 30 to Dec 4: 419 impressions, 15 product page views (about 4%), 11 first downloads (73% of
 page views). The page converts; the first glance (icon, name, subtitle, first 3 screenshots in search) is the weak spot.
 
-**Screenshots:** `docs/store-assets/app/ios2/ios2-6.9-1..6-*.png` (1320x2868, real 2.0 screens, built by
-`script/store_shots/native_frames.cjs`). Order matters: search results show the first 3.
-1. Where's the powder this week? (Powder tab)  2. See the storm before it hits (resort)  3. Know first when it dumps
-(lock screen alert with the real alert picture)  4. The deepest snow near you  5. Ski with your whole crew  6. Pick the
-best weekend to go (Plan).
+**Screenshots (rebuilt 2026-12-07 with Track, the share card and the iPad split view):** `docs/store-assets/app/ios2/`.
+Raw screens from `script/store_shots/native_capture.sh` (Debug build; the Track shots use a made-up demo season, the crew
+shot a local demo crew, since the old production demo crew was deleted), framed by `script/store_shots/native_frames.cjs`.
+Order matters: search results show the first 3.
+- iPhone 6.9" (`ios2-6.9-*`, 1320x2868), 6.3" (`ios2-6.3-*`) and Duo outer (`ios2-duo-outer-*`), 9 each:
+  1. Where's the powder this week?  2. Track your ski day (live tracker)  3. Every run on the trail map (day screen)
+  4. See the storm before it hits  5. Know first when it dumps (lock screen alert, matches 12/7: Mt. Baker 47")
+  6. Send your day to the group chat (share card)  7. Ski with your whole crew (season leaderboard)
+  8. Your whole season in one place (logbook)  9. Pick the best weekend to go.
+- iPad 13" (`ios2-ipad-13-*`, 2064x2752) and Duo inner (`ios2-duo-inner-*`), 8 each: powder (split view), trail map
+  day, alert, share card, crew (two columns), season (two columns), near me (split view), plan. No live tracker on iPad.
 
 **Subtitle** (30 max): keep `Snow Report & Powder Alerts` (live). Justin, 12/5: "for your pass" would turn away skiers
 without a pass. The current line is for everyone and holds the two strongest search phrases. The screenshots carry the pitch.

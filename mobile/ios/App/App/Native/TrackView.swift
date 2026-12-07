@@ -17,6 +17,8 @@ struct TrackView: View {
     @State private var trips: [TripSummary] = []
 
     // Free keeps your last 7 ski days, open for good: a once-a-year trip never locks. Plus keeps every season.
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    private var wide: Bool { sizeClass == .regular && !days.isEmpty } // iPad with days: two columns
     private static let freeDays = 7
     private func locked(_ day: SkiDay) -> Bool {
         guard !plus.isActive else { return false }
@@ -26,20 +28,34 @@ struct TrackView: View {
     var body: some View {
         NavigationStack {
             ScrollView { VStack(spacing: 0) {
-                TabTitle(title: "Track", scrolled: $scrolled) { EmptyView() }.readableColumn()
-                VStack(alignment: .leading, spacing: 22) {
-                    if recorder.state == .idle { startCard } else { liveCard }
-                    if let problem = recorder.permissionProblem {
-                        Button(problem) {
-                            if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                TabTitle(title: "Track", scrolled: $scrolled) { EmptyView() }
+                    .padding(.horizontal, wide ? 8 : 0)
+                    .readableColumn(wide ? 1180 : 760)
+                if wide {
+                    // iPad: today and your totals on the left, the seasons on the right, instead of one long phone column.
+                    HStack(alignment: .top, spacing: 24) {
+                        VStack(alignment: .leading, spacing: 22) {
+                            todayCard
+                            lifetime
+                            upcoming
                         }
-                        .font(.footnote.weight(.semibold)).foregroundStyle(Brand.amber)
+                        .frame(maxWidth: 520)
+                        VStack(alignment: .leading, spacing: 22) { seasonsList }
+                            .frame(maxWidth: .infinity)
                     }
-                    daysList
+                    .padding(.horizontal, 24)
+                    .padding(.bottom, 40)
+                    .readableColumn(1180)
+                    .task { await loadTrips() }
+                } else {
+                    VStack(alignment: .leading, spacing: 22) {
+                        todayCard
+                        daysList
+                    }
+                    .padding(.horizontal)
+                    .padding(.bottom, 40)
+                    .readableColumn()
                 }
-                .padding(.horizontal)
-                .padding(.bottom, 40)
-                .readableColumn()
             } }
             .defaultScrollAnchor(debugAnchor)
             .background { SkyBackground(mood: recorder.state == .idle ? .bluebird : .snowing, height: 420).ignoresSafeArea() }
@@ -71,7 +87,10 @@ struct TrackView: View {
                 startFromShortcut() // a cold launch from Control Center: the tab appears after the request
                 #if DEBUG
                 if ProcessInfo.processInfo.environment["SNOWWAY_REPLAY"] != nil { recorder.replayDemo() }
-                if ProcessInfo.processInfo.environment["SNOWWAY_DAY"] == "latest" { showing = SkiDayStore.all().first } // tests: open the newest day
+                Task {
+                    if ProcessInfo.processInfo.environment["SNOWWAY_DEMO_SEASON"] != nil { await DemoSeason.fill(); days = SkiDayStore.all() } // screenshots
+                    if ProcessInfo.processInfo.environment["SNOWWAY_DAY"] == "latest" { showing = SkiDayStore.all().first } // tests: open the newest day
+                }
                 #endif
             }
         }
@@ -231,6 +250,26 @@ struct TrackView: View {
     // MARK: Logbook
 
     // Your skiing, like a trophy case: lifetime totals, where you've skied, your next trip, then each season.
+    // Start (or the live day), and the settings link if location is off.
+    @ViewBuilder private var todayCard: some View {
+        VStack(alignment: .leading, spacing: 22) {
+            if recorder.state == .idle { startCard } else { liveCard }
+            if let problem = recorder.permissionProblem {
+                Button(problem) {
+                    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+                }
+                .font(.footnote.weight(.semibold)).foregroundStyle(Brand.amber)
+            }
+        }
+    }
+
+    @ViewBuilder private var seasonsList: some View {
+        ForEach(seasons, id: \.start) { season in seasonSection(season) }
+        if !plus.isActive && days.count > Self.freeDays {
+            Text("Free keeps your last \(Self.freeDays) ski days. Plus keeps every season.").font(.footnote).foregroundStyle(Brand.muted)
+        }
+    }
+
     @ViewBuilder private var daysList: some View {
         VStack(alignment: .leading, spacing: 22) {
             if !days.isEmpty { lifetime }
@@ -242,10 +281,7 @@ struct TrackView: View {
                         .font(.subheadline).foregroundStyle(Brand.label)
                 }
             } else {
-                ForEach(seasons, id: \.start) { season in seasonSection(season) }
-                if !plus.isActive && days.count > Self.freeDays {
-                    Text("Free keeps your last \(Self.freeDays) ski days. Plus keeps every season.").font(.footnote).foregroundStyle(Brand.muted)
-                }
+                seasonsList
             }
         }
         .task { await loadTrips() }
@@ -496,6 +532,7 @@ struct DayDetailView: View {
     @State private var tagging = false
     @AppStorage("snowway.emailSaved") private var emailSaved = false
     @State private var tags: [SkiDay.Tag] = []
+    @State private var shareImage: UIImage?
 
     private var tallestName: String? {
         day.runs.max { $0.verticalM < $1.verticalM }?.name
@@ -549,6 +586,23 @@ struct DayDetailView: View {
         .overlay(Capsule().strokeBorder(.white.opacity(invited ? 0.18 : 0), style: StrokeStyle(lineWidth: 1, dash: invited ? [3, 3] : [])))
         .accessibilityElement(children: .combine)
         .accessibilityLabel(invited ? "\(name), invited" : name)
+    }
+
+    // The share picture, redrawn when the trail map or the people you rode with arrive.
+    private func renderShare() {
+        guard day.taggedBy == nil else { return } // a friend's numbers: share text only
+        var current = day
+        current.rodeWith = rodeWith ?? day.rodeWith
+        current.tags = tags
+        shareImage = DayShareCard.render(current, resort: resortMap)
+        #if DEBUG
+        // SNOWWAY_SHARECARD=1 writes the picture out for a look: the path is printed to the console.
+        if ProcessInfo.processInfo.environment["SNOWWAY_SHARECARD"] != nil, resortMap != nil, let png = shareImage?.pngData() {
+            let url = FileManager.default.temporaryDirectory.appendingPathComponent("snowway-day-card.png")
+            try? png.write(to: url)
+            print("SNOWWAY_SHARECARD \(url.path)")
+        }
+        #endif
     }
 
     // Tags the friends haven't opened yet: ask whether they have now, and remember it on the day.
@@ -631,11 +685,23 @@ struct DayDetailView: View {
                               systemImage: day.savedToHealth ? "heart.fill" : "heart.slash")
                             .font(.footnote.weight(.semibold)).foregroundStyle(day.savedToHealth ? Brand.ice : Brand.muted)
                     }
-                    ShareLink(item: "\(day.resort ?? "\(day.sport.label) day"): \(Units.vertical(day.verticalM)) of vertical, \(day.runCount) runs, top speed \(Units.speed(day.topSpeedMS)). Tracked with SnowWay https://snowway.app") {
-                        Label("Share your day", systemImage: "square.and.arrow.up").font(.headline)
-                            .frame(maxWidth: .infinity).padding(.vertical, 8)
+                    if let shareImage {
+                        // The picture plus a line with the link: the picture travels, the link brings people back.
+                        ShareLink(item: Image(uiImage: shareImage),
+                                  message: Text("\(Units.vertical(day.verticalM)) at \(day.resort ?? "the mountain") today. Tracked with SnowWay https://snowway.app/app?utm_source=share&utm_campaign=ski_day"),
+                                  preview: SharePreview(day.resort ?? "My ski day", image: Image(uiImage: shareImage))) {
+                            Label("Share your day", systemImage: "square.and.arrow.up").font(.headline)
+                                .frame(maxWidth: .infinity).padding(.vertical, 8)
+                        }
+                        .glassButton()
+                        .simultaneousGesture(TapGesture().onEnded { Analytics.capture("ski_day_share", ["picture": true]) })
+                    } else {
+                        ShareLink(item: "\(day.resort ?? "\(day.sport.label) day"): \(Units.vertical(day.verticalM)) of vertical, \(day.runCount) runs, top speed \(Units.speed(day.topSpeedMS)). Tracked with SnowWay https://snowway.app") {
+                            Label("Share your day", systemImage: "square.and.arrow.up").font(.headline)
+                                .frame(maxWidth: .infinity).padding(.vertical, 8)
+                        }
+                        .glassButton()
                     }
-                    .glassButton()
                     Button("Delete this day", role: .destructive) { confirmDelete = true }
                         .font(.footnote).frame(maxWidth: .infinity)
                 }
@@ -645,7 +711,12 @@ struct DayDetailView: View {
             .background { SkyBackground(mood: .bluebird, height: 360).ignoresSafeArea() }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
-            .task { if let slug = day.resortSlug { resortMap = await ResortTrailMap.load(slug) } }
+            .task {
+                if let slug = day.resortSlug { resortMap = await ResortTrailMap.load(slug) }
+                renderShare()
+            }
+            .onChange(of: rodeWith) { renderShare() }
+            .onChange(of: tags) { renderShare() }
             .task { // who you rode with: friends may have saved their day since this one
                 rodeWith = day.rodeWith
                 tags = day.tags ?? []
@@ -983,5 +1054,138 @@ struct DayTimeline: View {
             Text(label).font(.caption2.weight(.semibold)).foregroundStyle(Brand.label)
         }
         .frame(maxWidth: .infinity)
+    }
+}
+
+// The picture people send after a day: story size (1080 x 1920), the route drawn over the resort's own trails like a
+// poster, the big vertical number and the day's stats. Drawn with Canvas (MapKit can't be rendered to an image).
+struct DayShareCard: View {
+    let day: SkiDay
+    var resort: ResortTrailMap?
+    static let size = CGSize(width: 360, height: 640) // points; rendered at 3x
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: 8) {
+                Image("IconCyan").resizable().frame(width: 26, height: 26).clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                Text("SNOWWAY").font(.system(size: 13, weight: .heavy)).tracking(2).foregroundStyle(.white)
+                Spacer()
+                Text(day.start.formatted(.dateTime.month(.abbreviated).day().year())).font(.system(size: 12, weight: .semibold)).foregroundStyle(.white.opacity(0.6))
+            }
+            Text(day.resort ?? "\(day.sport.label) day").font(.system(size: 30, weight: .heavy)).foregroundStyle(.white)
+                .lineLimit(2).minimumScaleFactor(0.6).padding(.top, 22)
+            Text(day.start.formatted(.dateTime.weekday(.wide)) + " · " + day.sport.label)
+                .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.6)).padding(.top, 2)
+            DayRouteArt(day: day, resort: resort).frame(maxWidth: .infinity).frame(height: 250)
+                .mask(RadialGradient(colors: [.black, .black, .clear], center: .center, startRadius: 0, endRadius: 210))
+                .padding(.vertical, 14)
+            HStack(alignment: .lastTextBaseline, spacing: 6) {
+                Text(Units.verticalNumber(day.verticalM)).font(.system(size: 64, weight: .heavy, design: .rounded)).monospacedDigit()
+                    .foregroundStyle(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                    .shadow(color: Brand.snow.opacity(0.45), radius: 14, y: 3)
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                Text("\(Units.verticalUnit) down").font(.system(size: 17, weight: .bold)).foregroundStyle(.white.opacity(0.65))
+            }
+            HStack(spacing: 0) {
+                stat("\(day.runCount)", day.runCount == 1 ? "run" : "runs")
+                stat(Units.speedNumber(day.topSpeedMS), "top \(Units.speedUnit)")
+                stat(Units.distance(day.movedM ?? day.skiDistanceM), "distance")
+            }
+            .padding(.vertical, 12)
+            .background(.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .padding(.top, 10)
+            if let names = riders, !names.isEmpty {
+                Text("Rode with " + ListFormatter.localizedString(byJoining: names))
+                    .font(.system(size: 13, weight: .semibold)).foregroundStyle(Brand.ice).lineLimit(1).minimumScaleFactor(0.7).padding(.top, 12)
+            }
+            Spacer(minLength: 8)
+            HStack {
+                Text("Tracked with SnowWay").font(.system(size: 12, weight: .bold)).foregroundStyle(.white.opacity(0.8))
+                Spacer()
+                Text("snowway.app").font(.system(size: 12, weight: .bold)).foregroundStyle(Brand.snow)
+            }
+        }
+        .padding(24)
+        .frame(width: Self.size.width, height: Self.size.height)
+        .background {
+            ZStack {
+                LinearGradient(colors: [Color(red: 22 / 255, green: 60 / 255, blue: 110 / 255), Brand.ink, Color(red: 8 / 255, green: 12 / 255, blue: 24 / 255)],
+                               startPoint: .top, endPoint: .bottom)
+                RadialGradient(colors: [Brand.snow.opacity(0.18), .clear], center: .init(x: 0.5, y: 0.42), startRadius: 10, endRadius: 260)
+            }
+        }
+        .environment(\.colorScheme, .dark)
+    }
+
+    // Crew members and friends who joined: first names only, never more than three.
+    private var riders: [String]? {
+        let joined = (day.tags ?? []).filter { $0.joined == true }.map { $0.joinedName ?? $0.name }
+        let all = (day.rodeWith ?? []) + joined
+        var seen = Set<String>()
+        let names = all.filter { seen.insert($0.lowercased()).inserted }.map { $0.components(separatedBy: " ").first ?? $0 }
+        return names.count > 3 ? Array(names.prefix(3)) + ["\(names.count - 3) more"] : names
+    }
+
+    private func stat(_ value: String, _ label: String) -> some View {
+        VStack(spacing: 1) {
+            Text(value).font(.system(size: 20, weight: .bold, design: .rounded)).monospacedDigit().foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.6)
+            Text(label).font(.system(size: 11, weight: .semibold)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    @MainActor static func render(_ day: SkiDay, resort: ResortTrailMap?) -> UIImage? {
+        let renderer = ImageRenderer(content: DayShareCard(day: day, resort: resort))
+        renderer.scale = 3
+        return renderer.uiImage
+    }
+}
+
+// The day's route as line art: the resort's trails faint underneath, lifts dashed, your runs glowing cyan.
+struct DayRouteArt: View {
+    let day: SkiDay
+    var resort: ResortTrailMap?
+
+    var body: some View {
+        Canvas { ctx, size in
+            let pieces = day.paths ?? (day.route.isEmpty ? [] : [SkiPath(kind: "run", points: day.route)])
+            let mine = pieces.flatMap(\.points)
+            guard mine.count > 1 else { return }
+            // Fit the day's own points (not the whole resort), north up, with a little room around them.
+            let lats = mine.map { $0[0] }, lngs = mine.map { $0[1] }
+            let midLat = (lats.min()! + lats.max()!) / 2
+            let kx = cos(midLat * .pi / 180)
+            let w = max((lngs.max()! - lngs.min()!) * kx, 0.002), h = max(lats.max()! - lats.min()!, 0.002)
+            let scale = min(size.width / w, size.height / h) * 0.86
+            let cx = (lngs.min()! + lngs.max()!) / 2, cy = midLat
+            func pt(_ p: [Double]) -> CGPoint {
+                CGPoint(x: size.width / 2 + (p[1] - cx) * kx * scale, y: size.height / 2 - (p[0] - cy) * scale)
+            }
+            func path(_ points: [[Double]]) -> Path {
+                var p = Path()
+                for (i, q) in points.enumerated() { i == 0 ? p.move(to: pt(q)) : p.addLine(to: pt(q)) }
+                return p
+            }
+            var clip = ctx
+            clip.clip(to: Path(CGRect(origin: .zero, size: size)))
+            if let resort {
+                for run in resort.runs {
+                    let color = ["advanced", "expert", "extreme"].contains(run.difficulty ?? "") ? Color.white : TrailStyle.color(run.difficulty)
+                    clip.stroke(path(run.points), with: .color(color.opacity(0.22)), style: StrokeStyle(lineWidth: 1.2, lineCap: .round, lineJoin: .round))
+                }
+                for lift in resort.lifts {
+                    clip.stroke(path(lift.points), with: .color(.white.opacity(0.28)), style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                }
+            }
+            for piece in pieces where piece.kind == "lift" {
+                clip.stroke(path(piece.points), with: .color(.white.opacity(0.75)), style: StrokeStyle(lineWidth: 2, lineCap: .round, dash: [5, 4]))
+            }
+            for piece in pieces where piece.kind == "run" {
+                let p = path(piece.points)
+                clip.stroke(p, with: .color(Brand.snow.opacity(0.35)), style: StrokeStyle(lineWidth: 9, lineCap: .round, lineJoin: .round))
+                clip.stroke(p, with: .color(Brand.ice), style: StrokeStyle(lineWidth: 3.5, lineCap: .round, lineJoin: .round))
+            }
+        }
+        .accessibilityHidden(true)
     }
 }

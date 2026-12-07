@@ -540,6 +540,64 @@ enum DemoDay {
         return out
     }
 }
+
+// SNOWWAY_DEMO_SEASON=1 (screenshots only): fills an empty phone with a believable season. One real Alta day from the
+// replay (so the map, runs and trail names are the tracker's own output), then copies of it moved to other resorts
+// and dates with their own totals. Never shared with crews, and only when the phone has no days of its own.
+enum DemoSeason {
+    static let resorts: [(String, String, Double, Double)] = [
+        ("Alta", "alta", 40.5884, -111.6386), ("Snowbird", "snowbird", 40.5810, -111.6566),
+        ("Brighton", "brighton", 40.5980, -111.5832), ("Park City", "park-city", 40.6514, -111.5080),
+        ("Jackson Hole", "jackson-hole", 43.5875, -110.8279), ("Big Sky", "big-sky", 45.2857, -111.4012),
+        ("Mammoth Mountain", "mammoth-mountain", 37.6308, -119.0326), ("Palisades Tahoe", "palisades-tahoe", 39.1968, -120.2354),
+    ]
+
+    @MainActor static func fill() async {
+        guard SkiDayStore.all().isEmpty else { return }
+        UserDefaults.standard.set(false, forKey: CrewDays.shareKey)
+        let samples = DemoDay.make(laps: 11)
+        let result = Segmenter.segment(samples)
+        let s = DayStats(result, samples: samples)
+        let map = await ResortTrailMap.load("alta")
+        let cal = Calendar.current
+        let today = cal.startOfDay(for: .now)
+        let base = SkiDay(id: UUID(), sport: .ski, start: .now, end: .now, resort: "Alta", resortSlug: "alta",
+                          runs: TrackRecorder.namedRuns(result, samples, map: map), lifts: s.lifts, verticalM: s.vertical,
+                          topSpeedMS: s.topSpeed, skiDistanceM: s.skiDistance, timeOnRunsS: s.timeOnRuns, timeOnLiftsS: s.timeOnLifts,
+                          timeInLinesS: s.timeInLines, route: stride(from: 0, to: samples.count, by: 10).map { [samples[$0].lat, samples[$0].lng] },
+                          paths: TrackRecorder.paths(result, samples), movedM: TrackRecorder.moved(samples, result), peakElevationM: TrackRecorder.peak(samples),
+                          timeline: result.segments.map { .init(kind: $0.kind.rawValue, start: Date(timeIntervalSince1970: $0.startTime), end: Date(timeIntervalSince1970: $0.endTime)) })
+        // (days ago, resort index, vertical scale, top speed m/s)
+        let plan: [(Int, Int, Double, Double)] = [
+            (0, 0, 1.0, s.topSpeed), (2, 1, 1.12, 19.2), (6, 0, 0.84, 17.1), (9, 2, 0.71, 15.6), (13, 3, 0.9, 16.4), (15, 1, 1.05, 18.8),
+            (255, 4, 1.24, 20.1), (256, 4, 1.18, 19.4), (268, 0, 1.08, 18.2), (275, 1, 0.95, 17.7), (290, 5, 1.15, 19.9),
+            (291, 5, 0.99, 18.5), (305, 2, 0.76, 15.9), (320, 6, 1.02, 18.0), (321, 6, 0.93, 17.2), (340, 7, 1.1, 19.0),
+            (355, 0, 0.88, 16.8), (362, 3, 0.8, 16.1),
+        ]
+        // The replay is fast; stretch its clock so the day reads like a real one (about 4 hours from 9 AM).
+        let t0 = samples.first?.time ?? Date.now.timeIntervalSince1970
+        for (ago, r, k, top) in plan {
+            let (name, slug, lat, lng) = resorts[r]
+            let shift = { (p: [Double]) -> [Double] in [p[0] - 40.5765 + lat, p[1] + 111.6352 + lng] }
+            let startAt = cal.date(byAdding: .day, value: -ago, to: today)!.addingTimeInterval(9 * 3600 + Double(ago % 4) * 1200)
+            let time = { (d: Date) -> Date in startAt.addingTimeInterval((d.timeIntervalSince1970 - t0) * 3.6) }
+            let runs = base.runs.map { SkiDay.Run(start: time($0.start), end: time($0.end), verticalM: $0.verticalM * k, topSpeedMS: $0.topSpeedMS,
+                                                 distanceM: $0.distanceM * k, name: r == 0 ? $0.name : nil, difficulty: r == 0 ? $0.difficulty : nil,
+                                                 lift: r == 0 ? $0.lift : nil) }
+            let timeline = base.timeline?.map { SkiDay.Block(kind: $0.kind, start: time($0.start), end: time($0.end)) }
+            var day = SkiDay(id: UUID(), sport: .ski, start: startAt, end: timeline?.last?.end ?? startAt.addingTimeInterval(4 * 3600),
+                         resort: name, resortSlug: slug, runs: runs,
+                         lifts: base.lifts, verticalM: base.verticalM * k, topSpeedMS: top, skiDistanceM: base.skiDistanceM * k,
+                         timeOnRunsS: base.timeOnRunsS * 3.6, timeOnLiftsS: base.timeOnLiftsS * 3.6, timeInLinesS: base.timeInLinesS * 3.6,
+                         route: base.route.map(shift), paths: base.paths?.map { SkiPath(kind: $0.kind, points: $0.points.map(shift)) },
+                         movedM: (base.movedM ?? 0) * k, peakElevationM: base.peakElevationM, timeline: timeline)
+            day.sharedWithCrews = true
+            day.savedToHealth = true
+            if ago == 0 { day.rodeWith = ["Sam", "Maya"] }
+            SkiDayStore.save(day)
+        }
+    }
+}
 #endif
 
 // A resort's lifts and trails from OpenStreetMap (snowway.app/api/app/resorts/<slug>/map), kept on the phone so

@@ -149,13 +149,41 @@ struct CrewDetailView: View {
     @State private var answering: String?
     @State private var settingsOpen = false
     @AppStorage("snowway.emailSaved") private var emailSaved = false
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     init(token: String) { _store = State(initialValue: CrewPageStore(token: token)) }
 
     var body: some View {
         ScrollViewReader { reader in
         ScrollView {
-            if let p = store.page {
+            if let p = store.page, sizeClass == .regular {
+                // iPad: the crew and its plans on the left, the season and where to ski on the right.
+                VStack(alignment: .leading, spacing: 20) {
+                    header(p)
+                    HStack(alignment: .top, spacing: 24) {
+                        VStack(alignment: .leading, spacing: 20) {
+                            if let lead = p.lead, p.meId != nil, p.myRsvp == nil || changing { whosInAsk(p, lead) }
+                            if let lead = p.lead { leadCard(p, lead) }
+                            if let lead = p.lead, p.meId != nil, p.myRsvp != nil, !changing { whosInLine(p, lead) }
+                            tripActions(p)
+                            invite(p)
+                        }
+                        .frame(maxWidth: 500)
+                        VStack(alignment: .leading, spacing: 20) {
+                            seasonBoard(p).id("season")
+                            ranking(p)
+                            if !emailSaved {
+                                EmailSignup(placement: "crew_page").padding(16).glassCard(22)
+                            }
+                        }
+                        .frame(maxWidth: .infinity)
+                    }
+                    footer(p)
+                }
+                .padding(24)
+                .padding(.bottom, 24)
+                .readableColumn(1180)
+            } else if let p = store.page {
                 VStack(alignment: .leading, spacing: 20) {
                     header(p)
                     if let lead = p.lead, p.meId != nil, p.myRsvp == nil || changing { whosInAsk(p, lead) }

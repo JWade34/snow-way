@@ -26,7 +26,7 @@ module Api
       top =
         if near && params[:nearest].present?
           # Far from the mountains (most of the world): the closest resorts at any distance, nearest first.
-          list.sort_by { |r| r.miles_from(lat, lng) }.first(limit)
+          list.sort_by { |r| r.exact_miles_from(lat, lng) }.first(limit)
         else
           list = list.select { |r| r.miles_from(lat, lng) <= miles } if near
           list.sort_by { |r| -week[r.id].to_f }.first(limit)

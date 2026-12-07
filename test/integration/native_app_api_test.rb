@@ -117,6 +117,21 @@ class NativeAppApiTest < ActionDispatch::IntegrationTest
     assert_equal rows.map { |r| r["miles"] }.sort, rows.map { |r| r["miles"] }, "nearest first"
   end
 
+  test "nearest picks the truly closest of two neighbors that round to the same mile" do
+    # The tracker names your mountain from this: at Alta's Collins lift, Snowbird is also "1 mile" away.
+    vail = resorts(:vail) # longitude -106.3742; a degree of longitude here is about 53 miles
+    neighbor = Resort.create!(name: "Next Door", slug: "next-door", latitude: 39.6403, longitude: -106.3492, nearest_airport_code: "EGE")
+    [ vail, neighbor ].each { |r| r.snow_forecasts.find_or_create_by!(forecast_date: Date.current + 1) { |f| f.snowfall_inches = r == vail ? 1 : 30 } }
+
+    get "/api/app/powder", params: { lat: 39.6403, lng: -106.3642, nearest: 1, limit: 2 } # Vail 0.53 mi, Next Door 0.80 mi
+    rows = response.parsed_body["resorts"]
+    assert_equal [ 1, 1 ], rows.map { |r| r["miles"] }, "both round to one mile"
+    assert_equal "vail", rows.first["slug"]
+
+    get "/api/app/powder", params: { lat: 39.6403, lng: -106.3592, nearest: 1, limit: 2 } # Vail 0.80 mi, Next Door 0.53 mi
+    assert_equal "next-door", response.parsed_body["resorts"].first["slug"]
+  end
+
   test "a big storm comes with its lodging dates, the same as the places-to-stay page" do
     vail = resorts(:vail)
     vail.snow_forecasts.where(forecast_date: Resort.forecast_window(days: 14)).delete_all

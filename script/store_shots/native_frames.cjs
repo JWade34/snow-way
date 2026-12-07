@@ -1,5 +1,6 @@
 // App Store screenshots for the native 2.0 app: a big headline over a real app screen on the dark SnowWay sky.
-//   1. Capture raw screens on the 6.9" simulator (1320x2868) into a folder: powder, resort, near, crew, plan, og-baker
+//   1. Capture raw screens with script/store_shots/native_capture.sh on the 6.9" iPhone (1320x2868) and the 13" iPad
+//      (2064x2752), plus card.png (a ski day share picture, SNOWWAY_SHARECARD=1) and og-baker.png in each folder.
 //   2. node script/store_shots/native_frames.cjs <iPhone raw folder> <out folder> [iPad raw folder]
 // Writes one set per App Store Connect size: iPhone 6.9" (1320x2868, Apple scales it down for smaller iPhones),
 // iPhone Duo outer (1398x2034) and inner (2007x2853), and iPad 13" (2064x2752). Duo outer uses the iPhone screens;
@@ -9,29 +10,43 @@ const fs = require("fs")
 const path = require("path")
 const { chromium } = require(process.env.PLAYWRIGHT || process.cwd() + "/tmp/ux-tools/node_modules/playwright")
 const [raw, out, rawPad] = process.argv.slice(2)
-const ALERT = { title: 'Mt. Baker: 50" in the next 7 days', body: 'Snow starts Monday around 5 PM. Tuesday is the big day, about 22".' }
+// From the live forecast on the capture day (12/7: Mt. Baker 47" in 7 days, biggest day Thursday at 11.4").
+const ALERT = { title: 'Mt. Baker: 47" in the next 7 days', body: 'Snow starts tonight around 6 PM. Thursday is the big day, about 11".' }
 
 const DEVICES = [
   { key: "ios2-6.9", W: 1320, H: 2868, raw, frame: "phone", h1: 122, sub: 50, top: 760, dw: 1060, pad: 170 },
   { key: "ios2-6.3", W: 1206, H: 2622, raw, frame: "phone", h1: 112, sub: 46, top: 700, dw: 968, pad: 156 },
   { key: "ios2-duo-outer", W: 1398, H: 2034, raw, frame: "phone", h1: 104, sub: 44, top: 540, dw: 940, pad: 120 },
   { key: "ios2-duo-inner", W: 2007, H: 2853, raw: rawPad, frame: "fold", h1: 150, sub: 60, top: 820, dw: 1700, pad: 190 },
-  { key: "ios2-ipad-13", W: 2064, H: 2752, raw: rawPad, frame: "tablet", h1: 150, sub: 60, top: 780, dw: 1760, pad: 180 },
+  { key: "ios2-ipad-13", W: 2064, H: 2752, raw: rawPad, frame: "tablet", h1: 136, sub: 56, top: 660, dw: 1880, pad: 150 },
 ]
 
 const uri = (file) => `data:image/png;base64,${fs.readFileSync(file).toString("base64")}`
 const font = `data:font/woff2;base64,${fs.readFileSync("app/assets/fonts/plus-jakarta-sans-latin.woff2").toString("base64")}`
 const icon = uri("public/icon.png")
 
-// Headline (one word in cyan), the line under it, and what's on the phone.
+// Headline (one word in cyan), the line under it, and what's on the screen. pop: the part of the iPhone capture that
+// lifts out of the phone (x1, y1, x2, y2 in capture pixels). pad: false leaves a slide out of the iPad-sized sets.
 const SLIDES = [
-  { name: "powder", pop: [48, 905, 1272, 1640], h1: "Where's the <em>powder</em> this week?", sub: "Every ski resort ranked by the snow that's coming." },
-  { name: "resort", pop: [20, 700, 1300, 1170], h1: "See the storm <em>before</em> it hits", sub: "Day by day and hour by hour, mid-mountain and summit." },
+  { name: "powder", pop: [48, 627, 1272, 1455], k: 1.15, h1: "Where's the <em>powder</em> this week?", sub: "Every ski resort ranked by the snow that's coming." },
+  { name: "live", pad: false, pop: [100, 1100, 1220, 1800], k: 1.1, h1: "Track your <em>ski day</em>", sub: "Runs, vertical and top speed, live on your Lock Screen. Saved to Apple Health." },
+  { name: "day", pop: [49, 705, 1271, 1782], k: 1.06, h1: "Every run on the <em>trail map</em>", sub: "Your route, each run by name, and the lift you took." },
+  { name: "resort", pad: false, pop: [40, 1190, 1280, 1860], k: 1.1, h1: "See the storm <em>before</em> it hits", sub: "Day by day and hour by hour, mid-mountain and summit." },
   { name: "alert", h1: "Know first when it <em>dumps</em>", sub: "An alert when a big storm lines up at your mountain.", lock: true },
-  { name: "near", pop: [48, 690, 1272, 1245], h1: "The deepest snow <em>near you</em>", sub: "Every resort within a drive, most snow first." },
-  { name: "crewdetail", pop: [48, 885, 1272, 1525], k: 1.1, h1: "Ski with your <em>whole crew</em>", sub: "One link for the group chat. See where you can all ski." },
-  { name: "plan", pop: [48, 760, 1272, 1575], k: 1.1, h1: "Pick the <em>best weekend</em> to go", sub: "Pick your dates. We rank where the snow will be." },
+  { name: "card", h1: "Send your day to the <em>group chat</em>", sub: "A picture of every ski day, ready for Messages and Instagram.", card: true },
+  { name: "crewdetail", pop: [48, 890, 1272, 1525], k: 1.1, h1: "Ski with your <em>whole crew</em>", sub: "One link for the group chat, and a season leaderboard." },
+  { name: "logbook", pop: [48, 760, 1272, 1120], k: 1.15, h1: "Your whole <em>season</em> in one place", sub: "Every day and every mountain, season after season." },
+  { name: "near", phone: false, h1: "The deepest snow <em>near you</em>", sub: "Every resort within a drive, most snow first." },
+  { name: "plan", pop: [48, 745, 1272, 1560], k: 1.1, h1: "Pick the <em>best weekend</em> to go", sub: "Pick your dates. We rank where the snow will be." },
 ]
+
+// The share picture on its own, tilted a little, with a reply under it like a group chat.
+const cardSlide = (d) => {
+  const h = Math.min(d.H - d.top - 240, (d.W * 0.66) * 16 / 9), w = h * 9 / 16
+  return `<div class="cardwrap" style="top:${d.top + 10}px;width:${w}px;height:${h}px;margin-left:${-w / 2 - w * 0.06}px">
+    <img src="${uri(path.join(d.raw, "card.png"))}"></div>
+  <div class="bubble" style="top:${d.top + h + 10}px;right:calc(50% - ${w * 0.5}px);font-size:${Math.round(w * 0.06)}px">Saving us a chair Saturday?</div>`
+}
 
 const flakes = Array.from({ length: 90 }, (_, i) => {
   const r = ((i * 9301 + 49297) % 233280) / 233280, s = ((i * 4271 + 1237) % 1000) / 1000
@@ -115,13 +130,18 @@ h1 em { font-style: normal; background: linear-gradient(180deg, #fff 0%, #a5f3fc
 .note p { font-size: 39px; color: #e2e8f0; margin-top: 10px; line-height: 1.3; }
 .note .pic { width: 100%; border-radius: 34px; margin-top: 28px; display: block; }
 .note.small { margin-top: 30px; opacity: .9; }
+.cardwrap { position: absolute; z-index: 3; left: 50%; transform: rotate(-4deg); border-radius: 48px; overflow: hidden;
+  box-shadow: 0 0 0 4px rgba(103,232,249,.45), 0 50px 140px rgba(0,0,0,.6), 0 0 220px rgba(34,211,238,.35); }
+.cardwrap img { width: 100%; height: 100%; display: block; }
+.bubble { position: absolute; z-index: 4; background: #2a3b55; color: #fff; font-weight: 700; padding: .7em 1.05em; border-radius: 1.2em;
+  box-shadow: 0 20px 50px rgba(0,0,0,.5); white-space: nowrap; transform: rotate(-4deg); }
 .acts { margin: 16px 34px 0; border-radius: 46px; overflow: hidden; background: rgba(40,56,82,.82); }
 .acts div { padding: 36px 42px; font-size: 42px; font-weight: 600; border-top: 2px solid rgba(148,163,184,.2); }
 .acts div:first-child { border-top: 0; }
 </style></head><body>
 <div class="flakes">${flakes}</div>${ridge}<div class="halo"></div>
 <div class="copy"><h1>${s.h1}</h1><div class="sub">${s.sub}</div></div>
-<div class="phone"><div class="screen">${s.lock ? lockScreen(d) : `<img class="app" src="${uri(path.join(d.raw, s.name + ".png"))}">`}${d.frame === "fold" ? '<div class="crease"></div>' : ""}</div></div>${popOut(s, d)}
+${s.card ? cardSlide(d) : `<div class="phone"><div class="screen">${s.lock ? lockScreen(d) : `<img class="app" src="${uri(path.join(d.raw, s.name + ".png"))}">`}${d.frame === "fold" ? '<div class="crease"></div>' : ""}</div></div>${popOut(s, d)}`}
 </body></html>`
 
 ;(async () => {
@@ -130,7 +150,8 @@ h1 em { font-style: normal; background: linear-gradient(180deg, #fff 0%, #a5f3fc
   for (const d of DEVICES) {
     if (!d.raw) continue
     const tab = await browser.newPage({ viewport: { width: d.W, height: d.H } })
-    for (const [i, s] of SLIDES.entries()) {
+    const slides = SLIDES.filter((s) => (d.raw === raw ? s.phone !== false : s.pad !== false))
+    for (const [i, s] of slides.entries()) {
       await tab.setContent(page(s, d), { waitUntil: "load" })
       await tab.evaluate(() => document.fonts.ready)
       const file = path.join(out, `${d.key}-${i + 1}-${s.name.replace("crewdetail", "crew")}.png`)
