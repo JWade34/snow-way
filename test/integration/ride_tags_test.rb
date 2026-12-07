@@ -54,6 +54,7 @@ class RideTagsTest < ActionDispatch::IntegrationTest
     assert_includes page, "noindex"
     assert_equal 1, RideTag.find_by!(token: body["token"]).opens
     assert_includes page, "/crew/#{body["crew_token"]}", "no App Store link yet: join the crew on the web"
+    assert_includes page, "ride-tag_signup_email", "friends who can't get the app can still get the emails"
     friend.get "/r/#{body["token"]}", headers: { "User-Agent" => "facebookexternalhit/1.1" }
     assert_equal 1, RideTag.find_by!(token: body["token"]).opens, "link previews aren't counted"
   end
@@ -65,6 +66,7 @@ class RideTagsTest < ActionDispatch::IntegrationTest
     friend.get "/r/#{body["token"]}", headers: IPHONE
     assert_includes friend.response.body, %(data-crew-paste-url-value="#{body["url"]}")
     assert_includes friend.response.body, "/r/#{body["token"]}/app"
+    assert_not_includes friend.response.body, "ride-tag_signup_email", "on an iPhone the one ask is the app"
     friend.get "/r/#{body["token"]}/app", headers: IPHONE
     assert_match %r{apps\.apple\.com/app/apple-store/id6840412790\?.*ct=web-ride-tag}, friend.response.location
   ensure

@@ -37,7 +37,8 @@
           <p class="text-sm text-slate-400">Day tracking is in the SnowWay iPhone app. On any phone, the crew shows where you can both ski by this week's snow.</p>
         <% end %>
       </section>
+      <%# Not on an iPhone: no app to get yet, so keep them with the Powder Calendar and the Thursday report. %>
+      <%= render "shared/inline_signup", magnet: "powder-calendar", id: "ride-tag" unless iphone %>
     <% end %>
   </main>
-  <%= render "shared/footer" %>
 </div>

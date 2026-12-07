@@ -64,7 +64,7 @@ enum Analytics {
 // "The Thursday Powder Report", or a resort's storm alerts by email. Uses the website's signup (the same bot key,
 // checks and welcome email). Once someone signs up, every other email offer in the app goes away.
 struct EmailSignup: View {
-    let placement: String           // where it was shown: alerts_tab, powder_list, resort_alert
+    let placement: String           // where it was shown: alerts_tab, powder_list, resort_alert, ski_day, crew_page
     var resortId: Int? = nil
     var title = "The Thursday Powder Report"
     var detail = "The snowiest resorts of the week, in your inbox every Thursday. Unsubscribe anytime."
@@ -135,12 +135,12 @@ struct EmailSignup: View {
                 keyAt = .now
                 try? await Task.sleep(for: .seconds(2.2)) // the server ignores signups faster than a person types
             }
-            var ok = await Self.post(email: address, key: key, resortId: resortId)
+            var ok = await Self.post(email: address, key: key, resortId: resortId, placement: placement)
             if ok == nil { // the server asked for a fresh key (old or too fast): get one, wait, try once more
                 key = await Self.fetchKey()
                 keyAt = .now
                 try? await Task.sleep(for: .seconds(2.2))
-                ok = await Self.post(email: address, key: key, resortId: resortId)
+                ok = await Self.post(email: address, key: key, resortId: resortId, placement: placement)
             }
             sending = false
             if ok == true {
@@ -161,13 +161,14 @@ struct EmailSignup: View {
     }
 
     // true: saved. false: a real failure. nil: the server wants a fresh key and a retry.
-    private static func post(email: String, key: String?, resortId: Int?) async -> Bool? {
+    private static func post(email: String, key: String?, resortId: Int?, placement: String) async -> Bool? {
         var parts = URLComponents(url: NativeAPI.base, resolvingAgainstBaseURL: false)!
         parts.path = "/subscribers"
         var items = [URLQueryItem(name: "subscriber[email]", value: email),
                      URLQueryItem(name: "subscriber[key]", value: key ?? ""),
                      URLQueryItem(name: "subscriber[first_touch][utm_source]", value: "ios_app"),
-                     URLQueryItem(name: "subscriber[first_touch][utm_medium]", value: "app")]
+                     URLQueryItem(name: "subscriber[first_touch][utm_medium]", value: "app"),
+                     URLQueryItem(name: "subscriber[first_touch][utm_campaign]", value: placement)] // which card it came from
         if let resortId { items.append(URLQueryItem(name: "subscriber[resort_id]", value: String(resortId))) }
         var form = URLComponents()
         form.queryItems = items

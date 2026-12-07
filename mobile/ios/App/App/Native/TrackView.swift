@@ -407,6 +407,7 @@ struct DayDetailView: View {
     @State private var resortMap: ResortTrailMap?
     @State private var rodeWith: [String]?
     @State private var tagging = false
+    @AppStorage("snowway.emailSaved") private var emailSaved = false
     @State private var tags: [SkiDay.Tag] = []
 
     private var tallestName: String? {
@@ -532,6 +533,12 @@ struct DayDetailView: View {
                         }
                     }
                     rodeWithCard.id("rodewith")
+                    if day.taggedBy == nil && !emailSaved {
+                        // Right after a day on the mountain: the moment people care most about the next one.
+                        EmailSignup(placement: "ski_day", title: "Where to ride next",
+                                    detail: "Every Thursday: the resorts getting the most snow, so you know where your next powder day is. Unsubscribe anytime.")
+                            .padding(16).glassCard(20)
+                    }
                     if day.taggedBy == nil {
                         Label(day.savedToHealth ? "Saved to Apple Health" : "Not in Apple Health (turn it on in Settings > Health)",
                               systemImage: day.savedToHealth ? "heart.fill" : "heart.slash")
