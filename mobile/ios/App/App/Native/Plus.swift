@@ -3,7 +3,8 @@ import PhotosUI
 import StoreKit
 import SwiftUI
 
-// SnowWay Plus: one subscription group (monthly, yearly with a 14-day trial) and a founding lifetime unlock.
+// SnowWay Plus: one subscription group (monthly, yearly with a 14-day trial), a founding lifetime unlock, and a Day Pass
+// (24 hours of Plus, a non-renewing purchase, so StoreKit keeps it and restores it on a new phone).
 // StoreKit 2 decides who has Plus, on the phone; nothing free today ever moves behind it.
 // Product ids must match App Store Connect (and App/Plus.storekit, which Xcode uses for test purchases on Run).
 @MainActor @Observable
@@ -13,10 +14,18 @@ final class PlusStore {
     static let monthly = "app.snowway.plus.monthly"
     static let yearly = "app.snowway.plus.annual"
     static let lifetime = "app.snowway.plus.lifetime"
+    static let dayPass = "app.snowway.plus.daypass"
+    static let dayPassLength: TimeInterval = 24 * 3600
 
     private(set) var isActive = UserDefaults.standard.bool(forKey: "snowway.plus") // last known, so it shows at once
     private(set) var lifetimeProduct: Product?
-    private(set) var activePlan: String? // "monthly", "yearly" or "lifetime"
+    private(set) var dayPassProduct: Product?
+    private(set) var yearlyProduct: Product?
+    private(set) var activePlan: String? // "monthly", "yearly", "lifetime" or "day"
+    private(set) var dayPassEnds: Date?
+    // Day Passes bought on this phone: the second one shows what the whole year costs.
+    var dayPassesBought: Int { UserDefaults.standard.integer(forKey: "snowway.plus.daypasses") }
+    private var expiry: Task<Void, Never>?
     private var updates: Task<Void, Never>?
 
     private init() {
@@ -29,19 +38,32 @@ final class PlusStore {
                 await self?.refresh()
             }
         }
-        Task { await refresh(); await loadLifetime() }
+        Task { await refresh(); await loadProducts() }
     }
 
     // Who has Plus right now: any current, verified, unrevoked entitlement.
     func refresh() async {
         var plan: String?
+        var passEnds: Date?
         for await result in Transaction.currentEntitlements {
             guard case .verified(let t) = result, t.revocationDate == nil else { continue }
             switch t.productID {
             case Self.lifetime: plan = "lifetime"
             case Self.yearly where plan != "lifetime": plan = "yearly"
-            case Self.monthly where plan == nil: plan = "monthly"
+            case Self.monthly where plan == nil || plan == "day": plan = "monthly"
+            case Self.dayPass: // StoreKit never expires a non-renewing purchase; the 24 hours are ours to count
+                let ends = t.purchaseDate.addingTimeInterval(Self.dayPassLength)
+                if ends > .now, ends > (passEnds ?? .distantPast) { passEnds = ends }
             default: break
+            }
+        }
+        if plan == nil, passEnds != nil { plan = "day" }
+        dayPassEnds = plan == "day" ? passEnds : nil
+        expiry?.cancel()
+        if let ends = dayPassEnds { // check again the moment the pass runs out
+            expiry = Task { [weak self] in
+                try? await Task.sleep(for: .seconds(max(1, ends.timeIntervalSinceNow + 1)))
+                if !Task.isCancelled { await self?.refresh() }
             }
         }
         let was = isActive
@@ -55,8 +77,26 @@ final class PlusStore {
         }
     }
 
-    func loadLifetime() async {
-        lifetimeProduct = try? await Product.products(for: [Self.lifetime]).first
+    func loadProducts() async {
+        let products = (try? await Product.products(for: [Self.lifetime, Self.dayPass, Self.yearly])) ?? []
+        lifetimeProduct = products.first { $0.id == Self.lifetime }
+        dayPassProduct = products.first { $0.id == Self.dayPass }
+        yearlyProduct = products.first { $0.id == Self.yearly }
+    }
+
+    func buyDayPass() async -> Bool {
+        guard let product = dayPassProduct else { return false }
+        Analytics.capture("plus_purchase_started", ["plan": "day"])
+        let result = try? await product.purchase(options: Self.purchaseOptions)
+        Analytics.capture("plus_purchase_result", ["plan": "day", "result": Self.describe(result)])
+        guard case .success(.verified(let t)) = result else { return false }
+        await t.finish()
+        UserDefaults.standard.set(dayPassesBought + 1, forKey: "snowway.plus.daypasses")
+        await refresh()
+        Analytics.capture("plus_purchased", ["plan": "day", "passes": dayPassesBought,
+                                             "price": NSDecimalNumber(decimal: product.price).doubleValue,
+                                             "currency": product.priceFormatStyle.currencyCode])
+        return true
     }
 
     func buyLifetime() async -> Bool {
@@ -118,6 +158,7 @@ struct PlusSheet: View {
     @State private var buying = false
     @State private var welcomed = false
     @State private var purchased = false
+    @State private var boughtDayPass = false
     @State private var opened = Date.now
     @Environment(\.dismiss) private var dismiss
 
@@ -134,7 +175,8 @@ struct PlusSheet: View {
 
     var body: some View {
         if welcomed {
-            PlusWelcome(from: from) { dismiss() }
+            PlusWelcome(from: from, dayPass: boughtDayPass, done: { dismiss() },
+                        seeYear: { boughtDayPass = false; withAnimation(.snappy) { welcomed = false } })
         } else {
             store
         }
@@ -176,20 +218,35 @@ struct PlusSheet: View {
         .subscriptionStorePolicyDestination(url: NativeAPI.page("/terms"), for: .termsOfService)
         .subscriptionStorePolicyDestination(url: NativeAPI.page("/privacy"), for: .privacyPolicy)
         .safeAreaInset(edge: .bottom) {
-            if let life = plus.lifetimeProduct, !plus.isActive {
-                Button {
-                    buying = true
-                    Task {
-                        if await plus.buyLifetime() { withAnimation(.snappy) { welcomed = true } }
-                        buying = false
+            VStack(spacing: 4) {
+                // Just today: a powder day, a trip weekend. 24 hours of everything in Plus, no subscription.
+                if let pass = plus.dayPassProduct, !plus.isActive || plus.activePlan == "day" {
+                    Button {
+                        buying = true
+                        Task {
+                            if await plus.buyDayPass() { purchased = true; boughtDayPass = true; withAnimation(.snappy) { welcomed = true } }
+                            buying = false
+                        }
+                    } label: {
+                        Text("Just today: Day Pass, \(pass.displayPrice) for 24 hours").font(.footnote.weight(.semibold))
                     }
-                } label: {
-                    Text("Founding lifetime: \(life.displayPrice), one time").font(.footnote.weight(.semibold))
+                    .disabled(buying)
                 }
-                .disabled(buying)
-                .tint(.white)
-                .padding(.bottom, 6)
+                if let life = plus.lifetimeProduct, !plus.isActive {
+                    Button {
+                        buying = true
+                        Task {
+                            if await plus.buyLifetime() { purchased = true; withAnimation(.snappy) { welcomed = true } }
+                            buying = false
+                        }
+                    } label: {
+                        Text("Founding lifetime: \(life.displayPrice), one time").font(.footnote.weight(.semibold))
+                    }
+                    .disabled(buying)
+                }
             }
+            .tint(.white)
+            .padding(.bottom, 6)
         }
         .inAppPurchaseOptions { _ in PlusStore.purchaseOptions }
         .onInAppPurchaseStart { product in
@@ -296,9 +353,18 @@ struct PlusCompare: View {
 // Right after buying: celebrate briefly, say what just unlocked, a note from Justin, one next step. No upsell.
 struct PlusWelcome: View {
     let from: String
+    var dayPass = false
     let done: () -> Void
+    var seeYear: () -> Void = {}
+    @State private var plus = PlusStore.shared
+    @AppStorage("snowway.emailSaved") private var emailSaved = false
     @State private var burst = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    static func ordinal(_ n: Int) -> String {
+        let f = NumberFormatter(); f.numberStyle = .ordinal
+        return f.string(from: n as NSNumber) ?? "\(n)"
+    }
 
     var body: some View {
         ZStack {
@@ -311,7 +377,14 @@ struct PlusWelcome: View {
                         .padding(.top, 48)
                     VStack(spacing: 6) {
                         Text("You're in.").font(.largeTitle.weight(.heavy)).foregroundStyle(.white)
-                        Text("Welcome to SnowWay Plus.").font(.title3.weight(.semibold)).foregroundStyle(Brand.ice)
+                        Group {
+                            if dayPass, let ends = plus.dayPassEnds {
+                                Text("Plus is yours until \(ends.formatted(.dateTime.weekday(.wide).hour().minute())).")
+                            } else {
+                                Text("Welcome to SnowWay Plus.")
+                            }
+                        }
+                        .font(.title3.weight(.semibold)).foregroundStyle(Brand.ice).multilineTextAlignment(.center)
                     }
                     VStack(alignment: .leading, spacing: 14) {
                         ForEach(PlusFeatures.list.prefix(3), id: \.1) { symbol, title, detail in
@@ -326,6 +399,28 @@ struct PlusWelcome: View {
                     }
                     .padding(18)
                     .glassCard(22)
+                    // The second Day Pass: show what a whole year costs, once, plainly.
+                    if dayPass, plus.dayPassesBought >= 2, let year = plus.yearlyProduct {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text("That's your \(Self.ordinal(plus.dayPassesBought)) Day Pass")
+                                .font(.headline).foregroundStyle(.white)
+                            Text("A whole year of Plus is \(year.displayPrice), with a free trial to start.")
+                                .font(.subheadline).foregroundStyle(Brand.label).fixedSize(horizontal: false, vertical: true)
+                            Button {
+                                Analytics.capture("plus_daypass_see_year", ["passes": plus.dayPassesBought])
+                                seeYear()
+                            } label: { Text("See the year").font(.headline).frame(maxWidth: .infinity) }
+                                .glassButton()
+                        }
+                        .padding(16)
+                        .glassCard(20)
+                    }
+                    // Plus people are the most engaged: ask once for the email, after the purchase, never before.
+                    if !emailSaved {
+                        EmailSignup(placement: "plus_welcome", title: "The Thursday Powder Report",
+                                    detail: "The resorts getting the most snow each week, so you know where to use Plus next. Unsubscribe anytime.")
+                            .padding(16).glassCard(20)
+                    }
                     // A note from Justin (his words; he approves the copy).
                     VStack(alignment: .leading, spacing: 6) {
                         Text("Thanks for backing SnowWay. Go find the deep days.").font(.body.italic()).foregroundStyle(.white)

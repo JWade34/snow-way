@@ -90,7 +90,7 @@ struct WelcomeView: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Step \(step + 1) of 3")
+        .accessibilityLabel("Step \(step + 1) of 4")
     }
 
     @ViewBuilder private var intro: some View {
@@ -213,10 +213,10 @@ struct WelcomeView: View {
     // (5.1.1(iv)); skipped when it was already answered.
     private var locationStep: some View {
         VStack(spacing: 18) {
-            Image(systemName: "location.fill").font(.system(size: 44)).foregroundStyle(Brand.snow)
             Text("The deepest snow near you").font(.largeTitle.weight(.heavy)).multilineTextAlignment(.center)
             Text("Your location finds the closest mountains, and records your runs when you start a ski day.")
                 .font(.title3).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
+            locationPayoff
             primary(working ? "One second…" : "Continue") {
                 working = true
                 Task {
@@ -233,6 +233,42 @@ struct WelcomeView: View {
             .disabled(working)
         }
         .onAppear { if !TrackRecorder.shared.locationUndecided { next() } } // already answered: nothing to ask
+    }
+
+    // The picture of what saying yes gets you (Epic's onboarding does this well): the closest mountain with its snow,
+    // and an example ski day with its runs as bars. Marked as an example so nobody reads it as their own data.
+    private var locationPayoff: some View {
+        let runs: [Double] = [0.55, 0.8, 0.45, 1, 0.7, 0.9, 0.6, 0.85, 0.5, 0.75, 0.95]
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 10) {
+                Image(systemName: "location.fill").font(.subheadline).foregroundStyle(Brand.ink)
+                    .frame(width: 32, height: 32).background(Brand.snow, in: Circle())
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(sample?.name ?? "Your closest mountain").font(.headline).lineLimit(1).minimumScaleFactor(0.7)
+                    Text("Example · snow this week").font(.caption).foregroundStyle(Brand.muted)
+                }
+                Spacer(minLength: 6)
+                if let sample { Text(sample.week.inches).font(.snowNumber(28)).foregroundStyle(Brand.ice) }
+            }
+            Divider().overlay(Color.white.opacity(0.15))
+            HStack(alignment: .firstTextBaseline) {
+                Text("Example ski day").font(.caption.weight(.bold)).foregroundStyle(Brand.label).textCase(.uppercase)
+                Spacer()
+                Text("11 runs · 14,108 ft").font(.caption.weight(.semibold)).foregroundStyle(.white)
+            }
+            HStack(alignment: .bottom, spacing: 5) {
+                ForEach(runs.indices, id: \.self) { i in
+                    RoundedRectangle(cornerRadius: 3, style: .continuous)
+                        .fill(LinearGradient(colors: [Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                        .frame(height: 54 * runs[i])
+                }
+            }
+            .frame(height: 54, alignment: .bottom)
+        }
+        .padding(16)
+        .glassCard(22)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Example: \(sample?.name ?? "a mountain near you") and its snow this week, and a ski day of 11 runs and 14,108 feet, recorded with your phone in your pocket.")
     }
 
     private var alertsStep: some View {

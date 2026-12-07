@@ -39,11 +39,11 @@ project 342148), so about 0.4%.
 
 | # | What | Owner | Status |
 |---|---|---|---|
-| A1 | Permission screens with a picture of the payoff (alerts preview, a crew map and vertical bars), Epic's best idea | C | Next |
-| A2 | Control Center and Action button "Start tracking"; resort name and distance on the Lock Screen tracker; a season widget | C | Next |
-| A3 | Logbook: one bar per day colored by resort; lifts ridden in the lifetime card | C | Next |
-| A4 | Plus Day Pass ($2.99, "get the year" prompt after the second) | J says go, then C | Waiting on Justin |
-| A5 | Email ask after buying Plus ("where should we send your season recap?") | C | When Plus is live |
+| A1 | Permission screens with a picture of the payoff: example ski day on the location and Track permission screens (the alerts step already had a sample alert) | C | Done 12/7, in 2.0 |
+| A2 | "Start ski day" in Control Center, the Action button, Siri and Shortcuts; resort name and distance on the Lock Screen tracker; "My Season" widget (Home and Lock Screen) | C | Done 12/7, in 2.0 |
+| A3 | Logbook: one bar per day colored by resort; lift rides in the lifetime card | C | Done 12/7, in 2.0 |
+| A4 | Plus Day Pass (24 hours of Plus, non-renewing, $2.99; "see the year" card on the second pass). Justin creates the product in App Store Connect | C built 12/7, J creates product | In 2.0 |
+| A5 | Email ask on the Plus welcome screen (Thursday Powder Report, placement plus_welcome) | C | Done 12/7, in 2.0 |
 | A6 | Reported conditions like OnTheSnow (24-hour snow, base, lifts open) | C researches a permitted source first | Later |
 | A7 | Strava-style challenges (100K vertical, 5 mountains, crew vs crew) | C | Later, once enough people track (J 12/7: don't overload) |
 

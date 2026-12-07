@@ -19,3 +19,19 @@ struct OpenPowderIntent: AppIntent {
         return .result()
     }
 }
+
+// Starts a ski day: Control Center, the Action button, Siri and Shortcuts. Opens the app on the Track tab and starts
+// recording (or shows the one permission screen first, if location was never asked).
+@available(iOS 16.0, *)
+struct StartSkiDayIntent: AppIntent {
+    static var title: LocalizedStringResource = "Start a ski day"
+    static var description = IntentDescription("Starts recording your runs, vertical and top speed in SnowWay.")
+    static var openAppWhenRun = true
+
+    @MainActor
+    func perform() async throws -> some IntentResult {
+        PendingOpen.path = "/ski/start"
+        NotificationCenter.default.post(name: Notification.Name("snowWayOpenPath"), object: "/ski/start")
+        return .result()
+    }
+}

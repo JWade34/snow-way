@@ -36,6 +36,7 @@ struct TrackView: View {
                 .padding(.bottom, 40)
                 .readableColumn()
             } }
+            .defaultScrollAnchor(debugAnchor)
             .background { SkyBackground(mood: recorder.state == .idle ? .bluebird : .snowing, height: 420).ignoresSafeArea() }
             .tabTitleBar("Track", scrolled: scrolled)
             .sheet(isPresented: $asking) {
@@ -58,9 +59,11 @@ struct TrackView: View {
             }
             .task { await CrewDays.retryUnshared(); days = SkiDayStore.all() } // days that ended with no signal
             .onReceive(NotificationCenter.default.publisher(for: .snowWayDaysChanged)) { _ in days = SkiDayStore.all() } // a friend's tag added one
+            .onReceive(NotificationCenter.default.publisher(for: .snowWayStartDay)) { _ in startFromShortcut() }
             .onAppear {
                 days = SkiDayStore.all()
                 Analytics.screen("ski")
+                startFromShortcut() // a cold launch from Control Center: the tab appears after the request
                 #if DEBUG
                 if ProcessInfo.processInfo.environment["SNOWWAY_REPLAY"] != nil { recorder.replayDemo() }
                 if ProcessInfo.processInfo.environment["SNOWWAY_DAY"] == "latest" { showing = SkiDayStore.all().first } // tests: open the newest day
@@ -95,16 +98,33 @@ struct TrackView: View {
                 }
             }
             .sensoryFeedback(.selection, trigger: sport)
-            Button {
-                if recorder.locationUndecided || UserDefaults.standard.object(forKey: "snowway.track.asked") == nil { asking = true }
-                else { recorder.start(sport) }
-            } label: {
+            Button { start() } label: {
                 Label("Start \(sport == .ski ? "ski" : "snowboard") day", systemImage: "record.circle")
             }
             .buttonStyle(PrimaryButtonStyle())
         }
         .padding(18)
         .glassCard(24)
+    }
+
+    // Screenshots: SNOWWAY_SCROLL=0.4 opens the tab scrolled that far down (the season logbook).
+    private var debugAnchor: UnitPoint? {
+        #if DEBUG
+        if let y = ProcessInfo.processInfo.environment["SNOWWAY_SCROLL"].flatMap(Double.init) { return UnitPoint(x: 0.5, y: y) }
+        #endif
+        return nil
+    }
+
+    private func start() {
+        if recorder.locationUndecided || UserDefaults.standard.object(forKey: "snowway.track.asked") == nil { asking = true }
+        else { recorder.start(sport) }
+    }
+
+    private func startFromShortcut() {
+        guard TrackStart.pending else { return }
+        TrackStart.pending = false
+        Analytics.capture("ski_day_shortcut", ["recording": recorder.state != .idle])
+        if recorder.state == .idle { start() } // already recording: just show it
     }
 
     // MARK: Live
@@ -229,6 +249,7 @@ struct TrackView: View {
     private var lifetime: some View {
         let vertical = days.reduce(0) { $0 + $1.verticalM }
         let places = Set(days.compactMap(\.resort)).count
+        let lifts = days.filter { $0.taggedBy == nil }.reduce(0) { $0 + $1.lifts } // a friend's tag has no lifts of yours
         return VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 0) {
                 logStat("\(days.count)", days.count == 1 ? "day" : "days")
@@ -236,6 +257,8 @@ struct TrackView: View {
                 logStat(Units.shortVertical(vertical), "vertical")
                 Divider().frame(height: 34).overlay(.white.opacity(0.15))
                 logStat("\(places)", places == 1 ? "mountain" : "mountains")
+                Divider().frame(height: 34).overlay(.white.opacity(0.15))
+                logStat("\(lifts)", lifts == 1 ? "lift ride" : "lift rides")
             }
             if !pins.isEmpty {
                 Map(initialPosition: pinsRegion, interactionModes: []) {
@@ -355,6 +378,7 @@ struct TrackView: View {
                 Text("\(season.days.count) \(season.days.count == 1 ? "day" : "days") · \(Units.shortVertical(vertical))")
                     .font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
             }
+            if season.days.count > 1 { SeasonBars(days: season.days.reversed()) }
             VStack(spacing: 0) {
                 ForEach(Array(season.days.enumerated()), id: \.element.id) { i, day in
                     let locked = !plus.isActive && Date.now.timeIntervalSince(day.start) > freeWindow
@@ -367,6 +391,64 @@ struct TrackView: View {
             }
             .glassCard(20)
         }
+    }
+}
+
+// Set when Control Center, the Action button or Siri asks to start a day; the Track tab picks it up when it appears.
+enum TrackStart { @MainActor static var pending = false }
+
+extension Notification.Name {
+    static let snowWayStartDay = Notification.Name("snowWayStartDay")
+}
+
+// The season at a glance: one bar per day in order, as tall as its vertical, colored by mountain.
+struct SeasonBars: View {
+    let days: [SkiDay] // oldest first
+
+    static let palette: [Color] = [Brand.snow, Color(red: 1.0, green: 0.72, blue: 0.3), Color(red: 0.55, green: 0.85, blue: 0.45),
+                                   Color(red: 0.95, green: 0.5, blue: 0.7), Color(red: 0.7, green: 0.6, blue: 1.0), Brand.ice]
+
+    // Mountains by how many days you spent there, so your home mountain keeps the first color.
+    private var mountains: [String] {
+        let counts = Dictionary(grouping: days) { $0.resort ?? "Other" }.mapValues(\.count)
+        return counts.keys.sorted { (counts[$0]!, $1) > (counts[$1]!, $0) }
+    }
+    private func color(_ day: SkiDay) -> Color {
+        let i = mountains.firstIndex(of: day.resort ?? "Other") ?? 0
+        return i < Self.palette.count - 1 ? Self.palette[i] : Self.palette.last!.opacity(0.6)
+    }
+
+    var body: some View {
+        let tallest = max(1, days.map(\.verticalM).max() ?? 1)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .bottom, spacing: days.count > 40 ? 2 : 4) {
+                ForEach(days, id: \.id) { day in
+                    RoundedRectangle(cornerRadius: 3, style: .continuous)
+                        .fill(color(day))
+                        .frame(maxWidth: 22)
+                        .frame(height: max(4, 64 * day.verticalM / tallest))
+                }
+            }
+            .frame(maxWidth: .infinity, minHeight: 64, alignment: .bottomLeading)
+            FlowLayout(spacing: 12, lineSpacing: 6) {
+                ForEach(mountains.prefix(Self.palette.count - 1), id: \.self) { name in
+                    HStack(spacing: 5) {
+                        Circle().fill(Self.palette[mountains.firstIndex(of: name)!]).frame(width: 8, height: 8)
+                        Text(name).font(.caption.weight(.semibold)).foregroundStyle(Brand.label)
+                    }
+                }
+                if mountains.count >= Self.palette.count {
+                    Text("+\(mountains.count - Self.palette.count + 1) more").font(.caption.weight(.semibold)).foregroundStyle(Brand.muted)
+                }
+            }
+        }
+        .padding(14)
+        .glassCard(20)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(days.count) days this season: " + mountains.map { name in
+            let n = days.filter { ($0.resort ?? "Other") == name }.count
+            return "\(n) at \(name)"
+        }.joined(separator: ", "))
     }
 }
 
@@ -618,6 +700,37 @@ struct TrackPermissionView: View {
     let done: () -> Void
     @State private var working = false
 
+    // What you get at the end of the day, so the ask has a picture (marked as an example).
+    private var exampleDay: some View {
+        let runs: [Double] = [0.55, 0.8, 0.45, 1, 0.7, 0.9, 0.6, 0.85, 0.5, 0.75, 0.95]
+        return VStack(alignment: .leading, spacing: 12) {
+            Text("Example ski day").font(.caption.weight(.bold)).foregroundStyle(Brand.label).textCase(.uppercase)
+            HStack(alignment: .lastTextBaseline, spacing: 6) {
+                Text("14,108").font(.snowNumber(44))
+                    .foregroundStyle(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                Text("ft down").font(.headline).foregroundStyle(Brand.label)
+                Spacer()
+                VStack(alignment: .trailing, spacing: 1) {
+                    Text("11 runs").font(.subheadline.weight(.bold)).foregroundStyle(.white)
+                    Text("Top 41 mph").font(.footnote).foregroundStyle(Brand.label)
+                }
+            }
+            HStack(alignment: .bottom, spacing: 5) {
+                ForEach(runs.indices, id: \.self) { i in
+                    RoundedRectangle(cornerRadius: 3, style: .continuous)
+                        .fill(LinearGradient(colors: [Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                        .frame(height: 48 * runs[i])
+                }
+            }
+            .frame(height: 48, alignment: .bottom)
+        }
+        .padding(16)
+        .glassCard(22)
+        .padding(.top, 4)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Example ski day: 14,108 feet down, 11 runs, top speed 41 miles an hour.")
+    }
+
     var body: some View {
         VStack(spacing: 22) {
             Image(systemName: "figure.skiing.downhill").font(.system(size: 54)).foregroundStyle(Brand.snow).padding(.top, 40)
@@ -628,6 +741,7 @@ struct TrackPermissionView: View {
                 Label("Motion and the barometer count your vertical.", systemImage: "barometer")
             }
             .font(.subheadline).foregroundStyle(.white)
+            exampleDay
             Spacer()
             // Apple's Health sheet has two steps people miss (its Allow stays gray until a choice is made).
             Text("Next, Apple asks two quick things: turn on the switches, then pick All Recorded Data and tap Allow.")

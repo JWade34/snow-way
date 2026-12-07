@@ -28,6 +28,7 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         super.viewDidLoad()
         Self.current = self
         Reconnect.start()
+        SkiDayStore.publishSeason() // the Season widget, for days saved before it existed (and a new season in August)
         delegate = self
         view.backgroundColor = UIColor(Brand.ink)
 
@@ -215,6 +216,10 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         } else if clean == "/ski" || clean.hasPrefix("/ski/") {
             selectedIndex = Tab.ski
             skiNav.popToRootViewController(animated: false)
+            if clean == "/ski/start" { // Control Center, the Action button or Siri: start recording
+                TrackStart.pending = true
+                NotificationCenter.default.post(name: .snowWayStartDay, object: nil)
+            }
         } else if clean == "/crew/new" {
             selectedIndex = Tab.crew
             crewNav.popToRootViewController(animated: false)

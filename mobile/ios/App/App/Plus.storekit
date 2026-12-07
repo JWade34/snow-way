@@ -1,6 +1,22 @@
 {
   "identifier": "AFC0E6B9-9E24-48ED-A9EC-3CD47B656BA5",
-  "nonRenewingSubscriptions": [],
+  "nonRenewingSubscriptions": [
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6741000004",
+      "localizations": [
+        {
+          "description": "Every Plus feature for 24 hours.",
+          "displayName": "Plus Day Pass",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "app.snowway.plus.daypass",
+      "referenceName": "Plus Day Pass",
+      "type": "NonRenewingSubscription"
+    }
+  ],
   "products": [
     {
       "displayPrice": "39.99",

@@ -2,7 +2,8 @@ import ActivityKit
 import SwiftUI
 import WidgetKit
 
-// The ski day while it records: big vertical, runs and top speed on the Lock Screen; vertical in the Dynamic Island.
+// The ski day while it records: where you are, big vertical, runs, top speed and distance on the Lock Screen; vertical in
+// the Dynamic Island.
 struct SkiDayLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: SkiDayAttributes.self) { context in
@@ -56,10 +57,13 @@ struct SkiDayLockScreen: View {
     var body: some View {
         let s = context.state
         VStack(alignment: .leading, spacing: 10) {
-            HStack {
+            HStack(spacing: 6) {
                 Label(s.now, systemImage: context.attributes.sport == "snowboard" ? "figure.snowboarding" : "figure.skiing.downhill")
-                    .font(.subheadline.weight(.semibold)).foregroundStyle(StormStyle.ice)
-                Spacer()
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(StormStyle.ice).lineLimit(1)
+                if let resort = s.resort {
+                    Text("· \(resort)").font(.subheadline.weight(.semibold)).foregroundStyle(.white.opacity(0.7)).lineLimit(1)
+                }
+                Spacer(minLength: 6)
                 Text(context.attributes.started, style: .timer).monospacedDigit().font(.subheadline.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.7)).multilineTextAlignment(.trailing)
             }
@@ -71,7 +75,8 @@ struct SkiDayLockScreen: View {
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
                     Text("\(s.runs) \(s.runs == 1 ? "run" : "runs")").font(.headline).foregroundStyle(.white)
-                    Text("Top \(s.topSpeedText)").font(.subheadline).foregroundStyle(.white.opacity(0.7))
+                    Text(["Top \(s.topSpeedText)", s.distanceText].compactMap { $0 }.joined(separator: " · "))
+                        .font(.subheadline).foregroundStyle(.white.opacity(0.7)).lineLimit(1)
                 }
             }
         }

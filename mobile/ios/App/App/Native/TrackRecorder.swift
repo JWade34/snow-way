@@ -1,3 +1,4 @@
+import WidgetKit
 import CoreLocation
 import CoreMotion
 import Foundation
@@ -114,6 +115,7 @@ enum SkiDayStore {
         if let data = try? encoder.encode(days) {
             try? data.write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         }
+        publishSeason()
     }
 
     static func delete(_ day: SkiDay) {
@@ -122,6 +124,20 @@ enum SkiDayStore {
         encoder.dateEncodingStrategy = .iso8601
         if let data = try? encoder.encode(days) { try? data.write(to: file, options: .atomic) }
         try? FileManager.default.removeItem(at: rawLog(day.id))
+        publishSeason()
+    }
+
+    // This season's totals for the Season widget (it can't read this folder). Called after every change and at launch.
+    static func publishSeason() {
+        let start = SeasonSummary.seasonStart(.now)
+        let season = all().filter { $0.start >= start } // newest first
+        let summary = SeasonSummary(season: SeasonSummary.label(start), days: season.count,
+                                    verticalText: Units.shortVertical(season.reduce(0) { $0 + $1.verticalM }),
+                                    mountains: Set(season.compactMap(\.resort)).count,
+                                    lastResort: season.first?.resort, lastDate: season.first?.start,
+                                    bars: season.prefix(12).reversed().map(\.verticalM))
+        summary.save()
+        WidgetCenter.shared.reloadTimelines(ofKind: SeasonSummary.widgetKind)
     }
 }
 
@@ -271,7 +287,7 @@ final class TrackRecorder: NSObject, CLLocationManagerDelegate {
         let recent = samples.suffix(10).filter(\.hasGoodFix).map(\.gpsAltitude).sorted()
         if !recent.isEmpty { elevationM = recent[recent.count / 2] }
         if resort == nil, !lookingUpResort, let fix = samples.last(where: \.hasGoodFix) { findResort(fix.lat, fix.lng) }
-        SkiDayActivity.update(stats: stats, now: now, sport: sport, started: startedAt ?? .now)
+        SkiDayActivity.update(stats: stats, now: now, sport: sport, started: startedAt ?? .now, resort: resort?.name, movedM: movedM)
     }
 
     // Which mountain you're at, from the first good fix, and its trail map (kept on the phone for no-signal days).

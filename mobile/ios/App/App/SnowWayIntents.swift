@@ -133,6 +133,11 @@ struct SnowWayShortcuts: AppShortcutsProvider {
             "\(.applicationName) forecast for \(\.$resort)",
             "Snow at \(\.$resort) in \(.applicationName)"
         ], shortTitle: "Resort forecast", systemImageName: "cloud.snow")
+        AppShortcut(intent: StartSkiDayIntent(), phrases: [
+            "Start a ski day in \(.applicationName)",
+            "Start tracking in \(.applicationName)",
+            "Start my day in \(.applicationName)"
+        ], shortTitle: "Start ski day", systemImageName: "figure.skiing.downhill")
         AppShortcut(intent: OpenResortIntent(), phrases: [
             "Open \(\.$resort) in \(.applicationName)"
         ], shortTitle: "Open a resort", systemImageName: "mountain.2")

@@ -249,6 +249,90 @@ struct MyResortWidget: Widget {
     }
 }
 
+// Your season on the Home Screen and Lock Screen: days, vertical and mountains, with the last 12 days as bars.
+// Reads the totals the app writes to the app group (SeasonSummary); never a route.
+struct SeasonEntry: TimelineEntry {
+    let date: Date
+    let summary: SeasonSummary?
+}
+
+struct SeasonProvider: TimelineProvider {
+    private let sample = SeasonSummary(season: "2026/27", days: 9, verticalText: "112.4K ft", mountains: 3, lastResort: "Vail",
+                                       lastDate: .now, bars: [9800, 14100, 12200, 8000, 15600, 11900, 13300, 10400, 12700])
+    func placeholder(in context: Context) -> SeasonEntry { SeasonEntry(date: .now, summary: sample) }
+    func getSnapshot(in context: Context, completion: @escaping (SeasonEntry) -> Void) {
+        completion(SeasonEntry(date: .now, summary: context.isPreview ? sample : SeasonSummary.load()))
+    }
+    func getTimeline(in context: Context, completion: @escaping (Timeline<SeasonEntry>) -> Void) {
+        // The app reloads this when a day is saved; the daily refresh catches a new season starting.
+        completion(Timeline(entries: [SeasonEntry(date: .now, summary: SeasonSummary.load())],
+                            policy: .after(Calendar.current.startOfDay(for: .now).addingTimeInterval(26 * 3600))))
+    }
+}
+
+struct SeasonWidgetView: View {
+    let entry: SeasonEntry
+    @Environment(\.widgetFamily) private var family
+
+    var body: some View {
+        let s = entry.summary
+        Group {
+            switch family {
+            case .accessoryRectangular:
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("\(s?.season ?? "This") season").font(.caption2.weight(.semibold)).widgetAccentable()
+                    if let s, s.days > 0 {
+                        Text("\(s.days) \(s.days == 1 ? "day" : "days") · \(s.verticalText)").font(.headline).lineLimit(1).minimumScaleFactor(0.7)
+                        Text(s.lastResort.map { "Last: \($0)" } ?? "\(s.mountains) mountains").font(.caption2).lineLimit(1)
+                    } else {
+                        Text("No days yet").font(.headline)
+                        Text("Start one in SnowWay").font(.caption2)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            case .accessoryInline:
+                Text(s.map { $0.days > 0 ? "\($0.days) days · \($0.verticalText)" : "No ski days yet" } ?? "No ski days yet")
+            default:
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("\(s?.season ?? "This") season").font(.caption.weight(.heavy)).foregroundStyle(snow).textCase(.uppercase)
+                    if let s, s.days > 0 {
+                        HStack(alignment: .lastTextBaseline, spacing: 4) {
+                            Text("\(s.days)").font(.system(size: 40, weight: .heavy, design: .rounded)).foregroundStyle(.white)
+                            Text(s.days == 1 ? "day" : "days").font(.subheadline.weight(.semibold)).foregroundStyle(label)
+                        }
+                        Text(s.verticalText).font(.headline).foregroundStyle(.white).lineLimit(1).minimumScaleFactor(0.7)
+                        Spacer(minLength: 0)
+                        if s.bars.count > 1 {
+                            WidgetBars(values: s.bars, height: family == .systemMedium ? 30 : 22, width: family == .systemMedium ? 10 : 6)
+                        }
+                        Text(s.lastResort.map { "Last: \($0)" } ?? "\(s.mountains) \(s.mountains == 1 ? "mountain" : "mountains")")
+                            .font(.caption2.weight(.semibold)).foregroundStyle(label).lineLimit(1)
+                    } else {
+                        Spacer(minLength: 0)
+                        Text("Your first day goes here").font(.headline).foregroundStyle(.white)
+                        Text("Tap to start one.").font(.caption).foregroundStyle(label)
+                        Spacer(minLength: 0)
+                    }
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            }
+        }
+        .widgetURL(URL(string: (s?.days ?? 0) > 0 ? "snowway://ski" : "snowway://ski/start"))
+        .containerBackground(for: .widget) { WidgetSky(sky: "clear") }
+    }
+}
+
+struct SeasonWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: SeasonSummary.widgetKind, provider: SeasonProvider()) { entry in
+            SeasonWidgetView(entry: entry)
+        }
+        .configurationDisplayName("My Season")
+        .description("Your ski days and vertical this season.")
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular, .accessoryInline])
+    }
+}
+
 // Control Center and Action button: "Where's the powder" opens the snowiest resorts (iOS 18).
 @available(iOS 18.0, *)
 struct PowderControl: ControlWidget {
@@ -270,6 +354,21 @@ struct SnowWayWidgets: WidgetBundle {
         MyResortWidget()
         StormLiveActivity()
         SkiDayLiveActivity()
-        if #available(iOS 18.0, *) { PowderControl() }
+        SeasonWidget()
+        if #available(iOS 18.0, *) { PowderControl(); StartSkiDayControl() }
+    }
+}
+
+// Control Center, Lock Screen and the Action button: one press starts recording a ski day (iOS 18).
+@available(iOS 18.0, *)
+struct StartSkiDayControl: ControlWidget {
+    var body: some ControlWidgetConfiguration {
+        StaticControlConfiguration(kind: "app.snowway.start-day-control") {
+            ControlWidgetButton(action: StartSkiDayIntent()) {
+                Label("Start ski day", systemImage: "figure.skiing.downhill")
+            }
+        }
+        .displayName("Start ski day")
+        .description("Starts recording your runs and vertical in SnowWay.")
     }
 }

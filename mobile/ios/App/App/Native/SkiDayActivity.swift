@@ -9,7 +9,7 @@ enum SkiDayActivity {
     private static var lastPush = Date.distantPast
     private static var lastNow = ""
 
-    static func update(stats: DayStats?, now: Segmenter.Kind, sport: SkiDay.Sport, started: Date) {
+    static func update(stats: DayStats?, now: Segmenter.Kind, sport: SkiDay.Sport, started: Date, resort: String?, movedM: Double) {
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
         let label: String = switch now {
         case .run: "On a run"
@@ -22,7 +22,8 @@ enum SkiDayActivity {
         lastNow = label
         lastPush = .now
         let state = SkiDayAttributes.ContentState(verticalText: Units.verticalNumber(stats?.vertical ?? 0), verticalUnit: Units.verticalUnit,
-                                                  runs: stats?.runs ?? 0, topSpeedText: Units.speed(stats?.topSpeed ?? 0), now: label)
+                                                  runs: stats?.runs ?? 0, topSpeedText: Units.speed(stats?.topSpeed ?? 0), now: label,
+                                                  resort: resort, distanceText: Units.distance(movedM))
         if let activity, activity.activityState == .active, Date.now.timeIntervalSince(activity.attributes.started) < 7.5 * 3600 {
             Task { await activity.update(.init(state: state, staleDate: .now.addingTimeInterval(120))) }
         } else {

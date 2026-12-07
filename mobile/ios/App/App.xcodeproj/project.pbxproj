@@ -39,6 +39,7 @@
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
 		3C7B6B0A534F5A3F11BCDB96 /* StormAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF7E4B98119F79DC571ED760 /* StormAttributes.swift */; };
 		F4E77DD02E48BF411FE4CE67 /* SkiDayAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE919A168C1CA3F4B1A017A0 /* SkiDayAttributes.swift */; };
+		56E1FFC990DBECC39611561D /* SeasonSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05EAD4799F25E26CF3AF995E /* SeasonSummary.swift */; };
 		44A361D733D8276EE98CF272 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A97D28DA8D0951FF4E820BC3 /* SwiftUI.framework */; };
 		47EBCFB8B2BE687F0374E235 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 458F530CA2F45627D61B7EF9 /* Assets.xcassets */; };
 		4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */ = {isa = PBXBuildFile; productRef = 4D22ABE82AF431CB00220026 /* CapApp-SPM */; };
@@ -53,6 +54,7 @@
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
 		52E780C0AAF5ACCB395C2046 /* StormAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF7E4B98119F79DC571ED760 /* StormAttributes.swift */; };
 		40AA4B50C21293D0DA1A5A3A /* SkiDayAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE919A168C1CA3F4B1A017A0 /* SkiDayAttributes.swift */; };
+		0F5AA8F5E1D272D4A8B980A3 /* SeasonSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05EAD4799F25E26CF3AF995E /* SeasonSummary.swift */; };
 		5B06ACC472D6A2F4AE8A4F83 /* SnowWayAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1813814153E34539DC25CDC3 /* SnowWayAPI.swift */; };
 		61F56333A8CB0F709068F367 /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8D8AFDDE45B70B766659B8BB /* AppIntents.framework */; };
 		64E0DA7EDA2FB1E4D7FE0ECF /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B15DF90F80FD02C2397DEAA /* Foundation.framework */; };
@@ -223,6 +225,7 @@
 		CF51333F29D6D363E72E03DC /* SnowWayWatchWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SnowWayWatchWidget.swift; sourceTree = "<group>"; };
 		CF7E4B98119F79DC571ED760 /* StormAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StormAttributes.swift; sourceTree = "<group>"; };
 		CE919A168C1CA3F4B1A017A0 /* SkiDayAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SkiDayAttributes.swift; sourceTree = "<group>"; };
+		05EAD4799F25E26CF3AF995E /* SeasonSummary.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SeasonSummary.swift; sourceTree = "<group>"; };
 		F16D62B614992419EF33CBCE /* SnowWayWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = SnowWayWidget.entitlements; sourceTree = "<group>"; };
 		F1DE4429B5F484661EA15CEC /* SnowWayWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SnowWayWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F3148276DD617DCE87BEB7D0 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -392,6 +395,7 @@
 				891BF34D7493FE278542C22B /* ResortEntity.swift */,
 				CF7E4B98119F79DC571ED760 /* StormAttributes.swift */,
 				CE919A168C1CA3F4B1A017A0 /* SkiDayAttributes.swift */,
+				05EAD4799F25E26CF3AF995E /* SeasonSummary.swift */,
 				A88C6F17615D68FCFA9A84B1 /* OpenPowderIntent.swift */,
 			);
 			name = Shared;
@@ -677,6 +681,7 @@
 				4D8C1CDCB13C3E8C38C63213 /* ResortEntity.swift in Sources */,
 				3C7B6B0A534F5A3F11BCDB96 /* StormAttributes.swift in Sources */,
 				F4E77DD02E48BF411FE4CE67 /* SkiDayAttributes.swift in Sources */,
+				56E1FFC990DBECC39611561D /* SeasonSummary.swift in Sources */,
 				EE7ED9DC27A9C55EB67B1D9A /* OpenPowderIntent.swift in Sources */,
 				FAB23DD3458341D8E49AA523 /* StormActivityManager.swift in Sources */,
 			);
@@ -691,6 +696,7 @@
 				7837504F202FCF2696AEA830 /* ResortEntity.swift in Sources */,
 				52E780C0AAF5ACCB395C2046 /* StormAttributes.swift in Sources */,
 				40AA4B50C21293D0DA1A5A3A /* SkiDayAttributes.swift in Sources */,
+				0F5AA8F5E1D272D4A8B980A3 /* SeasonSummary.swift in Sources */,
 				B9BB08B2B05C5A8CBB646146 /* OpenPowderIntent.swift in Sources */,
 				E4E8DEF6D6E95A9E524D5BCB /* StormLiveActivity.swift in Sources */,
 				1F7A8A98C69B6C9DDF8D65C7 /* SkiDayLiveActivity.swift in Sources */,

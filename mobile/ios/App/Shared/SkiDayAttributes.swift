@@ -10,6 +10,8 @@ struct SkiDayAttributes: ActivityAttributes {
         var runs: Int
         var topSpeedText: String  // "41 mph"
         var now: String           // "On a run", "On a lift", "In line", "Stopped"
+        var resort: String? = nil       // the mountain you're at, once it's known
+        var distanceText: String? = nil // "8.4 mi" moved today
     }
     var sport: String   // "ski" or "snowboard"
     var started: Date
