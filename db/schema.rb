@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_000100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
   create_table "affiliate_clicks", force: :cascade do |t|
     t.string "page_path", null: false
     t.string "merchant", null: false
@@ -299,6 +299,24 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_000100) do
     t.json "hourly_forecast"
   end
 
+  create_table "ride_tags", force: :cascade do |t|
+    t.string "token", null: false
+    t.integer "crew_id", null: false
+    t.integer "inviter_id", null: false
+    t.integer "crew_ski_day_id"
+    t.string "name", null: false
+    t.integer "claimed_by_id"
+    t.datetime "claimed_at"
+    t.integer "opens", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["claimed_by_id"], name: "index_ride_tags_on_claimed_by_id"
+    t.index ["crew_id"], name: "index_ride_tags_on_crew_id"
+    t.index ["crew_ski_day_id"], name: "index_ride_tags_on_crew_ski_day_id"
+    t.index ["inviter_id"], name: "index_ride_tags_on_inviter_id"
+    t.index ["token"], name: "index_ride_tags_on_token", unique: true
+  end
+
   create_table "search_stats", force: :cascade do |t|
     t.date "date", null: false
     t.string "source", null: false
@@ -438,6 +456,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_000100) do
   add_foreign_key "live_activities", "resorts"
   add_foreign_key "push_subscriptions", "crews"
   add_foreign_key "resort_visits", "resorts"
+  add_foreign_key "ride_tags", "crew_members", column: "claimed_by_id"
+  add_foreign_key "ride_tags", "crew_members", column: "inviter_id"
+  add_foreign_key "ride_tags", "crew_ski_days"
+  add_foreign_key "ride_tags", "crews"
   add_foreign_key "snow_forecasts", "resorts"
   add_foreign_key "subscribers", "resorts"
   add_foreign_key "trip_rsvps", "crew_members"

@@ -41,6 +41,17 @@ struct SkiDay: Codable, Identifiable, Hashable {
     var timeline: [Block]? = nil      // the day in order: runs, lifts, lines, rest (for the day bar)
     var rodeWith: [String]? = nil     // crew members who skied the same resort at the same time
     var sharedWithCrews: Bool? = nil  // its totals reached your crews (retried until they do)
+    var tags: [Tag]? = nil            // friends you tagged by text (snowway.app/r/…), joined once they open it in the app
+    var taggedBy: String? = nil       // added from a friend's tag: their numbers, not recorded on this phone
+    var taggedRuns: Int? = nil        // that friend's run count (no runs of its own)
+    var tagToken: String? = nil       // the tag it came from, so opening the link again never adds it twice
+    var runCount: Int { taggedRuns ?? runs.count }
+    struct Tag: Codable, Hashable {
+        let name: String
+        let token: String
+        var joined: Bool? = nil
+        var joinedName: String? = nil
+    }
     struct Block: Codable, Hashable {
         let kind: String // run, lift, liftLine, idle, transport
         let start: Date
@@ -444,7 +455,7 @@ enum SkiHealth {
                 HKMetadataKeyElevationDescended: HKQuantity(unit: .meter(), doubleValue: day.verticalM),
                 HKMetadataKeyMaximumSpeed: HKQuantity(unit: .meter().unitDivided(by: .second()), doubleValue: day.topSpeedMS),
                 HKMetadataKeyIndoorWorkout: false,
-                "app.snowway.runs": day.runs.count,
+                "app.snowway.runs": day.runCount,
             ])
             try await builder.endCollection(at: day.end)
             guard let workout = try await builder.finishWorkout() else { return false } // iOS 26.4 can return nil: keep the day here
@@ -566,13 +577,16 @@ enum CrewDays {
     // nil when it couldn't reach any crew (no signal): the day stays unshared and is tried again later.
     static func share(_ day: SkiDay) async -> [String]? {
         guard sharing else { return nil }
+        // A day from a friend's tag has the friend's numbers: it already counts in that one crew (the server copied
+        // it there when you accepted) and never goes to your other crews.
+        if day.taggedBy != nil { return day.rodeWith ?? [] }
         let tokens = await CrewsStore.tokens()
         guard !tokens.isEmpty else { return [] }
         let iso = ISO8601DateFormatter()
         let fields: [String: String] = [
             "day_id": day.id.uuidString, "started_at": iso.string(from: day.start), "ended_at": iso.string(from: day.end),
             "skied_on": NativeAPI.dayFormatter.string(from: day.start), "resort_slug": day.resortSlug ?? "", "sport": day.sport.rawValue,
-            "vertical_m": String(Int(day.verticalM)), "runs": String(day.runs.count), "top_speed_ms": String(format: "%.1f", day.topSpeedMS),
+            "vertical_m": String(Int(day.verticalM)), "runs": String(day.runCount), "top_speed_ms": String(format: "%.1f", day.topSpeedMS),
         ]
         var form = URLComponents()
         form.queryItems = fields.map { URLQueryItem(name: $0.key, value: $0.value) }

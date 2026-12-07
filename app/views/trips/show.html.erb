@@ -122,6 +122,16 @@
         <%= affiliate_disclosure("Searches use your trip dates and group size. Bookings may earn SnowWay a commission.", css: "mt-1") %>
       </section>
 
+      <%# In on the trip from Safari on an iPhone: the app, carrying your spot along. "Get it" copies a claim link to your
+          spot in the crew (crew_paste_controller.js); the app's Paste button opens the crew, trip included, as you. %>
+      <% if @me && !native_app? && AppLinks.app_store_url && request.user_agent.to_s.match?(/iPhone/) %>
+        <div data-controller="crew-paste" data-crew-paste-url-value="<%= crew_claim_url(@crew.token, key: Rails.application.message_verifier(:crew_claim).generate(@me.id, purpose: @crew.token, expires_in: 2.days), host: "snowway.app", protocol: "https") %>" class="flex items-center gap-3 rounded-2xl bg-slate-800/60 border border-slate-700 p-4">
+          <span aria-hidden="true" class="text-3xl">📲</span>
+          <span class="flex-1 min-w-0 text-sm"><span class="block font-bold text-white">Get the trip in the app</span><span class="block text-slate-400">Snow alerts for your dates, free. After it installs, open SnowWay and tap Paste.</span></span>
+          <a href="<%= crew_get_app_path(@crew.token) %>" data-action="crew-paste#copy" data-turbo="false" class="shrink-0 rounded-full bg-cyan-400 text-slate-900 font-bold text-sm px-4 py-2 no-underline">Get it</a>
+        </div>
+      <% end %>
+
       <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
         <%= link_to "Add to calendar", trip_calendar_path(@trip.token), class: "text-cyan-300 underline underline-offset-4 py-2" %>
         <%= link_to "#{@trip.resort.name} forecast", resort_path(@trip.resort), class: "text-cyan-300 underline underline-offset-4 py-2" %>

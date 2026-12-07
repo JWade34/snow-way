@@ -224,6 +224,8 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         } else if clean == "/crew" {
             selectedIndex = Tab.crew
             crewNav.popToRootViewController(animated: false)
+        } else if parts.count == 2, parts[0] == "r", parts[1].count == 8 {
+            presentRideInvite(parts[1]) // a friend tagged you on their ski day: add it and ride as a crew
         } else if parts.count == 2, parts[0] == "trip", parts[1].count == 8, !path.contains("?"), !path.contains("#") {
             Self.openTrip(parts[1]) // a trip link (notification, Siri): the native trip screen in the current tab
         } else if clean.hasPrefix("/crew/"), parts.count == 2, parts[1].count == 8, !path.contains("?"), !path.contains("#") {
@@ -262,6 +264,21 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
     }
 
     // Alerts as a sheet over the current tab.
+    // "Justin tagged you": a friend's ride tag link, over whatever tab is showing.
+    func presentRideInvite(_ token: String) {
+        if let shown = presentedViewController {
+            // The welcome screen closing (Paste on first launch): wait for it. Anything else open: close it first.
+            if shown.isBeingDismissed {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in self?.presentRideInvite(token) }
+            } else {
+                shown.dismiss(animated: false) { [weak self] in self?.presentRideInvite(token) }
+            }
+            return
+        }
+        let host = UIHostingController(rootView: RideInviteView(token: token, close: { [weak self] in self?.dismiss(animated: true) }).preferredColorScheme(.dark))
+        present(host, animated: true)
+    }
+
     func presentAlerts() {
         guard presentedViewController == nil || presentedViewController?.isBeingDismissed == true else {
             presentedViewController?.dismiss(animated: false) { [weak self] in self?.presentAlerts() }

@@ -1,0 +1,43 @@
+<% who = @inviter.display_name %>
+<% where = @day&.resort&.name %>
+<% when_text = @day && @day.skied_on.strftime("%A, %B %-d") %>
+<% content_for(:title, "#{who} tagged you#{" at #{where}" if where} | SnowWay") %>
+<% content_for(:description, "#{who} rode with you#{" at #{where}" if where}#{", #{when_text}" if when_text}. Get SnowWay to track your days together.") %>
+<% content_for(:head) do %><meta name="robots" content="noindex, nofollow"><% end %>
+<% iphone = !native_app? && request.user_agent.to_s.match?(/iPhone|iPad/) && AppLinks.app_store_url %>
+<div class="min-h-screen sky sky-bluebird">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-xl mx-auto px-4 pt-6 pb-12 space-y-6">
+    <section class="glass px-5 py-6 text-center" aria-labelledby="tag-title">
+      <p class="text-xs font-extrabold tracking-widest text-cyan-100 uppercase"><%= [ where, when_text ].compact.join(" · ").presence || "A day on the mountain" %></p>
+      <h1 id="tag-title" class="mt-2 text-3xl font-extrabold text-white"><%= who %> rode with <%= @tag.name %></h1>
+      <% if @day && @day.vertical_m.positive? %>
+        <div class="mt-5 grid grid-cols-3 gap-2" role="list">
+          <div role="listitem"><p class="snow-num text-3xl font-extrabold"><%= number_with_delimiter((@day.vertical_m * 3.28084).round) %></p><p class="text-xs font-bold text-slate-400">ft down</p></div>
+          <div role="listitem"><p class="snow-num text-3xl font-extrabold"><%= @day.runs %></p><p class="text-xs font-bold text-slate-400"><%= @day.runs == 1 ? "run" : "runs" %></p></div>
+          <div role="listitem"><p class="snow-num text-3xl font-extrabold"><%= (@day.top_speed_ms * 2.23694).round %></p><p class="text-xs font-bold text-slate-400">mph top</p></div>
+        </div>
+        <p class="mt-3 text-xs text-slate-400"><%= who %>'s numbers, tracked with SnowWay.</p>
+      <% end %>
+    </section>
+
+    <% if @me && @me == @inviter %>
+      <p class="glass px-4 py-4 text-slate-300">This is the link you sent <%= @tag.name %>. <%= @tag.claimed? ? "#{@tag.name} joined, so your days show up together." : "When #{@tag.name} opens it in SnowWay, you'll ride as a crew." %></p>
+    <% else %>
+      <section class="glass px-5 py-5 space-y-4" aria-labelledby="tag-get">
+        <h2 id="tag-get" class="text-xl font-bold text-white">Track your days with <%= who %></h2>
+        <p class="text-slate-300">SnowWay counts your runs, vertical and top speed with the phone in your pocket. When you and <%= who %> ride the same mountain, your days show up side by side. Free, no account.</p>
+        <% if iphone %>
+          <div data-controller="crew-paste" data-crew-paste-url-value="<%= @tag.url %>" class="space-y-3">
+            <a href="<%= ride_tag_get_app_path(@tag.token) %>" data-action="crew-paste#copy" data-turbo="false" class="block w-full text-center rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold px-5 py-3 no-underline">Get SnowWay</a>
+            <p class="text-sm text-slate-400">After it installs, open SnowWay and tap <strong class="text-white">Paste</strong> to add this day. Already have it? Tap the link in your texts again.</p>
+          </div>
+        <% else %>
+          <a href="<%= crew_page_path(@crew.token, from: @inviter.id) %>" class="block w-full text-center rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold px-5 py-3 no-underline">Join <%= who %>'s crew</a>
+          <p class="text-sm text-slate-400">Day tracking is in the SnowWay iPhone app. On any phone, the crew shows where you can both ski by this week's snow.</p>
+        <% end %>
+      </section>
+    <% end %>
+  </main>
+  <%= render "shared/footer" %>
+</div>

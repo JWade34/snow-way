@@ -155,15 +155,8 @@ class CrewsController < ApplicationController
   def ski_day
     me = @crew.members.find_by(member_token: cookies.signed[cookie_key])
     return render(json: { ok: false }, status: :forbidden) unless me
-    day = me.ski_days.find_or_initialize_by(day_id: params[:day_id].to_s)
-    started = Time.zone.parse(params[:started_at].to_s) rescue nil
-    ended = Time.zone.parse(params[:ended_at].to_s) rescue nil
-    resort = Resort.find_by(slug: params[:resort_slug].presence)
-    local_date = Date.parse(params[:skied_on].to_s) rescue started&.to_date
-    day.assign_attributes(resort: resort, started_at: started, ended_at: ended, skied_on: local_date,
-                          sport: params[:sport].presence_in(CrewSkiDay::SPORTS) || "ski",
-                          vertical_m: params[:vertical_m].to_f, runs: params[:runs].to_i, top_speed_ms: params[:top_speed_ms].to_f)
-    return render(json: { ok: false, error: day.errors.full_messages.first }, status: :unprocessable_entity) unless day.save
+    day = CrewSkiDay.record(me, params)
+    return render(json: { ok: false, error: day.errors.full_messages.first }, status: :unprocessable_entity) unless day.persisted? && day.errors.empty?
     track_crew("crew_ski_day", @crew, me) if day.previously_new_record?
     render json: { ok: true, rode_with: day.rode_with.map(&:display_name) }
   end

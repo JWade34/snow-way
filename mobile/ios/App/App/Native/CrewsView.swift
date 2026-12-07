@@ -52,7 +52,7 @@ final class CrewsStore {
         var tokens = cookies.filter { $0.name.hasPrefix("crew_") && CrewPageStore.belongs($0, to: host) }
             .map { String($0.name.dropFirst(5)) }
         #if DEBUG
-        if let demo = ProcessInfo.processInfo.environment["SNOWWAY_DEMO_CREWS"] { tokens = demo.components(separatedBy: ",") } // screenshots
+        if let demo = ProcessInfo.processInfo.environment["SNOWWAY_DEMO_CREWS"], !demo.isEmpty { tokens = demo.components(separatedBy: ",") } // screenshots
         #endif
         return Array(Set(tokens)).sorted()
     }
@@ -142,7 +142,7 @@ struct CrewsView: View {
             VStack(spacing: 6) {
                 Text("Got a crew invite?").font(.subheadline).foregroundStyle(Brand.muted)
                 PasteButton(payloadType: String.self) { strings in
-                    let path = strings.lazy.compactMap(WelcomeView.crewPath).first
+                    let path = strings.lazy.compactMap(WelcomeView.invitePath).first
                     Task { @MainActor in
                         if let path { AppShell.route(path) } else { pasteMiss = true }
                     }
@@ -150,7 +150,7 @@ struct CrewsView: View {
                 .tint(.white.opacity(0.16))
                 .labelStyle(.titleAndIcon)
                 if pasteMiss {
-                    Text("No crew link copied. Tap the link in your texts instead.").font(.footnote).foregroundStyle(Brand.amber)
+                    Text("No invite link copied. Tap the link in your texts instead.").font(.footnote).foregroundStyle(Brand.amber)
                 }
             }
             .padding(.top, 4)

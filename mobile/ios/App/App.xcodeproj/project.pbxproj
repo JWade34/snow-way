@@ -29,6 +29,7 @@
 		C773E4E3BE0AEACFEF763DA8 /* Sample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DAFE0BA94D0F905DC6072C4 /* Sample.swift */; };
 		8498D1ED84454BBDF1972E76 /* SkiDayActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7590B203772C38CFD2A8F80 /* SkiDayActivity.swift */; };
 		B350868EAD3F1CF2EFE74021 /* TrackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E9AFEBB8300F1D3F76ACA4D /* TrackView.swift */; };
+		097A231842217ADE8C432D39 /* RideTags.swift in Sources */ = {isa = PBXBuildFile; fileRef = 848E67EAFDA95635D3B47008 /* RideTags.swift */; };
 		21144D791CBF3ED793ADE070 /* TrackRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53A69DDE68CB3C172AC00CBE /* TrackRecorder.swift */; };
 		8634DD7CAD93BDCA67D6BFFA /* ResortDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9AA671D566015AEEBEF3E66 /* ResortDetailView.swift */; };
 		50350331BA52CFF08E685721 /* NativeData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B9A00F06E3933B94270970D /* NativeData.swift */; };
@@ -172,6 +173,7 @@
 		6DAFE0BA94D0F905DC6072C4 /* Sample.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ../TrackingKit/Sources/TrackingKit/Sample.swift; sourceTree = SOURCE_ROOT; };
 		B7590B203772C38CFD2A8F80 /* SkiDayActivity.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/SkiDayActivity.swift; sourceTree = "<group>"; };
 		9E9AFEBB8300F1D3F76ACA4D /* TrackView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/TrackView.swift; sourceTree = "<group>"; };
+		848E67EAFDA95635D3B47008 /* RideTags.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/RideTags.swift; sourceTree = "<group>"; };
 		53A69DDE68CB3C172AC00CBE /* TrackRecorder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/TrackRecorder.swift; sourceTree = "<group>"; };
 		5B3802E3D6974B5235B17E2C /* Plus.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Plus.storekit; sourceTree = "<group>"; };
 		D9AA671D566015AEEBEF3E66 /* ResortDetailView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Native/ResortDetailView.swift; sourceTree = "<group>"; };
@@ -370,6 +372,7 @@
 				6DAFE0BA94D0F905DC6072C4 /* Sample.swift */,
 				B7590B203772C38CFD2A8F80 /* SkiDayActivity.swift */,
 				9E9AFEBB8300F1D3F76ACA4D /* TrackView.swift */,
+				848E67EAFDA95635D3B47008 /* RideTags.swift */,
 				53A69DDE68CB3C172AC00CBE /* TrackRecorder.swift */,
 				5B3802E3D6974B5235B17E2C /* Plus.storekit */,
 				D9AA671D566015AEEBEF3E66 /* ResortDetailView.swift */,
@@ -664,6 +667,7 @@
 				C773E4E3BE0AEACFEF763DA8 /* Sample.swift in Sources */,
 				8498D1ED84454BBDF1972E76 /* SkiDayActivity.swift in Sources */,
 				B350868EAD3F1CF2EFE74021 /* TrackView.swift in Sources */,
+				097A231842217ADE8C432D39 /* RideTags.swift in Sources */,
 				21144D791CBF3ED793ADE070 /* TrackRecorder.swift in Sources */,
 				8634DD7CAD93BDCA67D6BFFA /* ResortDetailView.swift in Sources */,
 				50350331BA52CFF08E685721 /* NativeData.swift in Sources */,

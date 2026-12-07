@@ -102,6 +102,12 @@ Rails.application.routes.draw do
   get "crew/:token/claim" => "crews#claim", as: :crew_claim, constraints: { token: /[a-z0-9]{8}/ }
   get "crew/:token/app" => "crews#get_app", as: :crew_get_app, constraints: { token: /[a-z0-9]{8}/ }
   get "plan" => "plans#show", as: :plan
+  # "Rode with" tags for friends not on SnowWay yet: the app makes them, friends open snowway.app/r/<token>.
+  post "r" => "ride_tags#create", as: :ride_tags
+  get "r/status" => "ride_tags#status", as: :ride_tags_status
+  get "r/:token" => "ride_tags#show", as: :ride_tag, constraints: { token: /[a-z0-9]{8}/ }
+  get "r/:token/app" => "ride_tags#get_app", as: :ride_tag_get_app, constraints: { token: /[a-z0-9]{8}/ }
+  post "r/:token/accept" => "ride_tags#accept", as: :ride_tag_accept, constraints: { token: /[a-z0-9]{8}/ }
   post "plan" => "plans#create", as: :plan_trip
   get "trip/:token" => "trips#show", as: :trip_page, constraints: { token: /[a-z0-9]{8}/ }
   post "trip/:token/rsvp" => "trips#rsvp", as: :trip_rsvp, constraints: { token: /[a-z0-9]{8}/ }

@@ -2,6 +2,7 @@
 # ranked by forecast snow. No accounts: each member is remembered by a cookie on their device.
 class Crew < ApplicationRecord
   has_many :trips, dependent: :destroy # before members: a trip points at the member who made it
+  has_many :ride_tags, dependent: :destroy # before members: a tag points at the member who sent it
   has_many :members, class_name: "CrewMember", dependent: :destroy
   has_many :push_subscriptions, dependent: :nullify
   # Optional: the one mountain this crew is about (a college crew that always goes to Telluride).

@@ -57,11 +57,13 @@ struct TrackView: View {
                 recorder.clearLastDay()
             }
             .task { await CrewDays.retryUnshared(); days = SkiDayStore.all() } // days that ended with no signal
+            .onReceive(NotificationCenter.default.publisher(for: .snowWayDaysChanged)) { _ in days = SkiDayStore.all() } // a friend's tag added one
             .onAppear {
                 days = SkiDayStore.all()
                 Analytics.screen("ski")
                 #if DEBUG
                 if ProcessInfo.processInfo.environment["SNOWWAY_REPLAY"] != nil { recorder.replayDemo() }
+                if ProcessInfo.processInfo.environment["SNOWWAY_DAY"] == "latest" { showing = SkiDayStore.all().first } // tests: open the newest day
                 #endif
             }
         }
@@ -386,7 +388,7 @@ struct DayRow: View {
             } else {
                 VStack(alignment: .trailing, spacing: 2) {
                     Text(Units.vertical(day.verticalM)).font(.subheadline.weight(.bold)).foregroundStyle(.white)
-                    Text("\(day.runs.count) \(day.runs.count == 1 ? "run" : "runs")").font(.footnote).foregroundStyle(Brand.label)
+                    Text("\(day.runCount) \(day.runCount == 1 ? "run" : "runs")").font(.footnote).foregroundStyle(Brand.label)
                 }
             }
         }
@@ -404,33 +406,42 @@ struct DayDetailView: View {
     @State private var confirmDelete = false
     @State private var resortMap: ResortTrailMap?
     @State private var rodeWith: [String]?
-    @State private var crews = CrewsStore()
-    @State private var startingCrew = false
+    @State private var tagging = false
+    @State private var tags: [SkiDay.Tag] = []
 
     private var tallestName: String? {
         day.runs.max { $0.verticalM < $1.verticalM }?.name
     }
 
-    // Rode with: crew members tagged automatically, and one tap to tag (invite) whoever else you skied with.
+    // Rode with: crew members tagged automatically, plus friends you tagged by text (invited until they open it).
     private var rodeWithCard: some View {
-        let names = rodeWith ?? []
+        let crewNames = rodeWith ?? []
+        let joinedNames = Set(crewNames.map { $0.lowercased() })
+        let invited = tags.filter { $0.joined != true && !joinedNames.contains($0.name.lowercased()) }
+        let joinedTags = tags.filter { $0.joined == true }.map { $0.joinedName ?? $0.name }.filter { !joinedNames.contains($0.lowercased()) }
+        let riders = crewNames + joinedTags
         return VStack(alignment: .leading, spacing: 10) {
             SectionLabel("Rode with")
             VStack(alignment: .leading, spacing: 14) {
-                if names.isEmpty {
-                    Text("Tag the friends you skied with. They get your crew link, and when you both record, SnowWay tags you together and puts your days side by side.")
+                if let by = day.taggedBy {
+                    Text("Added from \(by)'s tag. These are \(by)'s numbers.").font(.subheadline).foregroundStyle(Brand.label)
+                } else if riders.isEmpty && invited.isEmpty {
+                    Text("Tag the friends you skied with, even if they're not on SnowWay. They get a text with your day, and once they're in, your days show up together.")
                         .font(.subheadline).foregroundStyle(Brand.label)
-                } else {
-                    HStack(spacing: -8) {
-                        ForEach(names.prefix(5), id: \.self) { n in
-                            Text(String(n.prefix(1)).uppercased()).font(.subheadline.weight(.heavy)).foregroundStyle(Brand.ink)
-                                .frame(width: 36, height: 36).background(Brand.ice, in: Circle()).overlay(Circle().stroke(Brand.ink, lineWidth: 2))
-                        }
-                    }
-                    .accessibilityHidden(true)
-                    Text(names.formatted(.list(type: .and))).font(.body.weight(.semibold)).foregroundStyle(.white)
                 }
-                tagButton
+                if !riders.isEmpty || !invited.isEmpty {
+                    FlowLayout(spacing: 8, lineSpacing: 8) {
+                        ForEach(riders, id: \.self) { n in riderChip(n, invited: false) }
+                        ForEach(invited, id: \.token) { t in riderChip(t.name, invited: true) }
+                    }
+                }
+                if day.taggedBy == nil {
+                    Button { tagging = true; Analytics.capture("ski_day_tag", ["tagged": tags.count]) } label: {
+                        Label(riders.isEmpty && invited.isEmpty ? "Add who you rode with" : "Add someone else", systemImage: "person.badge.plus")
+                            .font(.headline).frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
+                }
             }
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -438,32 +449,31 @@ struct DayDetailView: View {
         }
     }
 
-    private func tagText(_ crew: CrewSummary) -> String {
-        let place = day.resort ?? "the mountain"
-        let when = Calendar.current.isDateInToday(day.start) ? "today" : day.start.formatted(.dateTime.weekday(.wide))
-        return "Fun riding \(place) with you \(when)! \(Units.vertical(day.verticalM)) down. Join our SnowWay crew so our days show up together: \(crew.url)"
+    private func riderChip(_ name: String, invited: Bool) -> some View {
+        HStack(spacing: 8) {
+            Text(String(name.prefix(1)).uppercased()).font(.caption.weight(.heavy)).foregroundStyle(invited ? .white : Brand.ink)
+                .frame(width: 28, height: 28).background(invited ? Color.white.opacity(0.14) : Brand.ice, in: Circle())
+            Text(name).font(.subheadline.weight(.semibold)).foregroundStyle(.white)
+            if invited { Text("invited").font(.caption.weight(.semibold)).foregroundStyle(Brand.muted) }
+        }
+        .padding(.leading, 4).padding(.trailing, 12).padding(.vertical, 4)
+        .background(.white.opacity(invited ? 0.05 : 0.1), in: Capsule())
+        .overlay(Capsule().strokeBorder(.white.opacity(invited ? 0.18 : 0), style: StrokeStyle(lineWidth: 1, dash: invited ? [3, 3] : [])))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(invited ? "\(name), invited" : name)
     }
 
-    @ViewBuilder private var tagButton: some View {
-        let label = Label("Tag who you rode with", systemImage: "person.badge.plus").font(.headline).frame(maxWidth: .infinity)
-        if crews.crews.count == 1, let crew = crews.crews.first {
-            ShareLink(item: tagText(crew)) { label }
-                .buttonStyle(PrimaryButtonStyle())
-                .simultaneousGesture(TapGesture().onEnded { Analytics.capture("ski_day_tag", ["crews": 1]) })
-        } else if crews.crews.count > 1 {
-            Menu {
-                ForEach(crews.crews) { crew in
-                    ShareLink(item: tagText(crew)) { Text(crew.name) }
-                }
-            } label: { label }
-                .buttonStyle(PrimaryButtonStyle())
-                .simultaneousGesture(TapGesture().onEnded { Analytics.capture("ski_day_tag", ["crews": crews.crews.count]) })
-        } else {
-            Button { startingCrew = true; Analytics.capture("ski_day_tag", ["crews": 0]) } label: {
-                Label("Start a crew and tag them", systemImage: "person.badge.plus").font(.headline).frame(maxWidth: .infinity)
-            }
-            .buttonStyle(PrimaryButtonStyle())
-        }
+    // Tags the friends haven't opened yet: ask whether they have now, and remember it on the day.
+    private func refreshTags() async {
+        let waiting = tags.filter { $0.joined != true }.map(\.token)
+        guard !waiting.isEmpty, let status = await RideTagAPI.status(waiting) else { return }
+        var any = false
+        for i in tags.indices { if let s = status[tags[i].token], s.joined, tags[i].joined != true { tags[i].joined = true; tags[i].joinedName = s.name; any = true } }
+        guard any else { return }
+        var updated = SkiDayStore.all().first { $0.id == day.id } ?? day
+        updated.tags = tags
+        SkiDayStore.save(updated)
+        changed()
     }
 
     var body: some View {
@@ -487,12 +497,14 @@ struct DayDetailView: View {
                         Text("\(Units.verticalUnit) down").font(.title3.weight(.bold)).foregroundStyle(Brand.label)
                     }
                     DayStatStrip(day: day)
+                    if day.taggedBy == nil { // a friend's tag has totals only: no runs or route to measure
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 10) {
                         ReportTile(value: Units.speed(day.topSpeedMS), title: "Top speed")
                         ReportTile(value: day.runs.map(\.verticalM).max().map(Units.vertical) ?? "–", title: "Tallest run",
                                    detail: tallestName)
                         ReportTile(value: day.peakElevationM.map(Units.vertical) ?? "–", title: "Highest point")
                         ReportTile(value: day.runs.map(\.distanceM).max().map(Units.distance) ?? "–", title: "Longest run")
+                    }
                     }
                     if let timeline = day.timeline, !timeline.isEmpty { DayTimeline(day: day, blocks: timeline).id("timeline") }
                     if !day.runs.isEmpty {
@@ -519,11 +531,13 @@ struct DayDetailView: View {
                             .glassCard(18)
                         }
                     }
-                    rodeWithCard
-                    Label(day.savedToHealth ? "Saved to Apple Health" : "Not in Apple Health (turn it on in Settings > Health)",
-                          systemImage: day.savedToHealth ? "heart.fill" : "heart.slash")
-                        .font(.footnote.weight(.semibold)).foregroundStyle(day.savedToHealth ? Brand.ice : Brand.muted)
-                    ShareLink(item: "\(day.resort ?? "\(day.sport.label) day"): \(Units.vertical(day.verticalM)) of vertical, \(day.runs.count) runs, top speed \(Units.speed(day.topSpeedMS)). Tracked with SnowWay https://snowway.app") {
+                    rodeWithCard.id("rodewith")
+                    if day.taggedBy == nil {
+                        Label(day.savedToHealth ? "Saved to Apple Health" : "Not in Apple Health (turn it on in Settings > Health)",
+                              systemImage: day.savedToHealth ? "heart.fill" : "heart.slash")
+                            .font(.footnote.weight(.semibold)).foregroundStyle(day.savedToHealth ? Brand.ice : Brand.muted)
+                    }
+                    ShareLink(item: "\(day.resort ?? "\(day.sport.label) day"): \(Units.vertical(day.verticalM)) of vertical, \(day.runCount) runs, top speed \(Units.speed(day.topSpeedMS)). Tracked with SnowWay https://snowway.app") {
                         Label("Share your day", systemImage: "square.and.arrow.up").font(.headline)
                             .frame(maxWidth: .infinity).padding(.vertical, 8)
                     }
@@ -540,24 +554,44 @@ struct DayDetailView: View {
             .task { if let slug = day.resortSlug { resortMap = await ResortTrailMap.load(slug) } }
             .task { // who you rode with: friends may have saved their day since this one
                 rodeWith = day.rodeWith
-                await crews.load()
+                tags = day.tags ?? []
+                await refreshTags()
                 if let rode = await CrewDays.share(day) {
                     rodeWith = rode
-                    var updated = day; updated.rodeWith = rode; updated.sharedWithCrews = true
+                    var updated = SkiDayStore.all().first { $0.id == day.id } ?? day
+                    updated.rodeWith = rode; updated.sharedWithCrews = true
                     SkiDayStore.save(updated)
                 }
             }
-            .sheet(isPresented: $startingCrew) {
-                NewCrewView { token in
-                    startingCrew = false
-                    guard token != nil else { return }
-                    Task { try? await Task.sleep(for: .seconds(1.5)); await crews.load(); if let rode = await CrewDays.share(day) { rodeWith = rode } }
+            .sheet(isPresented: $tagging) {
+                TagFriendSheet(day: day) { tag in
+                    tags.removeAll { $0.token == tag.token }
+                    tags.append(tag)
+                    var updated = SkiDayStore.all().first { $0.id == day.id } ?? day
+                    updated.tags = tags
+                    SkiDayStore.save(updated)
+                    changed()
                 }
             }
             #if DEBUG
-            .task { // SNOWWAY_SCROLL=day: screenshots of the lower half
-                if ProcessInfo.processInfo.environment["SNOWWAY_SCROLL"] == "day" {
+            .task { // SNOWWAY_SCROLL=day: screenshots of the lower half; =rodewith: the Rode with card
+                let env = ProcessInfo.processInfo.environment
+                // Tests: SNOWWAY_TAG=Sam tags a friend as if the text went out; SNOWWAY_SHEET=tag opens the tag sheet.
+                if let friend = env["SNOWWAY_TAG"], !(day.tags ?? []).contains(where: { $0.name == friend }) {
+                    let (made, _) = await RideTagAPI.create(name: friend, myName: Profile.shared.name.isEmpty ? "Justin" : Profile.shared.name, day: day)
+                    if let made {
+                        print("SNOWWAY_TAG_TOKEN \(made.tag.token)")
+                        tags.append(made.tag)
+                        var updated = SkiDayStore.all().first { $0.id == day.id } ?? day
+                        updated.tags = tags; SkiDayStore.save(updated)
+                    }
+                }
+                if env["SNOWWAY_SHEET"] == "tag" { try? await Task.sleep(for: .seconds(1)); tagging = true }
+                if env["SNOWWAY_SCROLL"] == "day" {
                     try? await Task.sleep(for: .seconds(1.5)); withAnimation { reader.scrollTo("timeline", anchor: .top) }
+                }
+                if env["SNOWWAY_SCROLL"] == "rodewith" {
+                    try? await Task.sleep(for: .seconds(2)); withAnimation { reader.scrollTo("rodewith", anchor: .center) }
                 }
             }
             #endif
@@ -744,9 +778,10 @@ struct DayStatStrip: View {
     let day: SkiDay
     var body: some View {
         HStack(spacing: 0) {
-            item("\(day.runs.count)", day.runs.count == 1 ? "run" : "runs")
+            item("\(day.runCount)", day.runCount == 1 ? "run" : "runs")
             Divider().frame(height: 34).overlay(.white.opacity(0.15))
-            item(Units.distance(day.movedM ?? day.skiDistanceM), "distance")
+            if day.taggedBy == nil { item(Units.distance(day.movedM ?? day.skiDistanceM), "distance") }
+            else { item(Units.speed(day.topSpeedMS), "top speed") }
             Divider().frame(height: 34).overlay(.white.opacity(0.15))
             item(Units.duration(day.end.timeIntervalSince(day.start)), "on the mountain")
         }

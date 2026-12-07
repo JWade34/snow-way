@@ -3,13 +3,28 @@
 class CrewSkiDay < ApplicationRecord
   belongs_to :crew_member
   belongs_to :resort, optional: true
+  has_many :ride_tags, dependent: :nullify
 
   SPORTS = %w[ski snowboard].freeze
   validates :day_id, presence: true, length: { maximum: 64 }, uniqueness: { scope: :crew_member_id }
   validates :sport, inclusion: { in: SPORTS }
+  validates :skied_on, :started_at, :ended_at, presence: true
   validates :vertical_m, numericality: { greater_than_or_equal_to: 0, less_than: 40_000 }
   validates :runs, numericality: { greater_than_or_equal_to: 0, less_than: 500 }
   validate { errors.add(:ended_at, "before start") if started_at && ended_at && ended_at < started_at }
+
+  # Saves a member's day from the app's form fields (re-sending the same day_id updates it). Check errors after.
+  def self.record(member, p)
+    day = member.ski_days.find_or_initialize_by(day_id: p[:day_id].to_s)
+    started = (Time.zone.parse(p[:started_at].to_s) rescue nil)
+    ended = (Time.zone.parse(p[:ended_at].to_s) rescue nil)
+    local_date = (Date.parse(p[:skied_on].to_s) rescue started&.to_date)
+    day.assign_attributes(resort: Resort.find_by(slug: p[:resort_slug].presence), started_at: started, ended_at: ended, skied_on: local_date,
+                          sport: p[:sport].presence_in(SPORTS) || "ski",
+                          vertical_m: p[:vertical_m].to_f, runs: p[:runs].to_i, top_speed_ms: p[:top_speed_ms].to_f)
+    day.save
+    day
+  end
 
   # Crew members (other than this one) who skied the same resort the same day, at overlapping times.
   def rode_with
