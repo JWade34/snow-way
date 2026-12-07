@@ -2,7 +2,7 @@ require "test_helper"
 require "minitest/mock"
 
 class PlaceWidgetTest < ActionDispatch::IntegrationTest
-  DAYS = (-2..6).map { |i| PlaceForecast::Day.new(Date.current + i, i == 1 ? 8.0 : 1.0) }
+  DAYS = (-2..6).map { |i| PlaceForecast::Day.new(date: Date.current + i, inches: i == 1 ? 8.0 : 1.0) }
 
   test "place widget shows the 7-day total and credits the SnowWay page" do
     PlaceForecast.stub(:for, DAYS) do

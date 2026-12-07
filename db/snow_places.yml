@@ -1,0 +1,41 @@
+# Snow forecast pages for places that aren't ski resorts (mountain passes, backcountry zones), at /<slug>-snow-forecast.
+# Every fact has a fetched source. station is a USDA SNOTEL site near the place (measured snow on the ground).
+thompson-pass:
+  name: Thompson Pass
+  state: Alaska
+  latitude: 61.1294
+  longitude: -145.7334
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Thompson%20Pass%2C%20Alaska
+  elevation_ft: 2678
+  checked_on: '2026-12-07'
+  intro: Thompson Pass is a 2,678-foot gap in the Chugach Mountains northeast of Valdez, Alaska, on the Richardson Highway.
+  facts:
+  - label: Average snowfall
+    text: About 500 inches a year, the most of any weather station in Alaska
+    source: https://en.wikipedia.org/wiki/Thompson_Pass
+  - label: Snowiest season
+    text: 974.1 inches in the winter of 1952-53, the Alaska record for one season at one place
+    source: https://en.wikipedia.org/wiki/Thompson_Pass
+  - label: Snowiest day
+    text: 62 inches on December 29, 1955, the Alaska record for one day
+    source: https://en.wikipedia.org/wiki/Thompson_Pass
+  - label: Elevation
+    text: 2,678 feet (816 meters)
+    source: https://en.wikipedia.org/wiki/Thompson_Pass
+  road: The Richardson Highway through Thompson Pass is the only road into Valdez. The state keeps a maintenance station in the pass to plow it year-round.
+  road_source: https://en.wikipedia.org/wiki/Thompson_Pass
+  road_conditions_url: https://511.alaska.gov/
+  station:
+    triplet: 1055:AK:SNTL
+    name: Upper Tsaina River
+    elevation_ft: 1730
+    miles: 5
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=1055
+  snowmobile_town: valdez
+  activities: Heli skiing, snowcat and sled skiing, and guided snowmobile tours run out of Valdez and the pass from late February to early May.
+  activities_source: https://blackopsvaldez.com/heli-skiing
+  sources:
+  - https://en.wikipedia.org/wiki/Thompson_Pass
+  - https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=1055:AK:SNTL&elements=SNWD&duration=DAILY
+  - https://blackopsvaldez.com/heli-skiing
+  - https://511.alaska.gov/

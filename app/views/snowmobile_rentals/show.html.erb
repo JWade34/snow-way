@@ -59,6 +59,9 @@
     <%= render "shared/inline_signup" %>
     <%= render "shared/faq", faqs: faqs, heading: "Snowmobiling in #{t.name}: questions" %>
 
+    <% SnowPlace.all.select { |sp| sp.data["snowmobile_town"] == t.slug }.each do |sp| %>
+      <p class="mb-6"><%= link_to "#{sp.name} weather and snow forecast", sp.path, class: "text-cyan-300 underline underline-offset-2" %>: 7-day snow, snow depth and road conditions.</p>
+    <% end %>
     <h2 class="text-lg font-bold mb-3">Snowmobile rentals nearby</h2>
     <p class="text-sm mb-6"><%= safe_join(t.nearby.map { |o| link_to("#{o.name} (~#{t.distance_to(o)} mi)", o.path, class: "text-cyan-300 underline underline-offset-2") }, " · ") %> · <%= link_to "All snowmobile rentals", snowmobile_rentals_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "Snowmobiling guide", "/guides/snowmobiling", class: "text-cyan-300 underline underline-offset-2" %></p>
 

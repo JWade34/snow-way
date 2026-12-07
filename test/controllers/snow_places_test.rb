@@ -1,0 +1,48 @@
+require "test_helper"
+require "minitest/mock"
+
+class SnowPlacesTest < ActionDispatch::IntegrationTest
+  DAYS = (-2..6).map { |i| PlaceForecast::Day.new(date: Date.current + i, inches: i == 1 ? 9.0 : 1.0, high_f: 25, low_f: 18, wind_mph: 12, code: 73) }
+  MEASURED = { depth: 40, on: Date.current - 1, since: Date.current - 8, was: 26 }
+
+  test "Thompson Pass page shows forecast, measured depth, records and FAQ" do
+    PlaceForecast.stub(:for, DAYS) do
+      SnowPlace.stub_any_instance_measured(MEASURED) { get "/thompson-pass-snow-forecast" }
+    end
+    assert_response :success
+    assert_select "h1", text: /Thompson Pass weather and snow forecast/
+    assert_select ".tldr", text: /15\.0" of snow is forecast/; assert_select ".tldr", text: /40 inches of snow on the ground/
+    assert_includes response.body, "974.1 inches"
+    assert_select "script[type='application/ld+json']", text: /How much snow does Thompson Pass get a year/
+    assert_select "a[href='/snowmobile-rentals/valdez']"
+  end
+
+  test "page still renders when the forecast and station are down" do
+    PlaceForecast.stub(:for, nil) do
+      SnowPlace.stub_any_instance_measured(nil) { get "/thompson-pass-snow-forecast" }
+    end
+    assert_response :success
+    assert_includes response.body, "The forecast is updating"
+  end
+
+  test "Valdez snowmobile page links the pass forecast and sitemap lists it" do
+    get "/snowmobile-rentals/valdez"
+    assert_select "a[href='/thompson-pass-snow-forecast']"
+    assert_includes SitePages.all_paths, "/thompson-pass-snow-forecast"
+  end
+
+  test "unknown places are not routed" do
+    get "/nowhere-snow-forecast"
+    assert_response :not_found
+  end
+end
+
+class SnowPlace
+  def self.stub_any_instance_measured(value)
+    original = instance_method(:measured)
+    define_method(:measured) { value }
+    yield
+  ensure
+    define_method(:measured, original)
+  end
+end
