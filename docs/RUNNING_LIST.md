@@ -1,6 +1,6 @@
 # SnowWay running list: everything we should do
 
-**Updated 2026-12-06.** One list for the season, in priority order. Claude updates it after every session.
+**Updated 2026-12-07.** One list for the season, in priority order. Claude updates it after every session.
 Owner: **J** = Justin, **C** = Claude. Step-by-step instructions for Justin's items stay in `docs/JUSTIN_TODO.md`.
 The why behind most items: `docs/marketing/2026-12-growth-plan.md`.
 
@@ -20,10 +20,30 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 | 8 | Season scoreboard in the Monday email (shares, crews, forecaster clicks, founding members) | C | Done 12/4 |
 | 9 | Delete `APNS_ENV` on Railway (pushes retry the test server first) | J | Waiting |
 | 10 | Google Play: wait for review. Claude then checks the pre-launch report | J then C | Submitted 12/4 |
-| 11 | Put the 2.0 server changes live: merge `native-ios` into main and push (the auto-mode check blocked Claude's push, so it's Justin's command or approval). No migrations | J | Ready, 339 tests green |
-| 12 | iPhone 2.0 to TestFlight, after #11: Claude points the app at snowway.app, archives and uploads; App Store privacy answers updated (email, product interaction); submit checklist | C then J | Waiting on #11 |
+| 11 | Put the 2.0 server changes live | C | Done: everything is on main and live (latest 12/7) |
+| 12 | **Ship iPhone 2.0 (Justin, 12/8):** test on the phone, run docs/app-store-submit-checklist.md, update App Privacy (crews get ski day totals; "rode with" sends a friend's first name, never phone numbers), archive and submit. Everything new after this goes in 2.1 | J | Building from main 12/8 |
 | 13 | Website matches the app (branch `web-match`, on top of `native-ios`). Crew, trip and Plan pages done (sky, glass cards, the week as bars, white buttons, who's in on top). Resort pages and homepage built but need Justin's OK (protected winners). After each ships: a week of PostHog (signups, affiliate clicks, crew and trip answers) and Search Console; A/B test the homepage and resort pages | C, J approves | Built 12/5, before/after screenshots sent |
 | 14 | Native home airport setting, and the resort screen's hour by hour, snow report and flights | C | Done 12/5 (1467e97 on `native-ios`): no web pages left in the app's main screens. Also fixed the review leftovers |
+
+## App: done 12/7, next for 2.1
+
+Done 12/7 (all on main, in the 2.0 build): Plan starts on next weekend from Sunday and labels the days its number
+covers; every tab's title row matches Powder's height, with the profile on every tab; "rode with" for friends not on
+SnowWay (Contacts or a typed name, a text with a snowway.app/r/ link, invited chips, the friend's app joins a small crew
+and adds the day; security review fixes done); install handoff by Apple's Paste button for crew, trip and ride tag
+links (no tracking SDK); email asks on your own day screen ("Where to ride next") and on the tag page for friends not on
+an iPhone; app signups record which card they came from. Signups were 10 in the last 30 days for 2,488 visitors (PostHog
+project 342148), so about 0.4%.
+
+| # | What | Owner | Status |
+|---|---|---|---|
+| A1 | Permission screens with a picture of the payoff (alerts preview, a crew map and vertical bars), Epic's best idea | C | Next |
+| A2 | Control Center and Action button "Start tracking"; resort name and distance on the Lock Screen tracker; a season widget | C | Next |
+| A3 | Logbook: one bar per day colored by resort; lifts ridden in the lifetime card | C | Next |
+| A4 | Plus Day Pass ($2.99, "get the year" prompt after the second) | J says go, then C | Waiting on Justin |
+| A5 | Email ask after buying Plus ("where should we send your season recap?") | C | When Plus is live |
+| A6 | Reported conditions like OnTheSnow (24-hour snow, base, lifts open) | C researches a permitted source first | Later |
+| A7 | Strava-style challenges (100K vertical, 5 mountains, crew vs crew) | C | Later, once enough people track (J 12/7: don't overload) |
 
 ## Next (before the January search peak)
 - **Remaining local ski areas (from Wikipedia's US list, 12/6):** 130 added 12/6. Still missing, each needs coordinates, lift elevations or a 2026-27 source before it can go in:
