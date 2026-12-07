@@ -94,7 +94,8 @@
     <% if pl.road %>
       <h2 class="text-xl font-bold mb-3">Driving <%= pl.town? ? "to " : "" %><%= pl.name %></h2>
       <p class="text-slate-300 mb-3"><%= pl.road %> <%= link_to "Source", pl.road_source, target: "_blank", rel: "nofollow noopener", class: "text-xs text-slate-400 underline" %></p>
-      <p class="mb-8"><a href="<%= pl.road_conditions_url %>" target="_blank" rel="noopener" class="inline-block bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 font-semibold"><%= road_label %> ↗</a></p>
+      <p class="<%= Highway.for_place(pl).any? ? "mb-3" : "mb-8" %>"><a href="<%= pl.road_conditions_url %>" target="_blank" rel="noopener" class="inline-block bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 font-semibold"><%= road_label %> ↗</a></p>
+      <% if (hws = Highway.for_place(pl)).any? %><p class="text-slate-300 mb-8">Driving the whole route? <%= safe_join(hws.map { |h| link_to("#{h.title_name} road conditions and snow forecast", h.path, class: "text-cyan-300 underline underline-offset-2") }, " · ") %></p><% end %>
     <% end %>
 
     <h2 class="text-xl font-bold mb-3"><%= pl.name %> snow facts</h2>

@@ -45,6 +45,11 @@
       </ul>
     <% end %>
 
+    <h2 class="text-xl font-bold mb-3">Road conditions by highway</h2>
+    <ul class="grid sm:grid-cols-2 gap-2 mb-10">
+      <% Highway.all.each do |h| %><li><%= link_to h.path, class: "block bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 rounded-lg px-4 py-2" do %><span class="font-semibold"><%= h.title_name %> road conditions</span> <span class="text-xs text-slate-400 block"><%= h.stops.map { |st| st.place.name }.to_sentence %></span><% end %></li><% end %>
+    </ul>
+
     <h2 class="text-xl font-bold mb-3">Pass conditions by state</h2>
     <% by_state.each do |state, list| %>
       <h3 class="font-bold mt-6 mb-2"><%= state %> mountain passes</h3>

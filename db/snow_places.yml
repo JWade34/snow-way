@@ -1705,3 +1705,236 @@ frazier-park:
   - https://en.wikipedia.org/wiki/Frazier_Park,_California
   - https://en.wikipedia.org/wiki/Tejon_Pass
   - https://quickmap.dot.ca.gov/
+
+lake-tahoe:
+  name: Lake Tahoe
+  state: California
+  town: true
+  latitude: 38.94
+  longitude: -119.9769
+  coords_source: https://en.wikipedia.org/wiki/South_Lake_Tahoe,_California
+  elevation_ft: 6237
+  checked_on: '2026-12-07'
+  intro: Lake Tahoe sits at 6,225 feet in the Sierra Nevada on the California-Nevada line. This forecast is for South Lake
+    Tahoe, the biggest town on the lake, at about 6,237 feet.
+  facts:
+  - label: Lake elevation
+    text: 6,225 feet, the largest alpine lake in North America
+    source: https://en.wikipedia.org/wiki/Lake_Tahoe
+  - label: Average snowfall
+    text: About 122 inches a year at Lake Tahoe Airport in South Lake Tahoe (sum of the 1991-2020 NOAA monthly normals)
+    source: https://en.wikipedia.org/wiki/South_Lake_Tahoe,_California
+  - label: Snowiest months
+    text: January (26.1 inches) and February (26.3 inches) at Lake Tahoe Airport (1991-2020 NOAA normals)
+    source: https://en.wikipedia.org/wiki/South_Lake_Tahoe,_California
+  - label: Depth
+    text: 1,645 feet at its deepest, the second deepest lake in the U.S. after Crater Lake
+    source: https://en.wikipedia.org/wiki/Lake_Tahoe
+  - label: Ski areas
+    text: 15 ski areas ring the lake. Heavenly, Sierra-at-Tahoe and Kirkwood are on the south side.
+    source: https://en.wikipedia.org/wiki/Lake_Tahoe
+  road: U.S. 50 links South Lake Tahoe with Sacramento over Echo Summit and with Carson City, Nevada. It often closes in
+    winter storms. State Route 89 runs up the west shore and State Route 28 runs along the north shore.
+  road_source: https://en.wikipedia.org/wiki/South_Lake_Tahoe,_California
+  road_conditions_url: https://quickmap.dot.ca.gov/
+  road_conditions_label: Caltrans QuickMap road conditions
+  station:
+    triplet: 473:CA:SNTL
+    name: Fallen Leaf
+    elevation_ft: 6250
+    miles: 4
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=473
+  resorts:
+  - heavenly
+  - sierra-at-tahoe
+  - kirkwood
+  - homewood
+  - palisades-tahoe
+  - northstar
+  - diamond-peak
+  - mt-rose
+  webcams_page: https://cwwp2.dot.ca.gov/vm/loc/d3/hwy50atskirun.htm
+  webcams_label: Caltrans US 50 South Lake Tahoe cameras
+  cams:
+  - label: US 50 at Ski Run Blvd, South Lake Tahoe
+    image: https://cwwp2.dot.ca.gov/data/d3/cctv/image/hwy50atskirun/hwy50atskirun.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d3/hwy50atskirun.htm
+    credit: Caltrans
+  - label: US 50 at Hwy 89, South Lake Tahoe
+    image: https://cwwp2.dot.ca.gov/data/d3/cctv/image/hwy50athwy89/hwy50athwy89.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d3/hwy50athwy89.htm
+    credit: Caltrans
+  - label: US 50 at Pioneer Trail, eastbound (Meyers)
+    image: https://cwwp2.dot.ca.gov/data/d3/cctv/image/pioneertrailed50eb1/pioneertrailed50eb1.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d3/pioneertrailed50eb1.htm
+    credit: Caltrans
+  sources:
+  - https://en.wikipedia.org/wiki/Lake_Tahoe
+  - https://en.wikipedia.org/wiki/South_Lake_Tahoe,_California
+  - https://quickmap.dot.ca.gov/
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=473
+
+denver:
+  name: Denver
+  state: Colorado
+  town: true
+  latitude: 39.74
+  longitude: -104.99
+  coords_source: https://en.wikipedia.org/wiki/Denver
+  elevation_ft: 5280
+  checked_on: '2026-12-07'
+  intro: Denver, the Mile High City, sits at 5,280 feet on the High Plains at the foot of the Rocky Mountains, about 12
+    miles east of the foothills.
+  facts:
+  - label: Elevation
+    text: 5,280 feet, exactly one mile, set by a benchmark on the steps of the State Capitol
+    source: https://en.wikipedia.org/wiki/Denver
+  - label: Average snowfall
+    text: 49.0 inches a year at Central Park, Denver (1991-2020 NOAA normals)
+    source: https://en.wikipedia.org/wiki/Denver
+  - label: Snowiest month
+    text: March, with 8.8 inches at Central Park (1991-2020 NOAA normals)
+    source: https://en.wikipedia.org/wiki/Denver
+  - label: Winter weather
+    text: Snow and cold snaps alternate with milder spells, thanks to warm Chinook winds off the mountains
+    source: https://en.wikipedia.org/wiki/Denver
+  road: Denver sits where Interstate 25 (north to south) meets Interstate 70 (east to west). I-70 is the main road west
+    into the mountains and the ski areas. CDOT posts chain and traction laws and closures on COtrip.
+  road_source: https://en.wikipedia.org/wiki/Denver
+  road_conditions_url: https://www.cotrip.org/
+  road_conditions_label: COtrip road conditions
+  webcams_page: https://www.cotrip.org/?layers=cameras&lat=39.74&lng=-104.99&zoom=12
+  webcams_label: COtrip (CDOT) Denver cameras
+  sources:
+  - https://en.wikipedia.org/wiki/Denver
+  - https://www.cotrip.org/
+
+sherman-summit:
+  name: Sherman Summit
+  state: Wyoming
+  latitude: 41.2364
+  longitude: -105.4366
+  coords_source: https://en.wikipedia.org/wiki/Sherman,_Wyoming
+  elevation_ft: 8640
+  checked_on: '2026-12-07'
+  intro: Sherman Summit, also called Sherman Hill Summit, is an 8,640-foot pass in the Laramie Mountains. It is the highest
+    point on Interstate 80, between Laramie and Cheyenne, Wyoming.
+  facts:
+  - label: Elevation
+    text: 8,640 feet, the highest point on all of Interstate 80
+    source: https://en.wikipedia.org/wiki/Sherman,_Wyoming
+  - label: Old Lincoln Highway summit
+    text: About 8,820 feet, just southwest of the I-80 summit, on the original Lincoln Highway and U.S. 30
+    source: https://en.wikipedia.org/wiki/Sherman,_Wyoming
+  - label: Landmark
+    text: The Abraham Lincoln Memorial Monument stands at the summit
+    source: https://en.wikipedia.org/wiki/Sherman,_Wyoming
+  road: Interstate 80 and U.S. 30 cross the Laramie Mountains at Sherman Summit, at exit 323 (Happy Jack Road, WYO 210).
+    WYDOT posts closures and conditions at wyoroad.info.
+  road_source: https://en.wikipedia.org/wiki/Interstate_80_in_Wyoming
+  road_conditions_url: https://www.wyoroad.info/
+  road_conditions_label: WYDOT road conditions (wyoroad.info)
+  station:
+    triplet: 1045:WY:SNTL
+    name: Crow Creek
+    elevation_ft: 8320
+    miles: 3
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=1045
+  webcams_page: https://www.wyoroad.info/highway/webcameras/view?site=I80Summit
+  webcams_label: WYDOT I-80 Summit cameras (MP 323)
+  sources:
+  - https://en.wikipedia.org/wiki/Sherman,_Wyoming
+  - https://en.wikipedia.org/wiki/Interstate_80_in_Wyoming
+  - https://www.wyoroad.info/
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=1045
+
+parleys-summit:
+  name: Parleys Summit
+  state: Utah
+  latitude: 40.7536
+  longitude: -111.6235
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Parleys%20Summit%2C%20Utah
+  elevation_ft: 7120
+  checked_on: '2026-12-07'
+  intro: Parleys Summit is the 7,120-foot pass at the top of Parleys Canyon, where Interstate 80 crosses the Wasatch
+    Mountains between Salt Lake City and Park City, Utah.
+  facts:
+  - label: Elevation
+    text: 7,120 feet, the highest point on I-80 in Utah
+    source: https://en.wikipedia.org/wiki/Parleys_Canyon
+  - label: Snowfall nearby
+    text: 152.9 inches a year at Snyderville, just east of the summit (sum of the 1991-2020 NOAA monthly normals)
+    source: https://en.wikipedia.org/wiki/Parleys_Canyon
+  - label: Wildlife bridge
+    text: A 320-foot wildlife overpass over I-80 near exit 140 was finished in December 2018
+    source: https://en.wikipedia.org/wiki/Parleys_Canyon
+  road: Interstate 80 climbs Parleys Canyon from Salt Lake City to the summit as a six-lane freeway, then drops toward Park
+    City. UDOT posts conditions and closures on UDOT Traffic.
+  road_source: https://en.wikipedia.org/wiki/Parleys_Canyon
+  road_conditions_url: https://udottraffic.utah.gov/
+  road_conditions_label: UDOT Traffic road conditions
+  station:
+    triplet: 684:UT:SNTL
+    name: Parleys Summit
+    elevation_ft: 7590
+    miles: 0
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=684
+  resorts:
+  - park-city
+  - deer-valley
+  webcams_page: https://udottraffic.utah.gov/map
+  webcams_label: UDOT Traffic cameras map
+  sources:
+  - https://en.wikipedia.org/wiki/Parleys_Canyon
+  - https://en.wikipedia.org/wiki/Interstate_80_in_Utah
+  - https://udottraffic.utah.gov/
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=684
+
+salt-lake-city:
+  name: Salt Lake City
+  state: Utah
+  town: true
+  latitude: 40.7608
+  longitude: -111.8911
+  coords_source: https://en.wikipedia.org/wiki/Salt_Lake_City
+  elevation_ft: 4265
+  checked_on: '2026-12-07'
+  intro: Salt Lake City sits at 4,265 feet in the Salt Lake Valley, at the foot of the Wasatch Mountains and the Big and
+    Little Cottonwood Canyon ski areas.
+  facts:
+  - label: Average snowfall
+    text: About 60 inches a year, falling on average from November 6 to April 18
+    source: https://en.wikipedia.org/wiki/Salt_Lake_City
+  - label: Lake-effect snow
+    text: The Great Salt Lake sets off lake-effect snow about 6 to 8 times a year, and some storms drop big totals
+    source: https://en.wikipedia.org/wiki/Salt_Lake_City
+  - label: Ski areas
+    text: Eight ski resorts lie within 50 miles. Alta, Brighton, Solitude and Snowbird are just southeast of the city.
+    source: https://en.wikipedia.org/wiki/Salt_Lake_City
+  - label: Elevation
+    text: 4,265 feet
+    source: https://en.wikipedia.org/wiki/Salt_Lake_City
+  road: Interstate 15 runs north to south through Salt Lake City. Interstate 80 runs west to the airport and east up Parleys
+    Canyon toward Park City. UDOT posts conditions and closures on UDOT Traffic.
+  road_source: https://en.wikipedia.org/wiki/Salt_Lake_City
+  road_conditions_url: https://udottraffic.utah.gov/
+  road_conditions_label: UDOT Traffic road conditions
+  station:
+    triplet: 972:UT:SNTL
+    name: Louis Meadow
+    elevation_ft: 6740
+    miles: 8
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=972
+  resorts:
+  - alta
+  - snowbird
+  - brighton
+  - solitude
+  - park-city
+  - deer-valley
+  webcams_page: https://udottraffic.utah.gov/map
+  webcams_label: UDOT Traffic cameras map
+  sources:
+  - https://en.wikipedia.org/wiki/Salt_Lake_City
+  - https://udottraffic.utah.gov/
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=972

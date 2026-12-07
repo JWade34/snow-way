@@ -1,0 +1,91 @@
+<% hw = @highway %>
+<% stops = hw.stops %>
+<% live = stops.select { |s| s.place.week.any? } %>
+<% top = live.max_by { |s| s.place.week_total } %>
+<% snowy = live.select { |s| s.place.week_total >= 1 }.sort_by { |s| -s.place.week_total } %>
+<% short = if top.nil?
+     nil
+   elsif snowy.empty?
+     "No significant snow is forecast in the next 7 days at the #{hw.title_name} mountain stretches SnowWay tracks (#{stops.map { |s| s.place.name }.to_sentence})."
+   else
+     "#{top.place.name} has the most snow forecast on #{hw.title_name} in the next 7 days: #{inches(top.place.week_total)}#{(b = top.place.biggest_day) && b.inches >= 1 ? ", the most on #{b.date.strftime("%A")}" : ""}.#{snowy.size > 1 ? " Also expect #{snowy.drop(1).first(3).map { |s| "#{inches(s.place.week_total)} at #{s.place.name}" }.to_sentence}." : ""}"
+   end %>
+<% phones = hw.states.select { |st| st["phone"] } %>
+<% faqs = [] %>
+<% faqs << { question: "Is it snowing on #{hw.title_name} this week?", answer: short } if short %>
+<% faqs << { question: "Where do I check #{hw.title_name} road conditions and closures?", answer: "For live closures and chain controls, use #{hw.states.map { |st| "#{st["label"]} (#{st["state"]})" }.to_sentence}.#{phones.any? ? " By phone: #{phones.map { |st| "#{st["state"]} #{st["phone"]}" }.to_sentence}." : ""} SnowWay adds the 7-day snow forecast and webcams for each mountain stretch." } %>
+<% hi = hw.facts.find { |f| f["label"] == "Highest point" } %>
+<% faqs << { question: "What is the highest point on #{hw.title_name}?", answer: "#{hi["text"]}." } if hi %>
+<% faqs << { question: "Are there webcams on #{hw.title_name}?", answer: "Yes. #{stops.select { |s| s.place.webcams? }.map { |s| s.place.name }.to_sentence} have official state DOT cameras, shown or linked on each SnowWay page below." } if stops.any? { |s| s.place.webcams? } %>
+<% content_for(:title, fit_title("#{hw.title_name} Road Conditions: Snow Forecast & Webcams by Pass | SnowWay", "#{hw.title_name} Road Conditions: Snow Forecast & Webcams | SnowWay", "#{hw.title_name} Road Conditions & Snow Forecast | SnowWay")) %>
+<% content_for(:description, "#{hw.title_name} road conditions in winter: #{short || "7-day snow forecast"} Webcams and official closure and chain-control links by state.".truncate(158, separator: " ")) %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "Article", "headline" => "#{hw.title_name} road conditions and snow forecast", "url" => absolute_url(hw.path), "author" => author_schema,
+          "publisher" => { "@id" => "https://snowway.app/#organization" }, "dateModified" => Date.current.iso8601,
+          "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
+        { "@type" => "ItemList", "name" => "#{hw.title_name} mountain stretches", "itemListElement" => stops.each_with_index.map { |s, i| { "@type" => "ListItem", "position" => i + 1, "name" => s.place.place, "url" => absolute_url(s.place.path) } } },
+        breadcrumb_schema([ [ "Mountain Pass Weather", "/mountain-pass-weather" ], [ "#{hw.title_name} road conditions", nil ] ]), faq_schema(faqs) ] }) %>
+<% end %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Mountain Pass Weather", "/mountain-pass-weather" ], [ "#{hw.title_name} road conditions", nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= hw.title_name %> road conditions and snow forecast</h1>
+    <%= render "shared/byline", date: Date.current %>
+    <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
+      <p class="text-slate-200 leading-relaxed"><strong>SnowWay's short answer:</strong> <%= short || "The forecast is updating." %> <%= hw.description %></p>
+      <p class="text-slate-400 text-xs mt-3">Snow forecast from Open-Meteo at each summit or town, updated every 6 hours. SnowWay doesn't post closures: check the state links below before you drive.</p>
+    </section>
+
+    <h2 class="text-xl font-bold mb-3">Live closures and chain controls</h2>
+    <ul class="grid sm:grid-cols-2 gap-2 mb-8">
+      <% hw.states.each do |st| %>
+        <li><a href="<%= st["url"] %>" target="_blank" rel="noopener" class="block bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg px-4 py-3"><span class="text-xs text-slate-400 block"><%= st["state"] %></span><span class="font-semibold"><%= st["label"] %> ↗</span><% if st["phone"] %><span class="block text-sm text-slate-300 mt-1">Phone: <%= st["phone"] %></span><% end %></a></li>
+      <% end %>
+    </ul>
+
+    <h2 class="text-xl font-bold mb-3"><%= hw.title_name %> snow forecast by mountain stretch</h2>
+    <ol class="space-y-3 mb-8">
+      <% stops.each do |s| %>
+        <% pl = s.place %>
+        <% cam = pl.cams.first %>
+        <li class="bg-slate-800/50 border border-slate-700 rounded-xl overflow-hidden">
+          <%= link_to pl.path, class: "flex flex-col sm:flex-row hover:bg-slate-700/40" do %>
+            <% if cam %><img src="<%= cam["image"] %>" alt="Live webcam: <%= cam["label"] %>" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="640" height="360" class="w-full sm:w-56 aspect-video object-cover bg-slate-900"><% end %>
+            <div class="flex-1 px-4 py-3">
+              <div class="flex justify-between gap-3">
+                <span><span class="font-semibold"><%= pl.name %></span> <span class="text-xs text-slate-400"><%= pl.data["state"] %> · <%= number_with_delimiter(pl.elevation_ft) %> ft</span></span>
+                <span class="text-cyan-300 font-bold whitespace-nowrap"><%= pl.week.any? ? inches(pl.week_total) : "–" %> <span class="text-xs text-slate-400 font-normal">7-day</span></span>
+              </div>
+              <% if s.note %><p class="text-sm text-slate-400 mt-1"><%= s.note %></p><% end %>
+              <p class="text-sm text-cyan-300 mt-1"><%= pl.webcams? ? "Forecast, webcams and snow depth" : "Forecast and snow depth" %> →</p>
+            </div>
+          <% end %>
+        </li>
+      <% end %>
+    </ol>
+
+    <%= render "shared/inline_signup", magnet: "powder-calendar", id: "highway-#{hw.slug}" %>
+
+    <h2 class="text-xl font-bold mt-10 mb-3"><%= hw.title_name %> winter facts</h2>
+    <div class="overflow-x-auto border border-slate-700 rounded-xl mb-8">
+      <table class="w-full text-sm">
+        <caption class="sr-only"><%= hw.title_name %> winter facts</caption>
+        <tbody class="divide-y divide-slate-800">
+          <% hw.facts.each do |f| %><tr><th scope="row" class="px-3 py-2 text-left text-slate-400 font-normal align-top w-2/5"><%= f["label"] %></th><td class="px-3 py-2 text-slate-200"><%= f["text"] %> <%= link_to "Source", f["source"], target: "_blank", rel: "nofollow noopener", class: "text-xs text-slate-400 underline" %></td></tr><% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <% others = Highway.all.reject { |h| h.slug == hw.slug } %>
+    <% if others.any? %>
+      <p class="text-slate-300 mb-8">More highways: <%= safe_join(others.map { |h| link_to("#{h.title_name} road conditions", h.path, class: "text-cyan-300 underline underline-offset-2") }, " · ") %> · <%= link_to "All mountain pass weather", "/mountain-pass-weather", class: "text-cyan-300 underline underline-offset-2" %></p>
+    <% end %>
+
+    <%= render "shared/faq", faqs: faqs, heading: "#{hw.title_name} road conditions: quick answers" %>
+
+    <h2 class="text-lg font-bold mt-10 mb-2">Sources</h2>
+    <ul class="text-xs text-slate-400 space-y-1 break-all"><% (hw.sources + hw.states.map { |st| st["url"] }).uniq.each do |s| %><li><%= link_to s.sub(%r{\Ahttps?://(www\.)?}, ""), s, target: "_blank", rel: "nofollow noopener", class: "underline" %></li><% end %></ul>
+  </main>
+</div>

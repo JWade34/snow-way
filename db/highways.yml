@@ -1,0 +1,203 @@
+# Highway road-conditions pages at /<slug>-road-conditions: the snow_places along each highway (west to east), each with its
+# live 7-day snow forecast and webcams, plus official state conditions links. Every fact has a fetched source.
+i-80:
+  name: I-80
+  title_name: "I-80"
+  description: I-80 crosses the Sierra Nevada at Donner Summit in California, the Wasatch at Parleys Summit in Utah, and
+    tops out at Sherman Summit in Wyoming, its highest point.
+  facts:
+  - label: Highest point
+    text: Sherman Summit, Wyoming, 8,640 feet, between Laramie and Cheyenne
+    source: https://en.wikipedia.org/wiki/Sherman,_Wyoming
+  - label: Donner Summit
+    text: I-80 crosses the Sierra crest at 7,239 feet westbound and 7,227 feet eastbound
+    source: https://en.wikipedia.org/wiki/Interstate_80_in_California
+  - label: California chain controls
+    text: When chain controls are on, cars need chains on the drive wheels unless they are 4WD with snow tires. In winter, trucks
+      must carry chains even when controls are off.
+    source: https://en.wikipedia.org/wiki/Interstate_80_in_California
+  - label: Parleys Summit
+    text: The highest point on I-80 in Utah, at the top of Parleys Canyon east of Salt Lake City
+    source: https://en.wikipedia.org/wiki/Parleys_Canyon
+  - label: Wyoming's "Snow Chi Minh Trail"
+    text: A snowstorm shut the 77 miles between Rawlins and Laramie four days after the last section opened in October 1970.
+      The stretch got its nickname from its harsh winter conditions.
+    source: https://en.wikipedia.org/wiki/Interstate_80_in_Wyoming
+  states:
+  - state: California
+    label: Caltrans QuickMap (I-80)
+    url: https://quickmap.dot.ca.gov/
+    phone: "1-800-427-7623"
+    phone_source: https://roads.dot.ca.gov/
+  - state: Nevada
+    label: NDOT road conditions (nvroads.com)
+    url: https://www.nvroads.com/
+  - state: Utah
+    label: UDOT Traffic
+    url: https://udottraffic.utah.gov/
+  - state: Wyoming
+    label: WYDOT road conditions (wyoroad.info)
+    url: https://www.wyoroad.info/
+    phone: "1-888-996-7623"
+    phone_source: https://www.wyoroad.info/
+  places:
+  - slug: donner-pass
+    note: I-80 crosses at Donner Summit, just north of the historic pass
+  - slug: truckee
+  - slug: salt-lake-city
+  - slug: parleys-summit
+  - slug: sherman-summit
+    note: Highest point on all of I-80
+  sources:
+  - https://en.wikipedia.org/wiki/Interstate_80
+  - https://en.wikipedia.org/wiki/Interstate_80_in_California
+  - https://en.wikipedia.org/wiki/Interstate_80_in_Utah
+  - https://en.wikipedia.org/wiki/Interstate_80_in_Wyoming
+  - https://en.wikipedia.org/wiki/Parleys_Canyon
+  - https://en.wikipedia.org/wiki/Sherman,_Wyoming
+
+highway-50:
+  name: U.S. Highway 50
+  title_name: "Highway 50"
+  description: US 50 climbs out of the American River canyon over Echo Summit into the Lake Tahoe Basin, and in Colorado
+    crosses the Continental Divide at Monarch Pass, its highest point.
+  facts:
+  - label: Highest point
+    text: Monarch Pass, Colorado, 11,312 feet, on the Continental Divide
+    source: https://en.wikipedia.org/wiki/U.S._Route_50_in_Colorado
+  - label: Echo Summit
+    text: 7,382 feet, where US 50 crosses the Sierra Nevada into the Tahoe Basin
+    source: https://en.wikipedia.org/wiki/Echo_Summit
+  - label: California chain controls
+    text: US 50 gets snow at higher elevations from fall to spring. Caltrans sets chain controls and checkpoints during and
+      after storms.
+    source: https://en.wikipedia.org/wiki/U.S._Route_50_in_California
+  - label: Winter closures
+    text: Highway 50 often closes in winter storms near South Lake Tahoe
+    source: https://en.wikipedia.org/wiki/South_Lake_Tahoe,_California
+  states:
+  - state: California
+    label: Caltrans QuickMap (US 50)
+    url: https://quickmap.dot.ca.gov/
+    phone: "1-800-427-7623"
+    phone_source: https://roads.dot.ca.gov/
+  - state: Nevada
+    label: NDOT road conditions (nvroads.com)
+    url: https://www.nvroads.com/
+  - state: Colorado
+    label: COtrip (CDOT)
+    url: https://www.cotrip.org/
+  places:
+  - slug: echo-summit
+  - slug: lake-tahoe
+    note: US 50 runs through South Lake Tahoe and along the southeast shore
+  - slug: monarch-pass
+    note: Highest point on US 50
+  sources:
+  - https://en.wikipedia.org/wiki/U.S._Route_50
+  - https://en.wikipedia.org/wiki/U.S._Route_50_in_California
+  - https://en.wikipedia.org/wiki/U.S._Route_50_in_Colorado
+  - https://en.wikipedia.org/wiki/Echo_Summit
+  - https://en.wikipedia.org/wiki/South_Lake_Tahoe,_California
+
+i-70:
+  name: I-70
+  title_name: "I-70"
+  description: West of Denver, I-70 climbs through the Rockies past the ski towns, through the Eisenhower Tunnel and over
+    Vail Pass.
+  facts:
+  - label: Highest point
+    text: The Eisenhower Tunnel, up to 11,158 feet, the highest point on the whole Interstate Highway System
+    source: https://en.wikipedia.org/wiki/Interstate_70_in_Colorado
+  - label: Vail Pass
+    text: 10,662 feet, between Copper Mountain and Vail
+    source: https://en.wikipedia.org/wiki/Vail_Pass
+  - label: Hazmat detour
+    text: Trucks with hazardous materials, or taller than 13 feet 11 inches, can't use the tunnel. They must take US 6 over
+      Loveland Pass, 800 feet higher.
+    source: https://en.wikipedia.org/wiki/Loveland_Pass
+  states:
+  - state: Colorado
+    label: COtrip (CDOT)
+    url: https://www.cotrip.org/
+  places:
+  - slug: vail-pass
+  - slug: loveland-pass
+    note: Loveland Pass is on US 6, not I-70. It is the detour over the Eisenhower Tunnel for hazmat trucks.
+  - slug: denver
+    note: I-70 meets I-25 in Denver
+  sources:
+  - https://en.wikipedia.org/wiki/Interstate_70_in_Colorado
+  - https://en.wikipedia.org/wiki/Vail_Pass
+  - https://en.wikipedia.org/wiki/Loveland_Pass
+  - https://en.wikipedia.org/wiki/Denver
+
+i-90:
+  name: I-90
+  title_name: "I-90"
+  description: I-90 crosses the Cascades at Snoqualmie Pass, the Idaho Panhandle at Fourth of July and Lookout passes, and
+    the Continental Divide in Montana at Homestake Pass.
+  facts:
+  - label: Snoqualmie Pass
+    text: I-90 crosses the Cascade crest at Snoqualmie Pass, near the Summit at Snoqualmie ski area
+    source: https://en.wikipedia.org/wiki/Interstate_90
+  - label: Lookout Pass
+    text: I-90 crosses the Bitterroot Range at Lookout Pass, on the Idaho-Montana line
+    source: https://en.wikipedia.org/wiki/Interstate_90
+  - label: Homestake Pass
+    text: I-90 crosses the Continental Divide at Homestake Pass, with a runaway truck ramp on the eastbound side
+    source: https://en.wikipedia.org/wiki/Interstate_90_in_Montana
+  - label: Montana
+    text: Montana has the longest stretch of I-90 of any state, almost 552 miles
+    source: https://en.wikipedia.org/wiki/Interstate_90
+  states:
+  - state: Washington
+    label: WSDOT Snoqualmie Pass report
+    url: https://wsdot.com/travel/real-time/mountainpasses/snoqualmie
+  - state: Idaho
+    label: Idaho 511
+    url: https://511.idaho.gov/
+  - state: Montana
+    label: MDT 511 travel info
+    url: https://www.mdt.mt.gov/travinfo/
+  places:
+  - slug: snoqualmie-pass
+  - slug: fourth-of-july-pass
+  - slug: lookout-pass
+    note: On the Idaho-Montana line
+  - slug: homestake-pass
+    note: Continental Divide crossing southeast of Butte
+  - slug: bozeman-pass
+  sources:
+  - https://en.wikipedia.org/wiki/Interstate_90
+  - https://en.wikipedia.org/wiki/Interstate_90_in_Montana
+  - https://en.wikipedia.org/wiki/Interstate_90_in_Idaho
+  - https://en.wikipedia.org/wiki/Interstate_90_in_Washington
+
+i-25:
+  name: I-25
+  title_name: "I-25"
+  description: I-25 runs along the east face of the Rockies through Denver and crosses Raton Pass on the Colorado-New Mexico
+    line.
+  facts:
+  - label: Raton Pass closures
+    text: Snowstorms sometimes close I-25 in both directions at Raton Pass in winter
+    source: https://en.wikipedia.org/wiki/Interstate_25
+  - label: Denver
+    text: I-25 meets I-70 in Denver, the main road west into the mountains
+    source: https://en.wikipedia.org/wiki/Denver
+  states:
+  - state: Colorado
+    label: COtrip (CDOT)
+    url: https://www.cotrip.org/
+  - state: New Mexico
+    label: NMDOT NMRoads
+    url: https://nmroads.com/
+  places:
+  - slug: denver
+  - slug: raton-pass
+    note: Colorado-New Mexico line
+  sources:
+  - https://en.wikipedia.org/wiki/Interstate_25
+  - https://en.wikipedia.org/wiki/Interstate_25_in_New_Mexico
+  - https://en.wikipedia.org/wiki/Denver
