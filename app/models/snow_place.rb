@@ -55,7 +55,9 @@ class SnowPlace
     key = "snow_place/#{slug}/measured/#{Date.current}"
     cached = Rails.cache.read(key)
     return (cached == :none ? nil : cached) unless cached.nil?
+    return if Rails.cache.read("snow_place/snotel_down") # one failure pauses lookups for every place
     value = fetch_measured
+    Rails.cache.write("snow_place/snotel_down", true, expires_in: 30.minutes) unless value || @no_data
     Rails.cache.write(key, value || :none, expires_in: value ? 3.hours : 30.minutes)
     value
   end
@@ -65,8 +67,9 @@ class SnowPlace
   def fetch_measured
     uri = URI("https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?" + { stationTriplets: station["triplet"], elements: "SNWD",
       duration: "DAILY", beginDate: (Date.current - 10).iso8601, endDate: Date.current.iso8601 }.to_query)
-    res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 3, read_timeout: 4) { |http| http.get(uri.request_uri) }
+    res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 2, read_timeout: 3) { |http| http.get(uri.request_uri) }
     return unless res.is_a?(Net::HTTPSuccess)
+    @no_data = true # the API answered; a station with no recent reading is not an outage
     values = Array(JSON.parse(res.body).dig(0, "data", 0, "values")).select { |v| v["value"].is_a?(Numeric) && v["value"] >= 0 }.sort_by { |v| v["date"] }
     return if values.empty?
     latest = values.last
