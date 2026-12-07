@@ -28,6 +28,12 @@ class SnowPlacesTest < ActionDispatch::IntegrationTest
   test "Valdez snowmobile page links the pass forecast and sitemap lists it" do
     get "/snowmobile-rentals/valdez"
     assert_select "a[href='/thompson-pass-snow-forecast']"
+    # Black Ops Valdez only runs guided trips (owner's request 12/6): no rental wording in the title or H1.
+    assert_select "h1", text: "Guided snowmobile tours and sled skiing in Valdez"
+    assert_select "title", text: /\AGuided Snowmobile Tours and Sled Skiing in Valdez/
+    assert_includes response.body, "Can you rent a snowmobile in Valdez?"
+    get "/snowmobile-rentals/jackson-hole"
+    assert_select "h1", text: /\ASnowmobile rentals in /
     assert_includes SitePages.all_paths, "/thompson-pass-snow-forecast"
   end
 

@@ -37,6 +37,10 @@ class SnowmobileTown
 
   def operators = Array(data["operators"]).select { |o| o.is_a?(Hash) && o["name"].present? && o["url"].present? }
   def rentals = operators.select { |o| %w[rental both].include?(o["kind"]) }
+  # A town whose operators only run guided trips can opt in with a `heading` (Valdez, at the operator's request 12/6):
+  # its title, H1 and FAQs then talk about tours, not rentals. Other towns keep the rental wording they rank for.
+  def tours_only? = rentals.empty? && data["heading"].present?
+  def heading = tours_only? ? data["heading"] : "Snowmobile rentals"
   def day_offers = operators.select { |o| o["per"] == "day" && o["price_from_usd"].to_f.positive? }.map { |o| o.merge("town" => name) }
   # Cheapest listed full day in this town, in USD, or in CAD for Canadian operators.
   def cheapest_day

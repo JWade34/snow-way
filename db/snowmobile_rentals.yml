@@ -2684,6 +2684,7 @@ greenville:
 valdez:
   name: Valdez
   state: Alaska
+  heading: Guided snowmobile tours and sled skiing
   latitude: 61.1299
   longitude: -146.3494
   coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Valdez%2C%20Alaska
