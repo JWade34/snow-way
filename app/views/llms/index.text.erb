@@ -76,7 +76,7 @@ As of <%= Date.current.strftime("%B %-d, %Y") %>. Full data with per-resort answ
 
 ## Ski passes <%= Date.current.year %>-<%= (Date.current.year + 1) % 100 %> (price, days, blackouts; checked <%= PassGuide.checked_on %>)
 <% PassGuide.all.each do |g| %><% m = g.main %>
-- [<%= g.name %>](https://snowway.app<%= g.path %>): <%= g.on_sale? ? "adult #{m["adult_price_usd"] ? "$#{m["adult_price_usd"]}" : "price not listed"}" : "sold out for the season (waitlist)" %>; <%= m["days"] %>
+- [<%= g.name %>](https://snowway.app<%= g.path %>): <%= g.on_sale? ? "adult #{m["adult_price_usd"] ? "$#{m["adult_price_usd"]}" : "price not listed"}" : m["off_sale_note"].present? ? "off sale for the season (final adult price $#{m["adult_price_usd"]})" : "sold out for the season (waitlist)" %>; <%= m["days"] %>
 <% end %>
 
 ## Best ski resorts (ranked by snow days, snowfall and vertical)

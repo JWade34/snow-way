@@ -45,6 +45,7 @@
     <section class="tldr mb-4 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed"><%= answer %></p>
     </section>
+    <%= render "shared/inline_signup", magnet: "powder-calendar", id: "pass-dates" %>
     <% unless epic.off_sale? %>
       <p class="mb-8 bg-amber-500/10 border border-amber-400/40 rounded-xl p-3 text-sm text-amber-100"><strong>Epic Pass deadline:</strong> <%= pluralize((epic.off_sale_after - Date.current).to_i + 1, "day") %> left to buy a <%= season %> Epic Pass (last day <%= day.(epic.off_sale_after) %>). See the <%= link_to "Epic Pass price page", epic.guide_path, class: "underline underline-offset-2" %>.</p>
     <% end %>
@@ -86,8 +87,6 @@
       <% end %>
     </div>
 
-    <%= render "shared/inline_signup", magnet: "powder-calendar", id: "pass-dates" %>
-
     <h2 class="text-xl font-bold mb-3">When to buy a <%= next_season %> pass</h2>
     <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-4">
       <li><strong class="text-white">Buy at launch in the spring.</strong> <%= PassPriceHistory.general.first["text"] %> In <%= season %>, Epic launched in early March and Ikon on March 12.</li>
@@ -100,7 +99,7 @@
 
     <h2 class="text-xl font-bold mb-3">Missed the pass deadline?</h2>
     <ul class="grid sm:grid-cols-2 gap-2 text-sm mb-10">
-      <li><%= link_to "Epic Day Pass: 1 to 7 days, sold until December 6", epic_day_pass_path, class: "block bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 hover:border-cyan-500 rounded-lg px-3 py-2 transition" %></li>
+      <li><%= link_to(epic.off_sale? ? "Epic Day Pass: off sale since December 6" : "Epic Day Pass: 1 to 7 days, sold until December 6", epic_day_pass_path, class: "block bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 hover:border-cyan-500 rounded-lg px-3 py-2 transition") %></li>
       <li><%= link_to "Ski pass blackout dates for #{season}", blackouts_path, class: "block bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 hover:border-cyan-500 rounded-lg px-3 py-2 transition" %></li>
       <li><%= link_to "Best time to book a ski trip: passes, tickets, lodging, flights", guide_path("best-time-to-book-a-ski-trip"), class: "block bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 hover:border-cyan-500 rounded-lg px-3 py-2 transition" %></li>
       <li><%= link_to "Ikon vs Epic: which pass's resorts have more snow", ikon_vs_epic_path, class: "block bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 hover:border-cyan-500 rounded-lg px-3 py-2 transition" %></li>

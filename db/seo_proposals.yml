@@ -121,3 +121,41 @@
   kind: content
   value: "Month page 'Where to stay in February' box under the short answer (same template change as December)."
   reason: "29 clicks, 0 affiliate clicks in 28 days."
+
+# Weekly loop 2026-12-07
+- path: /getting-there/los-angeles-to-mammoth
+  kind: title
+  value: "Los Angeles to Mammoth: How Far & Drive Time | SnowWay"
+  reason: "Position 8.9, 0.5% CTR on 1.3k impressions. Top queries are 'how far is mammoth from la' (38, position 9.6), 'la to mammoth drive time' (32, 7.8) and 'how far is mammoth from los angeles' (25, 8.5). Title now leads with 'how far' and 'drive time'; the description already gives the miles and hours."
+- path: /ikon-pass-resorts
+  kind: title
+  value: "Ikon Pass Resorts 2026-27: Full List & Snow Report | SnowWay"
+  reason: "Position 9.6, 0.9% CTR on 2.1k impressions. Queries: 'ikon pass resorts' (172, position 12.1), 'ikon snow report' (49, 7.6), 'ikon pass snow report' (23, 8.6). Adds the season and 'snow report', which the page is (7-day and 48h snow for every Ikon resort)."
+- path: /epic-pass-price
+  kind: content
+  value: "Epic Pass marked off sale (db/pass_guide.yml on_sale false, new off_sale_note). Page keeps the final price: title 'Epic Pass Price 2026-27: $1,245, Now Off Sale', short answer and first FAQ 'Can you still buy the Epic Pass for 2026-27?', an off-sale banner pointing to lift tickets and next season's sale dates, and the price table shows the final price marked off sale. Same handling in the OG card and llms.txt."
+  reason: "Fact fix plus SEO: 2.5k impressions, position 10.2, 0.2% CTR, and the page still said 'December 6 is the last day to buy' after the deadline. epicpass.com/passes/epic-pass.aspx (rendered 2026-12-07): 'PASSES ARE NOW OFF SALE. Passes are no longer available for the 2026/27 season. You can still save on Lift Tickets by buying in advance.'"
+- path: /epic-day-pass
+  kind: content
+  value: "Date-aware after December 6: title 'Epic Day Pass 2026-27: Price, Blackouts, Now Off Sale', description, short answer (went off sale, buy lift tickets in advance), FAQ 'Can you still buy an Epic Day Pass for 2026-27?' and the deadline bullet now in past tense, with the epicpass.com status source dated December 7. Also fixes a lowercase 'the' that started a sentence once the deadline passed."
+  reason: "1.4k impressions, position 9.3, 0.6% CTR; the title still advertised a 'Dec 6 Deadline' that had passed. Source: epicpass.com/passes/epic-day-pass.aspx (rendered 2026-12-07): 'PASSES ARE NOW OFF SALE. Passes are no longer available for the 2026/27 season.'"
+- path: /ikon-pass-price
+  kind: content
+  value: "Ikon Pass and Ikon Base prices re-verified: 'as listed on' date moves from November 24 / November 9 to December 7, 2026 (prices unchanged at $1,529 and $1,099)."
+  reason: "2.2k impressions, position 9.7, 0.2% CTR; queries 'ikon pass price' (99, position 12.1), 'how much is an ikon pass', 'ikon pass cost'. With Epic now off sale, Ikon is the pass people can still buy, so a current, dated price matters. Sources: ikonpass.com/en/shop-passes/ikon-pass ('From $1,529') and /ikon-base-pass ('From $1,099'), rendered 2026-12-07."
+- path: /epic-pass-resorts
+  kind: content
+  goal: citation
+  questions: ["which ski resorts are on the epic pass"]
+  value: "Direct answer at the top ('Which resorts are on the Epic Pass?': unlimited at 42 resorts, 37 in North America, plus Telluride, Resorts of the Canadian Rockies, Japan and 36 European partners with day limits), a new 'Every resort on the Epic Pass' table grouped by region and day limit, and the FAQ 'Which ski resorts are on the Epic Pass?' with the same answer and source."
+  reason: "AI citation gap: no engine cited Snow Way for 'which ski resorts are on the epic pass'; epicpass.com (15) and zrankings.com (5) were cited. Our page only listed the 39 resorts we forecast. Full list copied from epicpass.com/passes/epic-pass.aspx, rendered 2026-12-07."
+- path: /ski-resort-opening-dates
+  kind: content
+  goal: citation
+  questions: ["ski resort opening dates 2026"]
+  value: "Short answer and first FAQ now give the count (how many of the tracked resorts have opened as of the check date), the first opening, and the next three scheduled openings with dates, before the general mid-November to early December rule."
+  reason: "AI citation gap: no engine cited Snow Way for 'ski resort opening dates 2026'; google.com, cpr.org and onthesnow.com were cited. The old answer only named the earliest opener. Uses the sourced dates already in db/resort_facts.yml."
+- path: /when-do-ski-pass-prices-go-up
+  kind: content
+  value: "Powder Calendar email box moved from below the price tables (about 2.8 phone screens down) to right after the short answer. 'Missed the pass deadline?' link to the Epic Day Pass now says it's off sale since December 6."
+  reason: "Conversion: 19 search clicks, 0 signups, 0 affiliate clicks in 28 days; top of signups_last_week no_signups (19 clicks). Same box, moved up; no new CTA, nothing removed."

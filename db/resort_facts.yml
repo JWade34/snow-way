@@ -3,7 +3,7 @@
 # and when prices change (Epic prices rise after Nov 15). Unverified values stay null.
 checked_on: 2026-11-24
 # Opening dates and statuses are rechecked separately from pass prices.
-openings_checked_on: 2026-12-06
+openings_checked_on: 2026-12-07
 passes:
   epic:
     adult_price_usd: 1245
@@ -34,8 +34,8 @@ resorts:
     pass_source: https://www.ikonpass.com/en/destinations
     other_passes: []
     opening_date: 2026-11-28
-    opening_status: scheduled
-    opening_source: https://www.ikonpass.com/en/opening-closing-dates
+    opening_status: opened
+    opening_source: https://www.alaskasnewssource.com/2026/12/02/alyeska-resorts-upper-mountain-open-shredders/
   arizona-snowbowl:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
@@ -476,9 +476,9 @@ resorts:
     pass_note: 7 days on Ikon Pass; not on Ikon Base Pass
     pass_source: https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date: 2026-12-05
-    opening_status: scheduled
-    opening_source: https://www.ikonpass.com/en/opening-closing-dates
+    opening_date: 2026-12-02
+    opening_status: opened
+    opening_source: https://www.kpcw.org/ski-resorts/2026-12-02/deer-valley-welcomes-skiers-for-2026-2027-season
   park-city:
     pass: epic
     pass_note: Unlimited on Epic Pass; unlimited on Epic Local Pass excluding peak
@@ -562,9 +562,9 @@ resorts:
     pass_note: Unlimited on Epic Pass and Epic Local Pass
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx
     other_passes: []
-    opening_date: 2026-11-21
+    opening_date: 2026-12-12
     opening_status: delayed
-    opening_source: https://www.boston.com/travel/skiing/2026/11/27/some-ski-resorts-to-open-this-weekend-others-postponing-opening-day/
+    opening_source: https://www.wcax.com/2026/12/04/smugglers-notch-opens-skiing-with-several-other-resorts-deck/
   okemo:
     pass: epic
     pass_note: Unlimited on Epic Pass and Epic Local Pass
@@ -598,9 +598,9 @@ resorts:
       Dec 26-30, Jan 16-17, Feb 13-14)
     pass_source: https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date: 2026-11-25
-    opening_status: scheduled
-    opening_source: https://www.ikonpass.com/en/opening-closing-dates
+    opening_date: 2026-12-05
+    opening_status: opened
+    opening_source: https://www.wcax.com/2026/12/04/smugglers-notch-opens-skiing-with-several-other-resorts-deck/
   sugarbush:
     pass: ikon
     pass_note: Unlimited on Ikon Pass and Ikon Base Pass (Base has blackout dates
@@ -640,8 +640,8 @@ resorts:
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx
     other_passes: []
     opening_date: 2026-12-04
-    opening_status: scheduled
-    opening_source: https://news.vailresorts.com/2026-08-18-Is-Winter-About-to-Show-Off-Vail-Resorts-Announces-2026-27-Opening-Dates-as-Super-El-Nino-Builds-Anticipation-for-Great-Powder
+    opening_status: delayed
+    opening_source: https://snowbrains.com/stevens-pass-delays-december-4-opening-day/
   summit-at-snoqualmie:
     pass: ikon
     pass_note: 7 days on Ikon Pass, 5 on Ikon Base Pass
@@ -748,8 +748,8 @@ resorts:
     other_passes:
     - mountain_collective
     opening_date: 2026-12-05
-    opening_status: scheduled
-    opening_source: https://www.revelstokemountainresort.com/
+    opening_status: delayed
+    opening_source: https://www.revelstokemountainresort.com/whats-happening/events/opening-day/
   sun-peaks:
     pass: ikon
     pass_note: 7 days on Ikon Pass, 5 on Ikon Base Pass
@@ -757,8 +757,8 @@ resorts:
     other_passes:
     - mountain_collective
     opening_date: 2026-11-26
-    opening_status: delayed
-    opening_source: https://www.ikonpass.com/en/opening-closing-dates
+    opening_status: opened
+    opening_source: https://www.sunpeaksresort.com/explore/news-updates/winter-2026-27-operations-updates
   whistler-blackcomb:
     pass: epic
     pass_note: 'Unlimited on Epic Pass; Epic Local Pass: 10 total days combined across
@@ -783,8 +783,8 @@ resorts:
     other_passes:
     - mountain_collective
     opening_date: 2026-12-05
-    opening_status: scheduled
-    opening_source: https://www.ikonpass.com/en/opening-closing-dates
+    opening_status: opened
+    opening_source: https://www.lemassif.com/en
   mont-tremblant:
     pass: ikon
     pass_note: Unlimited on Ikon Pass and Ikon Base Pass (Base has blackout dates
@@ -792,8 +792,8 @@ resorts:
     pass_source: https://www.ikonpass.com/en/destinations
     other_passes: []
     opening_date: 2026-11-26
-    opening_status: scheduled
-    opening_source: https://www.ikonpass.com/en/opening-closing-dates
+    opening_status: opened
+    opening_source: https://www.tremblant.ca/mountain-village/mountain-report
   mont-sainte-anne:
     pass: epic
     pass_note: 'Partner resort (Resorts of the Canadian Rockies): 7 total days combined
@@ -1107,9 +1107,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date: 2026-12-05
-    opening_status: scheduled
-    opening_source: https://mix106radio.com/ixp/96/p/magic-mountain-2026-season-opening-date/
+    opening_date: 2026-12-12
+    opening_status: delayed
+    opening_source: https://www.wcax.com/2026/12/04/smugglers-notch-opens-skiing-with-several-other-resorts-deck/
   jiminy-peak:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
@@ -1142,8 +1142,8 @@ resorts:
     pass_source: https://www.ikonpass.com/en/destinations
     other_passes: []
     opening_date: 2026-11-28
-    opening_status: scheduled
-    opening_source: https://www.ikonpass.com/en/opening-closing-dates
+    opening_status: opened
+    opening_source: https://www.skigranitepeak.com/mountain-info/mountain-report
   mount-bohemia:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
@@ -1592,8 +1592,8 @@ resorts:
     pass_source: https://www.ikonpass.com/en/destinations
     other_passes: []
     opening_date: 2026-11-27
-    opening_status: scheduled
-    opening_source: https://www.ikonpass.com/en/opening-closing-dates
+    opening_status: delayed
+    opening_source: https://www.skisilverstar.com/the-mountain/weather-conditions/lift-trail-status/
   niseko-united:
     pass: ikon
     pass_note: 7 days on Ikon Pass, 5 on Ikon Base Pass (Niseko United); also 2 days
