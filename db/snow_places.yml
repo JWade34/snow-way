@@ -35,6 +35,17 @@ thompson-pass:
   snowmobile_town: valdez
   activities: Heli skiing, snowcat and sled skiing, and guided snowmobile tours run out of Valdez and the pass from late February to early May.
   activities_source: https://blackopsvaldez.com/heli-skiing
+  webcams_page: https://511.alaska.gov/map#Cameras-33
+  webcams_label: Alaska 511 Thompson Pass camera (Richardson Hwy MP 25.7)
+  cams:
+  - label: Richardson Hwy at Tsina River, MP 37
+    image: https://511.alaska.gov/map/Cctv/398
+    page: https://511.alaska.gov/map#Cameras-82
+    credit: Alaska DOT&PF (511)
+  - label: Richardson Hwy at Sheep Creek, MP 18.6
+    image: https://511.alaska.gov/map/Cctv/111
+    page: https://511.alaska.gov/map#Cameras-26
+    credit: Alaska DOT&PF (511)
   sources:
   - https://en.wikipedia.org/wiki/Thompson_Pass
   - https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=1055:AK:SNTL&elements=SNWD&duration=DAILY
@@ -74,6 +85,21 @@ snoqualmie-pass:
     source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=672
   resorts:
   - summit-at-snoqualmie
+  webcams_page: https://wsdot.com/travel/real-time/mountainpasses/snoqualmie
+  webcams_label: WSDOT Snoqualmie Pass cameras
+  cams:
+  - label: I-90 at Snoqualmie Summit (MP 52)
+    image: https://images.wsdot.wa.gov/sc/090VC05200.jpg
+    page: https://wsdot.com/travel/real-time/mountainpasses/snoqualmie
+    credit: WSDOT
+  - label: I-90 at East Snoqualmie Summit (MP 53.4)
+    image: https://images.wsdot.wa.gov/sc/090VC05347.jpg
+    page: https://wsdot.com/travel/real-time/mountainpasses/snoqualmie
+    credit: WSDOT
+  - label: I-90 at Hyak (MP 55.1)
+    image: https://images.wsdot.wa.gov/sc/090VC05517.jpg
+    page: https://wsdot.com/travel/real-time/mountainpasses/snoqualmie
+    credit: WSDOT
   sources:
   - https://en.wikipedia.org/wiki/Snoqualmie_Pass
   - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=672
@@ -107,6 +133,21 @@ stevens-pass:
     source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=791
   resorts:
   - stevens-pass
+  webcams_page: https://wsdot.com/travel/real-time/mountainpasses/stevens
+  webcams_label: WSDOT Stevens Pass cameras
+  cams:
+  - label: US 2 at West Stevens Pass, ski lodge (MP 64.3)
+    image: https://images.wsdot.wa.gov/nc/002vc06430.jpg
+    page: https://wsdot.com/travel/real-time/mountainpasses/stevens
+    credit: WSDOT
+  - label: US 2 at East Stevens Pass Summit (MP 64.6)
+    image: https://images.wsdot.wa.gov/nc/002vc06458.jpg
+    page: https://wsdot.com/travel/real-time/mountainpasses/stevens
+    credit: WSDOT
+  - label: US 2 at Big Windy (MP 63)
+    image: https://images.wsdot.wa.gov/nc/002vc06300.jpg
+    page: https://wsdot.com/travel/real-time/mountainpasses/stevens
+    credit: WSDOT
   sources:
   - https://en.wikipedia.org/wiki/Stevens_Pass
   - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=791
@@ -142,6 +183,21 @@ donner-pass:
   resorts:
   - sugar-bowl
   - boreal
+  webcams_page: https://cwwp2.dot.ca.gov/vm/loc/d3/hwy80atdonnersummit.htm
+  webcams_label: Caltrans I-80 Donner Summit camera
+  cams:
+  - label: I-80 at Donner Summit
+    image: https://cwwp2.dot.ca.gov/data/d3/cctv/image/hwy80atdonnersummit/hwy80atdonnersummit.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d3/hwy80atdonnersummit.htm
+    credit: Caltrans
+  - label: I-80 at Castle Peak
+    image: https://cwwp2.dot.ca.gov/data/d3/cctv/image/hwy80atcastlepeak/hwy80atcastlepeak.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d3/hwy80atcastlepeak.htm
+    credit: Caltrans
+  - label: I-80 at Kingvale, westbound
+    image: https://cwwp2.dot.ca.gov/data/d3/cctv/image/hwy80atkingvalewb/hwy80atkingvalewb.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d3/hwy80atkingvalewb.htm
+    credit: Caltrans
   sources:
   - https://en.wikipedia.org/wiki/Donner_Pass
   - https://en.wikipedia.org/wiki/Interstate_80_in_California
@@ -176,6 +232,21 @@ vail-pass:
   resorts:
   - vail
   - copper-mountain
+  webcams_page: https://www.cotrip.org/?layers=cameras&lat=39.531&lng=-106.217&zoom=12
+  webcams_label: COtrip (CDOT) Vail Pass cameras
+  cams:
+  - label: I-70 eastbound at Vail Pass Summit (MP 190.1)
+    image: https://cocam.carsprogram.org/Snapshots/070E19010CAM1RP1.flv.png
+    page: https://www.cotrip.org/?layers=cameras&lat=39.531&lng=-106.217&zoom=12
+    credit: CDOT
+  - label: I-70 westbound, 0.4 mi east of the summit (MP 190.45)
+    image: https://cocam.carsprogram.org/Snapshots/070W19045CAM1GP1.flv.png
+    page: https://www.cotrip.org/?layers=cameras&lat=39.531&lng=-106.217&zoom=12
+    credit: CDOT
+  - label: I-70 westbound, 0.7 mi west of the summit (MP 189.45)
+    image: https://cocam.carsprogram.org/Snapshots/070W18945CAM1RHS.flv.png
+    page: https://www.cotrip.org/?layers=cameras&lat=39.531&lng=-106.217&zoom=12
+    credit: CDOT
   sources:
   - https://en.wikipedia.org/wiki/Vail_Pass
   - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=415
@@ -212,6 +283,17 @@ wolf-creek-pass:
     source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=874
   resorts:
   - wolf-creek
+  webcams_page: https://www.cotrip.org/?layers=cameras&lat=37.483&lng=-106.802&zoom=12
+  webcams_label: COtrip (CDOT) Wolf Creek Pass cameras
+  cams:
+  - label: US 160, 0.5 mi east of Wolf Creek Ski Area (MP 168.2)
+    image: https://cocam.carsprogram.org/Cellular/160E16820CAM1RHS.jpg
+    page: https://www.cotrip.org/?layers=cameras&lat=37.483&lng=-106.802&zoom=12
+    credit: CDOT
+  - label: US 160, 2.6 mi west of Wolf Creek Ski Area (MP 165.15)
+    image: https://cocam.carsprogram.org/Snapshots/160E16515CAM1RHS.flv.png
+    page: https://www.cotrip.org/?layers=cameras&lat=37.483&lng=-106.802&zoom=12
+    credit: CDOT
   sources:
   - https://en.wikipedia.org/wiki/Wolf_Creek_Pass
   - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=874
@@ -250,6 +332,17 @@ loveland-pass:
   resorts:
   - loveland
   - arapahoe-basin
+  webcams_page: https://www.cotrip.org/?layers=cameras&lat=39.663&lng=-105.879&zoom=12
+  webcams_label: COtrip (CDOT) Loveland Pass cameras
+  cams:
+  - label: US 6, 2.5 mi west of Loveland Ski Area (MP 226.25)
+    image: https://cocam.carsprogram.org/Snapshots/006W22625CAM2RHS.flv.png
+    page: https://www.cotrip.org/?layers=cameras&lat=39.663&lng=-105.879&zoom=12
+    credit: CDOT
+  - label: I-70 westbound, 0.7 mi east of Eisenhower Tunnel (MP 215.9)
+    image: https://cocam.carsprogram.org/Snapshots/070W21590CAM1RHS.flv.png
+    page: https://www.cotrip.org/?layers=cameras&lat=39.663&lng=-105.879&zoom=12
+    credit: CDOT
   sources:
   - https://en.wikipedia.org/wiki/Loveland_Pass
   - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=602
@@ -283,6 +376,17 @@ berthoud-pass:
     source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=335
   resorts:
   - winter-park
+  webcams_page: https://www.cotrip.org/?layers=cameras&lat=39.798&lng=-105.777&zoom=12
+  webcams_label: COtrip (CDOT) Berthoud Pass area cameras
+  cams:
+  - label: US 40 at Berthoud Falls, looking south (MP 248.85)
+    image: https://cocam.carsprogram.org/Cellular/040W24885CAM1RHS-S.jpg
+    page: https://www.cotrip.org/?layers=cameras&lat=39.798&lng=-105.777&zoom=12
+    credit: CDOT
+  - label: US 40 at Berthoud Falls, looking west (MP 248.85)
+    image: https://cocam.carsprogram.org/Cellular/040W24885CAM1RHS-W.jpg
+    page: https://www.cotrip.org/?layers=cameras&lat=39.798&lng=-105.777&zoom=12
+    credit: CDOT
   sources:
   - https://en.wikipedia.org/wiki/Berthoud_Pass
   - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=335
@@ -314,6 +418,8 @@ teton-pass:
   resorts:
   - jackson-hole
   - grand-targhee
+  webcams_page: https://www.wyoroad.info/highway/webcameras/view?site=WYO22TetonPass
+  webcams_label: WYDOT WYO 22 Teton Pass cameras
   sources:
   - https://en.wikipedia.org/wiki/Teton_Pass
   - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=689
@@ -345,6 +451,17 @@ red-mountain-pass:
   resorts:
   - purgatory
   - telluride
+  webcams_page: https://www.cotrip.org/?layers=cameras&lat=37.898&lng=-107.712&zoom=12
+  webcams_label: COtrip (CDOT) Red Mountain Pass area cameras
+  cams:
+  - label: US 550, 2.2 mi north of Ironton, looking south (MP 87.95)
+    image: https://cocam.carsprogram.org/Cellular/550N08795CAM1RHS-S.jpg
+    page: https://www.cotrip.org/?layers=cameras&lat=37.898&lng=-107.712&zoom=12
+    credit: CDOT
+  - label: US 550, 2.2 mi north of Ironton, roadway (MP 87.95)
+    image: https://cocam.carsprogram.org/Cellular/550N08795CAM1RHS-Roadway.jpg
+    page: https://www.cotrip.org/?layers=cameras&lat=37.898&lng=-107.712&zoom=12
+    credit: CDOT
   sources:
   - https://en.wikipedia.org/wiki/Red_Mountain_Pass
   - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=713
@@ -373,6 +490,21 @@ rogers-pass:
   resorts:
   - revelstoke
   - kicking-horse
+  webcams_page: https://www.drivebc.ca/cameras/101
+  webcams_label: DriveBC Rogers Pass camera (Highway 1)
+  cams:
+  - label: Highway 1 at Rogers Pass, looking east
+    image: https://www.drivebc.ca/images/101.jpg
+    page: https://www.drivebc.ca/cameras/101
+    credit: DriveBC
+  - label: Highway 1 at Jack McDonald Snowshed, looking east
+    image: https://www.drivebc.ca/images/159.jpg
+    page: https://www.drivebc.ca/cameras/159
+    credit: DriveBC
+  - label: Highway 1 at Jack McDonald Snowshed, looking west
+    image: https://www.drivebc.ca/images/1161.jpg
+    page: https://www.drivebc.ca/cameras/1161
+    credit: DriveBC
   sources:
   - https://en.wikipedia.org/wiki/Rogers_Pass_(British_Columbia)
   - https://www.drivebc.ca/
@@ -403,6 +535,21 @@ santiam-pass:
     source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=526
   resorts:
   - hoodoo
+  webcams_page: https://tripcheck.com/Pages/Mountain-Passes/santiam-pass
+  webcams_label: ODOT TripCheck Santiam Pass cameras
+  cams:
+  - label: US 20 at Santiam Pass
+    image: https://tripcheck.com/RoadCams/cams/Santiam%20Pass_pid2728.JPG
+    page: https://tripcheck.com/Pages/Mountain-Passes/santiam-pass
+    credit: ODOT TripCheck
+  - label: US 20 at Santiam Pass, westbound
+    image: https://tripcheck.com/RoadCams/cams/Santiam%20Pass%20WB_pid5258.jpg
+    page: https://tripcheck.com/Pages/Mountain-Passes/santiam-pass
+    credit: ODOT TripCheck
+  - label: US 20 at Santiam Junction
+    image: https://tripcheck.com/RoadCams/cams/US20%20at%20Santiam%20Jct_pid1675.JPG
+    page: https://tripcheck.com/Pages/Mountain-Passes/santiam-pass
+    credit: ODOT TripCheck
   sources:
   - https://en.wikipedia.org/wiki/Santiam_Pass
   - https://tripcheck.com/
@@ -430,6 +577,21 @@ siskiyou-pass:
   road_conditions_url: https://tripcheck.com/
   road_conditions_label: ODOT TripCheck road conditions
   resorts: []
+  webcams_page: https://tripcheck.com/Pages/Mountain-Passes/siskiyou-summit
+  webcams_label: ODOT TripCheck Siskiyou Summit cameras
+  cams:
+  - label: I-5 at Siskiyou Summit
+    image: https://tripcheck.com/RoadCams/cams/I-5%20at%20Siskiyou%20Summit%20S_pid4690.jpg
+    page: https://tripcheck.com/Pages/Mountain-Passes/siskiyou-summit
+    credit: ODOT TripCheck
+  - label: I-5 at Exit 6 near Siskiyou Summit
+    image: https://tripcheck.com/RoadCams/cams/I-5atExit6_pid625.jpg
+    page: https://tripcheck.com/Pages/Mountain-Passes/siskiyou-summit
+    credit: ODOT TripCheck
+  - label: I-5 at Crowson Rd chain-up area
+    image: https://tripcheck.com/RoadCams/cams/Siskiyou%20Chain%20Up%20Area%20N_pid2515.JPG
+    page: https://tripcheck.com/Pages/Mountain-Passes/siskiyou-summit
+    credit: ODOT TripCheck
   sources:
   - https://en.wikipedia.org/wiki/Siskiyou_Summit
   - https://tripcheck.com/
@@ -459,6 +621,13 @@ white-pass:
     source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=863
   resorts:
   - white-pass
+  webcams_page: https://wsdot.com/travel/real-time/mountainpasses/white
+  webcams_label: WSDOT White Pass cameras
+  cams:
+  - label: US 12 at White Pass Summit (MP 150.9)
+    image: https://images.wsdot.wa.gov/sc/012vc15095.jpg
+    page: https://wsdot.com/travel/real-time/mountainpasses/white
+    credit: WSDOT
   sources:
   - https://en.wikipedia.org/wiki/White_Pass_(Washington)
   - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=863
@@ -489,6 +658,21 @@ lookout-pass:
     source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=594
   resorts:
   - lookout-pass
+  webcams_page: https://511.idaho.gov/map#Cameras-381
+  webcams_label: Idaho 511 I-90 Lookout Pass cameras
+  cams:
+  - label: I-90 at Lookout Pass, view 1
+    image: https://511.idaho.gov/map/Cctv/518
+    page: https://511.idaho.gov/map#Cameras-381
+    credit: Idaho Transportation Department (511)
+  - label: I-90 at Lookout Pass, view 2
+    image: https://511.idaho.gov/map/Cctv/519
+    page: https://511.idaho.gov/map#Cameras-381
+    credit: Idaho Transportation Department (511)
+  - label: I-90 at Lookout Pass, view 3
+    image: https://511.idaho.gov/map/Cctv/520
+    page: https://511.idaho.gov/map#Cameras-381
+    credit: Idaho Transportation Department (511)
   sources:
   - https://511.idaho.gov/
   - https://en.wikipedia.org/wiki/Lookout_Pass
@@ -518,6 +702,17 @@ lolo-pass:
     miles: 0
     source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=588
   resorts: []
+  webcams_page: https://511.idaho.gov/map#Cameras-358
+  webcams_label: Idaho 511 US-12 Lolo Pass cameras
+  cams:
+  - label: US 12 at Lolo Pass, view 1
+    image: https://511.idaho.gov/map/Cctv/477
+    page: https://511.idaho.gov/map#Cameras-358
+    credit: Idaho Transportation Department (511)
+  - label: US 12 at Lolo Pass, view 2
+    image: https://511.idaho.gov/map/Cctv/478
+    page: https://511.idaho.gov/map#Cameras-358
+    credit: Idaho Transportation Department (511)
   sources:
   - https://en.wikipedia.org/wiki/Lolo_Pass_(Idaho–Montana)
   - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=588
@@ -547,6 +742,13 @@ blewett-pass:
     miles: 5
     source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=352
   resorts: []
+  webcams_page: https://wsdot.com/travel/real-time/mountainpasses/blewett
+  webcams_label: WSDOT Blewett Pass cameras
+  cams:
+  - label: US 97 at Blewett Pass Summit (MP 163.8)
+    image: https://images.wsdot.wa.gov/nc/097vc16375.jpg
+    page: https://wsdot.com/travel/real-time/mountainpasses/blewett
+    credit: WSDOT
   sources:
   - https://en.wikipedia.org/wiki/Blewett_Pass
   - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=352
@@ -582,6 +784,21 @@ government-camp:
   - mount-hood-skibowl
   - timberline
   - mt-hood-meadows
+  webcams_page: https://tripcheck.com/Pages/Mountain-Passes/mt-hood
+  webcams_label: ODOT TripCheck Mt. Hood (US 26) cameras
+  cams:
+  - label: US 26 at Government Camp
+    image: https://tripcheck.com/RoadCams/cams/GovernmentCamp_pid624.jpg
+    page: https://tripcheck.com/Pages/Mountain-Passes/mt-hood
+    credit: ODOT TripCheck
+  - label: US 26 at Government Camp maintenance station
+    image: https://tripcheck.com/RoadCams/cams/US26%20at%20Govn%20Camp%20Maint_pid1899.JPG
+    page: https://tripcheck.com/Pages/Mountain-Passes/mt-hood
+    credit: ODOT TripCheck
+  - label: US 26 at Ski Bowl West, eastbound
+    image: https://tripcheck.com/RoadCams/cams/US26%20at%20Ski%20Bowl%20West%20EB_pid4117.jpg
+    page: https://tripcheck.com/Pages/Mountain-Passes/mt-hood
+    credit: ODOT TripCheck
   sources:
   - https://en.wikipedia.org/wiki/Government_Camp,_Oregon
   - https://tripcheck.com/
@@ -612,6 +829,21 @@ willamette-pass:
     source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=388
   resorts:
   - willamette-pass
+  webcams_page: https://tripcheck.com/Pages/Mountain-Passes/willamette-pass
+  webcams_label: ODOT TripCheck Willamette Pass cameras
+  cams:
+  - label: OR 58 at Willamette Pass
+    image: https://tripcheck.com/RoadCams/cams/Willamette%20Pass_pid3351.JPG
+    page: https://tripcheck.com/Pages/Mountain-Passes/willamette-pass
+    credit: ODOT TripCheck
+  - label: OR 58 at Willamette Pass, second view
+    image: https://tripcheck.com/RoadCams/cams/WillamettePass_pid658.jpg
+    page: https://tripcheck.com/Pages/Mountain-Passes/willamette-pass
+    credit: ODOT TripCheck
+  - label: OR 58 at Salt Creek Tunnel, eastbound
+    image: https://tripcheck.com/RoadCams/cams/ORE58%20at%20Salt%20Creek%20Tunnel%20EB_pid3025.JPG
+    page: https://tripcheck.com/Pages/Mountain-Passes/willamette-pass
+    credit: ODOT TripCheck
   sources:
   - https://en.wikipedia.org/wiki/Willamette_Pass
   - https://tripcheck.com/
@@ -637,6 +869,21 @@ cajon-pass:
   road_conditions_url: https://quickmap.dot.ca.gov/
   road_conditions_label: Caltrans QuickMap road conditions
   resorts: []
+  webcams_page: https://cwwp2.dot.ca.gov/vm/loc/d8/i15592forestservas.htm
+  webcams_label: Caltrans I-15 Cajon Pass cameras
+  cams:
+  - label: I-15 at Forest Service access, near the summit
+    image: https://cwwp2.dot.ca.gov/data/d8/cctv/image/i15592forestservas/i15592forestservas.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d8/i15592forestservas.htm
+    credit: Caltrans
+  - label: I-15 at Oak Hill Rd
+    image: https://cwwp2.dot.ca.gov/data/d8/cctv/image/i15593atoakhillrd/i15593atoakhillrd.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d8/i15593atoakhillrd.htm
+    credit: Caltrans
+  - label: I-15 at Brake Check Rd
+    image: https://cwwp2.dot.ca.gov/data/d8/cctv/image/i15666brakecheckrd/i15666brakecheckrd.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d8/i15666brakecheckrd.htm
+    credit: Caltrans
   sources:
   - https://en.wikipedia.org/wiki/Cajon_Pass
   - https://quickmap.dot.ca.gov/
@@ -666,6 +913,17 @@ monarch-pass:
     source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=701
   resorts:
   - monarch-mountain
+  webcams_page: https://www.cotrip.org/?layers=cameras&lat=38.497&lng=-106.326&zoom=12
+  webcams_label: COtrip (CDOT) Monarch Pass cameras
+  cams:
+  - label: US 50 at Monarch Pass, looking east (MP 199.35)
+    image: https://cocam.carsprogram.org/Cellular/050W19935CAM1RHS-E.jpg
+    page: https://www.cotrip.org/?layers=cameras&lat=38.497&lng=-106.326&zoom=12
+    credit: CDOT
+  - label: US 50 at Monarch Pass, looking west (MP 199.35)
+    image: https://cocam.carsprogram.org/Cellular/050W19935CAM1RHS-W.jpg
+    page: https://www.cotrip.org/?layers=cameras&lat=38.497&lng=-106.326&zoom=12
+    credit: CDOT
   sources:
   - https://en.wikipedia.org/wiki/Monarch_Pass
   - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=701
@@ -689,6 +947,13 @@ raton-pass:
   road_conditions_url: https://nmroads.com/
   road_conditions_label: NMRoads road conditions
   resorts: []
+  webcams_page: https://www.cotrip.org/?layers=cameras&lat=36.99&lng=-104.48&zoom=12
+  webcams_label: COtrip (CDOT) I-25 Raton Pass camera
+  cams:
+  - label: I-25 southbound, 0.4 mi north of the New Mexico line (MP 0.4)
+    image: https://cocam.carsprogram.org/Snapshots/025S00040CAM1RHS.flv.png
+    page: https://www.cotrip.org/?layers=cameras&lat=36.99&lng=-104.48&zoom=12
+    credit: CDOT
   sources:
   - https://en.wikipedia.org/wiki/Raton_Pass
   - https://nmroads.com/
@@ -714,6 +979,17 @@ la-veta-pass:
   road_conditions_url: https://www.cotrip.org/
   road_conditions_label: COtrip road conditions
   resorts: []
+  webcams_page: https://www.cotrip.org/?layers=cameras&lat=37.611&lng=-105.205&zoom=12
+  webcams_label: COtrip (CDOT) La Veta Pass cameras
+  cams:
+  - label: US 160 at La Veta Pass, looking east (MP 278.4)
+    image: https://cocam.carsprogram.org/Cellular/160W27840CAM1RHS-E.jpg
+    page: https://www.cotrip.org/?layers=cameras&lat=37.611&lng=-105.205&zoom=12
+    credit: CDOT
+  - label: US 160 at La Veta Pass, looking west (MP 278.4)
+    image: https://cocam.carsprogram.org/Cellular/160W27840CAM1RHS-W.jpg
+    page: https://www.cotrip.org/?layers=cameras&lat=37.611&lng=-105.205&zoom=12
+    credit: CDOT
   sources:
   - https://en.wikipedia.org/wiki/La_Veta_Pass
   - https://www.cotrip.org/
@@ -743,6 +1019,21 @@ echo-summit:
     source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=463
   resorts:
   - sierra-at-tahoe
+  webcams_page: https://cwwp2.dot.ca.gov/vm/loc/d3/hwy50atechosummit.htm
+  webcams_label: Caltrans US 50 Echo Summit camera
+  cams:
+  - label: US 50 at Echo Summit
+    image: https://cwwp2.dot.ca.gov/data/d3/cctv/image/hwy50atechosummit/hwy50atechosummit.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d3/hwy50atechosummit.htm
+    credit: Caltrans
+  - label: US 50 at Sierra-at-Tahoe, eastbound
+    image: https://cwwp2.dot.ca.gov/data/d3/cctv/image/hwy50atsierraeb/hwy50atsierraeb.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d3/hwy50atsierraeb.htm
+    credit: Caltrans
+  - label: US 50 at Meyers
+    image: https://cwwp2.dot.ca.gov/data/d3/cctv/image/hwy50atmeyers/hwy50atmeyers.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d3/hwy50atmeyers.htm
+    credit: Caltrans
   sources:
   - https://en.wikipedia.org/wiki/Echo_Summit
   - https://quickmap.dot.ca.gov/
@@ -832,6 +1123,8 @@ big-bear:
   resorts:
   - snow-summit
   - bear-mountain
+  webcams_page: https://www.bigbearmountainresort.com/webcams
+  webcams_label: Big Bear Mountain Resort webcams
   sources:
   - https://en.wikipedia.org/wiki/Big_Bear_Lake,_California
   - https://quickmap.dot.ca.gov/
@@ -864,7 +1157,551 @@ flagstaff:
     source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=1121
   resorts:
   - arizona-snowbowl
+  webcams_page: https://az511.gov/map#Cameras-649
+  webcams_label: AZ511 (ADOT) Flagstaff cameras
+  cams:
+  - label: US 180 at Columbus Ave, Flagstaff
+    image: https://az511.gov/map/Cctv/707
+    page: https://az511.gov/map#Cameras-658
+    credit: ADOT (AZ511)
+  - label: I-40 eastbound at Flagstaff (MP 199.6)
+    image: https://az511.gov/map/Cctv/697
+    page: https://az511.gov/map#Cameras-649
+    credit: ADOT (AZ511)
+  - label: I-17 southbound at Flagstaff (MP 334.7)
+    image: https://az511.gov/map/Cctv/1485
+    page: https://az511.gov/map#Cameras-1317
+    credit: ADOT (AZ511)
   sources:
   - https://en.wikipedia.org/wiki/Flagstaff,_Arizona
   - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=1121
   - https://www.az511.gov/
+
+truckee:
+  name: Truckee
+  state: California
+  town: true
+  latitude: 39.3569
+  longitude: -120.185
+  coords_source: https://en.wikipedia.org/wiki/Truckee,_California
+  elevation_ft: 6152
+  checked_on: '2026-12-07'
+  intro: Truckee is a mountain town in Nevada County, California, in the Sierra Nevada near Donner Lake, on Interstate 80.
+  facts:
+  - label: Average snowfall
+    text: 206.6 inches a year, the fifth-snowiest city in the United States
+    source: https://en.wikipedia.org/wiki/Truckee,_California
+  - label: Snowiest season
+    text: 444.3 inches between July 1951 and June 1952
+    source: https://en.wikipedia.org/wiki/Truckee,_California
+  - label: Snowiest day
+    text: 34 inches on February 17, 1990
+    source: https://en.wikipedia.org/wiki/Truckee,_California
+  - label: Elevation
+    text: 6,152 feet
+    source: https://en.wikipedia.org/wiki/Truckee,_California
+  road: Interstate 80 runs west to east through Truckee. State Route 89 runs north to south and State Route 267 starts in
+    town. Caltrans posts chain controls and closures on QuickMap.
+  road_source: https://en.wikipedia.org/wiki/Truckee,_California
+  road_conditions_url: https://quickmap.dot.ca.gov/
+  road_conditions_label: Caltrans QuickMap road conditions
+  station:
+    triplet: 834:CA:SNTL
+    name: 'Truckee #2'
+    elevation_ft: 6500
+    miles: 4
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=834
+  resorts:
+  - northstar
+  - palisades-tahoe
+  - sugar-bowl
+  - boreal
+  - tahoe-donner-downhill
+  webcams_page: https://cwwp2.dot.ca.gov/vm/loc/d3/hwy80athwy89.htm
+  webcams_label: Caltrans I-80 Truckee cameras
+  cams:
+  - label: I-80 at Hwy 89, Truckee
+    image: https://cwwp2.dot.ca.gov/data/d3/cctv/image/hwy80athwy89/hwy80athwy89.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d3/hwy80athwy89.htm
+    credit: Caltrans
+  - label: I-80 at Donner Lake
+    image: https://cwwp2.dot.ca.gov/data/d3/cctv/image/hwy80atdonnerlake/hwy80atdonnerlake.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d3/hwy80atdonnerlake.htm
+    credit: Caltrans
+  - label: Hwy 267 at Truckee bypass
+    image: https://cwwp2.dot.ca.gov/data/d3/cctv/image/hwy267attruckeebypass/hwy267attruckeebypass.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d3/hwy267attruckeebypass.htm
+    credit: Caltrans
+  sources:
+  - https://en.wikipedia.org/wiki/Truckee,_California
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=834
+  - https://quickmap.dot.ca.gov/
+
+togwotee-pass:
+  name: Togwotee Pass
+  state: Wyoming
+  latitude: 43.75
+  longitude: -110.08
+  coords_source: https://en.wikipedia.org/wiki/Togwotee_Pass
+  elevation_ft: 9655
+  checked_on: '2026-12-07'
+  intro: Togwotee Pass is a 9,655-foot pass on the Continental Divide in the Absaroka Range of Wyoming, between Dubois and
+    Moran Junction on US 26/287.
+  facts:
+  - label: Elevation
+    text: 9,655 feet
+    source: https://en.wikipedia.org/wiki/Togwotee_Pass
+  - label: Snowfall
+    text: Often more than 25 feet in a winter, with reports of over 50 feet
+    source: https://en.wikipedia.org/wiki/Togwotee_Pass
+  - label: Snow depth
+    text: Averages about 83 inches in April, the deepest month (1991-2020 NOAA normals)
+    source: https://en.wikipedia.org/wiki/Togwotee_Pass
+  road: US 26 and US 287 cross the pass about 25 miles east of Moran Junction. It is the most direct route to Grand Teton
+    National Park from eastern Wyoming. Blizzards can shut the road for days at a time.
+  road_source: https://en.wikipedia.org/wiki/Togwotee_Pass
+  road_conditions_url: https://www.wyoroad.info/
+  road_conditions_label: WYDOT road conditions
+  station:
+    triplet: 822:WY:SNTL
+    name: Togwotee Pass
+    elevation_ft: 9590
+    miles: 1
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=822
+  activities: The pass is a top spot for snowmobiling, backcountry skiing and cross-country skiing. The Continental Divide
+    Snowmobile Trail runs through the area.
+  activities_source: https://en.wikipedia.org/wiki/Togwotee_Pass
+  webcams_page: https://www.wyoroad.info/highway/webcameras/view?site=US26287WindRiverLake
+  webcams_label: WYDOT US 26/287 Wind River Lake (Togwotee Pass) cameras
+  sources:
+  - https://en.wikipedia.org/wiki/Togwotee_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=822
+  - https://www.wyoroad.info/
+
+hoosier-pass:
+  name: Hoosier Pass
+  state: Colorado
+  latitude: 39.3617
+  longitude: -106.0625
+  coords_source: https://en.wikipedia.org/wiki/Hoosier_Pass
+  elevation_ft: 11542
+  checked_on: '2026-12-07'
+  intro: Hoosier Pass is an 11,542-foot pass on the Continental Divide in Colorado, where State Highway 9 crosses between
+    Breckenridge and Fairplay.
+  facts:
+  - label: Elevation
+    text: 11,542 feet
+    source: https://en.wikipedia.org/wiki/Hoosier_Pass
+  - label: Grade
+    text: Several switchbacks on the north side, at an 8% grade
+    source: https://en.wikipedia.org/wiki/Hoosier_Pass
+  road: State Highway 9 crosses the pass. It is an alternate route from Denver to the ski areas near Breckenridge and Keystone.
+    The road is open all year but sometimes closes during winter storms.
+  road_source: https://en.wikipedia.org/wiki/Hoosier_Pass
+  road_conditions_url: https://www.cotrip.org/
+  road_conditions_label: COtrip road conditions
+  station:
+    triplet: 531:CO:SNTL
+    name: Hoosier Pass
+    elevation_ft: 11600
+    miles: 0
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=531
+  resorts:
+  - breckenridge
+  - keystone
+  webcams_page: https://www.cotrip.org/?layers=cameras&lat=39.361&lng=-106.062&zoom=12
+  webcams_label: COtrip (CDOT) CO 9 Hoosier Pass area cameras
+  cams:
+  - label: CO 9, 1.8 mi north of Alma, south side of Hoosier Pass (MP 72.75)
+    image: https://cocam.carsprogram.org/Cellular/009N07275CAM1RHS.jpg
+    page: https://www.cotrip.org/?layers=cameras&lat=39.361&lng=-106.062&zoom=12
+    credit: CDOT
+  sources:
+  - https://en.wikipedia.org/wiki/Hoosier_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=531
+  - https://www.cotrip.org/
+
+kenosha-pass:
+  name: Kenosha Pass
+  state: Colorado
+  latitude: 39.4133
+  longitude: -105.7567
+  coords_source: https://en.wikipedia.org/wiki/Kenosha_Pass
+  elevation_ft: 9984
+  checked_on: '2026-12-07'
+  intro: Kenosha Pass is a 9,984-foot pass southwest of Denver, Colorado, where US 285 crosses between Grant and Jefferson
+    on the way into South Park.
+  facts:
+  - label: Elevation
+    text: 9,984 feet
+    source: https://en.wikipedia.org/wiki/Kenosha_Pass
+  - label: Terrain
+    text: The road stays below timberline, with wide lanes and easy curves
+    source: https://en.wikipedia.org/wiki/Kenosha_Pass
+  road: US 285 crosses the pass between Grant and Jefferson. It is one of the main routes into South Park. The east side climbs
+    gently and the west side is steeper.
+  road_source: https://en.wikipedia.org/wiki/Kenosha_Pass
+  road_conditions_url: https://www.cotrip.org/
+  road_conditions_label: COtrip road conditions
+  station:
+    triplet: 937:CO:SNTL
+    name: Michigan Creek
+    elevation_ft: 10700
+    miles: 8
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=937
+  webcams_page: https://www.cotrip.org/?layers=cameras&lat=39.414&lng=-105.758&zoom=12
+  webcams_label: COtrip (CDOT) US 285 Kenosha Pass area cameras
+  cams:
+  - label: US 285 at Grant, east of Kenosha Pass, looking north (MP 207.85)
+    image: https://cocam.carsprogram.org/Cellular/285N20785CAM1RHS-N.jpg
+    page: https://www.cotrip.org/?layers=cameras&lat=39.414&lng=-105.758&zoom=12
+    credit: CDOT
+  - label: US 285 at Grant, east of Kenosha Pass, looking south (MP 207.85)
+    image: https://cocam.carsprogram.org/Cellular/285N20785CAM1RHS-S.jpg
+    page: https://www.cotrip.org/?layers=cameras&lat=39.414&lng=-105.758&zoom=12
+    credit: CDOT
+  sources:
+  - https://en.wikipedia.org/wiki/Kenosha_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=937
+  - https://www.cotrip.org/
+
+homestake-pass:
+  name: Homestake Pass
+  state: Montana
+  latitude: 45.9217
+  longitude: -112.42
+  coords_source: https://en.wikipedia.org/wiki/Homestake_Pass
+  elevation_ft: 6329
+  checked_on: '2026-12-07'
+  intro: Homestake Pass is a 6,329-foot pass on the Continental Divide six miles south-southeast of Butte, Montana, where
+    Interstate 90 crosses.
+  facts:
+  - label: Elevation
+    text: 6,329 feet
+    source: https://en.wikipedia.org/wiki/Homestake_Pass
+  - label: Highest point on I-90
+    text: The pass is the highest point on the 3,020-mile Interstate 90
+    source: https://en.wikipedia.org/wiki/Homestake_Pass
+  road: Interstate 90 crosses the Continental Divide at Homestake Pass, southeast of Butte. The freeway over the pass
+    opened in August 1966.
+  road_source: https://en.wikipedia.org/wiki/Homestake_Pass
+  road_conditions_url: https://www.mdt.mt.gov/travinfo/
+  road_conditions_label: Montana road conditions
+  station:
+    triplet: 315:MT:SNTL
+    name: Basin Creek
+    elevation_ft: 7120
+    miles: 10
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=315
+  webcams_page: https://app.mdt.mt.gov/atms/public/rwis/267008
+  webcams_label: MDT Homestake Pass weather station cameras
+  sources:
+  - https://en.wikipedia.org/wiki/Homestake_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=315
+  - https://www.mdt.mt.gov/travinfo/
+
+macdonald-pass:
+  name: MacDonald Pass
+  state: Montana
+  latitude: 46.5614
+  longitude: -112.3086
+  coords_source: https://en.wikipedia.org/wiki/MacDonald_Pass
+  elevation_ft: 6312
+  checked_on: '2026-12-07'
+  intro: MacDonald Pass is a 6,312-foot pass on the Continental Divide west of Helena, Montana, where US 12 crosses.
+  facts:
+  - label: Elevation
+    text: 6,312 feet
+    source: https://en.wikipedia.org/wiki/MacDonald_Pass
+  - label: Also called
+    text: McDonald Pass
+    source: https://en.wikipedia.org/wiki/MacDonald_Pass
+  road: US 12 crosses the pass. The road was widened to four lanes in the 1970s. It is the shortest east-west link between
+    Helena and Interstate 90 towns from Anaconda to Missoula.
+  road_source: https://en.wikipedia.org/wiki/MacDonald_Pass
+  road_conditions_url: https://www.mdt.mt.gov/travinfo/
+  road_conditions_label: Montana road conditions
+  station:
+    triplet: 487:MT:SNTL
+    name: Frohner Meadow
+    elevation_ft: 6520
+    miles: 10
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=487
+  resorts:
+  - great-divide
+  webcams_page: https://app.mdt.mt.gov/atms/public/rwis/267002
+  webcams_label: MDT MacDonald Pass weather station cameras
+  sources:
+  - https://en.wikipedia.org/wiki/MacDonald_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=487
+  - https://www.mdt.mt.gov/travinfo/
+
+bozeman-pass:
+  name: Bozeman Pass
+  state: Montana
+  latitude: 45.6672
+  longitude: -110.8078
+  coords_source: https://en.wikipedia.org/wiki/Bozeman_Pass
+  elevation_ft: 5702
+  checked_on: '2026-12-07'
+  intro: Bozeman Pass is a 5,702-foot pass on Interstate 90 in Montana, about 13 miles east of Bozeman and 15 miles west
+    of Livingston.
+  facts:
+  - label: Elevation
+    text: 5,702 feet
+    source: https://en.wikipedia.org/wiki/Bozeman_Pass
+  - label: Ranges
+    text: The pass separates the Bridger and Gallatin ranges
+    source: https://en.wikipedia.org/wiki/Bozeman_Pass
+  road: Interstate 90 crosses the pass between Bozeman and Livingston. A rail line runs under the pass through a tunnel.
+  road_source: https://en.wikipedia.org/wiki/Bozeman_Pass
+  road_conditions_url: https://www.mdt.mt.gov/travinfo/
+  road_conditions_label: Montana road conditions
+  station:
+    triplet: 578:MT:SNTL
+    name: Lick Creek
+    elevation_ft: 6880
+    miles: 14
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=578
+  resorts:
+  - bridger-bowl
+  webcams_page: https://app.mdt.mt.gov/atms/public/rwis/564002
+  webcams_label: MDT Bozeman Pass weather station cameras
+  sources:
+  - https://en.wikipedia.org/wiki/Bozeman_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=578
+  - https://www.mdt.mt.gov/travinfo/
+
+fourth-of-july-pass:
+  name: Fourth of July Pass
+  state: Idaho
+  latitude: 47.622
+  longitude: -116.524
+  coords_source: https://en.wikipedia.org/wiki/Fourth_of_July_Summit
+  elevation_ft: 3081
+  checked_on: '2026-12-07'
+  intro: Fourth of July Pass, also called Fourth of July Summit, is a 3,081-foot pass on Interstate 90 in Kootenai County,
+    Idaho, east of Coeur d'Alene.
+  facts:
+  - label: Elevation
+    text: 3,081 feet
+    source: https://en.wikipedia.org/wiki/Fourth_of_July_Summit
+  - label: Name
+    text: Captain John Mullan's road crew celebrated July 4, 1861 on top while building the Mullan Road
+    source: https://en.wikipedia.org/wiki/Fourth_of_July_Summit
+  road: Interstate 90 crosses the pass east of Coeur d'Alene. It marks the west end of the Silver Valley, which runs east
+    along I-90 to Lookout Pass on the Montana line.
+  road_source: https://en.wikipedia.org/wiki/Fourth_of_July_Summit
+  road_conditions_url: https://511.idaho.gov/
+  road_conditions_label: Idaho 511 road conditions
+  resorts:
+  - silver-mountain
+  webcams_page: https://511.idaho.gov/map#Cameras-385
+  webcams_label: Idaho 511 I-90 Fourth of July Summit cameras
+  cams:
+  - label: I-90 at Fourth of July Summit, view 1
+    image: https://511.idaho.gov/map/Cctv/531
+    page: https://511.idaho.gov/map#Cameras-385
+    credit: Idaho Transportation Department (511)
+  - label: I-90 at Fourth of July Summit, view 2
+    image: https://511.idaho.gov/map/Cctv/532
+    page: https://511.idaho.gov/map#Cameras-385
+    credit: Idaho Transportation Department (511)
+  - label: I-90 at Fourth of July Summit, view 3
+    image: https://511.idaho.gov/map/Cctv/533
+    page: https://511.idaho.gov/map#Cameras-385
+    credit: Idaho Transportation Department (511)
+  sources:
+  - https://en.wikipedia.org/wiki/Fourth_of_July_Summit
+  - https://511.idaho.gov/
+
+carson-pass:
+  name: Carson Pass
+  state: California
+  latitude: 38.6939
+  longitude: -119.9875
+  coords_source: https://en.wikipedia.org/wiki/Carson_Pass
+  elevation_ft: 8574
+  checked_on: '2026-12-07'
+  intro: Carson Pass is an 8,574-foot pass on the crest of the Sierra Nevada in Alpine County, California, where State Route
+    88 crosses near Kirkwood.
+  facts:
+  - label: Elevation
+    text: 8,574 feet
+    source: https://en.wikipedia.org/wiki/Carson_Pass
+  - label: Snow depth
+    text: Averages about 97 inches in March, the deepest month (2006-2020 normals)
+    source: https://en.wikipedia.org/wiki/Carson_Pass
+  - label: Open all winter since
+    text: '1971, when Kirkwood''s developers agreed to fund snow plowing'
+    source: https://en.wikipedia.org/wiki/California_State_Route_88
+  road: State Route 88 crosses the pass. It is one of the few trans-Sierra highways Caltrans tries to keep open all year.
+    Kirkwood sits between Carson Pass and the Carson Spur.
+  road_source: https://en.wikipedia.org/wiki/California_State_Route_88
+  road_conditions_url: https://quickmap.dot.ca.gov/
+  road_conditions_label: Caltrans QuickMap road conditions
+  station:
+    triplet: 1067:CA:SNTL
+    name: Carson Pass
+    elevation_ft: 8360
+    miles: 1
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=1067
+  resorts:
+  - kirkwood
+  sources:
+  - https://en.wikipedia.org/wiki/Carson_Pass
+  - https://en.wikipedia.org/wiki/California_State_Route_88
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=1067
+  - https://quickmap.dot.ca.gov/
+
+lake-arrowhead:
+  name: Lake Arrowhead
+  state: California
+  town: true
+  latitude: 34.2483
+  longitude: -117.1892
+  coords_source: https://en.wikipedia.org/wiki/Lake_Arrowhead,_California
+  elevation_ft: 5174
+  checked_on: '2026-12-07'
+  intro: Lake Arrowhead is a 5,174-foot mountain community in the San Bernardino Mountains, 13 miles northeast of San Bernardino.
+  facts:
+  - label: Average snowfall
+    text: About 22 inches a year (sum of the 1991-2020 NOAA monthly normals)
+    source: https://en.wikipedia.org/wiki/Lake_Arrowhead,_California
+  - label: Elevation
+    text: 5,174 feet
+    source: https://en.wikipedia.org/wiki/Lake_Arrowhead,_California
+  road: State Route 18, the Rim of the World Highway, climbs from San Bernardino and meets State Routes 189 and 173 at Lake
+    Arrowhead. Caltrans posts chain controls and closures on QuickMap.
+  road_source: https://en.wikipedia.org/wiki/California_State_Route_18
+  road_conditions_url: https://quickmap.dot.ca.gov/
+  road_conditions_label: Caltrans QuickMap road conditions
+  resorts:
+  - snow-valley
+  webcams_page: https://cwwp2.dot.ca.gov/vm/loc/d8/sr18125lakegregory.htm
+  webcams_label: Caltrans Rim of the World (SR 18) cameras near Lake Arrowhead
+  cams:
+  - label: SR 18 at Lake Gregory, Crestline
+    image: https://cwwp2.dot.ca.gov/data/d8/cctv/image/sr18125lakegregory/sr18125lakegregory.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d8/sr18125lakegregory.htm
+    credit: Caltrans
+  - label: SR 138 north of SR 18, Crestline
+    image: https://cwwp2.dot.ca.gov/data/d8/cctv/image/sr138393nohwy18/sr138393nohwy18.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d8/sr138393nohwy18.htm
+    credit: Caltrans
+  sources:
+  - https://en.wikipedia.org/wiki/Lake_Arrowhead,_California
+  - https://en.wikipedia.org/wiki/California_State_Route_18
+  - https://quickmap.dot.ca.gov/
+
+wrightwood:
+  name: Wrightwood
+  state: California
+  town: true
+  latitude: 34.3608
+  longitude: -117.6333
+  coords_source: https://en.wikipedia.org/wiki/Wrightwood,_California
+  elevation_ft: 6208
+  checked_on: '2026-12-07'
+  intro: Wrightwood is a 6,208-foot mountain town in a pine valley of the San Gabriel Mountains in San Bernardino County,
+    California.
+  facts:
+  - label: Average snowfall
+    text: About 62 inches a year (sum of the 1991-2020 NOAA monthly normals)
+    source: https://en.wikipedia.org/wiki/Wrightwood,_California
+  - label: Elevation
+    text: 6,208 feet
+    source: https://en.wikipedia.org/wiki/Wrightwood,_California
+  road: State Route 2, the Angeles Crest Highway, runs through Wrightwood and ends at State Route 138 east of town. Caltrans
+    posts chain controls and closures on QuickMap. West of Wrightwood, the highway between Islip Saddle and Vincent Gap is usually closed in winter.
+  road_source: https://en.wikipedia.org/wiki/California_State_Route_2
+  road_conditions_url: https://quickmap.dot.ca.gov/
+  road_conditions_label: Caltrans QuickMap road conditions
+  resorts:
+  - mountain-high
+  webcams_page: https://cwwp2.dot.ca.gov/vm/loc/d8/sr2379wrightwoodfirestation.htm
+  webcams_label: Caltrans SR 2 Wrightwood camera
+  cams:
+  - label: SR 2 at Wrightwood Fire Station
+    image: https://cwwp2.dot.ca.gov/data/d8/cctv/image/sr2379wrightwoodfirestation/sr2379wrightwoodfirestation.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d8/sr2379wrightwoodfirestation.htm
+    credit: Caltrans
+  - label: SR 138, 0.15 mi east of SR 2
+    image: https://cwwp2.dot.ca.gov/data/d8/cctv/image/sr138384015mileseastofsr2/sr138384015mileseastofsr2.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d8/sr138384015mileseastofsr2.htm
+    credit: Caltrans
+  sources:
+  - https://en.wikipedia.org/wiki/Wrightwood,_California
+  - https://en.wikipedia.org/wiki/California_State_Route_2
+  - https://quickmap.dot.ca.gov/
+
+idyllwild:
+  name: Idyllwild
+  state: California
+  town: true
+  latitude: 33.7444
+  longitude: -116.7258
+  coords_source: https://en.wikipedia.org/wiki/Idyllwild,_Pine_Cove,_and_Fern_Valley
+  elevation_ft: 5413
+  checked_on: '2026-12-07'
+  intro: Idyllwild is a mountain town about a mile high in the San Jacinto Mountains of Riverside County, California.
+  facts:
+  - label: Average snowfall
+    text: About 33 inches a year (sum of the 1991-2020 NOAA monthly normals)
+    source: https://en.wikipedia.org/wiki/Idyllwild,_Pine_Cove,_and_Fern_Valley
+  - label: Snowiest season
+    text: 108.1 inches in the winter of 1948-49. No winter on record has gone without snow.
+    source: https://en.wikipedia.org/wiki/Idyllwild,_Pine_Cove,_and_Fern_Valley
+  - label: Snowiest day
+    text: 22 inches on March 24, 1964
+    source: https://en.wikipedia.org/wiki/Idyllwild,_Pine_Cove,_and_Fern_Valley
+  - label: Elevation
+    text: 5,413 feet
+    source: https://en.wikipedia.org/wiki/Idyllwild,_Pine_Cove,_and_Fern_Valley
+  road: State Route 243 runs through Idyllwild, from State Route 74 at Mountain Center north to Interstate 10 in Banning.
+    Caltrans posts chain controls and closures on QuickMap.
+  road_source: https://en.wikipedia.org/wiki/California_State_Route_243
+  road_conditions_url: https://quickmap.dot.ca.gov/
+  road_conditions_label: Caltrans QuickMap road conditions
+  sources:
+  - https://en.wikipedia.org/wiki/Idyllwild,_Pine_Cove,_and_Fern_Valley
+  - https://en.wikipedia.org/wiki/California_State_Route_243
+  - https://quickmap.dot.ca.gov/
+
+frazier-park:
+  name: Frazier Park
+  state: California
+  town: true
+  latitude: 34.8228
+  longitude: -118.9447
+  coords_source: https://en.wikipedia.org/wiki/Frazier_Park,_California
+  elevation_ft: 4639
+  checked_on: '2026-12-07'
+  intro: Frazier Park is a 4,639-foot mountain village in Kern County, California, near Tejon Pass and Interstate 5.
+  facts:
+  - label: Elevation
+    text: 4,639 feet
+    source: https://en.wikipedia.org/wiki/Frazier_Park,_California
+  - label: Nearby peak
+    text: Mount Pinos, 8,831 feet, is the highest peak in the area
+    source: https://en.wikipedia.org/wiki/Frazier_Park,_California
+  road: Frazier Mountain Park Road runs east to Lebec and Interstate 5. The California Highway Patrol sometimes closes the
+    40 miles of I-5 between Grapevine and Castaic over Tejon Pass for snow and ice.
+  road_source: https://en.wikipedia.org/wiki/Tejon_Pass
+  road_conditions_url: https://quickmap.dot.ca.gov/
+  road_conditions_label: Caltrans QuickMap road conditions
+  webcams_page: https://cwwp2.dot.ca.gov/vm/loc/d6/la5atlebecfrazier.htm
+  webcams_label: Caltrans I-5 Lebec/Frazier Park camera
+  cams:
+  - label: I-5 at Lebec (Frazier Park exit)
+    image: https://cwwp2.dot.ca.gov/data/d6/cctv/image/la5atlebecfrazier/la5atlebecfrazier.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d6/la5atlebecfrazier.htm
+    credit: Caltrans
+  - label: I-5 at Gorman School Rd
+    image: https://cwwp2.dot.ca.gov/data/d7/cctv/image/i5971gormanschooldr/i5971gormanschooldr.jpg
+    page: https://cwwp2.dot.ca.gov/vm/loc/d7/i5971gormanschooldr.htm
+    credit: Caltrans
+  sources:
+  - https://en.wikipedia.org/wiki/Frazier_Park,_California
+  - https://en.wikipedia.org/wiki/Tejon_Pass
+  - https://quickmap.dot.ca.gov/

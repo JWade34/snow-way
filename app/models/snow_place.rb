@@ -34,6 +34,11 @@ class SnowPlace
   def station_where = station["miles"].to_i.zero? ? "at the pass, #{station["elevation_ft"].to_i.to_fs(:delimited)} feet" : "#{station["miles"]} #{station["miles"].to_i == 1 ? "mile" : "miles"} away at #{station["elevation_ft"].to_i.to_fs(:delimited)} feet"
   def sources = Array(data["sources"])
   def station = data["station"]
+  # Official webcams: a page that lists them, and up to 3 public DOT still images ({label, image, page, credit}).
+  def webcams_page = data["webcams_page"].presence
+  def webcams_label = data["webcams_label"].presence || "#{name} webcams"
+  def cams = Array(data["cams"]).select { |c| c["image"].to_s.start_with?("https://") }
+  def webcams? = webcams_page.present? || cams.any?
   def snowmobile_town = data["snowmobile_town"].presence && SnowmobileTown.all.find { |t| t.slug == data["snowmobile_town"] }
 
   # [past 2 days, next 7 days] as PlaceForecast::Day, or [] if the forecast can't be reached.
@@ -43,20 +48,34 @@ class SnowPlace
   def week_total = week.sum(&:inches).round(1)
   def biggest_day = week.max_by(&:inches)
 
-  # { depth: inches, on: Date, week_ago: inches or nil } from the SNOTEL station, or nil.
+  # { depth:, on:, since:, was: } inches and dates from the SNOTEL station, or nil. Cached 3 hours; a failed
+  # lookup is cached as :none for 30 minutes so a slow or down USDA API can't stall every page view.
   def measured
     return if station.nil? || Rails.env.test?
-    Rails.cache.fetch("snow_place/#{slug}/measured/#{Date.current}", expires_in: 3.hours, skip_nil: true) do
-      uri = URI("https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?" + { stationTriplets: station["triplet"], elements: "SNWD",
-        duration: "DAILY", beginDate: (Date.current - 10).iso8601, endDate: Date.current.iso8601 }.to_query)
-      body = SnowDepth.fetch_json(uri)
-      values = Array(body&.dig(0, "data", 0, "values")).select { |v| v["value"].is_a?(Numeric) && v["value"] >= 0 }.sort_by { |v| v["date"] }
-      next nil if values.empty?
-      latest = values.last
-      on = Date.parse(latest["date"])
-      next nil if on < Date.current - 4
-      prior = values.find { |v| Date.parse(v["date"]) >= on - 7 }
-      { depth: latest["value"].round, on: on, since: prior && Date.parse(prior["date"]), was: prior && prior["value"].round }
-    end
+    key = "snow_place/#{slug}/measured/#{Date.current}"
+    cached = Rails.cache.read(key)
+    return (cached == :none ? nil : cached) unless cached.nil?
+    value = fetch_measured
+    Rails.cache.write(key, value || :none, expires_in: value ? 3.hours : 30.minutes)
+    value
+  end
+
+  private
+
+  def fetch_measured
+    uri = URI("https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?" + { stationTriplets: station["triplet"], elements: "SNWD",
+      duration: "DAILY", beginDate: (Date.current - 10).iso8601, endDate: Date.current.iso8601 }.to_query)
+    res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 3, read_timeout: 4) { |http| http.get(uri.request_uri) }
+    return unless res.is_a?(Net::HTTPSuccess)
+    values = Array(JSON.parse(res.body).dig(0, "data", 0, "values")).select { |v| v["value"].is_a?(Numeric) && v["value"] >= 0 }.sort_by { |v| v["date"] }
+    return if values.empty?
+    latest = values.last
+    on = Date.parse(latest["date"])
+    return if on < Date.current - 4
+    prior = values.find { |v| Date.parse(v["date"]) >= on - 7 }
+    { depth: latest["value"].round, on: on, since: prior && Date.parse(prior["date"]), was: prior && prior["value"].round }
+  rescue StandardError => e
+    Rails.logger.error("SNOTEL fetch failed for #{slug}: #{e.message}")
+    nil
   end
 end

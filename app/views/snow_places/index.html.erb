@@ -7,6 +7,8 @@
 <% by_state.each do |state, list| %>
   <% faqs << { question: "Where do I check #{state} mountain pass conditions?", answer: "#{list.map(&:road_conditions_label).compact.uniq.to_sentence} #{list.map(&:road_conditions_label).compact.uniq.size == 1 ? "has" : "have"} official closures, chain rules and cameras. SnowWay has the snow forecast for #{list.map(&:name).to_sentence}." } %>
 <% end %>
+<% cams = @places.select(&:webcams?) %>
+<% faqs << { question: "Where can I see mountain pass webcams?", answer: "SnowWay's pages for #{cams.map(&:name).to_sentence} show live official webcams next to the 7-day snow forecast and link to each state's full camera list." } if cams.any? %>
 <% faqs << { question: "How does SnowWay forecast snow at a mountain pass?", answer: "Each pass page uses the Open-Meteo forecast at the summit's coordinates, updated every 6 hours, plus measured snow on the ground from the nearest USDA SNOTEL station where there is one." } %>
 <% content_for(:title, fit_title("Mountain Pass Weather & Pass Conditions: Snow This Week | SnowWay", "Mountain Pass Weather & Pass Conditions | SnowWay")) %>
 <% content_for(:description, "Mountain pass weather for #{places.size} passes in Washington, Oregon, Colorado, California and more: 7-day snow forecast at each summit, ranked, with links to official pass conditions.".truncate(158, separator: " ")) %>
@@ -30,7 +32,7 @@
     <ol class="space-y-2 mb-10">
       <% places.each_with_index do |pl, i| %>
         <li><%= link_to pl.path, class: "flex justify-between items-center gap-3 bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 rounded-lg px-4 py-2" do %>
-          <span><span class="text-slate-500 mr-2"><%= i + 1 %>.</span><span class="font-semibold"><%= pl.name %></span> <span class="text-xs text-slate-400"><%= pl.data["state"] %> · <%= number_with_delimiter(pl.elevation_ft) %> ft</span></span>
+          <span><span class="text-slate-500 mr-2"><%= i + 1 %>.</span><span class="font-semibold"><%= pl.name %></span> <span class="text-xs text-slate-400"><%= pl.data["state"] %> · <%= number_with_delimiter(pl.elevation_ft) %> ft<%= " · webcams" if pl.webcams? %></span></span>
           <span class="text-cyan-300 font-bold whitespace-nowrap"><%= pl.days.any? ? inches(pl.week_total) : "–" %> <span class="text-xs text-slate-400 font-normal">7-day</span></span>
         <% end %></li>
       <% end %>

@@ -10,7 +10,7 @@ class SnowPlacesTest < ActionDispatch::IntegrationTest
       SnowPlace.stub_any_instance_measured(MEASURED) { get "/thompson-pass-snow-forecast" }
     end
     assert_response :success
-    assert_select "h1", text: /Thompson Pass weather and snow forecast/
+    assert_select "h1", text: /Thompson Pass weather, snow forecast and webcams/
     assert_select ".tldr", text: /15\.0" of snow is forecast/; assert_select ".tldr", text: /40 inches of snow on the ground/
     assert_includes response.body, "974.1 inches"
     assert_select "script[type='application/ld+json']", text: /How much snow does Thompson Pass get a year/
@@ -37,7 +37,13 @@ class SnowPlacesTest < ActionDispatch::IntegrationTest
         SnowPlace.all.each do |pl|
           get pl.path
           assert_response :success, pl.slug
-          assert_select "h1", text: /#{pl.name} weather and snow forecast/
+          assert_select "h1", text: /#{pl.name} weather(, snow forecast and webcams| and snow forecast)/
+          if pl.webcams?
+            assert_select "#webcams"
+            assert_select "a[href='#{pl.webcams_page}']" if pl.webcams_page
+            pl.cams.each { |c| assert_select "img[src='#{c["image"]}'][loading=lazy]" }
+            assert_match "Is there a webcam at", response.body
+          end
           assert_select "a[href='#{pl.road_conditions_url}']"
           pl.resorts.each { |r| assert_select "a[href='/resorts/#{r.slug}']" }
           assert_no_match(/Alaska 511/, response.body) unless pl.slug == "thompson-pass"

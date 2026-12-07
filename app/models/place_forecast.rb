@@ -26,7 +26,7 @@ class PlaceForecast
     uri.query = URI.encode_www_form(latitude: lat, longitude: lon,
       daily: "snowfall_sum,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,weather_code", hourly: "temperature_2m,precipitation",
       timezone: "auto", forecast_days: 7, past_days: 2)
-    response = Net::HTTP.get_response(uri)
+    response = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 3, read_timeout: 6) { |http| http.get(uri.request_uri) }
     return nil unless response.is_a?(Net::HTTPSuccess)
     body = JSON.parse(response.body)
     SnowForecast.daily_snowfall(body["daily"], body["hourly"]).map do |d|
