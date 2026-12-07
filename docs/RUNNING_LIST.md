@@ -13,6 +13,8 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 | 1 | Founding membership in Stripe: Payment Link, webhook, 3 Railway variables. Confirm the terms ($19, Pro free for 2027-28 and 2028-29) | J | Built and live, hidden until set up |
 | 2 | Resend Pro upgrade ($20/mo). The free cap blocks list growth | J | Waiting |
 | 3 | Send the welcome note to subscribers (/admin/subscribers) | J | Waiting, after #2 |
+| 3a | Pass widget outreach: 35 checked targets near the new pass pages, 3 templates. Start with Leavenworth Chamber, Friends of Berthoud Pass, Visit Truckee Tahoe, Silverton Avalanche School, Shrine Mountain Inn (`docs/outreach/2026-12-pass-widget-outreach.md`) | J | Ready to send |
+| 3b | 28 pass and mountain-town weather pages + /mountain-pass-weather hub shipped 12/7 (Snoqualmie Pass weather alone is 135k a month). Check indexing and first rankings around 12/14; add webcams links (snoqualmie pass webcam 33k) and more passes if they index | C | Live 12/7 |
 | 4 | Forecaster pitches round 1: 3 emails sent 12/4 (Josh Fox, Errol Kerr, Mammoth Snowman). Still to paste: Gorge Is My Gym DM and Seth's Weather form (`docs/outreach/2026-12-forecaster-pitches.md`) | J | Emails sent 12/4. Follow up Dec 11 if no reply |
 | 5 | Post the storm call card on the next storm day and the weekend card Thursday (/admin, Share cards: image, caption, tagged link) | J | Cards live 12/4 |
 | 6 | Forecaster's take box: paste a partner's take at /admin/forecasters when one says yes | J | Built 12/4 |
