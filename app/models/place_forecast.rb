@@ -14,8 +14,15 @@ class PlaceForecast
     key = "place_forecast/v2/#{lat}/#{lon}"
     days = Rails.cache.read(key)
     return days if days
+    refresh(lat, lon)
+  end
+
+  # Fetches and caches the forecast. WarmSnowPlacesJob runs this every 6 hours so pages never wait on the API;
+  # the cache outlives the schedule by an hour so there is no gap between runs.
+  def self.refresh(lat, lon)
+    lat, lon = lat.to_f.round(1), lon.to_f.round(1)
     days = fetch(lat, lon)
-    Rails.cache.write(key, days, expires_in: 6.hours) if days.present?
+    Rails.cache.write("place_forecast/v2/#{lat}/#{lon}", days, expires_in: 7.hours) if days.present?
     days
   end
 

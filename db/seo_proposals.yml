@@ -159,3 +159,28 @@
   kind: content
   value: "Powder Calendar email box moved from below the price tables (about 2.8 phone screens down) to right after the short answer. 'Missed the pass deadline?' link to the Epic Day Pass now says it's off sale since December 6."
   reason: "Conversion: 19 search clicks, 0 signups, 0 affiliate clicks in 28 days; top of signups_last_week no_signups (19 clicks). Same box, moved up; no new CTA, nothing removed."
+# Claude session 2026-12-07 (title rewrites, auto-guard pages)
+- path: /guides/how-to-snowboard
+  kind: title
+  value: "Snowboarding Guide: How to Start and Learn to Snowboard | SnowWay"
+  reason: "1,553 impressions, 1 click (12/7 loop). 'snowboarding guide' (232, position 1.9, 0 clicks), 'how to learn snowboarding' (226, 7.6), 'how to start snowboarding' (206, 7.1). Title leads with the words people search."
+- path: /guides/ski-in-ski-out
+  kind: title
+  value: "Ski-In/Ski-Out Meaning: What It Is and Is It Worth It? | SnowWay"
+  reason: "1,344 impressions, 1 click. 'what is ski-in ski-out lodging' (136, 13.0), 'ski in ski out meaning' (101, 9.0), 'what does ski in ski out mean' (57). Old title lacked the brand suffix."
+- path: /guides/ski-gloves-vs-mittens
+  kind: title
+  value: "Are Mittens Warmer Than Gloves? Ski Gloves vs Mittens | SnowWay"
+  reason: "1,276 impressions, 6 clicks. Top query 'are mittens warmer than gloves' (68, 14.5), then 'gloves or mittens for skiing' (59). Answer-first question title."
+- path: /guides/best-ski-pants
+  kind: title
+  value: "Best Ski Pants and Bibs 2026-27: Reviewer Picks | SnowWay"
+  reason: "1,133 impressions, 1 click. 'best ski pants' (213, 21.0), 'best ski bibs' (34, 20.9), 'best snow pants' (55). Page already covers bibs (22 mentions). Old title lacked the brand suffix."
+- path: /guides/skiing-with-kids
+  kind: title
+  value: "Skiing With Kids: What Age to Start, Age-by-Age Guide | SnowWay"
+  reason: "1,134 impressions, 3 clicks. 'when to start skiing with children' (42, 19.3), 'when can children learn to ski' (27, 27.4). Page already answers by age."
+- path: /guides/ski-boot-bag
+  kind: title
+  value: "Ski Boot Bags: Backpack vs Duffel and How to Choose | SnowWay"
+  reason: "1,564 impressions, 25 clicks, position 6.4. 'are backpack-style ski boot bags better than duffel-style ones?' (102, 3.0), 'backpack vs ski boots' (21). Page compares both styles."
