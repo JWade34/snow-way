@@ -31,6 +31,26 @@ class SnowPlacesTest < ActionDispatch::IntegrationTest
     assert_includes SitePages.all_paths, "/thompson-pass-snow-forecast"
   end
 
+  test "every pass page renders with its road link and nearby resorts" do
+    PlaceForecast.stub(:for, DAYS) do
+      SnowPlace.stub_any_instance_measured(MEASURED) do
+        SnowPlace.all.each do |pl|
+          get pl.path
+          assert_response :success, pl.slug
+          assert_select "h1", text: /#{pl.name} weather and snow forecast/
+          assert_select "a[href='#{pl.road_conditions_url}']"
+          pl.resorts.each { |r| assert_select "a[href='/resorts/#{r.slug}']" }
+          assert_no_match(/Alaska 511/, response.body) unless pl.slug == "thompson-pass"
+        end
+      end
+    end
+  end
+
+  test "resort weather page links its pass" do
+    get "/resorts/vail/weather"
+    assert_select "a[href='/vail-pass-snow-forecast']"
+  end
+
   test "unknown places are not routed" do
     get "/nowhere-snow-forecast"
     assert_response :not_found

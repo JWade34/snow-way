@@ -25,6 +25,7 @@ thompson-pass:
   road: The Richardson Highway through Thompson Pass is the only road into Valdez. The state keeps a maintenance station in the pass to plow it year-round.
   road_source: https://en.wikipedia.org/wiki/Thompson_Pass
   road_conditions_url: https://511.alaska.gov/
+  road_conditions_label: Alaska 511 road conditions
   station:
     triplet: 1055:AK:SNTL
     name: Upper Tsaina River
@@ -39,3 +40,339 @@ thompson-pass:
   - https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=1055:AK:SNTL&elements=SNWD&duration=DAILY
   - https://blackopsvaldez.com/heli-skiing
   - https://511.alaska.gov/
+
+snoqualmie-pass:
+  name: Snoqualmie Pass
+  state: Washington
+  latitude: 47.4254
+  longitude: -121.4119
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Snoqualmie%20Pass%2C%20Washington
+  elevation_ft: 3015
+  checked_on: '2026-12-07'
+  intro: Snoqualmie Pass is a 3,015-foot pass in the Cascade Range where Interstate 90 crosses between King and Kittitas counties,
+    east of Seattle.
+  facts:
+  - label: Elevation
+    text: 3,015 feet
+    source: https://en.wikipedia.org/wiki/Snoqualmie_Pass
+  - label: Average snowfall
+    text: Over 400 inches a year
+    source: https://en.wikipedia.org/wiki/Snoqualmie_Pass
+  - label: Precipitation
+    text: Over 100 inches a year, with measurable precipitation on more than 170 days
+    source: https://en.wikipedia.org/wiki/Snoqualmie_Pass
+  road: Interstate 90 crosses the Cascades at Snoqualmie Pass. Avalanche bridges now carry the westbound lanes past slide
+    paths that once ran onto the road.
+  road_source: https://en.wikipedia.org/wiki/Snoqualmie_Pass
+  road_conditions_url: https://wsdot.com/travel/real-time/mountainpasses/snoqualmie
+  road_conditions_label: WSDOT Snoqualmie Pass report
+  station:
+    triplet: 672:WA:SNTL
+    name: Olallie Meadows
+    elevation_ft: 4010
+    miles: 4
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=672
+  resorts:
+  - summit-at-snoqualmie
+  sources:
+  - https://en.wikipedia.org/wiki/Snoqualmie_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=672
+  - https://wsdot.com/travel/real-time/mountainpasses/snoqualmie
+stevens-pass:
+  name: Stevens Pass
+  state: Washington
+  latitude: 47.745
+  longitude: -121.0933
+  coords_source: https://en.wikipedia.org/wiki/Stevens_Pass
+  elevation_ft: 4061
+  checked_on: '2026-12-07'
+  intro: Stevens Pass is a 4,061-foot pass in the Cascade Range where U.S. Route 2 crosses between King and Chelan counties,
+    Washington.
+  facts:
+  - label: Elevation
+    text: 4,061 feet
+    source: https://en.wikipedia.org/wiki/Stevens_Pass
+  - label: Average snowfall
+    text: 471.8 inches a year at the Stevens Pass weather station (1991-2020 normals)
+    source: https://en.wikipedia.org/wiki/Stevens_Pass
+  road: U.S. Route 2 crosses the Cascades at Stevens Pass, the home of Stevens Pass ski area.
+  road_source: https://en.wikipedia.org/wiki/Stevens_Pass
+  road_conditions_url: https://wsdot.com/travel/real-time/mountainpasses/stevens
+  road_conditions_label: WSDOT Stevens Pass report
+  station:
+    triplet: 791:WA:SNTL
+    name: Stevens Pass
+    elevation_ft: 3940
+    miles: 0
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=791
+  resorts:
+  - stevens-pass
+  sources:
+  - https://en.wikipedia.org/wiki/Stevens_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=791
+  - https://wsdot.com/travel/real-time/mountainpasses/stevens
+donner-pass:
+  name: Donner Pass
+  state: California
+  latitude: 39.3416
+  longitude: -120.3399
+  coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Donner%20Summit%2C%20California
+  elevation_ft: 7239
+  checked_on: '2026-12-07'
+  intro: Interstate 80 crosses the Sierra Nevada at Donner Summit, 7,239 feet westbound and 7,227 feet eastbound. The historic
+    Donner Pass (7,056 feet) sits just south on old U.S. 40.
+  facts:
+  - label: Elevation
+    text: 7,239 feet at Donner Summit on I-80 (westbound)
+    source: https://en.wikipedia.org/wiki/Interstate_80_in_California
+  - label: Historic Donner Pass
+    text: 7,056 feet, on old U.S. 40 (the main route until 1964)
+    source: https://en.wikipedia.org/wiki/Donner_Pass
+  road: Interstate 80 over Donner Summit is the main road between Sacramento and Reno. Caltrans posts chain controls and closures
+    on QuickMap.
+  road_source: https://en.wikipedia.org/wiki/Interstate_80_in_California
+  road_conditions_url: https://quickmap.dot.ca.gov/
+  road_conditions_label: Caltrans QuickMap road conditions
+  station:
+    triplet: 428:CA:SNTL
+    name: Central Sierra Snow Lab
+    elevation_ft: 6890
+    miles: 2
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=428
+  resorts:
+  - sugar-bowl
+  - boreal
+  sources:
+  - https://en.wikipedia.org/wiki/Donner_Pass
+  - https://en.wikipedia.org/wiki/Interstate_80_in_California
+  - https://quickmap.dot.ca.gov/
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=428
+vail-pass:
+  name: Vail Pass
+  state: Colorado
+  latitude: 39.5306
+  longitude: -106.2172
+  coords_source: https://en.wikipedia.org/wiki/Vail_Pass
+  elevation_ft: 10662
+  checked_on: '2026-12-07'
+  intro: Vail Pass is a 10,662-foot pass in Colorado's Gore Range where Interstate 70 crosses between Summit and Eagle counties.
+  facts:
+  - label: Elevation
+    text: 10,662 feet
+    source: https://en.wikipedia.org/wiki/Vail_Pass
+  - label: Winter use
+    text: Backcountry skiing and snowmobiling from the pass
+    source: https://en.wikipedia.org/wiki/Vail_Pass
+  road: Interstate 70 crosses Vail Pass between Copper Mountain and Vail.
+  road_source: https://en.wikipedia.org/wiki/Vail_Pass
+  road_conditions_url: https://www.cotrip.org/
+  road_conditions_label: COtrip road conditions
+  station:
+    triplet: 415:CO:SNTL
+    name: Copper Mountain
+    elevation_ft: 10500
+    miles: 4
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=415
+  resorts:
+  - vail
+  - copper-mountain
+  sources:
+  - https://en.wikipedia.org/wiki/Vail_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=415
+  - https://www.cotrip.org/
+wolf-creek-pass:
+  name: Wolf Creek Pass
+  state: Colorado
+  latitude: 37.4833
+  longitude: -106.8031
+  coords_source: https://en.wikipedia.org/wiki/Wolf_Creek_Pass
+  elevation_ft: 10857
+  checked_on: '2026-12-07'
+  intro: Wolf Creek Pass is a 10,857-foot pass in Colorado's San Juan Mountains where U.S. 160 crosses the Continental Divide
+    in Mineral County.
+  facts:
+  - label: Elevation
+    text: 10,857 feet
+    source: https://en.wikipedia.org/wiki/Wolf_Creek_Pass
+  - label: Average snowfall
+    text: 392.1 inches a year, one of the highest in Colorado
+    source: https://en.wikipedia.org/wiki/Wolf_Creek_Pass
+  - label: Snow season
+    text: Usually starts by late September and runs into early June
+    source: https://en.wikipedia.org/wiki/Wolf_Creek_Pass
+  road: U.S. 160 crosses the pass between Pagosa Springs and South Fork, past Wolf Creek ski area.
+  road_source: https://en.wikipedia.org/wiki/Wolf_Creek_Pass
+  road_conditions_url: https://www.cotrip.org/
+  road_conditions_label: COtrip road conditions
+  station:
+    triplet: 874:CO:SNTL
+    name: Wolf Creek Summit
+    elevation_ft: 10930
+    miles: 0
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=874
+  resorts:
+  - wolf-creek
+  sources:
+  - https://en.wikipedia.org/wiki/Wolf_Creek_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=874
+  - https://www.cotrip.org/
+loveland-pass:
+  name: Loveland Pass
+  state: Colorado
+  latitude: 39.6636
+  longitude: -105.8792
+  coords_source: https://en.wikipedia.org/wiki/Loveland_Pass
+  elevation_ft: 11990
+  checked_on: '2026-12-07'
+  intro: Loveland Pass is an 11,990-foot pass on the Continental Divide in Colorado's Front Range, on U.S. 6 between Clear
+    Creek and Summit counties.
+  facts:
+  - label: Elevation
+    text: 11,990 feet
+    source: https://en.wikipedia.org/wiki/Loveland_Pass
+  - label: Highest open in winter
+    text: The highest pass in Colorado that regularly stays open through a snowy winter
+    source: https://en.wikipedia.org/wiki/Loveland_Pass
+  - label: Grade
+    text: A steady 6.7% grade with hairpin turns on both sides
+    source: https://en.wikipedia.org/wiki/Loveland_Pass
+  road: U.S. 6 climbs over Loveland Pass above the Eisenhower Tunnel on I-70, past Loveland and Arapahoe Basin. The steep
+    grade and hairpins make it hard to plow.
+  road_source: https://en.wikipedia.org/wiki/Loveland_Pass
+  road_conditions_url: https://www.cotrip.org/
+  road_conditions_label: COtrip road conditions
+  station:
+    triplet: 602:CO:SNTL
+    name: Loveland Basin
+    elevation_ft: 11410
+    miles: 1
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=602
+  resorts:
+  - loveland
+  - arapahoe-basin
+  sources:
+  - https://en.wikipedia.org/wiki/Loveland_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=602
+  - https://www.cotrip.org/
+berthoud-pass:
+  name: Berthoud Pass
+  state: Colorado
+  latitude: 39.7978
+  longitude: -105.7769
+  coords_source: https://en.wikipedia.org/wiki/Berthoud_Pass
+  elevation_ft: 11307
+  checked_on: '2026-12-07'
+  intro: Berthoud Pass is an 11,307-foot pass on the Continental Divide in Colorado, where U.S. 40 crosses between Clear Creek
+    and Grand counties.
+  facts:
+  - label: Elevation
+    text: 11,307 feet
+    source: https://en.wikipedia.org/wiki/Berthoud_Pass
+  - label: Average snowfall
+    text: About 391 inches a year at the Berthoud Pass weather station
+    source: https://en.wikipedia.org/wiki/Berthoud_Pass
+  road: U.S. 40 crosses Berthoud Pass between Empire and Winter Park.
+  road_source: https://en.wikipedia.org/wiki/Berthoud_Pass
+  road_conditions_url: https://www.cotrip.org/
+  road_conditions_label: COtrip road conditions
+  station:
+    triplet: 335:CO:SNTL
+    name: Berthoud Summit
+    elevation_ft: 11300
+    miles: 0
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=335
+  resorts:
+  - winter-park
+  sources:
+  - https://en.wikipedia.org/wiki/Berthoud_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=335
+  - https://www.cotrip.org/
+teton-pass:
+  name: Teton Pass
+  state: Wyoming
+  latitude: 43.4975
+  longitude: -110.9553
+  coords_source: https://en.wikipedia.org/wiki/Teton_Pass
+  elevation_ft: 8431
+  checked_on: '2026-12-07'
+  intro: Teton Pass is an 8,431-foot pass in the Teton Range where Wyoming Highway 22 crosses from Jackson Hole toward Victor,
+    Idaho.
+  facts:
+  - label: Elevation
+    text: 8,431 feet
+    source: https://en.wikipedia.org/wiki/Teton_Pass
+  road: Wyoming 22 over Teton Pass links Wilson, Wyoming, with Victor, Idaho (Idaho 33).
+  road_source: https://en.wikipedia.org/wiki/Teton_Pass
+  road_conditions_url: https://www.wyoroad.info/
+  road_conditions_label: WYDOT road conditions
+  station:
+    triplet: 689:WY:SNTL
+    name: Phillips Bench
+    elevation_ft: 8170
+    miles: 3
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=689
+  resorts:
+  - jackson-hole
+  - grand-targhee
+  sources:
+  - https://en.wikipedia.org/wiki/Teton_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=689
+  - https://www.wyoroad.info/
+red-mountain-pass:
+  name: Red Mountain Pass
+  state: Colorado
+  latitude: 37.8989
+  longitude: -107.7119
+  coords_source: https://en.wikipedia.org/wiki/Red_Mountain_Pass
+  elevation_ft: 11018
+  checked_on: '2026-12-07'
+  intro: Red Mountain Pass is an 11,018-foot pass in Colorado's San Juan Mountains on U.S. 550, the Million Dollar Highway,
+    between Ouray and Silverton.
+  facts:
+  - label: Elevation
+    text: 11,018 feet
+    source: https://en.wikipedia.org/wiki/Red_Mountain_Pass
+  road: U.S. 550, the Million Dollar Highway, crosses Red Mountain Pass between Ouray and Silverton.
+  road_source: https://en.wikipedia.org/wiki/Red_Mountain_Pass
+  road_conditions_url: https://www.cotrip.org/
+  road_conditions_label: COtrip road conditions
+  station:
+    triplet: 713:CO:SNTL
+    name: Red Mountain Pass
+    elevation_ft: 11060
+    miles: 1
+    source: https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=713
+  resorts:
+  - purgatory
+  - telluride
+  sources:
+  - https://en.wikipedia.org/wiki/Red_Mountain_Pass
+  - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=713
+  - https://www.cotrip.org/
+rogers-pass:
+  name: Rogers Pass
+  state: British Columbia
+  latitude: 51.3014
+  longitude: -117.4764
+  coords_source: https://en.wikipedia.org/wiki/Rogers_Pass_(British_Columbia)
+  elevation_ft: 4364
+  checked_on: '2026-12-07'
+  intro: Rogers Pass is a 4,364-foot (1,330-meter) pass in the Selkirk Mountains of British Columbia, on the Trans-Canada
+    Highway between Revelstoke and Golden.
+  facts:
+  - label: Elevation
+    text: 4,364 feet
+    source: https://en.wikipedia.org/wiki/Rogers_Pass_(British_Columbia)
+  - label: Average snowfall
+    text: About 930 cm (367 inches) a year at the Rogers Pass weather station (1981-2010 normals)
+    source: https://en.wikipedia.org/wiki/Rogers_Pass_(British_Columbia)
+  road: The Trans-Canada Highway (BC 1) crosses Rogers Pass between Revelstoke and Golden.
+  road_source: https://en.wikipedia.org/wiki/Rogers_Pass_(British_Columbia)
+  road_conditions_url: https://www.drivebc.ca/
+  road_conditions_label: DriveBC road conditions
+  resorts:
+  - revelstoke
+  - kicking-horse
+  sources:
+  - https://en.wikipedia.org/wiki/Rogers_Pass_(British_Columbia)
+  - https://www.drivebc.ca/

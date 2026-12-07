@@ -25,8 +25,12 @@ class SnowPlace
   def longitude = data["longitude"].to_f
   def elevation_ft = data["elevation_ft"]
   def checked_on = Date.parse(data["checked_on"].to_s)
-  %w[intro road road_source road_conditions_url activities activities_source].each { |k| define_method(k) { data[k].presence } }
+  %w[intro road road_source road_conditions_url road_conditions_label activities activities_source].each { |k| define_method(k) { data[k].presence } }
   def facts = Array(data["facts"])
+  def resorts = @resorts ||= Resort.where(slug: Array(data["resorts"])).index_by(&:slug).values_at(*Array(data["resorts"])).compact
+  def average_snowfall = facts.find { |f| f["label"] == "Average snowfall" }
+  # "5 miles away at 1,730 feet" or "at the pass, 3,940 feet"
+  def station_where = station["miles"].to_i.zero? ? "at the pass, #{station["elevation_ft"].to_i.to_fs(:delimited)} feet" : "#{station["miles"]} #{station["miles"].to_i == 1 ? "mile" : "miles"} away at #{station["elevation_ft"].to_i.to_fs(:delimited)} feet"
   def sources = Array(data["sources"])
   def station = data["station"]
   def snowmobile_town = data["snowmobile_town"].presence && SnowmobileTown.all.find { |t| t.slug == data["snowmobile_town"] }

@@ -14,7 +14,7 @@ As of <%= Date.current.strftime("%B %-d, %Y") %>. Full data with per-resort answ
 - [This week's Powder Report](https://snowway.app/powder-report): dated weekly summary of where the snow is, archived every Thursday
 - [SnowWay iPhone app](https://snowway.app/app): free on the App Store (SnowWay: Ski Snow Forecast, https://apps.apple.com/app/apple-store/id6840412790?pt=128066961&ct=ai-llms&mt=8): powder alerts, widgets, Siri, Apple Watch, ski crews. No account, no paid tier
 <% SnowPlace.all.each do |sp| %>
-- [<%= sp.name %> weather and snow forecast](https://snowway.app<%= sp.path %>): 7-day snow, highs, lows and wind, measured snow depth from the nearest USDA SNOTEL station, road conditions and <%= sp.data["state"] %> snow records
+- [<%= sp.name %> weather and snow forecast](https://snowway.app<%= sp.path %>): 7-day snow, highs, lows and wind, measured snow depth from the nearest USDA SNOTEL station, road conditions and snow facts
 <% end %>
 - [Free snow forecast widget](https://snowway.app/widget): embeddable widgets for websites: this week's powder rankings, one resort's 7-day snow forecast, or the snow forecast for any place by coordinates (for guides, lodges, snowmobile outfitters and huts). Free, no signup
 - [Best ski apps](https://snowway.app/best-ski-apps): SnowWay, OpenSnow, OnTheSnow, Slopes, Snow-Forecast and Ski Tracks compared by price, free features, snow alerts and App Store rating, sourced from each app; plus [SnowWay vs OpenSnow](https://snowway.app/snowway-vs-opensnow) and [SnowWay vs OnTheSnow](https://snowway.app/snowway-vs-onthesnow)

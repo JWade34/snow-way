@@ -69,6 +69,9 @@
       </section>
     <% end %>
 
+    <% SnowPlace.all.select { |sp| Array(sp.data["resorts"]).include?(r.slug) }.each do |sp| %>
+      <p class="mb-8 text-sm text-slate-300">Driving up? <%= link_to "#{sp.name} weather and snow forecast", sp.path, class: "text-cyan-300 underline underline-offset-2" %>: the pass forecast, measured snow and <%= sp.road_conditions_label || "road conditions" %>.</p>
+    <% end %>
     <section class="mb-10" aria-labelledby="week-heading">
       <h2 id="week-heading" class="text-xl font-bold mb-3"><%= r.name %> 7-day weather</h2>
       <div class="overflow-x-auto border border-slate-700 rounded-xl">
