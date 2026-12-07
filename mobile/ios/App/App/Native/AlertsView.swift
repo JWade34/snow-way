@@ -145,7 +145,7 @@ struct AlertsView: View {
     var body: some View {
         NavigationStack(path: $path) {
             ScrollView {
-                TabTitle(title: "Alerts", scrolled: $scrolled) { EmptyView() }.readableColumn()
+                TabTitle(title: "Alerts", scrolled: $scrolled, profile: false) { EmptyView() }.readableColumn()
                 VStack(alignment: .leading, spacing: 22) {
                     switch store.phase {
                     case .loading:

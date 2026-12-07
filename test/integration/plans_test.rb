@@ -8,6 +8,14 @@ class PlansTest < ActionDispatch::IntegrationTest
     assert_equal [ Date.new(2026, 12, 4), Date.new(2026, 12, 6) ], keys["this-weekend"]
   end
 
+  test "on a Sunday the planner starts on next weekend" do
+    sunday = TripPlanner.date_options(Date.new(2026, 12, 6))
+    assert_nil sunday.find { |o| o.key == "this-weekend" }
+    assert_equal [ "next-weekend", Date.new(2026, 12, 11), Date.new(2026, 12, 13) ], [ sunday.first.key, sunday.first.starts_on, sunday.first.ends_on ]
+    saturday = TripPlanner.date_options(Date.new(2026, 12, 5)).first
+    assert_equal [ "this-weekend", Date.new(2026, 12, 5), Date.new(2026, 12, 6) ], [ saturday.key, saturday.starts_on, saturday.ends_on ]
+  end
+
   test "the planner shows weekends and ranks resorts" do
     get plan_path
     assert_response :success

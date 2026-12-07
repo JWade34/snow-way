@@ -203,7 +203,7 @@ struct NearMeView: View {
     private var list: some View {
         NavigationStack(path: $router.nearPath) {
             ScrollViewReader { proxy in
-            ScrollView {
+            ScrollView { VStack(spacing: 0) {
                 TabTitle(title: "Near me", scrolled: $scrolled) { placeButton }.readableColumn().id("top") // tapping the tab again scrolls here
                 VStack(alignment: .leading, spacing: 14) {
                     switch store.phase {
@@ -219,7 +219,7 @@ struct NearMeView: View {
                 }
                 .padding(.bottom, 24)
                 .readableColumn()
-            }
+            } }
             .onReceive(NotificationCenter.default.publisher(for: .snowWayTabReselected)) { note in
                 guard note.object as? Int == 1 else { return }
                 if router.nearPath.isEmpty && (note.userInfo?["wasDeep"] as? Bool) != true {

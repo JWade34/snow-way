@@ -54,12 +54,12 @@ struct PowderView: View {
         NavigationStack(path: $router.powderPath) {
             ScrollViewReader { proxy in
             ScrollView {
-                VStack(spacing: 12) {
+                VStack(spacing: 0) {
                     TabTitle(title: "Powder", scrolled: $scrolled) {
                         // The full pass pill when it fits; a shorter one when the text is big.
                         ViewThatFits(in: .horizontal) {
-                            HStack(spacing: 10) { passMenu(compact: false); mapButton; ProfileButton() }
-                            HStack(spacing: 8) { passMenu(compact: true); mapButton; ProfileButton() }
+                            HStack(spacing: 10) { passMenu(compact: false); mapButton }
+                            HStack(spacing: 8) { passMenu(compact: true); mapButton }
                         }
                     }
                     SearchBox(prompt: "Find a resort", text: $query).padding(.horizontal)

@@ -85,7 +85,7 @@ struct CrewsView: View {
     @State private var shareTick = 0
 
     var body: some View {
-        ScrollView {
+        ScrollView { VStack(spacing: 0) {
             TabTitle(title: "Crew", scrolled: $scrolled) {
                 if !store.crews.isEmpty {
                     Button { creating = true } label: { Image(systemName: "plus").headerCircle() }
@@ -111,9 +111,9 @@ struct CrewsView: View {
                     .padding(.top, 4)
                 }
             }
-            .padding()
+            .padding([.horizontal, .bottom])
             .readableColumn()
-        }
+        } }
         .sheet(isPresented: $creating) {
             NewCrewView { token in
                 creating = false

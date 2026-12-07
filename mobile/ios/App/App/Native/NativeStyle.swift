@@ -565,9 +565,11 @@ struct OfflineNote: View {
 
 // A tab's big title with its controls on the same line, right side (the system's large title can't hold them).
 // Pair with .tabTitleBar(title, scrolled:) so the small title fades into the bar once this scrolls away.
+// Every tab's title row is the same height with the same gap under it, so switching tabs never moves the page.
 struct TabTitle<Trailing: View>: View {
     let title: String
     @Binding var scrolled: Bool
+    var profile = true // your photo, top right, on every tab (Alerts sits under the profile, so it leaves it off)
     @ViewBuilder var trailing: Trailing
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -583,12 +585,13 @@ struct TabTitle<Trailing: View>: View {
                 .layoutPriority(1)
                 .accessibilityAddTraits(.isHeader)
             if !typeSize.isAccessibilitySize { Spacer(minLength: 12) }
-            HStack(spacing: 10) { trailing }
+            HStack(spacing: 10) { trailing; if profile { ProfileButton() } }
                 .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .padding(.horizontal, sizeClass == .regular ? 20 : 16) // lines up with the system's large titles
         .padding(.top, -4)
+        .padding(.bottom, 12)
         .onGeometryChange(for: Bool.self) { $0.frame(in: .scrollView).maxY < 0 } action: { scrolled = $0 }
     }
 }

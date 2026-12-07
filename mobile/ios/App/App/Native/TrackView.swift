@@ -20,7 +20,7 @@ struct TrackView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
+            ScrollView { VStack(spacing: 0) {
                 TabTitle(title: "Track", scrolled: $scrolled) { EmptyView() }.readableColumn()
                 VStack(alignment: .leading, spacing: 22) {
                     if recorder.state == .idle { startCard } else { liveCard }
@@ -35,7 +35,7 @@ struct TrackView: View {
                 .padding(.horizontal)
                 .padding(.bottom, 40)
                 .readableColumn()
-            }
+            } }
             .background { SkyBackground(mood: recorder.state == .idle ? .bluebird : .snowing, height: 420).ignoresSafeArea() }
             .tabTitleBar("Track", scrolled: scrolled)
             .sheet(isPresented: $asking) {

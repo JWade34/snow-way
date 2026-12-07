@@ -13,7 +13,8 @@ class TripPlanner
     friday = today + ((5 - today.wday) % 7)
     friday -= 7 if today.saturday? || today.sunday? # mid-weekend: "this weekend" is the one we're in
     options = []
-    options << DateOption.new(key: "this-weekend", label: "This weekend", starts_on: [ friday, today ].max, ends_on: friday + 2) unless today > friday + 2
+    # By Sunday only today is left of it, and people planning on a Sunday mean next weekend: start there.
+    options << DateOption.new(key: "this-weekend", label: "This weekend", starts_on: [ friday, today ].max, ends_on: friday + 2) unless today >= friday + 2
     options << DateOption.new(key: "next-weekend", label: "Next weekend", starts_on: friday + 7, ends_on: friday + 9)
     season = today.month >= 7 ? today.year + 1 : today.year
     { "mlk" => [ "MLK weekend", 1 ], "presidents" => [ "Presidents' Day", 2 ] }.each do |key, (label, month)|

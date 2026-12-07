@@ -88,7 +88,7 @@
       <% top, *rest = @picks %>
       <% snow = ->(pick) {
            if pick.value.nil? then [ "?", "no measured snow data for #{Date::MONTHNAMES[@when.starts_on.month]} yet" ]
-           elsif pick.kind == :forecast then [ "#{pick.value}\"", "forecast for those dates" ]
+           elsif pick.kind == :forecast then [ "#{pick.value}\"", "forecast #{@when.starts_on == @when.ends_on ? @when.starts_on.strftime('%A') : "#{@when.starts_on.strftime('%a')} to #{@when.ends_on.strftime('%a')}"}" ]
            else [ "#{pick.value}%", "of #{Date::MONTHNAMES[@when.starts_on.month]} days get 1\"+ of new snow" ] end } %>
 
       <article class="glass overflow-hidden">

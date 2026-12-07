@@ -271,7 +271,7 @@ struct PlanView: View {
     var body: some View {
         NavigationStack(path: $path) {
             ScrollViewReader { proxy in
-            ScrollView {
+            ScrollView { VStack(spacing: 0) {
                 TabTitle(title: "Plan a trip", scrolled: $scrolled) { EmptyView() }.readableColumn()
                 VStack(alignment: .leading, spacing: 22) {
                     if !store.trips.isEmpty { yourTrips }
@@ -279,10 +279,9 @@ struct PlanView: View {
                     results
                     if let g = store.guides { guides(g).id("guides") }
                 }
-                .padding(.top, 4)
                 .padding(.bottom, 40)
                 .readableColumn()
-            }
+            } }
             #if DEBUG
             .task(id: store.guides == nil) {
                 // Screenshots: SNOWWAY_SCROLL=guides scrolls to the guides once they load.
@@ -730,12 +729,18 @@ struct PlanView: View {
 
     private func valueLabel(_ p: PlanFeed.Pick, _ f: PlanFeed) -> String {
         if p.value == nil { return "no snow data for \(f.month) yet" }
-        return p.kind == "forecast" ? "forecast for those dates" : "of \(f.month) days get 1″+"
+        return p.kind == "forecast" ? "forecast \(days(f.when))" : "of \(f.month) days get 1″+"
+    }
+
+    // Which days the number covers ("Fri to Sun"), so it doesn't read like the resort page's 7-day total.
+    private func days(_ o: PlanFeed.DateOption) -> String {
+        if o.startsOn == o.endsOn { return o.start.formatted(.dateTime.weekday(.wide)) }
+        return "\(o.start.formatted(.dateTime.weekday(.abbreviated))) to \(o.end.formatted(.dateTime.weekday(.abbreviated)))"
     }
 
     private func spoken(_ p: PlanFeed.Pick, _ f: PlanFeed) -> String {
         guard let v = p.value else { return "No snow data for \(f.month) yet" }
-        return p.kind == "forecast" ? "\(v) inches in the forecast for those dates" : "\(v) percent of \(f.month) days get an inch or more"
+        return p.kind == "forecast" ? "\(v) inches in the forecast, \(days(f.when))" : "\(v) percent of \(f.month) days get an inch or more"
     }
 
     private func mood(_ p: PlanFeed.Pick, _ f: PlanFeed) -> SkyMood {
