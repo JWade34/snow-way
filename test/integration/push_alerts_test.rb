@@ -19,11 +19,11 @@ class PushAlertsTest < ActionDispatch::IntegrationTest
   end
 
   test "pages show the notification option only when push keys are set" do
-    get "/app"
+    get "/notifications"
     assert_select "meta[name=vapid-public-key]"
     assert_select "[data-controller=push] [data-action='push#enable']"
     ENV.delete("VAPID_PUBLIC_KEY")
-    get "/app"
+    get "/notifications"
     assert_select "meta[name=vapid-public-key]", count: 0
     assert_select "[data-controller=push]", count: 0
   end

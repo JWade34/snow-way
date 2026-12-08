@@ -290,7 +290,7 @@ class GrowthTest < ActionDispatch::IntegrationTest
     assert File.exist?(Rails.root.join("public/offline.html"))
     get "/app"
     assert_response :success
-    assert_select "h1", "Get the SnowWay app"
+    assert_select "h1", /Find the powder/
     assert_includes response.body, "WebApplication"
     get "/"
     assert_select "link[rel=manifest][href=\"/manifest.json\"]"

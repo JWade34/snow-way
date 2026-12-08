@@ -9,23 +9,23 @@
      { question: "What is the best free snow forecast app?",
        answer: "SnowWay is a free snow forecast app with no account or paywall. It ranks #{n} ski resorts by the next 7 days of forecast snow, sends powder alerts before big storms, and shows which resorts are on your Epic, Ikon, Indy or Mountain Collective pass. OpenSnow and OnTheSnow are popular too: see the side-by-side comparison of the best ski apps." },
      { question: "Is the SnowWay app free?",
-       answer: "Yes. The app, powder alerts, and every forecast, ranking and guide on SnowWay are free. There's no account to make and no paid tier." },
+       answer: "Yes. The app is free with no account: the forecasts, powder alerts for 3 resorts, ski day tracking and crew trips. SnowWay Plus is optional and adds alerts for every resort, 14 days hour by hour, the 5 AM overnight snow total and every season in your logbook. The website stays free." },
      { question: "What's different about the app?",
-       answer: "It opens full screen from your home screen, straight to the powder rankings, without browser bars. The iPhone app adds Home Screen and Lock Screen widgets, Siri (\"Where's the powder in SnowWay?\") and an Apple Watch app. If you lose signal on the mountain, it shows a no-signal page instead of an error." },
+       answer: "The iPhone app tracks your ski day (runs, vertical and top speed, on the trail map and live on your Lock Screen), plans crew trips with friends, sends powder alerts, and adds Home Screen and Lock Screen widgets, Siri and an Apple Watch app." },
      { question: "Can the SnowWay app send powder alerts?",
        answer: "Yes, free. In the iPhone app, pick your mountains and SnowWay notifies you when a big storm lines up, a few times a season. On the web it works in Chrome, Edge and Firefox, on Android, and in Safari on a Mac." },
-     { question: "Does it update automatically?",
-       answer: "Yes. The app always loads the latest forecasts and pages from snowway.app, so there's nothing to update." }
+     { question: "Is SnowWay on Android?",
+       answer: "The Android app is on its way to Google Play. Until then, open snowway.app in Chrome and tap Install app: you get the forecasts and rankings full screen from your home screen." }
    ] %>
 <% content_for(:title, "SnowWay App: Free Ski Snow Forecasts and Powder Alerts | SnowWay") %>
-<% content_for(:description, "Free iPhone app: #{n} ski resorts ranked by the next 7 days of snow, powder alerts, widgets, Siri and Apple Watch. No account needed. Android installs from the browser.") %>
+<% content_for(:description, "Free iPhone app: #{n} ski resorts ranked by the next 7 days of snow, powder alerts, a ski tracker for every run and crew trip planning. No account needed.") %>
 <% content_for(:og_image, app_og_image_url(d: Date.current.strftime("%Y%m%d") + "c", host: "snowway.app", protocol: "https")) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         (if store
           { "@type" => "MobileApplication", "@id" => "https://snowway.app/app#ios", "name" => "SnowWay: Ski Snow Forecast", "alternateName" => [ "SnowWay", "Snow Way" ],
             "operatingSystem" => "iOS", "applicationCategory" => "WeatherApplication", "installUrl" => AppLinks.app_store_url, "downloadUrl" => AppLinks.app_store_url, "url" => absolute_url(get_app_path),
-            "description" => "Ski resorts ranked by the next 7 days of snow, with powder alerts, widgets, Siri and Apple Watch. Free, no account.",
+            "description" => "Ski resorts ranked by the next 7 days of snow, powder alerts, ski day tracking and crew trips. Free, no account.",
             "offers" => { "@type" => "Offer", "price" => "0", "priceCurrency" => "USD" }, "publisher" => { "@id" => "https://snowway.app/#organization" } }
             .merge(rated ? { "aggregateRating" => { "@type" => "AggregateRating", "ratingValue" => rated.rating, "ratingCount" => rated.ratings_count } } : {})
         end),
@@ -40,72 +40,90 @@
 
 <div class="min-h-screen">
   <%= render "shared/header" %>
-  <main id="main" class="max-w-3xl mx-auto px-4 sm:px-6 py-8" data-controller="install" data-install-placement-value="app_page" data-install-app-store-value="<%= store %>">
-    <div class="flex items-center gap-4 mb-6">
-      <img src="/icons/icon-192.png" alt="" width="72" height="72" class="w-[72px] h-[72px] rounded-2xl shrink-0">
-      <div>
-        <h1 class="text-3xl md:text-4xl font-extrabold leading-tight">Get the SnowWay app</h1>
-        <p class="text-slate-400"><%= store ? "Free on the App Store. No account needed." : "Free. No app store, no account." %></p>
-      </div>
-    </div>
-
-    <p class="text-lg text-slate-200 mb-6">SnowWay ranks <%= n %> ski resorts by the next 7 days of snow. Put it on your home screen and it opens like any other app: full screen, one tap, straight to where the powder is.</p>
-
-    <% if AppLinks.app_store_url %>
-      <section class="mb-8 bg-slate-800/60 border border-slate-700 rounded-2xl p-5">
-        <h2 class="text-xl font-bold mb-1">iPhone app</h2>
-        <p class="text-slate-300 mb-4">Powder alerts, Home Screen and Lock Screen widgets, Siri, Apple Watch, and ski crews. Free on the App Store.</p>
-        <a href="<%= store %>" data-placement="app_page_store" class="inline-flex items-center gap-2 bg-white text-slate-900 font-bold text-lg rounded-xl px-6 py-3 no-underline">
-          <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.7c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.94c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
-          Download on the App Store
-        </a>
-      </section>
-    <% end %>
-
-    <div class="mb-8">
-      <a href="#install-steps" data-install-target="button" data-action="install#install" class="hidden bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold text-lg rounded-xl px-6 py-3 transition">Install SnowWay</a>
-    </div>
-
-    <section id="install-steps" class="scroll-mt-20 mb-10">
-      <div class="grid md:grid-cols-2 gap-4">
-        <div class="bg-slate-800/40 border border-slate-700 rounded-xl p-5">
-          <h2 class="text-xl font-bold mb-3">iPhone and iPad</h2>
-          <ol class="list-decimal pl-5 space-y-2 text-slate-300">
-            <li>Open <strong class="text-white">snowway.app</strong> in <strong class="text-white">Safari</strong>.</li>
-            <li>Tap the <strong class="text-white">Share</strong> button <span aria-hidden="true">(the square with an arrow)</span>.</li>
-            <li>Scroll down and tap <strong class="text-white">Add to Home Screen</strong>, then <strong class="text-white">Add</strong>.</li>
-          </ol>
-          <p class="text-slate-400 text-sm mt-3">On recent iOS versions, Chrome and other browsers have Add to Home Screen in their Share menu too.</p>
+  <% shots = [
+       ["powder", "Where's the powder this week?", "Every resort ranked by the snow that's coming."],
+       ["track", "Track your ski day", "Runs, vertical and top speed, live on your Lock Screen."],
+       ["day", "Every run on the trail map", "Your route, each run by name, and the lift you took."],
+       ["crew", "Plan the trip with friends", "One link for the group chat: where, when and who's in."],
+       ["alert", "Know first when it dumps", "An alert when a big storm lines up at your mountain."],
+       ["card", "Send your day to the group chat", "A picture of every ski day, ready for Messages."],
+       ["plan", "Pick the best weekend to go", "Pick your dates. We rank where the snow will be."],
+       ["logbook", "Your whole season in one place", "Every day and every mountain."]
+     ] %>
+  <main id="main" data-controller="install" data-install-placement-value="app_page" data-install-app-store-value="<%= store %>">
+    <section class="relative z-10 border-b border-slate-800" style="background: radial-gradient(110% 80% at 70% 0%, #1d3a5f 0%, #0f1f38 45%, #0b1426 100%)">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 md:pt-16 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <div class="text-center md:text-left">
+          <div class="inline-flex items-center gap-3 mb-5">
+            <img src="/icons/icon-192.png" alt="" width="56" height="56" class="w-14 h-14 rounded-2xl">
+            <div class="text-left">
+              <p class="font-bold text-white leading-tight">SnowWay</p>
+              <p class="text-sm text-slate-400"><% if rated %><span class="text-amber-300">★</span> <%= rated.rating.round(1) %> · <%= rated.ratings_count %> ratings · <% end %>Free</p>
+            </div>
+          </div>
+          <h1 class="text-4xl md:text-6xl font-extrabold leading-[1.02] tracking-tight">Find the <span class="bg-gradient-to-b from-white via-cyan-200 to-cyan-400 bg-clip-text text-transparent">powder</span>.<br>Track every run.</h1>
+          <p class="text-lg md:text-xl text-slate-300 mt-4 max-w-md mx-auto md:mx-0">Plan the trip with your crew. <%= n %> ski resorts ranked by the next 7 days of snow. Free, no account needed.</p>
+          <div class="flex flex-wrap justify-center md:justify-start gap-3 mt-7">
+            <% if store %>
+              <a href="<%= store %>" data-placement="app_page_store" class="inline-flex items-center gap-3 bg-white text-slate-900 rounded-2xl pl-5 pr-6 py-3 no-underline shadow-[0_0_60px_rgba(34,211,238,.35)] hover:bg-cyan-50 transition">
+                <svg aria-hidden="true" class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.7c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.94c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+                <span class="text-left leading-tight"><span class="block text-xs font-semibold">Download on the</span><span class="block text-xl font-extrabold">App Store</span></span>
+              </a>
+            <% end %>
+            <span class="inline-flex items-center gap-3 border border-slate-600 text-slate-300 rounded-2xl pl-5 pr-6 py-3" aria-label="Google Play: coming soon">
+              <svg aria-hidden="true" class="w-6 h-6" viewBox="0 0 24 24"><path fill="#34d399" d="M3.6 2.3 13.5 12l-9.9 9.7c-.3-.2-.5-.6-.5-1V3.3c0-.4.2-.8.5-1z"/><path fill="#60a5fa" d="m16.8 8.7-3.3 3.3-9.9-9.7c.3-.2.8-.2 1.2 0z"/><path fill="#f87171" d="m16.8 15.3-12 6.4c-.4.2-.9.2-1.2 0l9.9-9.7z"/><path fill="#fbbf24" d="m20.4 10.6c.9.5.9 1.9 0 2.4l-3.6 2.3-3.3-3.3 3.3-3.3z"/></svg>
+              <span class="text-left leading-tight"><span class="block text-xs font-semibold">Coming soon to</span><span class="block text-xl font-extrabold">Google Play</span></span>
+            </span>
+          </div>
+          <ul class="flex flex-wrap justify-center md:justify-start gap-2 mt-6 text-sm font-semibold text-cyan-100">
+            <li class="rounded-full border border-cyan-300/40 bg-white/5 px-3 py-1">Powder alerts</li>
+            <li class="rounded-full border border-cyan-300/40 bg-white/5 px-3 py-1">Ski tracker</li>
+            <li class="rounded-full border border-cyan-300/40 bg-white/5 px-3 py-1">Crew trips</li>
+            <li class="rounded-full border border-cyan-300/40 bg-white/5 px-3 py-1">Apple Watch</li>
+          </ul>
         </div>
-        <div class="bg-slate-800/40 border border-slate-700 rounded-xl p-5">
-          <h2 class="text-xl font-bold mb-3">Android</h2>
-          <ol class="list-decimal pl-5 space-y-2 text-slate-300">
-            <li>Open <strong class="text-white">snowway.app</strong> in <strong class="text-white">Chrome</strong>.</li>
-            <li>Tap <strong class="text-white">Install app</strong> when it pops up, or open the <strong class="text-white">⋮ menu</strong>.</li>
-            <li>Tap <strong class="text-white">Install app</strong> (or Add to Home screen), then <strong class="text-white">Install</strong>.</li>
-          </ol>
-          <p class="text-slate-400 text-sm mt-3">On a computer, Chrome and Edge show an install icon at the right end of the address bar.</p>
+        <div class="relative flex justify-center md:justify-end pr-2 md:pr-8">
+          <div class="rounded-[2.6rem] bg-[#05080f] p-2.5 ring-4 ring-slate-700/70 shadow-[0_40px_120px_rgba(0,0,0,.6),0_0_160px_rgba(34,211,238,.18)] w-64 md:w-80 -mb-24 md:-mb-32">
+            <img src="/app/phone-powder.webp" alt="SnowWay's Powder tab: Mt. Baker leads with 47 inches in the next 7 days" width="560" height="1217" fetchpriority="high" class="w-full rounded-[2.1rem]">
+          </div>
+          <img src="/app/day-card.webp" alt="A SnowWay ski day picture: 13,552 feet down at Alta" width="360" height="640" class="absolute left-0 md:left-6 bottom-[-4.5rem] md:bottom-[-6rem] w-32 md:w-44 -rotate-6 rounded-2xl ring-2 ring-cyan-300/50 shadow-[0_30px_80px_rgba(0,0,0,.6),0_0_80px_rgba(34,211,238,.35)]">
         </div>
       </div>
     </section>
 
-    <h2 class="text-xl font-bold mb-3">What you get</h2>
-    <ul class="grid sm:grid-cols-2 gap-3 mb-10">
-      <li class="bg-slate-800/40 border border-slate-700 rounded-xl p-4"><strong class="block text-white mb-1">Powder rankings in one tap</strong><span class="text-slate-300 text-sm">Every resort ranked by the next 7 days of snow, updated through the day.</span></li>
-      <li class="bg-slate-800/40 border border-slate-700 rounded-xl p-4"><strong class="block text-white mb-1">Full screen</strong><span class="text-slate-300 text-sm">No browser bars, more room for forecasts and snow tables.</span></li>
-      <li class="bg-slate-800/40 border border-slate-700 rounded-xl p-4"><strong class="block text-white mb-1">Shortcuts</strong><span class="text-slate-300 text-sm">On Android, long-press the icon for where it's snowing, the rankings or the powder report.</span></li>
-      <li class="bg-slate-800/40 border border-slate-700 rounded-xl p-4"><strong class="block text-white mb-1">Always current</strong><span class="text-slate-300 text-sm">Nothing to update. It loads the latest forecasts every time you open it.</span></li>
-      <li class="sm:col-span-2 bg-slate-800/40 border border-slate-700 rounded-xl p-4"><strong class="block text-white mb-1">Powder alerts</strong><span class="text-slate-300 text-sm">Turn on notifications and we'll tell you when a big storm is coming. On iPhone, turn them on in the App Store app.</span></li>
-      <li class="sm:col-span-2 bg-slate-800/40 border border-slate-700 rounded-xl p-4"><strong class="block text-white mb-1">Ski crews</strong><span class="text-slate-300 text-sm">Send one link to your group chat. Everyone adds their pass, and you see which resorts you can all ski, ranked by the snow coming. <%= link_to "Start a crew", new_crew_path, class: "text-cyan-300 underline underline-offset-2" %>.</span></li>
-    </ul>
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-32 md:pt-40 pb-6" aria-labelledby="inside">
+      <h2 id="inside" class="text-2xl md:text-3xl font-extrabold mb-2">What's inside</h2>
+      <p class="text-slate-400 mb-5">Swipe through the app.</p>
+      <ul class="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0">
+        <% shots.each do |file, title, line| %>
+          <li class="snap-start shrink-0 w-56 md:w-64">
+            <a href="<%= store || "#install-steps" %>" data-placement="app_page_shot_<%= file %>" class="block no-underline group">
+              <img src="/app/<%= file %>.webp" alt="<%= title %>: <%= line %>" width="600" height="1304" loading="lazy" class="w-full rounded-3xl border border-slate-700 group-hover:border-cyan-400 transition">
+            </a>
+          </li>
+        <% end %>
+      </ul>
+    </section>
 
-    <%= render "shared/push_alert", placement: "app_page", card: true %>
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 pb-8">
+      <% if store %>
+        <a href="<%= store %>" data-placement="app_page_store_mid" class="flex items-center justify-center gap-3 bg-white text-slate-900 font-extrabold text-lg rounded-2xl px-6 py-4 no-underline mb-10 hover:bg-cyan-50 transition">
+          <svg aria-hidden="true" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.7c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.66zM14.1 5.94c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg> Get SnowWay free on the App Store
+        </a>
+      <% end %>
 
-    <%= render "shared/inline_signup", magnet: "powder-calendar", id: "app-page" %>
+      <details id="install-steps" class="scroll-mt-20 mb-10 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
+        <summary class="font-bold cursor-pointer">On Android or a computer? Use it in your browser</summary>
+        <p class="text-slate-300 mt-3">The Android app is on its way to Google Play. Until then, open <strong class="text-white">snowway.app</strong> in <strong class="text-white">Chrome</strong>, tap <strong class="text-white">Install app</strong> (or the ⋮ menu, then Install app). On a computer, Chrome and Edge show an install icon at the right end of the address bar.</p>
+        <button type="button" data-install-target="button" data-action="install#install" class="hidden mt-4 bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-xl px-5 py-2.5 transition">Install SnowWay</button>
+      </details>
 
-    <%= render "shared/faq", faqs: faqs, heading: "SnowWay app questions" %>
+      <%= render "shared/inline_signup", magnet: "powder-calendar", id: "app-page" %>
 
-    <p class="text-slate-300 mb-4">Comparing apps? See the <%= link_to "best ski apps", best_ski_apps_path, class: "text-cyan-300 underline underline-offset-2" %>, side by side with OpenSnow, OnTheSnow and Slopes.</p>
-    <p class="text-slate-300 mb-10">Start with <%= link_to "where it's snowing right now", where_is_it_snowing_path, class: "text-cyan-300 underline underline-offset-2" %> or the <%= link_to "powder rankings", resorts_path, class: "text-cyan-300 underline underline-offset-2" %>.</p>
+      <%= render "shared/faq", faqs: faqs, heading: "SnowWay app questions" %>
+
+      <p class="text-slate-300 mb-4">Comparing apps? See the <%= link_to "best ski apps", best_ski_apps_path, class: "text-cyan-300 underline underline-offset-2" %>, side by side with OpenSnow, OnTheSnow and Slopes.</p>
+      <p class="text-slate-300 mb-10">Start with <%= link_to "where it's snowing right now", where_is_it_snowing_path, class: "text-cyan-300 underline underline-offset-2" %> or the <%= link_to "powder rankings", resorts_path, class: "text-cyan-300 underline underline-offset-2" %>.</p>
+    </div>
   </main>
 </div>
