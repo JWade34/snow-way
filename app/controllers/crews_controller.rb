@@ -47,9 +47,15 @@ class CrewsController < ApplicationController
       return render(json: native_crew(recent, me)) if request.format.json?
       return redirect_to(crew_page_path(recent.token, created: 1))
     end
-    crew = Crew.new(name: name, home_resort: home)
+    dates = trip_dates
+    # A resort and dates make the crew's trip; a resort alone is the crew's home mountain.
+    crew = Crew.new(name: name, home_resort: (home unless dates))
     member = crew.members.build(member_token: SecureRandom.hex(16), name: clean_name, pass: clean_pass, platform: client_platform)
     if crew.save
+      if home && dates
+        trip = crew.trips.create(resort: home, starts_on: dates.first, ends_on: dates.last, created_by: member)
+        trip.rsvps.create(crew_member: member, status: "in") if trip.persisted?
+      end
       remember(crew, member)
       Rails.cache.write(idem, crew.token, expires_in: 10.minutes) if idem
       track_crew("crew_created", crew, member)
@@ -69,7 +75,7 @@ class CrewsController < ApplicationController
     return render(json: native_crew_page) if request.format.json? # the iPhone app's native crew screen
     @top = @lead&.first
     @lead_days = @lead && @lead[0].snow_forecasts.where(forecast_date: Resort.forecast_window(days: 7)).order(:forecast_date).pluck(:snowfall_inches).map(&:to_f)
-    @next_trip = @crew.trips.upcoming.includes(:resort, :rsvps).first if @me
+    @next_trip = @crew.next_trip # the trip leads the page for everyone: the invite names it
     @inviter = @crew.members.find_by(id: params[:from]) unless @me # invite links carry ?from=<member id>
     # A friend opening an invite: counted on the server (ad blockers can't hide it), then the page joins them
     # right away from its script (crew_autojoin_controller.js), so tapping "Get the app" can't lose the crew.
@@ -206,11 +212,25 @@ class CrewsController < ApplicationController
       rsvp_options: CrewMember::RSVPS.map { |k, v| { key: k, label: v } },
       my_rsvp: lead && @me&.rsvp_for(lead[0]),
       rsvps: lead ? @crew.rsvps(lead[0]).transform_values { |ms| ms.map(&:display_name) } : {},
-      ranking_title: @crew.home_resort ? "Or chase the powder" : "Where you can all ski this week",
+      ranking_title: @crew.home_resort ? "Or chase the powder" : "Chasing snow? Where you can all ski this week",
       overlap: @crew.overlap?,
       ranking: @ranking.map { |r, week, three| card.(r, week, three) },
-      season: CrewSkiDay.leaderboard(@crew).map { |r| { name: r[:member].display_name, days: r[:days], vertical_m: r[:vertical_m], me: r[:member] == @me } }
+      season: CrewSkiDay.leaderboard(@crew).map { |r| { name: r[:member].display_name, days: r[:days], vertical_m: r[:vertical_m], me: r[:member] == @me } },
+      next_trip: native_next_trip(@crew.next_trip)
     }
+  end
+
+  # The crew's trip, first on its screen: where and when, the snow for those dates, who's in, a room search for them.
+  def native_next_trip(trip)
+    return unless trip
+    odds = trip.powder_odds unless trip.forecast?
+    days = trip.forecast? ? trip.forecast_days.map { |d| d.snowfall_inches.to_f.round(1) } : nil
+    { token: trip.token, resort: { slug: trip.resort.slug, name: trip.resort.name }, dates: trip.dates_label,
+      countdown: trip.countdown_label, underway: trip.underway?, over: trip.over?,
+      forecast_inches: (trip.forecast_inches if trip.forecast?), daily_in: days,
+      odds_percent: odds&.first, odds_month: (Date::MONTHNAMES[trip.starts_on.month] if odds),
+      going: trip.going.map(&:display_name), my_status: trip.status_for(@me),
+      stay_path: "/resorts/#{trip.resort.slug}/stay?checkin=#{trip.starts_on.iso8601}&checkout=#{trip.ends_on.iso8601}&adults=#{trip.adults}&utm_source=ios_app&utm_medium=app&utm_campaign=crew_trip" }
   end
 
   def native_crew(crew, member)
@@ -218,6 +238,14 @@ class CrewsController < ApplicationController
     key = Rails.application.message_verifier(:crew_claim).generate(member.id, purpose: crew.token, expires_in: 2.days)
     { token: crew.token, name: crew.name, url: url, claim_path: crew_claim_path(crew.token, key: key),
       invite_text: crew.invite_text(url, crew.lead, from: member) }
+  end
+
+  # Trip dates from "Start a crew": today or later, at most Trip::MAX_DAYS long. nil when none or they don't make sense.
+  def trip_dates
+    from, to = Date.parse(params[:starts_on].to_s), Date.parse(params[:ends_on].to_s)
+    from..to if from >= Date.current && to >= from && (to - from).to_i < Trip::MAX_DAYS
+  rescue Date::Error
+    nil
   end
 
   def chosen_resort

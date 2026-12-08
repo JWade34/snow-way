@@ -72,7 +72,29 @@
 <% end %><% end %>
 <%# The crew's mountain this week: name on the left, the week's snow big on the right, the days as bars. %>
 <% lead_card = capture do %>
-  <% if show_lead %>
+  <% if (t = @next_trip) %>
+    <%# Most crews are one trip: where, when, the snow for those dates and who's in. %>
+    <%= link_to trip_page_path(t.token), class: "glass block p-5 mb-5 no-underline hover:border-white/30 transition" do %>
+      <div class="flex items-center justify-between gap-3 mb-1">
+        <p class="text-slate-300 text-xs font-bold uppercase tracking-widest"><%= t.over? ? "Our last trip" : t.underway? ? "On the trip" : "Our trip" %></p>
+        <span class="rounded-full bg-cyan-400 text-slate-900 text-xs font-bold px-3 py-1"><%= t.countdown_label %></span>
+      </div>
+      <div class="flex items-end justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-2xl font-extrabold text-white leading-tight"><%= t.resort.name %></p>
+          <p class="text-slate-400 text-sm font-semibold"><%= t.dates_label %></p>
+        </div>
+        <% if t.forecast? %>
+          <div class="text-right shrink-0">
+            <p class="snow-num text-5xl sm:text-6xl font-extrabold"><%= t.forecast_inches %>"</p>
+            <p class="text-slate-400 text-xs font-semibold mt-1">on our dates</p>
+          </div>
+        <% end %>
+      </div>
+      <p class="text-white text-sm font-semibold mt-4"><%= t.going.any? ? "In: #{t.going.map(&:display_name).first(4).join(", ")}#{" and #{t.going.size - 4} more" if t.going.size > 4}" : "Nobody's said they're in yet" %></p>
+      <p class="text-cyan-300 text-sm font-semibold mt-2"><%= t.over? ? "See how the trip went ›" : "See the trip and say if you're in ›" %></p>
+    <% end %>
+  <% elsif show_lead %>
     <%= link_to resort_path(lead[0]), class: "glass block p-5 mb-5 no-underline hover:border-white/30 transition" do %>
       <p class="text-slate-300 text-xs font-bold uppercase tracking-widest mb-1"><%= lead[1].to_i >= 12 ? "Storm on " : "" %><%= home ? (lead[1].to_i >= 12 ? "our mountain" : "Our mountain") : (lead[1].to_i >= 12 ? "this week's pick" : "This week's pick") %></p>
       <div class="flex items-end justify-between gap-3">
@@ -91,7 +113,8 @@
 <% end %>
 <%# "Who's in?": big until you answer, then one line (tap Change to answer again). %>
 <% whos_in = capture do %>
-  <% if show_lead && @me && mine.nil? %>
+  <% if @next_trip %>
+  <% elsif show_lead && @me && mine.nil? %>
     <section id="whos-in" class="glass scroll-mt-6 p-5 mb-5">
       <h2 class="text-xl font-bold mb-1">Who's in for <%= lead[0].name %>?</h2>
       <p class="text-slate-400 text-sm mb-4"><%= lead[1] %>" of snow in the next 7 days. Answers reset after a week.</p>
@@ -112,15 +135,10 @@
 <% trip_actions = capture do %>
   <% if @me %>
     <div class="space-y-2 mb-8">
-      <% if @next_trip %>
-        <%= link_to trip_page_path(@next_trip.token), class: "glass flex items-center gap-3 px-4 py-3 no-underline hover:border-white/30 transition" do %>
-          <span aria-hidden="true" class="grid place-items-center w-9 h-9 rounded-full bg-white text-slate-900 text-lg">⛷️</span>
-          <span class="flex-1 min-w-0"><span class="block text-white font-semibold truncate"><%= @next_trip.resort.name %>, <%= @next_trip.dates_label %></span><span class="block text-slate-400 text-sm"><%= @next_trip.countdown_label %> · <%= @next_trip.going.size %> in</span></span>
-          <span aria-hidden="true" class="text-slate-400">›</span>
-        <% end %>
-      <% end %>
       <%= link_to plan_path(crew: @crew.token), class: "pill-btn white" do %>📅 Plan a trip with this crew<% end %>
-      <% if show_lead %>
+      <% if @next_trip && !@next_trip.underway? && !@next_trip.over? %>
+        <%= link_to stay_resort_path(@next_trip.resort, checkin: @next_trip.starts_on, checkout: @next_trip.ends_on, adults: [ @next_trip.going.size, 2 ].max, utm_source: "crew_page", utm_medium: "web", utm_campaign: "crew_trip"), class: "pill-btn quiet" do %>🛏️ Places to stay in <%= @next_trip.resort.name %> for the crew<% end %>
+      <% elsif show_lead && !@next_trip %>
         <%= link_to stay_resort_path(lead[0], adults: [ @crew.members.size, 2 ].max, utm_source: "crew_page", utm_medium: "web"), class: "pill-btn quiet" do %>🛏️ Rooms near <%= lead[0].name %> for the crew<% end %>
       <% end %>
     </div>

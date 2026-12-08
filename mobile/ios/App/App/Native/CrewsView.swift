@@ -133,8 +133,8 @@ struct CrewsView: View {
     private var empty: some View {
         VStack(spacing: 18) {
             Image(systemName: "person.3.fill").font(.system(size: 54)).foregroundStyle(Brand.snow)
-            Text("Where can your whole crew ski?").font(.title.weight(.heavy)).multilineTextAlignment(.center)
-            Text("Make one link for the group chat. Everyone adds their pass, and SnowWay ranks the resorts you can all ski by this week's snow.")
+            Text("Ski trip with friends?").font(.title.weight(.heavy)).multilineTextAlignment(.center)
+            Text("One link for the group chat: where you're going, the snow for your dates, who's in, and a leaderboard on the mountain.")
                 .font(.body).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
             Button("Start a crew") { creating = true }
                 .buttonStyle(PrimaryButtonStyle())

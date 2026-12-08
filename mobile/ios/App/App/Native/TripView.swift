@@ -36,12 +36,22 @@ struct TripPage: Codable {
     let waiting: [String]
     let stayPath: String
     let calendarUrl: String
+    struct Recap: Codable {
+        struct Row: Codable, Hashable { let name: String; let me: Bool; let days: Int; let verticalM: Double; let runs: Int; let topSpeedMs: Double
+            enum CodingKeys: String, CodingKey { case name, me, days, runs; case verticalM = "vertical_m", topSpeedMs = "top_speed_ms" } }
+        let title: String
+        let rows: [Row]
+        let totalVerticalM: Double
+        enum CodingKeys: String, CodingKey { case title, rows; case totalVerticalM = "total_vertical_m" }
+    }
+    var recap: Recap? // once the trip starts: what everyone skied in its dates
 
     enum CodingKeys: String, CodingKey {
         case token, title, url, resort, crew, dates, countdown, over, adults, forecast, status, creator, statuses, going, waiting
         case shareUrl = "share_url", shareText = "share_text", forecastInches = "forecast_inches", oddsPercent = "odds_percent"
         case goingMe = "going_me", goingOthers = "going_others", goingUnnamed = "going_unnamed"
         case oddsMonth = "odds_month", forecastFrom = "forecast_from", meId = "me_id", stayPath = "stay_path", calendarUrl = "calendar_url"
+        case recap
     }
 }
 
@@ -148,6 +158,7 @@ struct TripView: View {
             if let p = store.page {
                 VStack(alignment: .leading, spacing: 20) {
                     hero(p)
+                    if let r = p.recap { recap(p, r) }
                     whosIn(p)
                     if p.status == nil || changing { ask(p) }
                     nextStep(p)
@@ -193,6 +204,46 @@ struct TripView: View {
         .animation(.snappy, value: changing)
         .tint(.white)
         .preferredColorScheme(.dark)
+    }
+
+    // The trip's leaderboard: each person's vertical, days, runs and top speed in the trip dates, and one tap to the chat.
+    private func recap(_ p: TripPage, _ r: TripPage.Recap) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(r.title).font(.title3.weight(.bold))
+                Spacer()
+                Text("\(Units.vertical(r.totalVerticalM)) together").font(.subheadline.weight(.semibold)).foregroundStyle(Brand.snow)
+            }
+            VStack(spacing: 0) {
+                ForEach(Array(r.rows.enumerated()), id: \.offset) { i, row in
+                    HStack(spacing: 12) {
+                        Text("\(i + 1)").font(.snowNumber(15, weight: .bold)).foregroundStyle(i == 0 ? Brand.snow : Brand.muted).frame(width: 24)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(row.me ? "\(row.name) (you)" : row.name).font(.body.weight(.semibold)).foregroundStyle(.white).lineLimit(1)
+                            Text("\(row.days) \(row.days == 1 ? "day" : "days") · \(row.runs) runs · \(Units.speed(row.topSpeedMs)) top").font(.caption).foregroundStyle(Brand.label)
+                        }
+                        Spacer()
+                        Text(Units.vertical(row.verticalM)).font(.snowNumber(17, weight: .bold)).foregroundStyle(.white)
+                    }
+                    .padding(.horizontal, 14).padding(.vertical, 11)
+                    .accessibilityElement(children: .combine)
+                    if i < r.rows.count - 1 { Divider().overlay(.white.opacity(0.08)).padding(.leading, 50) }
+                }
+            }
+            .glassCard(20)
+            ShareLink(item: URL(string: p.url) ?? URL(string: "https://snowway.app")!, message: Text(recapLine(p, r))) {
+                Label("Send to the group chat", systemImage: "message.fill")
+            }
+            .buttonStyle(PrimaryButtonStyle())
+            .simultaneousGesture(TapGesture().onEnded { Analytics.capture("trip_recap_shared", ["people": r.rows.count]) })
+        }
+    }
+
+    // "Vail, Jan 15 to 18: 3 of us skied 41,200 ft. Sam led with 16,400 ft." In this phone's units.
+    private func recapLine(_ p: TripPage, _ r: TripPage.Recap) -> String {
+        let who = r.rows.count == 1 ? "1 of us" : "\(r.rows.count) of us"
+        let lead = r.rows.first.map { " \($0.name) led with \(Units.vertical($0.verticalM))." } ?? ""
+        return "\(p.resort.name), \(p.dates): \(who) skied \(Units.vertical(r.totalVerticalM)) of vertical.\(r.rows.count > 1 ? lead : "")"
     }
 
     private var mood: SkyMood {

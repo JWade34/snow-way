@@ -152,7 +152,7 @@ really filters by, and were approved in 1.0.)
 >
 > YOUR PASS, YOUR CREW
 > • Pick Epic, Ikon, Indy or Mountain Collective and see the powder you can ski first
-> • Ski crews: one link for the group chat. See where you can all ski, and a season leaderboard
+> • Ski trips with friends: one link for the group chat with where you're going, the snow for your dates and who's in. Then a leaderboard of everyone's days and vertical
 > • Tag the friends you rode with, even if they're not on SnowWay yet
 >
 > PLAN THE TRIP
@@ -205,7 +205,7 @@ After launch, test screenshot 1 with App Store Connect's Product Page Optimizati
 > - Track your ski day: runs, lifts, vertical and top speed, your route on the trail map, live on your Lock Screen, saved to Apple Health.
 > - Send a picture of your day to the group chat, and tag who you rode with.
 > - Your season: every day and every mountain, plus a My Season widget.
-> - Crews get a season leaderboard.
+> - Crews are built around your trip: where, when, the snow for your dates, who's in, places to stay, and a trip leaderboard after.
 > - Hour-by-hour forecasts at mid-mountain and the summit, and storm alerts that tell you first.
 > - Plan a trip: pick your dates and see where the snow will be.
 > - SnowWay Plus: alerts for every resort, 14 days hour by hour, the overnight total and every season. Try it for a week with a Trip Pass.
@@ -220,7 +220,7 @@ After launch, test screenshot 1 with App Store Connect's Product Page Optimizati
 > SNOWWAY PLUS (in-app purchase): tap the profile picture (top right of any tab), then See Plus. Products: yearly with a 1-week free trial (app.snowway.plus.annual), Trip Pass, 7 days, non-renewing (app.snowway.plus.trippass), founding lifetime (app.snowway.plus.lifetime). Restore Purchases is on the Plus screen and in the profile. Plus unlocks: alerts for more than 3 resorts, 14 days hour by hour (free shows 3), the 5 AM overnight total, and ski days older than the last 7.
 > NO OTHER PAYMENTS: the app has no tip jar or outside payment links. Pages from snowway.app shown in the app hide them.
 > NOTIFICATIONS: open any resort and tap "Get <resort> powder alerts". A welcome notification arrives right away.
-> CREWS: Crew tab > make a crew, share the link. Day totals (never the route) are shared with your crews; Profile > Settings > "Share ski days with my crews" turns it off.
+> CREWS: Crew tab > Start a crew. Pick a resort and turn on "We know our dates" to make the crew's trip, then share the link. Day totals (never the route) are shared with your crews; Profile > Settings > "Share ski days with my crews" turns it off.
 > ALSO: widgets (Powder Now, My Resort, My Season), Control Center "Start ski day", Siri ("Where's the powder in SnowWay?"), Live Activities, Apple Watch app (snowiest resorts this week), iPad split view.
 > Location is optional. Near me works without it (pick a ski town or resort, top right).
 
@@ -230,7 +230,7 @@ All types below: **Linked to the user** (since 12/4 analytics joins one profile 
 - Contact Info > **Email Address**: App Functionality, Developer's Advertising or Marketing, Analytics.
 - Contact Info > **Name** (the first name you type for crews and "rode with"): App Functionality.
 - Health & Fitness > **Fitness** (ski day totals sent to your crews: resort, date, vertical, runs, top speed): App Functionality.
-- Location > **Coarse Location**: App Functionality, Analytics. (Precise location for Near me and finding the resort is used in the request and not stored or logged, so Apple doesn't count it as collected.)
+- Location > **Coarse Location**: Analytics (published that way 12/7; the app sends no stored location for features). (Precise location for Near me and finding the resort is used in the request and not stored or logged, so Apple doesn't count it as collected.)
 - Purchases > **Purchase History** (Apple's subscription notices, tied to a random app ID): App Functionality, Analytics.
 - User Content > **Other User Content** (crew names, friends' first names on tags): App Functionality.
 - Identifiers > **Device ID** (random install ID for analytics and purchases): App Functionality, Analytics.

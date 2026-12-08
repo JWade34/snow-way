@@ -47,4 +47,13 @@ class CrewSkiDay < ApplicationRecord
     rows.map { |id, days, vertical| { member: members[id], days: days, vertical_m: vertical.to_f.round } }
       .select { |r| r[:member] }.sort_by { |r| [ -r[:vertical_m], -r[:days] ] }
   end
+
+  # One trip's numbers per member who recorded a day in its dates: days, vertical, runs, top speed. Most vertical first.
+  def self.recap(crew, dates)
+    rows = joins(:crew_member).where(crew_members: { crew_id: crew.id }).where(skied_on: dates)
+      .group(:crew_member_id).pluck(:crew_member_id, Arel.sql("COUNT(DISTINCT skied_on)"), Arel.sql("SUM(vertical_m)"), Arel.sql("SUM(runs)"), Arel.sql("MAX(top_speed_ms)"))
+    members = crew.members.where(id: rows.map(&:first)).index_by(&:id)
+    rows.map { |id, days, vertical, runs, top| { member: members[id], days: days, vertical_m: vertical.to_f.round, runs: runs.to_i, top_speed_ms: top.to_f } }
+      .select { |r| r[:member] }.sort_by { |r| [ -r[:vertical_m], -r[:days] ] }
+  end
 end

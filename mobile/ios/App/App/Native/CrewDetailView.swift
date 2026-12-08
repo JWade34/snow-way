@@ -44,9 +44,32 @@ struct CrewPage: Codable {
     struct SeasonRow: Codable, Hashable { let name: String; let days: Int; let verticalM: Double; let me: Bool
         enum CodingKeys: String, CodingKey { case name, days, me; case verticalM = "vertical_m" } }
     var season: [SeasonRow]? // this season's ski days and vertical per member who recorded (most vertical first)
+    struct NextTrip: Codable, Hashable {
+        struct Place: Codable, Hashable { let slug: String; let name: String }
+        let token: String
+        let resort: Place
+        let dates: String
+        let countdown: String
+        let underway: Bool
+        let over: Bool
+        var forecastInches: Int?
+        var dailyIn: [Double]?
+        var oddsPercent: Int?
+        var oddsMonth: String?
+        let going: [String]
+        var myStatus: String?
+        let stayPath: String
+        enum CodingKeys: String, CodingKey {
+            case token, resort, dates, countdown, underway, over, going
+            case forecastInches = "forecast_inches", dailyIn = "daily_in", oddsPercent = "odds_percent", oddsMonth = "odds_month"
+            case myStatus = "my_status", stayPath = "stay_path"
+        }
+    }
+    var nextTrip: NextTrip? // most crews are one trip: it leads the screen
 
     enum CodingKeys: String, CodingKey {
         case token, name, url, home, creator, members, lead, rsvps, ranking, season
+        case nextTrip = "next_trip"
         case homeName = "home_name", emailsOn = "emails_on"
         case inviteText = "invite_text", meId = "me_id", rsvpOptions = "rsvp_options", myRsvp = "my_rsvp", rankingTitle = "ranking_title"
     }
@@ -162,16 +185,13 @@ struct CrewDetailView: View {
                     header(p)
                     HStack(alignment: .top, spacing: 24) {
                         VStack(alignment: .leading, spacing: 20) {
-                            if let lead = p.lead, p.meId != nil, p.myRsvp == nil || changing { whosInAsk(p, lead) }
-                            if let lead = p.lead { leadCard(p, lead) }
-                            if let lead = p.lead, p.meId != nil, p.myRsvp != nil, !changing { whosInLine(p, lead) }
-                            tripActions(p)
+                            top(p)
                             invite(p)
                         }
                         .frame(maxWidth: 500)
                         VStack(alignment: .leading, spacing: 20) {
                             seasonBoard(p).id("season")
-                            ranking(p)
+                            chasing(p)
                             if !emailSaved {
                                 EmailSignup(placement: "crew_page").padding(16).glassCard(22)
                             }
@@ -186,13 +206,10 @@ struct CrewDetailView: View {
             } else if let p = store.page {
                 VStack(alignment: .leading, spacing: 20) {
                     header(p)
-                    if let lead = p.lead, p.meId != nil, p.myRsvp == nil || changing { whosInAsk(p, lead) }
-                    if let lead = p.lead { leadCard(p, lead) }
-                    if let lead = p.lead, p.meId != nil, p.myRsvp != nil, !changing { whosInLine(p, lead) }
-                    tripActions(p)
+                    top(p)
                     seasonBoard(p).id("season")
                     invite(p)
-                    ranking(p)
+                    chasing(p)
                     if !emailSaved {
                         EmailSignup(placement: "crew_page").padding(16).glassCard(22)
                     }
@@ -397,27 +414,128 @@ struct CrewDetailView: View {
         .accessibilityHint("Shows the full forecast")
     }
 
-    // The next step for a crew: plan the trip together, and rooms for everyone around the storm (affiliate).
-    @ViewBuilder private func tripActions(_ p: CrewPage) -> some View {
-        VStack(spacing: 10) {
+    // The top of the crew: its trip when it has one (most crews are one trip: same place, same dates, same rental).
+    // A crew with a home mountain keeps that mountain up top. Anyone else gets "Where's the crew headed?".
+    @ViewBuilder private func top(_ p: CrewPage) -> some View {
+        if let trip = p.nextTrip {
+            tripCard(p, trip)
+        } else if p.home, let lead = p.lead {
+            weeklyPick(p, lead)
+            planCard(p, primary: false)
+        } else {
+            planCard(p, primary: true)
+        }
+    }
+
+    // The lead resort and "Who's in" for it, the week-by-week way to ski together.
+    @ViewBuilder private func weeklyPick(_ p: CrewPage, _ lead: CrewPage.Resort) -> some View {
+        if p.meId != nil, p.myRsvp == nil || changing { whosInAsk(p, lead) }
+        leadCard(p, lead)
+        if p.meId != nil, p.myRsvp != nil, !changing { whosInLine(p, lead) }
+    }
+
+    // No trip yet: pick the place and the dates, and everyone sees the snow for those days and says if they're in.
+    private func planCard(_ p: CrewPage, primary: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if primary {
+                Text("Where's the crew headed?").font(.title2.weight(.heavy)).foregroundStyle(.white)
+                Text("Pick the mountain and your dates. Everyone sees the snow for those days, says if they're in, and finds a place to stay together.")
+                    .font(.subheadline).foregroundStyle(Brand.label).fixedSize(horizontal: false, vertical: true)
+            }
             Button {
-                Analytics.capture("crew_plan_tapped", ["crew_size": p.members.count])
+                Analytics.capture("crew_plan_tapped", ["crew_size": p.members.count, "primary": primary])
                 AppShell.planWithCrew(p.token)
             } label: {
-                Label("Plan a trip with this crew", systemImage: "calendar.badge.plus")
+                Label(primary ? "Plan the trip" : "Plan a trip with this crew", systemImage: "calendar.badge.plus")
             }
             .buttonStyle(PrimaryButtonStyle())
-            if let lead = p.lead {
-                Button {
-                    Analytics.capture("stay_tapped", ["resort": lead.slug, "from": "crew_page", "storm_dates": true])
-                    AppShell.openWeb("/resorts/\(lead.slug)/stay?adults=\(max(2, p.members.count))&utm_source=ios_app&utm_medium=app&utm_campaign=crew_page")
-                } label: {
-                    Label("Rooms near \(lead.name) for the crew", systemImage: "bed.double.fill")
-                        .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, 6)
+        }
+        .padding(primary ? 18 : 0)
+        .modifier(GlassIf(on: primary, radius: 24))
+    }
+
+    // The crew's trip, big: where and when, the snow for those dates, who's in, and the two next steps.
+    private func tripCard(_ p: CrewPage, _ t: CrewPage.NextTrip) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Button {
+                Analytics.capture("crew_trip_opened", ["from": "crew_page"])
+                AppShell.openTrip(t.token)
+            } label: {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack {
+                        Text(t.over ? "YOUR LAST TRIP" : t.underway ? "ON THE TRIP" : "YOUR TRIP").font(.caption.weight(.heavy)).tracking(1.5).foregroundStyle(Brand.label)
+                        Spacer()
+                        Text(t.countdown).font(.caption.weight(.bold)).foregroundStyle(Brand.ink)
+                            .padding(.horizontal, 10).padding(.vertical, 4).background(Brand.snow, in: Capsule())
+                    }
+                    HStack(alignment: .lastTextBaseline) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(t.resort.name).font(.title.weight(.bold)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.7)
+                            Text(t.dates).font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
+                        }
+                        Spacer(minLength: 12)
+                        if let inches = t.forecastInches, !t.over {
+                            VStack(alignment: .trailing, spacing: 0) {
+                                Text(inches.inches).font(.snowNumber(56))
+                                    .foregroundStyle(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                                    .shadow(color: Brand.snow.opacity(0.35), radius: 16, y: 4)
+                                Text("on your dates").font(.caption.weight(.semibold)).foregroundStyle(Brand.label)
+                            }
+                        }
+                    }
+                    if let d = t.dailyIn, !t.over, d.count > 1 { SnowBars(values: d, height: 40, barWidth: 12) }
+                    if t.forecastInches == nil, !t.over {
+                        Text(t.oddsPercent.map { pct in "Too far out for a forecast. In \(t.oddsMonth ?? "that month"), \(pct)% of days get an inch or more of new snow here." }
+                             ?? "The forecast for your dates shows up two weeks out.")
+                            .font(.footnote).foregroundStyle(Brand.label).fixedSize(horizontal: false, vertical: true)
+                    }
+                    Label(goingLine(t), systemImage: "person.2.fill").font(.subheadline.weight(.semibold)).foregroundStyle(.white)
                 }
-                .glassButton()
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Opens the trip")
+            if t.over {
+                Button { AppShell.openTrip(t.token) } label: { Label("See how the trip went", systemImage: "chart.bar.fill") }
+                    .buttonStyle(PrimaryButtonStyle())
+            } else {
+                Button { AppShell.openTrip(t.token) } label: {
+                    Label(t.myStatus == nil ? "Are you in?" : "Open the trip", systemImage: t.myStatus == nil ? "hand.raised.fill" : "arrow.right.circle.fill")
+                }
+                .buttonStyle(PrimaryButtonStyle())
+                if !t.underway {
+                    Button {
+                        Analytics.capture("stay_tapped", ["resort": t.resort.slug, "from": "crew_trip", "storm_dates": false])
+                        AppShell.openWeb(t.stayPath)
+                    } label: {
+                        Label("Places to stay for the crew", systemImage: "bed.double.fill")
+                            .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, 6)
+                    }
+                    .glassButton()
+                }
             }
         }
+        .padding(20)
+        .glassCard(26)
+    }
+
+    private func goingLine(_ t: CrewPage.NextTrip) -> String {
+        if t.going.isEmpty { return "Nobody's said they're in yet" }
+        let names = t.going.prefix(4).joined(separator: ", ")
+        return t.going.count > 4 ? "In: \(names) and \(t.going.count - 4) more" : "In: \(names)"
+    }
+
+    // At the bottom, for crews that chase snow week to week: this week's pick, "Who's in", and where passes overlap.
+    @ViewBuilder private func chasing(_ p: CrewPage) -> some View {
+        let pickUpTop = p.nextTrip == nil && p.home
+        if let lead = p.lead, !pickUpTop {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Chasing snow this week?").font(.title3.weight(.bold))
+                weeklyPick(p, lead)
+            }
+        }
+        if p.nextTrip != nil, p.home { planCard(p, primary: false) } // a home crew on a trip can still plan the next one
+        ranking(p)
     }
 
     private func invite(_ p: CrewPage) -> some View {
@@ -557,7 +675,7 @@ struct CrewSettingsSheet: View {
                             .disabled(busy != nil)
                         }
                     } header: { Text("Home mountain") } footer: {
-                        Text("With a home mountain, the crew page leads with it. Without one, it leads with the best snow you can all ski.")
+                        Text("With a home mountain, the crew page leads with it. Without one, it leads with your next trip.")
                     }
                 }
                 Section {
@@ -623,5 +741,14 @@ struct CrewSettingsSheet: View {
             default: note = "Saved."
             }
         }
+    }
+}
+
+// A glass card only when asked: the plan card is a card when it leads the crew, a plain button under the pick otherwise.
+private struct GlassIf: ViewModifier {
+    let on: Bool
+    let radius: CGFloat
+    func body(content: Content) -> some View {
+        if on { content.glassCard(radius) } else { content }
     }
 }

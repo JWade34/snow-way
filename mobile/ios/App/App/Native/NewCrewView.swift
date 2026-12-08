@@ -1,6 +1,7 @@
 import SwiftUI
 
-// "Start a crew", native: a name, your first name, your pass, and (optional) the crew's home mountain. One button
+// "Start a crew", native: a name, your first name, where you're headed (with dates it's the crew's trip, alone it's
+// the home mountain) and your pass. One button
 // makes it, then the share sheet is right there to send the link to the group chat. The crew is remembered on this
 // phone the same way as one made on the website (a one-time claim link the web view opens).
 struct NewCrewView: View {
@@ -18,7 +19,10 @@ struct NewCrewView: View {
     @State private var crewName = ""
     @State private var myName = ""
     @State private var pass = "none"
-    @State private var home: PowderRow?
+    @State private var home: PowderRow? // where the crew is headed: with dates it's a trip, alone it's the home mountain
+    @State private var hasDates = false
+    @State private var startsOn = Calendar.current.date(byAdding: .day, value: 14, to: .now) ?? .now
+    @State private var endsOn = Calendar.current.date(byAdding: .day, value: 17, to: .now) ?? .now
     @State private var homeQuery = ""
     @State private var homeResults: [PowderRow] = []
     @State private var working = false
@@ -75,7 +79,7 @@ struct NewCrewView: View {
 
     private var form: some View {
         VStack(alignment: .leading, spacing: 22) {
-            Text("One link for the group chat. Everyone adds their pass, and SnowWay ranks the resorts you can all ski by this week's snow.")
+            Text("One link for the group chat: where you're going, the snow for your dates, who's in, and a leaderboard on the mountain.")
                 .font(.subheadline).foregroundStyle(Brand.label)
 
             labeled("Crew name") {
@@ -84,24 +88,7 @@ struct NewCrewView: View {
             labeled("Your first name") {
                 textBox("Sam", text: $myName, field: .me).textContentType(.givenName).submitLabel(.done)
             }
-            labeled("Your pass") {
-                FlowLayout(spacing: 8, lineSpacing: 8) {
-                    ForEach(passes, id: \.0) { key, label in
-                        let on = pass == key
-                        Button { withAnimation(.snappy) { pass = key } } label: {
-                            Text(label).font(.subheadline.weight(.semibold))
-                                .padding(.horizontal, 14).padding(.vertical, 8)
-                                .foregroundStyle(on ? Brand.ink : .white)
-                                .background(on ? Color.white : Color.white.opacity(0.08), in: Capsule())
-                                .overlay(Capsule().strokeBorder(on ? .clear : .white.opacity(0.12)))
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityAddTraits(on ? .isSelected : [])
-                    }
-                }
-                .sensoryFeedback(.selection, trigger: pass)
-            }
-            labeled("Home mountain (optional)") {
+            labeled("Where are you headed? (optional)") {
                 if let home {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
@@ -132,6 +119,42 @@ struct NewCrewView: View {
                     }
                 }
             }
+            if home != nil {
+                VStack(alignment: .leading, spacing: 10) {
+                    Toggle(isOn: $hasDates.animation(.snappy)) {
+                        Text("We know our dates").font(.body.weight(.semibold)).foregroundStyle(.white)
+                    }
+                    .tint(Brand.snow)
+                    if hasDates {
+                        DatePicker("From", selection: $startsOn, in: Date.now..., displayedComponents: .date)
+                        DatePicker("To", selection: $endsOn, in: startsOn...(Calendar.current.date(byAdding: .day, value: 13, to: startsOn) ?? startsOn), displayedComponents: .date)
+                    } else {
+                        Text("Without dates, it's your crew's home mountain. You can plan a trip later.").font(.footnote).foregroundStyle(Brand.label)
+                    }
+                }
+                .padding(14).glassCard(16)
+                .onChange(of: startsOn) { _, new in
+                    if endsOn < new { endsOn = Calendar.current.date(byAdding: .day, value: 3, to: new) ?? new }
+                    if let last = Calendar.current.date(byAdding: .day, value: 13, to: new), endsOn > last { endsOn = last }
+                }
+            }
+            labeled("Your pass (if you have one)") {
+                FlowLayout(spacing: 8, lineSpacing: 8) {
+                    ForEach(passes, id: \.0) { key, label in
+                        let on = pass == key
+                        Button { withAnimation(.snappy) { pass = key } } label: {
+                            Text(label).font(.subheadline.weight(.semibold))
+                                .padding(.horizontal, 14).padding(.vertical, 8)
+                                .foregroundStyle(on ? Brand.ink : .white)
+                                .background(on ? Color.white : Color.white.opacity(0.08), in: Capsule())
+                                .overlay(Capsule().strokeBorder(on ? .clear : .white.opacity(0.12)))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(on ? .isSelected : [])
+                    }
+                }
+                .sensoryFeedback(.selection, trigger: pass)
+            }
             if let problem { Text(problem).font(.footnote.weight(.semibold)).foregroundStyle(Brand.amber) }
         }
         .padding()
@@ -146,7 +169,7 @@ struct NewCrewView: View {
                 .symbolEffect(.bounce, value: m.token)
                 .padding(.top, 40)
             Text("\(m.name) is ready").font(.largeTitle.weight(.heavy)).multilineTextAlignment(.center)
-            Text("Send the link to your group chat. Friends add their name and pass, no app or account needed.")
+            Text("Send the link to your group chat. Friends tap it to join and say if they're in. No app or account needed.")
                 .font(.title3).foregroundStyle(Brand.label).multilineTextAlignment(.center)
             ShareLink(item: URL(string: m.url) ?? URL(string: "https://snowway.app/crew/\(m.token)")!, message: Text(m.inviteText.replacingOccurrences(of: m.url, with: "").trimmingCharacters(in: .whitespaces))) {
                 Label("Share to group chat", systemImage: "message.fill")
@@ -200,7 +223,7 @@ struct NewCrewView: View {
             parts.path = "/crew"
             var form = URLComponents()
             form.queryItems = [URLQueryItem(name: "name", value: crewName), URLQueryItem(name: "member_name", value: myName),
-                               URLQueryItem(name: "pass", value: pass), URLQueryItem(name: "idem", value: tapKey)] + (home.map { [URLQueryItem(name: "resort_slug", value: $0.slug)] } ?? [])
+                               URLQueryItem(name: "pass", value: pass), URLQueryItem(name: "idem", value: tapKey)] + (home.map { [URLQueryItem(name: "resort_slug", value: $0.slug)] } ?? []) + tripDates
             var request = URLRequest(url: parts.url!, timeoutInterval: 15)
             request.httpMethod = "POST"
             request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
@@ -219,12 +242,19 @@ struct NewCrewView: View {
             }
             // Remember the crew on this phone (the web view keeps crews the same way the website does).
             AppShell.rememberCrew(claimPath: m.claimPath)
-            Analytics.capture("crew_created", ["from": "native", "pass": pass, "home": home?.slug ?? ""])
+            Analytics.capture("crew_created", ["from": "native", "pass": pass, "home": home?.slug ?? "", "trip": home != nil && hasDates])
             // Notifications already on: this crew's storm alerts are on too (switch off on the Alerts tab).
             if NativeAlerts.token != nil, await NativeAlerts.permission() == .authorized {
                 _ = await NativeAlerts.enable(resortId: nil, crewToken: m.token)
             }
             withAnimation(.snappy) { made = m }
         }
+    }
+
+    // A resort and dates make the crew's trip (in the phone's own calendar days, sent as plain dates).
+    private var tripDates: [URLQueryItem] {
+        guard home != nil, hasDates else { return [] }
+        let f = DateFormatter(); f.calendar = Calendar(identifier: .gregorian); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"
+        return [URLQueryItem(name: "starts_on", value: f.string(from: startsOn)), URLQueryItem(name: "ends_on", value: f.string(from: endsOn))]
     }
 }

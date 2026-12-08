@@ -54,12 +54,22 @@ class Crew < ApplicationRecord
     [ home_resort, week[home_resort_id].to_f.round, three[home_resort_id].to_f.round ]
   end
 
+  # The trip this crew is on or heading to; a trip that ended in the last 3 days stays up for its recap.
+  def next_trip(today = Date.current)
+    trips.includes(:resort, :rsvps).where(ends_on: today..).order(:starts_on).first ||
+      trips.includes(:resort, :rsvps).where(ends_on: (today - 3)...today).order(ends_on: :desc).first
+  end
+
   def overlap? = @overlap.nil? ? (ranking && @overlap) : @overlap
 
   # Invite text for the group chat. Names the crew's snowiest resort when snow is coming.
   # The group-chat message. from is who's sending it, so friends see who invited them before they tap.
-  def invite_text(url, lead = nil, from: nil)
+  def invite_text(url, lead = nil, from: nil, trip: next_trip)
     who = from&.name.present? ? "#{from.display_name} invited you to the #{name} crew on SnowWay." : "Join our #{name} crew on SnowWay."
+    # Most crews are one trip: name it, so friends see where and when before they tap.
+    if trip && !trip.over?
+      return "#{who} #{trip.resort.name}, #{trip.dates_label}. Tap to see the snow for our dates and say if you're in: #{url}"
+    end
     if home_resort
       snow = lead && lead[1].to_i.positive? ? " #{home_resort.name} has #{lead[1]}\" coming this week." : ""
       return "#{who}#{snow} Tap to join, pick your pass, and say if you're in: #{url}"

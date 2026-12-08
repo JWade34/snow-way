@@ -95,7 +95,22 @@ class TripsController < ApplicationController
       going_me: @me.present? && going.include?(@me), going_others: (going - [ @me ]).filter_map { |m| m.name.presence },
       going_unnamed: (going - [ @me ]).count { |m| m.name.blank? },
       stay_path: "/resorts/#{@trip.resort.slug}/stay?checkin=#{@trip.starts_on.iso8601}&checkout=#{@trip.ends_on.iso8601}&adults=#{@trip.adults}&utm_source=ios_app&utm_medium=app&utm_campaign=trip",
-      calendar_url: trip_calendar_url(@trip.token, host: "snowway.app", protocol: "https")
+      calendar_url: trip_calendar_url(@trip.token, host: "snowway.app", protocol: "https"),
+      recap: native_recap
     }
+  end
+
+  # Once the trip starts: each person's days, vertical, runs and top speed in its dates, and a line for the group chat.
+  def native_recap
+    rows = @trip.recap
+    return if rows.empty?
+    feet = ->(m) { (m * 3.28084).round }
+    total = rows.sum { |r| r[:vertical_m] }
+    lead = rows.first
+    { title: @trip.over? ? "How the trip went" : "The trip so far",
+      rows: rows.map { |r| { name: r[:member].display_name, me: r[:member] == @me, days: r[:days], vertical_m: r[:vertical_m], vertical_ft: feet.(r[:vertical_m]),
+                             runs: r[:runs], top_speed_ms: r[:top_speed_ms].round(1), top_mph: (r[:top_speed_ms] * 2.23694).round } },
+      total_vertical_m: total, total_vertical_ft: feet.(total),
+      share_text: "#{@trip.resort.name}, #{@trip.dates_label}: #{rows.size == 1 ? "1 of us" : "#{rows.size} of us"} skied #{ActiveSupport::NumberHelper.number_to_delimited(feet.(total))} vertical feet. #{lead[:member].display_name} led with #{ActiveSupport::NumberHelper.number_to_delimited(feet.(lead[:vertical_m]))}." }
   end
 end

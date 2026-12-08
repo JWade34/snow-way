@@ -60,6 +60,9 @@ class Trip < ApplicationRecord
     crew.members.sort_by(&:created_at).group_by { |m| by_id[m.id]&.status || "waiting" }
   end
 
+  # Once the trip starts: what the crew skied in its dates (from ski days members share with the crew).
+  def recap = (underway? || over?) ? CrewSkiDay.recap(crew, starts_on..[ ends_on, Date.current ].min) : []
+
   def going = members_by_status.fetch("in", [])
   def waiting = members_by_status.fetch("waiting", [])
 
