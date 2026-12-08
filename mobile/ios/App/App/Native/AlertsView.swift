@@ -235,7 +235,8 @@ struct AlertsView: View {
                 } label: {
                     HStack(spacing: 8) {
                         if store.busy.contains("resort:all") { ProgressView().tint(Brand.ink) }
-                        Text("Turn on powder alerts")
+                        // Before iOS has asked, this leads straight to the system prompt: "Continue" (guideline 5.1.1(iv)).
+                        Text(store.permission == .notDetermined ? "Continue" : "Turn on powder alerts")
                     }
                 }
                 .buttonStyle(PrimaryButtonStyle())

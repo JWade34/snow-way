@@ -144,7 +144,7 @@ enum PlusFeatures {
     static let list: [(String, String, String)] = [
         ("bell.badge.fill", "Alerts for every mountain", "Follow as many resorts as you like (free covers 3)."),
         ("slider.horizontal.3", "Your own threshold", "Pick the inches that get you up: 2 to 24, per resort."),
-        ("sunrise.fill", "The 5 AM powder call", "A text at 5 AM when snow piled up overnight at your mountain."),
+        ("sunrise.fill", "The 5 AM powder call", "An alert at 5 AM when snow piled up overnight at your mountain."),
         ("clock.fill", "Two weeks, hour by hour", "Every 3 hours for 14 days at mid-mountain (free shows 3 days)."),
         ("figure.skiing.downhill", "Every ski day, every season", "Your whole logbook, kept for good (free keeps your last 7 days)."),
     ]
