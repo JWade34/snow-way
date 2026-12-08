@@ -20,7 +20,7 @@ docs/marketing/week-2026-12-08.md (or the newest week file), focus.md, opportuni
 latest brief first. Never send, post or spend: Gmail drafts only. Never edit app code or pages. Commit and push only
 docs/marketing/, docs/outreach/ and docs/JUSTIN_TODO.md. End with the brief text."
 
-TOOLS="Read,Write,Edit,Glob,Grep,Skill,WebSearch,WebFetch,Bash(git:*),Bash(curl:*),Bash(railway variables:*),Bash(python3:*),Bash(date:*),Bash(osascript:*),mcp__plugin_posthog_posthog__exec,mcp__claude_ai_Gmail__create_draft,mcp__claude_ai_Gmail__search_threads,mcp__claude_ai_Gmail__get_thread,mcp__claude_ai_Gmail__list_drafts,mcp__dfs-mcp"
+TOOLS="Read,Write,Edit,Glob,Grep,Skill,WebSearch,WebFetch,Bash(git:*),Bash(curl:*),Bash(python3:*),Bash(date:*),Bash(osascript:*),mcp__plugin_posthog_posthog__exec,mcp__gmail-jm__search_emails,mcp__gmail-jm__read_email,mcp__dfs-mcp"
 
 OUT="$(claude -p --allowedTools "$TOOLS" -- "$PROMPT" 2>&1)" || true
 { echo "== $TODAY $(date +%T) $MODE"; echo "$OUT"; } >> "$CONF/growth-lead.log"

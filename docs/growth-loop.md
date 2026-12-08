@@ -88,6 +88,11 @@ what already works, and every change must look solid on a phone and a desktop (`
   citation gap or upcoming seasonal search, sourced and gated, logged in `docs/growth/content-log.md`. Skips the day
   when nothing clears the bar. The Thursday add-only run overlaps with it; Justin can turn Thursday off in claude.ai/code/routines.
 
+## Growth lead (since 2026-12-08)
+- Runs every morning on Justin's Mac (`bin/growth-lead`, launchd 6:30am Mountain), review runs Mon and Thu. It owns the
+  goal (docs/marketing/goals.yml) and writes `docs/marketing/focus.md`. All three routines below read focus.md first.
+  Runbook: docs/marketing/growth-lead.md.
+
 ## Routine IDs
 - Monday loop: trig_01TNEf8zpaYbCiH79Ph4v9ru (Opus since 2026-12-02) · Thursday (Dec–Feb): trig_01TDn5xU3nK2f8EGKGe2tH8V
 - Daily content (13:00 UTC, Opus, no connectors): trig_01GDXjDgNJ5QSBvVyPiFPQXt

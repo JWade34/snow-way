@@ -15,20 +15,21 @@ moves that number, and how soon.
 | Storm day (12"+ in 72h at any big resort, from /where-is-it-snowing) | part of daily | Storm card, caption, post time, and a storm pitch to forecasters first |
 
 ## Inputs (read them all, every run)
-1. `GET https://snowway.app/admin/loop.json` (token: `railway variables --json`, key `LOOP_API_TOKEN`, never print it).
+1. `GET https://snowway.app/admin/loop.json` with `Authorization: Bearer $(cat ~/.config/snowway/loop_token)` (never print it).
    `audience` is the goal number. `scoreboard_7d` has shares, crews, forecaster clicks and founding members.
 2. PostHog project 342148 (switch-project, then reuse the conversation_id). Signups by page and placement
    (`email_signup`), crews (`crew_created`, `crew_joined`, `crew_invite`), sharing (`share`, `page_shared`),
    app (`app_screen`, `plus_purchased`, `trial_started`), visits by referrer and utm_source.
 3. `docs/marketing/goals.yml`, `docs/marketing/opportunities.md`, `docs/marketing/outreach-tracker.md`,
    yesterday's brief in `docs/marketing/briefs/`, `docs/RUNNING_LIST.md`, `docs/JUSTIN_TODO.md`.
-4. Gmail (search only, never send): replies to outreach since the last run, so the tracker stays true.
+4. jm Gmail (mcp gmail-jm search_emails and read_email, never send): replies to outreach since the last run, so the tracker stays true.
 
 ## The lanes it owns
 1. **Outreach and partners.** Meteorologists and independent forecasters, TV weather people, ski clubs and college
    clubs, ski-town chambers and tourism boards, avalanche centers and shops (widget embeds), pass partners, press,
    creators. Find people, check they are real and relevant, write each pitch in Justin's voice (justin-voice skill),
-   put it in Gmail Drafts, log it in the tracker with a follow-up date. Up to 5 new drafts and all due follow-ups a day.
+   put it in jm Gmail Drafts through the hub (`POST https://justinmckelvey.com/agent/v1/mail/drafts`, bearer from
+   `~/.config/mckelvey/agent_api_token`, JSON `inbox: jm, to, subject, body`; the hub adds his signature), log it in the tracker with a follow-up date. Up to 5 new drafts and all due follow-ups a day.
 2. **Social and sharing.** Which card to post today (storm, weekend, pass, crew), where, when, the caption and the
    tagged link. Short-video scripts on storm days. Reddit drafts stay manual (domain-ban risk). Measure each post by
    its utm link.
@@ -50,7 +51,8 @@ moves that number, and how soon.
 4. Do Claude's part now: outreach drafts in Gmail, cards and captions, tracker updates, focus.md for the workers.
 5. Write Justin's asks: at most 3, each doable in under 15 minutes, with everything ready (draft link, image, caption).
 6. Write the brief (format below) to `docs/marketing/briefs/YYYY-MM-DD.md`, put it at the top of `docs/JUSTIN_TODO.md`
-   under "Today", and save it as a Gmail draft to Justin titled "SnowWay brief <day> <date>".
+   under "Today" (replace yesterday's), and save it through the hub as a draft to jm@justinmckelvey.com titled
+   "SnowWay brief <day> <date>".
 7. Commit only `docs/marketing/` and `docs/outreach/` changes, and `docs/JUSTIN_TODO.md`; push to main.
 
 ## Review run (Monday and Thursday)
