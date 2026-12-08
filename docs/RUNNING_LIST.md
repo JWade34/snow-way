@@ -53,6 +53,9 @@ project 342148), so about 0.4%.
 | A5d | Snow map button on Near me too (J 12/7 looked for it there; today it is only on the Powder tab, next to the pass picker) | C | 2.1 |
 | A5e | Resort page: turn "Send to crew" into "Plan a trip here" (opens Plan with that resort; pick dates, Start this trip; pick a crew or make one). Keep the share icon for sending the forecast (J 12/8) | C | Built 12/8, in 2.1 |
 | A5f | New crew with no days yet: hide the empty "This season" box until someone records a day | C | Built 12/8, in 2.1 |
+| A5g | **Crew referral reward (J 12/8):** "Get 3 friends into your crew, get a month of Plus free." Give the month with Apple offer codes (one-time codes Apple issues; no outside unlock). Check Apple's rules for referral rewards first | C | Next, 2.1 |
+| A5h | Trip recap share picture: after a crew trip, one picture for the group chat (where, the snow, who came, everyone's days) with the crew link. Every share is a new visitor | C | Next, 2.1 |
+| A5i | Snow pages' alert box sends the free Powder Calendar PDF too, plus an app link on iPhone (e8b43ca, 12/8). Check signups per page in PostHog on 12/15 against 0 of 94 on /where-is-it-snowing before | C | Live 12/8, measure 12/15 |
 | A6 | Reported conditions like OnTheSnow (24-hour snow, base, lifts open) | C researches a permitted source first | Later |
 | A7 | Strava-style challenges (100K vertical, 5 mountains, crew vs crew) | C | Later, once enough people track (J 12/7: don't overload) |
 
