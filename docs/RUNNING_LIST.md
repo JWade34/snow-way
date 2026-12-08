@@ -1,6 +1,6 @@
 # SnowWay running list: everything we should do
 
-**Updated 2026-12-07.** One list for the season, in priority order. Claude updates it after every session.
+**Updated 2026-12-08.** One list for the season, in priority order. Claude updates it after every session.
 Owner: **J** = Justin, **C** = Claude. Step-by-step instructions for Justin's items stay in `docs/JUSTIN_TODO.md`.
 The why behind most items: `docs/marketing/2026-12-growth-plan.md`.
 
@@ -114,6 +114,7 @@ project 342148), so about 0.4%.
 
 ## Done (recent)
 - 12/6 app polish (build 6): Plan recommends only open, in-season resorts, closest first on snow ties (no more Argentina in December); planner is one slim When/Where/Who bar; resort page has one rooms button when a storm card shows, whole Webcams/Trail map words, Gear as a full row; Near me lets you pick your location, a ski town or a resort (Plan uses it too); forecast refresh retries failed resorts; "every 6 hours" promise dropped. Check after deploy: how many resorts fail each refresh (logs).
+- 12/8 daily content: "Denver to Aspen without a car" section on /getting-there/denver-to-aspen: leg-by-leg table (A Line $10, Bustang $28, VelociRFTA $5, $43 total), which Bustang buses meet an Aspen bus at West Glenwood this winter, and 2 FAQ answers. Route pages now take optional `transit` and `faqs` in db/routes.yml, so other car-free routes (SLC to Park City, Reno to Tahoe) can get the same table. Judge ~1/5 on "transportation from denver to aspen" (position 34 to 56 on 12/7).
 - 12/6 daily content: "Snowiest ski resorts in Colorado" section on /snowiest-ski-resorts (reported vs USDA measured snow, Wolf Creek alert box), for the AI citation gap. Same table for Utah next if Colorado gets cited.
 - 12/6: 130 more local ski areas nationwide (365 resorts), Buffalo/Chicago/Detroit/Milwaukee/St. Louis city pages, Spanish /esquiar-desde-mexico, 14 more opening statuses, single-point forecasts for small hills (Open-Meteo budget).
 - 12/5 night: App Store 2.0 screenshots for every size (6.9", 6.3", Duo outer and inner, iPad 13") with pop-out cards;

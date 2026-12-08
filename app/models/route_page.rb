@@ -59,5 +59,9 @@ class RoutePage
   def options = Array(data["options"])
   def fly_closer = Array(data["fly_closer"])
   def sources = Array(data["sources"])
+  # Optional: a leg-by-leg table for going without a car, and extra sourced FAQ answers.
+  def transit = data["transit"]
+  def transit_legs = Array(transit&.dig("legs"))
+  def extra_faqs = Array(data["faqs"]).map { |f| { question: f["question"], answer: f["answer"] } }
   def related = self.class.all.select { |p| p.data["origin"] == data["origin"] && p.slug != slug }
 end

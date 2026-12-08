@@ -64,7 +64,7 @@
       </div>
     <% end %>
     <%= affiliate_disclosure("Hotel links may earn SnowWay a commission. Official site links don't.", css: "mb-8") %>
-    <p class="mb-8 text-sm text-slate-300">Ski and soak: see <%= link_to "Colorado's snow report", region_path("colorado"), class: "text-cyan-300 underline underline-offset-2" %> and <%= link_to "Denver to Steamboat", trip_route_path("denver-to-steamboat"), class: "text-cyan-300 underline underline-offset-2" %> or <%= link_to "Denver to Aspen", trip_route_path("denver-to-aspen"), class: "text-cyan-300 underline underline-offset-2" %> for drive times.</p>
+    <p class="mb-8 text-sm text-slate-300">Ski and soak: see <%= link_to "Colorado's snow report", region_path("colorado"), class: "text-cyan-300 underline underline-offset-2" %> and <%= link_to "Denver to Steamboat", trip_route_path("denver-to-steamboat"), class: "text-cyan-300 underline underline-offset-2" %> or <%= link_to "Denver to Aspen", trip_route_path("denver-to-aspen"), class: "text-cyan-300 underline underline-offset-2" %> for drive times, and <%= link_to "Denver to Aspen by bus", trip_route_path("denver-to-aspen", anchor: "without-a-car"), class: "text-cyan-300 underline underline-offset-2" %> if you'd rather not drive.</p>
     <%= render "shared/calendar_cta" %>
     <%= render "shared/faq", faqs: faqs, heading: "Colorado hot springs questions" %>
     <%= render "travel_lists/sources", items: items + notes.grep(Hash) %>

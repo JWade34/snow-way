@@ -132,8 +132,51 @@ denver-to-aspen:
     kind: bus
     note: Take Bustang's West Line from Denver Union Station to Glenwood Springs,
       then RFTA's VelociRFTA bus rapid transit up the valley to Aspen (about an hour,
-      every 12 minutes or less at peak).
+      every 12 minutes or less at peak). Adult fares are $28 on Bustang and $5 on VelociRFTA,
+      one way.
     url: https://www.rfta.com/routes/velocirfta-brt/
+  transit:
+    heading: Denver to Aspen without a car
+    answer: Without a car, Denver airport to Aspen is a train and two buses. It takes about
+      6 to 7 hours and costs $43 one way for an adult ($33 from Denver Union Station). Driving
+      takes about 3 hr 45 min.
+    legs:
+    - leg: DEN airport to Denver Union Station
+      by: RTD A Line train
+      time: 37 min
+      fare: $10
+      fare_note: Airport Day Pass
+    - leg: Union Station to West Glenwood Park & Ride
+      by: Bustang West Line, 15 buses a day
+      time: 3 hr 55 min
+      fare: $28
+      fare_note: $14 kids 2 to 11, $21 seniors 65+
+    - leg: West Glenwood to Rubey Park, Aspen
+      by: RFTA VelociRFTA (BRT)
+      time: 1 hr 19 min
+      fare: $5
+      fare_note: $1 ages 6 to 18, free 5 and under and 65+
+    total: $43
+    total_time: 6 to 7 hr with waits
+    note: Time your Bustang. This winter (November 23 to April 18), VelociRFTA buses to Aspen
+      leave West Glenwood Park & Ride until 8:05 AM, then from 1:50 PM to 4:35 PM, then once
+      at 10:35 PM. The Bustang buses that leave Union Station from 9:30 AM to 12:30 PM arrive
+      in that afternoon window. The others reach West Glenwood when no Aspen bus is due; the
+      BRT runs all day from Glenwood's 27th Street Station instead. Some RFTA trips run weekdays
+      only, so check the schedule for your day.
+    checked_on: '2026-12-08'
+  faqs:
+  - question: How much is the bus from Denver to Aspen?
+    answer: $33 one way for an adult from Denver Union Station. Bustang's West Line to Glenwood
+      Springs is $28 and RFTA's VelociRFTA from Glenwood to Aspen is $5. From Denver airport,
+      add $10 for the RTD A Line train, for $43 in all. Bustang is $14 for kids 2 to 11; RFTA
+      is $1 for ages 6 to 18 and free for kids 5 and under and seniors 65 and over.
+  - question: How long does the bus from Denver to Aspen take?
+    answer: About 5 hr 25 min from Denver Union Station with a good connection, and 6 to 7
+      hours from the airport. Bustang takes 3 hr 55 min to West Glenwood Park & Ride, then VelociRFTA
+      takes 1 hr 19 min to Rubey Park in Aspen. For example, on the winter 2026-27 schedules
+      the 12:30 PM Bustang reaches West Glenwood at 4:25 PM, meets the 4:35 PM VelociRFTA, and
+      gets to Aspen at 5:54 PM.
   fly_closer:
   - airport: Aspen/Pitkin County (ASE)
     note: United, American and Delta fly nonstop. It's open all of the 2026-27 winter,
@@ -150,6 +193,14 @@ denver-to-aspen:
     url: https://en.wikipedia.org/wiki/Interstate_70_in_Colorado
   - title: 'Aspen Daily News: 2027 airport closure dates'
     url: https://www.aspendailynews.com/news/2027-airport-closure-dates-announced/article_7dedf529-5387-4da8-a2be-1437730af18d.html
+  - title: 'Bustang West Line: schedule and fares'
+    url: https://ridebustang.com/west-line/
+  - title: 'RFTA: fares'
+    url: https://www.rfta.com/fares/
+  - title: 'RFTA: VelociRFTA BRT winter 2026-27 schedule (PDF)'
+    url: https://www.rfta.com/wp-content/uploads/RFTA_Bus_Schedules_Winter_VelociRFTA_BRT.pdf
+  - title: 'RTD: 10 years of A Line service (37-minute trip)'
+    url: https://www.rtd-denver.com/community/news/2026/rtd-celebrates-10-years-of-a-line-service
 denver-to-steamboat:
   origin: denver
   destination: Steamboat Springs

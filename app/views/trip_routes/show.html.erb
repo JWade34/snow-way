@@ -20,6 +20,7 @@
 <% if pg.winter_driving.any? %><% faqs << { question: "Do I need snow tires or chains to drive to #{pg.destination}?", answer: pg.winter_driving.first } %><% end %>
 <% if pg.winter_driving.size > 1 %><% faqs << { question: "Is it difficult to drive from #{pg.origin_name} to #{pg.destination} in winter?", answer: "It can be on storm days. #{pg.main_route.to_s.split(/(?<=\.)\s/).first} #{pg.winter_driving[1]}".squish } %><% end %>
 <% if pg.fly_closer.any? %><% faqs << { question: "Is it better to fly into #{pg.destination} or #{pg.origin_name}?", answer: pg.fly_closer.map { |f| "#{f["airport"]}: #{f["note"].to_s.sub(/\.\z/, "")}." }.join(" ") } %><% end %>
+<% faqs.concat(pg.extra_faqs) %>
 <% faqs << { question: "How much snow is #{pg.destination} getting this week?", answer: "As of #{Date.current.strftime("%B %-d, %Y")}, #{pg.resorts.map { |x| "#{x.name} has #{inches(@totals.fetch(x.id, 0.0))}" }.to_sentence} of snow forecast over the next 7 days." } %>
 
 <% content_for(:title, fit_title("#{pg.title}: Drive Time, Shuttles & Winter Driving | SnowWay", "#{pg.title}: Drive Time & Shuttles | SnowWay", "#{pg.title} | SnowWay")) %>
@@ -105,6 +106,33 @@
       </div>
     <% else %>
       <div class="mb-8"></div>
+    <% end %>
+
+    <% if pg.transit_legs.any? %>
+      <section id="without-a-car" class="mb-8" aria-labelledby="without-a-car-heading">
+        <h2 id="without-a-car-heading" class="text-xl font-bold mb-3"><%= pg.transit["heading"].presence || "#{pg.origin_name} to #{pg.destination} without a car" %></h2>
+        <% if pg.transit["answer"].present? %><p class="text-slate-200 leading-relaxed mb-4"><%= pg.transit["answer"] %></p><% end %>
+        <div class="overflow-x-auto border border-slate-700 rounded-xl mb-3">
+          <table class="w-full text-sm">
+            <caption class="sr-only"><%= pg.title %> without a car: each leg, how long it takes and the adult one-way fare</caption>
+            <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2">Leg</th><th scope="col" class="px-3 py-2">Time</th><th scope="col" class="px-3 py-2">Adult fare</th></tr></thead>
+            <tbody class="divide-y divide-slate-800">
+              <% pg.transit_legs.each do |leg| %>
+                <tr>
+                  <th scope="row" class="px-3 py-2 text-left font-normal align-top"><span class="font-semibold text-white"><%= leg["leg"] %></span><span class="block text-slate-400 text-xs"><%= leg["by"] %></span></th>
+                  <td class="px-3 py-2 align-top whitespace-nowrap"><%= leg["time"] %></td>
+                  <td class="px-3 py-2 align-top"><span class="font-semibold text-cyan-300"><%= leg["fare"] %></span><% if leg["fare_note"].present? %><span class="block text-slate-400 text-xs"><%= leg["fare_note"] %></span><% end %></td>
+                </tr>
+              <% end %>
+              <% if pg.transit["total"].present? %>
+                <tr class="bg-slate-800/40"><th scope="row" class="px-3 py-2 text-left font-bold">Total</th><td class="px-3 py-2 whitespace-nowrap"><%= pg.transit["total_time"] %></td><td class="px-3 py-2 font-bold text-cyan-300"><%= pg.transit["total"] %></td></tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+        <% if pg.transit["note"].present? %><p class="text-sm text-slate-300 mb-2"><%= pg.transit["note"] %></p><% end %>
+        <% if pg.transit["checked_on"].present? %><p class="text-xs text-slate-400">Fares and times from the operators' published schedules, checked <%= Date.parse(pg.transit["checked_on"].to_s).strftime("%B %-d, %Y") %>.</p><% end %>
+      </section>
     <% end %>
 
     <% if pg.winter_driving.any? %>
