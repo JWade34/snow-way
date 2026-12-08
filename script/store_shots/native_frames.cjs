@@ -34,7 +34,7 @@ const SLIDES = [
   { name: "resort", pad: false, pop: [40, 1190, 1280, 1860], k: 1.1, h1: "See the storm <em>before</em> it hits", sub: "Day by day and hour by hour, mid-mountain and summit." },
   { name: "alert", h1: "Know first when it <em>dumps</em>", sub: "An alert when a big storm lines up at your mountain.", lock: true },
   { name: "card", h1: "Send your day to the <em>group chat</em>", sub: "A picture of every ski day, ready for Messages and Instagram.", card: true },
-  { name: "crewdetail", pop: [48, 890, 1272, 1525], k: 1.1, h1: "Ski with your <em>whole crew</em>", sub: "One link for the group chat, and a season leaderboard." },
+  { name: "crewdetail", pop: [48, 885, 1272, 1990], k: 1.04, h1: "Plan the ski trip with <em>friends</em>", sub: "One link for the group chat: where, when, the snow for your dates and who's in." },
   { name: "logbook", pop: [48, 760, 1272, 1120], k: 1.15, h1: "Your whole <em>season</em> in one place", sub: "Every day and every mountain, season after season." },
   { name: "near", phone: false, h1: "The deepest snow <em>near you</em>", sub: "Every resort within a drive, most snow first." },
   { name: "plan", pop: [48, 745, 1272, 1560], k: 1.1, h1: "Pick the <em>best weekend</em> to go", sub: "Pick your dates. We rank where the snow will be." },
@@ -152,6 +152,7 @@ ${s.card ? cardSlide(d) : `<div class="phone"><div class="screen">${s.lock ? loc
     const tab = await browser.newPage({ viewport: { width: d.W, height: d.H } })
     const slides = SLIDES.filter((s) => (d.raw === raw ? s.phone !== false : s.pad !== false))
     for (const [i, s] of slides.entries()) {
+      if (process.env.ONLY && s.name !== process.env.ONLY) continue // redo one slide: ONLY=crewdetail
       await tab.setContent(page(s, d), { waitUntil: "load" })
       await tab.evaluate(() => document.fonts.ready)
       const file = path.join(out, `${d.key}-${i + 1}-${s.name.replace("crewdetail", "crew")}.png`)

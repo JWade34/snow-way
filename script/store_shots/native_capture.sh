@@ -24,7 +24,7 @@ shot powder 9 OPEN=/
 shot resort 10 OPEN=/resorts/mt-baker
 shot near 10 OPEN=/ski-resorts-near-me
 shot plan 12 OPEN=/plan PLAN_WHEN=next-weekend
-shot crewdetail 12 OPEN=/crew/$CREW DEMO_CREWS=$CREW SCROLL=season
+shot crewdetail 12 OPEN=/crew/$CREW DEMO_CREWS=$CREW # a crew with an upcoming trip
 shot logbook 12 OPEN=/ski DEMO_SEASON=1 PLUS=1
 shot day 12 OPEN=/ski DEMO_SEASON=1 PLUS=1 DAY=latest
 if [ "$KIND" = phone ]; then

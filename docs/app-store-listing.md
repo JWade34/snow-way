@@ -99,7 +99,7 @@ Order matters: search results show the first 3.
 - iPhone 6.9" (`ios2-6.9-*`, 1320x2868), 6.3" (`ios2-6.3-*`) and Duo outer (`ios2-duo-outer-*`), 9 each:
   1. Where's the powder this week?  2. Track your ski day (live tracker)  3. Every run on the trail map (day screen)
   4. See the storm before it hits  5. Know first when it dumps (lock screen alert, matches 12/7: Mt. Baker 47")
-  6. Send your day to the group chat (share card)  7. Ski with your whole crew (season leaderboard)
+  6. Send your day to the group chat (share card)  7. Plan the ski trip with friends (the crew's trip card)
   8. Your whole season in one place (logbook)  9. Pick the best weekend to go.
 - iPad 13" (`ios2-ipad-13-*`, 2064x2752) and Duo inner (`ios2-duo-inner-*`), 8 each: powder (split view), trail map
   day, alert, share card, crew (two columns), season (two columns), near me (split view), plan. No live tracker on iPad.
