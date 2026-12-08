@@ -1,3 +1,4 @@
+import CoreLocation
 import SwiftUI
 
 // First launch: what SnowWay does, your pass, then a soft ask before iOS's own notification prompt
@@ -14,6 +15,9 @@ struct WelcomeView: View {
     }()
     @State private var pass: PassChoice = .saved
     @State private var sample: PowderRow?
+    @State private var passTops: [PassChoice: PowderRow] = [:] // each pass's snowiest resort this week, on the pass rows
+    @State private var pick: PowderRow?                         // the reveal: your best bet, on your pass, near you if allowed
+    @State private var pickNear = false
     @State private var working = false
     // A friend who tapped "Get it" on an invite in Safari (crew, trip or ride tag) has the link copied. Checking for a link
     // doesn't read the clipboard (no prompt; Safari copies it as text); the Paste button reads it only when tapped.
@@ -38,7 +42,7 @@ struct WelcomeView: View {
                 if !reduceMotion { Snowfall(density: 40).ignoresSafeArea().opacity(0.6) }
             }
             VStack(spacing: 0) {
-                progress.padding(.top, 12)
+                progress.padding(.top, 12).opacity(step == 4 ? 0 : 1)
                 // Scrolls only when it doesn't fit (big text on a small phone), so the button is always reachable.
                 GeometryReader { geo in
                     ScrollView {
@@ -47,7 +51,8 @@ struct WelcomeView: View {
                             case 0: intro
                             case 1: passStep
                             case 2: locationStep
-                            default: alertsStep
+                            case 3: alertsStep
+                            default: revealStep
                             }
                         }
                         .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .move(edge: .leading).combined(with: .opacity)))
@@ -60,7 +65,7 @@ struct WelcomeView: View {
                 // One Continue in the same place on every screen, so tapping through never chases a moving button.
                 // On the location and alerts screens it goes straight to Apple's prompt (5.1.1(iv): no "Not now").
                 VStack(spacing: 10) {
-                    primary(working ? "One second…" : "Continue") { forward() }
+                    primary(working ? "One second…" : step == 4 ? (pick.map { "See \($0.name.components(separatedBy: " (").first ?? $0.name)" } ?? "Let's go") : "Continue") { forward() }
                         .disabled(working)
                     ZStack(alignment: .top) {
                         if step == 0 && inviteWaiting { invitePaste }
@@ -78,6 +83,9 @@ struct WelcomeView: View {
         .sensoryFeedback(.selection, trigger: pass)
         .task {
             sample = try? await NativeAPI.powder(pass: nil, limit: 3).resorts.first
+            for choice in PassChoice.allCases where choice != .all {
+                if let top = try? await NativeAPI.powder(pass: choice.apiValue, limit: 1).resorts.first, top.week > 0 { passTops[choice] = top }
+            }
             #if DEBUG
             if let i = ProcessInfo.processInfo.environment["SNOWWAY_SCRUB"].flatMap(Int.init), i < sampleDays.count { picked = sampleDays[i] }
             #endif
@@ -208,7 +216,8 @@ struct WelcomeView: View {
     private var passStep: some View {
         VStack(spacing: 18) {
             Text("Got a ski pass?").font(.largeTitle.weight(.heavy))
-            Text("We'll put the powder you can ski first.").font(.title3).foregroundStyle(Brand.muted)
+            Text("We'll put the powder you can ski first. Here's where each pass is getting the most snow this week.")
+                .font(.title3).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
             VStack(spacing: 10) {
                 ForEach(PassChoice.allCases) { choice in
                     let on = choice == pass
@@ -216,6 +225,11 @@ struct WelcomeView: View {
                         HStack {
                             Text(choice == .all ? "No pass, show me everything" : choice.label).font(.headline)
                             Spacer()
+                            // Live: where each pass is getting the most snow right now.
+                            if let top = passTops[choice] {
+                                Text("\(top.name.components(separatedBy: " (").first ?? top.name) \(top.week)″")
+                                    .font(.subheadline.weight(.semibold)).foregroundStyle(Brand.ice).lineLimit(1).minimumScaleFactor(0.7)
+                            }
                             Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.title3)
                         }
                         .padding(.horizontal, 18).padding(.vertical, 14)
@@ -235,7 +249,7 @@ struct WelcomeView: View {
     // (5.1.1(iv)); skipped when it was already answered.
     private var locationStep: some View {
         VStack(spacing: 18) {
-            Text("The deepest snow near you").font(.largeTitle.weight(.heavy)).multilineTextAlignment(.center)
+            Text("Snow near you. Every run tracked.").font(.largeTitle.weight(.heavy)).multilineTextAlignment(.center)
             Text("Your location finds the closest mountains, and records your runs when you start a ski day.")
                 .font(.title3).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
             locationPayoff
@@ -303,6 +317,76 @@ struct WelcomeView: View {
         }
     }
 
+    // The payoff: your best bet this week from what you just told us (pass, and location if you shared it), then the two
+    // other things SnowWay does that people don't expect: the ski day tracker and trip planning with friends.
+    private var revealStep: some View {
+        VStack(spacing: 18) {
+            Text("Your powder this week").font(.largeTitle.weight(.heavy)).multilineTextAlignment(.center)
+            if let pick {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text((pickNear ? "Best bet near you" : "Best bet") + (pass == .all ? "" : " on \(pass.label)"))
+                        .font(.caption.weight(.heavy)).tracking(1.1).textCase(.uppercase).foregroundStyle(Brand.label)
+                    HStack(alignment: .lastTextBaseline) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(pick.name).font(.title2.weight(.bold)).lineLimit(2).minimumScaleFactor(0.7)
+                            Text([pick.region, pick.miles.map { "\($0) mi away" }].compactMap { $0 }.joined(separator: " · "))
+                                .font(.subheadline).foregroundStyle(Brand.muted).lineLimit(1)
+                        }
+                        Spacer(minLength: 8)
+                        Text(pick.week.inches).font(.snowNumber(54))
+                            .foregroundStyle(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                            .shadow(color: Brand.snow.opacity(0.35), radius: 14, y: 4)
+                    }
+                    if let d = pick.dailyIn, !d.isEmpty {
+                        SnowChart(days: d.enumerated().map { i, v in SnowDay(date: Calendar.current.date(byAdding: .day, value: i, to: Calendar.current.startOfDay(for: .now))!, inches: v) },
+                                  selected: .constant(nil), height: 64, showAxes: false)
+                    }
+                }
+                .padding(18)
+                .glassCard(26)
+                .accessibilityElement(children: .combine)
+            } else {
+                LoadingBlock(height: 170, radius: 26)
+            }
+            VStack(spacing: 10) {
+                revealTile("figure.skiing.downhill", "Track your ski day", "Tap Start, phone in your pocket: runs, vertical and top speed on the trail map.")
+                revealTile("person.3.fill", "Plan a trip with friends", "Pick dates, see the snow, one link for the group chat.")
+            }
+        }
+        .task { if pick == nil { await loadPick() } }
+    }
+
+    private func revealTile(_ symbol: String, _ title: String, _ detail: String) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: symbol).font(.title3).foregroundStyle(Brand.snow).frame(width: 30)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.headline)
+                Text(detail).font(.subheadline).foregroundStyle(Brand.muted).fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(14)
+        .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+
+    // Near you (within a long drive) when location is on, else the snowiest on your pass anywhere.
+    private func loadPick() async {
+        if TrackRecorder.shared.locationAllowed, let here = try? await OneShotLocation().get(),
+           let near = try? await NativeAPI.powder(pass: pass.apiValue, near: (here.coordinate.latitude, here.coordinate.longitude), limit: 1).resorts.first, near.week > 0 {
+            pick = near; pickNear = true
+        } else {
+            pick = try? await NativeAPI.powder(pass: pass.apiValue, limit: 1).resorts.first
+            pickNear = false
+        }
+    }
+
+    private func openPick() {
+        Analytics.capture("welcome_reveal", ["resort": pick?.slug ?? "", "near": pickNear])
+        done()
+        if let slug = pick?.slug { DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { AppShell.route("/resorts/\(slug)") } }
+    }
+
     private func primary(_ title: String, action: @escaping () -> Void) -> some View {
         Button(title, action: action)
             .buttonStyle(PrimaryButtonStyle())
@@ -331,7 +415,7 @@ struct WelcomeView: View {
             let on = await NativeAlerts.enable(resortId: nil)
             Analytics.capture("welcome_alerts", ["result": on ? "on" : "declined"])
             working = false
-            done()
+            next()
         }
     }
 
@@ -343,12 +427,13 @@ struct WelcomeView: View {
         case 0: next()
         case 1: pass.save(); next()
         case 2: allowLocation()
-        default: allowAlerts()
+        case 3: allowAlerts()
+        default: openPick()
         }
     }
 
     private func back() {
-        guard step > 0, !working else { return }
+        guard step > 0, step < 4, !working else { return } // the reveal comes after Apple's prompts: no going back
         withAnimation(.snappy) {
             step -= 1
             if step == 2 && !TrackRecorder.shared.locationUndecided { step = 1 } // answered already: it would skip ahead again
@@ -401,3 +486,4 @@ struct Snowfall: View {
         }
     }
 }
+
