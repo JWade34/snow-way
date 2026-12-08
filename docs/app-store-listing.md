@@ -127,6 +127,14 @@ or repeats the category (Weather). Live values checked on apps.apple.com 2026-12
 **Promotional text** (170 max, can change anytime without review): see the Status section of
 `docs/app-store-growth-plan.md` (holiday version now, MLK version from Jan 4).
 
+**For 2.1 (J OK 12/8): the tracker goes into the subtitle.** 2.0's headline feature is ski day tracking, but
+"tracker" was in neither field.
+- Subtitle (30 max): `Snow Report & Ski Tracker` (25). Keeps "snow report" (a top search) and adds "ski tracker".
+- Keywords (100 max): `epic,ikon,indy,pass,resort,powder,snowboard,storm,colorado,utah,tahoe,crew,trip,vertical,alerts` (95).
+  "powder" and "alerts" move here from the old subtitle; adds vertical; drops conditions and snowfall to fit.
+  Apple combines words across the name, subtitle and keywords, so "ikon pass", "powder alerts" and "ski tracker" all match.
+  Paste both on the 2.1 version page before Submit.
+
 **Keywords** (100 max, commas, no spaces; check the count in App Store Connect):
 - Live in 1.0.2: `resort,conditions,weather,snowboard,totals,storm,mountain,widget,crew,trip,near,snowfall,skiing,lift`
 - **For 1.0.3 (99 characters):** `epic,ikon,indy,pass,resort,conditions,snowboard,snowfall,storm,colorado,utah,tahoe,crew,trip,skiing`
