@@ -271,6 +271,9 @@ struct AlertsView: View {
                             }
                         }
                         Spacer(minLength: 0)
+                        if item.url != nil {
+                            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Brand.muted).padding(.top, 5)
+                        }
                     }
                     .padding(.vertical, 12)
                     .contentShape(Rectangle())
