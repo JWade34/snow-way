@@ -1,11 +1,11 @@
 # App Store featuring nomination: SnowWay 2.0 for Presidents' Day
 
-Updated 2026-12-06. Every
+Updated 2026-12-08 for the approved 2.0 build (Track tab, crew trips). Originally 2026-12-06. Every
 feature below was checked in the 2.0 Swift code (native-ios at 2cf8122). Each line's source file is in the notes at
 the end.
 
 Submit in App Store Connect > Featuring Nominations by **Friday, Jan 15, 2027**. That is 3 weeks before the publish
-window opens (Apple's minimum lead time). 2.0 must be live before you submit. If it isn't, nominate the Presidents'
+window opens (Apple's minimum lead time). 2.0 was approved 12/8, so submit as soon as it shows on the store: earlier gets wider consideration (Apple: up to 3 months ahead). If it isn't, nominate the Presidents'
 Day In-App Event as New Content instead, and save this one for spring break (due Feb 8).
 
 ---
@@ -19,22 +19,22 @@ SnowWay 2.0: native iPhone app for Presidents' Day
 App Enhancements
 
 **Description:**
-SnowWay 2.0 rebuilds the app natively for iPhone. Five tabs: Powder, Near me, Crew, Plan and Alerts.
+SnowWay 2.0 rebuilds the app natively for iPhone, with five tabs: Powder, Near me, Track, Crew and Plan.
 
-Powder ranks every ski resort by the snow coming in the next 7 days. One tap filters it to your Epic, Ikon, Indy or
-Mountain Collective pass, and a map shows where the snow is.
+Track records a ski day with the phone in a pocket: runs, lifts, vertical and top speed, the route on the resort's trail
+map, live on the Lock Screen and Dynamic Island, and saved to Apple Health as a workout. Start it from Control Center,
+the Action button or Siri.
 
-Open a resort for a 14-day snow chart. Drag across it to see each day, switch between mid-mountain and summit, and
-scroll an hour-by-hour forecast. One tap turns on powder alerts for that resort.
+Powder ranks every ski resort by the snow coming in the next 7 days, filtered to your Epic, Ikon, Indy or Mountain
+Collective pass, with a snow map. Each resort has hour-by-hour forecasts at mid-mountain and the summit, and one tap
+turns on storm alerts.
 
-Near me lists the resorts within a drive, most snow first. Before you share your location it starts from your time
-zone, and you can pick a ski town or a resort instead.
-
-Plan picks the best resort for your dates, for you or your whole crew. Crew is one link for the group chat: everyone
-adds their pass, and SnowWay shows where you can all ski this week and who's in.
+Plan picks the best resort for your dates. Crew is one link for the group chat: friends join without the app, see the
+snow for the trip dates, say they're in, and share a season leaderboard. Widgets, an Apple Watch app and iPad split view
+round it out.
 
 Presidents' Day weekend (Feb 13 to 15) is one of the busiest ski weekends of the year. It's when groups decide where to
-drive or fly, and SnowWay answers that question.
+drive or fly, and SnowWay answers that question, then tracks the day once they're there.
 
 **Publish date:**
 Custom range: Feb 5, 2027 to Feb 15, 2027
