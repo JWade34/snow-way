@@ -51,10 +51,21 @@ struct WelcomeView: View {
                             }
                         }
                         .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .move(edge: .leading).combined(with: .opacity)))
-                        .padding(.vertical, 20)
-                        .frame(minHeight: geo.size.height)
+                        .padding(.top, 48).padding(.bottom, 20)
+                        // Top-aligned, so every screen's title starts at the same height (12/8).
+                        .frame(minHeight: geo.size.height, alignment: .top)
                     }
                     .scrollBounceBehavior(.basedOnSize)
+                }
+                // One Continue in the same place on every screen, so tapping through never chases a moving button.
+                // On the location and alerts screens it goes straight to Apple's prompt (5.1.1(iv): no "Not now").
+                VStack(spacing: 10) {
+                    primary(working ? "One second…" : "Continue") { forward() }
+                        .disabled(working)
+                    ZStack(alignment: .top) {
+                        if step == 0 && inviteWaiting { invitePaste }
+                    }
+                    .frame(height: 84, alignment: .top)
                 }
             }
             .padding(.horizontal, 24)
@@ -100,15 +111,17 @@ struct WelcomeView: View {
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Step \(step + 1) of 4")
-            if step < 2 {
-                Button("Skip") {
-                    Analytics.capture("welcome_skip", ["step": step + 1])
-                    done()
-                }
-                .font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
-                .frame(minHeight: 44)
+            // Always takes its space (hidden on the permission screens), so the bars and titles never shift.
+            Button("Skip") {
+                Analytics.capture("welcome_skip", ["step": step + 1])
+                done()
             }
+            .font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
+            .opacity(step < 2 ? 1 : 0)
+            .disabled(step >= 2)
+            .accessibilityHidden(step >= 2)
         }
+        .frame(height: 44)
     }
 
     @ViewBuilder private var intro: some View {
@@ -147,8 +160,6 @@ struct WelcomeView: View {
             // The chart still answers a finger for anyone who tries.
             Text("Every ski resort ranked by the snow coming in the next 7 days. No account needed.")
                 .font(.title3).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
-            primary("Continue") { next() }
-            if inviteWaiting { invitePaste }
         }
     }
 
@@ -162,8 +173,6 @@ struct WelcomeView: View {
                 .font(.largeTitle.weight(.heavy)).multilineTextAlignment(.center)
             Text("Every resort ranked by the snow coming in the next 7 days. No account needed.")
                 .font(.title3).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
-            primary("Continue") { next() }
-            if inviteWaiting { invitePaste }
         }
     }
 
@@ -210,14 +219,15 @@ struct WelcomeView: View {
                             Image(systemName: on ? "checkmark.circle.fill" : "circle").font(.title3)
                         }
                         .padding(.horizontal, 18).padding(.vertical, 14)
-                        .foregroundStyle(on ? Brand.ink : .white)
-                        .background(on ? Color.white : Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .foregroundStyle(.white)
+                        // Selected is a frosted white, not solid white, so it never looks like the Continue button.
+                        .background(Color.white.opacity(on ? 0.22 : 0.08), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(.white.opacity(on ? 0.85 : 0), lineWidth: 1.5))
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(on ? .isSelected : [])
                 }
             }
-            primary("Continue") { forward() }
         }
     }
 
@@ -229,8 +239,6 @@ struct WelcomeView: View {
             Text("Your location finds the closest mountains, and records your runs when you start a ski day.")
                 .font(.title3).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
             locationPayoff
-            primary(working ? "One second…" : "Continue") { allowLocation() }
-            .disabled(working)
         }
         .onAppear { if !TrackRecorder.shared.locationUndecided { next() } } // already answered: nothing to ask
     }
@@ -278,8 +286,8 @@ struct WelcomeView: View {
                 .font(.title3).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
             // A sample notification built from this week's real forecast.
             HStack(alignment: .top, spacing: 12) {
-                Image(systemName: "snowflake").font(.title2).foregroundStyle(Brand.ink)
-                    .frame(width: 44, height: 44).background(Brand.snow, in: RoundedRectangle(cornerRadius: 10))
+                Image("IconCyan").resizable().frame(width: 44, height: 44)
+                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
                     Text("SnowWay").font(.caption.weight(.semibold)).foregroundStyle(Brand.muted)
                     Text(sample.map { "\($0.name): \($0.week)″ this week" } ?? "Big storm coming to a resort near you")
@@ -292,9 +300,6 @@ struct WelcomeView: View {
             .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Example notification. \(sample.map { "\($0.name): \($0.week) inches this week" } ?? "Big storm coming to a resort near you")")
-            // Apple 5.1.1(iv): one button that says Continue and goes straight to the system prompt. No "Not now".
-            primary(working ? "One second…" : "Continue") { allowAlerts() }
-            .disabled(working)
         }
     }
 
