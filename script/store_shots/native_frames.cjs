@@ -28,6 +28,9 @@ const icon = uri("public/icon.png")
 // Headline (one word in cyan), the line under it, and what's on the screen. pop: the part of the iPhone capture that
 // lifts out of the phone (x1, y1, x2, y2 in capture pixels). pad: false leaves a slide out of the iPad-sized sets.
 const SLIDES = [
+  // The first slide is also the picture Messages shows for an App Store link (it crops to the top part), so it shows
+  // the three things SnowWay does at once: the powder ranking, a ski day picture and the crew trip.
+  { name: "hero", hero: true, h1: "Find the <em>powder</em>.<br>Track every run.", sub: "Plan the trip with your crew." },
   { name: "powder", pop: [48, 627, 1272, 1455], k: 1.15, h1: "Where's the <em>powder</em> this week?", sub: "Every ski resort ranked by the snow that's coming." },
   { name: "live", pad: false, pop: [100, 1100, 1220, 1800], k: 1.1, h1: "Track your <em>ski day</em>", sub: "Runs, vertical and top speed, live on your Lock Screen. Saved to Apple Health." },
   { name: "day", pop: [49, 705, 1271, 1782], k: 1.06, h1: "Every run on the <em>trail map</em>", sub: "Your route, each run by name, and the lift you took." },
@@ -39,6 +42,22 @@ const SLIDES = [
   { name: "near", phone: false, h1: "The deepest snow <em>near you</em>", sub: "Every resort within a drive, most snow first." },
   { name: "plan", pop: [48, 745, 1272, 1560], k: 1.1, h1: "Pick the <em>best weekend</em> to go", sub: "Pick your dates. We rank where the snow will be." },
 ]
+
+// Hero: feature chips, the device showing Powder (its big snow number stays clear) shifted right, and the share picture tilted
+// over its left edge, like it was just sent to the group chat.
+const heroSlide = (d) => {
+  const tablet = d.frame !== "phone"
+  const dw = Math.round(d.dw * (tablet ? 0.78 : 0.8)), top = d.top + Math.round(d.sub * 2.2)
+  const screen = uri(path.join(d.raw, "powder.png"))
+  const ch = Math.round((d.H - top) * (tablet ? 0.5 : 0.5)), cw = Math.round(ch * 9 / 16)
+  const radius = tablet ? Math.round(dw * 0.05) : Math.round(dw * 0.142), inner = tablet ? Math.round(dw * 0.035) : Math.round(dw * 0.119)
+  const chip = (t) => `<span class="chip">${t}</span>`
+  return `<div class="chips" style="top:${d.top - Math.round(d.sub * 0.4)}px;font-size:${Math.round(d.sub * 0.86)}px">${chip("Powder alerts")}${chip("Ski tracker")}${chip("Crew trips")}</div>
+  <div class="phone" style="left:auto;right:${Math.round(d.W * 0.06)}px;transform:none;top:${top}px;width:${dw}px;border-radius:${radius}px">
+    <div class="screen" style="border-radius:${inner}px"><img class="app" src="${screen}"></div></div>
+  <div class="cardwrap" style="left:${Math.round(d.W * 0.05)}px;transform:rotate(-7deg);top:${top + Math.round(ch * (tablet ? 0.5 : 0.82))}px;width:${cw}px;height:${ch}px">
+    <img src="${uri(path.join(d.raw, "card.png"))}"></div>`
+}
 
 // The share picture on its own, tilted a little, with a reply under it like a group chat.
 const cardSlide = (d) => {
@@ -135,13 +154,16 @@ h1 em { font-style: normal; background: linear-gradient(180deg, #fff 0%, #a5f3fc
 .cardwrap img { width: 100%; height: 100%; display: block; }
 .bubble { position: absolute; z-index: 4; background: #2a3b55; color: #fff; font-weight: 700; padding: .7em 1.05em; border-radius: 1.2em;
   box-shadow: 0 20px 50px rgba(0,0,0,.5); white-space: nowrap; transform: rotate(-4deg); }
+.chips { position: absolute; z-index: 3; left: 0; right: 0; display: flex; justify-content: center; gap: .55em; }
+.chip { padding: .38em .9em; border-radius: 999px; background: rgba(255,255,255,.12); border: 2px solid rgba(165,243,252,.45);
+  font-weight: 700; color: #e0f7ff; white-space: nowrap; }
 .acts { margin: 16px 34px 0; border-radius: 46px; overflow: hidden; background: rgba(40,56,82,.82); }
 .acts div { padding: 36px 42px; font-size: 42px; font-weight: 600; border-top: 2px solid rgba(148,163,184,.2); }
 .acts div:first-child { border-top: 0; }
 </style></head><body>
 <div class="flakes">${flakes}</div>${ridge}<div class="halo"></div>
 <div class="copy"><h1>${s.h1}</h1><div class="sub">${s.sub}</div></div>
-${s.card ? cardSlide(d) : `<div class="phone"><div class="screen">${s.lock ? lockScreen(d) : `<img class="app" src="${uri(path.join(d.raw, s.name + ".png"))}">`}${d.frame === "fold" ? '<div class="crease"></div>' : ""}</div></div>${popOut(s, d)}`}
+${s.hero ? heroSlide(d) : s.card ? cardSlide(d) : `<div class="phone"><div class="screen">${s.lock ? lockScreen(d) : `<img class="app" src="${uri(path.join(d.raw, s.name + ".png"))}">`}${d.frame === "fold" ? '<div class="crease"></div>' : ""}</div></div>${popOut(s, d)}`}
 </body></html>`
 
 ;(async () => {
