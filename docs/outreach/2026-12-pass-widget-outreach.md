@@ -103,3 +103,49 @@ No cost, no catch. If it would help, I can send a short note on where the data c
 
 Thanks,
 Justin
+
+## Next widget targets, paste-ready (added 2026-12-08 by the growth lead)
+
+Rechecked on their sites 2026-12-08. Both rows above were listed as "form only". That changed:
+
+- **Silverton Avalanche School (row 2)** now shows an email on its contact page: info@avyschool.org (https://www.avyschool.org/contact). Their Weather & Pass Closures page still links only NWS and COtrip, and says students reach Silverton over Red Mountain Pass (or Coal Bank and Molas from the south).
+- **Shrine Mountain Inn (row 14)** has no contact of its own. Its contact page sends everything to the 10th Mountain Division Hut Association, which runs the inn: huts@huts.org (row 15). Its Weather page now shows "Sorry we couldn't get the current weather for Shrine Mountain Inn" and points to Yahoo Weather. So rows 14 and 15 become one note to huts@huts.org.
+
+Neither is in the outreach tracker yet. Send from jm (or say "make drafts" and the growth lead puts them in jm Drafts through the hub). Log the send in docs/marketing/outreach-tracker.md.
+
+### Silverton Avalanche School (to info@avyschool.org, or paste into https://www.avyschool.org/contact)
+
+Subject: Free Red Mountain Pass snow forecast for your Weather & Pass Closures page
+
+Hi there,
+
+I'm Justin. I run SnowWay, a free snow forecast site for skiers.
+
+I saw your Weather & Pass Closures page and the note that most students come in over Red Mountain Pass. We just built a page for the pass: https://snowway.app/red-mountain-pass-snow-forecast
+
+It has the 7-day snow forecast for the summit, highs, lows and wind, measured SNOTEL snow depth, and the COtrip link. It answers the "will it snow on the pass the day I drive in" question that the town forecast doesn't.
+
+Would you add it to that page next to NWS and COtrip? If you'd rather have it right on the page, there's a free widget set to any pass: https://snowway.app/widget. No ads, no cost.
+
+Thanks,
+Justin
+
+### 10th Mountain Division Hut Association, for Shrine Mountain Inn and the huts (to huts@huts.org)
+
+Subject: The Shrine Mountain Inn weather page is down
+
+Hi there,
+
+I'm Justin. I run SnowWay, a free snow forecast site.
+
+I was looking at Shrine Mountain Inn's weather page and noticed it says it couldn't get the current weather, then sends guests to Yahoo for Vail: http://www.shrinemountaininn.com/about/weather/
+
+We have a free Vail Pass page that could fill that spot: https://snowway.app/vail-pass-snow-forecast. It has the 7-day summit snow forecast, highs, lows and wind, measured SNOTEL snow depth and the CDOT link. There's also a widget you can paste in, set to Vail Pass or any hut area: https://snowway.app/widget
+
+It might fit your Field Info page for hut trips too. No ads, no cost. Want me to send the snippet set up for Shrine?
+
+Thanks,
+Justin
+
+### Paste-only targets still open (no email on their site)
+Cascade Loop (row 5), Tourism Revelstoke (24) and Travel Lane County (25) are (A) rows with contact forms only. Use template 2 with the "Best link spot" line. Next batch after the two above.
