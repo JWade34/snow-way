@@ -11,7 +11,6 @@ import SwiftUI
 @MainActor @Observable
 final class PlusStore {
     static let shared = PlusStore()
-    static let groupID = "21771234" // the subscription group id from App Store Connect (and Plus.storekit)
     static let monthly = "app.snowway.plus.monthly" // not sold; still honored if one ever exists
     static let yearly = "app.snowway.plus.annual"
     static let lifetime = "app.snowway.plus.lifetime"
@@ -185,7 +184,7 @@ struct PlusSheet: View {
     }
 
     private var store: some View {
-        SubscriptionStoreView(groupID: PlusStore.groupID) {
+        SubscriptionStoreView(productIDs: [PlusStore.yearly]) { // by product id, like the other two (a wrong group id showed "Subscription Unavailable" in build 7)
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     HStack(spacing: 8) {

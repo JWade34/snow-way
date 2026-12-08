@@ -44,7 +44,7 @@
   },
   "subscriptionGroups": [
     {
-      "id": "21771234",
+      "id": "22676262",
       "localizations": [
         {
           "description": "",
@@ -76,7 +76,7 @@
           "productID": "app.snowway.plus.annual",
           "recurringSubscriptionPeriod": "P1Y",
           "referenceName": "Plus annual",
-          "subscriptionGroupID": "21771234",
+          "subscriptionGroupID": "22676262",
           "type": "RecurringSubscription",
           "winbackOffers": []
         }
