@@ -79,9 +79,27 @@ class GrowthTest < ActionDispatch::IntegrationTest
     assert_response :unauthorized
     get "/admin/loop.json", headers: { "Authorization" => "Bearer loop-token-for-tests-123456" }
     assert_response :success
-    assert JSON.parse(response.body).key?("pages")
+    body = JSON.parse(response.body)
+    assert body.key?("pages")
+    assert_equal %w[app_first_downloads crew_members crews email_reachable email_subscribers], body["audience"].keys.grep(/email|crew|app_first/).sort
   ensure
     ENV.delete("LOOP_API_TOKEN")
+  end
+
+  test "audience counts each email once and lists the parts of the 1,000 goal" do
+    Subscriber.create!(email: "a@snowfan.net")
+    Subscriber.create!(email: "a@snowfan.net", resort: Resort.first) if Resort.any?
+    Subscriber.create!(email: "gone@snowfan.net", unsubscribed_at: Time.current)
+    crew = Crew.create!(name: "Shredders")
+    crew.members.create!(name: "Bo", member_token: "t1", email: "bo@snowfan.net")
+    crew.members.create!(name: "Al", member_token: "t2", email: "a@snowfan.net")
+    AppStoreStat.store!([ { date: Date.current - 3, metric: "first_downloads", dimension: "", value: 5 } ])
+    a = GrowthReport.audience
+    assert_equal 1, a[:email_subscribers]
+    assert_equal 2, a[:email_reachable] # a@ is a subscriber and a crew member, counted once
+    assert_equal [ 1, 2, 5 ], a.values_at(:crews, :crew_members, :app_first_downloads)
+    assert_equal 9, a[:reach_ceiling]
+    assert_equal 5, a[:last_7_days][:app_first_downloads]
   end
 
   test "loop feed ranks pages that convert below average and lists uncited AI questions" do

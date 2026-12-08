@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# SnowWay growth lead agent (docs/marketing/growth-lead.md). Runs from launchd on Justin's Mac every morning
+# (~/Library/LaunchAgents/app.snowway.growth-lead.plist) so it can use Gmail drafts and PostHog.
+# Monday and Thursday runs are review runs. Usage: bin/growth-lead [daily|review]
+# Log: ~/.config/snowway/growth-lead.log
+set -euo pipefail
+
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+CONF="$HOME/.config/snowway"; mkdir -p "$CONF"
+TODAY="$(date +%F)"
+case "$(date +%u)" in 1|4) DEFAULT=review ;; *) DEFAULT=daily ;; esac
+MODE="${1:-$DEFAULT}"
+
+cd "$REPO"
+git pull -q --rebase origin main 2>/dev/null || echo "$TODAY git pull failed, using the local copy" >> "$CONF/growth-lead.log"
+
+PROMPT="You are SnowWay's growth lead. Today is $(date '+%A %B %-d, %Y'). Mode: $MODE.
+Read docs/marketing/growth-lead.md and follow it exactly for a $MODE run. Read docs/marketing/goals.yml,
+docs/marketing/week-2026-12-08.md (or the newest week file), focus.md, opportunities.md, outreach-tracker.md and the
+latest brief first. Never send, post or spend: Gmail drafts only. Never edit app code or pages. Commit and push only
+docs/marketing/, docs/outreach/ and docs/JUSTIN_TODO.md. End with the brief text."
+
+TOOLS="Read,Write,Edit,Glob,Grep,Skill,WebSearch,WebFetch,Bash(git:*),Bash(curl:*),Bash(railway variables:*),Bash(python3:*),Bash(date:*),Bash(osascript:*),mcp__plugin_posthog_posthog__exec,mcp__claude_ai_Gmail__create_draft,mcp__claude_ai_Gmail__search_threads,mcp__claude_ai_Gmail__get_thread,mcp__claude_ai_Gmail__list_drafts,mcp__dfs-mcp"
+
+OUT="$(claude -p --allowedTools "$TOOLS" -- "$PROMPT" 2>&1)" || true
+{ echo "== $TODAY $(date +%T) $MODE"; echo "$OUT"; } >> "$CONF/growth-lead.log"
+osascript -e "display notification \"Brief is in Gmail Drafts and docs/marketing/briefs/$TODAY.md\" with title \"SnowWay growth lead ($MODE)\"" 2>/dev/null || true
+echo "$OUT" | tail -40

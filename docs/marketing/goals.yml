@@ -1,0 +1,38 @@
+# SnowWay growth goals. The growth lead agent (docs/marketing/growth-lead.md) reads this every run.
+# Only Justin changes a goal. The agent may fill in `baseline` and `actual`, nothing else.
+
+goal:
+  name: "1,000 people we can reach by Dec 31, 2026"
+  deadline: 2026-12-31
+  target: 1000
+  # What counts (set 2026-12-08, Justin can change it): people we can reach again. Email subscribers plus crew members
+  # with an email (counted once), plus crew members, plus iPhone first-time downloads. Source: loop.json `audience`.
+  # `reach_ceiling` is the sum; the groups overlap a little, so the brief also shows email_reachable on its own.
+  metric: audience.reach_ceiling
+  also_report: [audience.email_reachable, audience.crew_members, audience.app_first_downloads, audience.founding_members]
+
+baseline:
+  date: 2026-12-08
+  reach_ceiling: null # filled from the first run
+  email_reachable: null
+  crew_members: null
+  app_first_downloads: null
+
+# Weekly checkpoints. Reaching 1,000 means adding about 35 a day. Organic pace on 12/8 was about 1 email signup a day
+# (PostHog: 10 people in 7 days). The checkpoints assume the 2.0 launch, crews and at least one paid or partner push.
+checkpoints:
+  - { date: 2026-12-14, target: 300 }
+  - { date: 2026-12-21, target: 550 }
+  - { date: 2026-12-28, target: 800 }
+  - { date: 2026-12-31, target: 1000 }
+
+actual: [] # the agent appends { date, reach_ceiling, email_reachable, crew_members, app_first_downloads }
+
+# Secondary numbers the agent reports but does not chase at the cost of the goal.
+watch:
+  - google_clicks_28d
+  - chatgpt_visits_28d
+  - ai_citations_per_engine
+  - quality_backlinks
+  - affiliate_clicks_28d
+  - plus_purchases

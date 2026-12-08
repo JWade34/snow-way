@@ -141,6 +141,27 @@ class GrowthReport
       founding_members: FoundingMember.where(paid_at: time).count }
   end
 
+  # Everyone we can reach, for the growth lead's 1,000-by-12/31 goal (docs/marketing/goals.yml). Groups overlap
+  # (one person can be a subscriber, a crew member and an app user), so the parts are listed and the sum is a ceiling.
+  def self.audience(now = Time.current)
+    week = (now - 7.days)..now
+    emails = Subscriber.where(unsubscribed_at: nil).distinct.pluck(:email) | CrewMember.emailable.distinct.pluck(:email)
+    devices = PushSubscription.group(:platform).distinct.count(:endpoint)
+    parts = {
+      email_subscribers: Subscriber.where(unsubscribed_at: nil).distinct.count(:email),
+      email_reachable: emails.size, # subscribers plus crew members who gave an email
+      crews: Crew.count, crew_members: CrewMember.count,
+      app_first_downloads: AppStoreStat.totals.where(metric: "first_downloads").sum(:value),
+      app_push_devices: devices.slice("ios", "android").values.sum, web_push_devices: devices.fetch("web", 0),
+      founding_members: FoundingMember.count
+    }
+    { **parts, reach_ceiling: parts.values_at(:email_reachable, :crew_members, :app_first_downloads).sum,
+      last_7_days: { email_subscribers: Subscriber.where(created_at: week).distinct.count(:email),
+                     crews: Crew.where(created_at: week).count, crew_members: CrewMember.where(created_at: week).count,
+                     app_first_downloads: AppStoreStat.totals.where(metric: "first_downloads", date: week.first.to_date..now.to_date).sum(:value) },
+      app_store_data_through: AppStoreStat.last_date }
+  end
+
   private
 
   # Google + Bing page-level totals per path with impression-weighted position (Google only; Bing positions are coarser).

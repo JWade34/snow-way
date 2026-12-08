@@ -10,6 +10,7 @@ class Admin::LoopController < Admin::BaseController
     render json: {
       generated_at: Time.current, data_through: report.last_synced_on,
       totals: report.totals, previous_totals: report.previous_totals,
+      audience: GrowthReport.audience, scoreboard_7d: GrowthReport.trailing(7).scoreboard,
       pages: report.pages.first(300).map do |p|
         guard = ChangeGuard.decide(p.path)
         { path: p.path, impressions: p.impressions, clicks: p.clicks, ctr: p.ctr, position: p.position, prev_clicks: p.prev_clicks,
