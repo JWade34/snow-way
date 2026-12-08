@@ -1,5 +1,6 @@
 # The link preview for snowway.app/app (texts, group chats, social), 1200x630. Left: what the app does, in a fun voice.
-# Right: a phone showing this week's live powder ranking, so the preview always has a real number in it.
+# Right: a phone showing this week's live powder ranking (so the preview always has a real number in it), with a real
+# ski day picture from the app tilted behind it. The 2.0 look: the app's sky, the cyan icon, white buttons.
 #   AppCard.new.to_png
 class AppCard < SocialCard
   ICE = [ 186, 230, 253 ].freeze # sky-200, for the big flakes
@@ -14,30 +15,49 @@ class AppCard < SocialCard
   end
 
   def to_png
-    @img = background
-    [ [ 60, 70, 40 ], [ 640, 560, 34 ] ].each { |x, y, r| flake(x, y, r) }
-    draw_pitch
+    @img = sky
+    [ [ 60, 590, 30 ], [ 540, 600, 24 ] ].each { |x, y, r| flake(x, y, r) }
+    draw_day_card
     draw_phone
+    draw_pitch
     @img.write_to_buffer(".png", compression: 9)
   end
 
   private
 
   def story? = false
+  NAVY = [ 22, 60, 110 ].freeze # the app's sky, same as the share pictures
+  INK = [ 8, 12, 24 ].freeze
+
+  # The app's own sky: deep blue at the top fading to night.
+  def sky
+    t = Vips::Image.xyz(@w, @h).extract_band(1).cast(:float) / (@h - 1)
+    bands = 3.times.map { |i| t * (INK[i] - NAVY[i]) + NAVY[i] }
+    img = bands[0].bandjoin(bands[1..]).cast(:uchar).copy(interpretation: :srgb)
+    rng = Random.new(7)
+    (@w * @h / 7000).times do
+      shade = 110 + rng.rand(90)
+      img = img.draw_circle([ shade, shade + 8, shade + 20 ], rng.rand(@w), rng.rand(@h), rng.rand(1..2), fill: true)
+    end
+    img
+  end
 
   def draw_pitch
-    x = 70
-    icon = Vips::Image.new_from_file(Rails.root.join("public/icons/icon-192.png").to_s).thumbnail_image(84)
-    icon = icon.bandjoin(255) if icon.bands == 3
-    @img = @img.composite2(icon.cast(:uchar).copy(interpretation: :srgb), :over, x: x, y: 70).flatten
-    snow = render("SNOW", 46, "ExtraBold")
-    paste(snow, x + 104, 88, WHITE)
-    paste(render("WAY", 46, "ExtraBold"), x + 104 + snow.width, 88, CYAN)
+    x = 64
+    icon = Vips::Image.new_from_file(Rails.root.join("app/assets/images/og/icon-cyan.png").to_s).thumbnail_image(76)
+    icon = icon.extract_band(0, n: 3) if icon.bands == 4
+    mask = Vips::Image.black(76, 76)
+    mask = mask.draw_rect(255, 17, 0, 42, 76, fill: true).draw_rect(255, 0, 17, 76, 42, fill: true)
+    [ [ 17, 17 ], [ 58, 17 ], [ 17, 58 ], [ 58, 58 ] ].each { |cx, cy| mask = mask.draw_circle(255, cx, cy, 17, fill: true) }
+    icon = icon.bandjoin(mask)
+    @img = @img.composite2(icon.cast(:uchar).copy(interpretation: :srgb), :over, x: x, y: 64).flatten
+    snow = render("SNOW", 42, "ExtraBold")
+    paste(snow, x + 94, 80, WHITE)
+    paste(render("WAY", 42, "ExtraBold"), x + 94 + snow.width, 80, CYAN)
 
-    text("FREE IPHONE APP", 196, size: 26, weight: "ExtraBold", color: AMBER, x: x, spacing: 5)
-    text("Know where the\npowder is. Ski it\nwith your crew.", 230, size: 52, weight: "ExtraBold", color: WHITE, x: x)
-    text("Powder alerts, crews with friends,\nwidgets and Apple Watch.", 452, size: 25, weight: "SemiBold", color: MUTED, x: x)
-    badge("Get it free on the App Store", x, 536)
+    text("Find the powder.\nTrack every run.\nSki it with your crew.", 186, size: 50, weight: "ExtraBold", color: WHITE, x: x)
+    text("Storm alerts, ski day tracking\nand crew trips on iPhone.", 402, size: 25, weight: "SemiBold", color: MUTED, x: x)
+    badge("Get it on the App Store", x, 516)
   end
 
   # A white rounded button, like a store badge but in our own words.
@@ -46,36 +66,44 @@ class AppCard < SocialCard
     h = 60
     w = t.width + 64
     rounded(x, y, w, h, h / 2, WHITE)
-    paste(t, x + 32, y + (h - t.height) / 2, BOTTOM)
+    paste(t, x + 32, y + (h - t.height) / 2, INK)
+  end
+
+  # A real ski day picture from the app, tilted behind the phone, like it was just sent to the group chat.
+  def draw_day_card
+    card = Vips::Image.new_from_file(Rails.root.join("app/assets/images/og/ski-day-card.png").to_s).thumbnail_image(400)
+    card = card.bandjoin(255) if card.bands == 3
+    card = card.similarity(angle: -7, background: [ 0, 0, 0, 0 ])
+    @img = @img.composite2(card.cast(:uchar).copy(interpretation: :srgb), :over, x: 585, y: 70).flatten
   end
 
   def draw_phone
-    px, py, pw = 760, 40, 370
-    ph = 640 # runs off the bottom edge, like a phone held up in the frame
-    rounded(px - 8, py - 8, pw + 16, ph + 16, 62, EDGE)
-    rounded(px, py, pw, ph, 54, PHONE_BG)
-    rounded(px + pw / 2 - 55, py + 18, 110, 30, 15, [ 0, 0, 0 ])
+    px, py, pw = 850, 48, 320
+    ph = 620 # runs off the bottom edge, like a phone held up in the frame
+    rounded(px - 8, py - 8, pw + 16, ph + 16, 58, EDGE)
+    rounded(px, py, pw, ph, 50, INK)
+    rounded(px + pw / 2 - 48, py + 16, 96, 28, 14, [ 0, 0, 0 ])
 
-    ix = px + 28
-    text("THIS WEEK", py + 76, size: 20, weight: "ExtraBold", color: AMBER, x: ix, spacing: 4)
-    text("Where's the powder", py + 104, size: 32, weight: "ExtraBold", color: WHITE, x: ix)
-    y = py + 168
+    ix = px + 24
+    text("MOST SNOW THIS WEEK", py + 70, size: 16, weight: "ExtraBold", color: MUTED, x: ix, spacing: 3)
+    text("Powder", py + 96, size: 34, weight: "ExtraBold", color: WHITE, x: ix)
+    y = py + 160
     if @rows.blank? || @rows.first["inches"].to_f <= 0
-      text("Quiet week.\nWe'll ping you\nwhen it dumps.", y + 20, size: 30, weight: "Bold", color: MUTED, x: ix)
+      text("Quiet week.\nWe'll ping you\nwhen it dumps.", y + 20, size: 28, weight: "Bold", color: MUTED, x: ix)
       return
     end
     @rows.each_with_index do |r, i|
-      rounded(ix - 8, y, pw - 40, 96, 22, ROW_BG)
-      text("#{i + 1}", y + 26, size: 34, weight: "ExtraBold", color: CYAN, x: ix + 14)
-      text(fit(r["name"].sub(/\s*\(.*\)\z/, ""), 26, "Bold", pw - 190), y + 18, size: 26, weight: "Bold", color: WHITE, x: ix + 54)
-      text(fit(r["region"].to_s, 19, "Medium", pw - 190), y + 54, size: 19, weight: "Medium", color: MUTED, x: ix + 54)
-      text("#{r["inches"].round}\"", y + 24, size: 38, weight: "ExtraBold", color: CYAN, x: px + pw - 40, align: :right)
-      y += 110
+      rounded(ix - 8, y, pw - 32, 92, 22, ROW_BG)
+      text("#{i + 1}", y + 26, size: 30, weight: "ExtraBold", color: i.zero? ? CYAN : MUTED, x: ix + 10)
+      text(fit(r["name"].sub(/\s*\(.*\)\z/, ""), 23, "Bold", pw - 170), y + 18, size: 23, weight: "Bold", color: WHITE, x: ix + 44)
+      text(fit(r["region"].to_s, 17, "Medium", pw - 170), y + 52, size: 17, weight: "Medium", color: MUTED, x: ix + 44)
+      text("#{r["inches"].round}\"", y + 22, size: 36, weight: "ExtraBold", color: CYAN, x: px + pw - 32, align: :right)
+      y += 104
     end
-    pill_y = y + 14
-    t = render("Powder alert on", 22, "ExtraBold")
-    rounded(ix - 8, pill_y, t.width + 48, 48, 24, AMBER)
-    paste(t, ix + 16, pill_y + (48 - t.height) / 2, BOTTOM)
+    pill_y = y + 12
+    t = render("Powder alerts on", 20, "ExtraBold")
+    rounded(ix - 8, pill_y, t.width + 44, 46, 23, WHITE)
+    paste(t, ix + 14, pill_y + (46 - t.height) / 2, INK)
   end
 
   # A six-armed snowflake drawn as lines, so no emoji font is needed.

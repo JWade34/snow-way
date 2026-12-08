@@ -145,7 +145,7 @@ class ResortsControllerTest < ActionDispatch::IntegrationTest
 
   test "the app page link preview is its own live card" do
     get "/app"
-    assert_match %r{<meta property="og:image" content="https://snowway.app/og/app.png\?d=\d{8}b?"}, response.body
+    assert_match %r{<meta property="og:image" content="https://snowway.app/og/app.png\?d=\d{8}[a-z]?"}, response.body
     get "/og/app.png"
     assert_response :success
     assert_equal "image/png", response.media_type

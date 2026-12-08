@@ -18,8 +18,8 @@
        answer: "Yes. The app always loads the latest forecasts and pages from snowway.app, so there's nothing to update." }
    ] %>
 <% content_for(:title, "SnowWay App: Free Ski Snow Forecasts and Powder Alerts | SnowWay") %>
-<% content_for(:description, "Free iPhone app: #{n} ski resorts ranked by the next 7 days of snow, powder alerts, widgets, Siri and Apple Watch. No account, no paywall. Android installs from the browser.") %>
-<% content_for(:og_image, app_og_image_url(d: Date.current.strftime("%Y%m%d") + "b", host: "snowway.app", protocol: "https")) %>
+<% content_for(:description, "Free iPhone app: #{n} ski resorts ranked by the next 7 days of snow, powder alerts, widgets, Siri and Apple Watch. No account needed. Android installs from the browser.") %>
+<% content_for(:og_image, app_og_image_url(d: Date.current.strftime("%Y%m%d") + "c", host: "snowway.app", protocol: "https")) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         (if store
@@ -45,7 +45,7 @@
       <img src="/icons/icon-192.png" alt="" width="72" height="72" class="w-[72px] h-[72px] rounded-2xl shrink-0">
       <div>
         <h1 class="text-3xl md:text-4xl font-extrabold leading-tight">Get the SnowWay app</h1>
-        <p class="text-slate-400"><%= store ? "Free on the App Store. No account, no paywall." : "Free. No app store, no account." %></p>
+        <p class="text-slate-400"><%= store ? "Free on the App Store. No account needed." : "Free. No app store, no account." %></p>
       </div>
     </div>
 

@@ -30,7 +30,7 @@ class SkiAppsTest < ActionDispatch::IntegrationTest
     AppLinks.stub(:app_store_url, "https://apps.apple.com/app/id6840412790") do
       get "/app"
       assert_select "script[type='application/ld+json']", /MobileApplication/
-      assert_select "p", text: "Free on the App Store. No account, no paywall."
+      assert_select "p", text: "Free on the App Store. No account needed."
     end
   end
 end
