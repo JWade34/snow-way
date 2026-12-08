@@ -56,6 +56,10 @@ project 342148), so about 0.4%.
 | A5g | **Crew referral reward (J 12/8):** "Get 3 friends into your crew, get a month of Plus free." Give the month with Apple offer codes (one-time codes Apple issues; no outside unlock). Check Apple's rules for referral rewards first | C | Next, 2.1 |
 | A5h | Trip recap share picture: after a crew trip, one picture for the group chat (where, the snow, who came, everyone's days) with the crew link. Every share is a new visitor | C | Next, 2.1 |
 | A5i | Snow pages' alert box sends the free Powder Calendar PDF too, plus an app link on iPhone (e8b43ca, 12/8). Check signups per page in PostHog on 12/15 against 0 of 94 on /where-is-it-snowing before | C | Live 12/8, measure 12/15 |
+| A5j | 2.1: ask for an App Store rating when you close a real ski day (3+ runs); the native screens never asked (95925a6). Ratings move downloads | C | Built 12/8, in 2.1 |
+| A5k | 2.1: milestone badges you can share: first day of the season, 10, 25, 50 days, 100,000 ft of vertical, fastest run. A picture for the group chat with the app link | C | Next, 2.1 |
+| A5l | 2.1 listing: the tracker isn't in the subtitle or keywords. Proposed subtitle "Powder Alerts & Ski Tracker" (27) and add tracker and vertical to the keywords. Keywords and subtitle only change with a new version | C drafts, J OKs | With 2.1 |
+| A5m | App Store pages after 2.0 rolls out: refresh the Ikon, Epic and Crew product pages with 2.0 screenshots; add a Ski Tracker page (needs "tracker" in the 2.1 keywords) and an Indy page; Presidents' Day In-App Event and nomination; new promo text | C builds art and steps, J clicks | This week |
 | A6 | Reported conditions like OnTheSnow (24-hour snow, base, lifts open) | C researches a permitted source first | Later |
 | A7 | Strava-style challenges (100K vertical, 5 mountains, crew vs crew) | C | Later, once enough people track (J 12/7: don't overload) |
 
