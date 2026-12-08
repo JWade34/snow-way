@@ -536,6 +536,7 @@ struct DayDetailView: View {
     @AppStorage("snowway.emailSaved") private var emailSaved = false
     @State private var tags: [SkiDay.Tag] = []
     @State private var shareImage: UIImage?
+    private var milestone: Milestone? { day.taggedBy == nil ? Milestone.for(day, in: SkiDayStore.all()) : nil }
 
     private var tallestName: String? {
         day.runs.max { $0.verticalM < $1.verticalM }?.name
@@ -597,7 +598,8 @@ struct DayDetailView: View {
         var current = day
         current.rodeWith = rodeWith ?? day.rodeWith
         current.tags = tags
-        shareImage = DayShareCard.render(current, resort: resortMap)
+        shareImage = DayShareCard.render(current, resort: resortMap, milestone: milestone)
+        if let milestone { Analytics.capture("milestone_shown", ["kind": milestone.kind]) }
         #if DEBUG
         // SNOWWAY_SHARECARD=1 writes the picture out for a look: the path is printed to the console.
         if ProcessInfo.processInfo.environment["SNOWWAY_SHARECARD"] != nil, resortMap != nil, let png = shareImage?.pngData() {
@@ -630,6 +632,13 @@ struct DayDetailView: View {
                         Text(day.resort ?? "\(day.sport.label) day").font(.largeTitle.weight(.heavy)).foregroundStyle(.white)
                         Text(day.start.formatted(.dateTime.weekday(.wide).month().day()) + " · " + day.sport.label)
                             .font(.subheadline).foregroundStyle(Brand.label)
+                    }
+                    if let milestone {
+                        Label(milestone.title, systemImage: milestone.symbol)
+                            .font(.subheadline.weight(.bold)).foregroundStyle(Brand.ink)
+                            .padding(.horizontal, 14).padding(.vertical, 8)
+                            .background(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .topLeading, endPoint: .bottomTrailing), in: Capsule())
+                            .accessibilityLabel("Milestone: \(milestone.title)")
                     }
                     if let paths = day.paths, !paths.isEmpty {
                         SkiDayMap(paths: paths, resort: resortMap, labels: true)
@@ -691,7 +700,7 @@ struct DayDetailView: View {
                     if let shareImage {
                         // The picture plus a line with the link: the picture travels, the link brings people back.
                         ShareLink(item: Image(uiImage: shareImage),
-                                  message: Text("\(Units.vertical(day.verticalM)) at \(day.resort ?? "the mountain") today. Tracked with SnowWay https://snowway.app/app?utm_source=share&utm_campaign=ski_day"),
+                                  message: Text("\(milestone.map { "\($0.title)! " } ?? "")\(Units.vertical(day.verticalM)) at \(day.resort ?? "the mountain") today. Tracked with SnowWay https://snowway.app/app?utm_source=share&utm_campaign=ski_day"),
                                   preview: SharePreview(day.resort ?? "My ski day", image: Image(uiImage: shareImage))) {
                             Label("Share your day", systemImage: "square.and.arrow.up").font(.headline)
                                 .frame(maxWidth: .infinity).padding(.vertical, 8)
@@ -1065,6 +1074,7 @@ struct DayTimeline: View {
 struct DayShareCard: View {
     let day: SkiDay
     var resort: ResortTrailMap?
+    var milestone: Milestone?
     static let size = CGSize(width: 360, height: 640) // points; rendered at 3x
 
     var body: some View {
@@ -1075,8 +1085,14 @@ struct DayShareCard: View {
                 Spacer()
                 Text(day.start.formatted(.dateTime.month(.abbreviated).day().year())).font(.system(size: 12, weight: .semibold)).foregroundStyle(.white.opacity(0.6))
             }
+            if let milestone {
+                Label(milestone.title, systemImage: milestone.symbol).font(.system(size: 13, weight: .heavy)).foregroundStyle(Brand.ink)
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .topLeading, endPoint: .bottomTrailing), in: Capsule())
+                    .padding(.top, 18)
+            }
             Text(day.resort ?? "\(day.sport.label) day").font(.system(size: 30, weight: .heavy)).foregroundStyle(.white)
-                .lineLimit(2).minimumScaleFactor(0.6).padding(.top, 22)
+                .lineLimit(2).minimumScaleFactor(0.6).padding(.top, milestone == nil ? 22 : 10)
             Text(day.start.formatted(.dateTime.weekday(.wide)) + " · " + day.sport.label)
                 .font(.system(size: 13, weight: .semibold)).foregroundStyle(.white.opacity(0.6)).padding(.top, 2)
             DayRouteArt(day: day, resort: resort).frame(maxWidth: .infinity).frame(height: 250)
@@ -1137,8 +1153,8 @@ struct DayShareCard: View {
         .frame(maxWidth: .infinity)
     }
 
-    @MainActor static func render(_ day: SkiDay, resort: ResortTrailMap?) -> UIImage? {
-        let renderer = ImageRenderer(content: DayShareCard(day: day, resort: resort))
+    @MainActor static func render(_ day: SkiDay, resort: ResortTrailMap?, milestone: Milestone? = nil) -> UIImage? {
+        let renderer = ImageRenderer(content: DayShareCard(day: day, resort: resort, milestone: milestone))
         renderer.scale = 3
         return renderer.uiImage
     }
@@ -1206,5 +1222,38 @@ enum AppReview {
             AppStore.requestReview(in: scene)
             Analytics.capture("review_asked", ["from": "ski_day"])
         }
+    }
+}
+
+
+// A day worth celebrating: the season's first day, day 10, 25, 50 or 100, crossing a season vertical mark, or your
+// fastest day yet. One per day (the biggest), shown on the day and printed on its share picture.
+struct Milestone: Equatable {
+    let kind: String
+    let title: String
+    let symbol: String
+
+    static func `for`(_ day: SkiDay, in all: [SkiDay]) -> Milestone? {
+        let start = SeasonSummary.seasonStart(day.start)
+        let mine = all.filter { $0.taggedBy == nil }
+        let season = mine.filter { $0.start >= start && $0.start <= day.start }.sorted { $0.start < $1.start }
+        guard let index = season.firstIndex(where: { $0.id == day.id }) else { return nil }
+        let n = index + 1
+        let label = SeasonSummary.label(start)
+        // Season vertical marks: 100,000 ft and up, or 25,000 m and up.
+        let before = season.prefix(index).reduce(0) { $0 + $1.verticalM }
+        let after = before + day.verticalM
+        let marks: [Double] = Units.imperial ? [100_000, 250_000, 500_000, 1_000_000].map { $0 / 3.28084 } : [25_000, 50_000, 100_000, 250_000]
+        if let mark = marks.last(where: { before < $0 && after >= $0 }) {
+            let text = Units.imperial ? "\(Int((mark * 3.28084).rounded()).formatted()) ft" : "\(Int(mark.rounded()).formatted()) m"
+            return Milestone(kind: "vertical", title: "\(text) this season", symbol: "mountain.2.fill")
+        }
+        if [100, 50, 25, 10].contains(n) { return Milestone(kind: "days_\(n)", title: "Day \(n) of the season", symbol: "flag.checkered") }
+        if n == 1 { return Milestone(kind: "first_day", title: "First day of \(label)", symbol: "snowflake") }
+        let earlier = mine.filter { $0.start < day.start && $0.id != day.id }
+        if earlier.count >= 3, day.topSpeedMS > (earlier.map(\.topSpeedMS).max() ?? .infinity), day.topSpeedMS > 5 {
+            return Milestone(kind: "fastest", title: "Fastest day yet: \(Units.speed(day.topSpeedMS))", symbol: "bolt.fill")
+        }
+        return nil
     }
 }
