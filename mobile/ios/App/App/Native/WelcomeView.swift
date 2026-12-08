@@ -21,6 +21,7 @@ struct WelcomeView: View {
     @State private var pasteMiss = false
     @State private var picked: SnowDay?      // the day under your finger on the sample chart
     @State private var dragged = false
+    @State private var scrubbedAt = Date.distantPast // the chart's last change: a swipe on the chart is a scrub, not a page turn
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -59,6 +60,8 @@ struct WelcomeView: View {
             .padding(.horizontal, 24)
             .readableColumn(560)
         }
+        .contentShape(Rectangle())
+        .simultaneousGesture(swipe) // alongside the scroll view; a drag on the chart scrubs it and never turns the page
         .preferredColorScheme(.dark)
         .sensoryFeedback(.selection, trigger: step)
         .sensoryFeedback(.selection, trigger: pass)
@@ -68,7 +71,10 @@ struct WelcomeView: View {
             if let i = ProcessInfo.processInfo.environment["SNOWWAY_SCRUB"].flatMap(Int.init), i < sampleDays.count { picked = sampleDays[i] }
             #endif
         }
-        .onChange(of: picked) { _, day in if day != nil { withAnimation(.snappy) { dragged = true } } }
+        .onChange(of: picked) { _, day in
+            scrubbedAt = .now
+            if day != nil { withAnimation(.snappy) { dragged = true } }
+        }
     }
 
     private var sampleDays: [SnowDay] {
@@ -211,7 +217,7 @@ struct WelcomeView: View {
                     .accessibilityAddTraits(on ? .isSelected : [])
                 }
             }
-            primary("Continue") { pass.save(); next() }
+            primary("Continue") { forward() }
         }
     }
 
@@ -223,19 +229,7 @@ struct WelcomeView: View {
             Text("Your location finds the closest mountains, and records your runs when you start a ski day.")
                 .font(.title3).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
             locationPayoff
-            primary(working ? "One second…" : "Continue") {
-                working = true
-                Task {
-                    let recorder = TrackRecorder.shared
-                    if recorder.locationUndecided {
-                        recorder.askLocation()
-                        for _ in 0..<240 where recorder.locationUndecided { try? await Task.sleep(for: .milliseconds(250)) }
-                    }
-                    Analytics.capture("welcome_location", ["result": recorder.locationAllowed ? "on" : "declined"])
-                    working = false
-                    next()
-                }
-            }
+            primary(working ? "One second…" : "Continue") { allowLocation() }
             .disabled(working)
         }
         .onAppear { if !TrackRecorder.shared.locationUndecided { next() } } // already answered: nothing to ask
@@ -299,15 +293,7 @@ struct WelcomeView: View {
             .accessibilityElement(children: .combine)
             .accessibilityLabel("Example notification. \(sample.map { "\($0.name): \($0.week) inches this week" } ?? "Big storm coming to a resort near you")")
             // Apple 5.1.1(iv): one button that says Continue and goes straight to the system prompt. No "Not now".
-            primary(working ? "One second…" : "Continue") {
-                working = true
-                Task {
-                    let on = await NativeAlerts.enable(resortId: nil)
-                    Analytics.capture("welcome_alerts", ["result": on ? "on" : "declined"])
-                    working = false
-                    done()
-                }
-            }
+            primary(working ? "One second…" : "Continue") { allowAlerts() }
             .disabled(working)
         }
     }
@@ -316,6 +302,61 @@ struct WelcomeView: View {
         Button(title, action: action)
             .buttonStyle(PrimaryButtonStyle())
             .padding(.top, 8)
+    }
+
+    // Continue on the location screen: Apple's prompt, then on.
+    private func allowLocation() {
+        working = true
+        Task {
+            let recorder = TrackRecorder.shared
+            if recorder.locationUndecided {
+                recorder.askLocation()
+                for _ in 0..<240 where recorder.locationUndecided { try? await Task.sleep(for: .milliseconds(250)) }
+            }
+            Analytics.capture("welcome_location", ["result": recorder.locationAllowed ? "on" : "declined"])
+            working = false
+            next()
+        }
+    }
+
+    // Continue on the alerts screen: Apple's prompt, then into the app.
+    private func allowAlerts() {
+        working = true
+        Task {
+            let on = await NativeAlerts.enable(resortId: nil)
+            Analytics.capture("welcome_alerts", ["result": on ? "on" : "declined"])
+            working = false
+            done()
+        }
+    }
+
+    // The bars at the top look like stories, so a swipe works like them (tester, 12/8): left is the same as Continue
+    // on every screen (on the permission screens that means Apple's prompt, never a way around it); right goes back.
+    private func forward() {
+        guard !working else { return }
+        switch step {
+        case 0: next()
+        case 1: pass.save(); next()
+        case 2: allowLocation()
+        default: allowAlerts()
+        }
+    }
+
+    private func back() {
+        guard step > 0, !working else { return }
+        withAnimation(.snappy) {
+            step -= 1
+            if step == 2 && !TrackRecorder.shared.locationUndecided { step = 1 } // answered already: it would skip ahead again
+        }
+    }
+
+    private var swipe: some Gesture {
+        DragGesture(minimumDistance: 30).onEnded { g in
+            let dx = g.translation.width, dy = g.translation.height
+            guard abs(dx) > abs(dy) * 1.5, abs(dx) > 60, Date().timeIntervalSince(scrubbedAt) > 0.6 else { return }
+            Analytics.capture("welcome_swipe", ["step": step + 1, "forward": dx < 0])
+            dx < 0 ? forward() : back()
+        }
     }
 
     private func next() {
