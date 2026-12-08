@@ -1,3 +1,4 @@
+import StoreKit
 import CoreLocation
 import MapKit
 import SwiftUI
@@ -5,6 +6,7 @@ import SwiftUI
 // The Track tab: start a day, watch it live, then your days. Free keeps this week's days in full; Plus keeps the
 // whole season (older days show their date with a Plus badge, never deleted, so upgrading later shows everything).
 struct TrackView: View {
+    @State private var askReview = false
     @State private var recorder = TrackRecorder.shared
     @State private var plus = PlusStore.shared
     @State private var sport: SkiDay.Sport = SkiDay.Sport(rawValue: UserDefaults.standard.string(forKey: "snowway.track.sport") ?? "") ?? .ski
@@ -66,7 +68,7 @@ struct TrackView: View {
                     recorder.start(sport)
                 }
             }
-            .sheet(item: $showing) { day in DayDetailView(day: day) { days = SkiDayStore.all() } }
+            .sheet(item: $showing, onDismiss: { if askReview { askReview = false; AppReview.ask() } }) { day in DayDetailView(day: day) { days = SkiDayStore.all() } }
             .sheet(isPresented: $showPlus) { PlusSheet(from: "season") }
             .confirmationDialog("End your ski day?", isPresented: $confirmEnd, titleVisibility: .visible) {
                 Button("End and save") { Task { await end() } }
@@ -75,6 +77,7 @@ struct TrackView: View {
             .onChange(of: recorder.lastDay) { _, day in
                 guard let day else { return }
                 days = SkiDayStore.all()
+                askReview = day.runs.count >= 3 // a real day on the hill: the best moment to ask for a rating
                 showing = day
                 recorder.clearLastDay()
             }
@@ -1187,5 +1190,21 @@ struct DayRouteArt: View {
             }
         }
         .accessibilityHidden(true)
+    }
+}
+
+
+// The App Store rating ask, after a happy moment (closing a ski day's summary). Apple decides whether to show it, at
+// most 3 times a year, and never in TestFlight. Same pacing as the web pages' ask: once every 120 days.
+enum AppReview {
+    static func ask() {
+        let defaults = UserDefaults.standard
+        guard Date().timeIntervalSince1970 - defaults.double(forKey: "snowway.reviewAskedAt") > 60 * 60 * 24 * 120 else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+            guard let scene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene else { return }
+            defaults.set(Date().timeIntervalSince1970, forKey: "snowway.reviewAskedAt")
+            AppStore.requestReview(in: scene)
+            Analytics.capture("review_asked", ["from": "ski_day"])
+        }
     }
 }
