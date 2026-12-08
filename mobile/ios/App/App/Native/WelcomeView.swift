@@ -83,14 +83,26 @@ struct WelcomeView: View {
         return picked.inches >= 6 ? .storm : picked.inches > 0 ? .snowing : .bluebird
     }
 
+    // The steps, and Skip on the first two (the location and alert screens go straight to Apple's prompt, so they
+    // keep one Continue button: guideline 5.1.1(iv)). Skipping asks again later, where it's needed.
     private var progress: some View {
-        HStack(spacing: 6) {
-            ForEach(0..<4) { i in
-                Capsule().fill(i <= step ? Color.white : Color.white.opacity(0.18)).frame(height: 4)
+        HStack(spacing: 12) {
+            HStack(spacing: 6) {
+                ForEach(0..<4) { i in
+                    Capsule().fill(i <= step ? Color.white : Color.white.opacity(0.18)).frame(height: 4)
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Step \(step + 1) of 4")
+            if step < 2 {
+                Button("Skip") {
+                    Analytics.capture("welcome_skip", ["step": step + 1])
+                    done()
+                }
+                .font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
+                .frame(minHeight: 44)
             }
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Step \(step + 1) of 4")
     }
 
     @ViewBuilder private var intro: some View {
@@ -125,17 +137,11 @@ struct WelcomeView: View {
             .glassCard(26)
             .animation(.snappy(duration: 0.2), value: picked)
             .accessibilityElement(children: .contain)
-            Group {
-                if dragged || voiceOver {
-                    Text("The sky follows the forecast. Every resort, ranked by the snow coming in the next 7 days. No account needed.")
-                } else {
-                    Label("Drag across the week", systemImage: "hand.draw.fill")
-                        .symbolEffect(.pulse, options: .repeating, isActive: !reduceMotion)
-                }
-            }
-            .font(.title3).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
-            .transition(.opacity)
-            primary("Let's find powder") { next() }
+            // A plain line, not a "drag" instruction: an instruction made the first screen feel like a task to finish (12/8).
+            // The chart still answers a finger for anyone who tries.
+            Text("Every ski resort ranked by the snow coming in the next 7 days. No account needed.")
+                .font(.title3).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
+            primary("Continue") { next() }
             if inviteWaiting { invitePaste }
         }
     }
@@ -150,7 +156,7 @@ struct WelcomeView: View {
                 .font(.largeTitle.weight(.heavy)).multilineTextAlignment(.center)
             Text("Every resort ranked by the snow coming in the next 7 days. No account needed.")
                 .font(.title3).foregroundStyle(Brand.muted).multilineTextAlignment(.center)
-            primary("Let's find powder") { next() }
+            primary("Continue") { next() }
             if inviteWaiting { invitePaste }
         }
     }
