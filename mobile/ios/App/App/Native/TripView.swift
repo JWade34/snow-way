@@ -231,11 +231,21 @@ struct TripView: View {
                 }
             }
             .glassCard(20)
-            ShareLink(item: URL(string: p.url) ?? URL(string: "https://snowway.app")!, message: Text(recapLine(p, r))) {
-                Label("Send to the group chat", systemImage: "message.fill")
+            // The picture travels in the group chat; the line carries the trip link, which brings friends back.
+            if let picture = TripShareCard.render(p, r) {
+                ShareLink(item: Image(uiImage: picture), message: Text("\(recapLine(p, r)) \(p.shareUrl)"),
+                          preview: SharePreview("\(p.resort.name) trip", image: Image(uiImage: picture))) {
+                    Label("Send to the group chat", systemImage: "message.fill")
+                }
+                .buttonStyle(PrimaryButtonStyle())
+                .simultaneousGesture(TapGesture().onEnded { Analytics.capture("trip_recap_shared", ["people": r.rows.count, "picture": true]) })
+            } else {
+                ShareLink(item: URL(string: p.url) ?? URL(string: "https://snowway.app")!, message: Text(recapLine(p, r))) {
+                    Label("Send to the group chat", systemImage: "message.fill")
+                }
+                .buttonStyle(PrimaryButtonStyle())
+                .simultaneousGesture(TapGesture().onEnded { Analytics.capture("trip_recap_shared", ["people": r.rows.count]) })
             }
-            .buttonStyle(PrimaryButtonStyle())
-            .simultaneousGesture(TapGesture().onEnded { Analytics.capture("trip_recap_shared", ["people": r.rows.count]) })
         }
     }
 
@@ -448,5 +458,98 @@ struct TripView: View {
     private func openStay(_ p: TripPage) {
         Analytics.capture("stay_tapped", ["resort": p.resort.slug, "from": "trip", "storm_dates": false])
         AppShell.openWeb(p.stayPath)
+    }
+}
+
+
+// The trip recap picture for the group chat: story size, the resort and dates, everyone's vertical together, and the
+// leaderboard. Same look as the ski day picture.
+struct TripShareCard: View {
+    let page: TripPage
+    let recap: TripPage.Recap
+    static let size = CGSize(width: 360, height: 640) // points; rendered at 3x
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: 8) {
+                Image("IconCyan").resizable().frame(width: 26, height: 26).clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+                Text("SNOWWAY").font(.system(size: 13, weight: .heavy)).tracking(2).foregroundStyle(.white)
+                Spacer()
+                Text(page.crew.name).font(.system(size: 12, weight: .semibold)).foregroundStyle(.white.opacity(0.6)).lineLimit(1)
+            }
+            Text(page.resort.name).font(.system(size: 34, weight: .heavy)).foregroundStyle(.white)
+                .lineLimit(2).minimumScaleFactor(0.6).padding(.top, 26)
+            Text(page.dates).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white.opacity(0.65)).padding(.top, 2)
+            Spacer(minLength: 20)
+            Text(Units.verticalNumber(recap.totalVerticalM)).font(.system(size: 72, weight: .heavy, design: .rounded)).monospacedDigit()
+                .foregroundStyle(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
+                .shadow(color: Brand.snow.opacity(0.45), radius: 14, y: 3)
+                .lineLimit(1).minimumScaleFactor(0.6)
+            Text("\(Units.verticalUnit) of vertical together").font(.system(size: 17, weight: .bold)).foregroundStyle(.white.opacity(0.7))
+            VStack(spacing: 0) {
+                ForEach(Array(recap.rows.prefix(5).enumerated()), id: \.offset) { i, row in
+                    HStack(spacing: 10) {
+                        Text("\(i + 1)").font(.system(size: 15, weight: .heavy, design: .rounded)).foregroundStyle(i == 0 ? Brand.snow : .white.opacity(0.5)).frame(width: 20)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(row.name.components(separatedBy: " ").first ?? row.name).font(.system(size: 16, weight: .bold)).foregroundStyle(.white).lineLimit(1)
+                            Text("\(row.days) \(row.days == 1 ? "day" : "days") · \(row.runs) runs").font(.system(size: 11, weight: .semibold)).foregroundStyle(.white.opacity(0.6))
+                        }
+                        Spacer()
+                        Text(Units.vertical(row.verticalM)).font(.system(size: 16, weight: .bold, design: .rounded)).monospacedDigit().foregroundStyle(.white)
+                    }
+                    .padding(.horizontal, 14).padding(.vertical, 9)
+                    if i < min(recap.rows.count, 5) - 1 { Rectangle().fill(.white.opacity(0.08)).frame(height: 1).padding(.leading, 44) }
+                }
+                if recap.rows.count > 5 {
+                    Text("and \(recap.rows.count - 5) more").font(.system(size: 12, weight: .semibold)).foregroundStyle(.white.opacity(0.6)).padding(.vertical, 8)
+                }
+            }
+            .background(.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .padding(.top, 18)
+            Spacer(minLength: 16)
+            HStack {
+                Text("Planned with SnowWay").font(.system(size: 12, weight: .bold)).foregroundStyle(.white.opacity(0.8))
+                Spacer()
+                Text("snowway.app").font(.system(size: 12, weight: .bold)).foregroundStyle(Brand.snow)
+            }
+        }
+        .padding(24)
+        .frame(width: Self.size.width, height: Self.size.height)
+        .background {
+            ZStack {
+                LinearGradient(colors: [Color(red: 22 / 255, green: 60 / 255, blue: 110 / 255), Brand.ink, Color(red: 8 / 255, green: 12 / 255, blue: 24 / 255)],
+                               startPoint: .top, endPoint: .bottom)
+                RadialGradient(colors: [Brand.snow.opacity(0.18), .clear], center: .init(x: 0.5, y: 0.42), startRadius: 10, endRadius: 260)
+            }
+        }
+        .environment(\.colorScheme, .dark)
+    }
+
+    #if DEBUG
+    // SNOWWAY_TRIPCARD=1 writes a sample picture to the app's tmp folder for a look (path printed to the console).
+    @MainActor static func writeSample() {
+        let json = """
+        {"token":"t","title":"Whistler","url":"https://snowway.app/trip/t","share_url":"https://snowway.app/trip/t","share_text":"",
+         "resort":{"slug":"whistler-blackcomb","name":"Whistler Blackcomb"},"crew":{"token":"c","name":"Powder Hounds"},
+         "dates":"Dec 10 to 14","countdown":"","over":true,"adults":4,"forecast":false,"forecast_from":"","creator":true,
+         "statuses":[],"going":[],"waiting":[],"stay_path":"","calendar_url":"",
+         "recap":{"title":"The trip","total_vertical_m":31200,"rows":[
+           {"name":"Sam Lee","me":false,"days":4,"vertical_m":10400,"runs":38,"top_speed_ms":21},
+           {"name":"Justin","me":true,"days":4,"vertical_m":9100,"runs":33,"top_speed_ms":19},
+           {"name":"Maya","me":false,"days":3,"vertical_m":6900,"runs":27,"top_speed_ms":17},
+           {"name":"Chris","me":false,"days":2,"vertical_m":4800,"runs":18,"top_speed_ms":16}]}}
+        """
+        guard let page = try? JSONDecoder().decode(TripPage.self, from: Data(json.utf8)), let r = page.recap,
+              let png = render(page, r)?.pngData() else { print("SNOWWAY_TRIPCARD failed"); return }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("tripcard.png")
+        try? png.write(to: url)
+        print("SNOWWAY_TRIPCARD \(url.path)")
+    }
+    #endif
+
+    @MainActor static func render(_ page: TripPage, _ recap: TripPage.Recap) -> UIImage? {
+        let renderer = ImageRenderer(content: TripShareCard(page: page, recap: recap))
+        renderer.scale = 3
+        return renderer.uiImage
     }
 }

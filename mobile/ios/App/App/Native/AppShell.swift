@@ -65,6 +65,7 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
                 _ = self.tabBarController(self, shouldSelect: current)
             }
         }
+        if ProcessInfo.processInfo.environment["SNOWWAY_TRIPCARD"] != nil { TripShareCard.writeSample() }
         // SNOWWAY_PLAN_HERE=Mt. Baker does what "Plan a trip here" on that resort does, after the SNOWWAY_OPEN screen loads.
         if let name = ProcessInfo.processInfo.environment["SNOWWAY_PLAN_HERE"] {
             DispatchQueue.main.asyncAfter(deadline: .now() + 6) { Self.planTrip(at: name) }
