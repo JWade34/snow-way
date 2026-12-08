@@ -1,11 +1,18 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-07
+Last updated: 2026-12-08
+
+## Today (from the growth lead, Tue 12/8)
+
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/, also in jm Drafts).
+- [ ] **Send the 5 widget pitches in jm Drafts (5 min):** Friends of Berthoud Pass, Leavenworth Chamber, Visit Truckee Tahoe, Donner Summit Historical Society, Tourism Golden. Your signature is already on them.
+- [ ] **Resend Pro, then the welcome note (10 min).** Still the main blocker for list growth.
+- [ ] **Approve or skip opportunities 1 to 8 (5 min):** docs/marketing/opportunities.md. Reply with "approve 1, 2, 5" and so on.
 
 ## Do now (highest payoff first)
 
-- **Pass widget outreach (12/7):** open `docs/outreach/2026-12-pass-widget-outreach.md`, send the top 5 first from your own inbox (personalize the <PAGE THEY HAVE> line). Mark Status in the table when sent. Each embed or link is a local, relevant backlink.
+- **Pass widget outreach (12/7):** first 5 are drafted in jm Drafts (12/8, see Today). For the rest, open `docs/outreach/2026-12-pass-widget-outreach.md`, send the top 5 first from your own inbox (personalize the <PAGE THEY HAVE> line). Mark Status in the table when sent. Each embed or link is a local, relevant backlink.
 - [ ] **Founding membership in Stripe (10 min, built and live but hidden until you do this).** 1) Stripe > Payment Links > New: product "SnowWay Founding Member", one-time price (Claude suggests $19). 2) After payment: "Don't show confirmation page", redirect to `https://snowway.app/founding-member/thanks`. 3) Developers > Webhooks > Add endpoint `https://snowway.app/webhooks/stripe`, event `checkout.session.completed`. 4) Railway: `FOUNDING_MEMBER_URL` = the Payment Link, `FOUNDING_MEMBER_PRICE` = `$19`, `STRIPE_WEBHOOK_SECRET` = the endpoint's signing secret. Then the button shows on /founding-member, the footer and after alerts turn on. Count shows on /admin/growth. What members get is in app/models/founding_offer.rb (Pro free for 2027-28 and 2028-29, early access).
 - [ ] **Next iOS build: App Review notes.** Add one line: "On the US storefront only, an optional Founding Member link opens Stripe in Safari (3.1.1(a)). It is hidden on other storefronts." (Claude updates docs/app-store-listing.md before the build.)
 - [ ] **Send the forecaster pitches (10 min).** 3 email drafts are in your jm Drafts (Josh Fox, Errol Kerr, Mammoth Snowman). Paste the other 2 (Gorge Is My Gym on Instagram, Seth's Weather form) from docs/outreach/2026-12-forecaster-pitches.md. The full prioritized list of everything is now docs/RUNNING_LIST.md.

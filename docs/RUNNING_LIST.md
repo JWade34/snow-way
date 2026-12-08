@@ -12,6 +12,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 
 | # | What | Owner | Status |
 |---|---|---|---|
+| 0 | **Growth lead agent (approved 12/8, live).** Owns the 1,000-people-by-12/31 goal (docs/marketing/goals.yml, 97 on 12/8). Runs every morning 6:30 on Justin's Mac (bin/growth-lead, launchd), review runs Mon and Thu. Runbook: docs/marketing/growth-lead.md. Week 1 plan: docs/marketing/week-2026-12-08.md. Day 1 done: 5 widget drafts, tracker, 8 opportunities, focus.md | C runs it, J approves | Live 12/8 |
 | 1 | Founding membership in Stripe: Payment Link, webhook, 3 Railway variables. Confirm the terms ($19, Pro free for 2027-28 and 2028-29) | J | Built and live, hidden until set up |
 | 2 | Resend Pro upgrade ($20/mo). The free cap blocks list growth | J | Waiting |
 | 3 | Send the welcome note to subscribers (/admin/subscribers) | J | Waiting, after #2 |
@@ -95,8 +96,6 @@ project 342148), so about 0.4%.
 - 7 weak SNOTEL station matches (Claude recommends leaving them as model estimates).
 
 ## Later (after the season or when traffic grows)
-
-- **SnowWay marketing agent (J asked 12/5, remind him).** One agent that owns every growth goal: SEO, GEO and AEO, email outreach, affiliate goals, subscriptions and founding-member revenue, list growth. It would sit on top of the Monday loop, the daily content routine and the Monday email, set weekly targets and report against them. Plan it together when Justin is ready.
 
 - **Free year of Plus for early crews (Justin's idea, 12/5).** Offer the 1 or 2 crews already using the app (people
   Justin doesn't know) SnowWay Plus free for a year in exchange for feedback. Reach them through a crew member who gave

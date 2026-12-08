@@ -13,20 +13,22 @@ goal:
 
 baseline:
   date: 2026-12-08
-  reach_ceiling: null # filled from the first run
-  email_reachable: null
-  crew_members: null
-  app_first_downloads: null
+  reach_ceiling: 97 # loop.json audience, 2026-12-08 (App Store data through 12/06)
+  email_reachable: 39
+  crew_members: 18
+  app_first_downloads: 40
 
-# Weekly checkpoints. Reaching 1,000 means adding about 35 a day. Organic pace on 12/8 was about 1 email signup a day
-# (PostHog: 10 people in 7 days). The checkpoints assume the 2.0 launch, crews and at least one paid or partner push.
+# Weekly checkpoints. From 97 on 12/8, reaching 1,000 means adding about 39 a day. Pace in the 7 days to 12/8 was
+# about 9 a day (email +11, crew members +14, app downloads +40). On that pace we finish near 310.
+# The checkpoints assume the 2.0 launch, crews and at least one partner or paid push.
 checkpoints:
-  - { date: 2026-12-14, target: 300 }
-  - { date: 2026-12-21, target: 550 }
-  - { date: 2026-12-28, target: 800 }
+  - { date: 2026-12-14, target: 200 }
+  - { date: 2026-12-21, target: 400 }
+  - { date: 2026-12-28, target: 700 }
   - { date: 2026-12-31, target: 1000 }
 
-actual: [] # the agent appends { date, reach_ceiling, email_reachable, crew_members, app_first_downloads }
+actual:
+  - { date: 2026-12-08, reach_ceiling: 97, email_reachable: 39, crew_members: 18, app_first_downloads: 40 } # the agent appends { date, reach_ceiling, email_reachable, crew_members, app_first_downloads }
 
 # Secondary numbers the agent reports but does not chase at the cost of the goal.
 watch:
