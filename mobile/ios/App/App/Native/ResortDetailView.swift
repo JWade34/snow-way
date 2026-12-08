@@ -477,8 +477,10 @@ struct ResortDetailView: View {
                     }
                     .glassButton()
                 }
-                ShareLink(item: NativeAPI.shareURL("/resorts/\(f.slug)"), message: Text(shareLine(f))) {
-                    Label("Send to crew", systemImage: "person.2.fill").font(.subheadline.weight(.semibold))
+                // A trip here with the crew: Plan with this resort picked, asking for the dates. Sending just the forecast
+                // is the share button at the top.
+                Button { AppShell.planTrip(at: f.name) } label: {
+                    Label("Plan a trip here", systemImage: "calendar.badge.plus").font(.subheadline.weight(.semibold))
                         .frame(maxWidth: .infinity).padding(.vertical, 6)
                 }
                 .glassButton()

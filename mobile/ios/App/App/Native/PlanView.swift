@@ -303,6 +303,8 @@ struct PlanView: View {
                 store.pass = .saved
                 Task { await reload(all: false) }
             }
+            .onReceive(NotificationCenter.default.publisher(for: .snowWayPlanPlace)) { _ in planPending() }
+            .task { planPending() }
             .onReceive(NotificationCenter.default.publisher(for: .snowWayPlanCrew)) { note in
                 guard let token = note.object as? String else { return }
                 path = []
@@ -457,6 +459,18 @@ struct PlanView: View {
             .buttonStyle(.plain)
             .accessibilityLabel("When: \(whenText)")
             .accessibilityHint("Pick a weekend or your own dates")
+    }
+
+    // "Plan a trip here" on a resort: that resort, then straight to the dates. Its "Start this trip" makes the trip
+    // for the crew picked here (or a new crew for "just me").
+    private func planPending() {
+        guard let name = AppShell.pendingPlanPlace else { return }
+        AppShell.pendingPlanPlace = nil
+        path = []
+        store.place = name
+        Analytics.capture("plan_trip_here", ["resort": name])
+        Task { await reload(all: false) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { choosingDates = true }
     }
 
     private var whereText: String { store.place.isEmpty || store.feed?.whereMissed == true ? "Anywhere" : store.place }

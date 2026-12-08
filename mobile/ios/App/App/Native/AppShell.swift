@@ -65,6 +65,10 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
                 _ = self.tabBarController(self, shouldSelect: current)
             }
         }
+        // SNOWWAY_PLAN_HERE=Mt. Baker does what "Plan a trip here" on that resort does, after the SNOWWAY_OPEN screen loads.
+        if let name = ProcessInfo.processInfo.environment["SNOWWAY_PLAN_HERE"] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 6) { Self.planTrip(at: name) }
+        }
         if let path = ProcessInfo.processInfo.environment["SNOWWAY_OPEN"] {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
                 if path == "/welcome" { UserDefaults.standard.set(false, forKey: WelcomeView.seenKey) } else { self?.route(path) }
@@ -171,6 +175,15 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
     static func planWithCrew(_ token: String) {
         current?.route("/plan")
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { NotificationCenter.default.post(name: .snowWayPlanCrew, object: token) }
+    }
+
+    // The Plan tab, set to one resort, asking for the dates ("Plan a trip here" on a resort). Kept in pendingPlanPlace
+    // too, so a Plan tab that hasn't been built yet still picks it up when it appears.
+    static var pendingPlanPlace: String?
+    static func planTrip(at resortName: String) {
+        pendingPlanPlace = resortName
+        current?.route("/plan")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { NotificationCenter.default.post(name: .snowWayPlanPlace, object: resortName) }
     }
 
     // A trip's page: the native screen, pushed in the current tab.

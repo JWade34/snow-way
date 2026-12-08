@@ -391,6 +391,8 @@ extension Notification.Name {
     static let snowWayTabReselected = Notification.Name("snowWayTabReselected")
     // Plan for one crew (object: its token), from the crew screen.
     static let snowWayPlanCrew = Notification.Name("snowWayPlanCrew")
+    // Plan a trip to one resort (object: its name), from the resort screen: Plan picks it and asks for the dates.
+    static let snowWayPlanPlace = Notification.Name("snowWayPlanPlace")
 }
 
 // Watches the connection. Started once at launch.

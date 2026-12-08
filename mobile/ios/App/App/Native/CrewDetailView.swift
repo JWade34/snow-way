@@ -562,15 +562,13 @@ struct CrewDetailView: View {
         .glassCard(22)
     }
 
-    // The crew's season: days and vertical from everyone's recorded ski days. A nudge to record when it's empty.
+    // The crew's season: days and vertical from everyone's recorded ski days. Hidden until someone records a day, so a
+    // new crew opens on its trip and the invite, not an empty box.
     @ViewBuilder private func seasonBoard(_ p: CrewPage) -> some View {
         let rows = p.season ?? []
-        VStack(alignment: .leading, spacing: 8) {
-            Text("This season").font(.title3.weight(.bold))
-            if rows.isEmpty {
-                Text("Record your ski days on the Track tab and the crew's days and vertical stack up here.")
-                    .font(.subheadline).foregroundStyle(Brand.label).padding(16).frame(maxWidth: .infinity, alignment: .leading).glassCard(20)
-            } else {
+        if !rows.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("This season").font(.title3.weight(.bold))
                 VStack(spacing: 0) {
                     ForEach(Array(rows.enumerated()), id: \.offset) { i, r in
                         HStack(spacing: 12) {
