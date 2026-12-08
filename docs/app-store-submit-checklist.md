@@ -39,6 +39,12 @@ Justin's rule (2026-12-01): use every marketing slot each store offers.
       description with the target keywords, promo video if one exists, Play LiveOps/Promotional content for events.
 - [ ] Both: What's New reads as a reason to update, and the store listing links back to snowway.app.
 
+## Submitting with in-app purchases
+- [ ] The version and every new product go in ONE draft: Add for Review on each, always pick the existing draft, never
+      "Create New Submission". The draft must list the version plus each product (and the subscription group) with no
+      yellow warning before Submit. 12/8: 2.0 went in alone first and had to be cancelled and resubmitted.
+- [ ] Every product has a display name and description (12/8: lifetime had none).
+
 ## After submitting
 - [ ] Submission page shows "Waiting for Review" with the right version, build and items.
 - [ ] Update docs/JUSTIN_TODO.md.
