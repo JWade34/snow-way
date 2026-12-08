@@ -60,6 +60,8 @@ project 342148), so about 0.4%.
 | A5k | 2.1: milestone badges you can share: first day of the season, 10, 25, 50 days, 100,000 ft of vertical, fastest run. A picture for the group chat with the app link | C | Built 12/8, in 2.1 |
 | A5l | 2.1 listing: the tracker isn't in the subtitle or keywords. Proposed subtitle "Powder Alerts & Ski Tracker" (27) and add tracker and vertical to the keywords. Keywords and subtitle only change with a new version | C drafts, J OKs | With 2.1 |
 | A5m | App Store pages after 2.0 rolls out: refresh the Ikon, Epic and Crew product pages with 2.0 screenshots; add a Ski Tracker page (needs "tracker" in the 2.1 keywords) and an Indy page; Presidents' Day In-App Event and nomination; new promo text | C builds art and steps, J clicks | This week |
+| A5n | 2.1 welcome fix (tester 12/8: the first screen felt stuck): button says Continue, the "drag across the week" hint is gone, Skip on the first two screens. Watch welcome_skip and welcome_step in PostHog after 2.1 | C | Built 12/8, in 2.1 |
+| A5o | 2.1 screenshots: a hero first slide for iPhone and iPad (headline, the snow number, a ski day picture), because Messages builds the App Store link card from the first screenshot. iPad's split-screen shot stops being first | C | Next, 2.1 |
 | A6 | Reported conditions like OnTheSnow (24-hour snow, base, lifts open) | C researches a permitted source first | Later |
 | A7 | Strava-style challenges (100K vertical, 5 mountains, crew vs crew) | C | Later, once enough people track (J 12/7: don't overload) |
 
