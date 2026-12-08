@@ -80,7 +80,7 @@
           </table>
         </div>
         <p class="text-slate-400 text-sm mb-4">Reported averages: each resort's figure as published (sources in the full table below), checked <%= AverageSnowfall.checked_on %>. Measured water: average November-May new-snow water at one hand-matched <a href="https://wcc.sc.egov.usda.gov" rel="nofollow noopener" target="_blank" class="underline underline-offset-2">USDA NRCS SNOTEL</a> station per resort, 2015-16 to 2024-25. Stations sit at one elevation, so a station lower than the summit can read less than the resort reports. Month by month: <%= link_to "when does it snow in Colorado", snow_timing_path(@colorado), class: "text-cyan-300 underline underline-offset-2" %>.</p>
-        <%= render "shared/alert_form", resort: co_measured.first[0] %>
+        <%= render "shared/alert_form", bonus: true, resort: co_measured.first[0] %>
       </section>
     <% end %>
 

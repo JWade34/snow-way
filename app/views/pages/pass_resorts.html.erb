@@ -67,7 +67,7 @@
       </table>
     </div>
 
-    <%= render "shared/alert_form", heading: "Get powder alerts", blurb: "We'll email you when a big storm lines up at the resorts SnowWay tracks, plus a free snow report every Thursday. No spam, unsubscribe anytime." %>
+    <%= render "shared/alert_form", bonus: true, heading: "Get powder alerts", blurb: "We'll email you when a big storm lines up at the resorts SnowWay tracks, plus a free snow report every Thursday. No spam, unsubscribe anytime." %>
 
     <% if access %>
       <h2 id="full-list" class="text-xl font-bold mb-3 scroll-mt-4">Every resort on the <%= @pass_name %></h2>

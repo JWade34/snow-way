@@ -88,7 +88,7 @@
       </ul>
     <% end %>
     <p class="text-slate-300 mb-8">Planning ahead? See every resort's date on <%= link_to "ski resort opening dates", opening_dates_path, class: "text-cyan-300 underline" %>, where the snow is on <%= link_to "where is it snowing", where_is_it_snowing_path, class: "text-cyan-300 underline" %>, and the <%= link_to "best ski resorts for Christmas", christmas_skiing_path, class: "text-cyan-300 underline" %>.</p>
-    <%= render "shared/alert_form", heading: "Get an email when a big storm lines up", blurb: "We'll email you when a big storm is forecast at the resorts SnowWay tracks, plus a free weekly snow report on Thursdays. Unsubscribe anytime." %>
+    <%= render "shared/alert_form", bonus: true, heading: "Get an email when a big storm lines up", blurb: "We'll email you when a big storm is forecast at the resorts SnowWay tracks, plus a free weekly snow report on Thursdays. Unsubscribe anytime." %>
     <%= render "shared/faq", faqs: faqs, heading: "Ski resorts open now: FAQ" %>
   </main>
 </div>

@@ -1,4 +1,4 @@
-<%= turbo_stream.update(@magnet ? "#{@magnet}-form" : "alert-form") do %>
+<%= turbo_stream.update(@form_target || (@magnet ? "#{@magnet}-form" : "alert-form")) do %>
   <% if @saved && @magnet %>
     <% label = LeadMagnetsController::MAGNETS[@magnet][:label] %>
     <%# One column whatever the form's layout was (some forms are side-by-side rows). %>
@@ -9,7 +9,7 @@
         <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         Download the PDF
       <% end %>
-      <p class="text-slate-300 text-sm mt-3">You're also on the powder alert list for big storms. Unsubscribe anytime.</p>
+      <p class="text-slate-300 text-sm mt-3">You're also on the powder alert list<%= " for #{@subscriber.resort.name}" if @subscriber.resort %>: we'll email you when a big storm lines up. Unsubscribe anytime.</p>
     </div>
   <% elsif @saved %>
     <p class="text-lg font-bold mb-1">You're on the list ❄️</p>

@@ -63,7 +63,7 @@
       </table>
     </div>
 
-    <%= render "shared/alert_form", heading: "Get an email when a big storm lines up for the weekend" %>
+    <%= render "shared/alert_form", bonus: true, heading: "Get an email when a big storm lines up for the weekend" %>
 
     <h2 class="text-lg font-bold mb-2">This weekend by region</h2>
     <p class="text-sm mb-10"><%= safe_join([ ([ "All of North America", weekend_forecast_path ] if where) ].compact.map { |l, h| link_to(l, h, class: "text-cyan-300 underline underline-offset-2") } + WeekendForecast::REGIONS.reject { |k, _| k == w.region }.map { |k, (name, _, _)| link_to(name.delete_prefix("the "), regional_weekend_forecast_path(k), class: "text-cyan-300 underline underline-offset-2") }, " · ") %><% if w.region_page %> · <%= link_to "#{w.place_adj} ski report", region_path(w.region_page), class: "text-cyan-300 underline underline-offset-2" %><% end %></p>

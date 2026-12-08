@@ -1,19 +1,27 @@
-<%# locals: (resort: nil, heading: nil, blurb: nil, button: "Alert me") -%>
+<%# locals: (resort: nil, heading: nil, blurb: nil, button: "Alert me", bonus: false) -%>
+<%# bonus: the signup also sends the free Powder Calendar PDF (the offer that converts best, 8 of 28 visitors on its own page,
+    PostHog 11/8 to 12/8), and iPhone visitors get a link to the app. On the snow pages; the guarded pages keep the plain box. -%>
 <section id="alert-form" class="mb-10 bg-gradient-to-r from-cyan-500/10 to-slate-800/40 border border-cyan-500/30 rounded-xl p-5" aria-labelledby="alert-heading">
   <h2 id="alert-heading" class="text-lg font-bold mb-1"><%= heading || (resort ? "Get a #{resort.name} powder alert" : "Get powder alerts") %></h2>
   <p class="alert-on-blurb text-slate-300 text-sm mb-4">Notifications are on. Want the free Thursday Powder Report by email too?</p>
-  <p class="alert-blurb text-slate-300 text-sm mb-4"><% if blurb %><%= blurb %><% else %><%= resort ? "We'll email you when #{resort.name}'s forecast calls for a big dump." : "We'll email you when a big storm lines up anywhere SnowWay tracks." %> You'll also get our free weekly snow report on Thursdays.<% end %></p>
+  <p class="alert-blurb text-slate-300 text-sm mb-4"><% if bonus %>We'll email you when a big storm lines up<%= " at #{resort.name}" if resort %>, and send the free <%= PowderCalendarPdf.season_label %> Powder Calendar PDF right now: when every resort really gets its snow.<% elsif blurb %><%= blurb %><% else %><%= resort ? "We'll email you when #{resort.name}'s forecast calls for a big dump." : "We'll email you when a big storm lines up anywhere SnowWay tracks." %> You'll also get our free weekly snow report on Thursdays.<% end %></p>
   <%= form_with model: Subscriber.new, url: subscribers_path, class: "flex flex-col sm:flex-row gap-2" do |f| %>
     <%= render "shared/signup_trap" %>
     <%= f.hidden_field :resort_id, value: resort&.id %>
+    <% if bonus %><%= f.hidden_field :magnet, value: "powder-calendar" %><%= f.hidden_field :form_target, value: "alert-form" %><% end %>
     <%= f.label :email, "Email address", class: "sr-only" %>
     <%= f.email_field :email, required: true, placeholder: "you@example.com", autocomplete: "email", class: "flex-1 bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-cyan-400" %>
     <% if resort %>
       <%= f.label :threshold_inches, "Alert me at", class: "sr-only" %>
       <%= f.select :threshold_inches, [ [ "6\"+ forecast", 6 ], [ "12\"+ forecast", 12 ], [ "18\"+ forecast", 18 ] ], {}, class: "bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-white" %>
     <% end %>
-    <%= f.submit button, class: "bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-5 py-2 cursor-pointer transition" %>
+    <%= f.submit (bonus ? "Get alerts + free PDF" : button), class: "bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-5 py-2 cursor-pointer transition" %>
   <% end %>
-  <p class="text-slate-500 text-xs leading-snug mt-2">Plus occasional tips and deals. Unsubscribe anytime.</p>
+  <p class="text-slate-500 text-xs leading-snug mt-2"><%= bonus ? "Plus the free snow report on Thursdays and occasional tips and deals." : "Plus occasional tips and deals." %> Unsubscribe anytime.</p>
   <%= render "shared/push_alert", resort: resort, placement: "alert_form" %>
+  <% if bonus && (store = AppLinks.app_store_url("web-alert-box", page: AppLinks.product_page_for(request.path))) %>
+    <p class="hidden mt-3 text-sm" data-controller="install" data-install-placement-value="alert_form" data-install-app-store-value="<%= store %>" data-install-target="ios">
+      On iPhone? <a href="<%= store %>" data-action="install#install" class="inline-block py-1 font-semibold text-cyan-300 underline underline-offset-2">Get storm alerts in the free SnowWay app</a>
+    </p>
+  <% end %>
 </section>

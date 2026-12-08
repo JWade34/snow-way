@@ -26,6 +26,7 @@ class SubscribersController < ApplicationController
     @subscriber = Subscriber.find_or_initialize_by(email: params.dig(:subscriber, :email).to_s.strip.downcase,
                                                    resort_id: params.dig(:subscriber, :resort_id).presence)
     @magnet = params.dig(:subscriber, :magnet).presence_in(LeadMagnetsController::MAGNETS.keys)
+    @form_target = params.dig(:subscriber, :form_target).presence_in(%w[alert-form]) # an alert box that also sends a PDF
     @subscriber.assign_attributes(threshold_inches: params.dig(:subscriber, :threshold_inches).presence || 6,
                                   source: (@magnet || request.referer.to_s).truncate(255),
                                   page_path: referer_path, weekly_report: true) # the form's consent text names the weekly report
