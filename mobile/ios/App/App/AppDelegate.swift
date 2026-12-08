@@ -18,6 +18,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         let forecast = UNNotificationAction(identifier: "forecast", title: "See forecast", options: [.foreground], icon: .init(systemImageName: "cloud.snow"))
         let stay = UNNotificationAction(identifier: "stay", title: "Places to stay", options: [.foreground], icon: .init(systemImageName: "bed.double"))
         let deal = UNNotificationAction(identifier: "deal", title: "See the deal", options: [.foreground], icon: .init(systemImageName: "tag"))
+        // A tapped notification opens its screen natively (2.0 has no web page on screen to send it to). Capacitor's
+        // own handler is off (ios.handleApplicationNotifications false in capacitor.config.json).
+        UNUserNotificationCenter.current().delegate = PushRouter.shared
         UNUserNotificationCenter.current().setNotificationCategories([
             UNNotificationCategory(identifier: "POWDER_ALERT", actions: [forecast, stay], intentIdentifiers: [], options: []),
             UNNotificationCategory(identifier: "GEAR_DEAL", actions: [deal], intentIdentifiers: [], options: [])
@@ -128,4 +131,40 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return ApplicationDelegateProxy.shared.application(application, continue: userActivity, restorationHandler: restorationHandler)
     }
 
+}
+
+// Notifications: shown as a banner while the app is open, and a tap opens its page in the app. A powder alert opens
+// the resort's forecast; "Places to stay" opens the lodging page.
+final class PushRouter: NSObject, UNUserNotificationCenterDelegate {
+    static let shared = PushRouter()
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler([.banner, .sound, .list])
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping () -> Void) {
+        let info = response.notification.request.content.userInfo
+        let action = response.actionIdentifier
+        let url = (action == "stay" ? info["stay_url"] as? String : nil) ?? info["url"] as? String
+        if action != UNNotificationDismissActionIdentifier, let path = Self.path(url) {
+            let kind = action == UNNotificationDefaultActionIdentifier ? "tap" : action
+            Task { @MainActor in
+                Analytics.capture("push_opened", ["action": kind, "url": path])
+                AppShell.route(path)
+            }
+        }
+        completionHandler()
+    }
+
+    // "/resorts/mt-baker?utm_..." or a full snowway.app link, as an app path.
+    static func path(_ url: String?) -> String? {
+        guard let url, !url.isEmpty else { return nil }
+        if url.hasPrefix("/") { return url }
+        guard let u = URL(string: url), let host = u.host, host == "snowway.app" || host.hasSuffix(".snowway.app") else { return nil }
+        var path = u.path.isEmpty ? "/" : u.path
+        if let q = u.query, !q.isEmpty { path += "?" + q }
+        return path
+    }
 }

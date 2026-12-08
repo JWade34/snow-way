@@ -70,6 +70,10 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         if let name = ProcessInfo.processInfo.environment["SNOWWAY_PLAN_HERE"] {
             DispatchQueue.main.asyncAfter(deadline: .now() + 6) { Self.planTrip(at: name) }
         }
+        // SNOWWAY_PUSH_TAP=/resorts/mt-baker?utm_campaign=powder_alert routes the way a tapped notification does, after 6 s.
+        if let url = ProcessInfo.processInfo.environment["SNOWWAY_PUSH_TAP"], let path = PushRouter.path(url) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 6) { Self.route(path) }
+        }
         if let path = ProcessInfo.processInfo.environment["SNOWWAY_OPEN"] {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
                 if path == "/welcome" { UserDefaults.standard.set(false, forKey: WelcomeView.seenKey) } else { self?.route(path) }
@@ -213,6 +217,11 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
 
     func route(_ path: String) {
         let clean = path.components(separatedBy: ["?", "#"]).first ?? path
+        // A sheet is up (Alerts, the profile): close it first, or the page opens out of sight beneath it.
+        if let shown = presentedViewController, !shown.isBeingDismissed, !clean.hasPrefix("/notifications"), !(parts(clean).first == "r") {
+            shown.dismiss(animated: true) { [weak self] in self?.route(path) }
+            return
+        }
         let parts = clean.split(separator: "/").map(String.init)
         if clean == "/" || clean == "/resorts" {
             selectedIndex = 0
@@ -268,6 +277,8 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
             planNav.pushViewController(WebTabHost(shell: self, root: path), animated: false)
         }
     }
+
+    private func parts(_ clean: String) -> [String] { clean.split(separator: "/").map(String.init) }
 
     // The red dot on Alerts: how many notifications this phone got that it hasn't seen yet.
     func refreshAlertsBadge() {

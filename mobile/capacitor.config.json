@@ -15,7 +15,8 @@
     "backgroundColor": "#0f172a",
     "appendUserAgent": "SnowWayApp/1.0 (iOS) SnowWayTabs/1",
     "limitsNavigationsToAppBoundDomains": false,
-    "preferredContentMode": "mobile"
+    "preferredContentMode": "mobile",
+    "handleApplicationNotifications": false
   },
   "plugins": {
     "PushNotifications": {
