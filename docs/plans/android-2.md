@@ -64,7 +64,8 @@ main keeps 1.0.2 for any fix Google asks for.
    ski days past your last 7. Same analytics events as iOS. Debug: `--ez SNOWWAY_PLUS true` turns Plus on.
    Tested on the emulator: free and Plus states, inches and 5 AM saved to the server. Real purchases need the products
    in Play Console and a build on a test track with a license tester (stage 9).
-9. [ ] Widgets (Glance), shortcuts, Play screenshots, versionCode 4 / 2.0.0, internal testing track.
+9. [x] Widgets (Glance: Powder Now and My Season, with picker previews), a Track shortcut in place of My mountains,
+   Play screenshots (docs/store-assets/app/play2 on main), versionCode 4 / 2.0.0. Then: release AAB to internal testing.
 
 ## Testing
 Emulator `snowway36` (API 36). Build: see mobile/README.md (JAVA_HOME openjdk@21). Debug: `adb shell am start -n

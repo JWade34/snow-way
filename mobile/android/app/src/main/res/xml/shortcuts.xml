@@ -6,10 +6,10 @@
         <intent android:action="android.intent.action.VIEW" android:targetPackage="app.snowway"
             android:targetClass="app.snowway.ui.NativeActivity" android:data="https://snowway.app/?utm_source=android_app&amp;utm_medium=shortcut" />
     </shortcut>
-    <shortcut android:shortcutId="star" android:enabled="true" android:icon="@drawable/ic_shortcut_star"
-        android:shortcutShortLabel="@string/shortcut_star_short" android:shortcutLongLabel="@string/shortcut_star_long">
+    <shortcut android:shortcutId="track" android:enabled="true" android:icon="@drawable/ic_shortcut_track"
+        android:shortcutShortLabel="@string/shortcut_track_short" android:shortcutLongLabel="@string/shortcut_track_long">
         <intent android:action="android.intent.action.VIEW" android:targetPackage="app.snowway"
-            android:targetClass="app.snowway.ui.NativeActivity" android:data="https://snowway.app/?utm_source=android_app&amp;utm_medium=shortcut#my-mountains" />
+            android:targetClass="app.snowway.ui.NativeActivity" android:data="https://snowway.app/ski?utm_source=android_app&amp;utm_medium=shortcut" />
     </shortcut>
     <shortcut android:shortcutId="near" android:enabled="true" android:icon="@drawable/ic_shortcut_near"
         android:shortcutShortLabel="@string/shortcut_near_short" android:shortcutLongLabel="@string/shortcut_near_long">

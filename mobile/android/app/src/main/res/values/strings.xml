@@ -6,10 +6,14 @@
     <string name="custom_url_scheme">app.snowway</string>
     <string name="shortcut_powder_short">Powder</string>
     <string name="shortcut_powder_long">Where\'s the powder</string>
-    <string name="shortcut_star_short">My mountains</string>
-    <string name="shortcut_star_long">My mountains</string>
+    <string name="shortcut_track_short">Track my day</string>
+    <string name="shortcut_track_long">Track my ski day</string>
     <string name="shortcut_near_short">Near me</string>
     <string name="shortcut_near_long">Near me</string>
     <string name="shortcut_crew_short">My crew</string>
     <string name="shortcut_crew_long">My crew</string>
+    <string name="widget_powder">Powder Now</string>
+    <string name="widget_powder_about">The ski resorts getting the most snow in the next 7 days, on your pass.</string>
+    <string name="widget_season">My Season</string>
+    <string name="widget_season_about">Your ski days and vertical this season.</string>
 </resources>

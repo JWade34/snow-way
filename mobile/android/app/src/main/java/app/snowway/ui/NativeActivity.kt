@@ -55,6 +55,12 @@ class NativeActivity : ComponentActivity() {
         }
     }
 
+    override fun onStop() {
+        super.onStop()
+        val app = applicationContext
+        kotlinx.coroutines.MainScope().launch { Widgets.refresh(app) }
+    }
+
     override fun onResume() {
         super.onResume()
         Plus.resume()

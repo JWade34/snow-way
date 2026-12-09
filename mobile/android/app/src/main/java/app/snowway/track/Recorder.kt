@@ -343,7 +343,11 @@ object TrackRecorder {
         sport = "ski"; dayId = UUID.randomUUID().toString(); startedAt = System.currentTimeMillis() / 1000.0
         samples.clear(); stats = null; resort = null; resortMap = null; paths = emptyList()
         state = State.Recording
-        val day = DemoDay.make(laps)
+        // Shifted to end now, so the timer and the saved day show how long the laps really take.
+        val made = DemoDay.make(laps)
+        val shift = System.currentTimeMillis() / 1000.0 - made.last().time
+        val day = made.map { it.copy(time = it.time + shift) }
+        startedAt = day.first().time
         scope.launch {
             resort = "Alta" to "alta"
             launch { resortMap = ResortTrailMap.load("alta") }
