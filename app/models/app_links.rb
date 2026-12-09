@@ -35,6 +35,14 @@ module AppLinks
     params.any? ? "#{base}?#{params.join("&")}" : base
   end
 
+  # Google Play (live 2026-12-07). The campaign rides in Play's install referrer as utm_campaign, so Play Console's
+  # acquisition report shows which page sent each install.
+  PLAY_PACKAGE = "app.snowway"
+  def self.play_store_url(campaign = nil)
+    base = "https://play.google.com/store/apps/details?id=#{PLAY_PACKAGE}"
+    campaign ? "#{base}&referrer=#{ERB::Util.url_encode("utm_source=snowway&utm_campaign=#{campaign.to_s[0, 30]}")}" : base
+  end
+
   # Safari's Smart App Banner tags its installs too.
   def self.banner_content = app_store_id && "app-id=#{app_store_id}, affiliate-data=ct=web-banner&pt=#{PROVIDER_TOKEN}"
 

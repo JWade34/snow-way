@@ -2,10 +2,11 @@
 <%# Campaign for App Store Connect: email visitors keep their email's name (em-weekly), everyone else is web-apppage. %>
 <% email = params[:utm_source] == "email" && params[:utm_medium].to_s[/\A[a-z_]{1,20}\z/] %>
 <% store = AppLinks.app_store_url(email ? "em-#{email.tr("_", "-")}" : "web-apppage") %>
+<% play = AppLinks.play_store_url(email ? "em-#{email.tr("_", "-")}" : "web-apppage") %>
 <% rated = (a = SkiApp.snowway) && a.rating && a.ratings_count.to_i >= 5 ? a : nil %>
 <% faqs = [
      { question: "Is there a SnowWay app?",
-       answer: store ? "Yes. SnowWay is a free iPhone app on the App Store (SnowWay: Ski Snow Forecast), with powder alerts, widgets, Siri and Apple Watch. On Android and computers, it installs straight from the browser: open snowway.app in Chrome and tap Install app." : "Yes. SnowWay installs straight from your browser, with no app store needed. On iPhone, open snowway.app in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome and tap Install app. It's free." },
+       answer: store ? "Yes. SnowWay is a free iPhone app on the App Store (SnowWay: Ski Snow Forecast), with powder alerts, widgets, Siri and Apple Watch. On Android it's free on Google Play. On a computer, it installs straight from the browser: open snowway.app in Chrome and tap Install app." : "Yes. SnowWay installs straight from your browser, with no app store needed. On iPhone, open snowway.app in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome and tap Install app. It's free." },
      { question: "What is the best free snow forecast app?",
        answer: "SnowWay is a free snow forecast app with no account or paywall. It ranks #{n} ski resorts by the next 7 days of forecast snow, sends powder alerts before big storms, and shows which resorts are on your Epic, Ikon, Indy or Mountain Collective pass. OpenSnow and OnTheSnow are popular too: see the side-by-side comparison of the best ski apps." },
      { question: "Is the SnowWay app free?",
@@ -15,7 +16,7 @@
      { question: "Can the SnowWay app send powder alerts?",
        answer: "Yes, free. In the iPhone app, pick your mountains and SnowWay notifies you when a big storm lines up, a few times a season. On the web it works in Chrome, Edge and Firefox, on Android, and in Safari on a Mac." },
      { question: "Is SnowWay on Android?",
-       answer: "The Android app is on its way to Google Play. Until then, open snowway.app in Chrome and tap Install app: you get the forecasts and rankings full screen from your home screen." }
+       answer: "Yes. SnowWay is free on Google Play (SnowWay: Ski Snow Forecasts), with the forecasts, resort rankings and powder alerts. No account needed." }
    ] %>
 <% content_for(:title, "SnowWay App: Free Ski Snow Forecasts and Powder Alerts | SnowWay") %>
 <% content_for(:description, "Free iPhone app: #{n} ski resorts ranked by the next 7 days of snow, powder alerts, a ski tracker for every run and crew trip planning. No account needed.") %>
@@ -70,10 +71,10 @@
                 <span class="text-left leading-tight"><span class="block text-xs font-semibold">Download on the</span><span class="block text-xl font-extrabold">App Store</span></span>
               </a>
             <% end %>
-            <span class="inline-flex items-center gap-3 border border-slate-600 text-slate-300 rounded-2xl pl-5 pr-6 py-3" aria-label="Google Play: coming soon">
+            <a href="<%= play %>" data-placement="app_page_play" class="inline-flex items-center gap-3 border border-slate-500 bg-white/5 text-white rounded-2xl pl-5 pr-6 py-3 no-underline hover:bg-white/10 transition">
               <svg aria-hidden="true" class="w-6 h-6" viewBox="0 0 24 24"><path fill="#34d399" d="M3.6 2.3 13.5 12l-9.9 9.7c-.3-.2-.5-.6-.5-1V3.3c0-.4.2-.8.5-1z"/><path fill="#60a5fa" d="m16.8 8.7-3.3 3.3-9.9-9.7c.3-.2.8-.2 1.2 0z"/><path fill="#f87171" d="m16.8 15.3-12 6.4c-.4.2-.9.2-1.2 0l9.9-9.7z"/><path fill="#fbbf24" d="m20.4 10.6c.9.5.9 1.9 0 2.4l-3.6 2.3-3.3-3.3 3.3-3.3z"/></svg>
-              <span class="text-left leading-tight"><span class="block text-xs font-semibold">Coming soon to</span><span class="block text-xl font-extrabold">Google Play</span></span>
-            </span>
+              <span class="text-left leading-tight"><span class="block text-xs font-semibold">Get it on</span><span class="block text-xl font-extrabold">Google Play</span></span>
+            </a>
           </div>
           <ul class="flex flex-wrap justify-center md:justify-start gap-2 mt-6 text-sm font-semibold text-cyan-100">
             <li class="rounded-full border border-cyan-300/40 bg-white/5 px-3 py-1">Powder alerts</li>
@@ -113,8 +114,8 @@
       <% end %>
 
       <details id="install-steps" class="scroll-mt-20 mb-10 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
-        <summary class="font-bold cursor-pointer">On Android or a computer? Use it in your browser</summary>
-        <p class="text-slate-300 mt-3">The Android app is on its way to Google Play. Until then, open <strong class="text-white">snowway.app</strong> in <strong class="text-white">Chrome</strong>, tap <strong class="text-white">Install app</strong> (or the ⋮ menu, then Install app). On a computer, Chrome and Edge show an install icon at the right end of the address bar.</p>
+        <summary class="font-bold cursor-pointer">On a computer? Use it in your browser</summary>
+        <p class="text-slate-300 mt-3">On Android, get SnowWay free <a href="<%= play %>" data-placement="app_page_play_steps" class="text-cyan-300 underline underline-offset-2">on Google Play</a>. On a computer, open <strong class="text-white">snowway.app</strong> in <strong class="text-white">Chrome</strong> or <strong class="text-white">Edge</strong> and click the install icon at the right end of the address bar.</p>
         <button type="button" data-install-target="button" data-action="install#install" class="hidden mt-4 bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-xl px-5 py-2.5 transition">Install SnowWay</button>
       </details>
 
