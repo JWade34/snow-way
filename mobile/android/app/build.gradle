@@ -43,8 +43,9 @@ android {
     buildTypes {
         release {
             if (keystoreProps['storeFile']) signingConfig signingConfigs.upload
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            // R8 shrinks the 2.0 bundle from 15 MB to a few (mostly unused Compose icons). Rules: proguard-rules.pro.
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 }
