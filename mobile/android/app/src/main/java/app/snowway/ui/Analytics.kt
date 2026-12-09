@@ -24,12 +24,14 @@ object Analytics {
 
     val installId: String get() = prefs.getString("installId", null) ?: UUID.randomUUID().toString().also { prefs.edit().putString("installId", it).apply() }
 
-    fun capture(event: String, props: Map<String, String> = emptyMap()) {
+    fun capture(event: String, props: Map<String, Any> = emptyMap()) {
         if (BuildConfig.DEBUG) { android.util.Log.d("analytics", "$event $props"); return }
         val body = buildJsonObject {
             put("api_key", KEY); put("event", event); put("distinct_id", installId); put("timestamp", Instant.now().toString())
             put("properties", buildJsonObject {
-                props.forEach { (k, v) -> put(k, JsonPrimitive(v)) }
+                props.forEach { (k, v) ->
+                    put(k, when (v) { is Number -> JsonPrimitive(v); is Boolean -> JsonPrimitive(v); else -> JsonPrimitive(v.toString()) })
+                }
                 put("platform", "android_native"); put("\$os", "Android"); put("\$lib", "snowway-android")
                 put("app_version", BuildConfig.VERSION_NAME); put("pass", Prefs.pass ?: "all")
             })
@@ -45,7 +47,7 @@ object Analytics {
         }
     }
 
-    fun screen(name: String) = capture("app_screen", mapOf("screen" to name))
+    fun screen(name: String, props: Map<String, Any> = emptyMap()) = capture("app_screen", props + ("screen" to name))
 }
 
 object Share {

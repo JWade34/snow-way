@@ -13,7 +13,11 @@ main keeps 1.0.2 for any fix Google asks for.
 ## Stages
 1. [x] Base: Gradle (Kotlin 2.1, Compose BOM), theme, API client with saved copies, analytics, tab shell,
    routing for links. Powder tab and resort forecast. (12/8)
-2. [ ] Resort screen to iOS level: hour by hour, snow report, storm stay card, alerts button, Plan a trip here.
+2. [x] Resort screen to iOS level: sky color by forecast, verdict and snow start time, chart you can touch,
+   Mid/Summit, hour by hour (3 days), day by day (10 days), snow report tiles and links, storm stay card, places to
+   stay, Plan a trip here, flights, gear sheet, pull to refresh, offline copy. Left for later: the alerts button
+   (stage 5), home airport picker, 14-day hourly for Plus (stage 8). Note: the Stay22 map on /stay fails on the
+   emulator in both 1.0.2 and 2.0 (connection reset; loads fine from the Mac). Check it on a real phone.
 3. [ ] Welcome (5 steps, same as iOS 2.1), pass choice, location, notifications permission.
 4. [ ] Near me (FusedLocation), map.
 5. [ ] Push natively: FCM token to /push_subscriptions, Alerts screen (inbox + settings), tap opens the screen.

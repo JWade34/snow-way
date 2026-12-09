@@ -52,6 +52,7 @@ data class ResortForecast(
     val days: List<Day> = emptyList(),
     val report: Report? = null,
     val hours: List<Hour>? = null,
+    val gear: Gear? = null,
 ) {
     @Serializable
     data class Day(
@@ -76,7 +77,20 @@ data class ResortForecast(
         @SerialName("official_url") val officialUrl: String? = null,
         @SerialName("webcams_url") val webcamsUrl: String? = null,
         @SerialName("trail_map_url") val trailMapUrl: String? = null,
+        @SerialName("base_ft") val baseFt: Int? = null,
     )
+
+    @Serializable
+    data class Gear(val note: String = "", val sets: List<GearSet> = emptyList())
+
+    @Serializable
+    data class GearSet(val title: String, val items: List<GearItem> = emptyList(), val guide: GearGuide? = null)
+
+    @Serializable
+    data class GearItem(val label: String, val url: String)
+
+    @Serializable
+    data class GearGuide(val label: String, val path: String)
 
     @Serializable
     data class Hour(
@@ -93,4 +107,21 @@ data class ResortForecast(
     data class StormStay(val peak: String, val checkin: String, val checkout: String)
 
     val hasSummit get() = days.any { (it.summitIn ?: 0.0) > 0 }
+
+    // Hours from now on (the feed can start a block back).
+    val hoursAhead: List<Hour> get() {
+        val now = System.currentTimeMillis() / 1000 - 3 * 3600
+        return hours.orEmpty().filter { it.at >= now }
+    }
+
+    // The sky behind the screen, same rule as the iPhone app.
+    val mood: Mood get() {
+        val week = next7DaysIn ?: 0; val three = next3DaysIn ?: 0
+        val today = days.firstOrNull()
+        if (three >= 8 || week >= 18) return Mood.Storm
+        if (three >= 1 || (today?.snowIn ?: 0.0) >= 0.5) return Mood.Snowing
+        val sky = today?.sky.orEmpty().lowercase()
+        if ("clear" in sky || "sunny" in sky || "mainly" in sky) return Mood.Bluebird
+        return if (week > 0) Mood.Snowing else if (sky.isEmpty()) Mood.Bluebird else Mood.Cloudy
+    }
 }
