@@ -17,6 +17,15 @@ object Prefs {
         get() = p.getBoolean("welcomed", false)
         set(v) = p.edit().putBoolean("welcomed", v).apply()
 
+    // Android lets an app ask again after "Don't allow", but asking on every launch is spam: the welcome asks once.
+    var askedLocation: Boolean
+        get() = p.getBoolean("askedLocation", false)
+        set(v) = p.edit().putBoolean("askedLocation", v).apply()
+
+    var askedAlerts: Boolean
+        get() = p.getBoolean("askedAlerts", false)
+        set(v) = p.edit().putBoolean("askedAlerts", v).apply()
+
     val passes = listOf(null to "All resorts", "epic" to "Epic", "ikon" to "Ikon", "indy" to "Indy", "mountain_collective" to "Mountain Collective")
     fun passName(key: String?) = passes.firstOrNull { it.first == key }?.second ?: "All resorts"
 }

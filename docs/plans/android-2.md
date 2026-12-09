@@ -18,7 +18,13 @@ main keeps 1.0.2 for any fix Google asks for.
    stay, Plan a trip here, flights, gear sheet, pull to refresh, offline copy. Left for later: the alerts button
    (stage 5), home airport picker, 14-day hourly for Plus (stage 8). Note: the Stay22 map on /stay fails on the
    emulator in both 1.0.2 and 2.0 (connection reset; loads fine from the Mac). Check it on a real phone.
-3. [ ] Welcome (5 steps, same as iOS 2.1), pass choice, location, notifications permission.
+3. [x] Welcome (5 steps, same as iOS 2.1), pass choice, location, notifications permission.
+   Done 12/9: touch the live week of the snowiest resort (the sky follows your finger), pass picker with each pass's top
+   resort live, location and notification screens that go straight to Android's prompt, then your best bet this week
+   (near you when location is on) with a button to its resort screen. Swipe works like stories. Skip on the first two.
+   Test it again with `am start -n app.snowway/.ui.NativeActivity --ez SNOWWAY_WELCOME true` (debug builds only).
+   Left: the "near you" best bet is unchecked on the emulator (its GPS stays on Mountain View); check on a real phone.
+   The notification prompt is asked here, but alerts only arrive once FCM is wired up (stage 5).
 4. [ ] Near me (FusedLocation), map.
 5. [ ] Push natively: FCM token to /push_subscriptions, Alerts screen (inbox + settings), tap opens the screen.
 6. [ ] Track: foreground service with GPS, runs and lifts, day detail on a map, share picture, Health Connect.

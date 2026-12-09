@@ -36,7 +36,17 @@ class NativeActivity : ComponentActivity() {
         Api.init(this); Prefs.init(this); Analytics.init(this)
         enableEdgeToEdge()
         pendingPath = pathFrom(intent) ?: intent.getStringExtra("SNOWWAY_OPEN")
-        setContent { SnowWayTheme { Shell(pendingPath) { pendingPath = null } } }
+        if (app.snowway.BuildConfig.DEBUG && intent.getBooleanExtra("SNOWWAY_WELCOME", false)) { // testing: see the welcome again
+            Prefs.welcomed = false; Prefs.askedLocation = false; Prefs.askedAlerts = false
+        }
+        setContent {
+            SnowWayTheme {
+                // First launch: the welcome, then the app (on the best bet it ends with, or the link that opened the app).
+                var welcomed by remember { mutableStateOf(Prefs.welcomed) }
+                if (!welcomed) WelcomeScreen { path -> if (path != null) pendingPath = path; welcomed = true }
+                else Shell(pendingPath) { pendingPath = null }
+            }
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
