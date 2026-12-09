@@ -55,7 +55,16 @@ data class SkiDay(
     val movedM: Double? = null,
     val peakElevationM: Double? = null,
     val timeline: List<Block> = emptyList(),
+    val rodeWith: List<String>? = null,       // crew members who skied the same resort at the same time
+    val sharedWithCrews: Boolean? = null,     // its totals reached your crews (retried until they do)
+    val tags: List<Tag>? = null,              // friends you tagged by text (snowway.app/r/…)
+    val taggedBy: String? = null,             // added from a friend's tag: their numbers, not recorded on this phone
+    val taggedRuns: Int? = null,              // that friend's run count (no runs of its own)
+    val tagToken: String? = null,             // the tag it came from, so opening the link again never adds it twice
 ) {
+    @Serializable
+    data class Tag(val name: String, val token: String, val joined: Boolean? = null, val joinedName: String? = null)
+    val runCount get() = taggedRuns ?: runs.size
     @Serializable
     data class Run(val start: Double, val end: Double, val verticalM: Double, val topSpeedMS: Double, val distanceM: Double,
                    val name: String? = null, val difficulty: String? = null, val lift: String? = null)
@@ -164,6 +173,7 @@ object TrackRecorder {
 
     fun init(context: Context) {
         SkiDayStore.init(context)
+        CrewDays.init(context)
         prefs = context.getSharedPreferences("snowway", Context.MODE_PRIVATE)
         resumeIfInterrupted(context)
     }
@@ -267,6 +277,7 @@ object TrackRecorder {
         }
         SkiDayStore.save(day)
         lastDay = day
+        scope.launch { CrewDays.shareAndSave(day) }
         samples.clear(); stats = null
         state = State.Idle
     }

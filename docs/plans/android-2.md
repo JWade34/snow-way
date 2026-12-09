@@ -44,7 +44,16 @@ main keeps 1.0.2 for any fix Google asks for.
    resort's OSM trails (no Maps key, works offline). Debug: `--ez SNOWWAY_REPLAY true --ei SNOWWAY_LAPS 4` with `--es url /ski`.
    Left for later: Health Connect, crew day sharing (stage 7), the 3-day free limit (stage 8), a stale first fix still
    stretches the map (distance already ignores it; port that guard to iOS too).
-7. [ ] Crew list and crew detail, trips, ride tags, Plan tab.
+7. [x] Crew list and crew detail, trips, ride tags, Plan tab.
+   Native Crew tab (list, new crew sheet, crew page with trip, season board, invite, pass ranking, settings: rename,
+   home, email, leave), Plan tab (When/Where/Who, ranked picks, Start this trip, your trips), Trip page (RSVP,
+   who's in, stays, calendar, cancel), ride tags (tag a friend from Contacts or by name, Messages with the link,
+   the friend's /r/ screen), and crew day sharing (on save, on open, and retried for days that ended offline).
+   Crew membership stays in the shared cookie jar, so 1.0.2 users keep their crews. All native requests send
+   "SnowWayApp/1.0 (Android)" so the server keeps treating them as Android (Play billing rules).
+   Debug: `--es SNOWWAY_BASE http://localhost:3000` plus `adb reverse tcp:3000 tcp:3000` runs against a local server.
+   Tested end to end on the emulator against the local server. Left: /plan doesn't take a name, so a crew made from
+   Plan shows "A friend" until you set one (same on iOS; send the saved first name there for both apps).
 8. [ ] Plus with Google Play Billing (Justin creates the products in Play Console), restore.
 9. [ ] Widgets (Glance), shortcuts, Play screenshots, versionCode 4 / 2.0.0, internal testing track.
 

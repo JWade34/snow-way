@@ -13,11 +13,26 @@ import java.net.URLEncoder
 // Every native screen's request to snowway.app. A copy of each answer is kept on the phone, so a screen shows at
 // once (and on the mountain with no signal), then refreshes. Phones drop requests all the time: 3 tries.
 object Api {
-    const val BASE = "https://snowway.app"
+    // snowway.app. Debug builds can point at a Rails server on this Mac instead (--es SNOWWAY_BASE http://localhost:3000 with adb reverse,
+    // remembered until set again), so testing crews and trips never touches the real site.
+    // The server spots the Android app by "SnowWayApp/1.0 (Android)" (application_controller#android_app?), the same
+    // token the 1.0 app sent: keep it, so Play's billing rules and Android-only copy apply. "SnowWay/2" marks 2.x.
+    const val USER_AGENT = "SnowWay/2 (Android) SnowWayApp/1.0 (Android)"
+    var BASE = "https://snowway.app"; private set
+    val host get() = java.net.URI(BASE).host
     val json = Json { ignoreUnknownKeys = true; coerceInputValues = true }
     lateinit var cacheDir: File
 
-    fun init(context: Context) { cacheDir = File(context.filesDir, "feeds").apply { mkdirs() } }
+    fun init(context: Context) {
+        cacheDir = File(context.filesDir, "feeds").apply { mkdirs() }
+        if (app.snowway.BuildConfig.DEBUG) context.getSharedPreferences("snowway", Context.MODE_PRIVATE).getString("debugBase", null)?.let { BASE = it }
+    }
+
+    fun debugBase(context: Context, base: String) {
+        if (!app.snowway.BuildConfig.DEBUG) return
+        BASE = base.ifEmpty { "https://snowway.app" }
+        context.getSharedPreferences("snowway", Context.MODE_PRIVATE).edit().putString("debugBase", BASE).apply()
+    }
 
     suspend fun powder(pass: String?, lat: Double? = null, lng: Double? = null, nearest: Boolean = false, limit: Int = 40): PowderFeed {
         val q = mutableListOf("limit" to "$limit", "daily" to "1")
@@ -47,7 +62,7 @@ object Api {
                 val c = url.openConnection() as HttpURLConnection
                 c.connectTimeout = 15000; c.readTimeout = 15000
                 c.setRequestProperty("Accept", "application/json")
-                c.setRequestProperty("User-Agent", "SnowWayApp/2.0 (Android)")
+                c.setRequestProperty("User-Agent", USER_AGENT)
                 val code = c.responseCode
                 if (code != 200) throw java.io.IOException("HTTP $code")
                 val body = c.inputStream.bufferedReader().use { it.readText() }

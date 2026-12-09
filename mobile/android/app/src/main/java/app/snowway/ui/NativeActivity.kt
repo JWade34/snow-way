@@ -1,5 +1,7 @@
 package app.snowway.ui
 
+import kotlinx.coroutines.launch
+
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.net.Uri
@@ -33,6 +35,7 @@ class NativeActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
+        if (app.snowway.BuildConfig.DEBUG) intent.getStringExtra("SNOWWAY_BASE")?.let { Api.debugBase(this, it) }
         Api.init(this); Prefs.init(this); Analytics.init(this); Push.init(this); app.snowway.track.TrackRecorder.init(this)
         enableEdgeToEdge()
         pendingPath = pathFrom(intent) ?: intent.getStringExtra("SNOWWAY_OPEN")
@@ -98,8 +101,18 @@ fun Shell(pending: String?, consumed: () -> Unit) {
             composable("alerts") { Box(Modifier.statusBarsPadding()) { AlertsScreen(back = { nav.popBackStack() }) { route(nav, it) } } }
             composable(Tab.Near.route) { Screen("near_me") { NearScreen { nav.navigate("resort/$it") } } }
             composable(Tab.Track.route) { Screen("track") { TrackScreen() } }
-            composable(Tab.Crew.route) { Screen("crew") { WebPage("/crew") } }
-            composable(Tab.Plan.route) { Screen("plan") { WebPage("/plan") } }
+            composable(Tab.Crew.route) { Screen("crew") { CrewsScreen { route(nav, it) } } }
+            composable("ride/{token}") { e ->
+                Box(Modifier.statusBarsPadding()) { RideInviteScreen(e.arguments?.getString("token").orEmpty(), close = { nav.popBackStack() }) { route(nav, it) } }
+            }
+            composable("crew/{token}") { e ->
+                val token = e.arguments?.getString("token").orEmpty()
+                Box(Modifier.statusBarsPadding()) { CrewScreen(token, back = { nav.popBackStack() }) { route(nav, it) } }
+            }
+            composable(Tab.Plan.route) { Screen("plan") { PlanScreen { route(nav, it) } } }
+            composable("trip/{token}") { e ->
+                Box(Modifier.statusBarsPadding()) { TripScreen(e.arguments?.getString("token").orEmpty(), back = { nav.popBackStack() }) { route(nav, it) } }
+            }
             composable("resort/{slug}") { e ->
                 val slug = e.arguments?.getString("slug") ?: return@composable
                 ResortScreen(slug, back = { nav.popBackStack() }, openWeb = { nav.navigate("web?path=" + Uri.encode(it)) })
@@ -130,6 +143,18 @@ fun route(nav: NavHostController, path: String) {
         clean == "/ski-resorts-near-me" -> nav.navigate(Tab.Near.route) { launchSingleTop = true }
         clean == "/ski" -> nav.navigate(Tab.Track.route) { launchSingleTop = true }
         clean == "/crew" -> nav.navigate(Tab.Crew.route) { launchSingleTop = true }
+        // A friend tagged you on their ski day: add it and ride as a crew.
+        parts.size == 2 && parts[0] == "r" && parts[1].matches(Regex("[a-z0-9]{8}")) -> nav.navigate("ride/${parts[1]}")
+        clean == "/crew/new" -> { Crews.pendingNew = true; nav.navigate(Tab.Crew.route) { launchSingleTop = true } }
+        // A crew link with nothing extra: the native crew. A claim link (from "Start a crew" on the website) makes this
+        // phone a member first. Invites (?from=) stay on the web page, where you add your name and pass.
+        parts.size == 2 && parts[0] == "crew" && parts[1].matches(Regex("[a-z0-9]{8}")) && !path.contains('?') && !path.contains('#') ->
+            nav.navigate("crew/${parts[1]}")
+        parts.size == 3 && parts[0] == "crew" && parts[2] == "claim" -> kotlinx.coroutines.MainScope().launch {
+            Crews.claim(path); nav.navigate("crew/${parts[1]}")
+        }
+        // A crew trip: native screen (its calendar file and other sub-pages stay on the web).
+        parts.size == 2 && parts[0] == "trip" && parts[1].matches(Regex("[a-z0-9]{8}")) && !path.contains('#') -> nav.navigate("trip/${parts[1]}")
         clean == "/plan" -> nav.navigate(Tab.Plan.route) { launchSingleTop = true }
         clean == "/alerts" || clean == "/app/alerts" -> nav.navigate("alerts") { launchSingleTop = true }
         else -> nav.navigate("web?path=" + Uri.encode(path))
@@ -147,12 +172,12 @@ fun WebPage(path: String) {
             WebView(ctx).apply {
                 settings.javaScriptEnabled = true
                 settings.domStorageEnabled = true
-                settings.userAgentString = settings.userAgentString + " SnowWayApp/2.0 (Android) SnowWayTabs/1"
+                settings.userAgentString = settings.userAgentString + " " + Api.USER_AGENT + " SnowWayTabs/1"
                 setBackgroundColor(android.graphics.Color.parseColor("#0F172A"))
                 webViewClient = object : WebViewClient() {
                     override fun shouldOverrideUrlLoading(view: WebView, request: android.webkit.WebResourceRequest): Boolean {
                         val u = request.url
-                        if (u.host == "snowway.app") return false
+                        if (u.host == Api.host) return false
                         view.context.startActivity(Intent(Intent.ACTION_VIEW, u)) // other sites open in the browser
                         return true
                     }

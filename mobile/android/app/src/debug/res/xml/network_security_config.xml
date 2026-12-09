@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug only: the emulator can reach a Rails server on this Mac (http://localhost:3000, through adb reverse tcp:3000 tcp:3000) for testing crews and trips
+     without touching snowway.app. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+    </domain-config>
+</network-security-config>

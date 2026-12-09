@@ -74,6 +74,8 @@ fun TrackScreen() {
     var confirmEnd by remember { mutableStateOf(false) }
     var asking by remember { mutableStateOf(false) }
 
+    LaunchedEffect(Unit) { CrewDays.retryUnshared(); days = SkiDayStore.all() }
+
     // The day that just ended opens on its own.
     val last = TrackRecorder.lastDay
     LaunchedEffect(last) { if (last != null) { days = SkiDayStore.all(); showing = last; TrackRecorder.lastDay = null } }
@@ -319,7 +321,7 @@ private fun DayRow(day: SkiDay, onClick: () -> Unit) {
         }
         Column(horizontalAlignment = Alignment.End) {
             Text(Units.vertical(day.verticalM), fontSize = 15.sp, fontWeight = FontWeight.Bold)
-            Text("${day.runs.size} ${if (day.runs.size == 1) "run" else "runs"}", color = Brand.label, fontSize = 13.sp)
+            Text("${day.runCount} ${if (day.runCount == 1) "run" else "runs"}", color = Brand.label, fontSize = 13.sp)
         }
     }
 }
@@ -398,7 +400,20 @@ private fun DayDetail(day: SkiDay, close: () -> Unit, deleted: () -> Unit) {
     val context = LocalContext.current
     var map by remember { mutableStateOf<ResortTrailMap?>(null) }
     var confirmDelete by remember { mutableStateOf(false) }
+    var rodeWith by remember { mutableStateOf(day.rodeWith.orEmpty()) }
+    var tags by remember { mutableStateOf(day.tags.orEmpty()) }
+    var tagging by remember { mutableStateOf(false) }
     LaunchedEffect(day.id) { Analytics.screen("ski_day"); day.resortSlug?.let { map = ResortTrailMap.load(it) } }
+    LaunchedEffect(day.id) {
+        // Tags the friends hadn't opened: have they now?
+        val waiting = tags.filter { it.joined != true }.map { it.token }
+        RideTagApi.status(waiting)?.let { status ->
+            val updated = tags.map { t -> status[t.token]?.takeIf { it.first && t.joined != true }?.let { t.copy(joined = true, joinedName = it.second) } ?: t }
+            if (updated != tags) { tags = updated; SkiDayStore.save((SkiDayStore.all().firstOrNull { it.id == day.id } ?: day).copy(tags = updated)) }
+        }
+        // Who you rode with: friends may have saved their day since this one.
+        CrewDays.shareAndSave(day)?.let { rodeWith = it }
+    }
     BackHandler(onBack = close)
     Box(Modifier.fillMaxSize().background(Brand.ink)) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
@@ -417,13 +432,13 @@ private fun DayDetail(day: SkiDay, close: () -> Unit, deleted: () -> Unit) {
                 Text("${Units.verticalUnit} down", Modifier.padding(start = 6.dp, bottom = 10.dp), color = Brand.label, fontSize = 20.sp, fontWeight = FontWeight.Bold)
             }
             Row(Modifier.fillMaxWidth().glassCard(18.dp).padding(vertical = 12.dp)) {
-                LiveStat("${day.runs.size}", if (day.runs.size == 1) "Run" else "Runs")
+                LiveStat("${day.runCount}", if (day.runCount == 1) "Run" else "Runs")
                 LiveStat("${day.lifts}", if (day.lifts == 1) "Lift" else "Lifts")
                 LiveStat(Units.distance(day.skiDistanceM), "On runs")
                 LiveStat(Units.duration(day.end - day.start), "Day")
             }
             val tallest = day.runs.maxByOrNull { it.verticalM }
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (day.taggedBy == null) Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Tile(Units.speed(day.topSpeedMS), "Top speed", null, Modifier.weight(1f))
                     Tile(tallest?.let { Units.vertical(it.verticalM) } ?: "–", "Tallest run", tallest?.name, Modifier.weight(1f))
@@ -452,6 +467,7 @@ private fun DayDetail(day: SkiDay, close: () -> Unit, deleted: () -> Unit) {
                     }
                 }
             }
+            RodeWithCard(day, rodeWith, tags) { tagging = true }
             OutlinedButton({ shareDay(context, day, map) }, Modifier.fillMaxWidth().height(50.dp), shape = RoundedCornerShape(16.dp),
                 border = androidx.compose.foundation.BorderStroke(1.dp, Color.White.copy(alpha = 0.2f)),
                 colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White.copy(alpha = 0.08f), contentColor = Color.White)) {
@@ -460,6 +476,10 @@ private fun DayDetail(day: SkiDay, close: () -> Unit, deleted: () -> Unit) {
             TextButton({ confirmDelete = true }, Modifier.fillMaxWidth()) { Text("Delete this day", color = Color(0xFFF87171), fontSize = 13.sp) }
             Spacer(Modifier.height(20.dp))
         }
+    }
+    if (tagging) TagFriendSheet(day, close = { tagging = false }) { tag ->
+        tags = tags.filter { it.token != tag.token } + tag
+        SkiDayStore.save((SkiDayStore.all().firstOrNull { it.id == day.id } ?: day).copy(tags = tags))
     }
     if (confirmDelete) AlertDialog(
         onDismissRequest = { confirmDelete = false },

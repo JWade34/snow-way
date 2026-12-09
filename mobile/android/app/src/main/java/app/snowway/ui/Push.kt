@@ -155,7 +155,7 @@ object Push {
             c.setRequestProperty("Content-Type", "application/json")
             c.setRequestProperty("Accept", "application/json")
             c.setRequestProperty("X-SnowWay-Native", "1")
-            c.setRequestProperty("User-Agent", "SnowWayApp/2.0 (Android)")
+            c.setRequestProperty("User-Agent", Api.USER_AGENT)
             c.outputStream.use { it.write(body.toString().toByteArray()) }
             val code = c.responseCode
             val text = (if (code in 200..299) c.inputStream else c.errorStream)?.bufferedReader()?.use { it.readText() }.orEmpty()
