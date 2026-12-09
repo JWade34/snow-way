@@ -29,6 +29,7 @@ checkpoints:
 
 actual:
   - { date: 2026-12-08, reach_ceiling: 97, email_reachable: 39, crew_members: 18, app_first_downloads: 40 } # the agent appends { date, reach_ceiling, email_reachable, crew_members, app_first_downloads }
+  - { date: 2026-12-09, reach_ceiling: 95, email_reachable: 39, crew_members: 16, app_first_downloads: 40 } # loop.json 05:30 MT; App Store data still through 12/06
 
 # Secondary numbers the agent reports but does not chase at the cost of the goal.
 watch:

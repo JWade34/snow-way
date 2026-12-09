@@ -1,15 +1,16 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-08
+Last updated: 2026-12-09
 
-## Today (from the growth lead, Tue 12/8)
+## Today (from the growth lead, Wed 12/9)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/, also in jm Drafts).
-- [ ] **Send the 5 widget pitches in jm Drafts (5 min):** Friends of Berthoud Pass, Leavenworth Chamber, Visit Truckee Tahoe, Donner Summit Historical Society, Tourism Golden. Your signature is already on them.
-- [ ] **Resend Pro, then the welcome note (10 min).** Still the main blocker for list growth.
-- [ ] **Approve or skip opportunities 1 to 12 (9 to 12 added this afternoon) (5 min):** docs/marketing/opportunities.md. Reply with "approve 1, 2, 5" and so on.
-- [ ] **Post the storm card tonight, about 6pm Pacific (5 min, added 12/8 afternoon):** Instagram feed and story, https://snowway.app/social/storm.png. Caption and the story link are in the brief update (docs/marketing/briefs/2026-12-08.md).
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-09.md, also in jm Drafts).
+Goal: 95 of 1,000. Checkpoint Mon 12/14: 200 (need 21 a day, doing about 9).
+- [ ] **Post the storm card tonight, about 6pm Pacific (5 min).** Yesterday's link got 0 visits. Image: https://snowway.app/social/storm.png (open right before posting). Story link: https://snowway.app/where-is-it-snowing?utm_source=instagram&utm_medium=social&utm_campaign=storm-1209 . Caption: "Storm call. Timberline is set for 41" this week, 14" on Friday alone. Mt. Baker and Mt. Hood Meadows 34" each. Live list in bio. Who's calling in sick Friday?"
+- [ ] **Send the 5 widget drafts in jm Drafts (5 min):** Silverton Avalanche School, 10th Mountain Huts (Shrine Mountain Inn), Valdez visitors bureau, Alaska Avalanche Information Center, Teton Backcountry Guides.
+- [ ] **Approve or skip opportunities (2 min):** reply "approve 1, 9, 10" or similar. #10 (PNW storm pitch) only works this week. docs/marketing/opportunities.md
+- [x] Yesterday: the 5 widget pitches went out 12/8.
 
 ## Do now (highest payoff first)
 
@@ -41,7 +42,7 @@ The growth lead agent writes this section every morning at 6:30 (brief: docs/mar
 - [ ] **Reply to Jim Steenburgh (optional, 1 minute).** The powder study now uses measured USDA SNOTEL station data, as he suggested. Suggested reply: "Thanks Jim, I really appreciate the straight answer. That's exactly what I needed to hear. We rebuilt it on measured SNOTEL station data: snowway.app/powder-day-odds"
 - [ ] **Decide 7 weak station matches (2 minutes).** Breckenridge, Jackson Hole, Keystone, Mt. Baker, Northstar, Telluride, Winter Park have a station on a different slope or pass. Claude recommends leaving them as model estimates. Details: docs/seo/snotel-rebuild-review.md.
 
-- [ ] **Send 4 follow-ups on Dec 9 or 10 (2 min).** In your jm Drafts, each a reply in its thread: Ken Mahan (Globe), Marissa Vigevani, Emily Pike. (Skip Tevin here: he replied 12/7, his next touch is 12/11 in the outreach tracker.) The reason is real: the new New England snow study (snowway.app/when-does-it-snow-in-new-england).
+- [x] **Send 4 follow-ups on Dec 9 or 10 (2 min). Done early: Marissa and Emily got theirs 12/5, Ken Mahan 12/7 (jm Sent).** In your jm Drafts, each a reply in its thread: Ken Mahan (Globe), Marissa Vigevani, Emily Pike. (Skip Tevin here: he replied 12/7, his next touch is 12/11 in the outreach tracker.) The reason is real: the new New England snow study (snowway.app/when-does-it-snow-in-new-england).
 - [ ] **Directory listings (30 min, your accounts).** AlternativeTo first (people search "OpenSnow alternative"), then SaaSHub, Uneed, Product Hunt in a storm week, Indie Hackers. Copy to paste: `docs/outreach/2026-12-directory-kit.md`.
 - [x] **Round 5 link pitches: 20 emails sent 12/5.** Still to paste (if not done): 7 contact-form messages to paste from `docs/outreach/2026-12-05-round5.md`. Fix the NBC5 subject first (it says Adirondack; the page covers VT, NH, ME). Bing flagged too few quality links; these are the fix.
 - [ ] **Backlink outreach: send 5 to 10 emails a day (15 minutes a day).** Everything is in `docs/outreach/2026-11-backlink-campaign.md`: 50 lodges, shops and clubs near the top resorts (start with the "warmest" ones that already show snow info), 30 press contacts, 15 podcasts, 16 directories, and drafts in your voice with follow-ups. Personalize the first line, send from your own inbox, log replies in the table at the top. Say "make Gmail drafts" and Claude will create them for you to review and send. Links from other sites are the biggest thing holding rankings back.

@@ -12,11 +12,21 @@ Rule: never contact the same person twice in 7 days unless they replied.
 | 2026-12-04 | The High Route | blogger | editor@the-high-route.com | snow timing data | No: they don't cover resort skiing | Closed |
 | 2026-12-05 | Portland Nordic Club | club | website@pdxnordic.org | /where-is-it-snowing | No: cross-country, resort forecasts don't fit | Closed. Note: Nordic clubs are a poor fit |
 | 2026-12-04 | Josh Fox, Errol Kerr, Mammoth Snowman | forecaster | see docs/outreach/2026-12-forecaster-pitches.md | forecaster's take | Sent 12/4, no reply yet | 12/11 follow-up (Justin) |
-| 2026-12-08 | Friends of Berthoud Pass | widget | info@berthoudpass.org | /berthoud-pass-snow-forecast | Draft in jm Drafts | Justin sends |
-| 2026-12-08 | Leavenworth Chamber | widget | info@leavenworth.org | /stevens-pass and /blewett-pass | Draft in jm Drafts | Justin sends |
-| 2026-12-08 | Visit Truckee Tahoe | widget | info@visittruckeetahoe.com | /donner-pass, /truckee | Draft in jm Drafts | Justin sends |
-| 2026-12-08 | Donner Summit Historical Society | widget | info@donnersummithistoricalsociety.org | /donner-pass | Draft in jm Drafts | Justin sends |
-| 2026-12-08 | Tourism Golden | widget | visitorinfo@tourismgolden.com | /rogers-pass | Draft in jm Drafts | Justin sends |
+| 2026-12-08 | Friends of Berthoud Pass | widget | info@berthoudpass.org | /berthoud-pass-snow-forecast | Sent 12/8 (jm Sent, 4:23pm CT). No reply yet | Follow-up 12/15 if quiet |
+| 2026-12-08 | Leavenworth Chamber | widget | info@leavenworth.org | /stevens-pass and /blewett-pass | Sent 12/8 (jm Sent, 4:23pm CT). No reply yet | Follow-up 12/15 if quiet |
+| 2026-12-08 | Visit Truckee Tahoe | widget | info@visittruckeetahoe.com | /donner-pass, /truckee | Sent 12/8 (jm Sent, 4:23pm CT). No reply yet | Follow-up 12/15 if quiet |
+| 2026-12-08 | Donner Summit Historical Society | widget | info@donnersummithistoricalsociety.org | /donner-pass | Sent 12/8 (jm Sent, 4:23pm CT). No reply yet | Follow-up 12/15 if quiet |
+| 2026-12-08 | Tourism Golden | widget | visitorinfo@tourismgolden.com | /rogers-pass | Sent 12/8 (jm Sent, 4:23pm CT). No reply yet | Follow-up 12/15 if quiet |
+| 2026-12-04 | Ken Mahan, Boston Globe | press | ken.mahan@globe.com | /when-does-it-snow-in-new-england | Follow-up sent 12/7 (jm Sent). No reply yet | Next touch not before 12/14, only with a new reason |
+| 2026-12-04 | Marissa Vigevani, Hearst NH | press | marissa.vigevani@hearst.com | /when-does-it-snow-in-new-england | Follow-up sent 12/5 (jm Sent). No reply yet | Next touch not before 12/12, only with a new reason |
+| 2026-12-04 | Emily Pike, Hearst ME/NH | press | Emily.Pike@hearst.com | /when-does-it-snow-in-new-england | Follow-up sent 12/5 (jm Sent). No reply yet | Next touch not before 12/12, only with a new reason |
+| 2026-12-06 | Josh Swierk, Black Ops Valdez | operator | info@blackopsvaldez.com | /snowmobile-rentals/valdez, widget | Friendly. Page fixed and widget sent by Justin 12/7; Josh thanked him 12/7 | Done. Check later if they embed the widget |
+| 2026-12-05 | Round 5 (20 emails: press, clubs, newsletters) | mixed | docs/outreach/2026-11-backlink-campaign.md | various | Sent 12/5. Replies so far: Coyote Gulch (won), Portland Nordic (no) | One follow-up each from 12/12, only with a new reason |
+| 2026-12-09 | Silverton Avalanche School | widget | info@avyschool.org | /red-mountain-pass-snow-forecast | Draft in jm Drafts | Justin sends. Follow-up 7 days after send |
+| 2026-12-09 | 10th Mountain Division Hut Association (Shrine Mountain Inn) | widget | huts@huts.org | /vail-pass-snow-forecast (Shrine weather page broken, rechecked 12/9) | Draft in jm Drafts | Justin sends |
+| 2026-12-09 | Valdez Convention & Visitors Bureau | widget | info@valdezalaska.org | /thompson-pass-snow-forecast | Draft in jm Drafts | Justin sends |
+| 2026-12-09 | Alaska Avalanche Information Center | widget | info@alaskasnow.org | /thompson-pass-snow-forecast | Draft in jm Drafts | Justin sends |
+| 2026-12-09 | Teton Backcountry Guides | widget | info@tetonbackcountryguides.com | /teton-pass-snow-forecast | Draft in jm Drafts | Justin sends |
 
 ## Ready to send later (text only, not drafted)
 
