@@ -33,7 +33,7 @@ class NativeActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
-        Api.init(this); Prefs.init(this); Analytics.init(this)
+        Api.init(this); Prefs.init(this); Analytics.init(this); Push.init(this)
         enableEdgeToEdge()
         pendingPath = pathFrom(intent) ?: intent.getStringExtra("SNOWWAY_OPEN")
         if (app.snowway.BuildConfig.DEBUG && intent.getBooleanExtra("SNOWWAY_WELCOME", false)) { // testing: see the welcome again
@@ -94,7 +94,8 @@ fun Shell(pending: String?, consumed: () -> Unit) {
         },
     ) { pad ->
         NavHost(nav, Tab.Powder.route, Modifier.padding(pad)) {
-            composable(Tab.Powder.route) { Screen("powder") { PowderScreen { nav.navigate("resort/$it") } } }
+            composable(Tab.Powder.route) { Screen("powder") { PowderScreen(openAlerts = { nav.navigate("alerts") }) { nav.navigate("resort/$it") } } }
+            composable("alerts") { Box(Modifier.statusBarsPadding()) { AlertsScreen(back = { nav.popBackStack() }) { route(nav, it) } } }
             composable(Tab.Near.route) { Screen("near_me") { NearScreen { nav.navigate("resort/$it") } } }
             composable(Tab.Track.route) { Screen("track") { WebPage("/ski") } }
             composable(Tab.Crew.route) { Screen("crew") { WebPage("/crew") } }
@@ -130,6 +131,7 @@ fun route(nav: NavHostController, path: String) {
         clean == "/ski" -> nav.navigate(Tab.Track.route) { launchSingleTop = true }
         clean == "/crew" -> nav.navigate(Tab.Crew.route) { launchSingleTop = true }
         clean == "/plan" -> nav.navigate(Tab.Plan.route) { launchSingleTop = true }
+        clean == "/alerts" || clean == "/app/alerts" -> nav.navigate("alerts") { launchSingleTop = true }
         else -> nav.navigate("web?path=" + Uri.encode(path))
     }
 }

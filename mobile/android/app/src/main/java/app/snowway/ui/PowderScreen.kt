@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
@@ -25,7 +26,7 @@ import kotlinx.coroutines.launch
 // The home tab: every resort ranked by the next 7 days of snow, filtered to your pass.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PowderScreen(open: (String) -> Unit) {
+fun PowderScreen(openAlerts: () -> Unit, open: (String) -> Unit) {
     var pass by remember { mutableStateOf(Prefs.pass) }
     var rows by remember { mutableStateOf(Api.saved("powder-${Prefs.pass ?: "all"}") { Api.json.decodeFromString(PowderFeed.serializer(), it) }?.resorts ?: emptyList()) }
     var loading by remember { mutableStateOf(false) }
@@ -51,6 +52,7 @@ fun PowderScreen(open: (String) -> Unit) {
             item {
                 Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("Powder", fontSize = 34.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                    IconButton(openAlerts) { Icon(Icons.Default.Notifications, "Alerts", tint = Color.White) }
                     PassMenu(pass) { pass = it; Prefs.pass = it; Analytics.capture("pass_changed", mapOf("pass" to (it ?: "all"))) }
                 }
                 OutlinedTextField(

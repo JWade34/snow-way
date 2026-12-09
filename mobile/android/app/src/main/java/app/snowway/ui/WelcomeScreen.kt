@@ -48,6 +48,7 @@ import androidx.core.content.ContextCompat
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
 import java.time.LocalDate
@@ -107,9 +108,10 @@ fun WelcomeScreen(finish: (String?) -> Unit) {
         working = false
         next()
     }
-    // Android 13 and up ask before showing notifications. The powder alerts themselves are set up in stage 5 (FCM).
+    // Android 13 and up ask before showing notifications. Yes turns on "biggest storms anywhere".
     val askAlerts = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { on ->
         Prefs.askedAlerts = true
+        if (on) scope.launch { Push.enable(null) } // "biggest storms anywhere", like the iPhone welcome
         Analytics.capture("welcome_alerts", mapOf("result" to if (on) "on" else "declined"))
         working = false
         next()
@@ -126,6 +128,7 @@ fun WelcomeScreen(finish: (String?) -> Unit) {
             }
             3 -> if (Build.VERSION.SDK_INT < 33 || Prefs.askedAlerts || granted(context, Manifest.permission.POST_NOTIFICATIONS)) {
                 val on = Build.VERSION.SDK_INT < 33 || granted(context, Manifest.permission.POST_NOTIFICATIONS)
+                if (on) scope.launch { Push.enable(null) }
                 Analytics.capture("welcome_alerts", mapOf("result" to if (on) "on" else "declined"))
                 next()
             } else {

@@ -155,6 +155,8 @@ private fun ColumnScope.Body(f: ResortForecast, summit: Boolean, setSummit: (Boo
             openWeb("/plan?where=" + URLEncoder.encode(f.name, "UTF-8"))
         }
     }
+    Spacer(Modifier.height(10.dp))
+    ResortAlert(f)
     Spacer(Modifier.height(18.dp))
     Hourly(f)
     DayList(f, summit)
@@ -451,5 +453,66 @@ private fun GearSheet(f: ResortForecast, gear: ResortForecast.Gear, openWeb: (St
             }
             Text("Shopping links may earn SnowWay a commission.", color = Brand.muted, fontSize = 12.sp)
         }
+    }
+}
+
+// "Get Mt. Baker powder alerts", or, once on, a clear done state with Turn off (same as the iPhone app).
+@Composable
+private fun ResortAlert(f: ResortForecast) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val id = f.id ?: return
+    var on by remember(id) { mutableStateOf(Push.savedCopy()?.alerts?.any { it.resortId == id } ?: false) }
+    var busy by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+    var blocked by remember { mutableStateOf(false) }
+    LaunchedEffect(id) { if (Push.token != null) Push.settings()?.let { s -> on = s.alerts.any { it.resortId == id } } }
+
+    fun turnOn() = scope.launch {
+        busy = true; failed = false
+        if (Push.enable(id)) { on = true; Analytics.capture("alert_turned_on", mapOf("resort" to f.slug, "from" to "resort")) }
+        else { blocked = Push.blocked(context); failed = !blocked } // never a tap that does nothing
+        busy = false
+    }
+    val ask = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { granted ->
+        Prefs.askedAlerts = true
+        if (granted) turnOn() else blocked = true
+    }
+    fun tap() {
+        if (busy) return
+        if (on) scope.launch {
+            busy = true; failed = false
+            if (Push.disable(id)) { on = false; Analytics.capture("alert_turned_off", mapOf("resort" to f.slug, "from" to "resort")) } else failed = true
+            busy = false
+        }
+        else if (Push.allowed(context)) turnOn()
+        else if (android.os.Build.VERSION.SDK_INT >= 33 && !Prefs.askedAlerts) ask.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+        else blocked = true
+    }
+
+    if (on) {
+        Row(Modifier.fillMaxWidth().glassCard(18.dp).border(1.5.dp, Brand.ice.copy(alpha = 0.5f), RoundedCornerShape(18.dp)).padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(40.dp).background(Brand.ice, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
+                Icon(Icons.Default.NotificationsActive, null, tint = Brand.ink)
+            }
+            Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                Text("Powder alerts on", fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                Text("We'll tell you when a big storm lines up at ${f.name}.", color = Brand.label, fontSize = 14.sp)
+            }
+            if (busy) CircularProgressIndicator(Modifier.size(20.dp), color = Color.White, strokeWidth = 2.dp)
+            else TextButton(::tap) { Text("Turn off", color = Brand.label, fontWeight = FontWeight.SemiBold) }
+        }
+    } else {
+        Button(::tap, Modifier.fillMaxWidth().height(52.dp), enabled = !busy, shape = RoundedCornerShape(14.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Brand.ink, disabledContainerColor = Color.White.copy(alpha = 0.6f))) {
+            if (busy) CircularProgressIndicator(Modifier.size(18.dp), color = Brand.ink, strokeWidth = 2.dp)
+            else { Icon(Icons.Default.NotificationAdd, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)); Text("Get ${f.name} powder alerts", fontWeight = FontWeight.Bold) }
+        }
+    }
+    if (failed) Text("That didn't go through. Check your connection and try again.", Modifier.fillMaxWidth().padding(top = 8.dp),
+        color = Brand.amber, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+    if (blocked) TextButton({ openNotificationSettings(context) }, Modifier.fillMaxWidth()) {
+        Text("Notifications are off for SnowWay. Open Settings", color = Brand.amber, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
     }
 }

@@ -30,7 +30,14 @@ main keeps 1.0.2 for any fix Google asks for.
    300 miles by most snow, the closest mountains at any distance when nothing is near, a soft ask card, and a picker
    for a ski town or any resort (pinned first). iPhone's Near me has no map, so neither does this; a map waits for a
    reason (it needs a Google Maps key).
-5. [ ] Push natively: FCM token to /push_subscriptions, Alerts screen (inbox + settings), tap opens the screen.
+5. [x] Push natively: FCM token to /push_subscriptions, Alerts screen (inbox + settings), tap opens the screen.
+   Done 12/9: the welcome's yes turns on "biggest storms anywhere", "Get <resort> powder alerts" on every resort
+   screen, an Alerts screen (bell on Powder) with recent alerts, the anywhere / Thursday report / gear sales switches,
+   resort alerts with Turn off and Add a resort, and the pass. Pushes show while the app is open too (PushService)
+   and a tap opens the right screen. Same Firebase token as 1.0.2, so people who update keep their alerts.
+   Also moved snowway.app links and the home screen shortcuts from the old web screen to the native app.
+   Tested on the emulator end to end with real pushes, then turned every test alert off (server shows none).
+   Left: crew alerts (stage 7), the Plus inches and 5 AM overnight controls and the 3-resort free limit (stage 8).
 6. [ ] Track: foreground service with GPS, runs and lifts, day detail on a map, share picture, Health Connect.
 7. [ ] Crew list and crew detail, trips, ride tags, Plan tab.
 8. [ ] Plus with Google Play Billing (Justin creates the products in Play Console), restore.

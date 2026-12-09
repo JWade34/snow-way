@@ -4,21 +4,21 @@
     <shortcut android:shortcutId="powder" android:enabled="true" android:icon="@drawable/ic_shortcut_powder"
         android:shortcutShortLabel="@string/shortcut_powder_short" android:shortcutLongLabel="@string/shortcut_powder_long">
         <intent android:action="android.intent.action.VIEW" android:targetPackage="app.snowway"
-            android:targetClass="app.snowway.MainActivity" android:data="https://snowway.app/?utm_source=android_app&amp;utm_medium=shortcut" />
+            android:targetClass="app.snowway.ui.NativeActivity" android:data="https://snowway.app/?utm_source=android_app&amp;utm_medium=shortcut" />
     </shortcut>
     <shortcut android:shortcutId="star" android:enabled="true" android:icon="@drawable/ic_shortcut_star"
         android:shortcutShortLabel="@string/shortcut_star_short" android:shortcutLongLabel="@string/shortcut_star_long">
         <intent android:action="android.intent.action.VIEW" android:targetPackage="app.snowway"
-            android:targetClass="app.snowway.MainActivity" android:data="https://snowway.app/?utm_source=android_app&amp;utm_medium=shortcut#my-mountains" />
+            android:targetClass="app.snowway.ui.NativeActivity" android:data="https://snowway.app/?utm_source=android_app&amp;utm_medium=shortcut#my-mountains" />
     </shortcut>
     <shortcut android:shortcutId="near" android:enabled="true" android:icon="@drawable/ic_shortcut_near"
         android:shortcutShortLabel="@string/shortcut_near_short" android:shortcutLongLabel="@string/shortcut_near_long">
         <intent android:action="android.intent.action.VIEW" android:targetPackage="app.snowway"
-            android:targetClass="app.snowway.MainActivity" android:data="https://snowway.app/ski-resorts-near-me?utm_source=android_app&amp;utm_medium=shortcut" />
+            android:targetClass="app.snowway.ui.NativeActivity" android:data="https://snowway.app/ski-resorts-near-me?utm_source=android_app&amp;utm_medium=shortcut" />
     </shortcut>
     <shortcut android:shortcutId="crew" android:enabled="true" android:icon="@drawable/ic_shortcut_crew"
         android:shortcutShortLabel="@string/shortcut_crew_short" android:shortcutLongLabel="@string/shortcut_crew_long">
         <intent android:action="android.intent.action.VIEW" android:targetPackage="app.snowway"
-            android:targetClass="app.snowway.MainActivity" android:data="https://snowway.app/crew?utm_source=android_app&amp;utm_medium=shortcut" />
+            android:targetClass="app.snowway.ui.NativeActivity" android:data="https://snowway.app/crew?utm_source=android_app&amp;utm_medium=shortcut" />
     </shortcut>
 </shortcuts>
