@@ -33,7 +33,7 @@ class NativeActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
-        Api.init(this); Prefs.init(this); Analytics.init(this); Push.init(this)
+        Api.init(this); Prefs.init(this); Analytics.init(this); Push.init(this); app.snowway.track.TrackRecorder.init(this)
         enableEdgeToEdge()
         pendingPath = pathFrom(intent) ?: intent.getStringExtra("SNOWWAY_OPEN")
         if (app.snowway.BuildConfig.DEBUG && intent.getBooleanExtra("SNOWWAY_WELCOME", false)) { // testing: see the welcome again
@@ -97,7 +97,7 @@ fun Shell(pending: String?, consumed: () -> Unit) {
             composable(Tab.Powder.route) { Screen("powder") { PowderScreen(openAlerts = { nav.navigate("alerts") }) { nav.navigate("resort/$it") } } }
             composable("alerts") { Box(Modifier.statusBarsPadding()) { AlertsScreen(back = { nav.popBackStack() }) { route(nav, it) } } }
             composable(Tab.Near.route) { Screen("near_me") { NearScreen { nav.navigate("resort/$it") } } }
-            composable(Tab.Track.route) { Screen("track") { WebPage("/ski") } }
+            composable(Tab.Track.route) { Screen("track") { TrackScreen() } }
             composable(Tab.Crew.route) { Screen("crew") { WebPage("/crew") } }
             composable(Tab.Plan.route) { Screen("plan") { WebPage("/plan") } }
             composable("resort/{slug}") { e ->

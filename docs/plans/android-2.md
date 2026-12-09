@@ -38,7 +38,12 @@ main keeps 1.0.2 for any fix Google asks for.
    Also moved snowway.app links and the home screen shortcuts from the old web screen to the native app.
    Tested on the emulator end to end with real pushes, then turned every test alert off (server shows none).
    Left: crew alerts (stage 7), the Plus inches and 5 AM overnight controls and the 3-resort free limit (stage 8).
-6. [ ] Track: foreground service with GPS, runs and lifts, day detail on a map, share picture, Health Connect.
+6. [x] Track: foreground service with GPS, runs and lifts, day detail on a map, share picture.
+   The engine is a line-for-line port of TrackingKit (track/Tracking.kt); the iPhone's 8 segmenter tests pass on it
+   (SegmenterTest). Raw log per day, resumes after the app is killed. Maps draw on a canvas from the saved points and the
+   resort's OSM trails (no Maps key, works offline). Debug: `--ez SNOWWAY_REPLAY true --ei SNOWWAY_LAPS 4` with `--es url /ski`.
+   Left for later: Health Connect, crew day sharing (stage 7), the 3-day free limit (stage 8), a stale first fix still
+   stretches the map (distance already ignores it; port that guard to iOS too).
 7. [ ] Crew list and crew detail, trips, ride tags, Plan tab.
 8. [ ] Plus with Google Play Billing (Justin creates the products in Play Console), restore.
 9. [ ] Widgets (Glance), shortcuts, Play screenshots, versionCode 4 / 2.0.0, internal testing track.
