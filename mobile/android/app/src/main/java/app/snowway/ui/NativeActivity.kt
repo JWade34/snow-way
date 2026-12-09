@@ -95,7 +95,7 @@ fun Shell(pending: String?, consumed: () -> Unit) {
     ) { pad ->
         NavHost(nav, Tab.Powder.route, Modifier.padding(pad)) {
             composable(Tab.Powder.route) { Screen("powder") { PowderScreen { nav.navigate("resort/$it") } } }
-            composable(Tab.Near.route) { Screen("near") { WebPage("/ski-resorts-near-me") } }
+            composable(Tab.Near.route) { Screen("near_me") { NearScreen { nav.navigate("resort/$it") } } }
             composable(Tab.Track.route) { Screen("track") { WebPage("/ski") } }
             composable(Tab.Crew.route) { Screen("crew") { WebPage("/crew") } }
             composable(Tab.Plan.route) { Screen("plan") { WebPage("/plan") } }

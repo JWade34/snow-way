@@ -22,6 +22,11 @@ object Prefs {
         get() = p.getBoolean("askedLocation", false)
         set(v) = p.edit().putBoolean("askedLocation", v).apply()
 
+    // Near me measured from a place you picked (a ski town or a resort) instead of the phone: "name|lat|lng".
+    var nearHome: String?
+        get() = p.getString("nearHome", null)
+        set(v) = p.edit().putString("nearHome", v).apply()
+
     var askedAlerts: Boolean
         get() = p.getBoolean("askedAlerts", false)
         set(v) = p.edit().putBoolean("askedAlerts", v).apply()

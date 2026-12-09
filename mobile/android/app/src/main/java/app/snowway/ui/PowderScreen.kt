@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -112,13 +113,15 @@ private fun Hero(r: PowderRow, pass: String?, onClick: () -> Unit) {
     }
 }
 
+// One resort in a ranked list (Powder, Near me). Near me adds the miles; a picked place shows a pin instead of a rank.
 @Composable
-private fun RankRow(rank: Int, r: PowderRow, onClick: () -> Unit) {
+fun RankRow(rank: Int, r: PowderRow, pinned: Boolean = false, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text("$rank", color = Brand.muted, fontSize = 13.sp, modifier = Modifier.width(28.dp))
+        if (pinned) Icon(Icons.Default.Place, "Your pick", Modifier.width(28.dp).size(18.dp), tint = Brand.snow)
+        else Text("$rank", color = Brand.muted, fontSize = 13.sp, modifier = Modifier.width(28.dp))
         Column(Modifier.weight(1f)) {
             Text(r.name, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(r.region, color = Brand.muted, fontSize = 13.sp, maxLines = 1)
+            Text(listOfNotNull(r.region.ifEmpty { null }, r.miles?.takeIf { !pinned }?.let { "$it mi" }).joinToString(" · "), color = Brand.muted, fontSize = 13.sp, maxLines = 1)
         }
         r.dailyIn?.let { SnowBars(it, Modifier.padding(horizontal = 10.dp)) }
         Text("${r.week}″", color = Brand.snow, fontWeight = FontWeight.Bold, fontSize = 18.sp, modifier = Modifier.widthIn(min = 44.dp))

@@ -25,7 +25,11 @@ main keeps 1.0.2 for any fix Google asks for.
    Test it again with `am start -n app.snowway/.ui.NativeActivity --ez SNOWWAY_WELCOME true` (debug builds only).
    Left: the "near you" best bet is unchecked on the emulator (its GPS stays on Mountain View); check on a real phone.
    The notification prompt is asked here, but alerts only arrive once FCM is wired up (stage 5).
-4. [ ] Near me (FusedLocation), map.
+4. [x] Near me (FusedLocation), map.
+   Done 12/9, same as iPhone: never empty (guesses your city from the time zone before you share location), within
+   300 miles by most snow, the closest mountains at any distance when nothing is near, a soft ask card, and a picker
+   for a ski town or any resort (pinned first). iPhone's Near me has no map, so neither does this; a map waits for a
+   reason (it needs a Google Maps key).
 5. [ ] Push natively: FCM token to /push_subscriptions, Alerts screen (inbox + settings), tap opens the screen.
 6. [ ] Track: foreground service with GPS, runs and lifts, day detail on a map, share picture, Health Connect.
 7. [ ] Crew list and crew detail, trips, ride tags, Plan tab.
