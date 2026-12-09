@@ -256,4 +256,6 @@ In `docs/store-assets/`:
 - `app/play2/play2-phone-*.png`: 8 framed phone screenshots for the native Android 2.0 on Google Play (1080x1920), made
   2026-12-09 with `ANDROID=1 node script/store_shots/native_frames.cjs <raw> docs/store-assets/app/play2`. Raw screens from
   the emulator (Powder and Plan live from production, the Track day a debug replay at Alta, the crew a local demo crew).
-  Order: hero, powder, live tracker, day, resort, share card, crew, plan. Upload these with the 2.0.0 release.
+  Order: hero, powder, live tracker, day, resort, share card, crew, plan. Uploaded with 2.0.0 on 2026-12-09, with a new
+  short description ("Snow forecasts for 365 ski resorts, a ski tracker and trips with your crew.") and the iPhone 2.0
+  description adapted for Android (no Watch, Health, Siri or Lock Screen lines; Google Play billing wording).
