@@ -17,11 +17,6 @@
             android:launchMode="singleTask"
             android:exported="true">
 
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-
             <!-- snowway.app links open in the app once Play's signing key is in Railway ANDROID_CERT_SHA256
                  (served at /.well-known/assetlinks.json). -->
             <intent-filter android:autoVerify="true">
@@ -32,6 +27,19 @@
             </intent-filter>
 
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- 2.0: the native app. Launcher, notification taps and snowway.app links. -->
+        <activity
+            android:name=".ui.NativeActivity"
+            android:theme="@style/AppTheme.NoActionBarLaunch"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
         </activity>
 
         <!-- Firebase notifications: the snowflake icon, accent color, and the channel for pushes that name none.
