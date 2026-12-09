@@ -253,3 +253,7 @@ In `docs/store-assets/`:
 - `play-feature-graphic.png`: 1024x500 feature graphic
 - `app/ios-6.9-*.png`: 8 framed iPhone screenshots for the App Store (1320x2868, 6.9" display size)
 - `app/play-phone-*.png`: 5 framed phone screenshots for Google Play (1080x1920; no Siri, Watch or iPhone widgets)
+- `app/play2/play2-phone-*.png`: 8 framed phone screenshots for the native Android 2.0 on Google Play (1080x1920), made
+  2026-12-09 with `ANDROID=1 node script/store_shots/native_frames.cjs <raw> docs/store-assets/app/play2`. Raw screens from
+  the emulator (Powder and Plan live from production, the Track day a debug replay at Alta, the crew a local demo crew).
+  Order: hero, powder, live tracker, day, resort, share card, crew, plan. Upload these with the 2.0.0 release.

@@ -2,6 +2,9 @@
 //   1. Capture raw screens with script/store_shots/native_capture.sh on the 6.9" iPhone (1320x2868) and the 13" iPad
 //      (2064x2752), plus card.png (a ski day share picture, SNOWWAY_SHARECARD=1) and og-baker.png in each folder.
 //   2. node script/store_shots/native_frames.cjs <iPhone raw folder> <out folder> [iPad raw folder]
+//   Google Play: ANDROID=1 node script/store_shots/native_frames.cjs <Android raw folder> <out folder>
+//      (raw screens from the emulator, 1080x2400, card.png from the app's share sheet; 8 slides at 1080x1920, since Play
+//      allows at most 2:1 and 8 phone screenshots. No lock screen slide: it's drawn like an iPhone.)
 // Writes one set per App Store Connect size: iPhone 6.9" (1320x2868, Apple scales it down for smaller iPhones),
 // iPhone Duo outer (1398x2034) and inner (2007x2853), and iPad 13" (2064x2752). Duo outer uses the iPhone screens;
 // Duo inner and iPad use the iPad screens, since the unfolded Duo lays the app out like an iPad.
@@ -13,7 +16,10 @@ const [raw, out, rawPad] = process.argv.slice(2)
 // From the live forecast on the capture day (12/7: Mt. Baker 47" in 7 days, biggest day Thursday at 11.4").
 const ALERT = { title: 'Mt. Baker: 47" in the next 7 days', body: 'Snow starts tonight around 6 PM. Thursday is the big day, about 11".' }
 
-const DEVICES = [
+const ANDROID = process.env.ANDROID === "1"
+const DEVICES = ANDROID ? [
+  { key: "play2-phone", W: 1080, H: 1920, raw, frame: "phone", h1: 92, sub: 38, top: 540, dw: 820, pad: 110, cw: 1080, cardAr: 4 / 5, pops: false },
+] : [
   { key: "ios2-6.9", W: 1320, H: 2868, raw, frame: "phone", h1: 122, sub: 50, top: 760, dw: 1060, pad: 170 },
   { key: "ios2-6.3", W: 1206, H: 2622, raw, frame: "phone", h1: 112, sub: 46, top: 700, dw: 968, pad: 156 },
   { key: "ios2-duo-outer", W: 1398, H: 2034, raw, frame: "phone", h1: 104, sub: 44, top: 540, dw: 940, pad: 120 },
@@ -32,13 +38,13 @@ const SLIDES = [
   // the three things SnowWay does at once: the powder ranking, a ski day picture and the crew trip.
   { name: "hero", hero: true, h1: "Find the <em>powder</em>.<br>Track every run.", sub: "Plan the trip with your crew." },
   { name: "powder", pop: [48, 627, 1272, 1455], k: 1.15, h1: "Where's the <em>powder</em> this week?", sub: "Every ski resort ranked by the snow that's coming." },
-  { name: "live", pad: false, pop: [100, 1100, 1220, 1800], k: 1.1, h1: "Track your <em>ski day</em>", sub: "Runs, vertical and top speed, live on your Lock Screen. Saved to Apple Health." },
+  { name: "live", pad: false, pop: [100, 1100, 1220, 1800], k: 1.1, h1: "Track your <em>ski day</em>", sub: "Runs, vertical and top speed, live on your Lock Screen. Saved to Apple Health.", subAndroid: "Runs, vertical and top speed, live, even with the screen off." },
   { name: "day", pop: [49, 705, 1271, 1782], k: 1.06, h1: "Every run on the <em>trail map</em>", sub: "Your route, each run by name, and the lift you took." },
   { name: "resort", pad: false, pop: [40, 1190, 1280, 1860], k: 1.1, h1: "See the storm <em>before</em> it hits", sub: "Day by day and hour by hour, mid-mountain and summit." },
-  { name: "alert", h1: "Know first when it <em>dumps</em>", sub: "An alert when a big storm lines up at your mountain.", lock: true },
-  { name: "card", h1: "Send your day to the <em>group chat</em>", sub: "A picture of every ski day, ready for Messages and Instagram.", card: true },
+  { name: "alert", android: false, h1: "Know first when it <em>dumps</em>", sub: "An alert when a big storm lines up at your mountain.", lock: true },
+  { name: "card", h1: "Send your day to the <em>group chat</em>", sub: "A picture of every ski day, ready for Messages and Instagram.", subAndroid: "A picture of every ski day, ready for the group chat and Instagram.", card: true },
   { name: "crewdetail", pop: [48, 885, 1272, 1990], k: 1.04, h1: "Plan the ski trip with <em>friends</em>", sub: "One link for the group chat: where, when, the snow for your dates and who's in." },
-  { name: "logbook", pop: [48, 760, 1272, 1120], k: 1.15, h1: "Your whole <em>season</em> in one place", sub: "Every day and every mountain, season after season." },
+  { name: "logbook", android: false, pop: [48, 760, 1272, 1120], k: 1.15, h1: "Your whole <em>season</em> in one place", sub: "Every day and every mountain, season after season." },
   { name: "near", phone: false, h1: "The deepest snow <em>near you</em>", sub: "Every resort within a drive, most snow first." },
   { name: "plan", pop: [48, 745, 1272, 1560], k: 1.1, h1: "Pick the <em>best weekend</em> to go", sub: "Pick your dates. We rank where the snow will be." },
 ]
@@ -49,7 +55,7 @@ const heroSlide = (d) => {
   const tablet = d.frame !== "phone"
   const dw = Math.round(d.dw * (tablet ? 0.78 : 0.8)), top = d.top + Math.round(d.sub * 2.2)
   const screen = uri(path.join(d.raw, "powder.png"))
-  const ch = Math.round((d.H - top) * (tablet ? 0.5 : 0.5)), cw = Math.round(ch * 9 / 16)
+  const ch = Math.round((d.H - top) * (tablet ? 0.5 : 0.5)), cw = Math.round(ch * (d.cardAr || 9 / 16))
   const radius = tablet ? Math.round(dw * 0.05) : Math.round(dw * 0.142), inner = tablet ? Math.round(dw * 0.035) : Math.round(dw * 0.119)
   const chip = (t) => `<span class="chip">${t}</span>`
   return `<div class="chips" style="top:${d.top - Math.round(d.sub * 0.4)}px;font-size:${Math.round(d.sub * 0.86)}px">${chip("Powder alerts")}${chip("Ski tracker")}${chip("Crew trips")}</div>
@@ -61,7 +67,8 @@ const heroSlide = (d) => {
 
 // The share picture on its own, tilted a little, with a reply under it like a group chat.
 const cardSlide = (d) => {
-  const h = Math.min(d.H - d.top - 240, (d.W * 0.66) * 16 / 9), w = h * 9 / 16
+  const ar = d.cardAr || 9 / 16
+  const h = Math.min(d.H - d.top - 240, (d.W * 0.66) / ar), w = h * ar
   return `<div class="cardwrap" style="top:${d.top + 10}px;width:${w}px;height:${h}px;margin-left:${-w / 2 - w * 0.06}px">
     <img src="${uri(path.join(d.raw, "card.png"))}"></div>
   <div class="bubble" style="top:${d.top + h + 10}px;right:calc(50% - ${w * 0.5}px);font-size:${Math.round(w * 0.06)}px">Saving us a chair Saturday?</div>`
@@ -96,7 +103,7 @@ const lockScreen = (d) => `<div class="lock" style="zoom:${(d.dw - 2 * bez(d)) /
 
 // The key card, lifted out of the phone: bigger, with a cyan glow, over the same spot on the screen.
 const popOut = (s, d) => {
-  if (!s.pop || d.frame !== "phone") return ""
+  if (!s.pop || d.frame !== "phone" || d.pops === false) return ""
   const [x1, y1, x2, y2] = s.pop, k = s.k || 1.24
   const f = (d.dw - 2 * bez(d)) / 1320 // screen pixels per capture pixel
   const w = (x2 - x1) * f * k, h = (y2 - y1) * f * k
@@ -162,7 +169,7 @@ h1 em { font-style: normal; background: linear-gradient(180deg, #fff 0%, #a5f3fc
 .acts div:first-child { border-top: 0; }
 </style></head><body>
 <div class="flakes">${flakes}</div>${ridge}<div class="halo"></div>
-<div class="copy"><h1>${s.h1}</h1><div class="sub">${s.sub}</div></div>
+<div class="copy"><h1>${s.h1}</h1><div class="sub">${(ANDROID && s.subAndroid) || s.sub}</div></div>
 ${s.hero ? heroSlide(d) : s.card ? cardSlide(d) : `<div class="phone"><div class="screen">${s.lock ? lockScreen(d) : `<img class="app" src="${uri(path.join(d.raw, s.name + ".png"))}">`}${d.frame === "fold" ? '<div class="crease"></div>' : ""}</div></div>${popOut(s, d)}`}
 </body></html>`
 
@@ -172,7 +179,7 @@ ${s.hero ? heroSlide(d) : s.card ? cardSlide(d) : `<div class="phone"><div class
   for (const d of DEVICES) {
     if (!d.raw) continue
     const tab = await browser.newPage({ viewport: { width: d.W, height: d.H } })
-    const slides = SLIDES.filter((s) => (d.raw === raw ? s.phone !== false : s.pad !== false))
+    const slides = SLIDES.filter((s) => (ANDROID ? s.android !== false && s.phone !== false : d.raw === raw ? s.phone !== false : s.pad !== false))
     for (const [i, s] of slides.entries()) {
       if (process.env.ONLY && s.name !== process.env.ONLY) continue // redo one slide: ONLY=crewdetail
       await tab.setContent(page(s, d), { waitUntil: "load" })
