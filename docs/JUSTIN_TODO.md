@@ -14,6 +14,12 @@ Goal: 95 of 1,000. Checkpoint Mon 12/14: 200 (need 21 a day, doing about 9).
 
 ## Do now (highest payoff first)
 
+- [ ] **Android Plus products in Play Console (15 min, after Claude uploads the 2.0 test build in stage 9).** Play only lets you add products once a build with billing is uploaded. Then, in Play Console > SnowWay > Monetize with Play > Products:
+  1) Subscriptions > Create: product ID `app.snowway.plus.annual`, name "SnowWay Plus". Add a base plan `yearly`: auto-renewing, 1 year, $14.99 (let Play set other countries). Add an offer `trial`: free trial, 7 days, "New customer acquisition", for new customers only. Activate both.
+  2) One-time products > Create `app.snowway.plus.lifetime`, "SnowWay Plus founding lifetime", $39.99. Activate.
+  3) One-time products > Create `app.snowway.plus.trippass`, "SnowWay Plus Trip Pass (7 days)", $4.99. Activate.
+  4) Settings > License testing: add your Gmail, so test purchases are free.
+  Same ids and prices as the App Store. The app finds them on its own, no new build needed.
 - **Pass widget outreach (12/7):** first 5 are drafted in jm Drafts (12/8, see Today). For the rest, open `docs/outreach/2026-12-pass-widget-outreach.md`, send the top 5 first from your own inbox (personalize the <PAGE THEY HAVE> line). Mark Status in the table when sent. Each embed or link is a local, relevant backlink.
 - [ ] **Founding membership in Stripe (10 min, built and live but hidden until you do this).** 1) Stripe > Payment Links > New: product "SnowWay Founding Member", one-time price (Claude suggests $19). 2) After payment: "Don't show confirmation page", redirect to `https://snowway.app/founding-member/thanks`. 3) Developers > Webhooks > Add endpoint `https://snowway.app/webhooks/stripe`, event `checkout.session.completed`. 4) Railway: `FOUNDING_MEMBER_URL` = the Payment Link, `FOUNDING_MEMBER_PRICE` = `$19`, `STRIPE_WEBHOOK_SECRET` = the endpoint's signing secret. Then the button shows on /founding-member, the footer and after alerts turn on. Count shows on /admin/growth. What members get is in app/models/founding_offer.rb (Pro free for 2027-28 and 2028-29, early access).
 - [ ] **Next iOS build: App Review notes.** Add one line: "On the US storefront only, an optional Founding Member link opens Stripe in Safari (3.1.1(a)). It is hidden on other storefronts." (Claude updates docs/app-store-listing.md before the build.)
