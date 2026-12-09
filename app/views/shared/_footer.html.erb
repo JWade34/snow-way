@@ -15,6 +15,7 @@
         <h2 class="text-sm font-bold text-slate-300 uppercase tracking-wider mb-4">Explore</h2>
         <ul class="space-y-1">
           <li><%= link_to "Get the SnowWay App", get_app_path, class: "inline-block py-1 text-slate-400 hover:text-white transition text-sm" %></li>
+          <li><%= link_to "SnowWay Plus", plus_path, class: "inline-block py-1 text-slate-400 hover:text-white transition text-sm" %></li>
           <li><%= link_to "Best Ski Apps", best_ski_apps_path, class: "inline-block py-1 text-slate-400 hover:text-white transition text-sm" %></li>
           <li><%= link_to "Start a Ski Crew", new_crew_path, class: "inline-block py-1 text-slate-400 hover:text-white transition text-sm" %></li>
           <% if BlackFridayDeals.gear.any? || BlackFridayDeals.passes.any? %><li><%= link_to "Black Friday Ski Deals", black_friday_deals_path, class: "inline-block py-1 text-slate-400 hover:text-white transition text-sm" %></li><% end %>

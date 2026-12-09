@@ -5,14 +5,18 @@ checked_on: '2026-11-30'
 apps:
   snowway:
     best_for: Free powder rankings and storm alerts
-    price_short: Free, no paid tier
+    price_short: Free; Plus $14.99/yr
     name: SnowWay
     url: https://snowway.app
     best_at: Ranking ski resorts by the next 7 days of forecast snow, so you know
       where the powder is before you book.
-    free_tier: Everything. 'Every forecast is free. No sign-up, no paywall.' (App
-      Store)
-    paid_plan:
+    free_tier: Every forecast and ranking, the snow map, powder alerts for 3 resorts,
+      crews and trip planning, ski day tracking (last 7 days kept), widgets, Watch and
+      Siri. No account. The website is free.
+    paid_plan: 'SnowWay Plus (iPhone): $14.99/year with a 7-day free trial, a $4.99
+      Trip Pass (7 days, no subscription), or $39.99 one time (founding lifetime). Adds
+      alerts for every resort, your own inches per resort, the 5 AM overnight snow alert,
+      14 days hour by hour and every ski day kept. US App Store, checked 2026-12-09.'
     alerts: Yes, free. A notification when a big storm lines up at your resort. Big
       storms (18in+) break through Focus.
     coverage: 214 ski resorts in North America, Japan, Europe and the Southern Hemisphere
@@ -25,10 +29,11 @@ apps:
       ratings_count: 0
       price: Free
       seller: Fast City LLC
-      in_app_purchases: none
-      checked_on: '2026-11-30'
+      in_app_purchases: Plus Trip Pass $4.99; Plus founding lifetime $39.99; Plus yearly $14.99
+      checked_on: '2026-12-09'
     sources:
     - https://itunes.apple.com/lookup?id=6840412790&country=us
+    - https://apps.apple.com/us/app/snow-way-ski-snow-forecasts/id6840412790
     research_notes: Version 1.0, releaseDate 2026-11-30 in the API. No ratings yet
       (API returns 0). Listing name is still 'Snow Way' (two words), not 'SnowWay'.
       sellerUrl is https://snowway.app/app.

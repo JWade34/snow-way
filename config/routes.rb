@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest, defaults: { format: :json }
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker, defaults: { format: :js }
   get "app" => "pages#get_app", as: :get_app
+  get "plus" => "pages#plus", as: :plus
   post "api/app_store/notifications" => "api/app_store#notifications"
   scope "api/app", controller: "api/app", defaults: { format: :json }, format: false do
     get "powder", action: :powder, as: :api_app_powder

@@ -134,6 +134,8 @@ class PagesController < ApplicationController
 
   def get_app; end
 
+  def plus; end
+
   # The iPhone app's Alerts settings (works on the web too, for browsers with notifications on).
   def notifications; end
 

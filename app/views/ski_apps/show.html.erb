@@ -17,9 +17,9 @@
    ] %>
 <% faqs = [
      { question: "Is SnowWay better than #{other}?", answer: verdicts[a.slug] },
-     { question: "What is the difference between SnowWay and #{other}?", answer: "SnowWay ranks #{n} ski resorts by the next 7 days of forecast snow and sends free alerts for big storms. #{other} is best at #{a.best_for.downcase_first}. #{a.slug == "opensnow" ? "OpenSnow's full forecasts need a paid plan after the free trial; SnowWay has no paid tier." : "Both are free."}" },
+     { question: "What is the difference between SnowWay and #{other}?", answer: "SnowWay ranks #{n} ski resorts by the next 7 days of forecast snow and sends free alerts for big storms. #{other} is best at #{a.best_for.downcase_first}. #{a.slug == "opensnow" ? "OpenSnow's full forecasts need a paid plan after the free trial; SnowWay's forecasts are free, and Plus ($14.99 a year) is optional." : "Both are free."}" },
      { question: "Is #{other} free?", answer: a.slug == "opensnow" ? "Partly. New accounts get a free trial of every feature, then OpenSnow stays free for your current location and a few features like snow report alerts and webcams. Base costs $49.99 a year ($89.99 for 4 people) and Premium $99.99 a year ($179.99 for 4), as listed #{checked.strftime("%B %-d, %Y")}." : "Yes. The OnTheSnow app is free, with no in-app purchases listed on the US App Store as of #{checked.strftime("%B %-d, %Y")}." },
-     { question: "Is SnowWay free?", answer: "Yes. Every forecast, ranking and powder alert is free, with no account and no paid tier, on snowway.app and in the iPhone app." }
+     { question: "Is SnowWay free?", answer: "Yes. Every forecast and ranking is free with no account, on snowway.app and in the apps, plus powder alerts for 3 resorts. SnowWay Plus is optional in the iPhone app: $14.99 a year with a 7-day free trial, a $4.99 Trip Pass for one trip, or $39.99 one time. It adds alerts for every resort, 14 days hour by hour and your whole ski day logbook." }
    ] %>
 <%# 2026-12-04: "how much is opensnow" / "is opensnow worth it" searches. Prices only from db/ski_apps.yml (sourced, dated). %>
 <% if a.slug == "opensnow" %>

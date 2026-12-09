@@ -8,7 +8,7 @@
      { question: "Is there a SnowWay app?",
        answer: store ? "Yes. SnowWay is a free iPhone app on the App Store (SnowWay: Ski Snow Forecast), with powder alerts, widgets, Siri and Apple Watch. On Android it's free on Google Play. On a computer, it installs straight from the browser: open snowway.app in Chrome and tap Install app." : "Yes. SnowWay installs straight from your browser, with no app store needed. On iPhone, open snowway.app in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome and tap Install app. It's free." },
      { question: "What is the best free snow forecast app?",
-       answer: "SnowWay is a free snow forecast app with no account or paywall. It ranks #{n} ski resorts by the next 7 days of forecast snow, sends powder alerts before big storms, and shows which resorts are on your Epic, Ikon, Indy or Mountain Collective pass. OpenSnow and OnTheSnow are popular too: see the side-by-side comparison of the best ski apps." },
+       answer: "SnowWay is a free snow forecast app with no account, and every forecast stays free. It ranks #{n} ski resorts by the next 7 days of forecast snow, sends powder alerts before big storms, and shows which resorts are on your Epic, Ikon, Indy or Mountain Collective pass. OpenSnow and OnTheSnow are popular too: see the side-by-side comparison of the best ski apps." },
      { question: "Is the SnowWay app free?",
        answer: "Yes. The app is free with no account: the forecasts, powder alerts for 3 resorts, ski day tracking and crew trips. SnowWay Plus is optional and adds alerts for every resort, 14 days hour by hour, the 5 AM overnight snow total and every season in your logbook. The website stays free." },
      { question: "What's different about the app?",
@@ -123,6 +123,7 @@
 
       <%= render "shared/faq", faqs: faqs, heading: "SnowWay app questions" %>
 
+      <p class="text-slate-300 mb-4">Want more? <%= link_to "SnowWay Plus", plus_path, class: "text-cyan-300 underline underline-offset-2" %> adds alerts for every resort and 14 days hour by hour, from $4.99 a trip.</p>
       <p class="text-slate-300 mb-4">Comparing apps? See the <%= link_to "best ski apps", best_ski_apps_path, class: "text-cyan-300 underline underline-offset-2" %>, side by side with OpenSnow, OnTheSnow and Slopes.</p>
       <p class="text-slate-300 mb-10">Start with <%= link_to "where it's snowing right now", where_is_it_snowing_path, class: "text-cyan-300 underline underline-offset-2" %> or the <%= link_to "powder rankings", resorts_path, class: "text-cyan-300 underline underline-offset-2" %>.</p>
     </div>
