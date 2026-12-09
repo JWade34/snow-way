@@ -433,6 +433,7 @@ class TrackService : Service(), SensorEventListener {
             .setContentText(TrackRecorder.notificationText)
             .setOngoing(true).setOnlyAlertOnce(true).setContentIntent(open)
             .setCategory(NotificationCompat.CATEGORY_WORKOUT)
+            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE) // show it the moment the day starts (Android 12+ waits 10 s otherwise)
             .build()
     }
 
