@@ -37,6 +37,7 @@ class NativeActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         if (app.snowway.BuildConfig.DEBUG) intent.getStringExtra("SNOWWAY_BASE")?.let { Api.debugBase(this, it) }
         Api.init(this); Prefs.init(this); Analytics.init(this); Push.init(this); app.snowway.track.TrackRecorder.init(this)
+        Plus.init(this, forcePlus = app.snowway.BuildConfig.DEBUG && intent.getBooleanExtra("SNOWWAY_PLUS", false)) // debug: Plus on, for screenshots
         enableEdgeToEdge()
         pendingPath = pathFrom(intent) ?: intent.getStringExtra("SNOWWAY_OPEN")
         if (app.snowway.BuildConfig.DEBUG && intent.getBooleanExtra("SNOWWAY_WELCOME", false)) { // testing: see the welcome again
@@ -48,8 +49,15 @@ class NativeActivity : ComponentActivity() {
                 var welcomed by remember { mutableStateOf(Prefs.welcomed) }
                 if (!welcomed) WelcomeScreen { path -> if (path != null) pendingPath = path; welcomed = true }
                 else Shell(pendingPath) { pendingPath = null }
+                // The Plus sheet opens from any gate (Plus.gate) on any screen.
+                Plus.sheetFrom?.let { from -> PlusSheet(from) { Plus.sheetFrom = null } }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        Plus.resume()
     }
 
     override fun onNewIntent(intent: Intent) {

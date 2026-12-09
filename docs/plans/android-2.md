@@ -54,7 +54,16 @@ main keeps 1.0.2 for any fix Google asks for.
    Debug: `--es SNOWWAY_BASE http://localhost:3000` plus `adb reverse tcp:3000 tcp:3000` runs against a local server.
    Tested end to end on the emulator against the local server. Left: /plan doesn't take a name, so a crew made from
    Plan shows "A friend" until you set one (same on iOS; send the saved first name there for both apps).
-8. [ ] Plus with Google Play Billing (Justin creates the products in Play Console), restore.
+8. [x] Plus with Google Play Billing (Justin creates the products in Play Console), restore.
+   ui/Plus.kt: Play Billing 9.1 (the plain library: billing-ktx 9.1 needs Kotlin 2.3). Same product ids as the App
+   Store: app.snowway.plus.annual (subscription, a 7-day free trial offer), app.snowway.plus.lifetime and
+   app.snowway.plus.trippass (one-time). The Trip Pass stays owned for its 7 days (so a reinstall keeps it), then is
+   consumed so it can be bought again. Plus sheet (compare table, trial timeline, yearly, Trip Pass, lifetime,
+   restore, terms), welcome, trial reminder 2 days before the end (AlarmManager), Plus card on Alerts with Manage in
+   Google Play. Gates: a 4th resort alert, your own inches and the 5 AM call per resort, hour by hour past 3 days,
+   ski days past your last 7. Same analytics events as iOS. Debug: `--ez SNOWWAY_PLUS true` turns Plus on.
+   Tested on the emulator: free and Plus states, inches and 5 AM saved to the server. Real purchases need the products
+   in Play Console and a build on a test track with a license tester (stage 9).
 9. [ ] Widgets (Glance), shortcuts, Play screenshots, versionCode 4 / 2.0.0, internal testing track.
 
 ## Testing

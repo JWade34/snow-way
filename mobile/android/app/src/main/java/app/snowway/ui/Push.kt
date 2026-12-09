@@ -84,13 +84,15 @@ object Push {
     }
 
     // resortId and crewToken null: "biggest storms anywhere". Needs notification permission first (the caller asks).
-    suspend fun enable(resortId: Int?, crewToken: String? = null): Boolean {
+    // threshold and overnight are Plus settings on one resort's alert (your own inches, the 5 AM overnight total).
+    suspend fun enable(resortId: Int?, crewToken: String? = null, threshold: Int? = null, overnight: Boolean? = null): Boolean {
         if (!allowed(app)) return false
         val t = ensureToken() ?: return false
         val body = buildJsonObject {
             put("platform", "android"); putJsonObject("subscription") { put("endpoint", t) }
             put("page_path", "/native"); put("standalone", false)
             resortId?.let { put("resort_id", it) }; crewToken?.let { put("crew_token", it) }
+            threshold?.let { put("threshold_inches", it) }; overnight?.let { put("overnight", it) }
         }
         val ok = send("POST", "/push_subscriptions", body) != null
         // The first alert also turns on the Thursday Powder Report (once a week, easy to switch off on Alerts).

@@ -43,7 +43,7 @@ import java.time.OffsetDateTime
 
 // Alerts, like the iPhone app's: what this phone gets (big storms, resorts, the Thursday report, gear sales), the
 // alerts it got lately, and your pass. Every change goes to the same endpoints the website uses.
-// Crew alerts arrive with the native Crew tab (stage 7); the Plus inch and overnight controls with Plus (stage 8).
+// Free follows 3 resorts; Plus follows every resort and adds your own inches and the 5 AM overnight total per resort.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AlertsScreen(back: () -> Unit, open: (String) -> Unit) {
@@ -67,6 +67,18 @@ fun AlertsScreen(back: () -> Unit, open: (String) -> Unit) {
         settings = s; failed = false
         Push.inbox()?.let { items -> inbox = items; fresh = fresh + items.filter { !it.seen }.map { it.id } }
         if (inbox.any { !it.seen }) Push.markSeen()
+    }
+
+    // Plus on one resort: your own inches, or the 5 AM overnight total.
+    suspend fun tune(a: Push.Followed, threshold: Int? = null, overnight: Boolean? = null) {
+        val rid = a.resortId ?: return
+        if (a.id in busy) return
+        busy = busy + a.id; actionFailed = false
+        if (Push.enable(rid, threshold = threshold, overnight = overnight)) {
+            Analytics.capture("plus_feature_used", mapOf("feature" to if (overnight != null) "overnight" else "inches", "threshold" to (threshold ?: 0), "overnight" to (overnight ?: false)))
+            load()
+        } else actionFailed = true
+        busy = busy - a.id
     }
 
     suspend fun toggle(id: String, on: Boolean, resortId: Int? = null) {
@@ -165,20 +177,24 @@ fun AlertsScreen(back: () -> Unit, open: (String) -> Unit) {
                         if (resorts.isEmpty()) Text("Follow a resort and hear when a storm lines up there.", Modifier.padding(bottom = 6.dp), color = Brand.label, fontSize = 15.sp)
                         resorts.forEach { a ->
                             Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Column(Modifier.weight(1f)) {
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Text(a.label, fontWeight = FontWeight.SemiBold)
-                                    Text("${a.thresholdInches ?: 6}″+ in 3 days", color = Brand.muted, fontSize = 13.sp)
+                                    AlertTuning(a, { v -> scope.launch { tune(a, threshold = v) } }) { scope.launch { tune(a, overnight = !(a.overnight ?: false)) } }
                                 }
                                 if (a.id in busy) CircularProgressIndicator(Modifier.size(20.dp), color = Color.White, strokeWidth = 2.dp)
                                 else TextButton({ scope.launch { toggle(a.id, false, a.resortId) } }) { Text("Turn off", color = Color.White, fontWeight = FontWeight.SemiBold) }
                             }
                             HorizontalDivider(color = Color.White.copy(alpha = 0.1f))
                         }
-                        Row(Modifier.fillMaxWidth().clickable { adding = true }.padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                        // A 4th resort: Plus follows every resort.
+                        Row(Modifier.fillMaxWidth().clickable { if (Plus.active || resorts.size < Plus.FREE_RESORT_ALERTS) adding = true else Plus.gate("alerts_limit") }
+                            .padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.AddCircle, null, tint = Color.White)
                             Text("Add a resort", Modifier.padding(start = 10.dp), fontWeight = FontWeight.SemiBold)
                         }
                     }
+
+                    PlusCard()
 
                     AlertCard {
                         SectionLabel("Your ski pass")
@@ -295,5 +311,36 @@ private fun AddResortAlert(close: () -> Unit, pick: (PowderRow) -> Unit) {
                 }
             }
         }
+    }
+}
+
+// Plus on each resort: your own inches, and the 5 AM overnight total. Free shows them locked, with the way to Plus.
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AlertTuning(a: Push.Followed, setInches: (Int) -> Unit, toggleOvernight: () -> Unit) {
+    val inches = a.thresholdInches ?: 6
+    val overnight = (a.overnight ?: false) && Plus.active
+    var picking by remember { mutableStateOf(false) }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Box {
+            TuningPill(Icons.Default.AcUnit, "$inches″+ in 3 days", on = true, locked = !Plus.active) { if (Plus.active) picking = true else Plus.gate("alerts_inches") }
+            DropdownMenu(picking, { picking = false }) {
+                listOf(2, 4, 6, 8, 12, 18, 24).forEach { v ->
+                    DropdownMenuItem({ Text("$v″ or more", fontWeight = if (v == inches) FontWeight.Bold else FontWeight.Normal) }, { picking = false; if (v != inches) setInches(v) })
+                }
+            }
+        }
+        TuningPill(Icons.Default.WbTwilight, "5 AM overnight total", on = overnight, locked = !Plus.active) { if (Plus.active) toggleOvernight() else Plus.gate("alerts_overnight") }
+    }
+}
+
+@Composable
+private fun TuningPill(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String, on: Boolean, locked: Boolean, tap: () -> Unit) {
+    Row(Modifier.clip(RoundedCornerShape(50)).background(if (on && !locked) Brand.snow.copy(alpha = 0.18f) else Color.White.copy(alpha = 0.06f))
+        .border(1.dp, if (on && !locked) Brand.snow.copy(alpha = 0.5f) else Color.White.copy(alpha = 0.14f), RoundedCornerShape(50))
+        .clickable(onClick = tap).padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(icon, null, Modifier.size(14.dp), tint = if (on && !locked) Brand.snow else Brand.muted)
+        Text(text, Modifier.padding(start = 6.dp), color = if (locked) Brand.muted else Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+        if (locked) Text("PLUS", Modifier.padding(start = 6.dp).background(Brand.snow, RoundedCornerShape(4.dp)).padding(horizontal = 4.dp, vertical = 1.dp), color = Brand.ink, fontSize = 9.sp, fontWeight = FontWeight.Black)
     }
 }

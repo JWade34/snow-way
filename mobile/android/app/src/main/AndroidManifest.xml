@@ -53,6 +53,7 @@
         </service>
         <service android:name="com.capacitorjs.plugins.pushnotifications.MessagingService" tools:node="remove" />
         <!-- Records a ski day with the screen off (location only while recording, with a notification showing). -->
+        <receiver android:name=".ui.PlusReminderReceiver" android:exported="false" />
         <service android:name=".track.TrackService" android:exported="false" android:foregroundServiceType="location" />
 
         <!-- Firebase notifications: the snowflake icon, accent color, and the channel for pushes that name none.

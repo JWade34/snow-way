@@ -265,7 +265,10 @@ private fun date(t: Double) = Instant.ofEpochMilli((t * 1000).toLong()).atZone(z
 @Composable
 private fun Seasons(days: List<SkiDay>, open: (SkiDay) -> Unit) {
     val seasons = days.groupBy { val d = date(it.start); if (d.monthValue >= 8) d.year else d.year - 1 }.toSortedMap(compareByDescending { it })
+    // Free opens your last 7 days; older ones stay saved and open with Plus.
+    val locked = if (Plus.active) emptySet() else days.sortedByDescending { it.start }.drop(Plus.FREE_DAYS).map { it.id }.toSet()
     Column(verticalArrangement = Arrangement.spacedBy(22.dp)) {
+        if (locked.isNotEmpty()) Text("Free keeps your last ${Plus.FREE_DAYS} ski days. Plus keeps every season.", color = Brand.muted, fontSize = 13.sp)
         for ((year, list) in seasons) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(verticalAlignment = Alignment.Bottom) {
@@ -275,7 +278,8 @@ private fun Seasons(days: List<SkiDay>, open: (SkiDay) -> Unit) {
                 if (list.size > 1) SeasonBars(list.reversed())
                 Column(Modifier.fillMaxWidth().glassCard(20.dp)) {
                     list.forEachIndexed { i, day ->
-                        DayRow(day) { open(day) }
+                        val isLocked = day.id in locked
+                        DayRow(day, isLocked) { if (isLocked) Plus.gate("season_day") else open(day) }
                         if (i < list.size - 1) Box(Modifier.padding(start = 72.dp).fillMaxWidth().height(1.dp).background(Color.White.copy(alpha = 0.1f)))
                     }
                 }
@@ -310,7 +314,7 @@ private fun SeasonBars(days: List<SkiDay>) {
 }
 
 @Composable
-private fun DayRow(day: SkiDay, onClick: () -> Unit) {
+private fun DayRow(day: SkiDay, locked: Boolean = false, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(44.dp).background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
             Icon(if (day.sport == "snowboard") Icons.Default.Snowboarding else Icons.Default.DownhillSkiing, null, tint = Brand.snow)
@@ -319,7 +323,10 @@ private fun DayRow(day: SkiDay, onClick: () -> Unit) {
             Text(day.resort ?: date(day.start).format(DateTimeFormatter.ofPattern("EEEE", Locale.US)), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
             Text(date(day.start).format(DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.US)), color = Brand.label, fontSize = 13.sp)
         }
-        Column(horizontalAlignment = Alignment.End) {
+        if (locked) Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Default.Lock, null, Modifier.size(14.dp), tint = Brand.snow)
+            Text("Plus", Modifier.padding(start = 4.dp), color = Brand.snow, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+        } else Column(horizontalAlignment = Alignment.End) {
             Text(Units.vertical(day.verticalM), fontSize = 15.sp, fontWeight = FontWeight.Bold)
             Text("${day.runCount} ${if (day.runCount == 1) "run" else "runs"}", color = Brand.label, fontSize = 13.sp)
         }

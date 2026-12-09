@@ -32,7 +32,7 @@ object Analytics {
                 props.forEach { (k, v) ->
                     put(k, when (v) { is Number -> JsonPrimitive(v); is Boolean -> JsonPrimitive(v); else -> JsonPrimitive(v.toString()) })
                 }
-                put("platform", "android_native"); put("\$os", "Android"); put("\$lib", "snowway-android")
+                put("platform", "android_native"); put("plus", Plus.active); put("\$os", "Android"); put("\$lib", "snowway-android")
                 put("app_version", BuildConfig.VERSION_NAME); put("pass", Prefs.pass ?: "all")
             })
         }.toString()

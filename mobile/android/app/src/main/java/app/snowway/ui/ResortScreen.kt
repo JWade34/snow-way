@@ -3,6 +3,7 @@ package app.snowway.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -311,10 +312,11 @@ private fun StormStayCard(resort: String, s: ResortForecast.StormStay, open: () 
     }
 }
 
-// The next 3 days at mid-mountain, 3 hours at a time, on the resort's own clock. (All 14 days come with Plus, stage 8.)
+// Mid-mountain, 3 hours at a time, on the resort's own clock: the next 3 days free, all 14 with Plus.
 @Composable
 private fun ColumnScope.Hourly(f: ResortForecast) {
-    val blocks = f.hoursAhead.take(24)
+    val blocks = if (Plus.active) f.hoursAhead else f.hoursAhead.take(Plus.FREE_HOURLY_BLOCKS)
+    val more = !Plus.active && f.hoursAhead.size > Plus.FREE_HOURLY_BLOCKS
     if (blocks.isEmpty()) return
     Column(Modifier.fillMaxWidth().glassCard(22.dp).padding(vertical = 14.dp)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.Bottom) {
@@ -325,6 +327,15 @@ private fun ColumnScope.Hourly(f: ResortForecast) {
             itemsIndexed(blocks) { i, h ->
                 val newDay = i == 0 || blocks[i - 1].t.take(10) != h.t.take(10)
                 HourColumn(h, if (!newDay) null else if (i == 0) "Today" else weekdayLetter(h.t.take(10)), i == 0)
+            }
+            // The rest of the two weeks: the way to Plus at the end of the row.
+            if (more) item {
+                Column(Modifier.padding(start = 8.dp).width(120.dp).heightIn(min = 120.dp).clip(RoundedCornerShape(16.dp)).background(Brand.snow.copy(alpha = 0.14f))
+                    .clickable { Plus.gate("forecast_hourly") }.padding(12.dp), verticalArrangement = Arrangement.Center) {
+                    Icon(Icons.Default.Lock, null, Modifier.size(18.dp), tint = Brand.snow)
+                    Text("11 more days", Modifier.padding(top = 6.dp), fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                    Text("hour by hour with Plus", color = Brand.label, fontSize = 12.sp)
+                }
             }
         }
     }
@@ -469,6 +480,8 @@ private fun ResortAlert(f: ResortForecast) {
     LaunchedEffect(id) { if (Push.token != null) Push.settings()?.let { s -> on = s.alerts.any { it.resortId == id } } }
 
     fun turnOn() = scope.launch {
+        // A 4th resort: Plus follows every resort.
+        if (!Plus.active && (Push.savedCopy()?.alerts?.count { it.resortId != null } ?: 0) >= Plus.FREE_RESORT_ALERTS) { Plus.gate("alerts_limit"); return@launch }
         busy = true; failed = false
         if (Push.enable(id)) { on = true; Analytics.capture("alert_turned_on", mapOf("resort" to f.slug, "from" to "resort")) }
         else { blocked = Push.blocked(context); failed = !blocked } // never a tap that does nothing
