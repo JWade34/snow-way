@@ -39,6 +39,8 @@
       <p class="text-slate-200 leading-relaxed"><strong>SnowWay's short answer:</strong> <%= faqs.first[:answer] %></p>
       <% if best %><p class="text-slate-300 leading-relaxed mt-3">For the deepest snow on Christmas Day itself, <%= best.resort.name %> leads: 2 feet or more on the ground in <%= best.deep %>% of the last <%= best.years %> Christmases.</p><% end %>
     </section>
+    <%# Focus 12/10: the calendar box brings most signups; it sat below the fold here. Right after the short answer now. %>
+    <%= render "shared/calendar_cta" %>
 
     <% if score.any? %>
       <h2 id="scorecard" class="text-xl font-bold mb-2 scroll-mt-20">Christmas ski resort scorecard <%= year %></h2>
@@ -70,7 +72,6 @@
       </div>
       <p class="text-slate-400 text-sm mb-10">Western resorts only: the East and Canada have no SNOTEL stations, so they are ranked by December snow days in the next table. "Local blocked" means the Epic Local Pass can't be used December 26 to 31 there. Every resort's Christmas Day record: <%= link_to "white Christmas odds", white_christmas_path, class: "underline" %>.</p>
     <% end %>
-    <%= render "shared/inline_signup", magnet: "powder-calendar", id: "christmas-scorecard" %>
 
     <h2 id="christmas-day" class="text-xl font-bold mb-2 scroll-mt-20">Are ski resorts open on Christmas Day?</h2>
     <p class="text-slate-300 mb-3">Yes, almost all the big ones. Most resorts run normal hours on December 25, a few open late, and a handful of small local hills close. Here is what resorts posted for <%= year %>-<%= (year + 1) % 100 %>:</p>
@@ -108,6 +109,8 @@
         </table>
       </div>
     <% end %>
+    <%# Mid-page box moved here from under the scorecard (12/10) so it sits 3+ phone screens below the top calendar box. %>
+    <%= render "shared/inline_signup", magnet: "powder-calendar", id: "christmas-scorecard" %>
 
     <% pk = ChristmasScorecard.picks %>
     <% if pk.any? %>
@@ -146,7 +149,7 @@
     <p class="text-slate-300 mb-8"><% ChristmasTown.all.each_with_index do |ct, i| %><%= " · " if i > 0 %><%= link_to "Christmas in #{ct.name}", ct.path, class: "text-cyan-300 underline" %><% end %>: holiday events, New Year's Eve and where to stay.</p>
     <p class="text-slate-300 mb-8">More: <%= link_to "best places to ski in December", ski_month_path("december"), class: "text-cyan-300 underline" %> · <%= link_to "holiday ski trips", guide_path("holiday-ski-trips"), class: "text-cyan-300 underline" %> · <%= link_to "opening dates", opening_dates_path, class: "text-cyan-300 underline" %> · <%= link_to "gifts for skiers", guide_path("gifts-for-skiers"), class: "text-cyan-300 underline" %></p>
 
-    <%= render "shared/calendar_cta" %>
+    <%= render "shared/inline_signup", magnet: "powder-calendar", id: "christmas-end" %>
     <%= render "shared/faq", faqs: faqs, heading: "Christmas skiing FAQ" %>
   </main>
 </div>

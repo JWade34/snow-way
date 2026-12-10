@@ -48,6 +48,8 @@
       <p class="text-slate-200 leading-relaxed"><strong>SnowWay's short answer:</strong> <%= faqs.first[:answer] %> <%= faqs.second[:answer] %></p>
       <p class="text-slate-400 text-xs mt-3">Events checked <%= checked.strftime("%B %-d, %Y") %> against official town and resort calendars; each one links its source. Dates can change, so confirm before you go.</p>
     </section>
+    <%# Focus 12/10: the calendar box brings most signups; it sat below the fold here. Right after the short answer now. %>
+    <%= render "shared/calendar_cta" %>
 
     <h2 class="text-xl font-bold mb-3">Christmas in <%= t.name %> at a glance</h2>
     <div class="overflow-x-auto border border-slate-700 rounded-xl mb-8">
@@ -66,7 +68,6 @@
       </table>
     </div>
 
-    <%= render "shared/inline_signup", magnet: "powder-calendar", id: "christmas-town" %>
     <% if t.events.any? %>
       <h2 class="text-xl font-bold mb-3">Christmas events in <%= t.name %> <%= year %></h2>
       <div class="overflow-x-auto border border-slate-700 rounded-xl mb-8">
