@@ -13,7 +13,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 | # | What | Owner | Status |
 |---|---|---|---|
 | 0 | **Growth lead agent (approved 12/8, live).** Owns the 1,000-people-by-12/31 goal (docs/marketing/goals.yml, 97 on 12/8). Runs every morning 6:30 on Justin's Mac (bin/growth-lead, launchd), review runs Mon and Thu. Runbook: docs/marketing/growth-lead.md. Week 1 plan: docs/marketing/week-2026-12-08.md. Day 1 done: 5 widget drafts, tracker, 8 opportunities, focus.md | C runs it, J approves | Live 12/8 |
-| 0a | **Android 2.0 live on Google Play (approved 12/9), merged into main.** Plus on Android waits on J tonight: merchant account, send the data safety change, redo content rating. Then C: create the 3 Play products and license tester, ship branch android-2-web (/app on J's OK, /plus once products are live, set the price date), file the Location permissions declaration (due 2027-01-28), look at Play's edge-to-edge warnings for the next build | J then C | Live |
+| 0a | **Android 2.0 and Plus on Android are live (12/9).** 3 Play products active, 15% fee enrolled, /app and /plus updated. Data safety and location declaration in review (submission 5). J: verify the bank deposit. C later: Play's edge-to-edge warnings for the next build, follow-ups (name with POST /plan, iOS jump guard, Health Connect, My Resort widget) | J then C | Live |
 | 1 | Founding membership in Stripe: Payment Link, webhook, 3 Railway variables. Confirm the terms ($19, Pro free for 2027-28 and 2028-29) | J | Built and live, hidden until set up |
 | 2 | Resend Pro upgrade ($20/mo). The free cap blocks list growth | J | Waiting |
 | 3 | Send the welcome note to subscribers (/admin/subscribers) | J | Waiting, after #2 |
