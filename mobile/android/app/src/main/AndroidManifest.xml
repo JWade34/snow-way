@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <application
+        android:networkSecurityConfig="@xml/network_security_config"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -15,13 +17,22 @@
             android:label="@string/title_activity_main"
             android:theme="@style/AppTheme.NoActionBarLaunch"
             android:launchMode="singleTask"
-            android:exported="true">
+            android:exported="false">
 
+            <!-- 2.0: links, shortcuts and notification taps open the native app (NativeActivity). -->
+        </activity>
+
+        <!-- 2.0: the native app. Launcher, notification taps and snowway.app links. -->
+        <activity
+            android:name=".ui.NativeActivity"
+            android:theme="@style/AppTheme.NoActionBarLaunch"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-
             <!-- snowway.app links open in the app once Play's signing key is in Railway ANDROID_CERT_SHA256
                  (served at /.well-known/assetlinks.json). -->
             <intent-filter android:autoVerify="true">
@@ -34,8 +45,27 @@
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
 
+        <!-- Pushes while the app is open. Replaces the 1.0.2 web view's push plugin service (same token, same alerts). -->
+        <service android:name=".ui.PushService" android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <service android:name="com.capacitorjs.plugins.pushnotifications.MessagingService" tools:node="remove" />
+        <!-- Records a ski day with the screen off (location only while recording, with a notification showing). -->
+        <receiver android:name=".ui.PlusReminderReceiver" android:exported="false" />
+        <receiver android:name=".ui.PowderWidgetReceiver" android:exported="true" android:label="@string/widget_powder">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_powder" />
+        </receiver>
+        <receiver android:name=".ui.SeasonWidgetReceiver" android:exported="true" android:label="@string/widget_season">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_season" />
+        </receiver>
+        <service android:name=".track.TrackService" android:exported="false" android:foregroundServiceType="location" />
+
         <!-- Firebase notifications: the snowflake icon, accent color, and the channel for pushes that name none.
-             MainActivity creates the channels. -->
+             Push.init creates the channels. -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@drawable/ic_stat_snowway" />
@@ -65,4 +95,6 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- Powder alerts (Android 13+ asks the first time someone taps "Turn on notifications"). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
 </manifest>
