@@ -14,15 +14,17 @@ Goal: 95 of 1,000. Checkpoint Mon 12/14: 200 (need 21 a day, doing about 9).
 
 ## Do now (highest payoff first)
 
-- [x] **Android 2.0 sent to Google for review (2026-12-09, by Claude, on Justin's "set it live").** Build 2.0.0 (5), full production rollout, new short and full description and 8 new screenshots. It goes live by itself when approved (usually 1 to 3 days). The foreground service declaration uses the video at snowway.app/app/android-ski-tracking.mp4.
-- [ ] **Google Play merchant account (10 min, needed before anyone can buy Plus on Android).** Play Console > Monetize with Play > set up a merchant account (business name Fast City LLC, bank account, tax info). Claude can't enter bank or tax details. Until this is done, Plus in the Android app shows "Plus isn't available right now" and everything free still works.
-- [ ] **Android Plus products in Play Console (15 min, right after the merchant account).** Play only lets you add products once a build with billing is uploaded. Then, in Play Console > SnowWay > Monetize with Play > Products:
-  1) Subscriptions > Create: product ID `app.snowway.plus.annual`, name "SnowWay Plus". Add a base plan `yearly`: auto-renewing, 1 year, $14.99 (let Play set other countries). Add an offer `trial`: free trial, 7 days, "New customer acquisition", for new customers only. Activate both.
-  2) One-time products > Create `app.snowway.plus.lifetime`, "SnowWay Plus founding lifetime", $39.99. Activate.
-  3) One-time products > Create `app.snowway.plus.trippass`, "SnowWay Plus Trip Pass (7 days)", $4.99. Activate.
-  4) Settings > License testing: add your Gmail, so test purchases are free.
-  Same ids and prices as the App Store. The app finds them on its own, no new build needed.
-  5) Policy > App content > Content rating: redo the questionnaire and say yes to digital purchases.
+- [x] **Android 2.0 is live on Google Play (approved 2026-12-09, same day).** Build 2.0.0 (5), new listing and screenshots. Code merged into main.
+- [ ] **TONIGHT, Plus on Android (about 20 min total).**
+  1) **Merchant account (yours, 10 min).** Play Console > Monetize with Play > set up a merchant account: Fast City LLC, bank account, tax info.
+  2) **Send the data safety update (1 click).** Play Console > Publishing overview > "Submit 1 change for review" > Send. Claude already filled it in (2.0 shares ski day stats with your crews and logs Plus purchases in analytics). Claude's permission check blocked the final send, so it's yours.
+  3) **Content rating (5 min).** Policy > App content > Content rating > Edit and start over. Same answers as before (all No, except Yes to users interacting, for crews), but answer **Yes to digital purchases**. Submit.
+  4) **Tell Claude "merchant account is done".** Claude then makes the 3 Plus products in Play Console and adds you as a license tester (so your test buy is free):
+     - Subscription `app.snowway.plus.annual` "SnowWay Plus": base plan `yearly`, auto-renewing, 1 year, $14.99. Offer `trial`: 7 days free, new customers only.
+     - One-time `app.snowway.plus.lifetime` "SnowWay Plus founding lifetime", $39.99.
+     - One-time `app.snowway.plus.trippass` "SnowWay Plus Trip Pass (7 days)", $4.99.
+     Same ids and prices as the App Store. The live app finds them on its own; no new build.
+  5) **Then Claude ships the website:** /app now says the Android app has the tracker, crews and widgets, and /plus says Plus is on Android (branch `android-2-web`, tests and phone screenshots pass). Say "ship /app" to ship that part now (it's a guarded page, so it waits for your OK).
 - **Pass widget outreach (12/7):** first 5 are drafted in jm Drafts (12/8, see Today). For the rest, open `docs/outreach/2026-12-pass-widget-outreach.md`, send the top 5 first from your own inbox (personalize the <PAGE THEY HAVE> line). Mark Status in the table when sent. Each embed or link is a local, relevant backlink.
 - [ ] **Founding membership in Stripe (10 min, built and live but hidden until you do this).** 1) Stripe > Payment Links > New: product "SnowWay Founding Member", one-time price (Claude suggests $19). 2) After payment: "Don't show confirmation page", redirect to `https://snowway.app/founding-member/thanks`. 3) Developers > Webhooks > Add endpoint `https://snowway.app/webhooks/stripe`, event `checkout.session.completed`. 4) Railway: `FOUNDING_MEMBER_URL` = the Payment Link, `FOUNDING_MEMBER_PRICE` = `$19`, `STRIPE_WEBHOOK_SECRET` = the endpoint's signing secret. Then the button shows on /founding-member, the footer and after alerts turn on. Count shows on /admin/growth. What members get is in app/models/founding_offer.rb (Pro free for 2027-28 and 2028-29, early access).
 - [ ] **Next iOS build: App Review notes.** Add one line: "On the US storefront only, an optional Founding Member link opens Stripe in Safari (3.1.1(a)). It is hidden on other storefronts." (Claude updates docs/app-store-listing.md before the build.)
