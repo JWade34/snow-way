@@ -16,6 +16,13 @@
   <% box = render("guides/black_friday", picks: deal_picks) %>
   <% body = body.include?('<div class="tldr">') ? body.sub(%r{(<div class="tldr">.*?</div>)}m) { "#{$1}#{box}" }.html_safe : safe_join([ box, body ]) %>
 <% end %>
+<%# Guides without their own product links get a small Amazon gear row before the second section heading (after the
+    first full answer), matched to the guide's topic. %>
+<% if (gear_pick = GearPicks.for_guide(@guide.slug)) && body.scan("<h2").size >= 2 %>
+  <% strip = render("shared/gear_strip", pick: gear_pick, placement: "guide_gear", css: "my-8 not-prose") %>
+  <% h2s = 0 %>
+  <% body = body.gsub("<h2") { (h2s += 1) == 2 ? "#{strip}<h2" : "<h2" }.html_safe %>
+<% end %>
 <%# Long guides (6+ sections) get a compact signup about a third of the way down, before a section heading, so it
     never splits an answer. The end-of-page box stays. %>
 <% sections = body.scan("<h2").size %>

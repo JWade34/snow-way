@@ -148,6 +148,8 @@
 
     <%= render "shared/storm_deal", resort: r, summary: summary %>
     <%= render "shared/trip_deals", resort: r, heading: "Book your #{pg.destination} trip", css: "mb-10" %>
+    <%= render "shared/gear_strip", pick: GearPicks.travel, placement: "route_gear" %>
+
     <%= render "shared/trip_bar", resort: r %>
 
     <p class="text-sm text-slate-300 mb-10 flex flex-wrap gap-x-4 gap-y-1">

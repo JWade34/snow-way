@@ -58,6 +58,8 @@
       </section>
     <% end %>
 
+    <%= render "shared/gear_strip", pick: GearPicks.snowmobile, placement: "snowmobile_gear" %>
+
     <%= render "shared/inline_signup" %>
     <%= render "shared/faq", faqs: faqs, heading: "Snowmobiling in #{t.name}: questions" %>
 

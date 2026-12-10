@@ -1,0 +1,12 @@
+<%# locals: (a:, b:) -%>
+<%# Right under the short answer: readers comparing two resorts are close to booking. The 12/6 Stay22 booking came from this page type. -%>
+<% checkin, checkout = Date.current + 2, Date.current + 5 %>
+<section data-booking data-placement="compare_book" class="mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-4" aria-label="Find a room at <%= a.name %> or <%= b.name %>">
+  <p class="font-bold mb-3">Check rooms at both</p>
+  <div class="grid grid-cols-2 gap-2 text-sm font-semibold">
+    <% [ a, b ].each do |r| %>
+      <a href="<%= Affiliate.hotels_url(r, checkin: checkin, checkout: checkout) %>" target="_blank" rel="sponsored nofollow noopener" class="text-center rounded-lg py-2.5 px-2 transition bg-cyan-500 hover:bg-cyan-400 text-slate-900">Hotels near <%= r.name %></a>
+    <% end %>
+  </div>
+  <%= affiliate_disclosure("Prices for #{checkin.strftime("%b %-d")} to #{checkout.strftime("%b %-d")}; change dates on the next page. Bookings may earn SnowWay a commission.", css: "mt-2") %>
+</section>

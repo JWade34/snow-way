@@ -49,6 +49,8 @@
     <%# Alert box right after the ranking it extends (was at the bottom, 7 phone screens down). %>
     <%= render "shared/alert_form", bonus: true, heading: "Get an email when the next big storm lines up" %>
 
+    <%= render "shared/gear_strip", pick: GearPicks.powder, placement: "snowing_gear" %>
+
     <% if @region_leaders.any? %>
       <h2 class="text-xl font-bold mb-4">Snowiest resort in each state and province</h2>
       <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-10">

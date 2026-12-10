@@ -1,0 +1,14 @@
+<%# locals: (pick:, placement:, css: "mb-8") -%>
+<%# One compact row of Amazon searches. Divs, not a list, so guide article styles (bullets, underlines) don't apply. Small on purpose: it sits high on busy pages without pushing the answer down. -%>
+<% if Affiliate.amazon_tag && pick %>
+  <aside class="<%= css %> bg-slate-800/40 border border-slate-700 rounded-xl p-4" data-placement="<%= placement %>" aria-label="<%= pick.heading %>">
+    <div class="font-semibold text-sm mb-2"><%= pick.heading %> <span class="font-normal text-slate-400">on Amazon</span></div>
+    <div class="flex flex-wrap gap-2">
+      <% pick.items.each do |label, query| %>
+        <%= link_to label, Affiliate.amazon_url(query), rel: "sponsored nofollow noopener", target: "_blank", class: "inline-block bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-cyan-500 rounded-lg px-3 py-2 text-sm transition" %>
+      <% end %>
+      <% if pick.guide %><%= link_to "#{pick.guide[0]} →", guide_path(pick.guide[1]), class: "inline-block px-2 py-2 text-sm text-cyan-300 underline underline-offset-2" %><% end %>
+    </div>
+    <%= affiliate_disclosure("Shopping links may earn SnowWay a commission.", css: "mt-2") %>
+  </aside>
+<% end %>

@@ -41,6 +41,8 @@ end %>
       <% end %>
     </ol>
 
+    <%= render "shared/gear_strip", pick: GearPicks.powder, placement: "powder_report_gear" %>
+
     <% if @data["regions"].any? %>
       <h2 class="text-xl font-bold mb-3">Snowiest resort by region</h2>
       <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-10 text-sm">

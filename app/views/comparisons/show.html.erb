@@ -51,6 +51,7 @@
     <section class="tldr mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed"><%= c.verdict %> <%= week_answer %></p>
     </section>
+    <%= render "comparisons/book_both", a: a, b: b %>
 
     <% if c.best_for.present? %>
       <h2 class="text-xl font-bold mb-3">Best for</h2>
@@ -79,6 +80,8 @@
         </section>
       <% end %>
     </div>
+
+    <%= render "shared/gear_strip", pick: GearPicks.winter, placement: "compare_gear" %>
 
     <h2 class="text-xl font-bold mb-3"><%= c.title %> by the numbers</h2>
     <div class="overflow-x-auto border border-slate-700 rounded-xl mb-3">
