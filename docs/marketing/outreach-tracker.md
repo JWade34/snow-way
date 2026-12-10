@@ -22,11 +22,16 @@ Rule: never contact the same person twice in 7 days unless they replied.
 | 2026-12-04 | Emily Pike, Hearst ME/NH | press | Emily.Pike@hearst.com | /when-does-it-snow-in-new-england | Follow-up sent 12/5 (jm Sent). No reply yet | Next touch not before 12/12, only with a new reason |
 | 2026-12-06 | Josh Swierk, Black Ops Valdez | operator | info@blackopsvaldez.com | /snowmobile-rentals/valdez, widget | Friendly. Page fixed and widget sent by Justin 12/7; Josh thanked him 12/7 | Done. Check later if they embed the widget |
 | 2026-12-05 | Round 5 (20 emails: press, clubs, newsletters) | mixed | docs/outreach/2026-11-backlink-campaign.md | various | Sent 12/5. Replies so far: Coyote Gulch (won), Portland Nordic (no) | One follow-up each from 12/12, only with a new reason |
-| 2026-12-09 | Silverton Avalanche School | widget | info@avyschool.org | /red-mountain-pass-snow-forecast | Draft in jm Drafts | Justin sends. Follow-up 7 days after send |
-| 2026-12-09 | 10th Mountain Division Hut Association (Shrine Mountain Inn) | widget | huts@huts.org | /vail-pass-snow-forecast (Shrine weather page broken, rechecked 12/9) | Draft in jm Drafts | Justin sends |
-| 2026-12-09 | Valdez Convention & Visitors Bureau | widget | info@valdezalaska.org | /thompson-pass-snow-forecast | Draft in jm Drafts | Justin sends |
-| 2026-12-09 | Alaska Avalanche Information Center | widget | info@alaskasnow.org | /thompson-pass-snow-forecast | Draft in jm Drafts | Justin sends |
-| 2026-12-09 | Teton Backcountry Guides | widget | info@tetonbackcountryguides.com | /teton-pass-snow-forecast | Draft in jm Drafts | Justin sends |
+| 2026-12-09 | Silverton Avalanche School | widget | info@avyschool.org | /red-mountain-pass-snow-forecast | Sent 12/9 (jm Sent, 10:40am CT). No reply yet | Follow-up 12/16 if quiet |
+| 2026-12-09 | 10th Mountain Division Hut Association (Shrine Mountain Inn) | widget | huts@huts.org | /vail-pass-snow-forecast (Shrine weather page broken, rechecked 12/9) | Sent 12/9 (jm Sent, 10:40am CT). No reply yet | Follow-up 12/16 if quiet |
+| 2026-12-09 | Valdez Convention & Visitors Bureau | widget | info@valdezalaska.org | /thompson-pass-snow-forecast | Sent 12/9 (jm Sent, 10:40am CT). No reply yet | Follow-up 12/16 if quiet |
+| 2026-12-09 | Alaska Avalanche Information Center | widget | info@alaskasnow.org | /thompson-pass-snow-forecast | Sent 12/9 (jm Sent, 10:40am CT). No reply yet | Follow-up 12/16 if quiet |
+| 2026-12-09 | Teton Backcountry Guides | widget | info@tetonbackcountryguides.com | /teton-pass-snow-forecast | Sent 12/9 (jm Sent, 10:40am CT). No reply yet | Follow-up 12/16 if quiet |
+| 2026-12-04 | Martin Eriksen, DailyStoke | roundup list | hello@dailystoke.com | best weather apps for skiing list, OpenSnow review | Replied 12/10: likes it ("an interesting alternative to OpenSnow"), but only does paid features, EUR500 upfront. Asked how forecasts work and how accurate they are | Reply drafted 12/10 in jm Drafts (same thread): no to paid, answers how it works, no accuracy claim. Proposal 15. Justin sends or edits |
+| 2026-12-10 | Kittitas County Chamber of Commerce | widget | info@kittitascountychamber.com | /snoqualmie-pass-snow-forecast | Draft in jm Drafts | Justin sends. Follow-up 7 days after send |
+| 2026-12-10 | Washington Alpine Club (Guye Cabin) | widget | board@washingtonalpineclub.org | /snoqualmie-pass-snow-forecast | Draft in jm Drafts | Justin sends. Follow-up 7 days after send |
+| 2026-12-10 | Packwood Lodge (Frank Hotels) | widget | packwoodlodge@frankhotels.com | /white-pass-snow-forecast | Draft in jm Drafts | Justin sends. Follow-up 7 days after send |
+| 2026-12-10 | Wallace Chamber of Commerce | widget | director@wallaceidahochamber.com | /lookout-pass-snow-forecast | Draft in jm Drafts | Justin sends. Follow-up 7 days after send |
 
 ## Ready to send later (text only, not drafted)
 

@@ -1,6 +1,6 @@
 # SnowWay running list: everything we should do
 
-**Updated 2026-12-09.** One list for the season, in priority order. Claude updates it after every session.
+**Updated 2026-12-10.** One list for the season, in priority order. Claude updates it after every session.
 Owner: **J** = Justin, **C** = Claude. Step-by-step instructions for Justin's items stay in `docs/JUSTIN_TODO.md`.
 The why behind most items: `docs/marketing/2026-12-growth-plan.md`.
 
@@ -12,7 +12,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 
 | # | What | Owner | Status |
 |---|---|---|---|
-| 0 | **Growth lead agent (approved 12/8, live).** Owns the 1,000-people-by-12/31 goal (docs/marketing/goals.yml, 97 on 12/8). Runs every morning 6:30 on Justin's Mac (bin/growth-lead, launchd), review runs Mon and Thu. Runbook: docs/marketing/growth-lead.md. Week 1 plan: docs/marketing/week-2026-12-08.md. Day 1 done: 5 widget drafts, tracker, 8 opportunities, focus.md | C runs it, J approves | Live 12/8 |
+| 0 | **Growth lead agent (approved 12/8, live).** Owns the 1,000-people-by-12/31 goal (docs/marketing/goals.yml, 97 on 12/8). Runs every morning 6:30 on Justin's Mac (bin/growth-lead, launchd), review runs Mon and Thu. Runbook: docs/marketing/growth-lead.md. Week 1 plan: docs/marketing/week-2026-12-08.md. Day 1 done: 5 widget drafts, tracker, 8 opportunities, focus.md. **Review 12/10: 125 people** (crew members +12, iPhone +18 in 2 days); 15 widget pitches out or drafted, 0 replies yet; Instagram storm card not posted 2 days (0 visits); 5 scouted, 4 proposed (13 white Christmas TV pitch, 14 Android in the welcome note, 15 DailyStoke: no to the EUR500 paid feature, 16 MLK club crews), Play promotional content dropped (new apps not eligible) | C runs it, J approves | Live 12/8 |
 | 0a | **Android 2.0 and Plus on Android are live (12/9).** 3 Play products active, 15% fee enrolled, /app and /plus updated. Data safety and location declaration in review (submission 5). J: verify the bank deposit. C later: Play's edge-to-edge warnings for the next build, follow-ups (name with POST /plan, iOS jump guard, Health Connect, My Resort widget) | J then C | Live |
 | 1 | Founding membership in Stripe: Payment Link, webhook, 3 Railway variables. Confirm the terms ($19, Pro free for 2027-28 and 2028-29) | J | Built and live, hidden until set up |
 | 2 | Resend Pro upgrade ($20/mo). The free cap blocks list growth | J | Waiting |

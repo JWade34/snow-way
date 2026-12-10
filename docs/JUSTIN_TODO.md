@@ -1,16 +1,16 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-09
+Last updated: 2026-12-10
 
-## Today (from the growth lead, Wed 12/9)
+## Today (from the growth lead, Thu 12/10, review)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-09.md, also in jm Drafts).
-Goal: 95 of 1,000. Checkpoint Mon 12/14: 200 (need 21 a day, doing about 9).
-- [ ] **Post the storm card tonight, about 6pm Pacific (5 min).** Yesterday's link got 0 visits. Image: https://snowway.app/social/storm.png (open right before posting). Story link: https://snowway.app/where-is-it-snowing?utm_source=instagram&utm_medium=social&utm_campaign=storm-1209 . Caption: "Storm call. Timberline is set for 41" this week, 14" on Friday alone. Mt. Baker and Mt. Hood Meadows 34" each. Live list in bio. Who's calling in sick Friday?"
-- [ ] **Send the 5 widget drafts in jm Drafts (5 min):** Silverton Avalanche School, 10th Mountain Huts (Shrine Mountain Inn), Valdez visitors bureau, Alaska Avalanche Information Center, Teton Backcountry Guides.
-- [ ] **Approve or skip opportunities (2 min):** reply "approve 1, 9, 10" or similar. #10 (PNW storm pitch) only works this week. docs/marketing/opportunities.md
-- [x] Yesterday: the 5 widget pitches went out 12/8.
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-10.md, also in jm Drafts).
+Goal: 125 of 1,000. Checkpoint Mon 12/14: 200 (need 19 a day, doing about 13).
+- [ ] **Post the storm card tonight, about 6pm Pacific (5 min).** Image: https://snowway.app/social/storm.png (open right before posting). Link: https://snowway.app/where-is-it-snowing?utm_source=instagram&utm_medium=social&utm_campaign=storm-1210 . Caption: "Mt. Baker is set for 59 inches this week. White Pass, Timberline and Snoqualmie get 18 each this weekend. Live list in bio. Who's going?" If posting isn't happening, reply "no social" and the agent stops asking.
+- [ ] **Send the 5 drafts in jm Drafts (5 min):** DailyStoke reply (says no to their EUR500 paid feature; edit if you want to pay), Kittitas County Chamber, Washington Alpine Club, Packwood Lodge, Wallace Chamber.
+- [ ] **Approve or skip (2 min):** reply "approve 13, 1, 9" or similar. 13 (white Christmas TV pitch) must start by 12/14. All in docs/marketing/opportunities.md (1, 9, 10, 13 to 16 open).
+- [x] Yesterday: the 5 widget pitches went out 12/9.
 
 ## Do now (highest payoff first)
 

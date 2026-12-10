@@ -1,10 +1,10 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-08.
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-10 (Thursday review).
 
 ## Why
-Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 97. Signups beat traffic right now:
+Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 125 (12/10). Signups beat traffic right now:
 a change that turns visitors into email signups or app installs is worth more than a new page this month.
 
 ## This week (12/8 to 12/14), in order
@@ -20,6 +20,17 @@ a change that turns visitors into email signups or app installs is worth more th
 3. **AI citation gaps that match pages we already have:** "ikon vs epic pass which is better", "which ski resorts are
    on the epic pass", "mammoth mountain snow forecast", "park city snow forecast this week", "vail snow forecast".
 4. **Index check on 12/14** for the 12/5 to 12/7 pushes (0 of 8 drive routes seen in search so far).
+
+5. **Christmas pages, before the window closes (new 12/10).** Christmas searches peak now and end 12/25
+   ("will it snow on christmas": 14,800 Google searches in Dec 2025, 720 in Jan; DataForSEO). Our Christmas pages get
+   impressions and no signups: /best-ski-resorts-for-christmas (371 impressions, 0 signups), /christmas-in-lake-tahoe
+   (position 6.6, 369 impressions, 0 signups), /guides/holiday-ski-trips (490 impressions). All `guard: auto`. Put
+   `shared/calendar_cta` right after the short answer where it sits lower down. /white-christmas-odds is `blocked`;
+   leave it.
+6. **Android is live (12/9).** Checked 12/10: no page views say "coming soon" or iPhone only. Where a page shows
+   only the App Store badge, add the Google Play badge next to it.
+
+Done since 12/8: winter town pages got the calendar box after the short answer (12/9, measure 12/16).
 
 ## Not this week
 New page types with no signup path. Gear pages. Anything that needs a new data source.
