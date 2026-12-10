@@ -4,7 +4,10 @@ class AppStoreConnectTest < ActiveSupport::TestCase
   DOWNLOADS = "Date\tApp Name\tDownload Type\tSource Type\tCampaign\tTerritory\tCounts\n" \
               "2026-12-01\tSnowWay\tFirst-time download\tApp Store search\t-\tUS\t3\n" \
               "2026-12-01\tSnowWay\tFirst-time download\tWeb referrer\tikon\tUS\t2\n" \
-              "2026-12-01\tSnowWay\tRedownload\tApp Store browse\t-\tCA\t1\n"
+              "2026-12-01\tSnowWay\tRedownload\tApp Store browse\t-\tCA\t1\n" \
+              "2026-12-01\tSnowWay\tAuto-update\tApp Store browse\t-\tUS\t7\n" \
+              "2026-12-01\tSnowWay\tManual update\tApp Store browse\t-\tUS\t2\n" \
+              "2026-12-01\tSnowWay\tRestore\tApp Store browse\t-\tUS\t1\n"
   ENGAGEMENT = "Date\tApp Name\tEvent\tSource Type\tCounts\tUnique Counts\n" \
                "2026-12-01\tSnowWay\tImpression\tApp Store search\t40\t30\n" \
                "2026-12-01\tSnowWay\tPage view\tWeb referrer\t9\t8\n" \
@@ -25,6 +28,16 @@ class AppStoreConnectTest < ActiveSupport::TestCase
     AppStoreStat.store!(rows.map { |(date, metric, dimension), value| { date:, metric:, dimension:, value: } })
     assert_equal({ "first_downloads" => 5, "redownloads" => 1, "impressions" => 40, "page_views" => 9 }, AppStoreStat.sums(day..day))
     assert_equal [ [ "App Store search", 3 ], [ "Web referrer", 2 ] ], AppStoreStat.breakdown(day..day, "first_downloads", "source")
+  end
+
+  test "overlapping daily files: each date comes from the newest file, never summed" do
+    d1, d2 = Date.new(2026, 12, 8), Date.new(2026, 12, 9)
+    older = { [ d1, "first_downloads", "" ] => 14 }
+    newer = { [ d1, "first_downloads", "" ] => 15, [ d2, "first_downloads", "" ] => 14 }
+    rows = AppStoreConnect.newest_per_date([ [ "2026-12-10", newer ], [ "2026-12-09", older ] ])
+    assert_equal 15, rows[[ d1, "first_downloads", "" ]]
+    assert_equal 14, rows[[ d2, "first_downloads", "" ]]
+    assert_equal 2, rows.size
   end
 
   test "the sync does nothing until the key is set" do

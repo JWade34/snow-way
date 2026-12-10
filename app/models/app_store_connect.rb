@@ -29,24 +29,41 @@ class AppStoreConnect
   def self.configured? = %w[ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY].all? { |k| ENV[k].present? }
 
   # Rows for AppStoreStat.store!, from the daily report files Apple has made (last `instances` days).
+  # Apple's daily files overlap: a day shows up again in the next day's file. Each date's numbers come from the
+  # newest file that has that date, never the sum of both (summing doubled the counts until 12/10/2026).
   def daily_rows(instances: 14)
     request_id = report_request_id
-    rows = Hash.new(0)
+    rows = {}
     REPORTS.each do |kind, name|
       report = get("/v1/analyticsReportRequests/#{request_id}/reports", "filter[name]" => name)["data"]&.first or next
-      get("/v1/analyticsReports/#{report["id"]}/instances", "filter[granularity]" => "DAILY", "limit" => instances)["data"].to_a.each do |instance|
+      files = get("/v1/analyticsReports/#{report["id"]}/instances", "filter[granularity]" => "DAILY", "limit" => instances)["data"].to_a.map do |instance|
+        tally = Hash.new(0)
         get("/v1/analyticsReportInstances/#{instance["id"]}/segments")["data"].to_a.each do |segment|
-          self.class.public_send(:"tally_#{kind}", download(segment.dig("attributes", "url")), rows)
+          self.class.public_send(:"tally_#{kind}", download(segment.dig("attributes", "url")), tally)
         end
+        [ instance.dig("attributes", "processingDate").to_s, tally ]
       end
+      rows.merge!(self.class.newest_per_date(files))
     end
     rows.map { |(date, metric, dimension), value| { date:, metric:, dimension:, value: } }
+  end
+
+  # [[processing_date, { [date, metric, dimension] => n }], ...] into one hash where each date's rows come only
+  # from the newest file containing that date.
+  def self.newest_per_date(files)
+    newest = {}
+    files.sort_by(&:first).each do |_, tally|
+      tally.keys.map(&:first).uniq.each { |date| newest[date] = tally }
+    end
+    newest.flat_map { |date, tally| tally.select { |(d, _, _), _| d == date }.to_a }.to_h
   end
 
   # Apple file rows (tab separated, with a header) into { [date, metric, dimension] => count }.
   def self.tally_downloads(tsv, rows)
     each_row(tsv) do |r, date, count|
-      metric = r["download type"].to_s.downcase.include?("redownload") ? "redownloads" : "first_downloads"
+      # Only real downloads. The same file also lists auto-updates, manual updates and restores (counted as
+      # first-time downloads until 12/10/2026).
+      metric = { "first-time download" => "first_downloads", "redownload" => "redownloads" }[r["download type"].to_s.strip.downcase] or next
       add(rows, date, metric, count, r)
     end
   end

@@ -9,7 +9,13 @@ class AppStoreSyncJob < ApplicationJob
 
   def perform
     return unless AppStoreConnect.configured?
-    rows = AppStoreStat.store!(AppStoreConnect.new.daily_rows)
+    fresh = AppStoreConnect.new.daily_rows
+    # Replace each synced day whole, so a split that no longer exists (e.g. one that came only from updates,
+    # which stopped counting 12/10/2026) doesn't linger.
+    rows = AppStoreStat.transaction do
+      AppStoreStat.where(date: fresh.map { |r| r[:date] }.uniq).delete_all if fresh.any?
+      AppStoreStat.store!(fresh)
+    end
     message = rows.zero? ? "connected, waiting for Apple's first daily reports (usually 1 to 2 days)" : "#{rows} rows"
     Rails.cache.write(STATUS_KEY, { "at" => Time.current, "ok" => true, "message" => message })
   rescue StandardError => e
