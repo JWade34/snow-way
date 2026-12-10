@@ -31,7 +31,10 @@ moves that number, and how soon.
    put it in jm Gmail Drafts through the hub (`POST https://justinmckelvey.com/agent/v1/mail/drafts`, bearer from
    `~/.config/mckelvey/agent_api_token`, JSON `inbox: jm, to, subject, body`; the hub adds his signature), log it in the tracker with a follow-up date. Up to 5 new drafts and all due follow-ups a day.
 2. **Social and sharing.** Which card to post today (storm, weekend, pass, crew), where, when, the caption and the
-   tagged link. Short-video scripts on storm days. Reddit drafts stay manual (domain-ban risk). Measure each post by
+   tagged link. Post 7 days a week: weekends are when people ski and plan the next trip. Weekend default: Sat 9am a
+   powder or first-timer tip card, Sun 9am a trip or family tip card (evergreen, so the Thursday review can prepare
+   them), plus a storm card any day a storm qualifies. Cards: snowway.app/social/tip.png?slug=<slug> (slugs in
+   db/social_tips.yml). Short-video scripts on storm days. Reddit drafts stay manual (domain-ban risk). Measure each post by
    its utm link.
 3. **Search and AI (SEO, GEO, AEO).** The Monday loop and the daily content routine do the page work. The agent checks
    it: new pages indexed (loop.json `initiatives`), rankings moved, AI citations per engine (loop.json `ai.citations`,

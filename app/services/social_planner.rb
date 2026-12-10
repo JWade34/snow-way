@@ -1,10 +1,11 @@
 # Plans a week of social posts (Mountain time). Safe to run repeatedly: existing slots are left alone.
 #   Every day 8am: snow report story (daily snow report)
 #   Mon 11am: family tip · Wed 11am: gear or trip tip · Thu 8am: weekly snow report post · Sat 9am: first-timer or powder tip
+#   Sun 9am: trip or family tip (weekends are when people ski and plan the next trip)
 class SocialPlanner
   ZONE = "America/Denver".freeze
-  TIP_SLOTS = { 1 => %w[family], 3 => %w[gear trip], 6 => %w[beginner powder trip] }.freeze
-  TIP_HOUR = { 1 => 11, 3 => 11, 6 => 9 }.freeze
+  TIP_SLOTS = { 0 => %w[trip family], 1 => %w[family], 3 => %w[gear trip], 6 => %w[beginner powder trip] }.freeze
+  TIP_HOUR = { 0 => 9, 1 => 11, 3 => 11, 6 => 9 }.freeze
 
   def self.plan_week!(start = Time.find_zone(ZONE).today)
     new.plan!(start, 7)

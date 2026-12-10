@@ -333,11 +333,12 @@ class GrowthTest < ActionDispatch::IntegrationTest
       assert_equal 7, SocialPost.where(kind: "report", format: "story").count
       assert_equal 1, SocialPost.where(kind: "report", format: "post").count
       tips = SocialPost.where(kind: "tip").order(:scheduled_for)
-      assert_equal 3, tips.count
-      assert_equal "family", tips.first.tip["category"]
-      assert_equal 3, tips.map(&:tip_slug).uniq.size
+      assert_equal 4, tips.count, "Sunday, Monday, Wednesday and Saturday"
+      assert_equal "trip", tips.first.tip["category"]
+      assert tips.first.scheduled_for.sunday?
+      assert_equal 4, tips.map(&:tip_slug).uniq.size
       SocialPlanner.plan_week!
-      assert_equal 11, SocialPost.count, "re-running doesn't duplicate"
+      assert_equal 12, SocialPost.count, "re-running doesn't duplicate"
       assert_includes tips.first.caption_text, "snowway.app/guides/"
       get "/admin/social", headers: @auth
       assert_response :success
