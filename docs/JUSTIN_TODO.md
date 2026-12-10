@@ -18,7 +18,7 @@ Goal: 95 of 1,000. Checkpoint Mon 12/14: 200 (need 21 a day, doing about 9).
 - [x] **Plus on Android is live (2026-12-10).** Merchant account set up (Justin). Claude made the 3 products in Play Console, all Active: yearly $14.99 with a 7-day free trial for new subscribers, founding lifetime $39.99, Trip Pass $4.99 (US prices; Play set the other countries).
 - [ ] **Google Play, 4 small things left (about 10 min).**
   1) **Verify the bank account.** Play Console > Payments profile says "Verify Checking 7455". Google sends a small test deposit; enter the amount when it shows up. Until then Google can't pay you out (sales still work).
-  2) **Enroll in the 15% fee.** Same page, "Enroll for the 15% service fee": create the account group and accept the terms. Without it Google keeps 30% instead of 15% of Plus sales.
+  2) [x] **15% fee: enrolled 2026-12-09.**
   3) **Send the data safety update (1 click).** Publishing overview > "Submit 1 change for review" > Send. Claude filled it in; still not sent as of 12/10.
   4) **Content rating.** Policy > App content > Content rating still shows Dec 4. Edit, same answers as before, but **Yes to digital purchases**. Submit.
 - [ ] **Say "ship the website" (Claude).** Branch `android-2-web`: /app says the Android app has the tracker, crews and widgets; /plus says Plus is on Android at the same prices. Tests and phone screenshots pass. These are guarded pages, so they wait for your OK.
