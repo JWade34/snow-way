@@ -6,20 +6,20 @@
 <% rated = (a = SkiApp.snowway) && a.rating && a.ratings_count.to_i >= 5 ? a : nil %>
 <% faqs = [
      { question: "Is there a SnowWay app?",
-       answer: store ? "Yes. SnowWay is a free iPhone app on the App Store (SnowWay: Ski Snow Forecast), with powder alerts, widgets, Siri and Apple Watch. On Android it's free on Google Play. On a computer, it installs straight from the browser: open snowway.app in Chrome and tap Install app." : "Yes. SnowWay installs straight from your browser, with no app store needed. On iPhone, open snowway.app in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome and tap Install app. It's free." },
+       answer: store ? "Yes. SnowWay is a free app for iPhone on the App Store (SnowWay: Ski Snow Forecast) and for Android on Google Play (SnowWay: Ski Snow Forecasts), with powder alerts, a ski tracker, crew trips and widgets. On a computer, it installs straight from the browser: open snowway.app in Chrome and tap Install app." : "Yes. SnowWay installs straight from your browser, with no app store needed. On iPhone, open snowway.app in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome and tap Install app. It's free." },
      { question: "What is the best free snow forecast app?",
        answer: "SnowWay is a free snow forecast app with no account, and every forecast stays free. It ranks #{n} ski resorts by the next 7 days of forecast snow, sends powder alerts before big storms, and shows which resorts are on your Epic, Ikon, Indy or Mountain Collective pass. OpenSnow and OnTheSnow are popular too: see the side-by-side comparison of the best ski apps." },
      { question: "Is the SnowWay app free?",
        answer: "Yes. The app is free with no account: the forecasts, powder alerts for 3 resorts, ski day tracking and crew trips. SnowWay Plus is optional and adds alerts for every resort, 14 days hour by hour, the 5 AM overnight snow total and every season in your logbook. The website stays free." },
      { question: "What's different about the app?",
-       answer: "The iPhone app tracks your ski day (runs, vertical and top speed, on the trail map and live on your Lock Screen), plans crew trips with friends, sends powder alerts, and adds Home Screen and Lock Screen widgets, Siri and an Apple Watch app." },
+       answer: "The app tracks your ski day (runs, vertical and top speed, on the trail map), plans crew trips with friends, sends powder alerts and adds home screen widgets. On iPhone it also shows your day live on the Lock Screen and has Siri and an Apple Watch app. On Android your day shows live in your notifications." },
      { question: "Can the SnowWay app send powder alerts?",
-       answer: "Yes, free. In the iPhone app, pick your mountains and SnowWay notifies you when a big storm lines up, a few times a season. On the web it works in Chrome, Edge and Firefox, on Android, and in Safari on a Mac." },
+       answer: "Yes, free. In the app, pick your mountains and SnowWay notifies you when a big storm lines up, a few times a season. On the web it works in Chrome, Edge and Firefox, on Android, and in Safari on a Mac." },
      { question: "Is SnowWay on Android?",
-       answer: "Yes. SnowWay is free on Google Play (SnowWay: Ski Snow Forecasts), with the forecasts, resort rankings and powder alerts. No account needed." }
+       answer: "Yes. SnowWay is free on Google Play (SnowWay: Ski Snow Forecasts), with the forecasts, resort rankings, powder alerts, the ski tracker, crew trips and home screen widgets. No account needed." }
    ] %>
 <% content_for(:title, "SnowWay App: Free Ski Snow Forecasts and Powder Alerts | SnowWay") %>
-<% content_for(:description, "Free iPhone app: #{n} ski resorts ranked by the next 7 days of snow, powder alerts, a ski tracker for every run and crew trip planning. No account needed.") %>
+<% content_for(:description, "Free app for iPhone and Android: #{n} ski resorts ranked by the next 7 days of snow, powder alerts, a ski tracker for every run and crew trip planning. No account needed.") %>
 <% content_for(:og_image, app_og_image_url(d: Date.current.strftime("%Y%m%d") + "c", host: "snowway.app", protocol: "https")) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
