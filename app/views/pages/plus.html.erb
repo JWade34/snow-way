@@ -1,10 +1,10 @@
 <%# SnowWay Plus: what it costs and what it adds. Prices from the US App Store listing (In-App Purchases), checked
     2026-12-09: Plus yearly $14.99 (7-day free trial), Plus Trip Pass $4.99 (7 days), Plus founding lifetime $39.99.
-    Features match PlusCompare in mobile/ios/App/App/Native/Plus.swift. The Android app never shows a way to buy
-    (Google Play billing rules). -%>
+    Google Play has the same 3 products (app.snowway.plus.*). BEFORE MERGING: check the Play prices match and set the
+    date below. Features match PlusCompare in mobile/ios/App/App/Native/Plus.swift and Plus.kt on Android. -%>
 <% n = Resort.count %>
 <% store = AppLinks.app_store_url("web-plus") %>
-<% in_ios_app = native_app? && !android_app? %>
+<% play = AppLinks.play_store_url("web-plus") %>
 <% rows = [
      ["Every resort ranked by the next 7 days of snow", "✓", "✓"],
      ["7-day forecast and snow map", "✓", "✓"],
@@ -21,22 +21,22 @@
      { question: "Is SnowWay free?",
        answer: "Yes. Every forecast and resort ranking is free with no account, on snowway.app and in the apps. The free app also has powder alerts for 3 resorts, crews and trip planning, and ski day tracking. Plus is optional." },
      { question: "How much is SnowWay Plus?",
-       answer: "$14.99 a year with a 7-day free trial, a $4.99 Trip Pass that gives you Plus for 7 days with no subscription, or $39.99 one time for founding lifetime Plus. Those are US App Store prices; other countries show their own." },
+       answer: "$14.99 a year with a 7-day free trial, a $4.99 Trip Pass that gives you Plus for 7 days with no subscription, or $39.99 one time for founding lifetime Plus. Those are US prices on the App Store and Google Play; other countries show their own." },
      { question: "What does SnowWay Plus add?",
        answer: "Powder alerts for every resort you follow (free covers 3), your own snowfall threshold per resort from 2 to 24 inches, a 5 AM alert when snow piled up overnight, the forecast hour by hour for 14 days (free shows 3), and every ski day kept for good (free keeps your last 7)." },
      { question: "Is there a free trial?",
-       answer: "Yes. The yearly plan starts with 7 days free. The app reminds you 2 days before the trial ends, and you can cancel any time in your Apple ID settings." },
+       answer: "Yes. The yearly plan starts with 7 days free. The iPhone app reminds you 2 days before the trial ends. You can cancel any time in your Apple ID settings on iPhone, or in Google Play > Payments & subscriptions on Android." },
      { question: "What is the Trip Pass?",
        answer: "Plus for 7 days for $4.99, made for a single ski trip. It doesn't renew, so there's nothing to cancel." },
      { question: "Is SnowWay Plus on Android?",
-       answer: "Not yet. Plus is in the iPhone app today. The Android app on Google Play has the free forecasts, rankings and powder alerts." }
+       answer: "Yes. Plus is in the Android app on Google Play at the same prices. Open SnowWay, tap your profile, then SnowWay Plus." }
    ] %>
 <% content_for(:title, "SnowWay Plus: Price, Free Trial and What You Get | SnowWay") %>
 <% content_for(:description, "SnowWay is free. Plus is $14.99 a year with a 7-day free trial, or a $4.99 Trip Pass: powder alerts for every resort, 14 days hour by hour and every ski day kept.") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "Product", "@id" => "https://snowway.app/plus#product", "name" => "SnowWay Plus",
-          "description" => "Optional upgrade in the SnowWay iPhone app: powder alerts for every resort, your own snowfall threshold, a 5 AM overnight snow alert, 14-day hourly forecasts and every ski day kept.",
+          "description" => "Optional upgrade in the SnowWay app for iPhone and Android: powder alerts for every resort, your own snowfall threshold, a 5 AM overnight snow alert, 14-day hourly forecasts and every ski day kept.",
           "brand" => { "@type" => "Brand", "name" => "SnowWay" }, "url" => "https://snowway.app/plus",
           "offers" => [
             { "@type" => "Offer", "name" => "Plus yearly", "price" => "14.99", "priceCurrency" => "USD", "availability" => "https://schema.org/InStock", "url" => "https://snowway.app/plus" },
@@ -73,13 +73,11 @@
       </div>
     </div>
 
-    <% if android_app? %>
-      <p class="text-slate-300 mt-6">Plus is in the iPhone app today. Everything on this page marked free is already yours here.</p>
-    <% elsif in_ios_app %>
+    <% if native_app? %>
       <p class="text-slate-300 mt-6">Get Plus in this app: tap your profile, then <strong class="text-white">SnowWay Plus</strong>.</p>
     <% elsif store %>
       <a href="<%= store %>" data-placement="plus_page_store" class="mt-6 flex items-center justify-center gap-3 bg-white text-slate-900 font-extrabold text-lg rounded-2xl px-6 py-4 no-underline hover:bg-cyan-50 transition">Try Plus free in the iPhone app</a>
-      <p class="text-sm text-slate-400 mt-2 text-center">Download SnowWay free, then tap your profile and SnowWay Plus.</p>
+      <p class="text-sm text-slate-400 mt-2 text-center">On Android, get SnowWay free <a href="<%= play %>" data-placement="plus_page_play" class="text-cyan-300 underline underline-offset-2">on Google Play</a>. Then tap your profile and SnowWay Plus.</p>
     <% end %>
 
     <h2 class="text-2xl font-extrabold mt-12 mb-4">Free vs Plus</h2>
@@ -95,7 +93,7 @@
         <% end %>
       </tbody>
     </table>
-    <p class="text-sm text-slate-400 mt-3">The website stays free. US App Store prices as of December 9, 2026.</p>
+    <p class="text-sm text-slate-400 mt-3">The website stays free. US App Store and Google Play prices as of DATE_TO_SET.</p>
 
     <div class="mt-12"><%= render "shared/faq", faqs: faqs, heading: "SnowWay Plus questions" %></div>
 
