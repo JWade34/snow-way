@@ -51,7 +51,7 @@ class SocialPost < ApplicationRecord
     top = data["top"].first(5).select { |r| r["inches"].to_f > 0 }
     return "Quiet week in the forecast. We'll call the next storm as soon as it lines up. Live rankings: link in bio.\n\n#{HASHTAGS["report"]}" if top.empty?
     lines = top.each_with_index.map { |r, i| "#{i + 1}. #{r["name"]} (#{r["region"]}) #{r["inches"].to_f.round}\"" }
-    "Where it's dumping this week ❄️\n\n#{lines.join("\n")}\n\n7-day mid-mountain forecasts, updated every 6 hours. Full list: link in bio (snowway.app/powder-report).\n\n#{HASHTAGS["report"]}"
+    "Where it's dumping this week ❄️ The ski resorts with the most snow in the 7-day forecast:\n\n#{lines.join("\n")}\n\nMid-mountain snow forecasts, updated every 6 hours. Send this to whoever you ski with. Full list: link in bio (snowway.app/powder-report).\n\n#{HASHTAGS["report"]}"
   end
 
   # Link to post with a share card. The UTM tags show in PostHog which card brought the visit.
@@ -88,6 +88,6 @@ class SocialPost < ApplicationRecord
 
   def self.tip_caption(tip)
     return "" unless tip
-    "#{tip["headline"]}\n\n#{tip["bullets"].map { |b| "• #{b}" }.join("\n")}\n\nSave this for your next trip. Full guide: snowway.app/guides/#{tip["guide"]} (link in bio)\n\n#{HASHTAGS.fetch(tip["category"], HASHTAGS["trip"])}"
+    "#{tip["headline"]}\n\n#{tip["bullets"].map { |b| "• #{b}" }.join("\n")}\n\nSave this for your next trip, and send it to whoever you ski with. Full guide: snowway.app/guides/#{tip["guide"]} (link in bio)\n\n#{HASHTAGS.fetch(tip["category"], HASHTAGS["trip"])}"
   end
 end
