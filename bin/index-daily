@@ -11,6 +11,10 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 CONF="$HOME/.config/snowway"
+
+# Long-lived sign-in for unattended runs (made once with `claude setup-token`, saved to $CONF/claude_token).
+# The normal login expires every few weeks and would stop this job silently.
+if [ -s "$CONF/claude_token" ]; then export CLAUDE_CODE_OAUTH_TOKEN="$(cat "$CONF/claude_token")"; fi
 QUEUE="$CONF/index-queue.txt"
 DONE="$CONF/index-done.log"
 TODAY="$(date +%F)"
