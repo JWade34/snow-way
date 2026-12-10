@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_120000) do
   create_table "affiliate_clicks", force: :cascade do |t|
     t.string "page_path", null: false
     t.string "merchant", null: false
@@ -159,6 +159,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
     t.datetime "updated_at", null: false
     t.index ["occurred_at"], name: "index_email_events_on_occurred_at"
     t.index ["resend_id", "event"], name: "index_email_events_on_resend_id_and_event"
+  end
+
+  create_table "forecast_snapshots", force: :cascade do |t|
+    t.integer "resort_id", null: false
+    t.date "issued_on", null: false
+    t.date "valid_on", null: false
+    t.integer "lead_days", null: false
+    t.decimal "snowfall_inches", precision: 5, scale: 1
+    t.decimal "snowfall_summit_inches", precision: 5, scale: 1
+    t.integer "temp_high_f"
+    t.integer "temp_low_f"
+    t.datetime "fetched_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["resort_id", "issued_on", "valid_on"], name: "index_forecast_snapshots_unique", unique: true
+    t.index ["resort_id"], name: "index_forecast_snapshots_on_resort_id"
+    t.index ["valid_on", "lead_days"], name: "index_forecast_snapshots_on_valid_on_and_lead_days"
   end
 
   create_table "forecaster_takes", force: :cascade do |t|
@@ -374,6 +391,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
     t.index ["resort_id"], name: "index_snow_forecasts_on_resort_id"
   end
 
+  create_table "snow_observations", force: :cascade do |t|
+    t.integer "resort_id", null: false
+    t.date "observed_on", null: false
+    t.string "source", null: false
+    t.string "station_id", null: false
+    t.decimal "snow_depth_in", precision: 5, scale: 1
+    t.decimal "swe_in", precision: 5, scale: 1
+    t.decimal "new_snow_in", precision: 5, scale: 1
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["resort_id", "observed_on"], name: "index_snow_observations_on_resort_id_and_observed_on", unique: true
+    t.index ["resort_id"], name: "index_snow_observations_on_resort_id"
+  end
+
   create_table "social_posts", force: :cascade do |t|
     t.string "kind", null: false
     t.string "tip_slug"
@@ -453,6 +484,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
   add_foreign_key "crew_ski_days", "crew_members"
   add_foreign_key "crew_ski_days", "resorts"
   add_foreign_key "crews", "resorts", column: "home_resort_id"
+  add_foreign_key "forecast_snapshots", "resorts"
   add_foreign_key "live_activities", "resorts"
   add_foreign_key "push_subscriptions", "crews"
   add_foreign_key "resort_visits", "resorts"
@@ -461,6 +493,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_07_120000) do
   add_foreign_key "ride_tags", "crew_ski_days"
   add_foreign_key "ride_tags", "crews"
   add_foreign_key "snow_forecasts", "resorts"
+  add_foreign_key "snow_observations", "resorts"
   add_foreign_key "subscribers", "resorts"
   add_foreign_key "trip_rsvps", "crew_members"
   add_foreign_key "trip_rsvps", "trips"

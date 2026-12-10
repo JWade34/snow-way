@@ -63,6 +63,10 @@ production:
     command: "GrowthMailer.weekly.deliver_now"
     queue: default
     schedule: every monday at 7am America/Denver
+  forecast_verification:
+    class: ForecastVerificationJob
+    queue: default
+    schedule: every day at 7:20am America/Denver
   powder_report_snapshot:
     class: PowderReportSnapshotJob
     queue: default
