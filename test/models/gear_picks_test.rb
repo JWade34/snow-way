@@ -10,4 +10,11 @@ class GearPicksTest < ActiveSupport::TestCase
     assert_nil GearPicks.for_guide("best-heated-socks")
     assert_equal GearPicks::LEARN, GearPicks.for_guide("how-to-ski")
   end
+
+  test "general rows sell gifts until Dec 21, then go back to ski day essentials" do
+    assert_equal GearPicks::GIFTS, GearPicks.winter(Date.new(2026, 12, 21))
+    assert_equal GearPicks::WINTER, GearPicks.winter(Date.new(2026, 12, 22))
+    assert_equal GearPicks::WINTER, GearPicks.winter(Date.new(2027, 1, 15))
+    assert Guide.find(GearPicks::GIFTS.guide[1])
+  end
 end

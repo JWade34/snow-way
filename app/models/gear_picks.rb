@@ -28,6 +28,12 @@ module GearPicks
                     items: [ [ "Cross-country ski gloves", "cross country ski gloves" ], [ "Merino base layers", "merino base layer" ], [ "Wool hats", "wool beanie" ], [ "Hand warmers", "hand warmers" ] ],
                     guide: [ "Best base layers", "best-base-layer-for-skiing" ])
 
+  # Through Dec 21 (about the last day Amazon ships in time for Christmas) the general rows sell gifts instead.
+  GIFTS = Pick.new(heading: "Last-minute ski gifts",
+                   items: [ [ "Heated socks", "heated socks" ], [ "Rechargeable hand warmers", "rechargeable hand warmers" ], [ "Ski goggles", "ski goggles" ], [ "Ski stocking stuffers", "ski stocking stuffers" ] ],
+                   guide: [ "Gifts for skiers", "gifts-for-skiers" ])
+  GIFT_SEASON = [ 11, 20 ]..[ 12, 21 ] # [month, day], inclusive
+
   GUIDES = {
     LEARN => %w[how-to-ski how-to-snowboard how-to-ski-moguls how-to-stop-on-skis how-to-carve-on-a-snowboard ski-lessons-for-adults
                 ski-trail-ratings ski-terms goofy-vs-regular freestyle-vs-freeride-snowboarding camber-vs-rocker skiing-vs-snowboarding rent-or-buy-ski-gear],
@@ -52,7 +58,8 @@ module GearPicks
     Pick.new(heading: set.title, items: set.items, guide: [ set.guide_label, set.guide_slug ])
   end
 
-  def winter = WINTER
+  def winter(today = Date.current) = gift_season?(today) ? GIFTS : WINTER
+  def gift_season?(today = Date.current) = GIFT_SEASON.cover?([ today.month, today.day ])
   def travel = TRAVEL
   def powder = POWDER
   def snowmobile = SNOWMOBILE
