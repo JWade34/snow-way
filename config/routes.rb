@@ -167,7 +167,7 @@ Rails.application.routes.draw do
   post "webhooks/resend" => "webhooks/resend#create", as: :resend_webhook
   post "webhooks/stripe" => "webhooks/stripe#create", as: :stripe_webhook
   get "founding-member" => "pages#founding_member", as: :founding_member
-  get "founding-member/thanks" => "pages#founding_member_thanks", as: :founding_member_thanks
+  get "founding-member/thanks", to: redirect("/founding-member", status: 301) # old Stripe return page
   get "feed.xml" => "feeds#show", as: :feed
   get "llms.txt" => "llms#index", defaults: { format: :text }
   get "llms-full.txt" => "llms#full", defaults: { format: :text }

@@ -18,6 +18,6 @@
     <% end %>
   </div>
   <% if FoundingOffer.enabled? %>
-    <p class="text-slate-400 mt-2"><%= link_to "Become a founding member", founding_member_path(from: placement), class: "text-cyan-300 underline underline-offset-2" %> and get SnowWay Pro free when it launches.</p>
+    <p class="text-slate-400 mt-2"><%= link_to "Become a founding member", founding_member_path(from: placement), class: "text-cyan-300 underline underline-offset-2" %>: SnowWay Plus for good, <%= FoundingOffer.price %> once.</p>
   <% end %>
 </div>

@@ -1,15 +1,15 @@
 <% content_for(:title, "Become a SnowWay Founding Member | SnowWay") %>
-<% content_for(:description, "SnowWay is free. Founding members chip in once, get SnowWay Pro free for its first two seasons, and get new features first.") %>
+<% content_for(:description, "SnowWay is free. Founding members pay $39.99 once in the iPhone or Android app and get SnowWay Plus for good: alerts for every resort, 14-day hourly forecasts, every ski day kept.") %>
 <% content_for(:hide_promo, "1") %>
 
 <div class="min-h-screen">
   <%= render "shared/header" %>
   <main id="main" class="max-w-2xl mx-auto px-4 sm:px-6 py-10">
     <p class="text-cyan-300 text-xs font-bold uppercase tracking-widest mb-2">Founding members</p>
-    <h1 class="text-3xl md:text-4xl font-extrabold leading-tight mb-4">Help build SnowWay, and get Pro free when it launches</h1>
+    <h1 class="text-3xl md:text-4xl font-extrabold leading-tight mb-4">Become a founding member: SnowWay Plus for good, <%= FoundingOffer.price %> once</h1>
     <div class="flex items-center gap-4 mb-6">
       <%= image_tag "justin-chairlift-storm.webp", alt: "Justin McKelvey on a chairlift in a snowstorm", width: 64, height: 64, class: "w-16 h-16 rounded-full object-cover shrink-0 ring-2 ring-cyan-400/50" %>
-      <p class="text-slate-300 leading-relaxed">I'm Justin. I built SnowWay so finding the deep days takes one app, not ten tabs. Forecasts and powder alerts stay free. Founding members chip in once to help me build what's next.</p>
+      <p class="text-slate-300 leading-relaxed">I'm Justin. I built SnowWay so finding the deep days takes one app, not ten tabs. Forecasts and powder alerts stay free. Founding members pay once, get Plus for good, and help me build what's next.</p>
     </div>
 
     <section class="bg-slate-800/40 border border-cyan-500/30 rounded-2xl p-5 sm:p-6 mb-8">
@@ -19,27 +19,18 @@
           <li class="flex gap-3 text-slate-200"><span class="text-cyan-300 font-bold" aria-hidden="true">✓</span><span><%= perk %></span></li>
         <% end %>
       </ul>
-      <% if android_app? %>
-        <p class="text-slate-300">Founding memberships are not available in the Android app.</p>
-      <% elsif native_app? %>
-        <p class="text-slate-300">In the iPhone app, SnowWay Plus is in your profile (tap your photo at the top of any tab).</p>
-      <% elsif FoundingOffer.enabled? %>
-        <div data-tip-jar>
-          <a href="<%= FoundingOffer.checkout_url(placement: params[:from].presence || "page") %>" target="_blank" rel="noopener" data-tip="founding" data-placement="<%= params[:from].presence || "page" %>"
-             class="block bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-extrabold text-lg rounded-2xl py-4 text-center no-underline transition">Become a founding member<%= " for #{FoundingOffer.price}" if FoundingOffer.price %></a>
-          <p class="text-slate-400 text-sm mt-3 text-center">One payment, no subscription. Secure checkout by Stripe.</p>
-        </div>
+      <% if native_app? %>
+        <p class="text-slate-300">In this app: tap your profile, then <strong class="text-white">SnowWay Plus</strong>, then <strong class="text-white">Founding lifetime</strong>.</p>
       <% else %>
-        <p class="text-slate-400">Founding memberships open soon.</p>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <% if (ios = AppLinks.app_store_url("web-founding")) %><a href="<%= ios %>" data-placement="founding_ios" class="block bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-extrabold rounded-2xl py-4 text-center no-underline transition">Get it on iPhone</a><% end %>
+          <a href="<%= AppLinks.play_store_url("web-founding") %>" data-placement="founding_android" class="block bg-white hover:bg-cyan-50 text-slate-900 font-extrabold rounded-2xl py-4 text-center no-underline transition">Get it on Android</a>
+        </div>
+        <p class="text-slate-400 text-sm mt-3 text-center">Install SnowWay free, then tap your profile, SnowWay Plus, Founding lifetime. <%= FoundingOffer.price %> one time (US price; other countries show their own).</p>
       <% end %>
     </section>
 
-    <h2 class="text-xl font-bold mb-3">What's coming in Pro</h2>
-    <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-8">
-      <li>Alerts for as many resorts as you want, with your own snow threshold and timing</li>
-      <li>16-day forecasts and hour-by-hour snow</li>
-      <li>The best dates to book a trip, from 10 winters of measured snow</li>
-    </ul>
+    <p class="text-slate-300 mb-8">Not sure yet? Plus also comes as <%= link_to "$14.99 a year with a 7-day free trial, or a $4.99 Trip Pass", plus_path, class: "text-cyan-300 underline underline-offset-2" %>. Forecasts and rankings stay free either way.</p>
     <p class="text-slate-400 text-sm">Questions? Email <a href="mailto:support@snowway.app" class="text-cyan-300 underline underline-offset-2">support@snowway.app</a>.</p>
   </main>
 </div>

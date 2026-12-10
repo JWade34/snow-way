@@ -15,39 +15,25 @@ class FoundingMemberTest < ActionDispatch::IntegrationTest
                         customer_details: { email: "Rider@Snowmail.co" } } } }
   end
 
-  test "page explains the offer; the buy button appears only once the Payment Link is set" do
-    get founding_member_path
+  test "page sells the app's founding lifetime with store buttons, no Stripe checkout" do
+    with_env("APP_STORE_ID" => "6840412790") { get founding_member_path }
     assert_response :success
-    assert_select "h1", /founding|Pro/i
-    assert_select "a[data-tip=founding]", 0
-    with_env("FOUNDING_MEMBER_URL" => "https://buy.stripe.com/test_abc", "FOUNDING_MEMBER_PRICE" => "$19") do
-      get founding_member_path(from: "footer")
-      assert_select "[data-tip-jar] a[data-tip=founding][href=?]", "https://buy.stripe.com/test_abc?client_reference_id=founding-footer"
-      assert_select "a[data-tip=founding]", /\$19/
-    end
-    get founding_member_thanks_path
-    assert_response :success
+    assert_select "h1", /founding member.*\$39\.99/i
+    assert_select "a[data-placement=founding_ios][href*='apps.apple.com']"
+    assert_select "a[data-placement=founding_android][href*='play.google.com']"
+    assert_select "main a[href*='buy.stripe.com']", 0
+    get "/founding-member/thanks"
+    assert_redirected_to "/founding-member"
   end
 
-  test "the Android app never shows a payment link (Google Play billing rules)" do
-    android = { "User-Agent" => "Mozilla/5.0 (Linux; Android 16; Pixel 9) Chrome/142.0 Mobile Safari/537.36 SnowWayApp/1.0 (Android)" }
-    with_env("FOUNDING_MEMBER_URL" => "https://buy.stripe.com/test_abc", "TIP_JAR_URL" => "https://buy.stripe.com/test_tip") do
-      get founding_member_path, headers: android
+  test "in the apps the page points to the in-app purchase, with no store links or payment links" do
+    { "android" => "Mozilla/5.0 (Linux; Android 16; Pixel 9) Chrome/142.0 Mobile Safari/537.36 SnowWayApp/1.0 (Android)",
+      "iphone" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS)" }.each_value do |ua|
+      get founding_member_path, headers: { "User-Agent" => ua }
       assert_response :success
-      assert_select "a[href*='buy.stripe.com']", 0
-      assert_select "p", /not available in the Android app/
-      get about_path, headers: android
-      assert_select "a[href*='buy.stripe.com']", 0
-      assert_select "a[href*='founding-member']", 0
-      iphone = { "User-Agent" => "Mozilla/5.0 (iPhone) SnowWayApp/1.0 (iOS)" } # Plus is sold through Apple there
-      get founding_member_path, headers: iphone
-      assert_select "a[href*='buy.stripe.com']", 0
-      assert_select "p", /SnowWay Plus is in your profile/
-      get about_path, headers: iphone
-      assert_select "a[href*='buy.stripe.com']", 0
-      assert_select "a[href*='founding-member']", 0
-      get founding_member_path # the website still sells it
-      assert_select "a[href*='buy.stripe.com']"
+      assert_select "p", /SnowWay Plus.*Founding lifetime/
+      assert_select "main a[href*='buy.stripe.com']", 0
+      assert_select "a[data-placement=founding_ios]", 0
     end
   end
 

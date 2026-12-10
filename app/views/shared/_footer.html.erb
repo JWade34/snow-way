@@ -123,7 +123,7 @@
             </div>
           <% end %>
           <% if FoundingOffer.enabled? && !native_app? %>
-            <p data-tip-jar class="text-sm text-slate-300"><%= link_to "Become a founding member", founding_member_path(from: "footer"), class: "font-semibold text-cyan-300 underline underline-offset-4" %> and get Pro free when it launches.</p>
+            <p data-tip-jar class="text-sm text-slate-300"><%= link_to "Become a founding member", founding_member_path(from: "footer"), class: "font-semibold text-cyan-300 underline underline-offset-4" %> SnowWay Plus for good, <%= FoundingOffer.price %> once.</p>
           <% end %>
           <div class="flex items-center justify-center sm:justify-start gap-6">
           <%= link_to "My story", author_path, class: "inline-block py-3 px-1 text-sm font-semibold text-cyan-300 underline underline-offset-4" %>
