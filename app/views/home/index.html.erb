@@ -6,6 +6,8 @@
 <% end %>
 
 <% content_for(:head) do %>
+  <%# AvantLink website verification (application 1697369, 12/10/2026). Their checker matches this exact tag. Remove once approved. %>
+  <script type="text/javascript" src="http://classic.avantlink.com/affiliate_app_confirm.php?mode=js&authResponse=ad1a9f4a425b89496fd34680354543c00e5078b2"></script>
   <%= json_ld({ "@context" => "https://schema.org" }.merge(faq_schema(@faqs))) if @faqs.any? %>
   <script type="application/ld+json">
   {
