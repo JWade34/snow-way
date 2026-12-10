@@ -259,3 +259,23 @@ In `docs/store-assets/`:
   Order: hero, powder, live tracker, day, resort, share card, crew, plan. Uploaded with 2.0.0 on 2026-12-09, with a new
   short description ("Snow forecasts for 365 ski resorts, a ski tracker and trips with your crew.") and the iPhone 2.0
   description adapted for Android (no Watch, Health, Siri or Lock Screen lines; Google Play billing wording).
+
+## Google Play custom store listings (made 2026-12-09)
+
+Play Console > Grow users > Store listings. Each one copies the default listing, with its own short description and
+screenshot order. Each targets Play search keywords and shows to 50% of those searchers, so Play compares it with the
+default listing. Play has no link-only audience (the only other choice, Ads traffic, needs Google Ads), so the site
+can't point at a specific listing the way it does with the App Store's ppid links.
+
+- **Ski Crews:** "Plan ski trips with your crew. See who's going and where the snow is best." Screens: crew, plan, then
+  the rest. Keywords: ski trip planner, ski group app, ski trip app, ski crew, ski friends, group ski trip, ski trip with
+  friends, ski buddies, find friends skiing.
+- **Ski Tracker:** "Ski tracker: runs, vertical and top speed, live in your notifications. Free." Screens: live, day,
+  card, then the rest. Keywords: ski tracker, ski tracking app, ski tracker app, track skiing, ski stats, ski vertical
+  tracker, ski gps tracker, snowboard tracker, ski run tracker, ski day tracker.
+- **Powder Alerts:** "Powder alerts and 7-day snow forecasts for 365 ski resorts. Free." Screens: powder, resort, then
+  the rest. Keywords: powder alerts, powder alert, snow alerts, ski snow forecast, ski forecast, snow forecast, ski
+  resort snow report, snow report, powder forecast, ski conditions, ski resort forecast, snowfall forecast.
+
+Check the Visitors and Conversion rate columns on the Store listings page after a few weeks. Keep the winner's text and
+screenshot order, and try it on the default listing.

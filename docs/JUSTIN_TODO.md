@@ -21,6 +21,7 @@ Goal: 95 of 1,000. Checkpoint Mon 12/14: 200 (need 21 a day, doing about 9).
   2) [x] **15% fee: enrolled 2026-12-09.**
   3) [x] **Data safety and location declaration sent (12/9, submission 5, in review).**
   4) **Content rating.** Policy > App content > Content rating still shows Dec 4. Edit, same answers as before, but **Yes to digital purchases**. Submit.
+- [ ] **Send the 3 Google Play custom listings for review (1 min).** Play Console > Publishing overview > "Submit 6 changes for review". Claude made Ski Crews, Ski Tracker and Powder Alerts on 12/9 (details in docs/app-store-listing.md).
 - [ ] **Google Play numbers in /admin/growth (~12/16, 1 min).** Play Console > Download reports > Statistics. Once a report shows under Installs, click "Copy Cloud Storage URI" (gs://pubsite_prod_rev_...) and paste it to Claude, who sets PLAY_REPORTS_BUCKET on Railway. The Firebase service account already has the read-only reports permission (checked 12/9). No reports existed yet on 12/9.
 - [x] **Website shipped 2026-12-09:** /app says the Android app has the tracker, crews and widgets; /plus says Plus is on Android.
 - **Pass widget outreach (12/7):** first 5 are drafted in jm Drafts (12/8, see Today). For the rest, open `docs/outreach/2026-12-pass-widget-outreach.md`, send the top 5 first from your own inbox (personalize the <PAGE THEY HAVE> line). Mark Status in the table when sent. Each embed or link is a local, relevant backlink.
