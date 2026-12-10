@@ -17,7 +17,7 @@ Goal: 125 of 1,000. Checkpoint Mon 12/14: 200 (need 19 a day, doing about 13).
 - [x] **Android 2.0 is live on Google Play (approved 2026-12-09, same day).** Build 2.0.0 (5), new listing and screenshots. Code merged into main.
 - [x] **Plus on Android is live (2026-12-10).** Merchant account set up (Justin). Claude made the 3 products in Play Console, all Active: yearly $14.99 with a 7-day free trial for new subscribers, founding lifetime $39.99, Trip Pass $4.99 (US prices; Play set the other countries).
 - [ ] **Google Play, 4 small things left (about 10 min).**
-  1) **Verify the bank account.** Play Console > Payments profile says "Verify Checking 7455". Google sends a small test deposit; enter the amount when it shows up. Until then Google can't pay you out (sales still work).
+  1) [x] **Bank account verified (12/10).** Google can pay out now.
   2) [x] **15% fee: enrolled 2026-12-09.**
   3) [x] **Data safety and location declaration sent (12/9, submission 5, in review).**
   4) **Content rating.** Policy > App content > Content rating still shows Dec 4. Edit, same answers as before, but **Yes to digital purchases**. Submit.
@@ -25,6 +25,7 @@ Goal: 125 of 1,000. Checkpoint Mon 12/14: 200 (need 19 a day, doing about 13).
 - [ ] **Google Play numbers in /admin/growth (~12/16, 1 min).** Play Console > Download reports > Statistics. Once a report shows under Installs, click "Copy Cloud Storage URI" (gs://pubsite_prod_rev_...) and paste it to Claude, who sets PLAY_REPORTS_BUCKET on Railway. The Firebase service account already has the read-only reports permission (checked 12/9). No reports existed yet on 12/9.
 - [x] **Website shipped 2026-12-09:** /app says the Android app has the tracker, crews and widgets; /plus says Plus is on Android.
 - **Pass widget outreach (12/7):** first 5 are drafted in jm Drafts (12/8, see Today). For the rest, open `docs/outreach/2026-12-pass-widget-outreach.md`, send the top 5 first from your own inbox (personalize the <PAGE THEY HAVE> line). Mark Status in the table when sent. Each embed or link is a local, relevant backlink.
+- [ ] **Instagram: approve the drafts in Metricool (1 min each).** Metricool > SnowWay brand > Planning. Drafts never publish on their own; that's why Instagram brought 0 visits 12/6 to 12/9. Claude added 2 on 12/10: the storm call (Oregon, today 4 PM) and "Where it's dumping this week" (Fri 8 AM). Open each, check it, then Schedule. Time zone fixed from Europe/Madrid to Denver (the old 4 PM posts were really 8 AM).
 - [x] **Founding membership: no Stripe needed (decided 12/10).** Founding members now buy the $39.99 Founding lifetime in the iPhone or Android app (Plus for good). /founding-member sends people to the stores. The $19 web version is retired.
 - [x] **Next iOS build: App Review notes.** Not needed anymore: the app no longer links to a Stripe founding checkout (12/10).
 - [ ] **Send the forecaster pitches (10 min).** 3 email drafts are in your jm Drafts (Josh Fox, Errol Kerr, Mammoth Snowman). Paste the other 2 (Gorge Is My Gym on Instagram, Seth's Weather form) from docs/outreach/2026-12-forecaster-pitches.md. The full prioritized list of everything is now docs/RUNNING_LIST.md.
