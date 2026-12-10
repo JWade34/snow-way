@@ -7,10 +7,12 @@ document.addEventListener("click", (event) => {
   data.append("page", window.location.pathname)
   data.append("href", link.href)
   data.append("label", (link.textContent || "").trim().slice(0, 120))
+  const box = link.closest("[data-placement]")
+  const placement = box ? box.dataset.placement : "inline"
+  data.append("placement", placement)
   if (navigator.sendBeacon) navigator.sendBeacon("/t/a", data)
   if (window.posthog && window.posthog.capture) {
-    const box = link.closest("[data-placement]")
-    window.posthog.capture("affiliate_click", { page: window.location.pathname, href: link.href, label: data.get("label"), placement: box ? box.dataset.placement : "inline" })
+    window.posthog.capture("affiliate_click", { page: window.location.pathname, href: link.href, label: data.get("label"), placement })
   }
 }, { capture: true })
 

@@ -1,4 +1,4 @@
-# Receives navigator.sendBeacon pings for affiliate clicks. No cookies, no personal data: page, merchant, link label.
+# Receives navigator.sendBeacon pings for affiliate clicks. No cookies, no personal data: page, merchant, link label, and the box it was in.
 class TrackingController < ApplicationController
   skip_forgery_protection
 
@@ -8,7 +8,8 @@ class TrackingController < ApplicationController
     page = params[:page].to_s
     href = params[:href].to_s
     if page.start_with?("/") && href.start_with?("http") && !request.user_agent.to_s.match?(BOT)
-      AffiliateClick.create!(page_path: page.truncate(255, omission: ""), merchant: AffiliateClick.merchant_for(href), label: params[:label].to_s.squish.truncate(120).presence)
+      AffiliateClick.create!(page_path: page.truncate(255, omission: ""), merchant: AffiliateClick.merchant_for(href), label: params[:label].to_s.squish.truncate(120).presence,
+                           placement: params[:placement].to_s[/\A[a-z0-9_]{1,40}\z/])
     end
     head :no_content
   end

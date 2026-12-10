@@ -22,6 +22,7 @@ class Admin::LoopController < Admin::BaseController
         .sort_by { |r| -r[2] }.first(500).map { |page, q, i, c, pos| { page: page, query: q, impressions: i, clicks: c, position: pos.to_f.round(1) } },
       query_gaps: report.query_gaps(limit: 50),
       conversion: report.conversion_targets,
+      affiliate_placements: GrowthReport.affiliate_placements,
       signups_last_week: GrowthReport.last_week.signups_by_page,
       initiatives: GrowthInitiative.all.map { |i| { key: i.key, name: i.name, launched_on: i.launched_on, goal: i.goal, paths: i.paths, stats: i.stats } },
       backlinks: BacklinkSnapshot.order(:checked_on).last(8).map { |s| s.slice(:checked_on, :referring_domains, :quality_domains) },

@@ -16,6 +16,11 @@ class GrowthTest < ActionDispatch::IntegrationTest
     click = AffiliateClick.last
     assert_equal [ "/guides/snowboard-boots", "rei", "Shop boots" ], [ click.page_path, click.merchant, click.label ]
 
+    post "/t/a", params: { page: "/resorts/vail", href: "https://www.amazon.com/s?k=socks", label: "Ski socks", placement: "resort_top_gear" }
+    assert_equal "resort_top_gear", AffiliateClick.last.placement
+    post "/t/a", params: { page: "/resorts/vail", href: "https://www.amazon.com/s?k=socks", placement: "<script>" }
+    assert_nil AffiliateClick.last.placement
+
     assert_no_difference -> { AffiliateClick.count } do
       post "/t/a", params: { page: "/x", href: "https://rei.com" }, headers: { "User-Agent" => "Googlebot/2.1" }
       post "/t/a", params: { page: "javascript:alert(1)", href: "https://rei.com" }

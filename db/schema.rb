@@ -10,14 +10,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_130000) do
   create_table "affiliate_clicks", force: :cascade do |t|
     t.string "page_path", null: false
     t.string "merchant", null: false
     t.string "label"
     t.datetime "created_at", null: false
+    t.string "placement"
     t.index ["created_at"], name: "index_affiliate_clicks_on_created_at"
     t.index ["page_path", "created_at"], name: "index_affiliate_clicks_on_page_path_and_created_at"
+    t.index ["placement", "created_at"], name: "index_affiliate_clicks_on_placement_and_created_at"
   end
 
   create_table "ai_citation_checks", force: :cascade do |t|

@@ -38,6 +38,8 @@ moves that number, and how soon.
    Copilot monthly), backlinks. It writes the workers' priorities into `docs/marketing/focus.md`.
 4. **Conversion.** Visits into email signups, app installs, crews and Plus. Finds leaking pages (loop.json
    `conversion`, `signups_last_week.no_signups`, PostHog by placement) and orders fixes in focus.md.
+   Affiliate clicks too (Amazon pays on anything bought within 24 hours of a click): reads loop.json
+   `affiliate_placements` on review days and keeps one affiliate-box test running at a time (docs/growth-loop.md step 4c).
 5. **The email list.** Welcome note, Thursday report, quiet subscribers, a forward-to-a-friend ask. Drafts the copy;
    the app sends scheduled emails; Justin approves anything new.
 6. **Scout (new ways to grow).** At every review, look past what we already do: new channels, partners, communities,

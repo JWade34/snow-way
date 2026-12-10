@@ -49,6 +49,16 @@ what already works, and every change must look solid on a phone and a desktop (`
    better one from DataForSEO volume plus loop.json `query_gaps` / `citation_gaps`), build it answer-first from data in the
    repo or fetched sources only, link it from 2-3 related pages, and mark it shipped in the backlog. Seasonal studies
    go first when their search peak is close (white Christmas odds must ship by about Dec 10).
+4c. **Affiliate boxes (every week, one test at a time):** read loop.json `affiliate_placements` (clicks per box: 7 days,
+   the 7 before, 28 days, merchants, top pages). For rates, count PostHog `affiliate_click` by `placement` against `$pageview`
+   for the same page type (clicks per 1,000 views). Then:
+   - **Keep** boxes that earn. **Cut** a box with 0 clicks after 28 days on pages with 500+ views; it only adds length.
+   - **Test one change a week** on the weakest box with real traffic: move it higher (readers stop early: median scroll is 18%
+     on resort pages, 36% on guides), swap items (impulse buys like hand warmers and socks first), or reword the heading.
+     Note the before numbers in the commit message and check them 14 days later.
+   - **Copy what wins:** when a box beats the others per 1,000 views, try its position or items on the next busiest page type.
+   - Rows come from `GearPicks` (app/models/gear_picks.rb) and `shared/gear_strip`; booking rows from `shared/trip_deals`
+     and `comparisons/book_both`. Every new box needs its own `data-placement`. Never more than one Amazon row above the fold.
 5. **Who decides:** content and conversion edits go live on deploy, so check the page's `guard` first.
    - `auto`: commit to main.
    - `approval` (winner or high traffic): don't touch main. Push a branch `claude/proposal-YYYY-MM-DD-<slug>` with the change and the

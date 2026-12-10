@@ -95,6 +95,22 @@ class GrowthReport
       pages: targets.select { |t| t[:score].positive? }.sort_by { |t| -t[:score] }.first(limit) }
   end
 
+  # Affiliate clicks by box (data-placement on the page), for the weekly keep / cut / test step. Clicks before
+  # 12/10/2026 have no placement and are left out. PostHog has the same event with views, for rates per 1,000 views.
+  def self.affiliate_placements(now = Time.current)
+    week, prev, month = (now - 7.days)..now, (now - 14.days)...(now - 7.days), (now - 28.days)..now
+    scope = AffiliateClick.where.not(placement: nil)
+    count = ->(range) { scope.where(created_at: range).group(:placement).count }
+    w, pw, m = count.(week), count.(prev), count.(month)
+    merchants = scope.where(created_at: month).group(:placement, :merchant).count
+    pages = scope.where(created_at: month).group(:placement, :page_path).count
+    m.keys.union(w.keys).sort_by { |k| -m[k].to_i }.map do |k|
+      { placement: k, clicks_7d: w[k].to_i, clicks_prev_7d: pw[k].to_i, clicks_28d: m[k].to_i,
+        merchants_28d: merchants.select { |(pl, _), _| pl == k }.to_h { |(_, mer), n| [ mer, n ] },
+        top_pages_28d: pages.select { |(pl, _), _| pl == k }.sort_by { |_, n| -n }.first(5).map { |(_, path), n| { path: path, clicks: n } } }
+    end
+  end
+
   # Questions from the latest AI citation check where no engine cited SnowWay, with who they cited instead.
   def self.citation_gaps
     AiCitationCheck.latest_run.where(error: nil).group_by(&:query).filter_map do |query, checks|
