@@ -89,6 +89,13 @@ production:
     queue: default
     args: [ true ]
     schedule: every thursday at 1pm America/Denver
+  weekly_snow_report_friday_catch_up:
+    # Resend's free plan allows 100 emails a day, shared with other projects on the account. Anyone still missed
+    # Thursday gets the report Friday morning, on a fresh day's allowance.
+    class: WeeklyReportJob
+    queue: default
+    args: [ true ]
+    schedule: every friday at 7:30am America/Denver
   app_store_sync:
     class: AppStoreSyncJob
     queue: default
