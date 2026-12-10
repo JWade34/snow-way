@@ -1,7 +1,6 @@
 <%# SnowWay Plus: what it costs and what it adds. Prices from the US App Store listing (In-App Purchases), checked
     2026-12-09: Plus yearly $14.99 (7-day free trial), Plus Trip Pass $4.99 (7 days), Plus founding lifetime $39.99.
-    Google Play has the same 3 products (app.snowway.plus.*). BEFORE MERGING: check the Play prices match and set the
-    date below. Features match PlusCompare in mobile/ios/App/App/Native/Plus.swift and Plus.kt on Android. -%>
+    Google Play has the same 3 products (app.snowway.plus.*), US prices checked in Play Console 2026-12-10. Features match PlusCompare in mobile/ios/App/App/Native/Plus.swift and Plus.kt on Android. -%>
 <% n = Resort.count %>
 <% store = AppLinks.app_store_url("web-plus") %>
 <% play = AppLinks.play_store_url("web-plus") %>
@@ -93,7 +92,7 @@
         <% end %>
       </tbody>
     </table>
-    <p class="text-sm text-slate-400 mt-3">The website stays free. US App Store and Google Play prices as of DATE_TO_SET.</p>
+    <p class="text-sm text-slate-400 mt-3">The website stays free. US App Store and Google Play prices as of December 10, 2026.</p>
 
     <div class="mt-12"><%= render "shared/faq", faqs: faqs, heading: "SnowWay Plus questions" %></div>
 
