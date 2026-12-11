@@ -13,11 +13,19 @@ class BingSubmitJob < ApplicationJob
   def perform
     return unless Rails.env.production? && BingWebmaster.configured?
 
+    bing = BingWebmaster.new
+    # Ask first: a batch bigger than what's left of today's quota is refused whole (12/11 run).
+    quota = [ bing.submission_quota, DAILY_LIMIT ].min
+    if quota.zero?
+      Rails.cache.write(STATUS_KEY, { "at" => Time.current, "ok" => true, "sent" => 0, "note" => "Bing daily quota already used" }, expires_in: 30.days)
+      return
+    end
+
     sent = Rails.cache.read(SENT_KEY) || {}
-    urls = self.class.next_batch(sent)
+    urls = self.class.next_batch(sent, limit: quota)
     return if urls.empty?
 
-    BingWebmaster.new.submit_urls(urls)
+    bing.submit_urls(urls)
     today = Date.current.to_s
     Rails.cache.write(SENT_KEY, sent.merge(urls.index_with { today }))
     Rails.cache.write(STATUS_KEY, { "at" => Time.current, "ok" => true, "sent" => urls.size }, expires_in: 30.days)

@@ -30,6 +30,14 @@ class BingWebmaster
       "impressions_28d" => recent.sum { |r| r["Impressions"].to_i }, "clicks_28d" => recent.sum { |r| r["Clicks"].to_i } }
   end
 
+  # URLs Bing will still take today through the URL Submission API (0 once today's quota is used).
+  def submission_quota
+    uri = URI("#{API}/GetUrlSubmissionQuota?siteUrl=#{CGI.escape(SITE)}&apikey=#{ENV.fetch("BING_WEBMASTER_API_KEY")}")
+    response = Net::HTTP.get_response(uri)
+    raise "Bing GetUrlSubmissionQuota HTTP #{response.code}" unless response.is_a?(Net::HTTPSuccess)
+    JSON.parse(response.body).dig("d", "DailyQuota").to_i
+  end
+
   # Bing's URL Submission API (100 URLs a day for this site). A second way in besides IndexNow.
   def submit_urls(urls)
     uri = URI("#{API}/SubmitUrlBatch?apikey=#{ENV.fetch("BING_WEBMASTER_API_KEY")}")

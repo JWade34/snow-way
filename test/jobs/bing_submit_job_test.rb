@@ -21,6 +21,7 @@ class BingSubmitJobTest < ActiveJob::TestCase
       Rails.env.stub(:production?, true) do
         BingWebmaster.stub(:configured?, true) do
           ok = Minitest::Mock.new
+          ok.expect(:submission_quota, 100)
           ok.expect(:submit_urls, true) { |urls| urls.size == BingSubmitJob::DAILY_LIMIT }
           BingWebmaster.stub(:new, ok) { BingSubmitJob.perform_now }
           ok.verify
@@ -28,10 +29,24 @@ class BingSubmitJobTest < ActiveJob::TestCase
           assert store.read(BingSubmitJob::STATUS_KEY)["ok"]
 
           failing = Object.new
+          def failing.submission_quota = 100
           def failing.submit_urls(_) = raise("Bing SubmitUrlBatch HTTP 400: quota")
           BingWebmaster.stub(:new, failing) { BingSubmitJob.perform_now }
           assert_equal false, store.read(BingSubmitJob::STATUS_KEY)["ok"]
           assert_equal BingSubmitJob::DAILY_LIMIT, store.read(BingSubmitJob::SENT_KEY).size
+
+          partial = Minitest::Mock.new
+          partial.expect(:submission_quota, 7)
+          partial.expect(:submit_urls, true) { |urls| urls.size == 7 }
+          BingWebmaster.stub(:new, partial) { BingSubmitJob.perform_now }
+          partial.verify
+          assert_equal BingSubmitJob::DAILY_LIMIT + 7, store.read(BingSubmitJob::SENT_KEY).size
+
+          used_up = Object.new
+          def used_up.submission_quota = 0
+          BingWebmaster.stub(:new, used_up) { BingSubmitJob.perform_now }
+          assert_equal 0, store.read(BingSubmitJob::STATUS_KEY)["sent"]
+          assert store.read(BingSubmitJob::STATUS_KEY)["ok"]
         end
       end
     end
