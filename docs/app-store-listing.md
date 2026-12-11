@@ -109,8 +109,8 @@ without a pass. The current line is for everyone and holds the two strongest sea
 
 **Keywords:** the 1.0.3 string above stands.
 
-**Promotional text** (170 max, no review needed; 141 chars):
-> New in 2.0: track your ski day with runs, vertical and top speed, send it to your crew, and see where the powder is this week at 365 resorts.
+**Promotional text** (170 max, no review needed; 161 chars, saved on the 2.1 page 12/11):
+> Plan ski trips with your crew, family or friends. Get a powder alert when a big storm lines up, then track every run, your vertical and top speed at 365 resorts.
 
 (No "free" or other price words in promo text, screenshots, name, subtitle or keywords: guideline 2.3.7.)
 
@@ -129,8 +129,8 @@ or repeats the category (Weather). Live values checked on apps.apple.com 2026-12
 
 **For 2.1 (J OK 12/8): the tracker goes into the subtitle.** 2.0's headline feature is ski day tracking, but
 "tracker" was in neither field.
-- Subtitle (30 max): `Snow Report & Ski Tracker` (25). Keeps "snow report" (a top search) and adds "ski tracker".
-- Keywords (100 max): `epic,ikon,indy,pass,resort,powder,snowboard,storm,colorado,utah,tahoe,crew,trip,vertical,alerts` (95).
+- Subtitle (30 max): `Report, Tracker & Trip Planner` (30), saved 12/11. With the title it makes snow report, ski report, ski tracker and ski trip planner, without repeating title words. Why: docs/aso-keyword-research-2026-12.md.
+- Keywords (100 max): `epic,ikon,pass,resort,powder,alerts,snowboard,colorado,utah,tahoe,crew,friends,vertical,map,log,gps` (99), saved 12/11.
   "powder" and "alerts" move here from the old subtitle; adds vertical; drops conditions and snowfall to fit.
   Apple combines words across the name, subtitle and keywords, so "ikon pass", "powder alerts" and "ski tracker" all match.
   Paste both on the 2.1 version page before Submit.
@@ -227,7 +227,7 @@ After launch, test screenshot 1 with App Store Connect's Product Page Optimizati
 > - The Powder list now refreshes on its own every time you open the app.
 > - A quicker welcome that shows the snowiest resort on your pass.
 
-**2.1 checklist for the version page:** subtitle `Snow Report & Ski Tracker` and the 95-character keyword string above
+**2.1 checklist for the version page:** subtitle `Report, Tracker & Trip Planner` and the 99-character keyword string above
 (J OK 12/8), this What's New, description and review notes unchanged (no new permissions or products in 2.1).
 
 ### App Review notes (paste into "Notes" in App Store Connect)
