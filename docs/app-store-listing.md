@@ -219,6 +219,16 @@ After launch, test screenshot 1 with App Store Connect's Product Page Optimizati
 > - SnowWay Plus: alerts for every resort, 14 days hour by hour, the overnight total and every season. Try it for a week with a Trip Pass.
 > - Made for iPad.
 
+### What's New in 2.1 (paste into "What's New in This Version"; written 2026-12-11 from the 2.1 commits)
+> - Milestones on your ski days: your first day, day 10, big vertical marks and your fastest day yet, on the day and its share picture.
+> - Trip recap for the group chat: the resort, your dates, the vertical you skied together and the leaderboard.
+> - Plan a trip here: one tap on any resort opens the planner with it, ready for your dates.
+> - Alerts: tap a powder alert to open that resort, and delete or clear old alerts.
+> - A quicker welcome that shows the snowiest resort on your pass.
+
+**2.1 checklist for the version page:** subtitle `Snow Report & Ski Tracker` and the 95-character keyword string above
+(J OK 12/8), this What's New, description and review notes unchanged (no new permissions or products in 2.1).
+
 ### App Review notes (paste into "Notes" in App Store Connect)
 > SnowWay needs no account. Everything works without signing in.
 >
