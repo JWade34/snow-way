@@ -7,7 +7,8 @@
 # Reads both files from origin/main when available (the launchd run may sit on an old checkout).
 require "date"
 repo = File.expand_path("..", __dir__)
-read = ->(f) { s = `git -C #{repo} show origin/main:#{f} 2>/dev/null`; $?.success? ? s : (File.read(File.join(repo, f)) rescue "") }
+# launchd runs with a US-ASCII locale, so force UTF-8 (the content log has non-ASCII characters).
+read = ->(f) { s = `git -C #{repo} show origin/main:#{f} 2>/dev/null`; ($?.success? ? s : (File.read(File.join(repo, f)) rescue "")).dup.force_encoding("UTF-8").scrub }
 
 scores = {}
 read.("docs/growth/content-log.md").each_line do |l|
