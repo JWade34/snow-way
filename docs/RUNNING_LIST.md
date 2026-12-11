@@ -1,6 +1,6 @@
 # SnowWay running list: everything we should do
 
-**Updated 2026-12-10.** One list for the season, in priority order. Claude updates it after every session.
+**Updated 2026-12-11.** One list for the season, in priority order. Claude updates it after every session.
 Owner: **J** = Justin, **C** = Claude. Step-by-step instructions for Justin's items stay in `docs/JUSTIN_TODO.md`.
 The why behind most items: `docs/marketing/2026-12-growth-plan.md`.
 
@@ -59,6 +59,7 @@ project 342148), so about 0.4%.
 | A5i | Snow pages' alert box sends the free Powder Calendar PDF too, plus an app link on iPhone (e8b43ca, 12/8). Check signups per page in PostHog on 12/15 against 0 of 94 on /where-is-it-snowing before | C | Live 12/8, measure 12/15 |
 | A5j | Winter town pages (Park City, Breckenridge, Lake Tahoe and the rest; ChatGPT landing pages) now show the Powder Calendar box right after the short answer (676a5fc, 12/9, focus.md item 1). Check their signups in PostHog on 12/16 against 0 before | C | Live 12/9, measure 12/16 |
 | A5k | Christmas pages (/best-ski-resorts-for-christmas, every /christmas-in-* town page, /guides/holiday-ski-trips) and /guides/colorado-ski-resorts-for-families now show the Powder Calendar box right after the short answer (12/10, focus.md items 1 and 5). Lower boxes moved or dropped so no two sit within 3 phone screens. /where-is-it-snowing skipped: its PDF alert box is already 1.6 screens below the answer. /resorts/lake-louise and /resorts/cataloochee not done (shared resort template, guarded pages on it). Measure signups on 12/17 against 0 before | C | Live 12/10, measure 12/17 |
+| A5l | Daily run 12/11 shipped nothing. (1) /where-is-it-snowing (top ChatGPT landing page, focus item 1): a calendar box right after the short answer was built and passed the UX gate and tests, then pulled, because it means moving the A5i alert box that is being measured on 12/15. Do it after 12/15 if A5i shows no lift (calendar box after the answer, alert box just above the FAQ; first email box goes from 1,718px to 738px on a phone). (2) Android visitors still get the browser's "install web app" prompt from the header Get app button, not the Play Store, and the alert box's app line shows on iPhone only (install_controller.js, _alert_form, no related_applications in the web manifest). Now that the Android app is live, point Android to Play | C | 12/11: waiting on 12/15 measure; Android link needs J's OK (site-wide) |
 | A5j | 2.1: ask for an App Store rating when you close a real ski day (3+ runs); the native screens never asked (95925a6). Ratings move downloads | C | Built 12/8, in 2.1 |
 | A5k | 2.1: milestone badges you can share: first day of the season, 10, 25, 50 days, 100,000 ft of vertical, fastest run. A picture for the group chat with the app link | C | Built 12/8, in 2.1 |
 | A5l | 2.1 listing: the tracker isn't in the subtitle or keywords. Proposed subtitle "Powder Alerts & Ski Tracker" (27) and add tracker and vertical to the keywords. Keywords and subtitle only change with a new version | C drafts, J OKs | With 2.1 |
