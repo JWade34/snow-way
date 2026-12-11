@@ -13,6 +13,7 @@ Goal: 154 of 1,000. Checkpoint Mon 12/14: 200 (need 15 a day, doing about 16).
 - [x] Yesterday: all 5 drafts sent 12/10 (DailyStoke no-to-paid reply, Kittitas, Washington Alpine Club, Packwood Lodge, Wallace). Approvals given ("lets do all").
 
 ## Do now (highest payoff first)
+- [ ] **Ship iPhone 2.1 (build 11, 15 min):** in Xcode, Product > Archive, then Distribute > App Store Connect. On the 2.1 version page (subtitle, keywords and What's New are already saved), pick build 11, then Add for Review and Submit. Run docs/app-store-submit-checklist.md first. The two new In-App Events are already submitted and don't wait on this.
 
 - [x] **Android 2.0 is live on Google Play (approved 2026-12-09, same day).** Build 2.0.0 (5), new listing and screenshots. Code merged into main.
 - [x] **Plus on Android is live (2026-12-10).** Merchant account set up (Justin). Claude made the 3 products in Play Console, all Active: yearly $14.99 with a 7-day free trial for new subscribers, founding lifetime $39.99, Trip Pass $4.99 (US prices; Play set the other countries).
