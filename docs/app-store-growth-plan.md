@@ -45,7 +45,7 @@ Next:
    ikon / epic to the two CPPs. Review prompt now also asks ~10 seconds after a powder alert tap (web change, live
    without the build).
 3. DONE 2026-12-02: MLK Weekend Powder Watch event APPROVED 2026-12-02 (submission 3b2897b2; publishes Dec 25, runs Jan 8 9am to Jan 18 9pm CST, High, Special Event, deep link https://snowway.app/plan?when=mlk, art docs/store-assets/app/events/mlk-*.png) and New Content nomination submitted (publish Jan 8, event attached). Next: Presidents' Day event + nomination by Jan 15 (calendar row 4).
-3b. SUBMITTED 2026-12-11 (one submission, events only, not tied to 2.1): "Ikon vs Epic January Snow" (runs Jan 1 9am to Jan 31 9pm CST, publishes Dec 18, Normal, Special Event, deep link https://snowway.app/ikon-vs-epic, art ikon-epic-event-*.png) and "Presidents' Day Powder Watch" (Feb 5 9am to Feb 15 9pm CST, publishes Jan 22, High, Special Event, deep link https://snowway.app/plan?when=presidents, art presidents-event-*.png). Next: New Content nomination for each once approved.
+3b. SUBMITTED 2026-12-11 (one submission, events only, not tied to 2.1): "Ikon vs Epic January Snow" (runs Jan 1 9am to Jan 31 9pm CST, publishes Dec 18, Normal, Special Event, deep link https://snowway.app/ikon-vs-epic, art ikon-epic-event-*.png) and "Presidents' Day Powder Watch" (Feb 5 9am to Feb 15 9pm CST, publishes Jan 22, High, Special Event, deep link https://snowway.app/plan?when=presidents, art presidents-event-*.png). Both APPROVED 12/11 (submission eca66e86). New Content nominations submitted 12/11 with each event attached: Ikon vs Epic (publish Jan 1) and Presidents' Day (publish Feb 5).
 4. Weekly: check Campaigns, Product Pages and In-App Events analytics in the growth loop.
 
 ---
