@@ -1,7 +1,7 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-10 (Thursday review).
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-11 (daily).
 
 ## Why
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 125 (12/10). Signups beat traffic right now:
@@ -29,6 +29,10 @@ a change that turns visitors into email signups or app installs is worth more th
    leave it.
 6. **Android is live (12/9).** Checked 12/10: no page views say "coming soon" or iPhone only. Where a page shows
    only the App Store badge, add the Google Play badge next to it.
+
+7. **Bing URL submit failed 12/11 (new).** loop.json `indexing.bing_submit` at 5:30 MT: HTTP 400, "exceeded your daily url
+   submission quota: 100". Most likely the first batch sent when the job shipped on 12/10 used the day's quota (Bing's day may
+   not match Denver's). If 12/12 fails too, check that only one job submits each day (config/recurring.yml, 5:30 MT).
 
 Done since 12/8: winter town pages got the calendar box after the short answer (12/9, measure 12/16).
 

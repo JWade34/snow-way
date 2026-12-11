@@ -6,12 +6,12 @@ Rule: never contact the same person twice in 7 days unless they replied.
 
 | Date drafted | Who | Lane | Contact | Page / ask | Status | Next |
 |---|---|---|---|---|---|---|
-| 2026-12-04 | Tevin Wooten, NBC Boston (NBCUniversal) | meteorologist | Tevin.Wooten@nbcuni.com | /new-england, weekend page | Replied 12/7: "Let me do some digging! Would definitely like to figure something out!" Justin replied 12/7 | 12/11, only if he hasn't answered Justin's 12/7 question: send the text below as a reply in the same thread. Not drafted yet (Claude drafts it 12/11 if still quiet) |
+| 2026-12-04 | Tevin Wooten, NBC Boston (NBCUniversal) | meteorologist | Tevin.Wooten@nbcuni.com | /new-england, weekend page | Replied 12/7: "Let me do some digging! Would definitely like to figure something out!" Justin replied 12/7. No answer since (checked 12/11) | Follow-up drafted 12/11 in jm Drafts, same thread: weekly Thursday top-5 offer, first one 12/17. Numbers rechecked 12/11. Next touch only if he replies |
 | 2026-12-05 | John Orr, Coyote Gulch | blogger | jworr@fastmail.com | /when-does-it-snow-in-colorado | **Won:** posted 12/6, coyotegulch.blog/2026/12/06/say-hello-to-snowway-app... Justin thanked him 12/7 | Send the Utah and Tahoe studies when relevant (not before 12/14) |
 | 2026-12-04 | Shaoxing Gao, TAOX | roundup list | support@taox.com | ski apps list | **Won (pending):** adding us to "Check the snow". Asked how we found the list. Justin replied 12/4 | Check the list is live by 12/15 |
 | 2026-12-04 | The High Route | blogger | editor@the-high-route.com | snow timing data | No: they don't cover resort skiing | Closed |
 | 2026-12-05 | Portland Nordic Club | club | website@pdxnordic.org | /where-is-it-snowing | No: cross-country, resort forecasts don't fit | Closed. Note: Nordic clubs are a poor fit |
-| 2026-12-04 | Josh Fox, Errol Kerr, Mammoth Snowman | forecaster | see docs/outreach/2026-12-forecaster-pitches.md | forecaster's take | Sent 12/4, no reply yet | 12/11 follow-up (Justin) |
+| 2026-12-04 | Josh Fox, Errol Kerr, Mammoth Snowman | forecaster | see docs/outreach/2026-12-forecaster-pitches.md | forecaster's take | Sent 12/4, no reply in 7 days | Follow-ups drafted 12/11 in jm Drafts, each in its thread, each with a new reason (Errol: Tahoe study; Josh: Waitsfield station numbers; Snowman: no snow in Mammoth's 7-day). Drop round 1 if quiet by 12/18 |
 | 2026-12-08 | Friends of Berthoud Pass | widget | info@berthoudpass.org | /berthoud-pass-snow-forecast | Sent 12/8 (jm Sent, 4:23pm CT). No reply yet | Follow-up 12/15 if quiet |
 | 2026-12-08 | Leavenworth Chamber | widget | info@leavenworth.org | /stevens-pass and /blewett-pass | Sent 12/8 (jm Sent, 4:23pm CT). No reply yet | Follow-up 12/15 if quiet |
 | 2026-12-08 | Visit Truckee Tahoe | widget | info@visittruckeetahoe.com | /donner-pass, /truckee | Sent 12/8 (jm Sent, 4:23pm CT). No reply yet | Follow-up 12/15 if quiet |
@@ -27,15 +27,20 @@ Rule: never contact the same person twice in 7 days unless they replied.
 | 2026-12-09 | Valdez Convention & Visitors Bureau | widget | info@valdezalaska.org | /thompson-pass-snow-forecast | Sent 12/9 (jm Sent, 10:40am CT). No reply yet | Follow-up 12/16 if quiet |
 | 2026-12-09 | Alaska Avalanche Information Center | widget | info@alaskasnow.org | /thompson-pass-snow-forecast | Sent 12/9 (jm Sent, 10:40am CT). No reply yet | Follow-up 12/16 if quiet |
 | 2026-12-09 | Teton Backcountry Guides | widget | info@tetonbackcountryguides.com | /teton-pass-snow-forecast | Sent 12/9 (jm Sent, 10:40am CT). No reply yet | Follow-up 12/16 if quiet |
-| 2026-12-04 | Martin Eriksen, DailyStoke | roundup list | hello@dailystoke.com | best weather apps for skiing list, OpenSnow review | Replied 12/10: likes it ("an interesting alternative to OpenSnow"), but only does paid features, EUR500 upfront. Asked how forecasts work and how accurate they are | Reply drafted 12/10 in jm Drafts (same thread): no to paid, answers how it works, no accuracy claim. Proposal 15. Justin sends or edits |
-| 2026-12-10 | Kittitas County Chamber of Commerce | widget | info@kittitascountychamber.com | /snoqualmie-pass-snow-forecast | Draft in jm Drafts | Justin sends. Follow-up 7 days after send |
-| 2026-12-10 | Washington Alpine Club (Guye Cabin) | widget | board@washingtonalpineclub.org | /snoqualmie-pass-snow-forecast | Draft in jm Drafts | Justin sends. Follow-up 7 days after send |
-| 2026-12-10 | Packwood Lodge (Frank Hotels) | widget | packwoodlodge@frankhotels.com | /white-pass-snow-forecast | Draft in jm Drafts | Justin sends. Follow-up 7 days after send |
-| 2026-12-10 | Wallace Chamber of Commerce | widget | director@wallaceidahochamber.com | /lookout-pass-snow-forecast | Draft in jm Drafts | Justin sends. Follow-up 7 days after send |
+| 2026-12-04 | Martin Eriksen, DailyStoke | roundup list | hello@dailystoke.com | best weather apps for skiing list, OpenSnow review | Replied 12/10: likes it ("an interesting alternative to OpenSnow"), but only does paid features, EUR500 upfront. Asked how forecasts work and how accurate they are | Justin sent the no-to-paid reply 12/10 (jm Sent, 12:34pm CT) | Wait for their answer. No touch before 12/17 unless they reply |
+| 2026-12-10 | Kittitas County Chamber of Commerce | widget | info@kittitascountychamber.com | /snoqualmie-pass-snow-forecast | Sent 12/10 (jm Sent, 12:33pm CT). No reply yet | Follow-up 12/17 if quiet |
+| 2026-12-10 | Washington Alpine Club (Guye Cabin) | widget | board@washingtonalpineclub.org | /snoqualmie-pass-snow-forecast | Sent 12/10 (jm Sent, 12:33pm CT). No reply yet | Follow-up 12/17 if quiet |
+| 2026-12-10 | Packwood Lodge (Frank Hotels) | widget | packwoodlodge@frankhotels.com | /white-pass-snow-forecast | Sent 12/10 (jm Sent, 12:33pm CT). No reply yet | Follow-up 12/17 if quiet |
+| 2026-12-10 | Wallace Chamber of Commerce | widget | director@wallaceidahochamber.com | /lookout-pass-snow-forecast | Sent 12/10 (jm Sent, 12:33pm CT). No reply yet | Follow-up 12/17 if quiet |
+| 2026-12-11 | Morgan Palmer, KIRO 7 (Seattle) | TV weather (#13) | mpalmer@kiro7.com | /white-christmas-odds (Crystal, Stevens, White Pass 100%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
+| 2026-12-11 | Katie Zuniga, KPTV FOX 12 (Portland) | TV weather (#13) | katie.zuniga@kptv.com | /white-christmas-odds (Timberline and Meadows 94%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
+| 2026-12-11 | Tori Smith, KHQ / NonStop Local (Spokane) | TV weather (#13) | tori.smith@nonstoplocal.com | /white-christmas-odds (Schweitzer 100%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
+| 2026-12-11 | Sophia Cruz, KIVI Idaho News 6 (Boise) | TV weather (#13) | sophia.cruz@kivitv.com | /white-christmas-odds (Brundage 88%, Bogus 69%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
+| 2026-12-11 | Matt Elwell, KBZK (Bozeman) | TV weather (#13) | melwell@kbzk.com | /white-christmas-odds (Snowbowl and Discovery 94%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
 
 ## Ready to send later (text only, not drafted)
 
-### Tevin Wooten follow-up, for Fri 12/11 (reply in the "Free New England ski forecast for your outlooks" thread)
+### Drafted 12/11 in jm Drafts (stat line updated: January and February each about 23%). Was: Tevin Wooten follow-up, for Fri 12/11 (reply in the "Free New England ski forecast for your outlooks" thread)
 Send only if he hasn't replied to Justin's 12/7 question. If he has, answer what he said instead.
 Before sending, refresh the two numbers from https://snowway.app/new-england-ski-forecast-this-weekend and
 https://snowway.app/when-does-it-snow-in-new-england (checked 12/8: January is the snowiest month near New England
