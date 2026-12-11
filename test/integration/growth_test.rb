@@ -87,6 +87,7 @@ class GrowthTest < ActionDispatch::IntegrationTest
     body = JSON.parse(response.body)
     assert body.key?("pages")
     assert_equal %w[app_first_downloads crew_members crews email_reachable email_subscribers], body["audience"].keys.grep(/email|crew|app_first/).sort
+    assert_equal %w[bing bing_submit google_sitemap indexnow_forecasts_sent_on], body["indexing"].keys.sort
   ensure
     ENV.delete("LOOP_API_TOKEN")
   end

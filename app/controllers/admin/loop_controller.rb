@@ -27,6 +27,8 @@ class Admin::LoopController < Admin::BaseController
       initiatives: GrowthInitiative.all.map { |i| { key: i.key, name: i.name, launched_on: i.launched_on, goal: i.goal, paths: i.paths, stats: i.stats } },
       backlinks: BacklinkSnapshot.order(:checked_on).last(8).map { |s| s.slice(:checked_on, :referring_domains, :quality_domains) },
       citation_gaps: GrowthReport.citation_gaps,
+      indexing: { google_sitemap: Rails.cache.read(SitemapSubmitJob::STATUS_KEY), indexnow_forecasts_sent_on: Rails.cache.read(IndexNow::CACHE_KEY),
+                  bing: SearchStatsSyncJob.bing_site, bing_submit: BingSubmitJob.status },
       ai: { referrals_28d: AiReferral.totals_by_source, top_pages_28d: AiReferral.top_pages,
             citations: AiCitationCheck.latest_run.map { |c| c.slice(:checked_on, :engine, :query, :cited, :mentioned, :snowway_urls, :error) } },
       changes: SiteChange.recent_first.limit(100).as_json(only: %i[path kind after_value reason status result applied_at evaluate_on])

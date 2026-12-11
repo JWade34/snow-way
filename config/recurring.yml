@@ -43,6 +43,10 @@ production:
     class: SitemapSubmitJob
     queue: default
     schedule: every day at 5:15am America/Denver
+  bing_submit:
+    class: BingSubmitJob
+    queue: default
+    schedule: every day at 5:30am America/Denver
   search_stats_sync:
     class: SearchStatsSyncJob
     queue: default

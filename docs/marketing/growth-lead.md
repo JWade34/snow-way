@@ -17,6 +17,9 @@ moves that number, and how soon.
 ## Inputs (read them all, every run)
 1. `GET https://snowway.app/admin/loop.json` with `Authorization: Bearer $(cat ~/.config/snowway/loop_token)` (never print it).
    `audience` is the goal number. `scoreboard_7d` has shares, crews, forecaster clicks and founding members.
+   `indexing` shows whether today's Google sitemap resubmit and Bing submit worked, and Bing's own numbers (pages in
+   its index, links it sees, 28-day impressions). Use `indexing.bing` for Bing totals: `totals.bing_*` only counts
+   Bing's top pages. Flag any `ok: false` in the brief.
 2. PostHog project 342148 (switch-project, then reuse the conversation_id). Signups by page and placement
    (`email_signup`), crews (`crew_created`, `crew_joined`, `crew_invite`), sharing (`share`, `page_shared`),
    app (`app_screen`, `plus_purchased`, `trial_started`), visits by referrer and utm_source.

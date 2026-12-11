@@ -18,7 +18,31 @@ class BingWebmaster
     pages + queries
   end
 
+  # Site-level numbers the growth loop reads: pages in Bing's index, crawl activity, links Bing sees, and 28-day
+  # impressions and clicks from the daily totals (GetPageStats only returns the top pages, so it undercounts).
+  def site_status
+    crawl = call("GetCrawlStats").max_by { |r| date(r["Date"]) } || {}
+    traffic = call("GetRankAndTrafficStats").sort_by { |r| date(r["Date"]) }
+    last_day = traffic.last && date(traffic.last["Date"])
+    recent = last_day ? traffic.select { |r| (last_day - date(r["Date"])).to_i < 28 } : []
+    { "as_of" => last_day, "in_index" => crawl["InIndex"].to_i, "crawled_pages" => crawl["CrawledPages"].to_i,
+      "inlinks" => crawl["InLinks"].to_i, "crawl_errors" => crawl["CrawlErrors"].to_i,
+      "impressions_28d" => recent.sum { |r| r["Impressions"].to_i }, "clicks_28d" => recent.sum { |r| r["Clicks"].to_i } }
+  end
+
+  # Bing's URL Submission API (100 URLs a day for this site). A second way in besides IndexNow.
+  def submit_urls(urls)
+    uri = URI("#{API}/SubmitUrlBatch?apikey=#{ENV.fetch("BING_WEBMASTER_API_KEY")}")
+    response = Net::HTTP.post(uri, { siteUrl: SITE, urlList: urls }.to_json, "Content-Type" => "application/json; charset=utf-8")
+    raise "Bing SubmitUrlBatch HTTP #{response.code}: #{response.body.to_s.truncate(200)}" unless response.is_a?(Net::HTTPSuccess)
+    true
+  end
+
   private
+
+  def date(value)
+    Time.at(value.to_s[/\d+/].to_i / 1000).utc.to_date
+  end
 
   def call(method)
     uri = URI("#{API}/#{method}?siteUrl=#{CGI.escape(SITE)}&apikey=#{ENV.fetch("BING_WEBMASTER_API_KEY")}")
@@ -28,7 +52,7 @@ class BingWebmaster
   end
 
   def row(r, page:, query:)
-    { date: Time.at(r["Date"].to_s[/\d+/].to_i / 1000).utc.to_date, source: "bing", page: page, query: query,
+    { date: date(r["Date"]), source: "bing", page: page, query: query,
       clicks: r["Clicks"].to_i, impressions: r["Impressions"].to_i, position: r["AvgImpressionPosition"]&.to_f&.round(2) }
   end
 

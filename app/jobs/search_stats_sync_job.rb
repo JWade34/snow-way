@@ -14,9 +14,22 @@ class SearchStatsSyncJob < ApplicationJob
     status["google"] = sync("google") { SearchConsole.new.daily_rows((Date.current - days)..(Date.current - 1)) } if SearchConsole.configured?
     status["bing"] = sync("bing") { BingWebmaster.new.daily_rows } if BingWebmaster.configured?
     Rails.cache.write(STATUS_KEY, status)
+    store_bing_site_status if BingWebmaster.configured?
+  end
+
+  BING_SITE_KEY = "bing_site_status".freeze
+
+  def self.bing_site
+    Rails.cache.read(BING_SITE_KEY)
   end
 
   private
+
+  def store_bing_site_status
+    Rails.cache.write(BING_SITE_KEY, BingWebmaster.new.site_status, expires_in: 7.days)
+  rescue StandardError => e
+    Rails.logger.error "[SearchStatsSync] Bing site status failed: #{e.class}: #{e.message}"
+  end
 
   def sync(source)
     rows = SearchStat.store!(yield)
