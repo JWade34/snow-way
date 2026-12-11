@@ -54,6 +54,7 @@ class PagesController < ApplicationController
     @epic = resorts.select(&:on_epic?).sort_by { |r| -@totals.fetch(r.id, 0.0) }
     @ikon = resorts.select(&:on_ikon?).sort_by { |r| -@totals.fetch(r.id, 0.0) }
     @prices = Resort.pass_prices
+    @month = PassSnowTally.current
   end
 
   def pass_resorts

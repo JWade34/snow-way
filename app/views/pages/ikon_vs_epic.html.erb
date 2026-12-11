@@ -61,6 +61,32 @@
       <% if @prices[:checked_on] %><p class="text-slate-400 text-xs mt-3">Pass membership and prices checked <%= @prices[:checked_on].strftime("%B %-d, %Y") %> from epicpass.com and ikonpass.com. Snow updates every 6 hours.</p><% end %>
     </section>
 
+    <% if @month %>
+      <% lead, trail = @month[:sides] %>
+      <% name = ->(s) { s.pass == "epic" ? "Epic" : "Ikon" } %>
+      <section id="month-score" class="mb-8 bg-slate-800/40 border border-cyan-400/40 rounded-xl p-5">
+        <h2 class="text-xl font-bold mb-1">Ikon vs Epic, <%= @month[:from].strftime("%B") %> so far</h2>
+        <p class="text-slate-300 text-sm mb-4">Measured new snow from <%= @month[:from].strftime("%B %-d") %> through <%= @month[:to].strftime("%B %-d") %>, averaged per resort.
+          <%= lead.average > trail.average ? "#{name.(lead)} leads by #{inches(lead.average - trail.average)}." : "Dead even so far." %></p>
+        <div class="grid grid-cols-2 gap-3 text-center mb-4">
+          <% @month[:sides].each do |s| %>
+            <div class="bg-slate-900/40 border border-slate-700 rounded-xl p-4">
+              <p class="text-slate-300 text-sm"><%= name.(s) %> avg</p>
+              <p class="text-3xl font-extrabold text-cyan-300"><%= inches(s.average) %></p>
+              <p class="text-slate-400 text-xs"><%= s.resorts %> resorts with a snow station</p>
+            </div>
+          <% end %>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+          <% @month[:sides].each do |s| %>
+            <p class="text-slate-300"><span class="font-semibold text-white"><%= name.(s) %> snowiest:</span>
+              <%= safe_join(s.leaders.map { |r, v| safe_join([ link_to(r.name, resort_path(r), class: "text-cyan-300 underline underline-offset-2"), " #{v}\"" ]) }, ", ") %></p>
+          <% end %>
+        </div>
+        <p class="text-slate-400 text-xs mt-3">From USDA SNOTEL and NOAA co-op stations near each resort, updated daily. SNOTEL new snow is the rise in snow depth, which runs low as snow settles. The score resets on the 1st of each month.</p>
+      </section>
+    <% end %>
+
     <% if has_data %>
       <div class="grid grid-cols-2 gap-3 mb-8 text-center">
         <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-4"><p class="text-slate-300 text-sm">Epic avg, 7 days</p><p class="text-3xl font-extrabold text-cyan-300"><%= inches(epic_avg) %></p><p class="text-slate-400 text-xs"><%= @epic.size %> resorts<%= price.("epic") ? " · #{price.("epic")}" : "" %></p></div>
