@@ -195,6 +195,11 @@ struct AlertsView: View {
             .task { await crews.load() }
             #if DEBUG
             .task { if ProcessInfo.processInfo.environment["SNOWWAY_SHEET"] == "add" { adding = true } } // screenshots
+            .task { // SNOWWAY_TAP_ALERT=1 taps the first recent alert after 3 s: the sheet should close and its page open
+                guard ProcessInfo.processInfo.environment["SNOWWAY_TAP_ALERT"] != nil else { return }
+                try? await Task.sleep(for: .seconds(3))
+                if let first = store.inbox.first { store.open(first) }
+            }
             #endif
             .onChange(of: scenePhase) { _, phase in if phase == .active { Task { await store.load() } } }
             .sheet(isPresented: $adding) { AddResortAlert(store: store) }
