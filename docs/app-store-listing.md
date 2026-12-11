@@ -224,6 +224,7 @@ After launch, test screenshot 1 with App Store Connect's Product Page Optimizati
 > - Trip recap for the group chat: the resort, your dates, the vertical you skied together and the leaderboard.
 > - Plan a trip here: one tap on any resort opens the planner with it, ready for your dates.
 > - Alerts: tap a powder alert to open that resort, and delete or clear old alerts.
+> - The Powder list now refreshes on its own every time you open the app.
 > - A quicker welcome that shows the snowiest resort on your pass.
 
 **2.1 checklist for the version page:** subtitle `Snow Report & Ski Tracker` and the 95-character keyword string above
