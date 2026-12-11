@@ -94,6 +94,14 @@ class PushSubscriptionsController < ApplicationController
             end
     extra = sub.weekly? && PushSubscription.where(endpoint: sub.endpoint).one? ? " Plus the Thursday Powder Report. Change either in Alerts settings." : ""
     PushDeliveryJob.perform_later(sub.id, title: "Powder alerts are on", body: "We'll let you know when #{where}.#{extra}",
-                                  url: "/?utm_source=push&utm_medium=notification&utm_campaign=welcome", tag: "welcome")
+                                  url: "#{welcome_link(sub)}?utm_source=push&utm_medium=notification&utm_campaign=welcome", tag: "welcome")
+  end
+
+  # Tapping the welcome opens what it's about: the crew, the resort, or the snow map of everywhere.
+  def welcome_link(sub)
+    if sub.crew then "/crew/#{sub.crew.token}"
+    elsif sub.resort then "/resorts/#{sub.resort.slug}"
+    else "/"
+    end
   end
 end

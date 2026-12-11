@@ -9,7 +9,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -44,7 +46,7 @@ import java.time.OffsetDateTime
 // Alerts, like the iPhone app's: what this phone gets (big storms, resorts, the Thursday report, gear sales), the
 // alerts it got lately, and your pass. Every change goes to the same endpoints the website uses.
 // Free follows 3 resorts; Plus follows every resort and adds your own inches and the 5 AM overnight total per resort.
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun AlertsScreen(back: () -> Unit, open: (String) -> Unit) {
     val context = LocalContext.current
@@ -59,6 +61,24 @@ fun AlertsScreen(back: () -> Unit, open: (String) -> Unit) {
     var blocked by remember { mutableStateOf(Push.blocked(context)) }
     var adding by remember { mutableStateOf(false) }
     var pass by remember { mutableStateOf(Prefs.pass) }
+    var clearing by remember { mutableStateOf(false) }
+    var menuFor by remember { mutableStateOf<Int?>(null) }
+
+    // Tapping an alert: its dot goes, then its page opens.
+    fun openItem(item: Push.InboxItem) {
+        fresh = fresh - item.id
+        Analytics.capture("alert_opened", mapOf("url" to (item.url ?: "")))
+        scope.launch { Push.markSeen(listOf(item.id)) }
+        item.url?.let(open)
+    }
+
+    // Delete one alert from the list, or all of them. Settings don't change.
+    fun remove(items: List<Push.InboxItem>, all: Boolean = false) {
+        val ids = items.map { it.id }.toSet()
+        inbox = inbox.filter { it.id !in ids }
+        fresh = fresh - ids
+        scope.launch { Push.clear(if (all) null else ids.toList()) }
+    }
 
     suspend fun load() {
         blocked = Push.blocked(context)
@@ -138,10 +158,21 @@ fun AlertsScreen(back: () -> Unit, open: (String) -> Unit) {
                         if (actionFailed) Text("That didn't go through. Check your signal and try again.", color = Brand.amber, fontSize = 13.sp)
                     }
 
+                    if (clearing) AlertDialog(
+                        onDismissRequest = { clearing = false },
+                        title = { Text("Clear all recent alerts?") },
+                        text = { Text("Your alert settings stay as they are.") },
+                        confirmButton = { TextButton({ clearing = false; remove(inbox, all = true) }) { Text("Clear all") } },
+                        dismissButton = { TextButton({ clearing = false }) { Text("Cancel") } },
+                    )
                     if (inbox.isNotEmpty()) AlertCard(spacing = 0.dp) {
-                        SectionLabel("Recent alerts")
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            SectionLabel("Recent alerts", Modifier.weight(1f))
+                            TextButton({ clearing = true }) { Text("Clear all", color = Brand.label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+                        }
                         inbox.take(8).forEachIndexed { i, item ->
-                            Row(Modifier.fillMaxWidth().clickable(enabled = item.url != null) { item.url?.let(open) }.padding(vertical = 12.dp)) {
+                            Box {
+                            Row(Modifier.fillMaxWidth().combinedClickable(onClick = { openItem(item) }, onLongClick = { menuFor = item.id }, onLongClickLabel = "Options").padding(vertical = 12.dp)) {
                                 Box(Modifier.padding(top = 7.dp, end = 12.dp).size(8.dp).background(if (item.id in fresh) Brand.snow else Color.Transparent, CircleShape))
                                 Column(Modifier.weight(1f)) {
                                     Text(item.title, fontWeight = FontWeight.SemiBold)
@@ -149,6 +180,11 @@ fun AlertsScreen(back: () -> Unit, open: (String) -> Unit) {
                                     Text(ago(item.at), color = Brand.muted, fontSize = 12.sp)
                                 }
                                 if (item.url != null) Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, Modifier.padding(top = 2.dp), tint = Brand.muted)
+                            }
+                            DropdownMenu(expanded = menuFor == item.id, onDismissRequest = { menuFor = null }) {
+                                if (item.url != null) DropdownMenuItem(text = { Text("Open") }, onClick = { menuFor = null; openItem(item) })
+                                DropdownMenuItem(text = { Text("Delete") }, leadingIcon = { Icon(Icons.Default.Delete, null) }, onClick = { menuFor = null; remove(listOf(item)) })
+                            }
                             }
                             if (i < minOf(inbox.size, 8) - 1) HorizontalDivider(color = Color.White.copy(alpha = 0.1f))
                         }

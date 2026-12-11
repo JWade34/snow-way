@@ -81,6 +81,23 @@ final class AlertsStore {
                                                  "threshold": threshold ?? 0, "overnight": overnight ?? false])
     }
 
+    // Tapping an alert: its dot goes, then its page opens (the sheet closes first; AppShell.route does that).
+    func open(_ item: NativeAlerts.InboxItem) {
+        fresh.remove(item.id)
+        Analytics.capture("alert_opened", ["url": item.url ?? ""])
+        Task { await NativeAlerts.markSeen(ids: [item.id]) }
+        if let url = item.url { AppShell.route(url) }
+    }
+
+    // Delete one alert from the list, or every one ("Clear all"). Gone on the website's list too.
+    func remove(_ items: [NativeAlerts.InboxItem], all: Bool = false) {
+        let ids = Set(items.map(\.id))
+        inbox.removeAll { ids.contains($0.id) }
+        fresh.subtract(ids)
+        if let data = try? JSONEncoder().encode(Snapshot(settings: settings, inbox: inbox)) { SavedCopy.write(data, as: "alerts") }
+        Task { await NativeAlerts.clear(ids: all ? nil : Array(ids)) }
+    }
+
     func set(_ setting: String, on: Bool) async {
         guard !busy.contains(setting) else { return }
         writes += 1
@@ -135,6 +152,7 @@ struct AlertsView: View {
     @State private var path: [String] = []
     @State private var scrolled = false
     @State private var adding = false
+    @State private var clearing = false
     @State private var plusFrom: String?
     private var plusShown: Binding<Bool> { Binding(get: { plusFrom != nil }, set: { if !$0 { plusFrom = nil } }) }
     @State private var plus = PlusStore.shared
@@ -252,10 +270,18 @@ struct AlertsView: View {
 
     private var recent: some View {
         VStack(alignment: .leading, spacing: 0) {
-            SectionLabel("Recent alerts")
+            HStack(alignment: .firstTextBaseline) {
+                SectionLabel("Recent alerts")
+                Spacer()
+                Button("Clear all") { clearing = true }
+                    .font(.footnote.weight(.semibold)).foregroundStyle(Brand.label)
+                    .confirmationDialog("Clear all recent alerts?", isPresented: $clearing, titleVisibility: .visible) {
+                        Button("Clear all", role: .destructive) { withAnimation { store.remove(store.inbox, all: true) } }
+                    } message: { Text("Your alert settings stay as they are.") }
+            }
             ForEach(Array(store.inbox.prefix(8).enumerated()), id: \.element.id) { index, item in
                 Button {
-                    if let url = item.url { AppShell.route(url) }
+                    store.open(item)
                 } label: {
                     HStack(alignment: .top, spacing: 12) {
                         Circle()
@@ -279,8 +305,13 @@ struct AlertsView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .contextMenu {
+                    if item.url != nil { Button { store.open(item) } label: { Label("Open", systemImage: "arrow.up.right") } }
+                    Button(role: .destructive) { withAnimation { store.remove([item]) } } label: { Label("Delete", systemImage: "trash") }
+                }
                 .accessibilityElement(children: .combine)
                 .accessibilityLabel("\(store.fresh.contains(item.id) ? "New. " : "")\(item.title). \(item.body ?? "")")
+                .accessibilityAction(named: "Delete") { store.remove([item]) }
                 if index < min(store.inbox.count, 8) - 1 { Divider().overlay(.white.opacity(0.1)) }
             }
         }

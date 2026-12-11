@@ -34,7 +34,8 @@ class PushAlertsTest < ActionDispatch::IntegrationTest
   end
 
   test "saving a subscription stores it per resort and sends a welcome notification" do
-    assert_enqueued_with(job: PushDeliveryJob) do
+    welcome = ->(args) { args.last.with_indifferent_access[:url].to_s.start_with?("/resorts/#{resorts(:vail).slug}?") } # tapping it opens Vail
+    assert_enqueued_with(job: PushDeliveryJob, args: welcome) do
       post "/push_subscriptions", params: subscription_params.merge(resort_id: resorts(:vail).id, threshold_inches: 12, page_path: "/resorts/vail"), as: :json
     end
     assert_response :created

@@ -136,9 +136,16 @@ object Push {
         return runCatching { Api.json.decodeFromString(Inbox.serializer(), text).items }.getOrNull()
     }
 
-    suspend fun markSeen() {
+    // ids null: every alert.
+    suspend fun markSeen(ids: List<Int>? = null) {
         val t = token ?: return
-        send("POST", "/app_notifications/seen", buildJsonObject { put("endpoint", t) })
+        send("POST", "/app_notifications/seen", buildJsonObject { put("endpoint", t); ids?.let { put("ids", JsonArray(it.map(::JsonPrimitive))) } })
+    }
+
+    // Removes alerts from the list (ids null: all of them). Settings don't change.
+    suspend fun clear(ids: List<Int>?) {
+        val t = token ?: return
+        send("POST", "/app_notifications/clear", buildJsonObject { put("endpoint", t); ids?.let { put("ids", JsonArray(it.map(::JsonPrimitive))) } })
     }
 
     // The last settings, on screen at once next time.

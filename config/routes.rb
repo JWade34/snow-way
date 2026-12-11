@@ -90,6 +90,7 @@ Rails.application.routes.draw do
   get "notifications" => "pages#notifications", as: :notification_settings
   post "app_notifications" => "app_notifications#index", as: :app_notifications
   post "app_notifications/seen" => "app_notifications#seen", as: :seen_app_notifications
+  post "app_notifications/clear" => "app_notifications#clear", as: :clear_app_notifications
   get "crew" => "crews#index", as: :my_crews
   get "crew/find" => "crews#find", as: :find_crew
   resources :crews, only: [ :new, :create ], path: "crew"

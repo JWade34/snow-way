@@ -185,12 +185,25 @@ extension NativeAlerts {
         return (try? JSONDecoder().decode(Box.self, from: data))?.items
     }
 
-    static func markSeen() async {
+    // ids nil: every alert. The app icon's number goes either way (the list is open).
+    static func markSeen(ids: [Int]? = nil) async {
         guard let token else { return }
         var request = request("POST", path: "/app_notifications/seen")
-        request.httpBody = try? JSONSerialization.data(withJSONObject: ["endpoint": token])
+        var body: [String: Any] = ["endpoint": token]
+        if let ids { body["ids"] = ids }
+        request.httpBody = try? JSONSerialization.data(withJSONObject: body)
         _ = try? await URLSession.shared.data(for: request)
         try? await UNUserNotificationCenter.current().setBadgeCount(0)
+    }
+
+    // Removes alerts from the list (ids nil: all of them). Settings don't change.
+    static func clear(ids: [Int]?) async {
+        guard let token else { return }
+        var request = request("POST", path: "/app_notifications/clear")
+        var body: [String: Any] = ["endpoint": token]
+        if let ids { body["ids"] = ids }
+        request.httpBody = try? JSONSerialization.data(withJSONObject: body)
+        _ = try? await URLSession.shared.data(for: request)
     }
 
     // The pass, shared with the website (it reads snowway_pass), Siri and the widgets.

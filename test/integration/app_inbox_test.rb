@@ -26,6 +26,19 @@ class AppInboxTest < ActionDispatch::IntegrationTest
     assert_equal 0, JSON.parse(response.body)["unseen"]
   end
 
+  test "clearing removes one alert or all of them, only for that phone" do
+    a = AppNotification.create!(endpoint: TOKEN, title: "one")
+    AppNotification.create!(endpoint: TOKEN, title: "two")
+    other = AppNotification.create!(endpoint: "b" * 64, title: "someone else's")
+    post clear_app_notifications_path, params: { endpoint: TOKEN, ids: [ a.id, other.id ] }, as: :json
+    assert_response :no_content
+    assert_equal [ "two" ], AppNotification.where(endpoint: TOKEN).pluck(:title)
+    assert AppNotification.exists?(other.id)
+    post clear_app_notifications_path, params: { endpoint: TOKEN }, as: :json
+    assert_equal 0, AppNotification.where(endpoint: TOKEN).count
+    assert AppNotification.exists?(other.id)
+  end
+
   test "failed pushes aren't logged, and unknown or junk tokens get an empty inbox" do
     sub = PushSubscription.create!(endpoint: TOKEN, platform: "ios", p256dh: "", auth: "")
     Apns.stub(:enabled?, true) do
