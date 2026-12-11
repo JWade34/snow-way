@@ -1210,17 +1210,21 @@ struct DayRouteArt: View {
 }
 
 
-// The App Store rating ask, after a happy moment (closing a ski day's summary). Apple decides whether to show it, at
-// most 3 times a year, and never in TestFlight. Same pacing as the web pages' ask: once every 120 days.
+// The App Store rating ask, after a happy moment: closing a ski day's summary, a powder alert's resort after 10
+// seconds of reading, or turning on a new powder alert. Apple decides whether to show it, at most 3 times a year, and
+// never in TestFlight. Not before the 3rd time the app opens, and at most once every 60 days (shared with the web
+// pages' ask). still: checked after the wait, so someone who moved on isn't interrupted.
 enum AppReview {
-    static func ask() {
+    static func ask(from: String = "ski_day", after delay: Double = 0.6, still: (@MainActor () -> Bool)? = nil) {
         let defaults = UserDefaults.standard
-        guard Date().timeIntervalSince1970 - defaults.double(forKey: "snowway.reviewAskedAt") > 60 * 60 * 24 * 120 else { return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+        guard defaults.integer(forKey: "snowway.sessions") >= 3,
+              Date().timeIntervalSince1970 - defaults.double(forKey: "snowway.reviewAskedAt") > 60 * 60 * 24 * 60 else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+            if let still, !MainActor.assumeIsolated(still) { return } // they moved on
             guard let scene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene else { return }
             defaults.set(Date().timeIntervalSince1970, forKey: "snowway.reviewAskedAt")
             AppStore.requestReview(in: scene)
-            Analytics.capture("review_asked", ["from": "ski_day"])
+            Analytics.capture("review_asked", ["from": from])
         }
     }
 }

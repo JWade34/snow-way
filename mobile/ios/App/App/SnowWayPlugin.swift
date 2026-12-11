@@ -83,7 +83,7 @@ public class SnowWayPlugin: CAPPlugin, CAPBridgedPlugin {
         let defaults = UserDefaults.standard
         let sessions = defaults.integer(forKey: "snowway.sessions")
         let lastAsked = defaults.double(forKey: "snowway.reviewAskedAt")
-        guard sessions >= 3, Date().timeIntervalSince1970 - lastAsked > 60 * 60 * 24 * 120 else { return call.resolve() }
+        guard sessions >= 3, Date().timeIntervalSince1970 - lastAsked > 60 * 60 * 24 * 60 else { return call.resolve() }
         DispatchQueue.main.async {
             if let scene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene {
                 defaults.set(Date().timeIntervalSince1970, forKey: "snowway.reviewAskedAt")

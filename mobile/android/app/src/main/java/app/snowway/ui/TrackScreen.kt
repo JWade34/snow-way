@@ -78,7 +78,8 @@ fun TrackScreen() {
 
     // The day that just ended opens on its own.
     val last = TrackRecorder.lastDay
-    LaunchedEffect(last) { if (last != null) { days = SkiDayStore.all(); showing = last; TrackRecorder.lastDay = null } }
+    var justEnded by remember { mutableStateOf(false) }
+    LaunchedEffect(last) { if (last != null) { days = SkiDayStore.all(); showing = last; justEnded = last.runs.size >= 3; TrackRecorder.lastDay = null } }
 
     fun begin() {
         problem = null
@@ -96,7 +97,7 @@ fun TrackScreen() {
     }
 
     showing?.let { day ->
-        DayDetail(day, close = { showing = null; days = SkiDayStore.all() }, deleted = { SkiDayStore.delete(day); days = SkiDayStore.all(); showing = null })
+        DayDetail(day, close = { showing = null; days = SkiDayStore.all(); if (justEnded) { justEnded = false; AppReview.ask("ski_day") } }, deleted = { SkiDayStore.delete(day); days = SkiDayStore.all(); showing = null })
         return
     }
 

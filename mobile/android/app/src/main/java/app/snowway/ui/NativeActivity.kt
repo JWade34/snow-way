@@ -39,7 +39,9 @@ class NativeActivity : ComponentActivity() {
         Api.init(this); Prefs.init(this); Analytics.init(this); Push.init(this); app.snowway.track.TrackRecorder.init(this)
         Plus.init(this, forcePlus = app.snowway.BuildConfig.DEBUG && intent.getBooleanExtra("SNOWWAY_PLUS", false)) // debug: Plus on, for screenshots
         enableEdgeToEdge()
+        if (savedInstanceState == null) AppReview.opened(this)
         pendingPath = pathFrom(intent) ?: intent.getStringExtra("SNOWWAY_OPEN")
+        reviewAfterAlert(intent)
         if (app.snowway.BuildConfig.DEBUG && intent.getBooleanExtra("SNOWWAY_WELCOME", false)) { // testing: see the welcome again
             Prefs.welcomed = false; Prefs.askedLocation = false; Prefs.askedAlerts = false
         }
@@ -64,11 +66,23 @@ class NativeActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         Plus.resume()
+        AppReview.resumed(this)
+    }
+
+    override fun onPause() {
+        super.onPause()
+        AppReview.paused()
+    }
+
+    // A tapped powder alert opened its resort: if the app is still open 10 seconds later, ask for a rating.
+    private fun reviewAfterAlert(intent: Intent?) {
+        if (intent?.getStringExtra("url")?.startsWith("/resorts/") == true) AppReview.ask("alert_open", afterMs = 10_000)
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         pendingPath = pathFrom(intent)
+        reviewAfterAlert(intent)
     }
 
     // A snowway.app link, a tapped notification ("url" extra) or a shortcut: the path to open.

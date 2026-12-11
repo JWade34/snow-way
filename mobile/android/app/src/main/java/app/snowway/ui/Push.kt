@@ -95,6 +95,8 @@ object Push {
             threshold?.let { put("threshold_inches", it) }; overnight?.let { put("overnight", it) }
         }
         val ok = send("POST", "/push_subscriptions", body) != null
+        // A new powder alert someone just turned on (not a Plus tweak, not a crew's automatic one): a good moment to ask.
+        if (ok && crewToken == null && threshold == null && overnight == null) withContext(Dispatchers.Main) { AppReview.ask("alert_on", afterMs = 2000) }
         // The first alert also turns on the Thursday Powder Report (once a week, easy to switch off on Alerts).
         // Gear sales stay off until someone chooses them.
         if (ok && !prefs.getBoolean("alertDefaultsApplied", false)) {

@@ -153,6 +153,11 @@ final class PushRouter: NSObject, UNUserNotificationCenterDelegate {
             Task { @MainActor in
                 Analytics.capture("push_opened", ["action": kind, "url": path])
                 AppShell.route(path)
+                // A powder alert opened its resort: if they're still reading it 10 seconds later, a good moment to ask.
+                if kind == "tap", path.hasPrefix("/resorts/") {
+                    let slug = String(path.dropFirst("/resorts/".count).prefix { $0 != "?" && $0 != "#" })
+                    AppReview.ask(from: "alert_open", after: 10) { NativeRouter.shared.powderPath.last == slug }
+                }
             }
         }
         completionHandler()

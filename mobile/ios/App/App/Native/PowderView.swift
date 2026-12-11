@@ -16,6 +16,7 @@ struct PowderView: View {
     @State private var pickTick = 0
     @State private var scrolled = false
     @State private var selected: String? // iPad: the resort (or the snow map) on the right
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Namespace private var zoom
 
@@ -96,7 +97,9 @@ struct PowderView: View {
             .refreshable { await store.load(force: true) }
             .onAppear { Analytics.screen("powder") }
             .task {
-                if store.rows.isEmpty { await store.load() }
+                // Always ask: load() shows the saved copy at once and only goes to the server when a newer forecast is
+                // due (a 304 when nothing changed). 2.0 skipped this once a copy existed, so the list could stay days old.
+                await store.load()
                 #if DEBUG
                 if ProcessInfo.processInfo.environment["SNOWWAY_MAP"] != nil { router.powderPath = [SnowMapView.route] }
                 // Recording the zoom: SNOWWAY_TAP_HERO=2 opens the top resort 2 seconds after the list loads.
@@ -116,6 +119,7 @@ struct PowderView: View {
             .onReceive(NotificationCenter.default.publisher(for: .snowWayReconnect)) { _ in
                 if store.offline { Task { await store.load() } }
             }
+            .onChange(of: scenePhase) { _, phase in if phase == .active { Task { await store.load() } } } // back in the app
         }
         .tint(.white)
     }
