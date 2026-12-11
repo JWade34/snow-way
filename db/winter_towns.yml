@@ -2527,3 +2527,531 @@ big-sky:
     url: https://www.bigskyresort.com/events/holiday/christmas
   - title: 'Big Sky Resort: New Year''s Eve'
     url: https://www.bigskyresort.com/events/holiday/new-years-eve
+gatlinburg:
+  name: Gatlinburg
+  state: Tennessee
+  resorts:
+  - ober-mountain
+  intro: Gatlinburg was settled around 1806 and takes its name from Radford Gatlin,
+    whose general store held the post office from 1856. The town sits on the edge
+    of Great Smoky Mountains National Park, which opened in 1934. Its ski area opened
+    in December 1962 and now goes by Ober Gatlinburg again after a few years as Ober
+    Mountain. Skiing opened Friday, November 20, 2026 and runs Wednesday through Sunday
+    on 10 trails with 500 feet of vertical.
+  activities:
+  - name: Snow tubing at Ober Gatlinburg
+    category: tubing
+    what: A 350-foot tubing track with a 50-foot drop and a magic carpet back to the
+      top. Cosmic Tubing runs 6 pm to 8 pm with music and lights. Spaces are limited,
+      so book ahead.
+    where: Ober Gatlinburg, by tram from 1001 Parkway
+    price: From $29 per session ($29 to $63 by date and time), as listed on 2026-12-10
+    url: https://www.obergatlinburg.com/activities/snow-tubing
+    tour_query:
+  - name: Indoor ice skating at Ober Gatlinburg
+    category: ice-skating
+    what: A 140 by 75 foot indoor rink, so it runs in any weather. Rental skates come
+      in toddler size 8 to adult size 15, and socks are required.
+    where: Ober Gatlinburg mountaintop park
+    price: Included with the Fun Pass, from $49 online, as listed on 2026-12-10
+    url: https://www.obergatlinburg.com/activities/ice-skating
+    tour_query:
+  - name: The Gatlinburg Tram
+    category: scenic
+    what: A 2.1-mile aerial tram ride that climbs 1,472 feet from downtown to Ober
+      Gatlinburg. It has run since 1973 and leaves every 20 minutes. Kids under 12
+      must ride with a ticketed adult.
+    where: Gatlinburg Tram, 1001 Parkway
+    price: From $29 for ages 5 and up, as listed on 2026-12-10
+    url: https://www.obergatlinburg.com/activities/the-gatlinburg-tram
+    tour_query:
+  - name: Gatlinburg SkyLift Park
+    category: scenic
+    what: A chairlift ride up to Crockett Summit and the SkyBridge, billed as the
+      longest pedestrian cable bridge in North America. Open 9 am to 9 pm, weather
+      permitting. It closes Christmas Day and February 1 to 4 for maintenance.
+    where: Gatlinburg SkyLift Park, 765 Parkway
+    price: From $38.95 per adult and $23.95 per junior (ages 6 to 11) at the ticket
+      window, as listed on 2026-12-10
+    url: https://www.gatlinburgskypark.com/
+    tour_query:
+  - name: Anakeesta
+    category: scenic
+    what: Ride a gondola up from the Parkway to a mountaintop park with a Treetop
+      Skywalk of 16 hanging bridges, 50 to 60 feet above the forest floor. In the
+      holiday season the park runs Journey to the North Pole and Santa's Flight.
+    where: Anakeesta, 576 Parkway
+    price: From $39.99 per adult and $27.99 per child (ages 4 to 11) online, as listed
+      on 2026-12-10
+    url: https://anakeesta.com/
+    tour_query:
+  - name: Ripley's Aquarium of the Smokies
+    category: other
+    what: An indoor aquarium with Shark Lagoon and the Penguin Playhouse, where you
+      crawl through tunnels to see African penguins above and below the water. A good
+      pick for a cold or rainy day.
+    where: Ripley's Aquarium of the Smokies, 88 River Road
+    price:
+    url: https://ripleys.com/attractions/ripleys-aquarium-of-the-smokies
+    tour_query:
+  - name: Ole Smoky Distillery, The Holler
+    category: food-drink
+    what: Ole Smoky's first distillery, with daily moonshine and whiskey tastings
+      and a live bluegrass band. No reservations needed. You must be 21 or older with
+      ID to taste.
+    where: The Holler, 903 Parkway, Suite 128
+    price: "$5 regular tasting, $8 premium tasting, as listed on 2026-12-10"
+    url: https://olesmoky.com/pages/the-holler
+    tour_query: Gatlinburg moonshine tasting tour
+  - name: Gatlinburg Trail in Great Smoky Mountains National Park
+    category: scenic
+    what: A mostly flat, wide trail of about 4 miles round trip between Sugarlands
+      Visitor Center and town, with historic stone chimneys along the way. It is one
+      of only two park trails where dogs are allowed.
+    where: Sugarlands Visitor Center to River Road, Gatlinburg
+    price: Free trail. A park parking tag (from $5 per day) is needed to park more
+      than 15 minutes, as listed on 2026-12-10
+    url: https://www.nps.gov/thingstodo/hike-the-gatlinburg-trail.htm
+    tour_query: Great Smoky Mountains guided hike Gatlinburg
+  - name: Gatlinburg Space Needle
+    category: scenic
+    what: A 407-foot observation tower with glass elevators and 360 degree views of
+      the Smokies. The complex also has an amusement center of more than 30,000 square
+      feet. The New Year's Eve ball drops from the tower.
+    where: Gatlinburg Space Needle, 115 Historic Nature Trail
+    price:
+    url: https://www.gatlinburgspaceneedle.com/
+    tour_query:
+  - name: Great Smoky Arts & Crafts Community
+    category: other
+    what: An 8-mile loop road with over 80 artists and craftsmen, plus places to eat.
+      Shop for pottery, woodwork, jewelry, soaps and paintings.
+    where: Glades Road loop, 668 Glades Road
+    price:
+    url: https://greatsmokyartsandcrafts.com/
+    tour_query:
+  free:
+  - 'Gatlinburg Trail: walk about 4 miles round trip along the river into the national
+    park. Dogs are welcome.'
+  - 'Winter Magic lights: take a self-guided tour of the holiday light displays with
+    the Visit Gatlinburg app or the printable map.'
+  - 'Snowpeople scavenger hunt: find the 43 life-size snowpeople around downtown.'
+  - 'Great Smoky Arts & Crafts Community: browse the studios on the 8-mile loop road.'
+  - 'Little kids ride free: kids 5 and under ride free at Gatlinburg SkyLift Park.'
+  events:
+  - name: Santa's Winter Wonderland at Ober Gatlinburg
+    when: November 30 to December 24, 2026
+    url: https://www.obergatlinburg.com/
+  - name: Breakfast with Santa at Ober Gatlinburg
+    when: December 19, 2026, 9 am to 11 am
+    url: https://www.obergatlinburg.com/
+  - name: Gatlinburg New Year's Eve Celebration and Ball Drop
+    when: December 31, 2026
+    url: https://www.gatlinburg.com/events/
+  non_skier_tip: Ride the tram up to Ober for tubing and indoor skating, and book
+    tubing ahead since spaces are limited. Then spend a free afternoon on the Gatlinburg
+    Trail or touring the Winter Magic lights.
+  sources:
+  - title: Ober Gatlinburg
+    url: https://www.obergatlinburg.com/
+  - title: 'Ober Gatlinburg: Ski and snowboard'
+    url: https://www.obergatlinburg.com/activities/ski-snowboard
+  - title: 'Ober Gatlinburg: Snow tubing'
+    url: https://www.obergatlinburg.com/activities/snow-tubing
+  - title: 'Ober Gatlinburg: Ice skating'
+    url: https://www.obergatlinburg.com/activities/ice-skating
+  - title: 'Ober Gatlinburg: The Gatlinburg Tram'
+    url: https://www.obergatlinburg.com/activities/the-gatlinburg-tram
+  - title: 'Ober Gatlinburg: Tickets'
+    url: https://www.obergatlinburg.com/tickets
+  - title: Gatlinburg SkyLift Park
+    url: https://www.gatlinburgskypark.com/
+  - title: 'Gatlinburg SkyLift Park: Tickets'
+    url: https://www.gatlinburgskypark.com/tickets
+  - title: 'Gatlinburg SkyLift Park: Hours of operation'
+    url: https://www.gatlinburgskypark.com/hours-of-operation
+  - title: 'Gatlinburg SkyLift Park: FAQ'
+    url: https://www.gatlinburgskypark.com/faq
+  - title: Anakeesta
+    url: https://anakeesta.com/
+  - title: 'Anakeesta: Pricing'
+    url: https://anakeesta.com/pricing/
+  - title: Ripley's Aquarium of the Smokies
+    url: https://ripleys.com/attractions/ripleys-aquarium-of-the-smokies
+  - title: 'Ripley''s Aquarium of the Smokies: Penguin Playhouse'
+    url: https://www.ripleys.com/attractions/ripleys-aquarium-of-the-smokies/exhibits/penguin-playhouse
+  - title: 'Ole Smoky: The Holler'
+    url: https://olesmoky.com/pages/the-holler
+  - title: 'NPS: Hike the Gatlinburg Trail'
+    url: https://www.nps.gov/thingstodo/hike-the-gatlinburg-trail.htm
+  - title: 'NPS: Great Smoky Mountains fees and parking tags'
+    url: https://www.nps.gov/grsm/planyourvisit/fees.htm
+  - title: Gatlinburg Space Needle
+    url: https://www.gatlinburgspaceneedle.com/
+  - title: Great Smoky Arts & Crafts Community
+    url: https://greatsmokyartsandcrafts.com/
+  - title: 'Visit Gatlinburg: Great Smoky Arts & Crafts Community'
+    url: https://www.gatlinburg.com/things-to-do/great-smoky-arts-crafts-community/
+  - title: 'Visit Gatlinburg: Winter Magic'
+    url: https://www.gatlinburg.com/events/seasonal-events/winter/wintermagic
+  - title: 'Visit Gatlinburg: Events'
+    url: https://www.gatlinburg.com/events/
+  - title: 'Visit Gatlinburg: 2026 Events in Gatlinburg handbook (PDF)'
+    url: https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/gatlinburgtn/2026_Gatlinburg_Events_Info_dfb0b567-ec50-4be9-8974-ffd6c0129525.pdf
+  - title: 'Wikipedia: Gatlinburg, Tennessee'
+    url: https://en.wikipedia.org/wiki/Gatlinburg,_Tennessee
+  - title: 'Wikipedia: Ober Mountain'
+    url: https://en.wikipedia.org/wiki/Ober_Mountain
+lake-placid:
+  name: Lake Placid
+  state: New York
+  resorts:
+  - whiteface
+  intro: Lake Placid is a village in the Adirondack Mountains of northern New York.
+    It hosted the Winter Olympics in 1932 and 1980, and the 1980 Miracle on Ice game
+    was played here. Whiteface Mountain is about 13 miles away in Wilmington. It is
+    the only one of the High Peaks you can drive up on an auto road.
+  activities:
+  - name: Public skating at the Lake Placid Olympic Center
+    category: ice-skating
+    what: Skate on the 1932 or 1980 Olympic rinks during select public sessions. In
+      winter you can also skate outdoors on the James C. Sheffield Speed Skating Oval
+      next door, with your own skates or rentals.
+    where: Lake Placid Olympic Center, 2634 Main Street
+    price:
+    url: https://www.lakeplacid.com/legacy-sites/lake-placid-olympic-center
+    tour_query:
+  - name: Lake Placid Olympic Museum
+    category: museum
+    what: Exhibits and memorabilia from the 1932 and 1980 Winter Olympics, including
+      torches, pins, uniforms and equipment. Open 10 am to 5 pm each day.
+    where: Lake Placid Olympic Museum, 2634 Main Street
+    price:
+    url: https://www.lakeplacid.com/history/lake-placid-olympic-museum
+    tour_query: Lake Placid Olympic sites tour
+  - name: Lake Placid Toboggan Chute
+    category: tubing
+    what: Ride a toboggan down an ice chute onto frozen Mirror Lake. Sleds can travel
+      over 1,000 feet on the ice. It opens once the lake has about 12 inches of solid
+      ice, often around early February. Cards only.
+    where: Mirror Lake toboggan chute, Parkside Drive
+    price: "$20 per person for 2 rides, as listed on 2026-12-10"
+    url: https://northelba.villageoflakeplacid.ny.gov/departments/park_/tobaggan_chute.php
+    tour_query:
+  - name: Cross-country skiing at Mt Van Hoevenberg
+    category: nordic
+    what: The Olympic Sports Complex has about 55 km of cross-country ski terrain.
+      It is also home to the bobsled, luge and skeleton tracks.
+    where: Mt Van Hoevenberg, 31 Van Hoevenberg Way
+    price:
+    url: https://www.lakeplacid.com/legacy-sites/olympic-sports-complex
+    tour_query:
+  - name: USA Luge HQ Tours and Rides
+    category: other
+    what: Tour the USA Luge indoor start training facility and sled workshops, then
+      ride a sled down the start ramp. Tours run Fridays at 2 pm and last about an
+      hour. Kids 5 and under can tour but not ride.
+    where: USA Luge, 57 Church St
+    price: "$20 per adult or child over 11, $10 for ages 6 to 10, as listed on 2026-12-10"
+    url: https://www.usaluge.org/toursandrides
+    tour_query:
+  - name: Lantern-lit sleigh rides at Lake Clear Lodge
+    category: sleigh-ride
+    what: Percheron draft horses pull you on a ride of about 25 minutes through the
+      pine forest. Add a 1920s speakeasy dinner if you like. Rides run December 12
+      to March 13 by reservation.
+    where: Hohmeyer's Lake Clear Lodge, about 25 minutes from Lake Placid
+    price: From $46 per adult ($26 ages 4 to 9), or $104 with dinner, as listed on
+      2026-12-10
+    url: https://lakeclearlodge.com/sleigh-rides
+    tour_query: sleigh ride Lake Placid
+  - name: Wild Lights at The Wild Center
+    category: scenic
+    what: An outdoor winter walk lit by thousands of lights, with music and winter
+      activities. Open Fridays and Saturdays 4 to 8 pm from November 27, 2026 to February
+      20, 2027, and nightly December 26 to 31 and February 12 to 20.
+    where: The Wild Center, 45 Museum Drive, Tupper Lake
+    price: "$15 per adult, $10 ages 5 to 17, free for 4 and under, as listed on 2026-12-10"
+    url: https://www.wildcenter.org/visit/wildlights/
+    tour_query:
+  - name: John Brown Farm State Historic Site
+    category: snowshoe
+    what: The home and grave of abolitionist John Brown, with trails for snowshoeing
+      and cross-country skiing. Grounds are open daily, dawn to dusk. The barn visitor
+      center is open Tuesday to Saturday, 10 am to 3 pm.
+    where: John Brown Farm State Historic Site, 115 John Brown Road
+    price:
+    url: https://www.parks.ny.gov/historic-sites/johnbrownfarm/details.aspx
+    tour_query:
+  - name: Big Slide Brewery & Public House
+    category: food-drink
+    what: House-brewed beer, a full bar and a scratch kitchen with brick-oven pizza
+      and burgers. Open daily from 11:30 am (10 am Sunday) to 9 pm.
+    where: Big Slide Brewery & Public House, 5686 Cascade Rd
+    price:
+    url: https://bigslidebrewery.com/
+    tour_query:
+  - name: Lake Placid Pub & Brewery
+    category: food-drink
+    what: The town's brewpub since 1996, home of Ubu Ale. Pub food upstairs and P.J.
+      O'Neill's Irish pub downstairs.
+    where: Lake Placid Pub & Brewery, 813 Mirror Lake Dr
+    price:
+    url: https://ubuale.com/
+    tour_query: brewery tour Lake Placid
+  free:
+  - 'Mirror Lake ice: skating and pond hockey on the lake are free and open around
+    the clock when conditions allow.'
+  - 'John Brown Farm: the grounds are open dawn to dusk and admission to the historic
+    house is free.'
+  - 'Holiday Village Stroll: many events are free, including a skating party with
+    Santa, Santa photos and movie screenings, December 11 to 13, 2026.'
+  - 'FIS Aerials World Cup practice: the January 14 and 15, 2027 practice sessions
+    at the Olympic Jumping Complex are free.'
+  - 'John Brown Farm holiday tours: free, informal tours of the decorated farmhouse
+    on December 12, 19 and 21, 2026, 4 to 7:30 pm.'
+  events:
+  - name: Lake Placid Holiday Village Stroll
+    when: December 11 to 13, 2026
+    url: https://www.lakeplacid.com/events/lake-placid-annual-holiday-village-stroll
+  - name: FIS Aerials World Cup at the Olympic Jumping Complex
+    when: January 16 to 17, 2027 (practice January 14 and 15)
+    url: https://www.lakeplacid.com/events/fis-aerials-world-cup
+  - name: Empire State Winter Games
+    when: February 4 to 7, 2027
+    url: https://www.lakeplacid.com/events/empire-state-winter-games
+  - name: Saranac Lake Winter Carnival
+    when: February 5 to 14, 2027
+    url: https://saranaclakewintercarnival.com/
+  non_skier_tip: Spend a morning at the Olympic Museum and skate on the 1980 rink,
+    then ride the toboggan chute onto Mirror Lake if the ice is ready. Book the Lake
+    Clear sleigh ride ahead.
+  sources:
+  - title: 'Wikipedia: Lake Placid, New York'
+    url: https://en.wikipedia.org/wiki/Lake_Placid,_New_York
+  - title: 'Lake Placid CVB: Lake Placid Olympic Center'
+    url: https://www.lakeplacid.com/legacy-sites/lake-placid-olympic-center
+  - title: 'Lake Placid CVB: Lake Placid Olympic Museum'
+    url: https://www.lakeplacid.com/history/lake-placid-olympic-museum
+  - title: 'Lake Placid CVB: Mt Van Hoevenberg'
+    url: https://www.lakeplacid.com/legacy-sites/olympic-sports-complex
+  - title: 'Lake Placid CVB: Olympic legacy sites'
+    url: https://www.lakeplacid.com/do/activities/olympic-sites
+  - title: 'Lake Placid CVB: Bobsled rides'
+    url: https://www.lakeplacid.com/attractions/bobsled-rides-olympic-sports-complex
+  - title: 'Lake Placid CVB: Mirror Lake in winter'
+    url: https://www.lakeplacid.com/ice-skating/mirror-lake-winter
+  - title: 'Lake Placid CVB: Lake Placid Toboggan Chute'
+    url: https://www.lakeplacid.com/do/activities/lake-placid-toboggan-chute
+  - title: 'Lake Placid CVB: Dog sled rides'
+    url: https://www.lakeplacid.com/do/activities/dog-sled-rides
+  - title: 'Lake Placid CVB: Winter'
+    url: https://www.lakeplacid.com/winter
+  - title: 'Lake Placid CVB: Events'
+    url: https://www.lakeplacid.com/events
+  - title: 'Lake Placid CVB: Holiday Village Stroll'
+    url: https://www.lakeplacid.com/events/lake-placid-annual-holiday-village-stroll
+  - title: 'Lake Placid CVB: FIS Aerials World Cup'
+    url: https://www.lakeplacid.com/events/fis-aerials-world-cup
+  - title: 'Lake Placid CVB: Empire State Winter Games'
+    url: https://www.lakeplacid.com/events/empire-state-winter-games
+  - title: 'Lake Placid CVB: Lantern Lit Sleigh Rides'
+    url: https://www.lakeplacid.com/events/lantern-lit-sleigh-rides
+  - title: 'Lake Placid CVB: USA Luge Tours and Rides'
+    url: https://www.lakeplacid.com/events/usa-luge-tours-and-rides-0
+  - title: 'Town of North Elba: Toboggan Chute'
+    url: https://northelba.villageoflakeplacid.ny.gov/departments/park_/tobaggan_chute.php
+  - title: 'USA Luge: Tours and Rides'
+    url: https://www.usaluge.org/toursandrides
+  - title: 'Lake Clear Lodge: Sleigh Rides'
+    url: https://lakeclearlodge.com/sleigh-rides
+  - title: 'The Wild Center: Wild Lights'
+    url: https://www.wildcenter.org/visit/wildlights/
+  - title: 'NY State Parks: John Brown Farm State Historic Site'
+    url: https://www.parks.ny.gov/historic-sites/johnbrownfarm/details.aspx
+  - title: Big Slide Brewery & Public House
+    url: https://bigslidebrewery.com/
+  - title: Lake Placid Pub & Brewery
+    url: https://ubuale.com/
+  - title: Saranac Lake Winter Carnival
+    url: https://saranaclakewintercarnival.com/
+quebec-city:
+  name: Quebec City
+  state: Quebec
+  resorts:
+  - mont-sainte-anne
+  - le-massif
+  intro: Quebec City was founded by Samuel de Champlain in 1608. Its old town was
+    named a UNESCO World Heritage Site in 1985 as the Historic District of Old Québec,
+    and its walls are the only fortified city walls left in the Americas north of
+    Mexico. Mont-Sainte-Anne is about 40 km northeast of the city, and Le Massif de
+    Charlevoix is about 1.5 hours away.
+  activities:
+  - name: Hôtel de Glace
+    category: other
+    what: An ice hotel rebuilt each winter from about 30,000 tons of snow and 3,000
+      ice blocks. Tour the Grand Hall, carved suites, ice chapel and Ice Bar. It is
+      about -4 to -5 °C inside. Tours run December 26, 2026 to March 21, 2027, weather
+      permitting.
+    where: Village Vacances Valcartier, about 20 minutes north of Quebec City
+    price: From $69.99 CAD plus tax for the Snow and Ice package (snow slides plus
+      an ice hotel tour), or from $449 CAD per night for a suite, as listed on 2026-12-10
+    url: https://www.valcartier.com/en/ice-hotel/comes-to-life
+    tour_query: Hotel de Glace ice hotel tour Quebec City
+  - name: Glissade de la Terrasse (Au 1884 toboggan slide)
+    category: other
+    what: A wooden toboggan slide on Dufferin Terrace, next to the Château Frontenac.
+      A slide first stood here in 1884, and riders reach up to 70 km per hour. It
+      runs when snow and ice allow.
+    where: Dufferin Terrace, Old Québec
+    price: "$5 CAD per ride, paid on site, as listed on 2026-12-10"
+    url: https://www.chateau-frontenac.com/en/activities/toboggan-slide-au1884
+    tour_query:
+  - name: Winter Playground at Village Vacances Valcartier
+    category: tubing
+    what: Snow tubing on many slides, including the Avalanche, the Tornado and the
+      Himalaya. Open December 18, 2026 to March 21, 2027, weather permitting.
+    where: Village Vacances Valcartier, 2280 boulevard Valcartier
+    price: From $37.99 CAD per day ticket online ($42.99 on site), as listed on 2026-12-10
+    url: https://www.valcartier.com/en/winter-playground/
+    tour_query: Valcartier snow tubing Quebec City
+  - name: Strøm Nordic Spa Old Québec
+    category: hot-springs
+    what: A Nordic spa on the St. Lawrence River with an infinity pool, a lazy river
+      style bath, Nordic baths, steam baths and dry saunas. An Epsom salt flotation
+      bath costs extra.
+    where: Strøm Old Québec, on the river
+    price:
+    url: https://www.stromspa.com/en/pages/destinations-old-quebec
+    tour_query:
+  - name: Place D'Youville skating rink
+    category: ice-skating
+    what: A refrigerated outdoor rink near Old Québec. Entry is free, and skate rental
+      and sharpening are on site. Open mid-November to mid-March.
+    where: Place D'Youville, Old Québec
+    price:
+    url: https://www.ville.quebec.qc.ca/citoyens/loisirs_sports/installations_sportives/patinoires/
+    tour_query:
+  - name: Dog sledding with Aventures Nord-Bec
+    category: dog-sled
+    what: A guided outing of about 2.5 hours, with close to an hour on the sled. You
+      can also tour the husky village or sleep on site in a pod, chalet or treehouse.
+    where: Aventures Nord-Bec, Stoneham, about 25 minutes away
+    price:
+    url: https://aventuresnordbec.com/
+    tour_query: dog sledding Quebec City
+  - name: Les Sentiers du Moulin
+    category: snowshoe
+    what: More than 20 km of marked snowshoe trails with viewpoints, plus classic
+      and skate ski trails and fat bike singletrack.
+    where: Les Sentiers du Moulin, Lac-Beauport, about 20 minutes away
+    price:
+    url: https://www.sentiersdumoulin.com/en/
+    tour_query: snowshoe tour Quebec City
+  - name: Cross-country skiing on the Plains of Abraham
+    category: nordic
+    what: More than 14 km of free trails for classic and skate skiing on the Plains.
+      Classic skis are for rent at the skaters' chalet.
+    where: Plains of Abraham, Battlefields Park
+    price: Free trail access, as listed on 2026-12-10
+    url: https://www.plainsofabraham.ca/activities-events/cross-country-skiing
+    tour_query:
+  - name: Musée de la civilisation
+    category: museum
+    what: A museum of society and culture in the Old Port area. Shows include Pleasures
+      (until April 18, 2027) and The Machine. Open Tuesday to Sunday, 10 am to 5 pm,
+      with extra Monday openings over the holidays.
+    where: Musée de la civilisation, 85 rue Dalhousie
+    price: "$22 to $27 CAD per adult by age, $6 to $10 for ages 6 to 17, free for
+      5 and under, as listed on 2026-12-10"
+    url: https://mcq.org/en/visit/schedule-and-rates/
+    tour_query:
+  - name: Musée national des beaux-arts du Québec
+    category: museum
+    what: Québec's national art museum, in Battlefields Park. Open Tuesday to Sunday,
+      10 am to 5 pm, and until 9 pm on the first Wednesday of the month.
+    where: MNBAQ, 179 Grande Allée West
+    price: "$25 CAD online or $30 on site for ages 31 to 64, free for ages 17 and
+      under, as listed on 2026-12-10"
+    url: https://www.mnbaq.org/en/plan-your-visit/practical-information
+    tour_query:
+  - name: Aux Anciens Canadiens
+    category: food-drink
+    what: Traditional Québec cooking mixed with new Canadian dishes, served in Maison
+      Jacquet, a house built in 1675 and 1676. Open every day from noon to 9 pm.
+    where: Maison Jacquet, Old Québec
+    price:
+    url: https://www.auxancienscanadiens.qc.ca/en/
+    tour_query: Quebec City food tour
+  - name: Carnaval de Québec
+    category: festival
+    what: The Québec Winter Carnival runs February 5 to 14, 2027. The Effigy is the
+      official pass for most activities, and kids 12 and under do not need one.
+    where: Carnival sites across Quebec City
+    price: From $29 CAD plus tax for the Effigy pass (presale until January 17, 2027,
+      then $39), as listed on 2026-12-10
+    url: https://carnaval.qc.ca/en/effigy
+    tour_query: Quebec Winter Carnival tour
+  free:
+  - 'German Christmas Market: six free sites in Old Québec, Thursday to Sunday, from
+    November 19 to December 23, 2026.'
+  - 'Plains of Abraham skating rink: free outdoor skating next to the art museum,
+    daily 10 am to 10 pm, December 10, 2026 to March 8, 2027.'
+  - 'Plains of Abraham ski trails: more than 14 km of groomed trails, free of charge.'
+  - 'Place D''Youville rink: free entry to a refrigerated outdoor rink.'
+  - 'Carnaval de Québec for kids: children 12 and under do not need an Effigy pass.'
+  events:
+  - name: Québec German Christmas Market
+    when: November 19 to December 23, 2026
+    url: https://www.quebec-cite.com/en/what-to-do-quebec-city/events/quebec-city-german-christmas-market
+  - name: Hôtel de Glace tour season
+    when: December 26, 2026 to March 21, 2027
+    url: https://www.valcartier.com/en/ice-hotel/comes-to-life
+  - name: Carnaval de Québec (Québec Winter Carnival)
+    when: February 5 to 14, 2027
+    url: https://carnaval.qc.ca/en
+  non_skier_tip: Book dog sledding and an Hôtel de Glace visit ahead, then spend a
+    free day skating at Place D'Youville and riding the Terrasse slide in Old Québec.
+  sources:
+  - title: 'Wikipedia: Quebec City'
+    url: https://en.wikipedia.org/wiki/Quebec_City
+  - title: 'Wikipedia: Mont-Sainte-Anne'
+    url: https://en.wikipedia.org/wiki/Mont-Sainte-Anne
+  - title: Le Massif de Charlevoix
+    url: https://www.lemassif.com/en
+  - title: 'Village Vacances Valcartier: Hôtel de Glace'
+    url: https://www.valcartier.com/en/ice-hotel/comes-to-life
+  - title: 'Village Vacances Valcartier: Winter Playground'
+    url: https://www.valcartier.com/en/winter-playground/
+  - title: 'Fairmont Le Château Frontenac: Toboggan slide Au 1884'
+    url: https://www.chateau-frontenac.com/en/activities/toboggan-slide-au1884
+  - title: 'Strøm Nordic Spa: Old Québec'
+    url: https://www.stromspa.com/en/pages/destinations-old-quebec
+  - title: 'Ville de Québec: Patinoires'
+    url: https://www.ville.quebec.qc.ca/citoyens/loisirs_sports/installations_sportives/patinoires/
+  - title: 'Québec Cité: Patinoire de la place D''Youville'
+    url: https://www.quebec-cite.com/en/businesses/outdoor-activities/snow/skating/patinoire-de-la-place-dyouville
+  - title: Aventures Nord-Bec
+    url: https://aventuresnordbec.com/
+  - title: 'Québec Cité: Aventures Nord-Bec Stoneham'
+    url: https://www.quebec-cite.com/en/businesses/aventures-nord-bec-stoneham
+  - title: Les Sentiers du Moulin
+    url: https://www.sentiersdumoulin.com/en/
+  - title: 'Plains of Abraham: Cross-country skiing'
+    url: https://www.plainsofabraham.ca/activities-events/cross-country-skiing
+  - title: 'Plains of Abraham: Ice skating'
+    url: https://www.plainsofabraham.ca/activities-events/ice-skating
+  - title: 'Musée de la civilisation: Schedule and rates'
+    url: https://mcq.org/en/visit/schedule-and-rates/
+  - title: 'Musée de la civilisation: Location and access'
+    url: https://mcq.org/en/visit/location-and-access/
+  - title: 'MNBAQ: Practical information'
+    url: https://www.mnbaq.org/en/plan-your-visit/practical-information
+  - title: Aux Anciens Canadiens
+    url: https://www.auxancienscanadiens.qc.ca/en/
+  - title: Carnaval de Québec
+    url: https://carnaval.qc.ca/en
+  - title: 'Carnaval de Québec: Effigy'
+    url: https://carnaval.qc.ca/en/effigy
+  - title: 'Québec Cité: German Christmas Market'
+    url: https://www.quebec-cite.com/en/what-to-do-quebec-city/events/quebec-city-german-christmas-market
