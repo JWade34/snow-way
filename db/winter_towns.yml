@@ -3055,3 +3055,907 @@ quebec-city:
     url: https://carnaval.qc.ca/en/effigy
   - title: 'Québec Cité: German Christmas Market'
     url: https://www.quebec-cite.com/en/what-to-do-quebec-city/events/quebec-city-german-christmas-market
+
+duluth:
+  name: Duluth
+  state: Minnesota
+  resorts:
+  - spirit-mountain
+  intro: Duluth sits on the north shore of Lake Superior, at the westernmost point of the Great Lakes. The Aerial Lift Bridge next to Canal Park opened in 1905 and is raised about 5,000 times a year so ships can pass. Spirit Mountain, the city's own ski hill, has been running winters since 1974. Duluth is also the starting point for road trips up the North Shore toward Thunder Bay.
+  activities:
+  - name: Snow tubing at Spirit Mountain
+    category: tubing
+    what: Two-hour tubing sessions with a lift back to the top, so there is no walking uphill. Glow Tubing lights the hill in color on Wednesday to Saturday nights. Sessions often sell out, so buy online ahead. Ages 3 and up.
+    where: Spirit Mountain, 9500 Spirit Mountain Place
+    price: From $25 for a two-hour day session and $29 for Glow Tubing. Weekday Glow Tubing is $20 except holiday week, as listed on 2026-12-11
+    url: https://spiritmt.com/winter/tubing/
+    tour_query:
+  - name: Nordic skiing at Spirit Mountain
+    category: nordic
+    what: Two Nordic centers linked by a 2 km connector trail. The lower Nordic Center at Grand has snowmaking and is groomed every night. The upper trails are wooded and groomed for classic and skate skiing.
+    where: Spirit Mountain Nordic Center at Grand, west Duluth
+    price: From $12 online for ages 13 and up and $5 for ages 12 and under. Nordic and snowshoe rentals are $17, as listed on 2026-12-11
+    url: https://spiritmt.com/winter/nordic/
+    tour_query:
+  - name: Bentleyville Tour of Lights
+    category: festival
+    what: America's largest free walk-through holiday light display, with over 5 million lights on the shore of Lake Superior. Hot cocoa, cookies, popcorn and marshmallows for the fire pits are free. Kids 12 and under who visit Santa get a knit hat.
+    where: Bayfront Festival Park, 700 W Railroad Street
+    price: Free entry. Parking is $12 per vehicle, or $10 in cash, as listed on 2026-12-11
+    url: https://www.bentleyvilleusa.org/plan-your-trip-to-bentleyville/
+    tour_query:
+  - name: Glensheen Christmas tours
+    category: museum
+    what: A 39-room mansion built in 1908 for the Congdon family, decorated with more than 25 Christmas trees from November 13 to January 2. Evening Candlelight Tours sell out fast. Find the 25 hidden elves for a prize at the shop.
+    where: Glensheen, 3300 London Road
+    price: From $20 per adult for a daytime Classic Tour and $24 for a Classic Candlelight Tour. Kids 4 and under free, as listed on 2026-12-11
+    url: https://glensheen.d.umn.edu/visit/tours-admissions/guided-specialty-tours/christmas-candlelight-tours
+    tour_query:
+  - name: Cedar and Stone Nordic Sauna
+    category: other
+    what: Guided wood-fired sauna sessions on the harbor, with a natural cold plunge, herbal tea, towels and bonfires. Pick a private, social or floating sauna. Open Sauna needs no reservation, with sessions starting every 45 minutes from 2:45 pm to 8:45 pm.
+    where: Pier B on the Duluth harbor, 800 W Railroad Street
+    price: From $49 per guest for Open Sauna or a social floating sauna. Private sauna is $79 per guest, as listed on 2026-12-11
+    url: https://cedarandstonesauna.com/sauna-with-us/duluth-flagship-location/
+    tour_query:
+  - name: Hartley Nature Center
+    category: snowshoe
+    what: A nature center in the 660-acre Hartley Park. Rent snowshoes for nearly 10 miles of trails, or classic skis for 5 km of groomed ski trails. Kicksleds are for rent too.
+    where: Hartley Nature Center, 3001 Woodland Avenue
+    price: Snowshoes $12 per day, skis $15 per day, kicksleds $10 for 2 hours, as listed on 2026-12-11
+    url: https://www.hartleynature.org/equipment-rental
+    tour_query:
+  - name: Lester Park
+    category: scenic
+    what: More than 9 miles of trails in the woods between Amity Creek and the Lester River. Seven Bridges Road follows Amity Creek. A good winter walk on the east side of town.
+    where: Lester Park, east end of Duluth
+    price:
+    url: https://duluthmn.gov/parks/parks-trails/parks-listing/lester-park/
+    tour_query:
+  - name: Great Lakes Aquarium
+    category: other
+    what: An indoor freshwater aquarium with an otter cove, raptors and exhibits on Lake Superior, Isle Royale and the St. Louis River. Open daily, a good pick for a cold or windy day.
+    where: Great Lakes Aquarium, 353 Harbor Drive
+    price:
+    url: https://glaquarium.org/
+    tour_query:
+  - name: Lake Superior Railroad Museum
+    category: museum
+    what: Restored locomotives and rail cars at track level in the 1892 Union Depot. On winter weekends it hosts The Christmas City Express, a storybook show for families. The museum stays open in snow unless city buses stop running.
+    where: The Depot, 506 W Michigan Street
+    price: "$14 for ages 14 and up, $7 for ages 3 to 13, kids 2 and under free, as listed on 2026-12-11"
+    url: https://lsrm.org/visitors/
+    tour_query:
+  - name: Vikre Distillery
+    category: food-drink
+    what: A craft distillery and cocktail room on the shore of Lake Superior, making gin, aquavit and whiskey with Lake Superior water. No reservations needed for the bar. Tours need a reservation. The Friday 5 pm Express Tour is free.
+    where: Vikre Distillery, 525 S Lake Avenue
+    price:
+    url: https://www.vikredistillery.com/visit
+    tour_query: Duluth brewery and distillery tour
+  free:
+  - 'Bentleyville Tour of Lights: walk through 5 million lights with free cocoa, cookies and a visit with Santa.'
+  - 'Aerial Lift Bridge: watch the bridge rise in about a minute to let ships through from Canal Park.'
+  - 'Lester Park: walk the trails between Amity Creek and the Lester River.'
+  - 'Vikre Distillery: join the free Express Tour on Friday at 5 pm. Reservations are required.'
+  events:
+  - name: Bentleyville Tour of Lights
+    when: November 21 to December 26, 2026
+    url: https://bentleyvilleusa.org/
+  - name: The Christmas City Express
+    when: November 27 to December 20, 2026
+    url: https://www.duluthtrains.com/
+  - name: Winter Solstice Celebration at Spirit Mountain
+    when: December 19, 2026
+    url: https://spiritmt.com/events/
+  - name: John Beargrease Sled Dog Marathon, 42nd running
+    when: January 31, 2027
+    url: https://beargrease.com/
+  non_skier_tip: Book Glow Tubing at Spirit Mountain ahead, since sessions sell out. Then warm up in a harbor sauna at Pier B and walk to Bentleyville next door for free lights and cocoa before December 26.
+  sources:
+  - title: Spirit Mountain
+    url: https://www.spiritmt.com/
+  - title: 'Spirit Mountain: Snow tubing'
+    url: https://spiritmt.com/winter/tubing/
+  - title: 'Spirit Mountain: Nordic skiing'
+    url: https://spiritmt.com/winter/nordic/
+  - title: 'Spirit Mountain: Tickets and rentals'
+    url: https://spiritmt.com/winter/tickets-rentals/
+  - title: 'Spirit Mountain: Events'
+    url: https://spiritmt.com/events/
+  - title: Bentleyville Tour of Lights
+    url: https://bentleyvilleusa.org/
+  - title: 'Bentleyville: Plan your trip'
+    url: https://www.bentleyvilleusa.org/plan-your-trip-to-bentleyville/
+  - title: 'Glensheen: Visit'
+    url: https://glensheen.d.umn.edu/visit
+  - title: 'Glensheen: Classic and Full Mansion Tours'
+    url: https://glensheen.d.umn.edu/visit/tours-admissions/classic-full-mansion-tours
+  - title: 'Glensheen: Christmas Candlelight Tours'
+    url: https://glensheen.d.umn.edu/visit/tours-admissions/guided-specialty-tours/christmas-candlelight-tours
+  - title: 'Glensheen: Hours of operation'
+    url: https://glensheen.d.umn.edu/visit/visitor-information/hours-operation
+  - title: 'Cedar and Stone: Duluth flagship location'
+    url: https://cedarandstonesauna.com/sauna-with-us/duluth-flagship-location/
+  - title: Hartley Nature Center
+    url: https://www.hartleynature.org/
+  - title: 'Hartley Nature Center: Equipment rental'
+    url: https://www.hartleynature.org/equipment-rental
+  - title: 'City of Duluth: Lester Park'
+    url: https://duluthmn.gov/parks/parks-trails/parks-listing/lester-park/
+  - title: Great Lakes Aquarium
+    url: https://glaquarium.org/
+  - title: Lake Superior Railroad Museum
+    url: https://lsrm.org/
+  - title: 'Lake Superior Railroad Museum: Visitor info'
+    url: https://lsrm.org/visitors/
+  - title: North Shore Scenic Railroad
+    url: https://www.duluthtrains.com/
+  - title: 'Vikre Distillery: Visit'
+    url: https://www.vikredistillery.com/visit
+  - title: John Beargrease Sled Dog Marathon
+    url: https://beargrease.com/
+  - title: 'Wikipedia: Duluth, Minnesota'
+    url: https://en.wikipedia.org/wiki/Duluth,_Minnesota
+  - title: 'Wikipedia: Aerial Lift Bridge'
+    url: https://en.wikipedia.org/wiki/Aerial_Lift_Bridge
+
+denver:
+  name: Denver
+  state: Colorado
+  resorts:
+  - loveland
+  - arapahoe-basin
+  - winter-park
+  - eldora
+  - echo-mountain
+  intro: Denver was founded in 1858 during the Gold Rush, and its official elevation is exactly one mile, 5,280 feet above sea level. Echo Mountain says it is 36 miles and about 50 minutes from downtown Denver. Loveland sits 53 miles west of the city, and Winter Park is 67 miles away by road or rail.
+  activities:
+  - name: McGregor Skate
+    category: ice-skating
+    what: An outdoor rink on the McGregor Square plaza near Coors Field, open November 27 to January 31. Skate rentals are on site, and reservations are encouraged but not required.
+    where: McGregor Square, 1901 Wazee Street, LoDo
+    price: From $7 admission, $16 for adults with skate rental, as listed on 2026-12-11
+    url: https://www.mcgregorsquare.com/mcgregor-skate
+    tour_query:
+  - name: Blossoms of Light at Denver Botanic Gardens
+    category: festival
+    what: The York Street gardens glow with holiday lights from 4:30 to 9 pm each night. It runs November 20 to January 10 and is closed November 26 and December 25.
+    where: Denver Botanic Gardens, 1007 York Street
+    price: From $19 per person, prices vary by date and time, as listed on 2026-12-11
+    url: https://www.botanicgardens.org/events/special-events/blossoms-light
+    tour_query:
+  - name: Zoo Lights at Denver Zoo
+    category: festival
+    what: An evening lights walk through the zoo on select nights from November 23 to January 3. It opens at 4:30 pm and is closed on Thanksgiving and Christmas.
+    where: Denver Zoo, 2300 Steele Street, City Park
+    price: From $25.95 per adult on value nights, kids 2 and under free, as listed on 2026-12-11
+    url: https://denverzoo.org/zoo-lights/
+    tour_query:
+  - name: Red Rocks Park and Amphitheatre
+    category: scenic
+    what: Walk the trails and the famous amphitheatre among giant red rock formations. The visitor center is open 8 am to 4 pm from November through February.
+    where: Red Rocks Park, 18300 W. Alameda Parkway, Morrison
+    price:
+    url: https://www.redrocksonline.com/plan-your-visit/getting-here/
+    tour_query: Red Rocks tour from Denver
+  - name: Indian Hot Springs
+    category: hot-springs
+    what: Soak in a mineral water pool under a dome with banana trees, or in the separate geothermal caves for ages 18 and up. Book ahead on weekends.
+    where: Indian Hot Springs, 302 Soda Creek Road, Idaho Springs, about 30 minutes from Denver
+    price: From $30 for the pool on weekdays, $35 on weekends, as listed on 2026-12-11
+    url: https://www.indianhotsprings.com/pool
+    tour_query:
+  - name: Denver Art Museum
+    category: museum
+    what: A large art museum in the Golden Triangle. Everyone 18 and under gets in free every day. It is closed on Wednesdays.
+    where: Denver Art Museum, 100 W. 14th Avenue Parkway
+    price: From $22 for Colorado resident adults, $27 for non-residents, as listed on 2026-12-11
+    url: https://www.denverartmuseum.org/en/plan-your-visit
+    tour_query:
+  - name: Denver Museum of Nature & Science
+    category: museum
+    what: Science halls, a planetarium and a giant screen theater in City Park. It is open 9 am to 5 pm daily and closed December 25.
+    where: Denver Museum of Nature & Science, 2001 Colorado Blvd.
+    price: From $27.95 per adult, $20.95 for ages 3 to 18, as listed on 2026-12-11
+    url: https://www.dmns.org/visit/
+    tour_query:
+  - name: Molly Brown House Museum
+    category: museum
+    what: The home of Titanic survivor Margaret Brown. Self-guided and guided tours take about an hour, Wednesday through Sunday.
+    where: Molly Brown House Museum, 1340 Pennsylvania Street, Capitol Hill
+    price:
+    url: https://mollybrown.org/
+    tour_query: Denver history walking tour
+  - name: Wynkoop Brewing Company
+    category: food-drink
+    what: The brewery calls itself Colorado's first brewpub. It opened in 1988 and sits under a big pool hall near Union Station. Open daily from 11 am.
+    where: Wynkoop Brewing Company, 1634 18th Street, LoDo
+    price:
+    url: https://www.wynkoop.com/
+    tour_query: Denver brewery tour
+  - name: Georgetown Loop Railroad holiday trains
+    category: scenic
+    what: Evening rides of about 60 minutes through the Lighted Forest, with Santa on board before Christmas. The railroad lists its holiday trains through December 24. Tickets sell out, so book early.
+    where: Georgetown Loop Railroad, Georgetown, off I-70
+    price:
+    url: https://www.georgetownlooprr.com/events/winter-holiday-trains/
+    tour_query: Georgetown Loop Railroad
+  - name: Eldora Nordic Center
+    category: nordic
+    what: Eldora calls it the closest Nordic center to the Front Range. It has 40 km of trails for classic skiing, skate skiing and snowshoeing, with rentals and lessons.
+    where: Eldora Mountain Resort, near Nederland
+    price:
+    url: https://www.eldora.com/activities-amenities/nordic-center/overview/
+    tour_query: snowshoe tour near Denver
+  free:
+  - 'Red Rocks Park: admission and parking are free for the park, amphitheatre, visitor center and Trading Post.'
+  - 'Denver Christkindlmarket: free German holiday market on the Tivoli Quad at Auraria Campus, November 20 to December 23, 2026.'
+  - 'Mile High Drone Shows: free shows nightly at 7 pm on the Tivoli Quad, November 20 to December 31, 2026.'
+  - 'Denver Art Museum for kids: free general admission for everyone 18 and under, every day.'
+  - 'Santa at Union Station: free visits in the Great Hall on Sundays, November 29 to December 20.'
+  events:
+  - name: Denver Christkindlmarket
+    when: November 20 to December 23, 2026
+    url: https://visitdenver.com/milehighholidays/holiday-traditions/
+  - name: Blossoms of Light at Denver Botanic Gardens
+    when: November 20, 2026 to January 10, 2027
+    url: https://www.botanicgardens.org/events/special-events/blossoms-light
+  - name: Zoo Lights at Denver Zoo
+    when: November 23, 2026 to January 3, 2027, select nights
+    url: https://denverzoo.org/zoo-lights/
+  - name: Holiday Light and Music Show at the City and County Building
+    when: November 20, 2026 to January 24, 2027
+    url: https://visitdenver.com/milehighholidays/holiday-traditions/
+  - name: National Western Stock Show
+    when: January 9 to 24, 2027
+    url: https://nationalwestern.com/
+  non_skier_tip: Spend a morning at the Denver Art Museum or the nature and science museum, then drive out to Indian Hot Springs for an afternoon soak. Save the evening for Blossoms of Light or a skate at McGregor Square.
+  sources:
+  - title: 'Wikipedia: Denver'
+    url: https://en.wikipedia.org/wiki/Denver
+  - title: 'Visit Denver: Holiday traditions'
+    url: https://visitdenver.com/milehighholidays/holiday-traditions/
+  - title: 'McGregor Square: McGregor Skate'
+    url: https://www.mcgregorsquare.com/mcgregor-skate
+  - title: 'Denver Botanic Gardens: Blossoms of Light'
+    url: https://www.botanicgardens.org/events/special-events/blossoms-light
+  - title: 'Denver Zoo: Zoo Lights'
+    url: https://denverzoo.org/zoo-lights/
+  - title: 'Red Rocks: Getting here'
+    url: https://www.redrocksonline.com/plan-your-visit/getting-here/
+  - title: Indian Hot Springs
+    url: https://www.indianhotsprings.com/
+  - title: 'Denver Art Museum: Plan your visit'
+    url: https://www.denverartmuseum.org/en/plan-your-visit
+  - title: 'Denver Museum of Nature & Science: Visit'
+    url: https://www.dmns.org/visit/
+  - title: 'Denver Museum of Nature & Science: Pricing and discounts'
+    url: https://www.dmns.org/visit/pricing-and-discounts/
+  - title: Molly Brown House Museum
+    url: https://mollybrown.org/
+  - title: Wynkoop Brewing Company
+    url: https://www.wynkoop.com/
+  - title: 'Georgetown Loop Railroad: Events'
+    url: https://www.georgetownlooprr.com/events/
+  - title: 'Georgetown Loop Railroad: Winter holiday trains'
+    url: https://www.georgetownlooprr.com/events/winter-holiday-trains/
+  - title: Eldora Mountain Resort
+    url: https://www.eldora.com/
+  - title: Denver Union Station
+    url: https://www.denverunionstation.com/
+  - title: National Western Stock Show
+    url: https://nationalwestern.com/
+  - title: Echo Mountain
+    url: https://www.echomtn.com/
+  - title: Loveland Ski Area
+    url: https://www.skiloveland.com/
+  - title: Winter Park Resort
+    url: https://www.winterparkresort.com/
+
+winter-park:
+  name: Winter Park
+  state: Colorado
+  resorts:
+  - winter-park
+  intro: Winter Park Resort was founded in 1940 as Denver's winter park, and the City of Denver still owns it. It has 3,095 acres of terrain, and the town center sits at about 9,000 feet. The 2026-27 ski season runs from November 13, 2026 to April 18, 2027. The Amtrak Winter Park Express ski train runs from Denver Thursdays to Sundays, December 10, 2026 to April 4, 2027.
+  activities:
+  - name: Grand Adventures snowmobile tours
+    category: snowmobile
+    what: Guided Continental Divide and Trailblazer tours of 1, 2 or 3 hours, plus self-guided rentals of up to a full day. Driver age rules apply, so check them before you book.
+    where: Grand Adventures, Winter Park and Fraser
+    price:
+    url: https://www.grandadventures.com/snowmobiling/
+    tour_query: snowmobile tour Winter Park Colorado
+  - name: Redemption Dog Sled Tours
+    category: dog-sled
+    what: Musher-guided 2-mile and 4-mile sled rides through forest and meadows, a 5-hour Learn to Mush course and three Moonlight Mush nights. Winter rides run Fridays to Mondays, 8 am to 2 pm, from December 20, 2026 to March 29, 2027.
+    where: Snow Mountain Ranch, 1101 County Road 53, Granby
+    price:
+    url: https://redemptionsledtours.com/
+    tour_query: dog sledding Winter Park Colorado
+  - name: Dashing Thru the Snow sleigh rides
+    category: sleigh-ride
+    what: Draft horses pull sleighs of up to 20 guests on a ride of about 45 minutes, then you warm up by the fire with cocoa and marshmallows. Rides leave from 11 am to 5 pm and every ride needs a booking.
+    where: Dashing Thru the Snow, 85 County Road 5101, Fraser
+    price: "$50 for ages 12 and up, $40 for ages 5 to 11, $5 for ages 4 and under on a lap, as listed on 2026-12-11"
+    url: https://winterparksleighrides.com/
+    tour_query: sleigh ride Winter Park Colorado
+  - name: Coca-Cola Tubing Hill at Winter Park Resort
+    category: tubing
+    what: The resort tubing hill is open daily and is reached by the Cabriolet from the Village. All ages are welcome but riders must be at least 36 inches tall, and everyone needs their own ticket.
+    where: Winter Park Resort, behind the Vintage Hotel
+    price:
+    url: https://www.winterparkresort.com/plan-your-trip/tickets-and-passes/coca-cola-tubing-hill
+    tour_query:
+  - name: Fraser Tubing Hill
+    category: tubing
+    what: An old-school tubing hill in the heart of Fraser, open 7 days a week from 10 am to 10 pm. Tube rentals run 60 to 90 minutes and no reservations are needed.
+    where: Fraser Tubing Hill, downtown Fraser
+    price:
+    url: https://frasertubinghill.com/
+    tour_query:
+  - name: Village Pond ice skating
+    category: ice-skating
+    what: An outdoor pond in the middle of the Village at Winter Park Resort. Bring your own skates or rent walk-up from the Adventure & Supply Co.
+    where: The Village at Winter Park Resort, 85 Parsenn Road
+    price: Skate rentals $16 for ages 12 and under and $19 for ages 13 and up per full day, as listed on 2026-12-11
+    url: https://www.winterparkresort.com/things-to-do/activities/ice-skating
+    tour_query:
+  - name: The IceBox at Fraser Valley Sports Complex
+    category: ice-skating
+    what: An NHL-sized covered outdoor rink with drop-in open skate sessions all winter and views of the Continental Divide. Skate rentals, snacks and hot cocoa are on site.
+    where: Fraser Valley Sports Complex, Fraser
+    price:
+    url: https://fraservalleyrec.org/programs/ice-activities/
+    tour_query:
+  - name: Snow Mountain Ranch Nordic Center
+    category: nordic
+    what: 82.5 km of trails groomed for classic and skate skiing, plus miles of snowshoe routes and a tubing and sledding hill. Day passes are sold to non-guests.
+    where: Snow Mountain Ranch, YMCA of the Rockies, 1101 County Road 53, Granby
+    price:
+    url: https://www.ymcarockies.org/stay/snow-mountain-ranch-winter
+    tour_query: snowshoe tour Winter Park Colorado
+  - name: Devil's Thumb Ranch cross-country skiing
+    category: nordic
+    what: Nearly 120 km of trails for skate and classic skiing and snowshoeing, with rentals and private lessons. Many ranch activities are for lodging guests, so check access before you go.
+    where: Devil's Thumb Ranch, 3530 County Road 83, Tabernash
+    price: 5-punch trail card $157.50 for non-lodging guests, as listed on 2026-12-11
+    url: https://www.devilsthumbranch.com/adventure/cross-country-skiing/
+    tour_query:
+  - name: Hot Sulphur Springs Resort & Spa
+    category: hot-springs
+    what: Natural mineral pools that are gravity fed with no added chemicals. Open every day of the year from 8 am to 10 pm, with walk-ins welcome until 9:15 pm.
+    where: Hot Sulphur Springs Resort, 5609 Spring Road, Hot Sulphur Springs
+    price: From $30 per adult and $16 per child under 12, with a $17 adult rate after 8:15 pm, as listed on 2026-12-11
+    url: https://hotsulphursprings.com/
+    tour_query:
+  - name: Cozens Ranch Museum
+    category: museum
+    what: A restored pioneer ranch from the late 1800s and the first homestead in the Fraser Valley. It is on the National Register of Historic Places and is open Wednesday to Sunday, 10 am to 4 pm.
+    where: Cozens Ranch Museum, 77849 US Highway 40, Fraser
+    price: "$8 per adult, $5 for ages 6 to 17, free under 5, as listed on 2026-12-11"
+    url: https://grandcountyhistory.org/museums/cozens-ranch-museum/
+    tour_query:
+  - name: Fraser Valley Distilling
+    category: food-drink
+    what: A family-owned distillery and restaurant making single malt whiskey, bourbon, agave spirits and gin. Tours, tastings and food are offered Wednesday to Saturday.
+    where: Fraser Valley Distilling, 410 Zerex Street, Fraser
+    price:
+    url: https://fraservalleydistilling.com/
+    tour_query:
+  free:
+  - 'Hideaway Park sledding hill: free sledding in downtown Winter Park, with sleds lent on the honor system.'
+  - 'Torchlight Parade: watch over 100 skiers ski down with flares, then fireworks, from the Gondola area at the base on December 24, 2026.'
+  - 'New Year''s Eve Celebration: free sledding, tubing and a silent disco at the Rendezvous Event Center on December 31, 2026.'
+  - 'Deck the Slopes: free holiday parties in the Village at Winter Park Resort through December 31, 2026.'
+  - 'Craft Beverage Trail: ride the free BLACK LINE bus between breweries, distilleries and a winery in Winter Park and Fraser.'
+  events:
+  - name: Deck the Slopes holiday season at Winter Park Resort
+    when: November 28 to December 31, 2026
+    url: https://www.winterparkresort.com/things-to-do/events/deck-the-slopes
+  - name: Holiday Party in the Village
+    when: December 12, 2026
+    url: https://www.winterparkresort.com/things-to-do/events/deck-the-slopes
+  - name: Holiday Party and Drone Show
+    when: December 19, 2026
+    url: https://www.winterparkresort.com/things-to-do/events/deck-the-slopes
+  - name: Winter Park Torchlight Parade
+    when: December 24, 2026 at 5:30 pm
+    url: https://www.winterparkresort.com/things-to-do/events/torchlight-parade
+  - name: New Year's Eve Celebration at the Rendezvous Event Center
+    when: December 31, 2026
+    url: https://www.winterparkresort.com/things-to-do/events/deck-the-slopes
+  - name: Amtrak Winter Park Express ski train
+    when: Thursdays to Sundays, December 10, 2026 to April 4, 2027
+    url: https://www.amtrak.com/WinterParkExpress
+  - name: Redemption Dog Sled Tours Moonlight Mush
+    when: January 22, February 20 and March 21, 2027
+    url: https://redemptionsledtours.com/
+  non_skier_tip: Book the sleigh ride and dog sled ahead, since both need reservations. Then spend a free afternoon on the Hideaway Park sledding hill and finish with a soak at Hot Sulphur Springs.
+  sources:
+  - title: Winter Park Resort
+    url: https://www.winterparkresort.com/
+  - title: 'Winter Park Resort: Hours of operation'
+    url: https://www.winterparkresort.com/the-mountain/hours-of-operation
+  - title: 'Winter Park Resort: Deck the Slopes'
+    url: https://www.winterparkresort.com/things-to-do/events/deck-the-slopes
+  - title: 'Winter Park Resort: Torchlight Parade'
+    url: https://www.winterparkresort.com/things-to-do/events/torchlight-parade
+  - title: 'Winter Park Resort: Ice skating'
+    url: https://www.winterparkresort.com/things-to-do/activities/ice-skating
+  - title: 'Winter Park Resort: Coca-Cola Tubing Hill'
+    url: https://www.winterparkresort.com/plan-your-trip/tickets-and-passes/coca-cola-tubing-hill
+  - title: 'Winter Park Resort blog: What is new for 2026-27'
+    url: https://blog.winterparkresort.com/whats-new-at-winter-park-resort-for-the-2026-27-winter-season/
+  - title: 'Amtrak: Winter Park Express'
+    url: https://www.amtrak.com/WinterParkExpress
+  - title: 'Play Winter Park: Winter activities'
+    url: https://www.playwinterpark.com/winter-sports-recreation
+  - title: 'Play Winter Park: Sledding and tubing'
+    url: https://www.playwinterpark.com/sledding-tubing
+  - title: 'Play Winter Park: Craft Beverage Trail'
+    url: https://www.playwinterpark.com/craft-beverage-trail
+  - title: 'Town of Winter Park: Hideaway Park'
+    url: https://wpgov.com/?p=1189
+  - title: 'Grand Adventures: Snowmobiling'
+    url: https://www.grandadventures.com/snowmobiling/
+  - title: Redemption Dog Sled Tours
+    url: https://redemptionsledtours.com/
+  - title: Dashing Thru the Snow
+    url: https://winterparksleighrides.com/
+  - title: Fraser Tubing Hill
+    url: https://frasertubinghill.com/
+  - title: 'Fraser Valley Rec: Ice activities'
+    url: https://fraservalleyrec.org/programs/ice-activities/
+  - title: 'YMCA of the Rockies: Snow Mountain Ranch winter'
+    url: https://www.ymcarockies.org/stay/snow-mountain-ranch-winter
+  - title: 'Devil''s Thumb Ranch: Cross-country skiing'
+    url: https://www.devilsthumbranch.com/adventure/cross-country-skiing/
+  - title: 'Devil''s Thumb Ranch: Pricing and reservations'
+    url: https://www.devilsthumbranch.com/adventure-pricing-reservations/
+  - title: Hot Sulphur Springs Resort & Spa
+    url: https://hotsulphursprings.com/
+  - title: 'Grand County Historical Association: Cozens Ranch Museum'
+    url: https://grandcountyhistory.org/museums/cozens-ranch-museum/
+  - title: Fraser Valley Distilling
+    url: https://fraservalleydistilling.com/
+  - title: 'Wikipedia: Winter Park, Colorado'
+    url: https://en.wikipedia.org/wiki/Winter_Park,_Colorado
+
+north-conway:
+  name: North Conway
+  state: New Hampshire
+  resorts:
+  - cranmore
+  - attitash
+  - wildcat-mountain
+  intro: North Conway is a village in the town of Conway in New Hampshire's White Mountains, with Mount Washington to the northwest. Its Victorian railroad depot was built in 1874, and from 1932 snow trains brought skiers to the village. Cranmore, right in town, opened for the 1937-38 season, and Austrian ski pioneer Hannes Schneider came to teach there in 1939. Today the village is also known for its tax-free outlet shopping.
+  activities:
+  - name: Winter Mountaineer on the Conway Scenic Railroad
+    category: scenic
+    what: A 50-mile, 4-hour train trip from North Conway over Crawford Notch. It leaves at 10:30 am on select dates from November 28, 2026 into March 2027.
+    where: North Conway Station, in the village center
+    price: From $83 per adult in coach ($198 in the observation dome), as listed on 2026-12-11
+    url: https://www.conwayscenic.com/train/winter-mountaineer/
+    tour_query: Conway Scenic Railroad Crawford Notch train
+  - name: Snow Train on the Conway Scenic Railroad
+    category: scenic
+    what: A 1-hour round trip from North Conway to Conway on the Conway Branch. It runs weekends and holidays after Christmas through early March.
+    where: North Conway Station, in the village center
+    price: From $27 per adult in coach, as listed on 2026-12-11
+    url: https://www.conwayscenic.com/train/snow-train/
+    tour_query:
+  - name: Mt. Washington SnowCoach
+    category: scenic
+    what: A tracked van climbs the Mount Washington Auto Road to about 4,200 feet, near treeline. The tour lasts about 1.5 hours and you can step out for photos at the top. Weather can delay or cancel trips.
+    where: Great Glen Trails Outdoor Center, 1 Mount Washington Auto Road, Gorham
+    price: From $79 per adult, $49 for ages 4 to 12, as listed on 2026-12-11
+    url: https://greatglentrails.com/snowcoach/
+    tour_query: Mount Washington SnowCoach tour
+  - name: Arctic Lights Tubing at Cranmore
+    category: tubing
+    what: Night snow tubing with changing LED lights and music. It runs Wednesday, Friday and Saturday nights plus holidays and vacation weeks, from late December to mid-March.
+    where: Cranmore Mountain Resort Tubing Park, North Conway
+    price: "$49 for ages 6 and up for a two-hour session, as listed on 2026-12-11"
+    url: https://cranmore.com/tubing
+    tour_query:
+  - name: Bear Notch Ski Touring Center
+    category: nordic
+    what: Over 65 km of cross-country ski and snowshoe trails on natural snow, with river views and waterfalls. Dogs are welcome on the whole trail network, and a warming hut serves hot drinks.
+    where: Bear Notch Ski Touring Center, Route 302, Bartlett
+    price: "$25 per adult per day, kids 16 and under free with a paying adult, as listed on 2026-12-11"
+    url: https://www.bearnotchskitouring.com/
+    tour_query:
+  - name: Jackson XC
+    category: nordic
+    what: More than 100 km on over 50 groomed cross-country trails, with rentals and lessons. Season passes are free for kids 9 and under.
+    where: Jackson XC, 153 Main Street, Jackson
+    price:
+    url: https://www.jacksonxc.org/
+    tour_query: cross country ski lesson Jackson NH
+  - name: Guided snowshoe tour at Great Glen Trails
+    category: snowshoe
+    what: A guided snowshoe tour of about 1.25 hours for ages 8 and up, on Saturdays at 1 pm. Great Glen also has cross-country trails, a tubing hill and fatbike rentals.
+    where: Great Glen Trails Outdoor Center, 1 Mount Washington Auto Road, Gorham
+    price: From $15 per person, as listed on 2026-12-11
+    url: https://greatglentrails.com/snowshoeing/guided-snowshoe-tour/
+    tour_query: snowshoe tour White Mountains
+  - name: Northern Extremes snowmobile tours
+    category: snowmobile
+    what: Guided snowmobile tours and self-guided rentals in the White Mountain National Forest, for all ages and abilities. Helmet and clothing rentals are available.
+    where: Northern Extremes, Bartlett
+    price:
+    url: https://northernextremes.com/
+    tour_query: snowmobile tour North Conway
+  - name: Muddy Paw Sled Dog Kennel
+    category: dog-sled
+    what: Dog sled tours from a 1.5-hour classic ride to a 13-mile, 3-hour tour. Most tours take ages 2 and up. Reservations are required, so call for prices.
+    where: Muddy Paw Sled Dog Kennel, Jefferson
+    price:
+    url: https://www.dogslednh.com/
+    tour_query: dog sledding White Mountains New Hampshire
+  - name: Diana's Baths winter walk
+    category: scenic
+    what: A three-quarter-mile walk on the Moat Mountain Trail to pools and cascades on Lucy Brook. The path has benches and the lot is plowed for winter. It is a fee site all year, paid at a self-serve station.
+    where: Diana's Baths trailhead, 3872 West Side Road, about 2.5 miles north of North Conway village
+    price:
+    url: https://fs.usda.gov/r09/whitemountain/recreation/dianas-baths
+    tour_query:
+  - name: Snowshoeing at Echo Lake State Park
+    category: snowshoe
+    what: Snowshoe the trail around the lake under Cathedral Ledge and White Horse Ledge. In the off-season the park is unstaffed and gates may be closed, so you pay at the self-serve box.
+    where: Echo Lake State Park, 68 Echo Lake Road, North Conway
+    price: "$4 per adult, $2 for ages 6 to 11, as listed on 2026-12-11"
+    url: https://www.nhstateparks.org/find-parks-trails/echo-lake-state-park
+    tour_query:
+  - name: Moat Mountain Smokehouse & Brewing
+    category: food-drink
+    what: A brewpub that makes its own beer and serves smokehouse food. Open from 11:30 am daily except Wednesday.
+    where: Moat Mountain Smokehouse & Brewing, 3378 White Mountain Highway
+    price:
+    url: https://www.moatmountain.com/
+    tour_query:
+  free:
+  - 'Settlers Green: browse tax-free outlet stores at three spots on White Mountain Highway.'
+  - 'North Conway Station: see the 1874 Victorian depot in the village center.'
+  - 'Wildcat Pub apres: free live music on Fridays and Saturdays from December 18, 2026 to April 3, 2027.'
+  - 'Bear Notch for kids: up to two kids 16 and under ski free with a paying adult.'
+  events:
+  - name: Wildcat Mountain free apres live music
+    when: Fridays and Saturdays, December 18, 2026 to April 3, 2027
+    url: https://www.skiwildcat.com/
+  - name: Conway Scenic Railroad New Year's Eve Late Special
+    when: December 31, 2026, boarding at 8 pm
+    url: https://www.conwayscenic.com/
+  - name: Epic Pass Holder First Tracks at Wildcat Mountain
+    when: January 8, 2027
+    url: https://www.skiwildcat.com/
+  - name: Wildcat Mountain Spring Fling
+    when: April 10 to 11, 2027
+    url: https://www.skiwildcat.com/
+  non_skier_tip: Book the Winter Mountaineer train or the SnowCoach ahead, then walk to Diana's Baths and finish with tax-free shopping at Settlers Green.
+  sources:
+  - title: 'Wikipedia: North Conway, New Hampshire'
+    url: https://en.wikipedia.org/wiki/North_Conway,_New_Hampshire
+  - title: 'Wikipedia: Cranmore Mountain Resort'
+    url: https://en.wikipedia.org/wiki/Cranmore_Mountain_Resort
+  - title: Conway Scenic Railroad
+    url: https://www.conwayscenic.com/
+  - title: 'Conway Scenic Railroad: Winter Mountaineer'
+    url: https://www.conwayscenic.com/train/winter-mountaineer/
+  - title: 'Conway Scenic Railroad: Snow Train'
+    url: https://www.conwayscenic.com/train/snow-train/
+  - title: Great Glen Trails Outdoor Center
+    url: https://greatglentrails.com/
+  - title: 'Great Glen Trails: Mt. Washington SnowCoach'
+    url: https://greatglentrails.com/snowcoach/
+  - title: 'Cranmore: Tubing and rides'
+    url: https://cranmore.com/tubing
+  - title: 'Cranmore: Events'
+    url: https://cranmore.com/events
+  - title: Bear Notch Ski Touring Center
+    url: https://www.bearnotchskitouring.com/
+  - title: 'Bear Notch Ski Touring Center: Prices'
+    url: https://www.bearnotchskitouring.com/prices
+  - title: Jackson XC
+    url: https://www.jacksonxc.org/
+  - title: Northern Extremes
+    url: https://northernextremes.com/
+  - title: Muddy Paw Sled Dog Kennel
+    url: https://www.dogslednh.com/
+  - title: 'White Mountain National Forest: Diana''s Baths'
+    url: https://fs.usda.gov/r09/whitemountain/recreation/dianas-baths
+  - title: 'NH State Parks: Echo Lake State Park'
+    url: https://www.nhstateparks.org/find-parks-trails/echo-lake-state-park
+  - title: Moat Mountain Smokehouse & Brewing
+    url: https://www.moatmountain.com/
+  - title: Settlers Green
+    url: https://www.settlersgreen.com/
+  - title: Wildcat Mountain
+    url: https://www.skiwildcat.com/
+  - title: Attitash Mountain Resort
+    url: https://www.attitash.com/
+
+salt-lake-city:
+  name: Salt Lake City
+  state: Utah
+  resorts:
+  - alta
+  - snowbird
+  - brighton
+  - solitude
+  intro: Salt Lake City is the city base for four resorts in the Cottonwood Canyons. Alta, Snowbird, Brighton and Solitude are all 28 to 31 miles from downtown, and Salt Lake City International Airport is the main gateway. The canyons average over 500 inches of snow a year. Downtown, the Temple Square Christmas lights are on from November 27, 2026 to January 1, 2027, and admission is free.
+  activities:
+  - name: Gallivan Center Ice Rink
+    category: ice-skating
+    what: An outdoor rink on a downtown plaza, open since November 17, 2026. Skates are included with admission, and it stays open until midnight on Fridays and Saturdays.
+    where: Gallivan Center, 239 S Main St, downtown Salt Lake City
+    price: "$15 per adult and $12 for kids 4 to 12, skates included, as listed on 2026-12-11"
+    url: https://thegallivancenter.com/ice-rink/
+    tour_query:
+  - name: Public skating at the Utah Olympic Oval
+    category: ice-skating
+    what: Skate on the speed skating oval built for the 2002 Winter Games. Public skate runs on set days each week, and the Oval also offers Learn to Skate and Learn to Curl.
+    where: Utah Olympic Oval, 5662 South Cougar Lane, Kearns
+    price:
+    url: https://utaholympiclegacy.org/location/utah-olympic-oval/
+    tour_query:
+  - name: Natural History Museum of Utah
+    category: museum
+    what: A museum in the foothills above the University of Utah. Open daily 10 am to 5 pm, and until 9 pm on Wednesdays.
+    where: Natural History Museum of Utah, 301 Wakara Way, Salt Lake City
+    price: "$24.95 per adult and $20.95 for kids 3 to 12, as listed on 2026-12-11"
+    url: https://nhmu.utah.edu/visit
+    tour_query:
+  - name: Red Butte Garden
+    category: scenic
+    what: A botanical garden next to the natural history museum. Admission is half price in December, January and February. It is closed December 24 through January 1.
+    where: Red Butte Garden, 300 Wakara Way, Salt Lake City
+    price: "$18 per adult, half price December to February, as listed on 2026-12-11"
+    url: https://redbuttegarden.org/plan-your-garden-visit/general-info/
+    tour_query:
+  - name: Antelope Island State Park
+    category: scenic
+    what: An island in the Great Salt Lake with free-ranging bison, mule deer, bighorn sheep and pronghorn. It is an International Dark Sky Park, and the park is open 6 am to 8 pm all year.
+    where: Antelope Island, 4528 W 1700 S, Syracuse
+    price: "$15 per vehicle for up to 8 people, as listed on 2026-12-11"
+    url: https://stateparks.utah.gov/parks/antelope-island/
+    tour_query: Antelope Island tour from Salt Lake City
+  - name: Snowbird guided snowshoe tours
+    category: snowshoe
+    what: Daily 1 pm guided tours from Creekside Lodge, November 26, 2026 to April 18, 2027, conditions permitting. Snowshoes and poles are included. Ages 16 and up, and you must book 48 hours ahead.
+    where: Snowbird, Creekside Lodge ticket office
+    price: "$79 per tour, as listed on 2026-12-11"
+    url: https://snowbird.com/winter-activities/snowshoe-tours
+    tour_query: snowshoe tour Salt Lake City
+  - name: Solitude Nordic Center
+    category: nordic
+    what: More than 15 km of Nordic and snowshoe trails around Silver Lake, open for the 2026-27 season. A trail ticket is required, and guided snowshoe tours are offered.
+    where: Silver Lake, 8073 S Big Cottonwood Canyon Rd, Brighton
+    price:
+    url: https://www.solitudemountain.com/things-to-do/nordic-and-snowshoe
+    tour_query: cross-country ski lesson Salt Lake City
+  - name: The Crater at Homestead
+    category: hot-springs
+    what: A geothermal pool inside a 55-foot limestone dome, with water at 90 to 96 F all year. A session gives you about 40 minutes in the water. It closes for renovations in April and May 2027.
+    where: Homestead Resort, 700 North Homestead Drive, Midway
+    price: "$30 per 1-hour soak session, as listed on 2026-12-11"
+    url: https://homesteadmidwayutah.com/adventures/crater/
+    tour_query: Homestead Crater tour from Salt Lake City
+  - name: Hogle Holidays ZooLights
+    category: festival
+    what: A holiday light walk at Utah's Hogle Zoo on select nights from November 25, 2026 to January 2, 2027, 5:30 to 9 pm.
+    where: Utah's Hogle Zoo, 2600 Sunnyside Ave, Salt Lake City
+    price: From $19.95 general admission, as listed on 2026-12-11
+    url: https://www.hoglezoo.org/zoolights/
+    tour_query:
+  - name: Lightwalk at Tracy Aviary
+    category: festival
+    what: An evening walk through light displays at the aviary in Liberty Park, 5:30 to 9 pm. Members save $5 per ticket.
+    where: Tracy Aviary, 589 East 1300 South in Liberty Park
+    price:
+    url: https://tracyaviary.org/liberty-park/lightwalk
+    tour_query:
+  free:
+  - 'Temple Square Christmas lights: Nativity scenes and lights from 6 to 8 am and 4:30 to 10 pm, November 27, 2026 to January 1, 2027.'
+  - 'Temple Square visitors centers: see the Christus statue and take the free 30-minute Inside a Temple Tour, with free tickets.'
+  - 'Christmas music on Temple Square: free school and community concerts daily from November 29 to December 23, 2026.'
+  - 'Sugar House Park sledding: two sledding hills with no charge for entry, open 7 am to 9 pm.'
+  events:
+  - name: Christmas lights on Temple Square
+    when: November 27, 2026 to January 1, 2027
+    url: https://www.thechurchnews.com/living-faith/2026/11/23/christmas-lights-performances-temple-square-2026/
+  - name: Hogle Holidays ZooLights at Utah's Hogle Zoo
+    when: Select nights, November 25, 2026 to January 2, 2027
+    url: https://www.hoglezoo.org/zoolights/
+  - name: Lightwalk at Tracy Aviary
+    when: November 20, 2026 to January 3, 2027
+    url: https://www.visitsaltlake.com/blog/stories/post/celebrate-the-holidays-in-salt-lake
+  - name: Tabernacle Choir and Orchestra Christmas concert
+    when: December 17 to 19, 2026
+    url: https://www.thechurchnews.com/living-faith/2026/11/23/christmas-lights-performances-temple-square-2026/
+  non_skier_tip: Spend a day at the natural history museum and Red Butte Garden, which sit side by side, then walk the free Temple Square lights after dark.
+  sources:
+  - title: 'Visit Salt Lake: Skiing and snowboarding'
+    url: https://visitsaltlake.com/things-to-do/skiing-snowboarding
+  - title: 'Visit Salt Lake: Celebrate the holidays in Salt Lake'
+    url: https://www.visitsaltlake.com/blog/stories/post/celebrate-the-holidays-in-salt-lake
+  - title: 'Church News: Christmas lights and performances on Temple Square 2026'
+    url: https://www.thechurchnews.com/living-faith/2026/11/23/christmas-lights-performances-temple-square-2026/
+  - title: 'Gallivan Center: Ice rink'
+    url: https://thegallivancenter.com/ice-rink/
+  - title: 'Utah Olympic Legacy: Utah Olympic Oval'
+    url: https://utaholympiclegacy.org/location/utah-olympic-oval/
+  - title: 'Natural History Museum of Utah: Visit'
+    url: https://nhmu.utah.edu/visit
+  - title: 'Natural History Museum of Utah: Tickets'
+    url: https://nhmu.utah.edu/tickets
+  - title: 'Red Butte Garden: General info'
+    url: https://redbuttegarden.org/plan-your-garden-visit/general-info/
+  - title: 'Utah State Parks: Antelope Island'
+    url: https://stateparks.utah.gov/parks/antelope-island/
+  - title: 'Utah State Parks: Antelope Island park fees'
+    url: https://stateparks.utah.gov/parks/antelope-island/park-fees/
+  - title: 'Snowbird: Snowshoe tours'
+    url: https://snowbird.com/winter-activities/snowshoe-tours
+  - title: 'Solitude: Nordic and snowshoe'
+    url: https://www.solitudemountain.com/things-to-do/nordic-and-snowshoe
+  - title: Homestead Crater
+    url: https://homesteadmidwayutah.com/adventures/crater/
+  - title: 'Utah''s Hogle Zoo: ZooLights'
+    url: https://www.hoglezoo.org/zoolights/
+  - title: 'Tracy Aviary: Lightwalk'
+    url: https://tracyaviary.org/liberty-park/lightwalk
+  - title: 'Visit Utah: Snow tubing and sledding'
+    url: https://www.visitutah.com/things-to-do/snow-tubing-sledding
+
+pigeon-forge:
+  name: Pigeon Forge
+  state: Tennessee
+  resorts:
+  - ober-mountain
+  intro: Pigeon Forge takes its name from an iron forge built by Isaac Love around 1820 on the Little Pigeon River, named for the passenger pigeons that once flocked there. The city sits 5 miles north of Great Smoky Mountains National Park, between Sevierville and Gatlinburg. Winterfest lights up the town from November 6, 2026 to January 31, 2027 with over ten million lights. The nearest skiing is at Ober Gatlinburg, which went back to its original name in 2026 and opened for skiing on November 20, 2026.
+  activities:
+  - name: Slippery Slope Snow Tubing at Rowdy Bear's Smoky Mountain Snowpark
+    category: tubing
+    what: Ride real, machine-made snow down lanes over 500 feet long with a 70-foot drop. Two magic carpets carry you back up. Sessions last 90 minutes and run daily through February 28, 2027. Reservations are required and often sell out.
+    where: Rowdy Bear's Funpark, 2155 Parkway
+    price: From $39.99 per person online, as listed on 2026-12-11
+    url: https://rowdybearmountain.com/snow-tubing/
+    tour_query: snow tubing Pigeon Forge
+  - name: Pigeon Forge Snow
+    category: tubing
+    what: Indoor snow tubing and a snow play zone on real snow, open year round in any weather. Tubers must be at least 38 inches tall. Parents can wait in the free Overlook Lounge.
+    where: Pigeon Forge Snow, 2533 Teaster Lane
+    price: From $9.99 for 30 minutes of snow play, $39.99 for 1 hour of tubing, or $44.99 for both, as listed on 2026-12-11
+    url: https://www.pigeonforgesnow.com/
+    tour_query:
+  - name: Ice skating and tubing at Ober Gatlinburg
+    category: ice-skating
+    what: Ride the tram up to Ober for a 140 by 75 foot indoor ice rink, a 350-foot snow tubing hill and 10 ski trails. Skiing runs Wednesday to Sunday. Book tubing ahead because spaces are limited.
+    where: Gatlinburg Tram, 1001 Parkway, Gatlinburg
+    price: Skating is included with the Fun Pass, from $49 online, as listed on 2026-12-11
+    url: https://www.obergatlinburg.com/activities/ice-skating
+    tour_query:
+  - name: Titanic Museum Attraction
+    category: museum
+    what: A ship-shaped museum with real Titanic artifacts and a Grand Staircase built to the original blueprints. You can touch 28-degree water and follow the story of a real passenger. It is decorated for Christmas from November 5, 2026 to January 2, 2027.
+    where: Titanic Museum Attraction, 2134 Parkway
+    price:
+    url: https://titanicattraction.com/pigeon-forge
+    tour_query:
+  - name: The Island in Pigeon Forge
+    category: scenic
+    what: A shopping and dining complex with free admission and free parking. Ride the 200-foot Great Smoky Mountain Wheel, then catch the Christmas fountain show every hour from 5 pm to 10 pm.
+    where: The Island, 131 The Island Drive
+    price:
+    url: https://islandinpigeonforge.com/
+    tour_query:
+  - name: Winterfest Wonders of Light Walking Trail
+    category: festival
+    what: A riverside walk past more than 45 nature-themed light displays, with over 1 million LED lights. It is pet friendly and wheelchair friendly. Runs November 6, 2026 to January 31, 2027.
+    where: Pigeon Forge Riverwalk Trail, from the Municipal Parking Lot at 2936 Teaster Lane
+    price:
+    url: https://www.mypigeonforge.com/events/winterfest/
+    tour_query: Pigeon Forge Christmas lights tour
+  - name: WonderWorks Pigeon Forge
+    category: other
+    what: An upside-down building with more than 100 hands-on exhibits across about 42,000 square feet. The basement has a glow-in-the-dark indoor ropes course, laser tag and a 4D motion theater. A good pick for a cold or rainy day.
+    where: WonderWorks, Music Drive
+    price:
+    url: https://www.wonderworksonline.com/pigeon-forge/
+    tour_query:
+  - name: Smoky Mountain Alpine Coaster
+    category: other
+    what: A mountain coaster on Wears Valley Road. It opens at 10 am daily and runs until 10 pm, or 11 pm on Fridays and Saturdays. Hours can change, so check before you go.
+    where: Smoky Mountain Alpine Coaster, 867 Wears Valley Road
+    price:
+    url: https://www.smokymountainalpinecoaster.com/
+    tour_query:
+  - name: The Old Mill
+    category: food-drink
+    what: A gristmill that has run since 1830, with a riverside restaurant serving Southern food made from scratch. The square also has the Pottery House Cafe, a candy kitchen and Pigeon River Pottery. It is decorated for Christmas through January 10, 2027.
+    where: The Old Mill, 175 Old Mill Avenue
+    price:
+    url: https://www.old-mill.com/
+    tour_query:
+  - name: Old Forge Distillery
+    category: food-drink
+    what: A distillery next to The Old Mill that pours free moonshine tastings with its spirit guides.
+    where: The Old Mill area, next to the historic mill
+    price:
+    url: https://www.oldforgedistillery.com/
+    tour_query: Pigeon Forge moonshine tasting tour
+  - name: Little Greenbrier School and Walker Homesite hike
+    category: scenic
+    what: A 3.4-mile round trip hike in Great Smoky Mountains National Park to a one-room schoolhouse and an 1840s family cabin with a spring house and corn crib. Expect some steep sections, roots and rocks. A park parking tag is needed to park more than 15 minutes.
+    where: Metcalf Bottoms Picnic Area, off Wears Valley
+    price:
+    url: https://www.nps.gov/thingstodo/little-greenbrier-school-and-walker-homesite.htm
+    tour_query: Great Smoky Mountains guided hike Pigeon Forge
+  free:
+  - 'Winterfest Driving Tour of Lights: a self-guided drive down the Parkway past glowing animals, a 60-foot lit tree and the Great Smoky Mountain Wheel.'
+  - 'The Island: free admission and parking, plus a Christmas fountain show every hour from 5 pm to 10 pm.'
+  - 'Old Forge Distillery: free moonshine tastings next to The Old Mill.'
+  - 'Little Greenbrier School hike: a 3.4-mile round trip to a one-room schoolhouse in the national park. A parking tag is required.'
+  events:
+  - name: Pigeon Forge Winterfest
+    when: November 6, 2026 to January 31, 2027
+    url: https://www.mypigeonforge.com/events/winterfest/
+  - name: Dollywood's Smoky Mountain Christmas
+    when: November 6, 2026 to January 3, 2027
+    url: https://www.mypigeonforge.com/event/smoky-mountain-christmas/
+  - name: Dolly Parton's Stampede Christmas Show
+    when: October 28, 2026 to January 3, 2027
+    url: https://www.mypigeonforge.com/event/dollys-stampede-christmas/
+  - name: Christmastime at The Old Mill
+    when: November 6, 2026 to January 10, 2027
+    url: https://www.mypigeonforge.com/event/an-old-mill-christmas/
+  - name: Wilderness Wildlife Week
+    when: January 4 to 7, 2027
+    url: https://www.mypigeonforge.com/events/winterfest/
+  non_skier_tip: Book Rowdy Bear's tubing ahead since sessions sell out, or go indoors at Pigeon Forge Snow on a rainy day. After dark, drive the free Winterfest light route and end at The Island for the fountain show.
+  sources:
+  - title: 'Visit Pigeon Forge: Winterfest'
+    url: https://www.mypigeonforge.com/events/winterfest/
+  - title: 'Visit Pigeon Forge: Winterfest Driving Tour of Lights'
+    url: https://www.mypigeonforge.com/event/driving-tour-of-lights/
+  - title: 'Visit Pigeon Forge: Events'
+    url: https://www.mypigeonforge.com/events/
+  - title: 'Visit Pigeon Forge: Dollywood''s Smoky Mountain Christmas'
+    url: https://www.mypigeonforge.com/event/smoky-mountain-christmas/
+  - title: 'Rowdy Bear''s: Slippery Slope Snow Tubing'
+    url: https://rowdybearmountain.com/snow-tubing/
+  - title: Rowdy Bear's Smoky Mountain Funpark
+    url: https://rowdybearmountain.com/
+  - title: Pigeon Forge Snow
+    url: https://www.pigeonforgesnow.com/
+  - title: 'Ober Gatlinburg: Ice skating'
+    url: https://www.obergatlinburg.com/activities/ice-skating
+  - title: 'Ober Gatlinburg: Snow tubing'
+    url: https://www.obergatlinburg.com/activities/snow-tubing
+  - title: 'Ober Gatlinburg: Ski and snowboard'
+    url: https://www.obergatlinburg.com/activities/ski-snowboard
+  - title: 'Ober Gatlinburg: Fun Pass'
+    url: https://www.obergatlinburg.com/passes/fun-pass
+  - title: 'Titanic Museum Attraction: Pigeon Forge'
+    url: https://titanicattraction.com/pigeon-forge
+  - title: The Island in Pigeon Forge
+    url: https://islandinpigeonforge.com/
+  - title: 'The Island in Pigeon Forge: Hours and events'
+    url: https://islandinpigeonforge.com/hours-and-events-calendar
+  - title: WonderWorks Pigeon Forge
+    url: https://www.wonderworksonline.com/pigeon-forge/
+  - title: Smoky Mountain Alpine Coaster
+    url: https://www.smokymountainalpinecoaster.com/
+  - title: The Old Mill
+    url: https://www.old-mill.com/
+  - title: Old Forge Distillery
+    url: https://www.oldforgedistillery.com/
+  - title: 'NPS: Little Greenbrier School and Walker Homesite'
+    url: https://www.nps.gov/thingstodo/little-greenbrier-school-and-walker-homesite.htm
+  - title: 'Wikipedia: Pigeon Forge, Tennessee'
+    url: https://en.wikipedia.org/wiki/Pigeon_Forge,_Tennessee
+  - title: 'Wikipedia: Ober Gatlinburg'
+    url: https://en.wikipedia.org/wiki/Ober_Gatlinburg

@@ -29,16 +29,32 @@ Katie Zuniga, KPTV (https://www.kptv.com/about-us/meet-the-team); Tori Smith, KH
 (https://www.nonstoplocal.com/spokane/team/bios/tori-smith/); Sophia Cruz, KIVI (https://www.kivitv.com/sophia-cruz);
 Matt Elwell, KBZK (https://www.kbzk.com/matt-elwell, bio says he snowboards).
 
-Next batches (12/12 and 12/13, 5 a day):
-- KOMO weather desk, weather@komo4news.com (https://komonews.com/station/contact)
-- Matt Gontarek, KATU, mgontarek@sbgtv.com (https://katu.com/station/people/matt-gontarek)
-- Erin Yost, KPAX Missoula, erin.yost@kpax.com (https://kpax.com/erin-yost)
-- Aden Lieser, KULR Billings, aden.lieser@nonstoplocal.com
-- Tracy Smith, NonStop Local chief, Missoula-Kalispell, tracy.smith@nonstoplocal.com
+Drafted 12/11 (batch 2, jm Drafts, send Mon 12/14 with batch 1): Shannon O'Donnell, KOMO 4 chief meteorologist,
+sodonnell@komotv.com (https://komonews.com/station/people/shannon-odonnell-08-22-2024; named person used instead of
+weather@komo4news.com); Matt Gontarek, KATU (https://katu.com/station/people/matt-gontarek); Erin Yost, KPAX
+(https://kpax.com/erin-yost); Tracy Smith, NonStop Local Montana / KULR, tracy.smith@nonstoplocal.com
+(https://www.nonstoplocal.com/billings/team/bios/tracy-smith/; her bio is on the Billings team, not Missoula-Kalispell);
+Mark Peterson, KXLY 4, markp@kxly.com (https://www.kxly.com/features/extreme-team/; the address is listed there for his
+Extreme Team charity, the only named weather email on kxly.com); Brian MacMillan, FOX 13 Seattle chief meteorologist,
+brian.macmillan@fox.com (https://www.fox13seattle.com/weather); Jeff Roper, KIFI Local News 8 Idaho Falls,
+jeff.roper@localnews8.com (https://www.localnews8.com/weather/, forecast byline; Grand Targhee angle); Eric Walker, KBOI 2
+morning weather anchor, evwalker@idahonews.com (https://idahonews.com/station/people/eric-walker); John Mayer, KVAL and
+KMTR Eugene chief meteorologist, jmayer@sbgtv.com (https://kval.com/station/people/john-mayer). No earlier jm mail with any.
+
+Held (same station as someone already drafted):
+- Aden Lieser, KULR Billings, aden.lieser@nonstoplocal.com (https://www.nonstoplocal.com/billings/team/bios/aden-lieser/): same team as Tracy Smith. Send only if she's quiet
 - Justin Spinnie, NonStop Local Spokane, justin.spinnie@nonstoplocal.com (same station as Tori: send only if she's quiet)
 - Nick Allard, KIRO 7, nallard@kiro7.com (same station as Morgan: hold)
 - Isaiah Sharp, KIVI, isaiah.sharp@kivitv.com (same station as Sophia: hold). Scott Dorval, KIVI chief, retires 12/30: leave him alone
 - Michael Fecca, KPTV, michael.fecca@kptv.com (same station as Katie: hold)
-- KTVZ Bend, news@ktvz.com (weather: Katie Frazier, Jillian Fortner). Mt. Bachelor isn't in the white Christmas table; Hoodoo 56%
-Not checked yet: KING 5, KGW, KREM, KTVB (TEGNA bios rarely show email), KOIN (403), KBOI, KXLY. Utah TV: KSL and KUTV
-already pitched; ABC4 and FOX 13 Salt Lake are open.
+- KOMO weather desk, weather@komo4news.com (https://komonews.com/station/contact): backup for Shannon
+- FOX 13 Seattle: Ilona McCauley, ilona.mccauley@fox.com (same page): backup for Brian
+
+Checked 12/11 and skipped:
+- KING 5, KGW, KREM, KTVB: TEGNA bios (every team-bios page from each meet-the-team page) show no email
+- ABC4 Salt Lake: author pages show only news@abc4.com; contact page lists no weather person. No named meteorologist email
+- FOX 13 Salt Lake (Brek Bolton, Damon Yauney, Madi Baggett, Nate Larsen): bios show only station-wide staff emails, none of theirs
+- KOIN: site returns 403. KTVQ (Ed McIntosh, Miller Robson), KXLF, KRTV: no weather emails; Montana Scripps shares Matt Elwell's team anyway
+- KPVI Pocatello (Doug Iverson): contact form only
+- KJZZ Salt Lake: stale 2017 bios, Sinclair sister of KUTV (already pitched). Reno TV (KOLO, KTVN) already pitched 12/3
+- KTVZ Bend (Katie Frazier, Jillian Fortner): bios show no email, only news@ktvz.com. Mt. Bachelor isn't in the table, Hoodoo 56%

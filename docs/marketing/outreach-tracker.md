@@ -37,6 +37,15 @@ Rule: never contact the same person twice in 7 days unless they replied.
 | 2026-12-11 | Tori Smith, KHQ / NonStop Local (Spokane) | TV weather (#13) | tori.smith@nonstoplocal.com | /white-christmas-odds (Schweitzer 100%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
 | 2026-12-11 | Sophia Cruz, KIVI Idaho News 6 (Boise) | TV weather (#13) | sophia.cruz@kivitv.com | /white-christmas-odds (Brundage 88%, Bogus 69%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
 | 2026-12-11 | Matt Elwell, KBZK (Bozeman) | TV weather (#13) | melwell@kbzk.com | /white-christmas-odds (Snowbowl and Discovery 94%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
+| 2026-12-11 | Shannon O'Donnell, KOMO 4 (Seattle) | TV weather (#13) | sodonnell@komotv.com | /white-christmas-odds (Stevens, Crystal 100%; Snoqualmie 88%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
+| 2026-12-11 | Matt Gontarek, KATU (Portland) | TV weather (#13) | mgontarek@sbgtv.com | /white-christmas-odds (Timberline and Meadows 94%, new snow 88%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
+| 2026-12-11 | Erin Yost, KPAX (Missoula) | TV weather (#13) | erin.yost@kpax.com | /white-christmas-odds (Snowbowl and Discovery 94%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
+| 2026-12-11 | Tracy Smith, KULR / NonStop Local (Billings) | TV weather (#13) | tracy.smith@nonstoplocal.com | /white-christmas-odds (Big Sky 75%, Red Lodge 33%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
+| 2026-12-11 | Mark Peterson, KXLY 4 (Spokane) | TV weather (#13) | markp@kxly.com | /white-christmas-odds (Schweitzer 100%, Lookout 81%, Mt. Spokane 75%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
+| 2026-12-11 | Brian MacMillan, FOX 13 Seattle (KCPQ) | TV weather (#13) | brian.macmillan@fox.com | /white-christmas-odds (Crystal, Stevens, White Pass 100%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
+| 2026-12-11 | Jeff Roper, KIFI Local News 8 (Idaho Falls) | TV weather (#13) | jeff.roper@localnews8.com | /white-christmas-odds (Grand Targhee 100%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
+| 2026-12-11 | Eric Walker, KBOI 2 (Boise) | TV weather (#13) | evwalker@idahonews.com | /white-christmas-odds (Brundage 88%, Bogus 69%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
+| 2026-12-11 | John Mayer, KVAL / KMTR (Eugene) | TV weather (#13) | jmayer@sbgtv.com | /white-christmas-odds (Timberline and Meadows 94%, Hoodoo 56%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
 
 ## Ready to send later (text only, not drafted)
 

@@ -21,8 +21,14 @@
 <% end %>
 <% faqs << { question: "Is #{@resort.name} getting snow right now?", answer: @summary.answer } %>
 
-<% content_for(:title, fit_title("Best Time to Ski #{@resort.name}: Snowiest Months | SnowWay", "Best Time to Ski #{@resort.name} | SnowWay")) %>
-<% content_for(:description, (faqs.first[:answer]).truncate(158)) %>
+<%# Searchers ask "X ski season" and "does X have snow in December" (loop.json page_queries, 12/11), so the title names
+    the season and, in season, the snippet answers this month first. %>
+<% now_m = Date.current.month %>
+<% month_answer = if top3.any? && @resort.ski_season_months.include?(now_m)
+     "Does #{@resort.name} have snow in #{month_name.(now_m)}? It gets about #{share[now_m].to_f.round}% of a typical season's snowfall in #{month_name.(now_m)}. Snowiest months: #{top3.map { |m, _| Date::ABBR_MONTHNAMES[m] }.to_sentence(last_word_connector: " and ")}."
+   end %>
+<% content_for(:title, fit_title("Best Time to Ski #{@resort.name}: Ski Season and Snow by Month | SnowWay", "Best Time to Ski #{@resort.name}: Snow by Month | SnowWay", "Best Time to Ski #{@resort.name} | SnowWay")) %>
+<% content_for(:description, (month_answer || faqs.first[:answer]).truncate(158)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "Article", "headline" => "Best Time to Ski #{@resort.name}", "url" => absolute_url("/resorts/#{@resort.slug}/best-time-to-ski"),
