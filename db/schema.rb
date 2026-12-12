@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_180000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_160000) do
   create_table "affiliate_clicks", force: :cascade do |t|
     t.string "page_path", null: false
     t.string "merchant", null: false
@@ -317,6 +317,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_180000) do
     t.date "snow_depth_on"
     t.json "hourly_forecast"
     t.integer "summit_temp_f"
+    t.decimal "measured_12h_in", precision: 5, scale: 1
+    t.decimal "measured_24h_in", precision: 5, scale: 1
+    t.decimal "measured_48h_in", precision: 5, scale: 1
+    t.datetime "measured_at"
   end
 
   create_table "ride_tags", force: :cascade do |t|

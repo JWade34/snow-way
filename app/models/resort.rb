@@ -198,10 +198,24 @@ class Resort < ApplicationRecord
   end
 
   # { resort_id => inches } over the last 48 hours (the two days before today).
+  # Snow in the last 48 hours: the station's measured number where we have a fresh one (MeasuredSnow),
+  # otherwise the weather model's estimate for the last two days.
   def self.recent_totals(as_of = Date.current)
-    SnowForecast.where(forecast_date: (as_of - 2)..(as_of - 1))
+    model = SnowForecast.where(forecast_date: (as_of - 2)..(as_of - 1))
       .group(:resort_id).sum(:snowfall_inches)
       .transform_values { |v| v.to_f.round(1) }
+    measured = where(measured_at: MeasuredSnow::FRESH.ago..).where.not(measured_48h_in: nil).pluck(:id, :measured_48h_in)
+    model.merge(measured.to_h { |id, v| [ id, v.to_f ] })
+  end
+
+  # A station reading from the last few hours (MeasuredSnow), so it can stand for "now".
+  def measured_fresh?(now = Time.current)
+    measured_at.present? && measured_at >= now - MeasuredSnow::FRESH
+  end
+
+  # The station's name, for "measured at ..." notes.
+  def measured_station_name
+    PowderOdds.station(self)&.dig("name")
   end
 
   # Season status for the snow report tile, from the sourced opening date in db/resort_facts.yml.
@@ -217,8 +231,10 @@ class Resort < ApplicationRecord
     Array(hourly_forecast).select { |h| h["at"] && h["at"] >= now.to_i - 3600 }.first(limit)
   end
 
-  # Snow that fell in the 12 hours before `now` (model hours that have passed), for the 5 AM overnight alert.
+  # Snow that fell in the 12 hours before `now`, for the 5 AM overnight alert: the station's measured number when
+  # it's fresh (models often miss mountain storms), otherwise the model hours that have passed.
   def overnight_snow(now = Time.current)
+    return measured_12h_in.to_f if measured_fresh?(now) && measured_12h_in
     Array(hourly_forecast).select { |h| h["at"] && h["at"] < now.to_i && h["at"] >= now.to_i - 12 * 3600 }
                           .sum { |h| h["snow_in"].to_f }.round(1)
   end

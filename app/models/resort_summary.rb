@@ -57,7 +57,13 @@ class ResortSummary
     totals.fetch(resort.id, 0.0)
   end
 
+  # Measured by the resort's station when we have a fresh reading (MeasuredSnow), else the model's estimate.
+  def measured?
+    resort.measured_fresh? && !resort.measured_24h_in.nil?
+  end
+
   def recent
+    return resort.measured_48h_in.to_f if measured? && resort.measured_48h_in
     @recent ||= resort.snow_forecasts
       .select { |f| ((as_of - 2)..(as_of - 1)).cover?(f.forecast_date) }
       .sum { |f| f.snowfall_inches.to_f }.round(1)
@@ -68,13 +74,16 @@ class ResortSummary
   end
 
   def last_24h
+    return resort.measured_24h_in.to_f if measured?
     past_days(1).sum { |f| f.snowfall_inches.to_f }.round(1)
   end
 
   # Only reported when every one of the last 7 days has a row.
   def last_7_days
     rows = past_days(7)
-    rows.map(&:forecast_date).uniq.size == 7 ? rows.sum { |f| f.snowfall_inches.to_f }.round(1) : nil
+    return unless rows.map(&:forecast_date).uniq.size == 7
+    model = rows.sum { |f| f.snowfall_inches.to_f }.round(1)
+    measured? && resort.measured_48h_in ? [ model, resort.measured_48h_in.to_f ].max : model
   end
 
   def today
@@ -183,7 +192,7 @@ class ResortSummary
     parts = []
     parts << status_phrase if status_phrase
     parts << depth_phrase if depth_phrase
-    parts << (last_24h > 0 ? "#{inches(last_24h)} of new snow in the last 24 hours" : "no new snow in the last 24 hours") if past_days(1).any?
+    parts << (last_24h > 0 ? "#{inches(last_24h)} of new snow in the last 24 hours#{measured_note}" : "no new snow in the last 24 hours#{measured_note}") if measured? || past_days(1).any?
     if total > 0
       peak = biggest_day
       parts << "#{inches(total)} forecast over the next 7 days#{peak ? ", most #{day_label(peak.forecast_date)} (#{inches(peak.snowfall_inches)})" : ""}"
@@ -211,6 +220,11 @@ class ResortSummary
     list << { question: "How high is #{resort.name}?", answer: elevation_answer } if resort.vertical_drop
     list << { question: "Where can I see #{resort.name} webcams and the trail map?", answer: links_answer } if links_answer
     list
+  end
+
+  # " (measured at the Vail Mountain station)" when the number is a station measurement, else "".
+  def measured_note
+    measured? && (name = resort.measured_station_name) ? " (measured at the #{name.titleize} station)" : ""
   end
 
   private
@@ -250,7 +264,9 @@ class ResortSummary
   end
 
   def recent_answer
-    if recent > 0
+    if recent > 0 && measured?
+      "#{resort.name} picked up about #{inches(recent)} of new snow in the last 48 hours#{measured_note}."
+    elsif recent > 0
       "#{resort.name} picked up about #{inches(recent)} of snow over the last 48 hours (#{short_date(as_of - 2)} to #{short_date(as_of - 1)})."
     else
       "#{resort.name} has had no measurable new snow in the last 48 hours (#{short_date(as_of - 2)} to #{short_date(as_of - 1)})."

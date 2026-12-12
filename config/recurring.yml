@@ -27,6 +27,10 @@ production:
     class: WarmSnowPlacesJob
     queue: default
     schedule: every 6 hours at minute 40
+  measured_snow:
+    class: MeasuredSnowJob
+    queue: default
+    schedule: every hour at minute 50
   overnight_alerts:
     class: OvernightAlertJob
     queue: default
