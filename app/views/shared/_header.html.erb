@@ -6,7 +6,7 @@
   <%= link_to root_path, class: "#{app ? "text-lg" : "text-2xl"} font-extrabold tracking-tight shrink-0" do %>
     <span class="text-white">SNOW</span><span class="text-cyan-400">WAY</span>
   <% end %>
-  <nav aria-label="Main" class="hidden md:flex ml-auto gap-5 text-sm whitespace-nowrap">
+  <nav aria-label="Main" class="hidden md:flex ml-auto min-[1160px]:absolute min-[1160px]:left-1/2 min-[1160px]:-translate-x-1/2 gap-5 text-sm whitespace-nowrap">
     <% links.each do |label, path| %><%= link_to label, path, class: "text-slate-300 hover:text-white transition py-2" %><% end %>
   </nav>
   <div class="flex items-center gap-2 ml-auto md:ml-0">
