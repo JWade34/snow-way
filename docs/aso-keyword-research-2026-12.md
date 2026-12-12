@@ -73,4 +73,15 @@ ski #30, ski trip #31, ski crew #34, tahoe ski #35, utah ski #38, group ski trip
 **Updated 2.1 keywords (100):**
 `epic,ikon,pass,resort,powder,alerts,snowboard,colorado,utah,tahoe,crew,friends,map,snowfall,mountain`
 Swapped out log, gps and vertical (Google: ski log 20, ski gps 90 a month) for snowfall and mountain.
-Not yet saved in App Store Connect (session signed out 12/11).
+Saved in App Store Connect on the 2.1 page 12/11.
+
+## Custom product pages with keywords (12/11)
+A custom product page can be assigned keywords, but only from the **live** version's keyword list. Plan once 2.1 is
+live: one page per search intent, each leading with the matching screenshots: Snow Forecast (snowfall, mountain,
+powder), Ski Tracker (tracker, snowboard, map), Trips with Friends (crew, friends, trip planner), and Colorado, Utah
+and Tahoe. Creating new pages is blocked until Justin accepts Apple's updated agreement (App Store Connect > Business).
+
+## Website
+Google treats "snowfall forecast" and "snow forecast" as one search; /snow-forecast-map and the resort pages already
+target it, and resort weather pages already say "Mountain Forecast". Snowpack was the open web gap: the other 12/11
+session ships /ski-resort-snowpack (SNOTEL depth, snow water and NRCS median).
