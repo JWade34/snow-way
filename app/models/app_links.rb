@@ -8,20 +8,30 @@ module AppLinks
   # lowercase channel-placement, 30 chars max (docs/app-store-growth-plan.md, section d).
   PROVIDER_TOKEN = "128066961"
 
-  # Custom product pages (App Store Connect > Custom Product Pages), approved 2026-12-01. ppid opens that version of
-  # the store page (its own screenshots and promo text), and its installs are counted per page.
+  # Custom product pages (App Store Connect > Custom Product Pages). ppid opens that version of the store page (its
+  # own screenshots and promo text), and its installs are counted per page. Use the ppid from the page's "Copy Link",
+  # not the ID in App Store Connect's own URL: they differ (fixed 2026-12-12; checked on apps.apple.com).
   PRODUCT_PAGES = {
-    epic: "c0cb2018-edcd-4513-8c46-24d46ce826ad",
-    ikon: "2cb71e43-a2a0-4cba-b750-4f3872aac4ab",
-    crews: "b9122c01-f859-48aa-aedf-54c246d2ffb4"
+    epic: "aadcfa12-4621-4fdc-b5ce-ef192339dab6",
+    ikon: "f3a104cc-f10b-47bc-a358-e49a343f2605",
+    crews: "3af9f830-93c6-448b-92b5-ad69f2dd8ee8",
+    colorado: "5b2ab6d4-e989-40f2-a8f1-7fcd31fdc3e3",
+    utah: "fcaf52f7-f527-4d37-a816-f1d820d2b526",
+    tahoe: "6729df62-3450-4822-84f1-8bc6f949d06e"
   }.freeze
+  # Also approved 2026-12-12, for search keywords and outreach links, not mapped to site paths:
+  # Snow Forecast e9106f10-34c9-474d-b6d5-5bb8c902fa33, Trips with Friends b51f4573-74d6-4b50-95f0-5be01dcadd17.
 
-  # The product page that fits a site path: pass pages get their pass, crew/plan/trip pages get Ski Crews.
+  # The product page that fits a site path: pass pages get their pass, crew/plan/trip pages get Ski Crews, and
+  # Colorado, Utah and Tahoe pages get their state page.
   def self.product_page_for(path)
     case path.to_s
     when %r{\A/epic} then :epic
     when %r{\A/ikon} then :ikon
     when %r{\A/(crew|plan|trip)(/|\z|\?)} then :crews
+    when /\bcolorado\b/ then :colorado
+    when /\butah\b/ then :utah
+    when /\btahoe\b/ then :tahoe
     end
   end
 

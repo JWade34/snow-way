@@ -442,3 +442,12 @@ Each has its own promo text; iPhone screenshots copied from Epic Pass or Ski Cre
 Library. Deep links copied from Epic Pass were cleared. Only approved pages can be copied.
 After 2.1 is live: add powder, mountain and alerts to Snow Forecast, friends to Trips with Friends, mountain to the
 state pages, and make a Ski Tracker page (tracker, map, snowboard).
+
+**12/12: all 5 approved and live on apps.apple.com.** Public links (ppid from each page's Copy Link):
+Snow Forecast e9106f10-34c9-474d-b6d5-5bb8c902fa33, Trips with Friends b51f4573-74d6-4b50-95f0-5be01dcadd17,
+Colorado 5b2ab6d4-e989-40f2-a8f1-7fcd31fdc3e3, Utah fcaf52f7-f527-4d37-a816-f1d820d2b526,
+Tahoe 6729df62-3450-4822-84f1-8bc6f949d06e. Base: https://apps.apple.com/app/id6840412790?ppid=<ppid>.
+Bug found and fixed the same day: AppLinks used App Store Connect's internal page IDs (from its URLs) since 12/1,
+which open the default page. Real ppids: Epic aadcfa12-4621-4fdc-b5ce-ef192339dab6, Ikon
+f3a104cc-f10b-47bc-a358-e49a343f2605, Ski Crews 3af9f830-93c6-448b-92b5-ad69f2dd8ee8. Colorado, Utah and Tahoe
+site pages now link to their state page. So per-page install counts before 12/12 don't mean anything.

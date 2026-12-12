@@ -10,9 +10,12 @@ class AppLinksTest < ActiveSupport::TestCase
     assert_equal :crews, AppLinks.product_page_for("/crew/abcd1234")
     assert_equal :crews, AppLinks.product_page_for("/plan")
     assert_nil AppLinks.product_page_for("/resorts/vail")
+    assert_equal :colorado, AppLinks.product_page_for("/colorado-snow-totals")
+    assert_equal :utah, AppLinks.product_page_for("/best-time-to-ski-in-utah")
+    assert_equal :tahoe, AppLinks.product_page_for("/lake-tahoe-ski-forecast-this-weekend")
     url = AppLinks.app_store_url("web-header", page: :epic)
-    assert_equal "https://apps.apple.com/app/apple-store/id6840412790?pt=128066961&ct=web-header&mt=8&ppid=c0cb2018-edcd-4513-8c46-24d46ce826ad", url
+    assert_equal "https://apps.apple.com/app/apple-store/id6840412790?pt=128066961&ct=web-header&mt=8&ppid=aadcfa12-4621-4fdc-b5ce-ef192339dab6", url
     assert_equal "https://apps.apple.com/app/id6840412790", AppLinks.app_store_url
-    assert_equal "https://apps.apple.com/app/id6840412790?ppid=b9122c01-f859-48aa-aedf-54c246d2ffb4", AppLinks.app_store_url(page: :crews)
+    assert_equal "https://apps.apple.com/app/id6840412790?ppid=3af9f830-93c6-448b-92b5-ad69f2dd8ee8", AppLinks.app_store_url(page: :crews)
   end
 end
