@@ -8,6 +8,7 @@ class SnowpackReport
   FRESH_DAYS = 3 # older readings are dropped so the page never shows a stale number
   MIN_MEDIAN_IN = 1.0 # below this, % of median swings wildly (120% of 0.2" is not news)
   NRCS_URL = "https://wcc.sc.egov.usda.gov/".freeze
+  NRCS_MAP_URL = "https://nwcc-apps.sc.egov.usda.gov/imap/".freeze # NRCS Snow and Water Interactive Map
   ACIS_URL = "https://www.rcc-acis.org/".freeze
 
   Row = Struct.new(:resort, :source, :station_id, :station_name, :station_elev, :observed_on, :depth_in, :swe_in,
@@ -52,16 +53,26 @@ class SnowpackReport
       .transform_values { |list| list.sort_by { |r| [ r.snotel? ? 0 : 1, -r.depth_in.to_f, r.resort.name ] } }
   end
 
-  # One row per SNOTEL station with a usable median (resorts can share a station), for above/below-normal counts.
-  def rated_stations(list = snotel) = list.select(&:pct_of_median).uniq(&:station_id)
+  # SNOTEL resorts with a usable median, best % of median first. Resorts that share a station each count once.
+  def rated(list = snotel) = list.select(&:pct_of_median).sort_by { |r| [ -r.pct_of_median, r.resort.name ] }
 
-  # Median of the station percents, or nil when fewer than 3 stations are rated.
+  # The middle resort's % of median, or nil until at least 3 different stations are rated.
   def typical_pct(list = snotel)
-    pcts = rated_stations(list).map(&:pct_of_median).sort
-    pcts[pcts.size / 2] if pcts.size >= 3
+    pcts = rated(list).map(&:pct_of_median).sort
+    pcts[pcts.size / 2] if rated(list).map(&:station_id).uniq.size >= 3
   end
 
-  def above_median(list = snotel) = rated_stations(list).count { |r| r.pct_of_median >= 100 }
+  def above_median(list = snotel) = rated(list).count { |r| r.pct_of_median >= 100 }
+  def below_median(list = snotel) = rated(list).count { |r| r.pct_of_median < 100 }
+
+  # [[state, middle % of median, resorts rated]] for states with 3+ rated stations, best first.
+  def state_medians
+    snotel.group_by(&:state).filter_map { |state, list| (pct = typical_pct(list)) && [ state, pct, rated(list).size ] }
+      .sort_by { |state, pct, _| [ -pct, state ] }
+  end
+
+  # The resorts furthest behind their median for the date.
+  def furthest_behind(n = 3) = rated.last(n).reverse
 
   private
 

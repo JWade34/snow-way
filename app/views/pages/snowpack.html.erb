@@ -10,7 +10,9 @@
 <% snotel = r.snotel %>
 <% by_state = r.by_state %>
 <% typical = r.typical_pct %>
-<% rated = r.rated_stations %>
+<% rated = r.rated %>
+<% behind = rated.size >= 3 ? r.furthest_behind(3) : [] %>
+<% normal_line = typical ? "The middle resort of the #{rated.size} that SnowWay tracks is at #{typical}% of median; #{r.above_median} at or above, #{r.below_median} below." : nil %>
 <% show_median = rated.any? %>
 <% station_word = ->(row) { row.snotel? ? "#{row.station_name} SNOTEL station" : "#{row.station_name} NOAA station" } %>
 <% swe_text = ->(row) { row.swe_in ? "#{number_with_precision(row.swe_in, precision: 1)} inches of snow water" : nil } %>
@@ -25,7 +27,7 @@
      others = (sn.presence || list.select(&:depth_in))[1..3].to_a.select { |o| o.depth_in.round > 0 }
      s += " Next: #{others.map { |o| "#{o.resort.name} (#{o.depth_in.round} in)" }.to_sentence}." if others.any?
      pct = r.typical_pct(sn)
-     s += " The typical #{state} resort station holds #{pct}% of its median snow water for the date." if pct
+     s += " The middle #{state} resort is at #{pct}% of its median snow water for the date." if pct
      s
    end %>
 
@@ -42,8 +44,14 @@
 <% end %>
 <% if typical %>
   <% faqs << { question: "Is snowpack above or below normal right now?",
-               answer: "As of #{day}, #{r.above_median} of #{rated.size} ski resort SNOTEL stations are at or above their median snow water for the date, and the typical station holds #{typical}% of median. That is #{typical >= 100 ? "above" : "below"} normal. The median is the USDA NRCS figure for each station on this calendar date. Stations with under 1 inch of median snow water are left out, since early-season percents swing wildly." } %>
+               answer: "#{typical >= 100 ? "Above" : "Below"} normal. As of #{day}, the middle resort of the #{rated.size} that SnowWay tracks is at #{typical}% of median snow water for the date; #{r.above_median} are at or above median and #{r.below_median} are below. The median is the USDA NRCS figure for each resort's SNOTEL station on this calendar date. Stations with under 1 inch of median snow water are left out, since early-season percents swing wildly." } %>
 <% end %>
+<% if behind.any? %>
+  <% faqs << { question: "Which ski resorts are furthest behind on snowpack?",
+               answer: "As of #{day}, #{behind.map { |o| "#{o.resort.name} (#{o.pct_of_median}% of median: #{number_with_precision(o.swe_in, precision: 1)} of #{number_with_precision(o.median_swe_in, precision: 1)} inches of snow water)" }.to_sentence} are furthest behind their normal snowpack for the date, among #{rated.size} western ski resorts with a USDA SNOTEL station." } %>
+<% end %>
+<% faqs << { question: "What does percent of median snowpack mean?",
+             answer: "It compares the snow water on the ground today with the median for the same date at the same station. Snow water (snow water equivalent) is how many inches of water the snowpack would melt into. 100% is a typical amount for that date. 150% means half again as much snow water as usual, and 50% means half. The median comes from USDA NRCS, from that station's own records." } %>
 <% faqs << { question: "How is snowpack measured?",
              answer: "Most western ski resort snowpack numbers come from USDA NRCS SNOTEL stations. Each one has a snow pillow that weighs the snow to get its water content (snow water equivalent) and a sonic sensor that measures snow depth. They report automatically every day. In the East and Canada, SnowWay uses NOAA co-op and CoCoRaHS observers, who measure snow on the ground with a ruler each morning." } %>
 
@@ -60,7 +68,7 @@
           "license" => "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree" => true,
           "dateModified" => (as_of || Date.current).iso8601, "temporalCoverage" => (as_of || Date.current).iso8601,
           "spatialCoverage" => { "@type" => "Place", "name" => "Ski resorts in the United States and Canada" },
-          "isBasedOn" => [ SnowpackReport::NRCS_URL, SnowpackReport::ACIS_URL ],
+          "isBasedOn" => [ SnowpackReport::NRCS_URL, SnowpackReport::NRCS_MAP_URL, SnowpackReport::ACIS_URL ],
           "variableMeasured" => [ { "@type" => "PropertyValue", "name" => "Snow depth", "unitText" => "inches" },
                                   { "@type" => "PropertyValue", "name" => "Snow water equivalent", "unitText" => "inches" },
                                   { "@type" => "PropertyValue", "name" => "Snow water equivalent, percent of NRCS median for the date", "unitText" => "percent" } ] },
@@ -78,7 +86,8 @@
 
     <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <% if top %>
-        <p class="text-slate-200 leading-relaxed mb-3">As of <strong><%= day %></strong>, <%= leader_sentence %>.<% if deepest.size > 1 %> Next: <%= deepest[1..].map { |o| "#{o.resort.name} (#{o.depth_in.round} in)" }.to_sentence %>.<% end %><% if typical %> The typical resort station holds <strong><%= typical %>% of its median</strong> snow water for the date, so snowpack is <%= typical >= 100 ? "above" : "below" %> normal overall.<% end %></p>
+        <p class="text-slate-200 leading-relaxed mb-3">As of <strong><%= day %></strong>, <%= leader_sentence %>.<% if deepest.size > 1 %> Next: <%= deepest[1..].map { |o| "#{o.resort.name} (#{o.depth_in.round} in)" }.to_sentence %>.<% end %></p>
+        <% if normal_line %><p class="text-slate-200 leading-relaxed mb-3"><%= normal_line %> Overall, snowpack is <strong><%= typical >= 100 ? "above" : "below" %> normal</strong> for the date.</p><% end %>
         <ol class="space-y-1 text-sm">
           <% deepest.each_with_index do |o, i| %>
             <li class="flex justify-between gap-3"><span><span class="text-slate-400"><%= i + 1 %>.</span> <%= link_to o.resort.name, resort_path(o.resort), class: "font-semibold hover:text-cyan-300" %> <span class="text-slate-400"><%= o.state %></span></span><span class="text-right whitespace-nowrap"><span class="text-cyan-300 font-bold"><%= o.depth_in.round %>"</span><% if o.swe_in %> <span class="text-slate-400">· <%= number_with_precision(o.swe_in, precision: 1) %>" water</span><% end %></span></li>
@@ -90,6 +99,24 @@
       <% end %>
     </section>
 
+    <% if (cards = r.state_medians).any? %>
+      <section class="mb-8" aria-labelledby="by-state-heading">
+        <h2 id="by-state-heading" class="text-xl font-bold mb-3">Snowpack by state</h2>
+        <ul class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <% cards.each do |state, pct, count| %>
+            <li><a href="#<%= state.parameterize %>" class="block h-full bg-slate-800/40 hover:bg-slate-700/50 border border-slate-700 hover:border-cyan-500 rounded-lg px-4 py-3 transition">
+              <span class="block text-sm text-slate-300"><%= state %></span>
+              <span class="block text-xl font-bold <%= pct >= 100 ? "text-cyan-300" : "text-amber-300" %>"><%= pct %>%</span>
+              <span class="block text-xs text-slate-400">of median, middle of <%= count %> resorts</span>
+            </a></li>
+          <% end %>
+        </ul>
+        <p class="text-slate-400 text-sm mt-2">Snow water as a percent of the USDA NRCS median for the date, in states with 3 or more rated stations.</p>
+      </section>
+    <% end %>
+
+    <%= render "shared/alert_form", bonus: true, heading: "Get an email when the snow piles up" %>
+
     <% if by_state.any? %>
       <nav class="mb-8 text-sm" aria-label="Snowpack by state">
         <p class="text-slate-400 mb-2">Jump to a state or province:</p>
@@ -100,8 +127,6 @@
         </ul>
       </nav>
     <% end %>
-
-    <%= render "shared/alert_form", bonus: true, heading: "Get an email when the snow piles up" %>
 
     <% if r.any? %>
       <p class="text-slate-400 text-sm mb-6">How to read the tables: <strong class="text-slate-300">Depth</strong> is snow on the ground at the station. <strong class="text-slate-300">Water</strong> is snow water equivalent.<% if show_median %> <strong class="text-slate-300">vs median</strong> is today's snow water as a percent of the USDA NRCS median for that station and date.<% end %> <strong class="text-slate-300">24h new</strong> is new snow since the day before. SNOTEL stations are listed first; NOAA observers sit lower and are listed after.</p>
@@ -159,7 +184,7 @@
     <h2 class="text-xl font-bold mb-2">How we measure it</h2>
     <div class="guide mb-10">
       <ul>
-        <li><strong>One hand-picked station per resort.</strong> Each western resort is matched to a <a href="<%= SnowpackReport::NRCS_URL %>" rel="nofollow noopener" target="_blank">USDA NRCS SNOTEL</a> station on the same mountain or in the same drainage, usually near mid-mountain. The same stations feed our <%= link_to "powder day odds", powder_study_path %>.</li>
+        <li><strong>One hand-picked station per resort.</strong> Each western resort is matched to a <a href="<%= SnowpackReport::NRCS_URL %>" rel="nofollow noopener" target="_blank">USDA NRCS SNOTEL</a> station on the same mountain or in the same drainage, usually near mid-mountain. Every station is on the <a href="<%= SnowpackReport::NRCS_MAP_URL %>" rel="nofollow noopener" target="_blank">NRCS Snow and Water Interactive Map</a>. The same stations feed our <%= link_to "powder day odds", powder_study_path %>.</li>
         <li><strong>Eastern and Canadian resorts</strong> use the nearest reliable NOAA co-op or CoCoRaHS observer, from <a href="<%= SnowpackReport::ACIS_URL %>" rel="nofollow noopener" target="_blank">NOAA ACIS</a>. These read snow depth only, no snow water.</li>
         <li><strong>Updated every morning.</strong> Readings older than <%= SnowpackReport::FRESH_DAYS %> days are dropped, so a station that stops reporting disappears instead of showing a stale number.</li>
         <li><strong>Normal means the NRCS median.</strong> NRCS publishes a median snow water value for each station and calendar date. We show today's snow water as a percent of it.</li>

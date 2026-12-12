@@ -53,6 +53,29 @@ class SnowpackPageTest < ActionDispatch::IntegrationTest
     assert_no_match "Is snowpack above or below normal", response.body
   end
 
+  test "quotable normal line, state cards and furthest-behind answer once 3 stations are rated" do
+    today = Date.current
+    extra = %w[aspen-x copper-x].map do |slug|
+      Resort.create!(name: slug.titleize, slug:, latitude: 39.2, longitude: -106.9, nearest_airport_code: "ASE", state_province: "Colorado",
+                     country: "USA", elevation_base: 8104, elevation_summit: 12510, website_url: "https://example.com")
+    end
+    # pct: 150, 80, 50 at three different stations; Alaska has one station, so it gets no card.
+    [ [ resorts(:vail), "842:CO:SNTL", 6.0, 4.0 ], [ extra[0], "1:CO:SNTL", 4.0, 5.0 ], [ extra[1], "2:CO:SNTL", 3.0, 6.0 ], [ resorts(:alyeska), "1103:AK:SNTL", 9.0, 9.0 ] ].each do |r, st, swe, med|
+      SnowObservation.create!(resort: r, observed_on: today, source: "snotel", station_id: st, snow_depth_in: swe * 4, swe_in: swe, median_swe_in: med)
+    end
+
+    get snowpack_url
+    assert_select ".tldr", /The middle resort of the 4 that SnowWay tracks is at 100% of median; 2 at or above, 2 below\./
+    assert_select "#by-state-heading", "Snowpack by state"
+    assert_select "a[href='#colorado'] .text-amber-300", "80%"
+    assert_select "a[href='#alaska'] .text-xl", count: 0
+    assert_match "What does percent of median snowpack mean?", response.body
+    assert_match(/Which ski resorts are furthest behind on snowpack\?.*Copper X \(50% of median/m, response.body)
+    assert_select "a[href=?]", SnowpackReport::NRCS_MAP_URL
+    # The email box still comes before the state tables.
+    assert_operator response.body.index('id="alert-form"'), :<, response.body.index('id="alaska"')
+  end
+
   test "region page links to its state's snowpack" do
     SnowObservation.create!(resort: resorts(:vail), observed_on: Date.current, source: "snotel", station_id: "842:CO:SNTL", snow_depth_in: 10, swe_in: 2.0)
     get region_url("colorado")
