@@ -367,6 +367,15 @@ class Resort < ApplicationRecord
   end
 
   # Halfway between base and summit: the elevation SnowWay's headline forecast uses.
+  # What people type before "weather" when the resort name isn't it ("mammoth weather" 74k a month,
+  # "aspen weather" 49k; DataForSEO 12/11). Used in the weather page title and H1.
+  WEATHER_NAMES = { "mammoth-mountain" => "Mammoth", "aspen-snowmass" => "Aspen", "whistler-blackcomb" => "Whistler",
+                    "taos-ski-valley" => "Taos Ski Valley", "palisades-tahoe" => "Palisades Tahoe" }.freeze
+
+  def weather_name
+    WEATHER_NAMES.fetch(slug, name)
+  end
+
   def mid_elevation
     ((elevation_base.to_i + elevation_summit.to_i) / 2.0).round
   end

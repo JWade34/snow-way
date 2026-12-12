@@ -52,7 +52,7 @@
           <% if s.conditions? %><div class="bg-slate-800/50 border border-slate-700 rounded-xl p-3 text-center"><p class="text-xl font-bold"><%= r.current_temp_f %>°F</p><p class="text-slate-400 text-xs">Mid-mountain now</p></div><% end %>
           <% if status %><div class="bg-slate-800/50 border border-slate-700 rounded-xl p-3 text-center"><p class="text-xl font-bold"><%= status[:label] %></p><p class="text-slate-400 text-xs"><%= status[:detail] %></p></div><% end %>
         </div>
-        <p class="text-sm mt-3"><%= link_to "Full #{r.name} snow report and forecast", resort_path(r), class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "Hourly weather", weather_resort_path(r), class: "text-cyan-300 underline underline-offset-2" %></p>
+        <p class="text-sm mt-3"><%= link_to "Full #{r.name} snow report and forecast", resort_path(r), class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "#{r.weather_name} weather", weather_resort_path(r), class: "text-cyan-300 underline underline-offset-2" %></p>
       </section>
     <% end %>
 

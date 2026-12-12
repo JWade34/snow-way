@@ -111,7 +111,7 @@
 
     <%= render "shared/faq", faqs: faqs, heading: "#{@resort.name} season FAQ" %>
     <%= render "shared/cite_this", title: "Best Time to Ski #{@resort.name}", url: "https://snowway.app/resorts/#{@resort.slug}/best-time-to-ski" %>
-    <p class="text-sm text-slate-400"><%= link_to "#{@resort.name} snow forecast", resort_path(@resort), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> · <%= link_to "#{@resort.name} 7-day weather", weather_resort_path(@resort), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> · <%= link_to "Ski resorts in #{@resort.state_province}", region_path(@resort.region_slug), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %></p>
+    <p class="text-sm text-slate-400"><%= link_to "#{@resort.name} snow forecast", resort_path(@resort), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> · <%= link_to "#{@resort.weather_name} weather forecast", weather_resort_path(@resort), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> · <%= link_to "Ski resorts in #{@resort.state_province}", region_path(@resort.region_slug), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %></p>
     <% pairs = Comparison.for_resort(@resort) %>
     <% if pairs.any? %>
       <p class="text-sm text-slate-400 mt-2">Compare <%= @resort.name %>: <%= safe_join(pairs.map { |c| link_to("#{c.a.name} vs #{c.b.name}", comparison_path(c), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200") }, " · ") %></p>

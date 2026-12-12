@@ -1,13 +1,38 @@
 <% r = @resort %>
 <% s = @summary %>
+<% wn = r.weather_name %>
 <% hours = r.upcoming_hours %>
 <% today = Date.current.strftime("%B %-d, %Y") %>
-<% now = s.conditions? ? "Right now at mid-mountain it's #{r.current_temp_f}°F#{s.weather_description ? ", #{s.weather_description.downcase}" : ""}, wind #{r.current_wind_mph} mph." : nil %>
-<% answer = s.has_forecast? ? [ "#{r.name} weather as of #{today}.", now, s.weekend_weather_answer, s.next_snow_answer ].compact.join(" ") : s.answer %>
+<% sky = ->(code) { WeatherData::WEATHER_CODES.dig(code, :description)&.downcase } %>
+<% snow_words = ->(f) { f.snowfall_inches.to_f >= 0.1 ? "#{f.snowfall_inches.to_f.round(1)}\" of snow" : "no new snow" } %>
+<% days14 = s.forecasts + s.extended_forecasts %>
+<% f0 = s.forecasts.find { |f| f.forecast_date == Date.current } %>
+<% f1 = s.forecasts.find { |f| f.forecast_date == Date.current + 1 } %>
+<% summit_now = r.summit_temp_f if s.conditions? %>
+<% today_line = if f0&.temp_high_f
+     "Today, #{Date.current.strftime("%B %-d")}: high #{f0.temp_high_f}°F, low #{f0.temp_low_f}°F at mid-mountain (#{number_with_delimiter(r.mid_elevation)} ft)#{sky.(f0.weather_code) ? ", #{sky.(f0.weather_code)}" : ""}, #{snow_words.(f0)}." +
+       (f0.summit_temp_high_f ? " At the summit (#{number_with_delimiter(r.elevation_summit)} ft): #{f0.summit_temp_high_f}°F / #{f0.summit_temp_low_f}°F." : "")
+   end %>
+<% tomorrow_line = if f1&.temp_high_f
+     "Tomorrow: #{f1.temp_high_f}°F / #{f1.temp_low_f}°F#{sky.(f1.weather_code) ? ", #{sky.(f1.weather_code)}" : ""}, #{snow_words.(f1)}."
+   end %>
+<% now = s.conditions? ? "Right now at mid-mountain it's #{r.current_temp_f}°F#{s.weather_description ? ", #{s.weather_description.downcase}" : ""}, wind #{r.current_wind_mph} mph#{summit_now ? "; #{summit_now}°F at the summit" : ""}." : nil %>
+<% answer = s.has_forecast? ? [ "#{wn} weather, #{today}.", today_line, now, tomorrow_line, s.weekend_weather_answer, s.next_snow_answer ].compact.join(" ") : s.answer %>
+<% rows14 = days14.select(&:temp_high_f) %>
+<% fourteen = if rows14.size > 7
+     warm = rows14.max_by(&:temp_high_f)
+     cold = rows14.min_by { |d| d.temp_low_f.to_i }
+     "Over the next #{rows14.size} days #{r.name} expects about #{inches(s.total_14)} of snow at mid-mountain. The warmest day is #{warm.forecast_date.strftime("%A %b %-d")} at #{warm.temp_high_f}°F, and the coldest night is #{cold.forecast_date.strftime("%A %b %-d")} at #{cold.temp_low_f}°F. Days 8 to 14 are less reliable and change as the date gets closer."
+   end %>
 <% faqs = [] %>
+<% faqs << { question: "What's the weather in #{wn} today?", answer: [ today_line, now ].compact.join(" ") } if today_line %>
 <% faqs << { question: "What's the weather at #{r.name} this weekend?", answer: s.weekend_weather_answer } if s.weekend_weather_answer %>
 <% faqs << { question: "What's the weather at #{r.name} this week?", answer: s.weather_answer } if s.weather_answer %>
+<% faqs << { question: "What's the 14-day weather forecast for #{wn}?", answer: fourteen } if fourteen %>
 <% faqs << { question: "Will it snow at #{r.name} this week?", answer: s.next_snow_answer } if s.has_forecast? %>
+<% if f0&.summit_temp_high_f %>
+  <% faqs << { question: "How cold is it at the top of #{r.name}?", answer: "The summit (#{number_with_delimiter(r.elevation_summit)} ft) forecast today is a high of #{f0.summit_temp_high_f}°F and a low of #{f0.summit_temp_low_f}°F, versus #{f0.temp_high_f}°F / #{f0.temp_low_f}°F at mid-mountain (#{number_with_delimiter(r.mid_elevation)} ft).#{summit_now ? " Right now it's #{summit_now}°F up top." : ""} Wind chill on the upper lifts makes it feel colder." } %>
+<% end %>
 <% if hours.any? %>
   <% cold = hours.min_by { |h| h["temp_f"].to_i } %>
   <% windy = hours.max_by { |h| h["wind_mph"].to_i } %>
@@ -17,13 +42,15 @@
 <% if (status = r.season_status) %>
   <% faqs << { question: "Is #{r.name} open?", answer: status[:label] == "Open" ? "Yes. #{r.name} #{status[:detail].downcase}." : (status[:label] == "Delayed" ? "Not yet. #{r.name} delayed its opening and hasn't announced a new date." : "#{r.name}: #{status[:detail].downcase}, #{r.opening_date.strftime("%B %-d, %Y")}.") } %>
 <% end %>
-<% heading = "#{r.name} Weather Forecast: Hourly & 7-Day Mountain Weather" %>
-<% content_for(:title, fit_title("#{r.name} Weather: Hourly & 7-Day Mountain Forecast | SnowWay", "#{r.name} Weather Forecast | SnowWay")) %>
-<% content_for(:description, answer.truncate(300)) %>
+<% heading = "#{wn} Weather Forecast: Hourly, 14-Day & Summit" %>
+<%# Searchers type "<town> weather", "... hourly", "... 14 day" (People also search, 12/11); the winning snippets lead with today's numbers. %>
+<% content_for(:title, fit_title("#{wn} Weather: Hourly & 14-Day Forecast, Mid to Summit | SnowWay", "#{wn} Weather: Hourly & 14-Day Forecast | SnowWay", "#{wn} Weather Forecast | SnowWay")) %>
+<% content_for(:description, ((today_line ? "#{wn} weather. #{today_line} #{tomorrow_line}" : answer) + " Hourly and 14-day forecast, updated every 6 hours.").truncate(300)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "WebPage", "name" => heading, "url" => absolute_url(weather_resort_path(r)), "dateModified" => s.updated_at&.iso8601,
-          "about" => { "@type" => "SkiResort", "name" => r.name, "url" => absolute_url(resort_path(r)) } }.compact,
+          "about" => { "@type" => "SkiResort", "name" => r.name, "url" => absolute_url(resort_path(r)),
+                       "geo" => ({ "@type" => "GeoCoordinates", "latitude" => r.latitude.to_f, "longitude" => r.longitude.to_f, "elevation" => r.elevation_summit } if r.latitude) }.compact }.compact,
         breadcrumb_schema([ [ "Ski Resorts", "/resorts" ], [ r.name, resort_path(r) ], [ "Weather", nil ] ]),
         faq_schema(faqs)
       ].compact }) %>
@@ -33,7 +60,23 @@
   <%= render "shared/header" %>
   <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
     <%= render "shared/breadcrumbs", crumbs: [ [ "Ski Resorts", resorts_path ], [ r.name, resort_path(r) ], [ "Weather", nil ] ] %>
-    <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= r.name %> weather forecast</h1>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= wn %> weather</h1>
+    <% if s.conditions? || f0&.temp_high_f %>
+      <section class="mb-4 grid grid-cols-2 sm:grid-cols-4 gap-2" aria-label="<%= wn %> weather now">
+        <% if s.conditions? %>
+          <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-3"><p class="text-xs text-slate-400">Now, mid-mountain</p><p class="text-3xl font-extrabold"><%= r.current_temp_f %>°F</p><p class="text-sm text-slate-300"><% if (wx = WeatherData::WEATHER_CODES[r.current_weather_code]) %><span aria-hidden="true"><%= wx[:icon] %></span> <%= wx[:description] %><% end %></p></div>
+        <% end %>
+        <% if summit_now %>
+          <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-3"><p class="text-xs text-slate-400">Now, summit</p><p class="text-3xl font-extrabold"><%= summit_now %>°F</p><p class="text-sm text-slate-300"><%= number_with_delimiter(r.elevation_summit) %> ft</p></div>
+        <% end %>
+        <% if f0&.temp_high_f %>
+          <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-3"><p class="text-xs text-slate-400">Today</p><p class="text-2xl font-extrabold"><%= f0.temp_high_f %>° / <%= f0.temp_low_f %>°</p><p class="text-sm <%= f0.snowfall_inches.to_f >= 0.1 ? "text-cyan-300 font-semibold" : "text-slate-300" %>"><%= f0.snowfall_inches.to_f >= 0.1 ? "#{inches(f0.snowfall_inches)} snow" : "No new snow" %></p></div>
+        <% end %>
+        <% if s.conditions? %>
+          <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-3"><p class="text-xs text-slate-400">Wind now</p><p class="text-2xl font-extrabold"><%= r.current_wind_mph %> mph</p><p class="text-sm text-slate-300"><%= f0&.wind_max_mph ? "Gusts to #{f0.wind_max_mph} today" : "Mid-mountain" %></p></div>
+        <% end %>
+      </section>
+    <% end %>
     <section class="mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed"><%= answer %></p>
       <p class="text-slate-400 text-xs mt-3">Updated <%= updated_label(s.updated_at) %> · Mid-mountain (<%= number_with_delimiter(r.mid_elevation) %> ft) forecast from Open-Meteo · <%= link_to "#{r.name} snow report", resort_path(r), class: "underline underline-offset-2" %></p>
@@ -41,7 +84,7 @@
 
     <% if hours.any? %>
       <section class="mb-10" aria-labelledby="hourly-heading">
-        <h2 id="hourly-heading" class="text-xl font-bold mb-1"><%= r.name %> hourly weather</h2>
+        <h2 id="hourly-heading" class="text-xl font-bold mb-1"><%= wn %> hourly weather</h2>
         <p class="text-slate-400 text-sm mb-4">Next 72 hours at mid-mountain, local time.</p>
         <% hours.group_by { |h| h["t"][0, 10] }.each_with_index do |(day, rows), i| %>
           <details class="mb-2 bg-slate-800/40 border border-slate-700 rounded-lg" <%= "open" if i.zero? %>>
@@ -73,21 +116,26 @@
       <p class="mb-8 text-sm text-slate-300">Driving up? <%= link_to "#{sp.name} weather and snow forecast", sp.path, class: "text-cyan-300 underline underline-offset-2" %>: the pass forecast, measured snow and <%= sp.road_conditions_label || "road conditions" %>.</p>
     <% end %>
     <section class="mb-10" aria-labelledby="week-heading">
-      <h2 id="week-heading" class="text-xl font-bold mb-3"><%= r.name %> 7-day weather</h2>
+      <h2 id="week-heading" class="text-xl font-bold mb-1"><%= wn %> 14-day weather forecast</h2>
+      <p class="text-slate-400 text-sm mb-3">Highs and lows at mid-mountain (<%= number_with_delimiter(r.mid_elevation) %> ft) and the summit (<%= number_with_delimiter(r.elevation_summit) %> ft).<% if fourteen %> <%= fourteen %><% end %></p>
       <div class="overflow-x-auto border border-slate-700 rounded-xl">
         <table class="w-full text-sm">
-          <caption class="sr-only"><%= r.name %> 7-day weather forecast</caption>
-          <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2">Day</th><th scope="col" class="px-3 py-2">Sky</th><th scope="col" class="px-3 py-2 text-right">High / low</th><th scope="col" class="px-3 py-2 text-right">Snow</th><th scope="col" class="px-3 py-2 text-right">Summit snow</th><th scope="col" class="px-3 py-2 text-right">Wind</th></tr></thead>
+          <caption class="sr-only"><%= wn %> 14-day weather forecast</caption>
+          <thead class="bg-slate-800/70 text-slate-300 text-left"><tr><th scope="col" class="px-3 py-2">Day</th><th scope="col" class="px-3 py-2">Sky</th><th scope="col" class="px-3 py-2 text-right">High / low</th><th scope="col" class="px-3 py-2 text-right">Summit</th><th scope="col" class="px-3 py-2 text-right">Snow</th><th scope="col" class="px-3 py-2 text-right">Summit snow</th><th scope="col" class="px-3 py-2 text-right">Wind</th></tr></thead>
           <tbody class="divide-y divide-slate-800">
-            <% s.forecasts.each do |f| %>
+            <% days14.each_with_index do |f, i| %>
+              <% if i == s.forecasts.size && i.positive? %>
+                <tr><td colspan="7" class="px-3 py-2 text-xs text-slate-400 bg-slate-800/40">Days 8 to 14: longer range, less reliable</td></tr>
+              <% end %>
               <% wx = WeatherData::WEATHER_CODES[f.weather_code] %>
               <tr>
                 <th scope="row" class="px-3 py-2 text-left whitespace-nowrap"><%= f.forecast_date.strftime("%a %b %-d") %></th>
                 <td class="px-3 py-2"><% if wx %><span aria-hidden="true"><%= wx[:icon] %></span> <span class="text-slate-400"><%= wx[:description] %></span><% end %></td>
-                <td class="px-3 py-2 text-right"><%= f.temp_high_f ? "#{f.temp_high_f}° / #{f.temp_low_f}°" : "—" %></td>
+                <td class="px-3 py-2 text-right whitespace-nowrap"><%= f.temp_high_f ? "#{f.temp_high_f}° / #{f.temp_low_f}°" : "—" %></td>
+                <td class="px-3 py-2 text-right whitespace-nowrap text-slate-300"><%= f.summit_temp_high_f ? "#{f.summit_temp_high_f}° / #{f.summit_temp_low_f}°" : "—" %></td>
                 <td class="px-3 py-2 text-right font-bold <%= f.snowfall_inches.to_f > 0 ? "text-cyan-300" : "text-slate-500" %>"><%= inches(f.snowfall_inches) %></td>
                 <td class="px-3 py-2 text-right text-slate-300"><%= inches(f.snowfall_summit_inches) %></td>
-                <td class="px-3 py-2 text-right text-slate-300"><%= f.wind_max_mph ? "#{f.wind_max_mph} mph" : "—" %></td>
+                <td class="px-3 py-2 text-right text-slate-300 whitespace-nowrap"><%= f.wind_max_mph ? "#{f.wind_max_mph} mph" : "—" %></td>
               </tr>
             <% end %>
           </tbody>
@@ -97,7 +145,7 @@
 
     <%= render "shared/trip_deals", resort: r, heading: "Heading to #{r.name}?" %>
     <%= render "shared/alert_form", resort: r %>
-    <%= render "shared/faq", faqs: faqs, heading: "#{r.name} weather FAQ" %>
+    <%= render "shared/faq", faqs: faqs, heading: "#{wn} weather FAQ" %>
     <% links = ResortLinks.for(r) %>
     <p class="text-sm text-slate-400">More for <%= r.name %>: <%= safe_join([ link_to("snow report", resort_path(r), class: "text-cyan-300 underline underline-offset-2"),
           link_to("best time to ski", best_time_resort_path(r), class: "text-cyan-300 underline underline-offset-2"),

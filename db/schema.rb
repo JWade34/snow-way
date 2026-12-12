@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_130000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_180000) do
   create_table "affiliate_clicks", force: :cascade do |t|
     t.string "page_path", null: false
     t.string "merchant", null: false
@@ -316,6 +316,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_130000) do
     t.integer "snow_depth_in"
     t.date "snow_depth_on"
     t.json "hourly_forecast"
+    t.integer "summit_temp_f"
   end
 
   create_table "ride_tags", force: :cascade do |t|
@@ -390,6 +391,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_130000) do
     t.decimal "snowfall_summit_inches"
     t.integer "weather_code"
     t.integer "wind_max_mph"
+    t.integer "summit_temp_high_f"
+    t.integer "summit_temp_low_f"
     t.index ["resort_id"], name: "index_snow_forecasts_on_resort_id"
   end
 

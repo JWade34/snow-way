@@ -94,13 +94,13 @@
 
     <!-- Every resort's 7-day weather page, by state or country (the hub that links them all) -->
     <section aria-labelledby="all-weather" class="mt-10">
-      <h2 id="all-weather" class="text-xl font-bold mb-1">7-day weather at every resort</h2>
+      <h2 id="all-weather" class="text-xl font-bold mb-1">Weather at every ski resort: hourly and 14-day</h2>
       <p class="text-slate-400 text-sm mb-4">Hourly snow, temperature and wind for the next 7 days, at the base and summit.</p>
       <div class="sm:columns-2 gap-8 text-sm">
         <% Resort.order(:name).group_by(&:state_province).sort_by { |state, _| state.to_s }.each do |state, resorts| %>
           <div class="break-inside-avoid mb-4">
             <h3 class="font-semibold text-slate-200 mb-1"><%= state %></h3>
-            <p class="text-slate-400 leading-relaxed"><%= safe_join(resorts.map { |r| link_to(r.name, weather_resort_path(r), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200 inline-block py-1") }, " · ") %></p>
+            <p class="text-slate-400 leading-relaxed"><%= safe_join(resorts.map { |r| link_to("#{r.weather_name} weather", weather_resort_path(r), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200 inline-block py-1") }, " · ") %></p>
           </div>
         <% end %>
       </div>

@@ -37,11 +37,14 @@ module SnowForecastable
       mid, summit = body.is_a?(Array) ? body : [ body, body ]
       return [] unless mid.is_a?(Hash) && summit.is_a?(Hash)
 
-      store_current_conditions(resort, mid["current"])
+      store_current_conditions(resort, mid["current"], summit.equal?(mid) ? nil : summit["current"])
       store_hourly(resort, mid["hourly"], mid["utc_offset_seconds"])
       mid_days = daily_snowfall(mid["daily"], mid["hourly"])
-      summit_days = daily_snowfall(summit["daily"], summit["hourly"]).to_h { |d| [ d[:forecast_date], d[:snowfall_inches] ] }
-      mid_days.map { |day| day.merge(snowfall_summit_inches: summit_days[day[:forecast_date]]) }
+      summit_days = daily_snowfall(summit["daily"], summit["hourly"]).index_by { |d| d[:forecast_date] }
+      mid_days.map do |day|
+        top = summit_days[day[:forecast_date]] || {}
+        day.merge(snowfall_summit_inches: top[:snowfall_inches], summit_temp_high_f: top[:temp_high_f], summit_temp_low_f: top[:temp_low_f])
+      end
     rescue StandardError => e
       Rails.logger.error "Snow forecast fetch failed for #{resort&.name}: #{e.message}"
       []
@@ -76,11 +79,12 @@ module SnowForecastable
     end
 
     # Mid-mountain conditions at fetch time; skipped quietly if the API omits them.
-    def store_current_conditions(resort, current)
+    def store_current_conditions(resort, current, summit_current = nil)
       return unless current && resort.persisted?
 
       resort.update_columns(
         current_temp_f: c_to_f(current["temperature_2m"]),
+        summit_temp_f: summit_current && c_to_f(summit_current["temperature_2m"]),
         current_wind_mph: (current["wind_speed_10m"] * 0.621371).round,
         current_weather_code: current["weather_code"],
         conditions_at: Time.current
