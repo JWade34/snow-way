@@ -55,3 +55,22 @@ ski #30, ski trip #31, ski crew #34, tahoe ski #35, utah ski #38, group ski trip
   Dropped: indy, trip (now in subtitle) and storm (powder and alerts cover it; not measured).
 - **Promo text** (not indexed, people read it): name trips with your crew, family or friends.
 - **After 2.1 is live 2 weeks:** rerun this table and compare our ranks.
+
+## Weather terms (added 12/11, same method)
+| Term | Google Nov | Jan peak | Our rank | Top 10 median ratings | Weak in top 10 | Read |
+|---|---|---|---|---|---|---|
+| snowfall forecast | 60,500 | 301,000 | 17 | 25 | 7 | Best find: big demand, weak field. Add "snowfall" |
+| mountain forecast / weather | 14,800 | 22,200 | 94 / none | 871 | 5 | Steady all year. Add "mountain" (pairs with "forecast" in the title) |
+| snowpack | 2,400 | 6,600 | 118 | 5 | 7 | Weak field, fits our SNOTEL data. Next candidate |
+| snow alert | 480 | 2,900 | 31 | 124 | 5 | Covered by title snow + alerts |
+| snow day forecast / predictor | 4,400 | 165,000 | 85 / 98 | 15 to 34 | 6 to 7 | Students asking about school closings, not skiers. Skip |
+| snow radar | 3,600 | 40,500 | none | 39,729 | 3 | Radar apps own it. Skip |
+| winter storm / storm tracker | 246,000 / 18,100 | 2.7M / 90,500 | none | 10k to 82k | 0 to 1 | Huge weather apps own it. Skip |
+| weather alerts | 14,800 | 60,500 | none | 1M+ | 1 | Skip |
+| avalanche forecast | 590 | 2,900 | 60 | 17 | 7 | Weak, but we don't forecast avalanches. Skip |
+| lake effect snow | 40,500 | 110,000 | 79 | 2,272 | 2 | News searches. Skip |
+
+**Updated 2.1 keywords (100):**
+`epic,ikon,pass,resort,powder,alerts,snowboard,colorado,utah,tahoe,crew,friends,map,snowfall,mountain`
+Swapped out log, gps and vertical (Google: ski log 20, ski gps 90 a month) for snowfall and mountain.
+Not yet saved in App Store Connect (session signed out 12/11).
