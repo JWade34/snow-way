@@ -23,3 +23,7 @@ Images: docs/store-assets/producthunt/ (thumbnail 240x240, 3 gallery images 1270
 - Best days: Tuesday to Thursday, posts go live 12:01 AM Pacific. Pick a midweek date after 2.1 is live in the App Store.
 - Justin shares the link with friends and his network that morning. No asking for upvotes in exchange for anything (Product Hunt rules).
 - Reply to every comment the same day.
+
+## Status (12/12)
+Scheduled for Wed 12/16/2026, 12:01 AM Pacific (launch 1357926, https://www.producthunt.com/posts/snowway). Submitted through the Product Hunt MCP after Justin's OK. Categories: Travel Planning, Weather apps, Travel apps. Topics: Snow sports, Weather, Travel, Android. No shoutouts. Optional before launch: drag a screenshot ahead of the logo card in the gallery (Edit media).
+Launch day: Justin shares with friends and network that morning (no upvote asks); C checks comments with the MCP and drafts replies for Justin.
