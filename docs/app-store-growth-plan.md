@@ -434,3 +434,11 @@ line up by the same name.
 | Google Play pre-registration | It only delays installs during the season ([pre-registration](https://support.google.com/googleplay/android-developer/answer/9084187)). |
 | Apple Ads Basic | You can't choose keywords or see keyword data ([compare](https://ads.apple.com/app-store/help/apple-ads-basic/0001-compare-apple-ads-solutions)). If you test ads, the small Advanced test teaches more. |
 | Localizing store pages this season | The audience is US skiers. Revisit for Japan only if the Japan resort pages start pulling traffic. |
+
+## Custom product pages with keywords (submitted 12/12)
+Five pages, one review submission (no app version in it): Snow Forecast (resort, conditions, snowfall, storm),
+Trips with Friends (crew, trip, skiing; deep link /crew/new), Colorado, Utah and Tahoe (one state keyword each).
+Each has its own promo text; iPhone screenshots copied from Epic Pass or Ski Crews, iPad set added from the Asset
+Library. Deep links copied from Epic Pass were cleared. Only approved pages can be copied.
+After 2.1 is live: add powder, mountain and alerts to Snow Forecast, friends to Trips with Friends, mountain to the
+state pages, and make a Ski Tracker page (tracker, map, snowboard).
