@@ -46,3 +46,46 @@ Pages: /colorado-snow-totals, /utah-snow-totals, /lake-tahoe-snow-totals, /pacif
 > Justin
 
 Contacts: see the table below once the research is done.
+
+## Contacts (researched 12/12 from public pages; source URLs in the session notes)
+
+### Storm reporters (drafted 12/12 = D)
+| Name | Outlet | Contact | Note |
+|---|---|---|---|
+| Ryan Spencer (D) | Vail Daily / Summit / Steamboat / Aspen (Swift regional) | rspencer@vaildaily.com | Wrote "Colorado ski resorts record up to a half foot of snow", Nov 5 |
+| Andrea Teres-Martinez (D) | Summit Daily | ateres-martinez@summitdaily.com | Storm forecast piece Dec 8 |
+| Sean Naylor (D) | Vail Daily | snaylor@vaildaily.com | Dec 9 snowy weekend story |
+| Jason Blevins (D) | Colorado Sun | jason@coloradosun.com (desk tips@coloradosun.com) | Ski industry lead |
+| Julie Jag (D) | Salt Lake Tribune | jjag@sltrib.com | Wrote "How much snow fell at Utah ski areas", Oct 14 |
+| Samantha Moilanen (D) | Salt Lake Tribune | smoilanen@sltrib.com | Powder day story Dec 5 |
+| Paighten Harkins (D) | Salt Lake Tribune | pharkins@sltrib.com | Storm story Dec 27, 2025 |
+| Maggie Mattinson (D) | Park Record | maggie@parkrecord.com | Conditions story Dec 11 |
+| Trevor Ballantyne | Steamboat Pilot (editor) | tballantyne@steamboatpilot.com | Use when Steamboat leads |
+| River Stingray | Aspen Times (editor) | rstingray@aspentimes.com | Snowmass has no station yet |
+| Victoria Mastrocola | Tahoe Daily Tribune / Sierra Sun | Vmastrocola@swiftcom.com | Next real Tahoe storm (12/12 was only 2") |
+| Carter Williams | KSL | newsroom only (news@ksl.com, unverified) | Writes Utah storm totals |
+| Alexander Kirk | 9NEWS | newstips@9news.com or form | Wrote "how much snow has fallen" Feb 2026 |
+| Desk addresses | Summit Daily / Aspen Times / Tahoe Daily Tribune | news@summitdaily.com, mail@aspentimes.com, editor@tahoedailytribune.com | Unsigned totals stories |
+Gaps: no named storm reporter found yet at Denver Post, Denverite, Axios Denver or SLC, Deseret News, Seattle Times.
+
+### Ski app lists
+| Article | Contact | Note |
+|---|---|---|
+| courchevel.vip/best-ski-apps (D) | contact@courchevel.vip | No OpenSnow on it |
+| snowslang.com (Mitch Tobin) (D) | snowslang@seatosnow.com | Lists OpenSnow; looks stale |
+| skimag.com tracking apps | no email; outsideinc.com/contact-us | No forecast app on it |
+| powder.com best apps | none found | Lists OpenSnow |
+| unofficialnetworks.com (Nolan Deck) | Mike@unofficialnetworks.com (from search text, check first) | Also in OpenSnow's link gap |
+
+### Rental companies (widget, plan #3)
+Drafted 12/12: Frisco Inn on Galena, Michael's Vacation Rentals, Exclusive Vail Rentals, Hidden Moose Lodge, Edelweiss
+Lodge (Taos), Viewpoint Condos (Mammoth), Park City Canyons Lodging.
+Emails to check in a browser first (hidden on the page): info@lakeshorerentals.us (Whitefish), info@twopines.com (Big Sky),
+hello@cascadiagetaways.com (Mt. Hood).
+Contact form only (paste the widget note): Tahoe Signature Properties (tahoesignatureproperties.com/contact-us, has a
+weather page), Mt. Baker Lodging (/contact), Tree Line Vacation Rentals (Stevens Pass, /contact), Pinnacle / The Porches
+(Steamboat), AE Property Management (Breckenridge), Great Western Lodging (Breckenridge), Stay Montana (Big Sky,
+Whitefish, Bridger), Rendezvous Mountain Rentals (Jackson), Steamboat Lodging Company, Tahoe Getaways, River Ridge
+Rentals, Crested Butte Lodging, All Seasons Resort Lodging (Park City), GovyStay.
+Bigger idea: most of these sites run on Streamline VRS or Bluetent/Rezfusion. One theme partner could put the widget on
+many sites at once.

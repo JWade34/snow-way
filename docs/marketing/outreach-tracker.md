@@ -50,6 +50,23 @@ Rule: never contact the same person twice in 7 days unless they replied.
 | 2026-12-11 | Jeff Roper, KIFI Local News 8 (Idaho Falls) | TV weather (#13) | jeff.roper@localnews8.com | /white-christmas-odds (Grand Targhee 100%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
 | 2026-12-11 | Eric Walker, KBOI 2 (Boise) | TV weather (#13) | evwalker@idahonews.com | /white-christmas-odds (Brundage 88%, Bogus 69%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
 | 2026-12-11 | John Mayer, KVAL / KMTR (Eugene) | TV weather (#13) | jmayer@sbgtv.com | /white-christmas-odds (Timberline and Meadows 94%, Hoodoo 56%) | Draft in jm Drafts | Justin sends 12/14 (Mon). One follow-up 12/17 if quiet |
+| 2026-12-12 | Ryan Spencer, Vail Daily / Swift regional | storm totals (plan #1) | rspencer@vaildaily.com | /colorado-snow-totals | Draft in jm Drafts | Send today while the storm is news. One storm, one email |
+| 2026-12-12 | Andrea Teres-Martinez, Summit Daily | storm totals | ateres-martinez@summitdaily.com | /colorado-snow-totals | Draft in jm Drafts | Send today |
+| 2026-12-12 | Sean Naylor, Vail Daily | storm totals | snaylor@vaildaily.com | /colorado-snow-totals | Draft in jm Drafts | Send today |
+| 2026-12-12 | Jason Blevins, Colorado Sun | storm totals | jason@coloradosun.com | /colorado-snow-totals | Draft in jm Drafts. **Fix first:** the quoted story title is a paraphrase; change it to "your story in January about resorts hoping to revive the season" | Send today |
+| 2026-12-12 | Julie Jag, Salt Lake Tribune | storm totals | jjag@sltrib.com | /utah-snow-totals | Draft in jm Drafts | Send today |
+| 2026-12-12 | Samantha Moilanen, Salt Lake Tribune | storm totals | smoilanen@sltrib.com | /utah-snow-totals | Draft in jm Drafts | Send today |
+| 2026-12-12 | Paighten Harkins, Salt Lake Tribune | storm totals | pharkins@sltrib.com | /utah-snow-totals | Draft in jm Drafts | Send today |
+| 2026-12-12 | Maggie Mattinson, Park Record | storm totals | maggie@parkrecord.com | /utah-snow-totals | Draft in jm Drafts | Send today |
+| 2026-12-12 | Courchevel.VIP (best ski apps list) | app list (plan #2) | contact@courchevel.vip | /app | Draft in jm Drafts | Follow-up 12/19 if quiet |
+| 2026-12-12 | Mitch Tobin, SnowSlang | app list | snowslang@seatosnow.com | /app | Draft in jm Drafts | Follow-up 12/19 if quiet |
+| 2026-12-12 | Frisco Inn on Galena | rental widget (plan #3) | info@friscoinnongalena.com | widget, Breckenridge | Draft in jm Drafts | Follow-up 12/19 if quiet |
+| 2026-12-12 | Michael's Vacation Rentals, Ketchum | rental widget | info@mvridaho.com | widget, Sun Valley | Draft in jm Drafts | Follow-up 12/19 if quiet |
+| 2026-12-12 | Exclusive Vail Rentals | rental widget | info@exclusivevailrentals.com | widget, Vail | Draft in jm Drafts | Follow-up 12/19 if quiet |
+| 2026-12-12 | Hidden Moose Lodge, Whitefish | rental widget | info@hiddenmooselodge.com | widget, Whitefish Mountain | Draft in jm Drafts | Follow-up 12/19 if quiet |
+| 2026-12-12 | Edelweiss Lodge & Spa, Taos | rental widget | stay@edelweisslodgeandspa.com | widget, Taos | Draft in jm Drafts | Follow-up 12/19 if quiet |
+| 2026-12-12 | Viewpoint Condos, Mammoth | rental widget | info@viewpointcondos.com | widget, Mammoth | Draft in jm Drafts | Follow-up 12/19 if quiet |
+| 2026-12-12 | Park City Canyons Lodging | rental widget | Stay@ParkCityCanyonsLodging.com | widget, Park City | Draft in jm Drafts | Follow-up 12/19 if quiet |
 
 ## Ready to send later (text only, not drafted)
 

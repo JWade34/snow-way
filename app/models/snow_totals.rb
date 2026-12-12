@@ -47,7 +47,7 @@ class SnowTotals
     end
     top = snowed.first
     rest = snowed.drop(1).first(4).map { |r| "#{r.name} (#{fmt(r.measured_24h_in)})" }
-    "#{when_text}, #{top.name} has the most new snow in #{place_adj} in the last 24 hours: #{fmt(top.measured_24h_in)}, measured at its mountain weather station" \
+    "#{when_text}, #{top.name} has the most new snow in #{place} in the last 24 hours: #{fmt(top.measured_24h_in)}, measured at its mountain weather station" \
       "#{rest.any? ? ". Next: #{rest.to_sentence}" : ""}. #{snowed.size} of #{ranked.size} measured resorts picked up an inch or more."
   end
 
