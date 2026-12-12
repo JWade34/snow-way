@@ -1,0 +1,74 @@
+<% t = @totals %>
+<% faqs = t.faqs %>
+<% heading = "#{t.regional? ? "#{t.place_adj} snow totals" : "Ski resort snow totals"}: last 24 hours" %>
+<% content_for(:title, t.regional? ? "#{t.place_adj} Snow Totals Today: Last 24 Hours by Resort | SnowWay" : "Ski Resort Snow Totals Today: Most New Snow, Last 24 Hours | SnowWay") %>
+<% content_for(:description, t.answer.truncate(155)) %>
+<% crumbs = t.regional? ? [ [ "Where Is It Snowing", "/where-is-it-snowing" ], [ "Snow Totals", "/snow-totals" ], [ t.place_adj, nil ] ] : [ [ "Where Is It Snowing", "/where-is-it-snowing" ], [ "Snow Totals", nil ] ] %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "WebPage", "name" => heading, "url" => absolute_url(t.path), "dateModified" => t.updated_at&.iso8601 }.compact,
+        breadcrumb_schema(crumbs),
+        { "@type" => "Dataset", "name" => "#{t.regional? ? "#{t.place_adj} ski" : "Ski"} resort snow totals, last 12, 24 and 48 hours",
+          "description" => "New snow at each ski resort's USDA NRCS SNOTEL station, measured hourly.", "url" => absolute_url(t.path),
+          "creator" => { "@type" => "Organization", "name" => "SnowWay", "url" => "https://snowway.app" },
+          "isBasedOn" => "https://www.nrcs.usda.gov/resources/data-and-reports/snow-and-water-interactive-map", "dateModified" => t.updated_at&.iso8601,
+          "license" => "https://creativecommons.org/licenses/by/4.0/" }.compact,
+        ({ "@type" => "ItemList", "name" => "Most new snow in the last 24 hours",
+           "itemListElement" => t.snowed.first(15).each_with_index.map { |r, i| { "@type" => "ListItem", "position" => i + 1, "name" => r.name, "url" => absolute_url("/resorts/#{r.slug}") } } } if t.snowed.any?),
+        faq_schema(faqs)
+      ].compact }) %>
+<% end %>
+
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: crumbs %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= heading %></h1>
+    <section class="mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
+      <p class="text-slate-200 leading-relaxed"><%= t.answer %></p>
+      <p class="text-slate-400 text-xs mt-3">Measured hourly at USDA SNOTEL stations<%= " · last reading #{t.updated_label}" if t.updated_label %> · <%= t.ranked.size %> <%= t.regional? ? t.place_adj : "western" %> resorts with a station</p>
+    </section>
+
+    <h2 class="text-xl font-bold mb-4">New snow by resort</h2>
+    <% if t.ranked.any? %>
+      <div class="overflow-x-auto border border-slate-700 rounded-xl mb-3">
+        <table class="w-full text-sm">
+          <caption class="sr-only"><%= t.place_adj %> ski resorts by measured new snow, last 12, 24 and 48 hours</caption>
+          <thead class="bg-slate-800/70 text-slate-300 text-left">
+            <tr>
+              <th scope="col" class="px-3 py-2 font-semibold">#</th>
+              <th scope="col" class="px-3 py-2 font-semibold">Resort</th>
+              <th scope="col" class="px-2 py-2 font-semibold text-right">12 hr</th>
+              <th scope="col" class="px-2 py-2 font-semibold text-right">24 hr</th>
+              <th scope="col" class="px-3 py-2 font-semibold text-right">48 hr</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800">
+            <% t.ranked.each_with_index do |r, i| %>
+              <tr class="hover:bg-slate-800/40">
+                <td class="px-3 py-2 text-slate-400"><%= i + 1 %></td>
+                <td class="px-3 py-2"><%= link_to r.name, resort_path(r), class: "font-semibold text-white hover:text-cyan-300 underline-offset-2 hover:underline" %><span class="block text-xs text-slate-400"><%= [ (r.state_province unless t.regional?), (r.measured_station_name && "#{r.measured_station_name.titleize} station") ].compact.join(" · ") %></span></td>
+                <td class="px-2 py-2 text-right text-slate-300"><%= t.fmt(r.measured_12h_in) %></td>
+                <td class="px-2 py-2 text-right font-bold text-amber-300"><%= t.fmt(r.measured_24h_in) %></td>
+                <td class="px-3 py-2 text-right text-slate-300"><%= t.fmt(r.measured_48h_in) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+    <p class="text-slate-400 text-sm mb-10">New snow is the rise in the station's snow depth over each period, checked against its precipitation gauge. Snow settles as it piles up, so station numbers usually read a little lower than the resort's snow board. For a 7-day outlook, see <%= link_to "where it's snowing", where_is_it_snowing_path, class: "text-cyan-300 underline underline-offset-2" %>.</p>
+
+    <%= render "shared/alert_form", bonus: true, heading: "Get an email when a big storm lines up" %>
+
+    <h2 class="text-lg font-bold mb-2">Snow totals by region</h2>
+    <p class="text-sm mb-10"><%= safe_join(([ ([ "All western resorts", snow_totals_path ] if t.regional?) ].compact + SnowTotals::REGIONS.reject { |k, _| k == t.region }.map { |k, (name, _, _)| [ name.delete_prefix("the "), regional_snow_totals_path(k) ] }).map { |l, h| link_to(l, h, class: "text-cyan-300 underline underline-offset-2") }, " · ") %></p>
+
+    <% if t.unmeasured.any? && t.regional? %>
+      <p class="text-slate-400 text-sm mb-10">Not measured here yet (no station we trust): <%= safe_join(t.unmeasured.sort_by(&:name).map { |r| link_to(r.name, resort_path(r), class: "underline underline-offset-2 hover:text-cyan-300") }, ", ") %>.</p>
+    <% end %>
+
+    <%= render "shared/faq", faqs: faqs, heading: "Snow totals: quick answers" %>
+    <%= render "shared/cite_this", title: heading, url: "https://snowway.app#{t.path}" %>
+  </main>
+</div>

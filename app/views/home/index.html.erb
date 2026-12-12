@@ -110,7 +110,7 @@
       <section aria-labelledby="fresh-five" class="mb-6">
         <div class="flex items-baseline justify-between mb-2">
           <h2 id="fresh-five" class="text-sm font-semibold uppercase tracking-widest text-slate-400">New snow, last 24 hours</h2>
-          <%= link_to "More →", where_is_it_snowing_path, class: "text-sm text-cyan-300 hover:text-cyan-200 shrink-0" %>
+          <%= link_to "More →", snow_totals_path, class: "text-sm text-cyan-300 hover:text-cyan-200 shrink-0" %>
         </div>
         <ol class="space-y-2">
           <% @fresh_resorts.each_with_index do |resort, index| %>

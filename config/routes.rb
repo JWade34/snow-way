@@ -35,6 +35,8 @@ Rails.application.routes.draw do
   get "where-is-it-snowing" => "pages#where_is_it_snowing", as: :where_is_it_snowing
   get "snow-forecast-map" => "pages#snow_map", as: :snow_map
   get "ski-forecast-this-weekend" => "pages#weekend", as: :weekend_forecast
+  get "snow-totals" => "pages#snow_totals", as: :snow_totals
+  get ":region-snow-totals" => "pages#snow_totals", as: :regional_snow_totals, constraints: { region: /colorado|utah|lake-tahoe|pacific-northwest/ }
   get ":region-ski-forecast-this-weekend" => "pages#weekend", as: :regional_weekend_forecast, constraints: { region: /colorado|utah|lake-tahoe|new-england|pacific-northwest/ }
   get "new-england" => "pages#new_england", as: :new_england
   get "ikon-vs-epic" => "pages#ikon_vs_epic", as: :ikon_vs_epic

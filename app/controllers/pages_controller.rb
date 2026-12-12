@@ -32,6 +32,11 @@ class PagesController < ApplicationController
     @weekend = WeekendForecast.new(region: params[:region])
   end
 
+  # Measured new snow by resort, last 12/24/48 hours (SnowTotals).
+  def snow_totals
+    @totals = SnowTotals.new(region: params[:region])
+  end
+
   # Vermont, New Hampshire and Maine on one page: the link the Boston Globe ski column uses.
   # The heavy part of the page is fragment-cached in the view; this only builds the report object.
   def new_england
