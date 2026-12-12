@@ -1,10 +1,10 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-11 (daily).
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-12 (daily).
 
 ## Why
-Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 125 (12/10). Signups beat traffic right now:
+Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 117 (12/12, after the App Store download count was fixed to first-time downloads only). Signups beat traffic right now:
 a change that turns visitors into email signups or app installs is worth more than a new page this month.
 
 ## This week (12/8 to 12/14), in order
@@ -33,6 +33,15 @@ a change that turns visitors into email signups or app installs is worth more th
 7. **Bing URL submit failed 12/11 (new).** loop.json `indexing.bing_submit` at 5:30 MT: HTTP 400, "exceeded your daily url
    submission quota: 100". Most likely the first batch sent when the job shipped on 12/10 used the day's quota (Bing's day may
    not match Denver's). If 12/12 fails too, check that only one job submits each day (config/recurring.yml, 5:30 MT).
+   **12/12:** no error, but `sent: 0`, "Bing daily quota already used" at 5:30 MT, two days running. Something else is
+   using the 100 a day, or Bing's quota day resets after 5:30 MT. Check config/recurring.yml for a second submitter and
+   try moving the job later in the day.
+
+8. **21 crews in one hour (new 12/12, check before anything else counts on it).** PostHog: 21 `crew_created` on
+   12/11 between 3 and 4pm CT, all from `snowway-server`, platform Website, 21 different ids, almost no app or page
+   activity around them. The week before had 0 to 4 a day. Look at those Crew rows (names, members, emails, IPs if
+   logged). If they are a bot or a test, remove them and add a guard (rate limit or honeypot on crew create). Until
+   then the growth lead reports reach with and without them (117 vs 96).
 
 Done since 12/8: winter town pages got the calendar box after the short answer (12/9, measure 12/16).
 
