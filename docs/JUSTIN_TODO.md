@@ -13,6 +13,8 @@ Goal: 154 of 1,000. Checkpoint Mon 12/14: 200 (need 15 a day, doing about 16).
 - [x] Yesterday: all 5 drafts sent 12/10 (DailyStoke no-to-paid reply, Kittitas, Washington Alpine Club, Packwood Lodge, Wallace). Approvals given ("lets do all").
 
 ## Do now (highest payoff first)
+- [ ] **Get the first 10 App Store ratings (10 min of texts).** The iPhone app has 0 ratings in the US (Apple lookup, 12/11). Text the friends in your crews: "Could you rate SnowWay in the App Store? Takes 10 seconds." Once ratings exist, /app shows star ratings to Google on its own (the AggregateRating code is already there), and ratings also lift App Store search rank. Real ratings only.
+- [ ] **Directory listings: move these up (30 min).** Google trusts weather sites by who links to them, and our weather pages sit around position 30. AlternativeTo (as an OpenSnow alternative) first, then SaaSHub and Product Hunt. Copy is ready in `docs/outreach/2026-12-directory-kit.md`.
 - [ ] **Make a free Apple Ads account (10 min):** ads.apple.com > Get Started, with the same Apple ID as App Store Connect. You don't need to run an ad. It unlocks Apple's own App Store search popularity scores, so Claude can check the keyword shortlist in docs/aso-keyword-research-2026-12.md before 2.1 goes in.
 - [ ] **Ship iPhone 2.1 (build 11, 15 min):** in Xcode, Product > Archive, then Distribute > App Store Connect. On the 2.1 version page (subtitle, keywords and What's New are already saved), pick build 11, then Add for Review and Submit. Run docs/app-store-submit-checklist.md first. The two new In-App Events are already submitted and don't wait on this.
 
