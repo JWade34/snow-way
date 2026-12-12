@@ -406,6 +406,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_180000) do
     t.decimal "new_snow_in", precision: 5, scale: 1
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.decimal "median_swe_in", precision: 5, scale: 1
     t.index ["resort_id", "observed_on"], name: "index_snow_observations_on_resort_id_and_observed_on", unique: true
     t.index ["resort_id"], name: "index_snow_observations_on_resort_id"
   end

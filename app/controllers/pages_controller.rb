@@ -48,6 +48,12 @@ class PagesController < ApplicationController
     @colorado = SnowTiming.for_state("Colorado")
   end
 
+  # Snow depth and snow water at each resort's measured station today. Plain HTML tables so search engines and AI tools
+  # read the same numbers people do.
+  def snowpack
+    @report = SnowpackReport.current
+  end
+
   def ikon_vs_epic
     @totals = Resort.projected_totals
     resorts = Resort.north_america.order(:name).to_a

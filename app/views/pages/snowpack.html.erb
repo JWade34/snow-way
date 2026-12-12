@@ -1,0 +1,173 @@
+<%# /ski-resort-snowpack: "snowpack", "ski resort snowpack", "[state] snowpack". Every number comes from SnowObservation
+    (USDA NRCS SNOTEL and NOAA station readings, recorded daily). "% of median" is NRCS's own median for the station and
+    date. Nothing here is a forecast. -%>
+<% r = @report %>
+<% as_of = r.as_of %>
+<% day = as_of&.strftime("%B %-d, %Y") %>
+<% short_day = as_of&.strftime("%b %-d, %Y") %>
+<% deepest = r.deepest(3) %>
+<% top = deepest.first %>
+<% snotel = r.snotel %>
+<% by_state = r.by_state %>
+<% typical = r.typical_pct %>
+<% rated = r.rated_stations %>
+<% show_median = rated.any? %>
+<% station_word = ->(row) { row.snotel? ? "#{row.station_name} SNOTEL station" : "#{row.station_name} NOAA station" } %>
+<% swe_text = ->(row) { row.swe_in ? "#{number_with_precision(row.swe_in, precision: 1)} inches of snow water" : nil } %>
+<% state_line = lambda do |state, list|
+     sn = list.select(&:snotel?).select(&:depth_in)
+     lead = sn.first || list.select(&:depth_in).first
+     next nil unless lead
+     on = lead.observed_on.strftime("%B %-d, %Y")
+     next "As of #{on}, no #{state} ski resort station reports snow on the ground." if lead.depth_in.round.zero?
+     s = "As of #{on}, #{lead.resort.name} has the deepest snow of any #{state} ski resort station: #{lead.depth_in.round} inches on the ground at the #{station_word.(lead)}"
+     s += lead.swe_in ? ", holding #{swe_text.(lead)}." : "."
+     others = (sn.presence || list.select(&:depth_in))[1..3].to_a.select { |o| o.depth_in.round > 0 }
+     s += " Next: #{others.map { |o| "#{o.resort.name} (#{o.depth_in.round} in)" }.to_sentence}." if others.any?
+     pct = r.typical_pct(sn)
+     s += " The typical #{state} resort station holds #{pct}% of its median snow water for the date." if pct
+     s
+   end %>
+
+<% faqs = [] %>
+<% if top %>
+  <% faqs << { question: "Which ski resort has the deepest snowpack right now?",
+               answer: "As of #{top.observed_on.strftime("%B %-d, %Y")}, #{top.resort.name} (#{top.state}) has the deepest snowpack of the #{snotel.size} western ski resorts with a USDA SNOTEL station: #{top.depth_in.round} inches of snow on the ground at the #{station_word.(top)} (#{top.station_id}, #{top.station_elev.to_i.to_fs(:delimited)} ft)#{top.swe_in ? ", holding #{swe_text.(top)}" : ""}.#{" Next: #{deepest[1..].map { |o| "#{o.resort.name} (#{o.depth_in.round} in)" }.to_sentence}." if deepest.size > 1}" } %>
+<% else %>
+  <% faqs << { question: "Which ski resort has the deepest snowpack right now?", answer: "SnowWay has no fresh station readings right now. Readings from USDA SNOTEL stations near each resort are added every morning." } %>
+<% end %>
+<% %w[Colorado Utah California].each do |state| %>
+  <% line = by_state[state] && state_line.(state, by_state[state]) %>
+  <% faqs << { question: "What is the snowpack in #{state} today?", answer: line } if line %>
+<% end %>
+<% if typical %>
+  <% faqs << { question: "Is snowpack above or below normal right now?",
+               answer: "As of #{day}, #{r.above_median} of #{rated.size} ski resort SNOTEL stations are at or above their median snow water for the date, and the typical station holds #{typical}% of median. That is #{typical >= 100 ? "above" : "below"} normal. The median is the USDA NRCS figure for each station on this calendar date. Stations with under 1 inch of median snow water are left out, since early-season percents swing wildly." } %>
+<% end %>
+<% faqs << { question: "How is snowpack measured?",
+             answer: "Most western ski resort snowpack numbers come from USDA NRCS SNOTEL stations. Each one has a snow pillow that weighs the snow to get its water content (snow water equivalent) and a sonic sensor that measures snow depth. They report automatically every day. In the East and Canada, SnowWay uses NOAA co-op and CoCoRaHS observers, who measure snow on the ground with a ruler each morning." } %>
+
+<% leader_sentence = top ? "#{top.resort.name} has the deepest ski resort snowpack: #{top.depth_in.round} inches at the #{top.station_name} SNOTEL station#{top.swe_in ? " (#{number_with_precision(top.swe_in, precision: 1)} in of snow water)" : ""}" : nil %>
+<% content_for(:title, fit_title("Ski Resort Snowpack Today: Snow Depth and Snow Water by Resort | SnowWay", "Ski Resort Snowpack Today: Snow Depth and Snow Water | SnowWay", "Ski Resort Snowpack Today | SnowWay")) %>
+<% content_for(:description, top ? "As of #{short_day}, #{leader_sentence}. Snow depth, snow water and 24-hour new snow at #{r.rows.size} ski resorts by state, from USDA SNOTEL." : "Snow depth and snow water at ski resorts by state, from USDA SNOTEL and NOAA stations, updated every morning.") %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "WebPage", "name" => "Ski resort snowpack today", "url" => absolute_url(snowpack_path),
+          "dateModified" => (as_of || Date.current).iso8601, "author" => author_schema, "publisher" => { "@id" => "https://snowway.app/#organization" } },
+        { "@type" => "Dataset", "name" => "Ski resort snowpack today: snow depth and snow water equivalent by resort", "url" => absolute_url(snowpack_path),
+          "description" => "Daily snow depth, snow water equivalent and percent of median snow water at the USDA NRCS SNOTEL station matched to each western ski resort, plus snow depth from NOAA observers near eastern and Canadian resorts. Compiled by SnowWay. Free to cite with a link.",
+          "creator" => { "@id" => "https://snowway.app/#organization" }, "author" => author_schema,
+          "license" => "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree" => true,
+          "dateModified" => (as_of || Date.current).iso8601, "temporalCoverage" => (as_of || Date.current).iso8601,
+          "spatialCoverage" => { "@type" => "Place", "name" => "Ski resorts in the United States and Canada" },
+          "isBasedOn" => [ SnowpackReport::NRCS_URL, SnowpackReport::ACIS_URL ],
+          "variableMeasured" => [ { "@type" => "PropertyValue", "name" => "Snow depth", "unitText" => "inches" },
+                                  { "@type" => "PropertyValue", "name" => "Snow water equivalent", "unitText" => "inches" },
+                                  { "@type" => "PropertyValue", "name" => "Snow water equivalent, percent of NRCS median for the date", "unitText" => "percent" } ] },
+        breadcrumb_schema([ [ "Ski Resort Snowpack", nil ] ]),
+        faq_schema(faqs)
+      ].compact }) %>
+<% end %>
+
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "Ski Resort Snowpack", nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Ski resort snowpack today</h1>
+    <%= render "shared/byline", date: as_of || Date.current %>
+
+    <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
+      <% if top %>
+        <p class="text-slate-200 leading-relaxed mb-3">As of <strong><%= day %></strong>, <%= leader_sentence %>.<% if deepest.size > 1 %> Next: <%= deepest[1..].map { |o| "#{o.resort.name} (#{o.depth_in.round} in)" }.to_sentence %>.<% end %><% if typical %> The typical resort station holds <strong><%= typical %>% of its median</strong> snow water for the date, so snowpack is <%= typical >= 100 ? "above" : "below" %> normal overall.<% end %></p>
+        <ol class="space-y-1 text-sm">
+          <% deepest.each_with_index do |o, i| %>
+            <li class="flex justify-between gap-3"><span><span class="text-slate-400"><%= i + 1 %>.</span> <%= link_to o.resort.name, resort_path(o.resort), class: "font-semibold hover:text-cyan-300" %> <span class="text-slate-400"><%= o.state %></span></span><span class="text-right whitespace-nowrap"><span class="text-cyan-300 font-bold"><%= o.depth_in.round %>"</span><% if o.swe_in %> <span class="text-slate-400">· <%= number_with_precision(o.swe_in, precision: 1) %>" water</span><% end %></span></li>
+          <% end %>
+        </ol>
+        <p class="text-slate-400 text-sm mt-3">Source: USDA NRCS SNOTEL stations, measured at midnight. Station for each resort: <%= deepest.map { |o| "#{o.station_name} (#{o.station_id})" }.to_sentence %>.</p>
+      <% else %>
+        <p class="text-slate-200 leading-relaxed">No fresh station readings right now. SnowWay adds new USDA SNOTEL and NOAA readings every morning, so check back soon. Meanwhile, see <%= link_to "where it's snowing this week", where_is_it_snowing_path, class: "text-cyan-300 underline underline-offset-2" %>.</p>
+      <% end %>
+    </section>
+
+    <% if by_state.any? %>
+      <nav class="mb-8 text-sm" aria-label="Snowpack by state">
+        <p class="text-slate-400 mb-2">Jump to a state or province:</p>
+        <ul class="flex flex-wrap gap-2">
+          <% by_state.each_key do |state| %>
+            <li><a href="#<%= state.parameterize %>" class="inline-block bg-slate-800/60 border border-slate-700 hover:border-cyan-500 rounded-full px-3 py-1 text-slate-200"><%= state %></a></li>
+          <% end %>
+        </ul>
+      </nav>
+    <% end %>
+
+    <%= render "shared/alert_form", bonus: true, heading: "Get an email when the snow piles up" %>
+
+    <% if r.any? %>
+      <p class="text-slate-400 text-sm mb-6">How to read the tables: <strong class="text-slate-300">Depth</strong> is snow on the ground at the station. <strong class="text-slate-300">Water</strong> is snow water equivalent.<% if show_median %> <strong class="text-slate-300">vs median</strong> is today's snow water as a percent of the USDA NRCS median for that station and date.<% end %> <strong class="text-slate-300">24h new</strong> is new snow since the day before. SNOTEL stations are listed first; NOAA observers sit lower and are listed after.</p>
+    <% end %>
+    <% by_state.each do |state, list| %>
+      <section id="<%= state.parameterize %>" class="mb-10 scroll-mt-20" aria-labelledby="<%= state.parameterize %>-heading">
+        <h2 id="<%= state.parameterize %>-heading" class="text-xl font-bold mb-2"><%= state %> snowpack today</h2>
+        <% if (line = state_line.(state, list)) %><p class="text-slate-300 text-sm leading-relaxed mb-3"><%= line %></p><% end %>
+        <div class="overflow-x-auto border border-slate-700 rounded-xl">
+          <table class="w-full text-sm">
+            <caption class="sr-only"><%= state %> ski resort snow depth and snow water, by station</caption>
+            <thead class="bg-slate-800/70 text-slate-300 text-left">
+              <tr>
+                <th scope="col" class="px-3 py-2 min-w-[10rem]">Resort and station</th>
+                <th scope="col" class="px-2 py-2 text-right">Depth</th>
+                <th scope="col" class="px-2 py-2 text-right">Water</th>
+                <% if show_median %><th scope="col" class="px-2 py-2 text-right">vs median</th><% end %>
+                <th scope="col" class="px-2 py-2 text-right whitespace-nowrap">24h new</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800">
+              <% list.each do |o| %>
+                <tr>
+                  <th scope="row" class="px-3 py-2 text-left font-normal min-w-[10rem]">
+                    <%= link_to o.resort.name, resort_path(o.resort), class: "font-semibold hover:text-cyan-300" %>
+                    <span class="block text-xs leading-snug text-slate-400"><% if o.station_url %><%= link_to o.station_label, o.station_url, rel: "nofollow noopener", target: "_blank", class: "underline underline-offset-2 hover:text-slate-200" %> SNOTEL<% else %><%= o.station_label %> (NOAA)<% end %><% if o.observed_on != as_of %> · <%= o.observed_on.strftime("%b %-d") %><% end %></span>
+                  </th>
+                  <td class="px-2 py-2 text-right font-bold text-cyan-300 whitespace-nowrap"><%= o.depth_in ? "#{o.depth_in.round}\"" : "n/a" %></td>
+                  <td class="px-2 py-2 text-right text-slate-200 whitespace-nowrap"><%= o.swe_in ? "#{number_with_precision(o.swe_in, precision: 1)}\"" : "n/a" %></td>
+                  <% if show_median %><td class="px-2 py-2 text-right whitespace-nowrap <%= o.pct_of_median.nil? ? "text-slate-400" : (o.pct_of_median >= 100 ? "text-emerald-300" : "text-amber-300") %>"><%= o.pct_of_median ? "#{o.pct_of_median}%" : "n/a" %></td><% end %>
+                  <td class="px-2 py-2 text-right text-slate-200 whitespace-nowrap"><%= o.new_snow_in ? "#{o.new_snow_in.round}\"" : "n/a" %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    <% end %>
+
+    <% if r.any? %>
+      <p class="text-slate-400 text-sm mb-10">Readings as of <%= day %>. SNOTEL stations sit near mid-mountain and report at midnight; NOAA observers mostly sit at the base or in the valley and read in the morning, so their numbers run lower and are listed after SNOTEL. 24h new for SNOTEL is the rise in snow depth since the day before (settling can hide light snow). <% if show_median %>vs median: snow water as a percent of the USDA NRCS median for that station and date; shown only once the median passes 1 inch. <% end %>Station depth is natural snow at one spot, not the resort's groomed or base depth. n/a means the station did not report that number.</p>
+      <%= render "shared/calendar_cta" %>
+    <% end %>
+
+    <h2 class="text-xl font-bold mb-2">What is snowpack?</h2>
+    <div class="guide mb-8">
+      <p>Snowpack is all the snow sitting on the ground, built up layer by layer over the winter. It settles and gets denser as it ages, so a foot of fresh snow can settle by several inches within a few days. At a ski resort, a deep snowpack covers rocks and stumps, opens steep terrain and keeps runs skiable into spring. In the West it is also a big part of the water supply, released as the snow melts in spring and summer.</p>
+    </div>
+
+    <h2 class="text-xl font-bold mb-2">What is snow water equivalent?</h2>
+    <div class="guide mb-8">
+      <p>Snow water equivalent (SWE) is how much water is in the snowpack: the depth of water you would get if you melted it all. Ten inches of fresh powder might hold one inch of water, while ten inches of old, settled spring snow can hold four. That is why SWE is the better number for comparing snowpacks and judging how long the snow will last. A SNOTEL station gets it by weighing the snow on a snow pillow.</p>
+    </div>
+
+    <h2 class="text-xl font-bold mb-2">How we measure it</h2>
+    <div class="guide mb-10">
+      <ul>
+        <li><strong>One hand-picked station per resort.</strong> Each western resort is matched to a <a href="<%= SnowpackReport::NRCS_URL %>" rel="nofollow noopener" target="_blank">USDA NRCS SNOTEL</a> station on the same mountain or in the same drainage, usually near mid-mountain. The same stations feed our <%= link_to "powder day odds", powder_study_path %>.</li>
+        <li><strong>Eastern and Canadian resorts</strong> use the nearest reliable NOAA co-op or CoCoRaHS observer, from <a href="<%= SnowpackReport::ACIS_URL %>" rel="nofollow noopener" target="_blank">NOAA ACIS</a>. These read snow depth only, no snow water.</li>
+        <li><strong>Updated every morning.</strong> Readings older than <%= SnowpackReport::FRESH_DAYS %> days are dropped, so a station that stops reporting disappears instead of showing a stale number.</li>
+        <li><strong>Normal means the NRCS median.</strong> NRCS publishes a median snow water value for each station and calendar date. We show today's snow water as a percent of it.</li>
+      </ul>
+    </div>
+
+    <%= render "shared/faq", faqs: faqs, heading: "Ski resort snowpack FAQ" %>
+    <%= render "shared/cite_this", title: "Ski Resort Snowpack Today", url: "https://snowway.app/ski-resort-snowpack", dated: as_of || Date.current %>
+    <p class="text-sm text-slate-400"><%= link_to "Where is it snowing this week", where_is_it_snowing_path, class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> · <%= link_to "Snow forecast map", snow_map_path, class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> · <%= link_to "Snowiest ski resorts", snowiest_resorts_path, class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> · <%= link_to "Weekly powder report", powder_report_path, class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %></p>
+  </main>
+</div>

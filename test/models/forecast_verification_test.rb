@@ -19,12 +19,12 @@ class ForecastVerificationTest < ActiveSupport::TestCase
   test "SNOTEL depth and water land in one row per day" do
     body = [ { "stationTriplet" => "1:CO:SNTL", "data" => [
       { "stationElement" => { "elementCode" => "SNWD" }, "values" => [ { "date" => "2026-12-08", "value" => 30 }, { "date" => "2026-12-09", "value" => -99 } ] },
-      { "stationElement" => { "elementCode" => "WTEQ" }, "values" => [ { "date" => "2026-12-08", "value" => 8.1 } ] } ] } ]
+      { "stationElement" => { "elementCode" => "WTEQ" }, "values" => [ { "date" => "2026-12-08", "value" => 8.1, "median" => 9.4 } ] } ] } ]
     PowderOdds.stub(:station, ->(r) { r == resorts(:vail) ? { "triplet" => "1:CO:SNTL" } : nil }) do
       SnowDepth.stub(:fetch_json, body) do
         rows = SnowObservation.snotel_rows(Date.new(2026, 12, 9))
         assert_equal 1, rows.size
-        assert_equal({ snow_depth_in: 30, swe_in: 8.1 }, rows.first.slice(:snow_depth_in, :swe_in))
+        assert_equal({ snow_depth_in: 30, swe_in: 8.1, median_swe_in: 9.4 }, rows.first.slice(:snow_depth_in, :swe_in, :median_swe_in))
         assert_equal "snotel", rows.first[:source]
       end
     end

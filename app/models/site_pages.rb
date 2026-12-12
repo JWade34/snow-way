@@ -7,7 +7,7 @@ module SitePages
   def static_paths
     %w[/ /resorts /where-is-it-snowing /snow-forecast-map /ski-forecast-this-weekend /colorado-ski-forecast-this-weekend /utah-ski-forecast-this-weekend /lake-tahoe-ski-forecast-this-weekend /new-england-ski-forecast-this-weekend /pacific-northwest-ski-forecast-this-weekend /new-england /ski-resorts /ikon-vs-epic /best-ski-apps /snowway-vs-opensnow /snowway-vs-onthesnow /ski-resort-opening-dates /best-ski-resorts-for-christmas /white-christmas-odds /mlk-weekend-skiing /presidents-day-weekend-skiing /ski-resorts-open-now /esquiar-desde-mexico /ski-pass-blackout-dates /epic-day-pass /when-do-ski-pass-prices-go-up /guides /widget /app /plus /weather
        /snowboard-size-chart /ski-size-chart /ski-boot-size-chart /mountain-bike-tire-pressure /mountain-bike-size-chart /about /sponsor /authors/justin-mckelvey /affiliate-disclosure /privacy
-       /epic-pass-resorts /ikon-pass-resorts /indy-pass-resorts /mountain-collective-resorts /epic-pass-price /ikon-pass-price /indy-pass /mountain-collective-pass /powder-report /powder-calendar /ski-trip-planner /ski-resorts-near-me /compare /snowiest-ski-resorts /getting-there /powder-day-odds /black-friday-ski-deals]
+       /epic-pass-resorts /ikon-pass-resorts /indy-pass-resorts /mountain-collective-resorts /epic-pass-price /ikon-pass-price /indy-pass /mountain-collective-pass /powder-report /powder-calendar /ski-trip-planner /ski-resorts-near-me /compare /snowiest-ski-resorts /ski-resort-snowpack /getting-there /powder-day-odds /black-friday-ski-deals]
   end
 
   def resort_paths(resorts = Resort.order(:name))
@@ -109,7 +109,7 @@ module SitePages
   def forecast_urls(date = Date.current)
     resorts = Resort.order(:name)
     resorts = resorts.where(id: Resort.projected_totals(date).select { |_, v| v >= SNOWY_INCHES }.keys) unless date.monday?
-    (%w[/ /resorts /where-is-it-snowing /ski-forecast-this-weekend /colorado-ski-forecast-this-weekend /utah-ski-forecast-this-weekend /lake-tahoe-ski-forecast-this-weekend /new-england-ski-forecast-this-weekend /pacific-northwest-ski-forecast-this-weekend /new-england /powder-report /ski-resorts /ikon-vs-epic /epic-pass-resorts /ikon-pass-resorts /indy-pass-resorts] +
+    (%w[/ /resorts /where-is-it-snowing /ski-forecast-this-weekend /colorado-ski-forecast-this-weekend /utah-ski-forecast-this-weekend /lake-tahoe-ski-forecast-this-weekend /new-england-ski-forecast-this-weekend /pacific-northwest-ski-forecast-this-weekend /new-england /powder-report /ski-resort-snowpack /ski-resorts /ikon-vs-epic /epic-pass-resorts /ikon-pass-resorts /indy-pass-resorts] +
       resorts.flat_map { |r| [ "/resorts/#{r.slug}", "/resorts/#{r.slug}/weather" ] } + region_paths + hub_paths).map { |p| url(p) }
   end
 end

@@ -43,6 +43,7 @@ Rails.application.routes.draw do
   get "compare" => "comparisons#index", as: :comparisons
   get "compare/:id" => "comparisons#show", as: :comparison
   get "snowiest-ski-resorts" => "pages#snowiest", as: :snowiest_resorts
+  get "ski-resort-snowpack" => "pages#snowpack", as: :snowpack
   get "best-places-to-ski-in-:month" => "ski_months#show", as: :ski_month, constraints: { month: Regexp.union(SkiMonth::SLUGS) }
   get "best-time-to-ski-in-:state" => "state_best_times#show", as: :state_best_time, constraints: { state: /[a-z-]+/ }
   get "when-does-it-snow-in-:state" => "snow_timings#show", as: :snow_timing, constraints: { state: /[a-z-]+/ }
