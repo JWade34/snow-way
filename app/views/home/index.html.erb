@@ -106,6 +106,27 @@
       </section>
     <% end %>
 
+    <% if @fresh_resorts.present? %>
+      <section aria-labelledby="fresh-five" class="mb-6">
+        <div class="flex items-baseline justify-between mb-2">
+          <h2 id="fresh-five" class="text-sm font-semibold uppercase tracking-widest text-slate-400">New snow, last 24 hours</h2>
+          <%= link_to "More →", where_is_it_snowing_path, class: "text-sm text-cyan-300 hover:text-cyan-200 shrink-0" %>
+        </div>
+        <ol class="space-y-2">
+          <% @fresh_resorts.each_with_index do |resort, index| %>
+            <li>
+              <%= link_to resort_path(resort), class: "flex items-center gap-3 bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 hover:border-amber-400 rounded-xl px-4 py-3 transition" do %>
+                <span class="text-amber-300 font-bold w-5"><%= index + 1 %></span>
+                <span class="flex-1 min-w-0"><span class="font-semibold flex items-center min-w-0"><span class="truncate"><%= resort.name %></span><%= render "shared/fav_star", resort: resort if native_app? %></span><span class="text-slate-400 text-xs"><%= resort.state_province %></span></span>
+                <span class="text-amber-300 font-bold"><%= resort.measured_24h_in.to_f.round %>"</span>
+              <% end %>
+            </li>
+          <% end %>
+        </ol>
+        <p class="text-xs text-slate-400 mt-2">Measured hourly at USDA snow stations near each resort. Reads a little low next to resort snow boards.</p>
+      </section>
+    <% end %>
+
     <% if @top_resorts.present? %>
       <section aria-labelledby="top-five">
         <div class="flex items-baseline justify-between mb-2">

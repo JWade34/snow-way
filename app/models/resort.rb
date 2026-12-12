@@ -208,6 +208,12 @@ class Resort < ApplicationRecord
     model.merge(measured.to_h { |id, v| [ id, v.to_f ] })
   end
 
+  # North American resorts with the most measured new snow in the last 24 hours (fresh station readings only).
+  def self.most_new_snow(limit = 5, min_inches: 2)
+    north_america.where(measured_at: MeasuredSnow::FRESH.ago..).where(measured_24h_in: min_inches..)
+      .order(measured_24h_in: :desc, name: :asc).limit(limit)
+  end
+
   # A station reading from the last few hours (MeasuredSnow), so it can stand for "now".
   def measured_fresh?(now = Time.current)
     measured_at.present? && measured_at >= now - MeasuredSnow::FRESH
