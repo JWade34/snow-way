@@ -14,11 +14,15 @@ As of <%= Date.current.strftime("%B %-d, %Y") %>. Full data with per-resort answ
 - [Powder rankings](https://snowway.app/resorts): every tracked resort ranked by 7-day projected snowfall
 - [This week's Powder Report](https://snowway.app/powder-report): dated weekly summary of where the snow is, archived every Thursday
 - [SnowWay iPhone app](https://snowway.app/app): free on the App Store (SnowWay: Ski Snow Forecast, https://apps.apple.com/app/apple-store/id6840412790?pt=128066961&ct=ai-llms&mt=8): powder alerts, widgets, Siri, Apple Watch, ski crews, ski day tracking. No account. Optional SnowWay Plus ($14.99/yr, $4.99 Trip Pass or $39.99 lifetime) adds alerts for every resort and 14-day hourly forecasts: https://snowway.app/plus
-- [Mountain pass weather](https://snowway.app/mountain-pass-weather): <%= SnowPlace.all.size %> mountain passes (<%= SnowPlace.all.map { |sp| sp.data["state"] }.uniq.to_sentence %>) ranked by 7-day snow forecast at the summit, with official pass-conditions links by state
+- [Mountain pass weather](https://snowway.app/mountain-pass-weather): <%= SnowPlace.all.reject { |sp| sp.city? || sp.town? }.size %> mountain passes (<%= SnowPlace.all.reject(&:city?).map { |sp| sp.data["state"] }.uniq.to_sentence %>) ranked by 7-day snow forecast at the summit, with official pass-conditions links by state
 <% Highway.all.each do |hw| %>
 - [<%= hw.title_name %> road conditions and snow forecast](https://snowway.app<%= hw.path %>): 7-day snow forecast and webcams at each mountain stretch (<%= hw.stops.map { |st| st.place.name }.to_sentence %>), official closure and chain-control links by state
 <% end %>
-<% SnowPlace.all.each do |sp| %>
+- [City snow forecasts: will it snow this week?](https://snowway.app/city-snow-forecasts): <%= SnowPlace.cities.size %> US cities (<%= SnowPlace.cities.map(&:short_name).to_sentence %>) ranked by 7-day snow, each with a dated yes/no answer for this week and tomorrow, hourly next 48 hours, an 8 to 14 day outlook and the nearest ski resorts' snow
+<% SnowPlace.cities.each do |sp| %>
+- [<%= sp.short_name %> snow forecast: will it snow this week?](https://snowway.app<%= sp.path %>): will it snow in <%= sp.name %> this week and tomorrow, 7-day snow with chance of precipitation, hourly next 48 hours, 8 to 14 day outlook, nearest ski resorts with their snow
+<% end %>
+<% SnowPlace.all.reject(&:city?).each do |sp| %>
 - [<%= sp.name %> weather<%= sp.webcams? ? ", snow forecast and webcams" : " and snow forecast" %>](https://snowway.app<%= sp.path %>): 7-day snow, highs, lows and wind<%= sp.webcams? ? ", live official webcams" : "" %>, measured snow depth from the nearest USDA SNOTEL station, road conditions and snow facts
 <% end %>
 - [Free snow forecast widget](https://snowway.app/widget): embeddable widgets for websites: this week's powder rankings, one resort's 7-day snow forecast, or the snow forecast for any place by coordinates (for guides, lodges, snowmobile outfitters and huts). Free, no signup

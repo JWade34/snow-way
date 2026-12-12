@@ -138,7 +138,7 @@
 /willamette-pass-snow-forecast	22200	willamette pass weather	2026-12-07
 /lolo-pass-snow-forecast	4400	lolo pass weather	2026-12-07
 /mountain-pass-weather	1900	pass conditions	2026-12-07
-/big-bear-snow-forecast	49500	big bear snow	2026-12-07
+/big-bear-snow-forecast	135000	big bear weather (Dec 301,000; page retitled 12/11)	2026-12-11
 /flagstaff-snow-forecast	18100	flagstaff snow	2026-12-07
 /cajon-pass-snow-forecast	18100	cajon pass weather	2026-12-07
 /raton-pass-snow-forecast	8100	raton pass weather	2026-12-07
@@ -167,8 +167,8 @@
 /i-90-road-conditions	1900	i-90 road conditions	2026-12-07
 /i-25-road-conditions	1300	i-25 road conditions	2026-12-07
 /lake-tahoe-snow-forecast	6600	lake tahoe snow forecast	2026-12-07
-/denver-snow-forecast	3600	denver snow forecast	2026-12-07
-/salt-lake-city-snow-forecast	590	salt lake city snow forecast	2026-12-07
+/denver-snow-forecast	3600	denver snow forecast (Jan 12,000)	2026-12-07		2027-01-15
+/salt-lake-city-snow-forecast	590	salt lake city snow forecast	2026-12-07		2027-01-15
 /sherman-summit-snow-forecast	390	sherman summit	2026-12-07
 /parleys-summit-snow-forecast	390	parleys summit	2026-12-07
 /things-to-do-in-duluth-in-winter	480	things to do in duluth in winter	2026-12-11	1000,720,480,140,90,90,110,90,170,260,590,1300	2026-12-18
@@ -189,3 +189,22 @@
 /resorts/telluride/weather	22200	telluride weather	2026-12-11	22200,27100,22200,12100,14800,22200,27100,27100,33100,27100,18100,27100	2026-12-18
 /resorts/steamboat/weather	14800	steamboat weather	2026-12-11	22200,22200,18100,9900,9900,6600,9900,8100,9900,9900,9900,22200	2026-12-18
 /ski-resort-snowpack	2400	snowpack	2026-12-11		2026-12-18
+/city-snow-forecasts	0	city snow forecast hub; will it snow tomorrow 18,000 (Dec 90,000)	2026-12-11		2027-01-15
+/nyc-snow-forecast	9900	nyc snow forecast (Jan 74,000)	2026-12-11		2027-01-15
+/boston-snow-forecast	9900	boston snow forecast (Jan 60,000)	2026-12-11		2027-01-15
+/dc-snow-forecast	8100	dc snow forecast (Jan 74,000)	2026-12-11		2027-01-15
+/philadelphia-snow-forecast	8100	philadelphia snow forecast (Jan 60,000)	2026-12-11		2027-01-15
+/chicago-snow-forecast	2900	chicago snow forecast (Jan 15,000)	2026-12-11		2027-01-15
+/seattle-snow-forecast	3600	seattle snow	2026-12-11		2027-01-15
+/minneapolis-snow-forecast	1900	minneapolis snow forecast	2026-12-11		2027-01-15
+/portland-snow-forecast	590	portland snow forecast	2026-12-11		2027-01-15
+/detroit-snow-forecast	0	detroit snow forecast (volume not checked)	2026-12-11		2027-01-15
+/buffalo-snow-forecast	0	buffalo snow forecast (volume not checked)	2026-12-11		2027-01-15
+/pittsburgh-snow-forecast	0	pittsburgh snow forecast (volume not checked)	2026-12-11		2027-01-15
+/cleveland-snow-forecast	0	cleveland snow forecast (volume not checked)	2026-12-11		2027-01-15
+/milwaukee-snow-forecast	0	milwaukee snow forecast (volume not checked)	2026-12-11		2027-01-15
+/baltimore-snow-forecast	0	baltimore snow forecast (volume not checked)	2026-12-11		2027-01-15
+/kansas-city-snow-forecast	0	kansas city snow forecast (volume not checked)	2026-12-11		2027-01-15
+/st-louis-snow-forecast	0	st louis snow forecast (volume not checked)	2026-12-11		2027-01-15
+/albuquerque-snow-forecast	0	albuquerque snow forecast (volume not checked)	2026-12-11		2027-01-15
+/reno-snow-forecast	0	reno snow forecast (volume not checked)	2026-12-11		2027-01-15

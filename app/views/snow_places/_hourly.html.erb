@@ -1,0 +1,31 @@
+<%# Next 48 hours, collapsed. City pages and weather_title towns (PlaceForecast.detailed). -%>
+<%# locals: (pl:) -%>
+<% hours = pl.hours %>
+<% if hours.any? %>
+  <% snow_hours = hours.select { |h| h.snow_in >= 0.1 } %>
+  <details class="mb-8 bg-slate-800/40 border border-slate-700 rounded-xl" id="hourly">
+    <summary class="cursor-pointer px-4 py-3 font-bold">
+      <%= pl.name %> hourly forecast, next 48 hours
+      <span class="block text-sm font-normal text-slate-400"><%= snow_hours.any? ? "Snow in #{snow_hours.size} of the next #{hours.size} hours, about #{inches(snow_hours.sum(&:snow_in))} in all" : "No snow in the next #{hours.size} hours" %>. Tap to open.</span>
+    </summary>
+    <div class="overflow-x-auto border-t border-slate-700">
+      <table class="w-full text-sm">
+        <caption class="sr-only"><%= pl.name %> hourly forecast: temperature, snow, chance of precipitation</caption>
+        <thead class="bg-slate-800/60 text-slate-400"><tr><th scope="col" class="px-3 py-2 text-left font-normal">Hour</th><th scope="col" class="px-3 py-2 text-right font-normal">Temp</th><th scope="col" class="px-3 py-2 text-right font-normal">Snow</th><th scope="col" class="px-3 py-2 text-right font-normal">Chance</th><th scope="col" class="px-3 py-2 text-left font-normal hidden sm:table-cell">Sky</th></tr></thead>
+        <tbody class="divide-y divide-slate-800">
+          <% hours.each do |h| %>
+            <% t = Time.utc(*h.time.scan(/\d+/).map(&:to_i)) %>
+            <tr>
+              <th scope="row" class="px-3 py-1.5 text-left font-normal text-slate-300 whitespace-nowrap"><%= t.strftime("%a %-l %p") %></th>
+              <td class="px-3 py-1.5 text-right text-slate-300"><%= h.temp_f ? "#{h.temp_f}°F" : "–" %></td>
+              <td class="px-3 py-1.5 text-right <%= h.snow_in >= 0.1 ? "text-cyan-300 font-bold" : "text-slate-500" %>"><%= h.snow_in >= 0.1 ? inches(h.snow_in) : (h.precip_in.to_f > 0 ? "rain" : "–") %></td>
+              <td class="px-3 py-1.5 text-right text-slate-300"><%= h.chance ? "#{h.chance}%" : "–" %></td>
+              <td class="px-3 py-1.5 text-slate-400 hidden sm:table-cell"><%= WeatherData::WEATHER_CODES.dig(h.code, :description) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-slate-400 text-xs px-4 py-3">Local time in <%= pl.name %>. Chance is the chance of any precipitation (rain or snow) that hour.</p>
+  </details>
+<% end %>

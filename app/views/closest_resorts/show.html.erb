@@ -97,6 +97,7 @@
 
     <%= render "shared/trip_deals", resort: n.resort, heading: "Plan a trip to #{n.resort.name}" %>
     <%= render "shared/inline_signup" %>
+    <% if (city_page = SnowPlace.city_for(pl.slug)) %><p class="mb-8 text-sm text-slate-300">Will it snow in <%= city_page.name %> this week? <%= link_to "#{city_page.short_name} snow forecast", city_page.path, class: "text-cyan-300 underline underline-offset-2" %>: 7-day, hourly and 14-day.</p><% end %>
     <%= render "shared/faq", faqs: faqs, heading: "Skiing near #{pl.name}: questions" %>
 
     <h2 class="text-lg font-bold mb-2">Ski resorts near other places</h2>

@@ -1,0 +1,19 @@
+<%# Days 8 to 14, labeled less reliable. City pages and weather_title towns (PlaceForecast.detailed). -%>
+<%# locals: (pl:) -%>
+<% days = pl.outlook %>
+<% if days.any? %>
+  <% total = days.sum(&:inches).round(1) %>
+  <h2 id="outlook" class="text-xl font-bold mb-1 scroll-mt-20"><%= pl.name %> 8 to 14 day outlook</h2>
+  <p class="text-slate-400 text-sm mb-3">Less reliable. Forecasts this far out often change, so use them for a rough idea only. <%= total >= 0.1 ? "The model shows about #{inches(total)} of snow in this stretch." : "The model shows no snow in this stretch." %></p>
+  <div class="overflow-x-auto border border-slate-700 rounded-xl mb-8">
+    <table class="w-full text-sm">
+      <caption class="sr-only"><%= pl.name %> 8 to 14 day outlook: snow, high, low, chance of precipitation</caption>
+      <thead class="bg-slate-800/60 text-slate-400"><tr><th scope="col" class="px-2 sm:px-3 py-2 text-left font-normal">Day</th><th scope="col" class="px-2 sm:px-3 py-2 text-right font-normal">Snow</th><th scope="col" class="px-2 sm:px-3 py-2 text-right font-normal">Hi / lo</th><th scope="col" class="px-2 sm:px-3 py-2 text-right font-normal">Chance</th></tr></thead>
+      <tbody class="divide-y divide-slate-800">
+        <% days.each do |d| %>
+          <tr><th scope="row" class="px-2 sm:px-3 py-2 text-left font-normal text-slate-300 whitespace-nowrap"><%= d.date.strftime("%a %b %-d") %></th><td class="px-2 sm:px-3 py-2 text-right <%= d.inches >= 1 ? "text-cyan-300 font-bold" : "text-slate-300" %>"><%= inches(d.inches) %></td><td class="px-2 sm:px-3 py-2 text-right text-slate-300 whitespace-nowrap"><%= d.high_f ? "#{d.high_f}° / #{d.low_f}°F" : "–" %></td><td class="px-2 sm:px-3 py-2 text-right text-slate-300"><%= d.chance ? "#{d.chance}%" : "–" %></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

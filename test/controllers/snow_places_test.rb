@@ -4,6 +4,15 @@ require "minitest/mock"
 class SnowPlacesTest < ActionDispatch::IntegrationTest
   DAYS = (-2..6).map { |i| PlaceForecast::Day.new(date: Date.current + i, inches: i == 1 ? 9.0 : 1.0, high_f: 25, low_f: 18, wind_mph: 12, code: 73) }
   MEASURED = { depth: 40, on: Date.current - 1, since: Date.current - 8, was: 26 }
+  UTC_TODAY = Time.now.utc.to_date
+  DETAIL = PlaceForecast::Detail.new(
+    days: (-2..13).map { |i| PlaceForecast::DetailDay.new(date: UTC_TODAY + i, inches: i == 1 ? 2.5 : (i == 10 ? 4.0 : 0.0), high_f: 31, low_f: 22, wind_mph: 9, code: i == 1 ? 73 : 3, chance: i == 1 ? 90 : 10, precip_in: i == 1 ? 0.3 : 0.0) },
+    hours: (0..59).map { |i| t = Time.now.utc.beginning_of_hour + i * 3600; PlaceForecast::Hour.new(at: t.to_i, time: t.strftime("%Y-%m-%dT%H:00"), temp_f: 28, snow_in: i.between?(30, 33) ? 0.4 : 0.0, precip_in: 0.0, chance: 40, code: 3) },
+    utc_offset: 0)
+
+  def with_forecasts(&block)
+    PlaceForecast.stub(:for, DAYS) { PlaceForecast.stub(:detailed, DETAIL) { SnowPlace.stub_any_instance_measured(MEASURED, &block) } }
+  end
 
   test "Thompson Pass page shows forecast, measured depth, records and FAQ" do
     PlaceForecast.stub(:for, DAYS) do
@@ -40,7 +49,7 @@ class SnowPlacesTest < ActionDispatch::IntegrationTest
   test "every pass page renders with its road link and nearby resorts" do
     PlaceForecast.stub(:for, DAYS) do
       SnowPlace.stub_any_instance_measured(MEASURED) do
-        SnowPlace.all.each do |pl|
+        SnowPlace.all.reject(&:city?).each do |pl|
           get pl.path
           assert_response :success, pl.slug
           assert_select "h1", text: /#{pl.name} weather(, snow forecast and webcams| and snow forecast)/
@@ -70,6 +79,68 @@ class SnowPlacesTest < ActionDispatch::IntegrationTest
     assert_select "a[href='https://wsdot.com/travel/real-time/mountainpasses/snoqualmie']"
     assert_select "script[type='application/ld+json']", text: /Where do I check Washington mountain pass conditions/
     assert_select "footer a[href='/mountain-pass-weather']"
+  end
+
+  test "city page answers this week and tomorrow, with hourly, outlook, nearest resorts and schema" do
+    with_forecasts { get "/nyc-snow-forecast" }
+    assert_response :success
+    assert_select "title", text: "NYC Snow Forecast: Will It Snow This Week? | SnowWay"
+    assert_select "h1", text: "NYC snow forecast: will it snow this week?"
+    assert_select ".tldr", text: /Will it snow in New York City this week\? Yes\. About 2\.5" of snow/
+    assert_select ".tldr", text: /Will it snow tomorrow in New York City\? Yes\. About 2\.5"/
+    assert_select "meta[name=description][content^='Will it snow in New York City this week? About 2.5\" of snow']"
+    assert_select "details#hourly summary", text: /Snow in 4 of the next/
+    assert_select "#outlook", text: /8 to 14 day outlook/
+    assert_includes response.body, "Less reliable."
+    assert_select "#ski", text: "Nearest ski resorts and their snow"
+    assert_select "a[href^='/resorts/']", minimum: 1
+    assert_select "aside[data-placement=inline_signup]"
+    assert_select "a[href='/ski-resorts-near/new-york-city']"
+    assert_select "a[href='/boston-snow-forecast']"
+    ld = response.body.scan(%r{<script type="application/ld\+json">(.*?)</script>}m).flatten.join
+    %w[WebPage dateModified GeoCoordinates BreadcrumbList FAQPage].each { |t| assert_includes ld, t }
+    [ "Will it snow tomorrow in New York City?", "How much snow will New York City get this weekend?", "When is the next snow in New York City?", "What is the nearest ski resort to New York City with snow?" ].each { |q| assert_includes ld, q }
+  end
+
+  test "every city page renders, with and without forecast data" do
+    with_forecasts do
+      SnowPlace.cities.each do |pl|
+        get pl.path
+        assert_response :success, pl.slug
+        assert_select "h1", text: "#{pl.short_name} snow forecast: will it snow this week?"
+      end
+    end
+    assert_equal 20, SnowPlace.cities.size
+    PlaceForecast.stub(:detailed, nil) { get "/boston-snow-forecast" }
+    assert_response :success
+    assert_includes response.body, "forecast is updating"
+    assert_select "details#hourly", count: 0
+  end
+
+  test "city hub links every city and pass hub links the cities" do
+    with_forecasts { get "/city-snow-forecasts" }
+    assert_response :success
+    SnowPlace.cities.each { |pl| assert_select "a[href='#{pl.path}']" }
+    assert_select "script[type='application/ld+json']", text: /Will it snow tomorrow\?/
+    assert_includes SitePages.all_paths, "/city-snow-forecasts"
+    assert_includes SitePages.all_paths, "/dc-snow-forecast"
+    with_forecasts { get "/mountain-pass-weather" }
+    assert_select "a[href='/city-snow-forecasts']"
+    get "/llms.txt"
+    assert_includes response.body, "https://snowway.app/city-snow-forecasts"
+  end
+
+  test "weather towns lead with weather and add hourly and 14-day; passes do not" do
+    with_forecasts { get "/big-bear-snow-forecast" }
+    assert_select "title", text: /\ABig Bear Weather: Snow Forecast/
+    assert_select "meta[name=description][content^='Big Bear weather today: high 31°F, low 22°F']"
+    assert_select "script[type='application/ld+json']", text: /What's the weather in Big Bear this weekend/
+    assert_select "details#hourly"
+    assert_select "#outlook"
+    with_forecasts { get "/donner-pass-snow-forecast" }
+    assert_select "title", text: /\ADonner Pass Weather, Snow Forecast/
+    assert_select "details#hourly", count: 0
+    assert_select "#outlook", count: 0
   end
 
   test "unknown places are not routed" do

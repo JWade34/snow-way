@@ -1,0 +1,49 @@
+<%# /city-snow-forecasts: hub for the city snow forecast pages, most snow this week first. -%>
+<% places = @places %>
+<% loaded = places.select { |pl| pl.week.any? } %>
+<% snowy = loaded.select { |pl| pl.week_total >= 0.1 } %>
+<% tomorrow = loaded.filter_map { |pl| (d = pl.day(pl.today + 1)) && d.inches >= 0.1 ? [ pl, d ] : nil } %>
+<% faqs = [] %>
+<% if loaded.any? %>
+  <% faqs << { question: "Which cities will get snow this week?", answer: snowy.any? ? "#{snowy.first(6).map { |pl| "#{pl.short_name} (#{inches(pl.week_total)})" }.to_sentence} #{snowy.size == 1 ? "has" : "have"} the most snow in the 7-day forecast, out of #{places.size} US cities SnowWay tracks." : "None of the #{places.size} US cities SnowWay tracks has snow in the 7-day forecast right now." } %>
+  <% faqs << { question: "Will it snow tomorrow?", answer: tomorrow.any? ? "Snow is forecast tomorrow in #{tomorrow.map { |pl, d| "#{pl.short_name} (#{inches(d.inches)})" }.to_sentence}. Open a city for its hourly forecast." : "None of the #{places.size} cities SnowWay tracks has snow in tomorrow's forecast. Open a city for its hourly and 14-day forecast." } %>
+<% end %>
+<% faqs << { question: "Where do these city snow forecasts come from?", answer: "Each city page uses the Open-Meteo forecast for downtown, updated every 6 hours: 7 days, the next 48 hours by the hour and a less reliable 8 to 14 day outlook. Snow is the model's snowfall, or precipitation in hours at or below freezing. Rain never counts." } %>
+<% faqs << { question: "Where is the nearest ski resort with snow?", answer: "Every city page lists the closest ski resorts SnowWay tracks with their own 7-day snow forecast, so you can see which mountain is getting the most." } %>
+<% content_for(:title, fit_title("City Snow Forecasts: Will It Snow This Week? #{places.size} US Cities | SnowWay", "City Snow Forecasts: Will It Snow This Week? | SnowWay")) %>
+<% content_for(:description, "Will it snow this week or tomorrow? 7-day, hourly and 14-day snow forecasts for #{places.size} US cities, from NYC, Boston and DC to Chicago, Denver and Seattle, ranked by snow.".truncate(158, separator: " ")) %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "ItemList", "name" => "US city snow forecasts", "itemListElement" => places.each_with_index.map { |pl, i| { "@type" => "ListItem", "position" => i + 1, "name" => "#{pl.short_name} snow forecast", "url" => absolute_url(pl.path) } } },
+        breadcrumb_schema([ [ "City Snow Forecasts", nil ] ]), faq_schema(faqs) ] }) %>
+<% end %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "City Snow Forecasts", nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Will it snow this week? City snow forecasts</h1>
+    <%= render "shared/byline", date: Date.current %>
+    <section class="tldr mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
+      <p class="text-slate-200 leading-relaxed"><strong>SnowWay's short answer:</strong> <%= faqs.first(2).map { |f| f[:answer] }.join(" ") if loaded.any? %> Each city below has its own 7-day, hourly and 14-day snow forecast, plus the nearest ski resorts and their snow.</p>
+      <p class="text-slate-400 text-xs mt-3">Forecast from Open-Meteo for each downtown, updated every 6 hours.</p>
+    </section>
+
+    <h2 class="text-xl font-bold mb-3">Most snow this week</h2>
+    <ol class="space-y-2 mb-10">
+      <% places.each_with_index do |pl, i| %>
+        <% d = pl.day(pl.today + 1) %>
+        <li><%= link_to pl.path, class: "flex justify-between items-center gap-3 bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 rounded-lg px-4 py-3" do %>
+          <span><span class="text-slate-500 mr-2"><%= i + 1 %>.</span><span class="font-semibold"><%= pl.short_name %> snow forecast</span> <span class="text-xs text-slate-400 block sm:inline"><%= pl.data["state"] || pl.name %><%= d ? " · tomorrow #{d.inches >= 0.1 ? inches(d.inches) : "no snow"}" : "" %></span></span>
+          <span class="text-cyan-300 font-bold whitespace-nowrap"><%= pl.week.any? ? inches(pl.week_total) : "–" %> <span class="text-xs text-slate-400 font-normal">7-day</span></span>
+        <% end %></li>
+      <% end %>
+    </ol>
+
+    <%= render "shared/inline_signup", magnet: "powder-calendar", id: "city-snow" %>
+
+    <h2 class="text-xl font-bold mb-3">Mountain snow forecasts</h2>
+    <p class="text-slate-300 mb-10">Heading to the mountains? <%= link_to "Mountain pass weather", "/mountain-pass-weather", class: "text-cyan-300 underline underline-offset-2" %> has the snow forecast at <%= SnowPlace.all.reject(&:city?).size %> passes and mountain towns, and the <%= link_to "snow forecast map", "/snow-forecast-map", class: "text-cyan-300 underline underline-offset-2" %> shows every ski resort.</p>
+
+    <%= render "shared/faq", faqs: faqs, heading: "City snow: quick answers" %>
+  </main>
+</div>

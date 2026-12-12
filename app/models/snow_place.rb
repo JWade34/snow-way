@@ -41,10 +41,53 @@ class SnowPlace
   def webcams? = webcams_page.present? || cams.any?
   def snowmobile_town = data["snowmobile_town"].presence && SnowmobileTown.all.find { |t| t.slug == data["snowmobile_town"] }
 
+  # City pages (city: true) answer "will it snow in <city> this week" with their own template. Towns with
+  # weather_title: true target "<town> weather" in the title and add the hourly and 14-day forecast. Both use
+  # PlaceForecast.detailed; passes keep the 7-day PlaceForecast.for.
+  def city? = data["city"] == true
+  def weather_title? = data["weather_title"] == true
+  def detailed? = city? || weather_title?
+  def short_name = data["short_name"].presence || name
+  def self.cities = all.select(&:city?)
+  # The city page for a /ski-resorts-near/<hub> or /ski-resorts-near-<city> page, if there is one.
+  def self.city_for(slug) = cities.find { |c| [ c.data["hub"], c.data["closest"] ].include?(slug) }
+
+  def forecast
+    return @forecast if defined?(@forecast)
+    @forecast = detailed? ? PlaceForecast.detailed(latitude, longitude) : nil
+  end
+
   # [past 2 days, next 7 days] as PlaceForecast::Day, or [] if the forecast can't be reached.
-  def days = @days ||= PlaceForecast.for(latitude, longitude) || []
-  def recent = days.first(2)
-  def week = days.drop(2).first(7)
+  # Detailed places: the past 2 days and the next 14.
+  def days = @days ||= detailed? ? (forecast&.days || []) : (PlaceForecast.for(latitude, longitude) || [])
+  def today = forecast&.today || Date.current
+  def ahead = detailed? ? days.select { |d| d.date >= today } : days.drop(2)
+  def recent = detailed? ? days.select { |d| d.date < today }.last(2) : days.first(2)
+  def week = ahead.first(7)
+  def outlook = detailed? ? ahead.drop(7) : [] # days 8 to 14
+  def hours = forecast ? forecast.hours.select { |h| h.at >= Time.now.to_i - 3600 }.first(48) : []
+  def day(date) = ahead.find { |d| d.date == date }
+  def next_snow = ahead.find { |d| d.inches >= 0.1 }
+  # This weekend's forecast days: the coming Saturday and Sunday (just Sunday on a Sunday).
+  def weekend = week.select { |d| d.date.saturday? || d.date.sunday? }.first(2)
+
+  # The closest ski resorts as [resort, straight-line miles from the forecast point], nearest first.
+  # Uses the page's own resorts list when it has one.
+  def nearby_resorts(limit = 6)
+    @nearby_resorts ||= begin
+      list = resorts.any? ? resorts : Resort.north_america.where.not(latitude: nil).to_a
+      list.map { |r| [ r, SkiHub.miles_between(latitude, longitude, r.latitude.to_f, r.longitude.to_f) ] }.sort_by(&:last).first(limit)
+    end
+  end
+
+  # Link to the city's "ski resorts near" page as [path, label], or nil.
+  def ski_near_link
+    if (hub = SkiHub::HUBS.find { |h| h[:slug] == data["hub"] })
+      [ "/ski-resorts-near/#{hub[:slug]}", "Ski resorts near #{hub[:city]}" ]
+    elsif data["closest"] && (c = ClosestResorts.all.find { |p| p.slug == data["closest"] })
+      [ c.link_path, "Ski resorts near #{c.name}" ]
+    end
+  end
   def week_total = week.sum(&:inches).round(1)
   def biggest_day = week.max_by(&:inches)
 

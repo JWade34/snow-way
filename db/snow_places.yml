@@ -756,6 +756,7 @@ blewett-pass:
 government-camp:
   name: Government Camp
   town: true
+  weather_title: true
   state: Oregon
   latitude: 45.3022
   longitude: -121.7525
@@ -1105,6 +1106,7 @@ big-bear:
   name: Big Bear
   state: California
   town: true
+  weather_title: true
   latitude: 34.2439
   longitude: -116.9114
   coords_source: https://en.wikipedia.org/wiki/Big_Bear_Lake,_California
@@ -1132,6 +1134,7 @@ flagstaff:
   name: Flagstaff
   state: Arizona
   town: true
+  weather_title: true
   latitude: 35.1806
   longitude: -111.62
   coords_source: https://en.wikipedia.org/wiki/Flagstaff,_Arizona
@@ -1181,6 +1184,7 @@ truckee:
   name: Truckee
   state: California
   town: true
+  weather_title: true
   latitude: 39.3569
   longitude: -120.185
   coords_source: https://en.wikipedia.org/wiki/Truckee,_California
@@ -1558,6 +1562,7 @@ lake-arrowhead:
   name: Lake Arrowhead
   state: California
   town: true
+  weather_title: true
   latitude: 34.2483
   longitude: -117.1892
   coords_source: https://en.wikipedia.org/wiki/Lake_Arrowhead,_California
@@ -1598,6 +1603,7 @@ wrightwood:
   name: Wrightwood
   state: California
   town: true
+  weather_title: true
   latitude: 34.3608
   longitude: -117.6333
   coords_source: https://en.wikipedia.org/wiki/Wrightwood,_California
@@ -1639,6 +1645,7 @@ idyllwild:
   name: Idyllwild
   state: California
   town: true
+  weather_title: true
   latitude: 33.7444
   longitude: -116.7258
   coords_source: https://en.wikipedia.org/wiki/Idyllwild,_Pine_Cove,_and_Fern_Valley
@@ -1672,6 +1679,7 @@ frazier-park:
   name: Frazier Park
   state: California
   town: true
+  weather_title: true
   latitude: 34.8228
   longitude: -118.9447
   coords_source: https://en.wikipedia.org/wiki/Frazier_Park,_California
@@ -1710,6 +1718,7 @@ lake-tahoe:
   name: Lake Tahoe
   state: California
   town: true
+  weather_title: true
   latitude: 38.94
   longitude: -119.9769
   coords_source: https://en.wikipedia.org/wiki/South_Lake_Tahoe,_California
@@ -1777,7 +1786,8 @@ lake-tahoe:
 denver:
   name: Denver
   state: Colorado
-  town: true
+  city: true
+  hub: denver
   latitude: 39.74
   longitude: -104.99
   coords_source: https://en.wikipedia.org/wiki/Denver
@@ -1893,7 +1903,8 @@ parleys-summit:
 salt-lake-city:
   name: Salt Lake City
   state: Utah
-  town: true
+  city: true
+  hub: salt-lake-city
   latitude: 40.7608
   longitude: -111.8911
   coords_source: https://en.wikipedia.org/wiki/Salt_Lake_City
@@ -1938,3 +1949,275 @@ salt-lake-city:
   - https://en.wikipedia.org/wiki/Salt_Lake_City
   - https://udottraffic.utah.gov/
   - https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=972
+
+# City snow forecast pages (city: true, 12/11): "will it snow in <city> this week". Coordinates are standard city-center
+# values (Wikipedia infobox, rounded to 4 places). Elevation is Open-Meteo's terrain height at those coordinates
+# (Copernicus DEM, https://api.open-meteo.com/v1/elevation, fetched 2026-12-11), converted to feet.
+nyc:
+  name: New York City
+  short_name: NYC
+  state: New York
+  city: true
+  latitude: 40.7128
+  longitude: -74.006  # 40.7128, -74.006, 32 m
+  coords_source: https://en.wikipedia.org/wiki/New_York_City
+  elevation_ft: 105
+  elevation_source: https://api.open-meteo.com/v1/elevation?latitude=40.7128&longitude=-74.006
+  checked_on: '2026-12-11'
+  hub: new-york-city
+  sources:
+  - https://open-meteo.com/
+  - https://en.wikipedia.org/wiki/New_York_City
+
+boston:
+  name: Boston
+  state: Massachusetts
+  city: true
+  latitude: 42.3601
+  longitude: -71.0589  # 42.3601, -71.0589, 9 m
+  coords_source: https://en.wikipedia.org/wiki/Boston
+  elevation_ft: 30
+  elevation_source: https://api.open-meteo.com/v1/elevation?latitude=42.3601&longitude=-71.0589
+  checked_on: '2026-12-11'
+  hub: boston
+  sources:
+  - https://open-meteo.com/
+  - https://en.wikipedia.org/wiki/Boston
+
+dc:
+  name: Washington, DC
+  short_name: DC
+  city: true
+  latitude: 38.9072
+  longitude: -77.0369  # 38.9072, -77.0369, 25 m
+  coords_source: https://en.wikipedia.org/wiki/Washington,_D.C.
+  elevation_ft: 82
+  elevation_source: https://api.open-meteo.com/v1/elevation?latitude=38.9072&longitude=-77.0369
+  checked_on: '2026-12-11'
+  hub: washington-dc
+  sources:
+  - https://open-meteo.com/
+  - https://en.wikipedia.org/wiki/Washington,_D.C.
+
+philadelphia:
+  name: Philadelphia
+  state: Pennsylvania
+  city: true
+  latitude: 39.9526
+  longitude: -75.1652  # 39.9526, -75.1652, 32 m
+  coords_source: https://en.wikipedia.org/wiki/Philadelphia
+  elevation_ft: 105
+  elevation_source: https://api.open-meteo.com/v1/elevation?latitude=39.9526&longitude=-75.1652
+  checked_on: '2026-12-11'
+  hub: philadelphia
+  sources:
+  - https://open-meteo.com/
+  - https://en.wikipedia.org/wiki/Philadelphia
+
+chicago:
+  name: Chicago
+  state: Illinois
+  city: true
+  latitude: 41.8781
+  longitude: -87.6298  # 41.8781, -87.6298, 241 m
+  coords_source: https://en.wikipedia.org/wiki/Chicago
+  elevation_ft: 791
+  elevation_source: https://api.open-meteo.com/v1/elevation?latitude=41.8781&longitude=-87.6298
+  checked_on: '2026-12-11'
+  hub: chicago
+  sources:
+  - https://open-meteo.com/
+  - https://en.wikipedia.org/wiki/Chicago
+
+minneapolis:
+  name: Minneapolis
+  state: Minnesota
+  city: true
+  latitude: 44.9778
+  longitude: -93.265  # 44.9778, -93.265, 253 m
+  coords_source: https://en.wikipedia.org/wiki/Minneapolis
+  elevation_ft: 830
+  elevation_source: https://api.open-meteo.com/v1/elevation?latitude=44.9778&longitude=-93.265
+  checked_on: '2026-12-11'
+  hub: minneapolis
+  sources:
+  - https://open-meteo.com/
+  - https://en.wikipedia.org/wiki/Minneapolis
+
+seattle:
+  name: Seattle
+  state: Washington
+  city: true
+  latitude: 47.6062
+  longitude: -122.3321  # 47.6062, -122.3321, 59 m
+  coords_source: https://en.wikipedia.org/wiki/Seattle
+  elevation_ft: 194
+  elevation_source: https://api.open-meteo.com/v1/elevation?latitude=47.6062&longitude=-122.3321
+  checked_on: '2026-12-11'
+  hub: seattle
+  sources:
+  - https://open-meteo.com/
+  - https://en.wikipedia.org/wiki/Seattle
+
+portland:
+  name: Portland
+  state: Oregon
+  city: true
+  latitude: 45.5152
+  longitude: -122.6784  # 45.5152, -122.6784, 25 m
+  coords_source: https://en.wikipedia.org/wiki/Portland,_Oregon
+  elevation_ft: 82
+  elevation_source: https://api.open-meteo.com/v1/elevation?latitude=45.5152&longitude=-122.6784
+  checked_on: '2026-12-11'
+  hub: portland
+  sources:
+  - https://open-meteo.com/
+  - https://en.wikipedia.org/wiki/Portland,_Oregon
+
+detroit:
+  name: Detroit
+  state: Michigan
+  city: true
+  latitude: 42.3314
+  longitude: -83.0458  # 42.3314, -83.0458, 182 m
+  coords_source: https://en.wikipedia.org/wiki/Detroit
+  elevation_ft: 597
+  elevation_source: https://api.open-meteo.com/v1/elevation?latitude=42.3314&longitude=-83.0458
+  checked_on: '2026-12-11'
+  hub: detroit
+  sources:
+  - https://open-meteo.com/
+  - https://en.wikipedia.org/wiki/Detroit
+
+buffalo:
+  name: Buffalo
+  state: New York
+  city: true
+  latitude: 42.8864
+  longitude: -78.8784  # 42.8864, -78.8784, 180 m
+  coords_source: https://en.wikipedia.org/wiki/Buffalo,_New_York
+  elevation_ft: 591
+  elevation_source: https://api.open-meteo.com/v1/elevation?latitude=42.8864&longitude=-78.8784
+  checked_on: '2026-12-11'
+  closest: buffalo
+  sources:
+  - https://open-meteo.com/
+  - https://en.wikipedia.org/wiki/Buffalo,_New_York
+
+pittsburgh:
+  name: Pittsburgh
+  state: Pennsylvania
+  city: true
+  latitude: 40.4406
+  longitude: -79.9959  # 40.4406, -79.9959, 236 m
+  coords_source: https://en.wikipedia.org/wiki/Pittsburgh
+  elevation_ft: 774
+  elevation_source: https://api.open-meteo.com/v1/elevation?latitude=40.4406&longitude=-79.9959
+  checked_on: '2026-12-11'
+  hub: pittsburgh
+  sources:
+  - https://open-meteo.com/
+  - https://en.wikipedia.org/wiki/Pittsburgh
+
+cleveland:
+  name: Cleveland
+  state: Ohio
+  city: true
+  latitude: 41.4993
+  longitude: -81.6944  # 41.4993, -81.6944, 202 m
+  coords_source: https://en.wikipedia.org/wiki/Cleveland
+  elevation_ft: 663
+  elevation_source: https://api.open-meteo.com/v1/elevation?latitude=41.4993&longitude=-81.6944
+  checked_on: '2026-12-11'
+  hub: cleveland
+  sources:
+  - https://open-meteo.com/
+  - https://en.wikipedia.org/wiki/Cleveland
+
+milwaukee:
+  name: Milwaukee
+  state: Wisconsin
+  city: true
+  latitude: 43.0389
+  longitude: -87.9065  # 43.0389, -87.9065, 189 m
+  coords_source: https://en.wikipedia.org/wiki/Milwaukee
+  elevation_ft: 620
+  elevation_source: https://api.open-meteo.com/v1/elevation?latitude=43.0389&longitude=-87.9065
+  checked_on: '2026-12-11'
+  closest: milwaukee
+  sources:
+  - https://open-meteo.com/
+  - https://en.wikipedia.org/wiki/Milwaukee
+
+baltimore:
+  name: Baltimore
+  state: Maryland
+  city: true
+  latitude: 39.2904
+  longitude: -76.6122  # 39.2904, -76.6122, 29 m
+  coords_source: https://en.wikipedia.org/wiki/Baltimore
+  elevation_ft: 95
+  elevation_source: https://api.open-meteo.com/v1/elevation?latitude=39.2904&longitude=-76.6122
+  checked_on: '2026-12-11'
+  sources:
+  - https://open-meteo.com/
+  - https://en.wikipedia.org/wiki/Baltimore
+
+kansas-city:
+  name: Kansas City
+  state: Missouri
+  city: true
+  latitude: 39.0997
+  longitude: -94.5786  # 39.0997, -94.5786, 280 m
+  coords_source: https://en.wikipedia.org/wiki/Kansas_City,_Missouri
+  elevation_ft: 919
+  elevation_source: https://api.open-meteo.com/v1/elevation?latitude=39.0997&longitude=-94.5786
+  checked_on: '2026-12-11'
+  sources:
+  - https://open-meteo.com/
+  - https://en.wikipedia.org/wiki/Kansas_City,_Missouri
+
+st-louis:
+  name: St. Louis
+  state: Missouri
+  city: true
+  latitude: 38.627
+  longitude: -90.1994  # 38.627, -90.1994, 145 m
+  coords_source: https://en.wikipedia.org/wiki/St._Louis
+  elevation_ft: 476
+  elevation_source: https://api.open-meteo.com/v1/elevation?latitude=38.627&longitude=-90.1994
+  checked_on: '2026-12-11'
+  closest: st-louis
+  sources:
+  - https://open-meteo.com/
+  - https://en.wikipedia.org/wiki/St._Louis
+
+albuquerque:
+  name: Albuquerque
+  state: New Mexico
+  city: true
+  latitude: 35.0844
+  longitude: -106.6504  # 35.0844, -106.6504, 1515 m
+  coords_source: https://en.wikipedia.org/wiki/Albuquerque,_New_Mexico
+  elevation_ft: 4970
+  elevation_source: https://api.open-meteo.com/v1/elevation?latitude=35.0844&longitude=-106.6504
+  checked_on: '2026-12-11'
+  hub: albuquerque-santa-fe
+  sources:
+  - https://open-meteo.com/
+  - https://en.wikipedia.org/wiki/Albuquerque,_New_Mexico
+
+reno:
+  name: Reno
+  state: Nevada
+  city: true
+  latitude: 39.5296
+  longitude: -119.8138  # 39.5296, -119.8138, 1377 m
+  coords_source: https://en.wikipedia.org/wiki/Reno,_Nevada
+  elevation_ft: 4518
+  elevation_source: https://api.open-meteo.com/v1/elevation?latitude=39.5296&longitude=-119.8138
+  checked_on: '2026-12-11'
+  hub: reno-lake-tahoe
+  sources:
+  - https://open-meteo.com/
+  - https://en.wikipedia.org/wiki/Reno,_Nevada

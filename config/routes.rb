@@ -72,6 +72,7 @@ Rails.application.routes.draw do
   get "when-do-ski-pass-prices-go-up" => "pages#pass_price_dates", as: :pass_price_dates
   get "epic-day-pass" => "pages#epic_day_pass", as: :epic_day_pass
   get "mountain-pass-weather" => "snow_places#index", as: :snow_places
+  get "city-snow-forecasts" => "snow_places#cities", as: :city_snow_forecasts
   get ":highway-road-conditions" => "highways#show", as: :highway, constraints: ->(req) { Highway.slugs.include?(req.path_parameters[:highway]) }
   get ":place-snow-forecast" => "snow_places#show", as: :snow_place, constraints: ->(req) { SnowPlace.slugs.include?(req.path_parameters[:place]) }
   get "christmas-in-:town" => "christmas_towns#show", as: :christmas_town, constraints: ->(req) { ChristmasTown.slugs.include?(req.path_parameters[:town]) }

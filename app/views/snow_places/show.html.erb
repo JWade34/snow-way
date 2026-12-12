@@ -21,8 +21,16 @@
 <% faqs << { question: pl.town? ? "What are the roads like to #{pl.name} in winter?" : "Is #{pl.name} open in winter?", answer: "#{pl.road} Check #{road_label.sub(/ (road conditions|report)\z/i, "")} for chain rules, closures and current conditions before you drive." } if pl.road %>
 <% faqs << { question: "Is there a webcam at #{pl.name}?", answer: "Yes. #{pl.cams.any? ? "This page shows #{pl.cams.size == 1 ? "a live camera" : "#{pl.cams.size} live cameras"} from #{pl.cams.map { |c| c["credit"] }.compact.uniq.to_sentence}." : ""}#{pl.webcams_page ? " #{pl.webcams_label} has the full set of live cameras." : ""}".squish } if pl.webcams? %>
 <% faqs << { question: "What can you do at #{pl.name} in winter?", answer: pl.activities } if pl.activities %>
-<% content_for(:title, pl.webcams? ? fit_title("#{pl.name} Weather, Snow Forecast & Webcams | SnowWay", "#{pl.name} Weather & Webcams | SnowWay", "#{pl.name} Snow Forecast | SnowWay") : fit_title("#{pl.name} Weather & Snow Forecast: 7-Day Snow, Snow Depth | SnowWay", "#{pl.name} Weather & Snow Forecast | SnowWay", "#{pl.name} Snow Forecast | SnowWay")) %>
-<% content_for(:description, "#{pl.name} weather and snow forecast: #{forecast_line || "7-day snow, highs, lows and wind"} #{pl.webcams? ? "Live webcams, s" : "S"}now depth, road conditions and snow facts.".truncate(158, separator: " ")) %>
+<%# weather_title towns ("big bear weather" is a far bigger search than "big bear snow forecast"): title and description lead with weather. %>
+<% if pl.weather_title? %>
+  <% weekend_weather = weekend_weather_answer(pl) %>
+  <% faqs.insert(forecast_line ? 1 : 0, { question: "What's the weather in #{pl.name} this weekend?", answer: weekend_weather }) if weekend_weather %>
+  <% content_for(:title, fit_title("#{pl.name} Weather: Snow Forecast, Hourly & 14-Day | SnowWay", "#{pl.name} Weather: Snow Forecast & 14-Day | SnowWay", "#{pl.name} Weather & Snow Forecast | SnowWay", "#{pl.name} Weather | SnowWay")) %>
+  <% content_for(:description, [ today_weather_line(pl) || "#{pl.name} weather and snow forecast.", forecast_line, "Hourly and 14-day forecast#{pl.webcams? ? ", webcams" : ""}#{pl.road ? " and road conditions" : ""}." ].compact.join(" ").truncate(158, separator: " ")) %>
+<% else %>
+  <% content_for(:title, pl.webcams? ? fit_title("#{pl.name} Weather, Snow Forecast & Webcams | SnowWay", "#{pl.name} Weather & Webcams | SnowWay", "#{pl.name} Snow Forecast | SnowWay") : fit_title("#{pl.name} Weather & Snow Forecast: 7-Day Snow, Snow Depth | SnowWay", "#{pl.name} Weather & Snow Forecast | SnowWay", "#{pl.name} Snow Forecast | SnowWay")) %>
+  <% content_for(:description, "#{pl.name} weather and snow forecast: #{forecast_line || "7-day snow, highs, lows and wind"} #{pl.webcams? ? "Live webcams, s" : "S"}now depth, road conditions and snow facts.".truncate(158, separator: " ")) %>
+<% end %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "Article", "headline" => "#{pl.name} weather#{pl.webcams? ? ", snow forecast and webcams" : " and snow forecast"}", "url" => absolute_url(pl.path), "author" => author_schema,
@@ -67,6 +75,10 @@
       <p class="text-slate-400 text-xs mb-8">Last 48 hours: <%= inches(pl.recent.sum(&:inches)) %> of new snow (model estimate). Wind is the day's top sustained wind at 10 meters; gusts on the pass run much higher.</p>
     <% else %>
       <p class="text-slate-300 mb-8">The forecast is updating. Check back in a few minutes.</p>
+    <% end %>
+    <% if pl.detailed? %>
+      <%= render "snow_places/hourly", pl: pl %>
+      <%= render "snow_places/outlook", pl: pl %>
     <% end %>
 
 

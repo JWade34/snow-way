@@ -1,5 +1,6 @@
 <% towns = @places.select(&:town?) %>
-<% places = @places.reject(&:town?) %>
+<% cities = @places.select(&:city?) %>
+<% places = @places.reject { |pl| pl.town? || pl.city? } %>
 <% top = places.first(3).select { |pl| pl.week_total >= 1 } %>
 <% by_state = places.group_by { |pl| pl.data["state"] }.sort_by { |state, list| [ -list.size, state ] } %>
 <% faqs = [] %>
@@ -43,6 +44,12 @@
       <ul class="space-y-2 mb-10">
         <% towns.each do |pl| %><li><%= link_to pl.path, class: "flex justify-between items-center gap-3 bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 rounded-lg px-4 py-2" do %><span><span class="font-semibold"><%= pl.name %></span> <span class="text-xs text-slate-400"><%= pl.data["state"] %> · <%= number_with_delimiter(pl.elevation_ft) %> ft</span></span><span class="text-cyan-300 font-bold whitespace-nowrap"><%= pl.days.any? ? inches(pl.week_total) : "–" %> <span class="text-xs text-slate-400 font-normal">7-day</span></span><% end %></li><% end %>
       </ul>
+    <% end %>
+
+    <% if cities.any? %>
+      <h2 class="text-xl font-bold mb-3">City snow forecasts</h2>
+      <p class="text-slate-300 text-sm mb-2">Will it snow this week in the city? <%= link_to "All #{cities.size} city snow forecasts", "/city-snow-forecasts", class: "text-cyan-300 underline underline-offset-2" %>, ranked by snow.</p>
+      <p class="text-sm mb-10"><%= safe_join(cities.sort_by(&:short_name).map { |pl| link_to(pl.short_name, pl.path, class: "text-cyan-300 underline underline-offset-2") }, " · ") %></p>
     <% end %>
 
     <h2 class="text-xl font-bold mb-3">Road conditions by highway</h2>

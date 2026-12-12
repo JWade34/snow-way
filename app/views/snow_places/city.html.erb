@@ -1,0 +1,136 @@
+<%# City snow forecast pages (snow_places.yml city: true): "will it snow in <city> this week / tomorrow". -%>
+<% pl = @place %>
+<% week = pl.week %>
+<% today = pl.today %>
+<% tomorrow = pl.day(today + 1) %>
+<% big = pl.biggest_day %>
+<% cond = ->(d) { place_sky(d) } %>
+<% max = [ week.map(&:inches).max.to_f, 1.0 ].max %>
+<% week_answer = week_snow_answer(pl) %>
+<% tomorrow_answer = tomorrow_snow_answer(pl) %>
+<% weekend_answer = weekend_snow_answer(pl) %>
+<% next_answer = next_snow_answer(pl) %>
+<% nearby = pl.nearby_resorts %>
+<% snowiest, _ = nearby.max_by { |r, _| @totals.fetch(r.id, 0.0) } %>
+<% closest, closest_mi = nearby.first %>
+<% near_link = pl.ski_near_link %>
+<% resort_answer = closest && "#{closest.name} is the closest ski resort SnowWay tracks to #{pl.name}, about #{closest_mi} miles in a straight line, with #{inches(@totals.fetch(closest.id, 0.0))} of snow in its 7-day forecast.#{snowiest && snowiest != closest && @totals.fetch(snowiest.id, 0.0) > @totals.fetch(closest.id, 0.0) ? " Of the #{nearby.size} closest, #{snowiest.name} has the most coming: #{inches(@totals.fetch(snowiest.id, 0.0))}." : ""}" %>
+<% week_short = week.empty? ? nil : pl.week_total < 0.1 ? "no snow in the next 7 days" : "about #{inches(pl.week_total)} of snow in the next 7 days, the most on #{big.date.strftime("%a %b %-d")}" %>
+<% tomorrow_short = tomorrow && (tomorrow.inches >= 0.1 ? "#{inches(tomorrow.inches)} of snow" : "no snow#{tomorrow.high_f ? ", high #{tomorrow.high_f}°F" : ""}") %>
+<% faqs = [] %>
+<% faqs << { question: "Will it snow in #{pl.name} this week?", answer: week_answer } if week_answer %>
+<% faqs << { question: "Will it snow tomorrow in #{pl.name}?", answer: tomorrow_answer } if tomorrow_answer %>
+<% faqs << { question: "How much snow will #{pl.name} get this weekend?", answer: weekend_answer } if weekend_answer %>
+<% faqs << { question: "When is the next snow in #{pl.name}?", answer: next_answer } if next_answer %>
+<% faqs << { question: "What is the nearest ski resort to #{pl.name} with snow?", answer: resort_answer } if resort_answer %>
+<% pl.facts.select { |f| f["label"] =~ /snowfall/i }.first(1).each do |f| %>
+  <% faqs << { question: "How much snow does #{pl.name} get a year?", answer: "#{f["text"].sub(/\.\z/, "")}." } %>
+<% end %>
+<% faqs << { question: "Where does this #{pl.short_name} snow forecast come from?", answer: "SnowWay uses the Open-Meteo forecast for #{pl.place} (#{pl.latitude}, #{pl.longitude}), updated every 6 hours. Snow is the model's snowfall, or precipitation in hours at or below freezing. Rain never counts as snow." } %>
+<% content_for(:title, fit_title("#{pl.short_name} Snow Forecast: Will It Snow This Week? | SnowWay", "#{pl.short_name} Snow Forecast: Will It Snow? | SnowWay", "#{pl.short_name} Snow Forecast | SnowWay")) %>
+<% content_for(:description, (week_short ? "Will it snow in #{pl.name} this week? #{week_short.upcase_first}.#{tomorrow_short ? " Tomorrow: #{tomorrow_short}." : ""} Hourly and 14-day snow forecast, updated #{today.strftime("%b %-d")}." : "#{pl.name} snow forecast: will it snow this week and tomorrow? 7-day, hourly and 14-day snow forecast, updated every 6 hours.").truncate(158, separator: " ")) %>
+<% content_for(:head) do %>
+  <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "WebPage", "name" => "#{pl.short_name} snow forecast: will it snow this week?", "url" => absolute_url(pl.path), "author" => author_schema,
+          "publisher" => { "@id" => "https://snowway.app/#organization" }, "dateModified" => Time.current.iso8601,
+          "about" => { "@type" => "Place", "name" => pl.place, "geo" => { "@type" => "GeoCoordinates", "latitude" => pl.latitude, "longitude" => pl.longitude, "elevation" => "#{pl.elevation_ft} ft" } },
+          "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
+        breadcrumb_schema([ [ "City Snow Forecasts", "/city-snow-forecasts" ], [ "#{pl.short_name} snow forecast", nil ] ]), faq_schema(faqs) ] }) %>
+<% end %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+    <%= render "shared/breadcrumbs", crumbs: [ [ "City Snow Forecasts", "/city-snow-forecasts" ], [ "#{pl.short_name} snow forecast", nil ] ] %>
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= pl.short_name %> snow forecast: will it snow this week?</h1>
+    <%= render "shared/byline", date: Date.current %>
+    <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5" aria-label="Short answer">
+      <% if week_answer %>
+        <p class="text-xs uppercase tracking-wide text-slate-400 mb-2">As of <%= today.strftime("%A, %B %-d") %></p>
+        <p class="text-slate-200 leading-relaxed mb-3"><strong>Will it snow in <%= pl.name %> this week?</strong> <%= week_answer %></p>
+        <% if tomorrow_answer %><p class="text-slate-200 leading-relaxed"><strong>Will it snow tomorrow in <%= pl.name %>?</strong> <%= tomorrow_answer %></p><% end %>
+      <% else %>
+        <p class="text-slate-200">The <%= pl.name %> forecast is updating. Check back in a few minutes.</p>
+      <% end %>
+      <p class="text-slate-400 text-xs mt-3">Forecast from Open-Meteo for <%= pl.place %>, updated every 6 hours. Snow totals are estimates and can change as a storm gets closer.</p>
+    </section>
+
+    <% if week.any? %>
+      <h2 class="text-xl font-bold mb-3"><%= pl.name %> 7-day snow forecast</h2>
+      <% if pl.week_total >= 0.1 %>
+      <div class="flex items-end gap-1 h-20 mb-1" role="img" aria-label="Daily snow forecast: <%= week.map { |d| "#{d.date.strftime("%a")} #{inches(d.inches)}" }.join(", ") %>">
+        <% week.each do |d| %>
+          <div class="flex-1 flex flex-col items-center justify-end h-full">
+            <span class="text-xs text-slate-300"><%= d.inches >= 0.5 ? d.inches.round : "" %></span>
+            <div class="w-full rounded-t <%= d.inches >= 0.1 ? "bg-cyan-400" : "bg-slate-700" %>" style="height: <%= [ (d.inches / max * 100).round, 4 ].max %>%"></div>
+          </div>
+        <% end %>
+      </div>
+      <div class="flex gap-1 mb-4"><% week.each do |d| %><span class="flex-1 text-center text-xs text-slate-400"><%= d.date == today ? "Today" : d.date.strftime("%a") %></span><% end %></div>
+      <% end %>
+      <div class="overflow-x-auto border border-slate-700 rounded-xl mb-2">
+        <table class="w-full text-sm">
+          <caption class="sr-only"><%= pl.name %> 7-day forecast: sky, high and low, snow, chance of precipitation</caption>
+          <thead class="bg-slate-800/60 text-slate-400"><tr><th scope="col" class="px-2 sm:px-3 py-2 text-left font-normal">Day</th><th scope="col" class="px-2 sm:px-3 py-2 text-left font-normal">Sky</th><th scope="col" class="px-2 sm:px-3 py-2 text-right font-normal">Hi / lo</th><th scope="col" class="px-2 sm:px-3 py-2 text-right font-normal">Snow</th><th scope="col" class="px-2 sm:px-3 py-2 text-right font-normal"><span class="sm:hidden">Odds</span><span class="hidden sm:inline">Chance</span></th></tr></thead>
+          <tbody class="divide-y divide-slate-800">
+            <% week.each do |d| %>
+              <tr>
+                <th scope="row" class="px-2 sm:px-3 py-2 text-left font-semibold whitespace-nowrap"><%= d.date == today ? "Today" : safe_join([ d.date.strftime("%a "), tag.span(d.date.strftime("%b "), class: "hidden sm:inline"), d.date.strftime("%-d") ]) %></th>
+                <td class="px-2 sm:px-3 py-2 text-slate-300"><span aria-hidden="true"><%= WeatherData::WEATHER_CODES.dig(d.code, :icon) %></span><span class="hidden sm:inline"> <%= cond.(d) %></span><span class="sr-only sm:hidden"><%= cond.(d) %></span></td>
+                <td class="px-2 sm:px-3 py-2 text-right text-slate-300 whitespace-nowrap"><%= d.high_f ? "#{d.high_f}° / #{d.low_f}°" : "–" %></td>
+                <td class="px-2 sm:px-3 py-2 text-right <%= d.inches >= 0.1 ? "text-cyan-300 font-bold" : "text-slate-400" %>"><%= inches(d.inches) %></td>
+                <td class="px-2 sm:px-3 py-2 text-right text-slate-300"><%= d.chance ? "#{d.chance}%" : "–" %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-slate-400 text-xs mb-6">Temperatures in °F. Chance is the day's highest chance of rain or snow. Last 48 hours: <%= inches(pl.recent.sum(&:inches)) %> of snow (model estimate).</p>
+    <% end %>
+
+    <%= render "shared/inline_signup", magnet: "powder-calendar", id: "city-#{pl.slug}" %>
+
+    <%= render "snow_places/hourly", pl: pl %>
+    <%= render "snow_places/outlook", pl: pl %>
+
+    <% if nearby.any? %>
+      <h2 id="ski" class="text-xl font-bold mb-1 scroll-mt-20">Nearest ski resorts and their snow</h2>
+      <p class="text-slate-400 text-sm mb-3">The closest ski areas SnowWay tracks to <%= pl.name %>, with each one's 7-day snow forecast. Miles are straight-line from downtown.</p>
+      <ul class="space-y-2 mb-3">
+        <% nearby.each do |r, mi| %>
+          <li><%= link_to resort_path(r), class: "flex justify-between items-center gap-3 bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700 rounded-lg px-4 py-3" do %>
+            <span><span class="font-semibold"><%= r.name %></span> <span class="text-xs text-slate-400 block sm:inline"><%= r.state_province %> · <%= mi %> mi</span></span>
+            <span class="text-cyan-300 font-bold whitespace-nowrap"><%= inches(@totals.fetch(r.id, 0.0)) %> <span class="text-xs text-slate-400 font-normal">7-day</span></span>
+          <% end %></li>
+        <% end %>
+      </ul>
+      <% if near_link %><p class="mb-8 text-sm"><%= link_to "#{near_link.last}: drive times and trip picks", near_link.first, class: "text-cyan-300 underline underline-offset-2" %></p><% else %><div class="mb-8"></div><% end %>
+    <% end %>
+
+    <% if pl.facts.any? %>
+      <h2 class="text-xl font-bold mb-3"><%= pl.name %> snow facts</h2>
+      <div class="overflow-x-auto border border-slate-700 rounded-xl mb-8">
+        <table class="w-full text-sm">
+          <caption class="sr-only"><%= pl.name %> snow facts</caption>
+          <tbody class="divide-y divide-slate-800">
+            <% pl.facts.each do |f| %><tr><th scope="row" class="px-3 py-2 text-left text-slate-400 font-normal align-top w-2/5"><%= f["label"] %></th><td class="px-3 py-2 text-slate-200"><%= f["text"] %> <%= link_to "Source", f["source"], target: "_blank", rel: "nofollow noopener", class: "text-xs text-slate-400 underline" %></td></tr><% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+
+    <% if pl.road %>
+      <h2 class="text-xl font-bold mb-3">Driving in <%= pl.name %> in snow</h2>
+      <p class="text-slate-300 mb-3"><%= pl.road %> <%= link_to "Source", pl.road_source, target: "_blank", rel: "nofollow noopener", class: "text-xs text-slate-400 underline" %></p>
+      <p class="mb-3"><a href="<%= pl.road_conditions_url %>" target="_blank" rel="noopener" class="inline-block bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 font-semibold"><%= pl.road_conditions_label || "Road conditions" %> ↗</a><% if pl.webcams_page %> <a href="<%= pl.webcams_page %>" target="_blank" rel="noopener" class="inline-block mt-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-lg px-4 py-2 font-semibold"><%= pl.webcams_label %> ↗</a><% end %></p>
+      <% if (hws = Highway.for_place(pl)).any? %><p class="text-slate-300 mb-8">Driving to the mountains? <%= safe_join(hws.map { |h| link_to("#{h.title_name} road conditions and snow forecast", h.path, class: "text-cyan-300 underline underline-offset-2") }, " · ") %></p><% else %><div class="mb-8"></div><% end %>
+    <% end %>
+
+    <%= render "shared/faq", faqs: faqs, heading: "#{pl.short_name} snow: quick answers" %>
+
+    <h2 class="text-lg font-bold mb-2">Snow forecasts for other cities</h2>
+    <p class="text-sm mb-8"><%= safe_join(SnowPlace.cities.reject { |c| c.slug == pl.slug }.map { |c| link_to(c.short_name, c.path, class: "text-cyan-300 underline underline-offset-2") }, " · ") %> · <%= link_to "All city snow forecasts", "/city-snow-forecasts", class: "text-cyan-300 underline underline-offset-2" %></p>
+
+    <h2 class="text-lg font-bold mb-2">Sources</h2>
+    <ul class="text-xs text-slate-400 space-y-1 break-all"><% pl.sources.each do |s| %><li><%= link_to s.sub(%r{\Ahttps?://(www\.)?}, ""), s, target: "_blank", rel: "nofollow noopener", class: "underline" %></li><% end %></ul>
+  </main>
+</div>
