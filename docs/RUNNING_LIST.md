@@ -9,7 +9,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 **Focus from 12/8 (J): all effort on growth** (search and AI traffic, app installs, signups, crews spreading). Parked: Stripe web checkout for Plus (A5b; revisit at about 100+ Plus sales a month) and any desktop app (the website covers desktop).
 
 ## Now (this week)
-- **Measured new snow, follow-ups (12/12).** Shipped 6f3d081: hourly SNOTEL gains drive "last 24/48 hours" and the 5 AM alert (model said 0.7" at Vail, board said 7"). Next: (1) a "most new snow, last 24 hours (measured)" strip on the home page (guard: approval, ask Justin); (2) 13 resorts on SNOTEL aren't approved stations yet, and Breckenridge and Keystone have none, so find stations for them; (3) East resorts use NOAA co-op daily reports, not hourly; (4) /where-is-it-snowing's "just fell" list now uses measured numbers through Resort.recent_totals (no template edit, so the 12/15 measurement isn't touched).
+- **Measured new snow, follow-ups (12/12).** Shipped 6f3d081: hourly SNOTEL gains drive "last 24/48 hours" and the 5 AM alert (model said 0.7" at Vail, board said 7"). Next: (1) home page list shipped 12/12 with Justin's OK; (2) 13 resorts on SNOTEL aren't approved stations yet, and Breckenridge and Keystone have none, so find stations for them; (3) East resorts use NOAA co-op daily reports, not hourly; (4) /where-is-it-snowing's "just fell" list now uses measured numbers through Resort.recent_totals (no template edit, so the 12/15 measurement isn't touched).
 
 | # | What | Owner | Status |
 |---|---|---|---|
