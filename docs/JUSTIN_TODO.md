@@ -1,19 +1,17 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 
-## Today (from the growth lead, Sat 12/12)
+## Today (from the growth lead, Sun 12/13)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-12.md, also in jm Drafts).
-Goal: 117 of 1,000 (App Store count fixed to first-time downloads: 27, not 85). Checkpoint Mon 12/14: 200, we'll miss it. Need 46 a day, doing about 8.
-Flags in focus.md: 21 crews made in one hour on 12/11 (maybe a bot or test), and Bing sent 0 pages two days running.
-- [ ] **Google Play: new icon (12/12, about 5 min).** 1) Play Console > Grow users > Store presence > Main store listing > App icon: upload `docs/store-assets/play-icon-512.png` (the new cyan peak). Save, then send for review. 2) Android 2.1.0 (6) has the new launcher icon and splash, plus the alerts and powder-list fixes from 12/11. Upload `mobile/android/app/build/outputs/bundle/release/app-release.aab` (built 12/12) to Production. Or tell Claude to do both in Chrome.
-- [ ] **Send Steve's reply today (1 min).** The Mammoth Snowman wrote "Tell me more..." The reply is in jm Drafts, same thread.
-- [ ] **Josh Fox's take on Mad River Glen (5 min).** He said yes. snowway.app/admin/forecasters, new take: name Joshua Fox, outlet Mad River Glen Weather, resort mad-river-glen, posted 12/9, link https://madriverglenweather.blogspot.com/2026/12/big-rain-event-for-monday-doesnt-have.html , text: "Not ready to move snow or storm potential away from the late next period quite yet. This wintry looking period which begins late on Tuesday December 15th and extends through about December 20th appears to, at the very least, feature the coldest weather so far this season." Then send the "It's up" draft to Josh in jm Drafts.
-- [ ] **Sat 9am card, new caption (5 min), or reply "no social".** Image https://snowway.app/social/tip.png?slug=chase-powder , link https://snowway.app/guides/how-to-chase-powder?utm_source=instagram&utm_medium=social&utm_campaign=tip-1212 , caption: "Stevens Pass is set for 32 inches this week, and Timberline got 18 in two days. How to chase a storm: trust the 3 to 5 day forecast, book refundable, be there for first chair." Sun 9am: image https://snowway.app/social/tip.png?slug=holiday-crowds , link https://snowway.app/guides/holiday-ski-trips?utm_source=instagram&utm_medium=social&utm_campaign=tip-1213 , caption: "Skiing over the holidays? Book lessons and rentals now, ski first chair, and go midweek after New Year's if you can."
-- [ ] **Monday 12/14 morning:** send the white Christmas TV drafts (15 now), plus the 2 Cascades storm follow-ups (Kongsberger, Cascade Backcountry). Refresh the inches from /where-is-it-snowing first.
-- [x] Yesterday: all 4 follow-ups sent 12/11 (Tevin, Errol, Josh, Mammoth Snowman). Two replied the same day.
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-13.md, also in jm Drafts).
+Goal: 121 of 1,000 (about 100 without the unverified 21-crew burst). Checkpoint Mon 12/14: 200, we'll miss it by about 80. Need 49 a day, doing about 5.
+Flags in focus.md: Bing sent 0 pages three days running; loop.json shows 16 Grand Targhee signups the email list never got.
+- [ ] **Josh Fox's take on Mad River Glen (5 min).** He said yes 12/11. snowway.app/admin/forecasters, new take: name Joshua Fox, outlet Mad River Glen Weather, resort mad-river-glen, posted 12/9, link https://madriverglenweather.blogspot.com/2026/12/big-rain-event-for-monday-doesnt-have.html , text: "Not ready to move snow or storm potential away from the late next period quite yet. This wintry looking period which begins late on Tuesday December 15th and extends through about December 20th appears to, at the very least, feature the coldest weather so far this season." Then send the "it's up" draft in jm Drafts ("Re: How the Mad River Valley compares on snow days"). Stale after 12/20.
+- [ ] **Sun 9am card (2 min), or reply "no social".** Image https://snowway.app/social/tip.png?slug=holiday-crowds , link https://snowway.app/guides/holiday-ski-trips?utm_source=instagram&utm_medium=social&utm_campaign=tip-1213 , caption: "Skiing over the holidays? Book lessons and rentals now, ski first chair, and go midweek after New Year's if you can."
+- [ ] **Google Play: new icon and 2.1.0 upload (from 12/12, about 5 min).** Play Console > Store presence > Main store listing > App icon: `docs/store-assets/play-icon-512.png`. Then upload `mobile/android/app/build/outputs/bundle/release/app-release.aab` to Production. Or tell Claude to do both in Chrome.
+- [x] Sent 12/11 and 12/12: 14 white Christmas TV pitches, 17 storm/app list/rental drafts, Steve's reply, 2 Cascades follow-ups. No replies yet.
 
 ## Do now (highest payoff first)
 - [x] **Accept Apple's updated agreement (2 min):** App Store Connect > Business. Until then Apple won't let us make new custom product pages (the keyword-targeted Snow Forecast, Ski Tracker and Trips with Friends pages).

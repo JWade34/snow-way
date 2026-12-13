@@ -1,10 +1,10 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-12 (daily).
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-13 (daily).
 
 ## Why
-Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 117 (12/12, after the App Store download count was fixed to first-time downloads only). Signups beat traffic right now:
+Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/13; about 100 without the unverified 21-crew burst). Signups beat traffic right now:
 a change that turns visitors into email signups or app installs is worth more than a new page this month.
 
 ## This week (12/8 to 12/14), in order
@@ -42,6 +42,17 @@ a change that turns visitors into email signups or app installs is worth more th
    activity around them. The week before had 0 to 4 a day. Look at those Crew rows (names, members, emails, IPs if
    logged). If they are a bot or a test, remove them and add a guard (rate limit or honeypot on crew create). Until
    then the growth lead reports reach with and without them (117 vs 96).
+
+9. **Signup numbers disagree (new 12/13, check with #8).** loop.json `signups_last_week` says 25 signups, 16 of them
+   from /resorts/grand-targhee with platform `unknown`. But `audience.email_reachable` stayed at 39 to 40 all week, and
+   PostHog has 1 `email_signup` since 12/10. Find out what those 16 rows are (bot, test, unconfirmed, or a counting
+   bug) before anyone builds on the Grand Targhee number. If it's a bot, same guard as #8.
+
+10. **PNW storm this week (new 12/13).** /where-is-it-snowing at 12:04am MT 12/13: Mt. Baker 44.8", Stevens Pass 43.5",
+   Snoqualmie 40.1", Crystal 38.2" in the next 7 days. /pacific-northwest-snow-totals and the Stevens, Snoqualmie,
+   Baker and Crystal resort pages will get the visits. Make sure each shows the storm alert or calendar signup box in
+   the first third (most readers stop at 18% scroll). /pacific-northwest-snow-totals lists 9 resorts; Mt. Baker has no
+   station there, so a reader looking for Baker finds nothing. Worth a line pointing to its forecast.
 
 Done since 12/8: winter town pages got the calendar box after the short answer (12/9, measure 12/16).
 

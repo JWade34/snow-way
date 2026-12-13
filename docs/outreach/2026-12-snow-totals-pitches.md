@@ -66,6 +66,22 @@ Contacts: see the table below once the research is done.
 | Carter Williams | KSL | newsroom only (news@ksl.com, unverified) | Writes Utah storm totals |
 | Alexander Kirk | 9NEWS | newstips@9news.com or form | Wrote "how much snow has fallen" Feb 2026 |
 | Desk addresses | Summit Daily / Aspen Times / Tahoe Daily Tribune | news@summitdaily.com, mail@aspentimes.com, editor@tahoedailytribune.com | Unsigned totals stories |
+### Pacific Northwest storm reporters (researched 12/13, not drafted yet)
+Use /pacific-northwest-snow-totals. It has 9 stations: Snoqualmie, Hoodoo, Mission Ridge, White Pass, Stevens Pass,
+Mt. Hood Meadows, Timberline, Crystal, Mt. Spokane. No station for Mt. Baker or Mt. Bachelor, so for Baker and Bend
+lead with the 7-day forecast from /where-is-it-snowing instead. Draft the morning a PNW resort hits 6"+ in 24 hours.
+| Name | Outlet | Contact | Note (source) |
+|---|---|---|---|
+| Michael Wright | Spokesman-Review | michaelw@spokesman.com | "More Inland Northwest ski hills opening this weekend; Mt. Spokane still waiting", Dec 11, 2026 (spokesman.com/stories/2026/dec/11/more-inland-northwest-ski-hills-to-open-this-weeke/). Best fit |
+| Thomas Clouse | Spokesman-Review | tomc@spokesman.com | Mt. Spokane snow story Dec 29, 2025. Send only one per outlet per storm: Wright first |
+| Julia Tellman | Cascadia Daily News (Bellingham) | juliatellman@cascadiadaily.com | Mt. Baker opening story Dec 17, 2025 (cascadiadaily.com/2025/dec/17/...). Baker has no station: use the forecast |
+| Noemi Arellano-Summer | Bend Bulletin | noemi.arellano-summer@bendbulletin.com | Mt. Bachelor opening stories Nov 30 and Dec 7, 2026. Hoodoo is the only Central Oregon station |
+| Kathryn Styer Martinez | OPB Bend (radio) | ksmartinez@opb.org | Bachelor snow story Dec 19, 2025 (opb.org/author/kathryn-styer-martinez) |
+| Rachel Saslow | Willamette Week | rsaslow@wweek.com | "Oregon Ski Resorts Are Off to a Slow Start", Dec 15, 2025 (Mt. Hood) |
+| Loren Benoit | Wenatchee World | loren.benoit@wenatcheeworld.com | Mission Ridge opening story Nov 26, 2025 |
+| Nathan Wilson | Columbia Gorge News (Hood River) | info@gorgenews.com (desk; ask to forward) | Meadows story Apr 7, 2026 |
+PNW gaps: Seattle Times, OregonLive, Bellingham Herald, Yakima Herald, Everett Herald (sites blocked or no byline email).
+
 Gaps: no named storm reporter found yet at Denver Post, Denverite, Axios Denver or SLC, Deseret News, Seattle Times.
 
 ### Ski app lists
