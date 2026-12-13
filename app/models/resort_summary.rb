@@ -157,8 +157,10 @@ class ResortSummary
 
     parts = []
     if total > 0
-      parts << "As of #{long_date(as_of)}, #{resort.name} is forecast to get #{inches(total)} of snow at mid-mountain over the next 7 days#{summit_note}, " \
-               "ranking ##{rank} of #{ranked_count} #{resort.market_label} ski resorts SnowWay tracks."
+      # "SnowWay" sits inside the quotable sentence so AI answers that lift it carry the name, and "forecast ... still to
+      # fall" keeps them from reporting it as snow that already fell (Perplexity did, 12/13).
+      parts << "As of #{long_date(as_of)}, #{resort.name} ranks ##{rank} of #{ranked_count} #{resort.market_label} ski resorts in SnowWay's snow forecast ranking, " \
+               "with #{inches(total)} of new snow forecast to fall at mid-mountain over the next 7 days#{summit_note}."
       parts << "The biggest day is #{day_label(biggest_day.forecast_date)} with #{inches(biggest_day.snowfall_inches)}." if biggest_day
     else
       parts << "As of #{long_date(as_of)}, #{resort.name} has no new snow in the forecast for the next 7 days."
@@ -166,7 +168,7 @@ class ResortSummary
         parts << "It's in the Southern Hemisphere, where the ski season runs roughly June to October."
       end
     end
-    parts << "It picked up #{inches(recent)} in the last 48 hours." if recent > 0
+    parts << "Already fallen: #{inches(recent)} of new snow in the last 48 hours#{measured_note}." if recent > 0
     parts << conditions_sentence if conditions_sentence
     parts << status_sentence if status_sentence
     parts.join(" ")

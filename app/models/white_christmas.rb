@@ -70,7 +70,7 @@ module WhiteChristmas
   def answer
     st = stations
     sure = every_year_deep.map { |r| r.resort.name }
-    "At #{rows.size} western ski resorts with USDA snow stations, Christmas is almost always white: #{every_year_white} of #{st.size} " \
+    "SnowWay's count of #{rows.size} western ski resorts with USDA snow stations shows Christmas is almost always white: #{every_year_white} of #{st.size} " \
       "stations had snow on the ground every Christmas from #{first_year} to #{last_year}. A deep Christmas is less certain: the average resort had " \
       "#{DEEP}+ inches on December 25 in #{avg(st, :deep)}% of years, and new snow fell on Christmas Eve or Christmas Day in #{avg(st, :fresh)}% of years. " \
       "The surest bets#{sure.size > 1 ? " were" : " was"} #{sure.first(5).to_sentence}#{sure.size > 5 ? " and #{sure.size - 5} more" : ""}, with #{DEEP}+ inches every Christmas."

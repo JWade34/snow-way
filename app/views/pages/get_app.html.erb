@@ -4,7 +4,9 @@
 <% store = AppLinks.app_store_url(email ? "em-#{email.tr("_", "-")}" : "web-apppage") %>
 <% play = AppLinks.play_store_url(email ? "em-#{email.tr("_", "-")}" : "web-apppage") %>
 <% rated = (a = SkiApp.snowway) && a.rating && a.ratings_count.to_i >= 5 ? a : nil %>
+<% definition = "SnowWay is a free ski snow forecast app for iPhone and Android. It ranks #{n} ski resorts by the next 7 days of forecast snow, sends a powder alert when a big storm lines up at your mountain, tracks your ski day and plans trips with your crew. No account needed." %>
 <% faqs = [
+     { question: "What is SnowWay?", answer: definition },
      { question: "Is there a SnowWay app?",
        answer: store ? "Yes. SnowWay is a free app for iPhone on the App Store (SnowWay: Ski Snow Forecast) and for Android on Google Play (SnowWay: Ski Snow Forecasts), with powder alerts, a ski tracker, crew trips and widgets. On a computer, it installs straight from the browser: open snowway.app in Chrome and tap Install app." : "Yes. SnowWay installs straight from your browser, with no app store needed. On iPhone, open snowway.app in Safari, tap Share, then Add to Home Screen. On Android, open it in Chrome and tap Install app. It's free." },
      { question: "What is the best free snow forecast app?",
@@ -15,6 +17,10 @@
        answer: "The app tracks your ski day (runs, vertical and top speed, on the trail map), plans crew trips with friends, sends powder alerts and adds home screen widgets. On iPhone it also shows your day live on the Lock Screen and has Siri and an Apple Watch app. On Android your day shows live in your notifications." },
      { question: "Can the SnowWay app send powder alerts?",
        answer: "Yes, free. In the app, pick your mountains and SnowWay notifies you when a big storm lines up, a few times a season. On the web it works in Chrome, Edge and Firefox, on Android, and in Safari on a Mac." },
+     { question: "What is the best app for planning a ski trip with friends?",
+       answer: "SnowWay Crews is free: start a crew, share one link in the group chat, and everyone adds their Epic, Ikon, Indy or Mountain Collective pass. SnowWay then shows which resorts you can all ski, ranked by the snow coming this week, and lets the crew pick dates. It works on the web and in the SnowWay app for iPhone and Android." },
+     { question: "Is there an app that shows where it's snowing right now?",
+       answer: "Yes. SnowWay ranks #{n} ski resorts by the next 7 days of forecast snow, updated every 6 hours, and lists measured new snow from the last 24 hours. Its snow map and the where-is-it-snowing page show the same ranking on the web, and the app adds powder alerts when a big storm is coming." },
      { question: "Is SnowWay on Android?",
        answer: "Yes. SnowWay is free on Google Play (SnowWay: Ski Snow Forecasts), with the forecasts, resort rankings, powder alerts, the ski tracker, crew trips and home screen widgets. No account needed." }
    ] %>
@@ -30,6 +36,10 @@
             "offers" => { "@type" => "Offer", "price" => "0", "priceCurrency" => "USD" }, "publisher" => { "@id" => "https://snowway.app/#organization" } }
             .merge(rated ? { "aggregateRating" => { "@type" => "AggregateRating", "ratingValue" => rated.rating, "ratingCount" => rated.ratings_count } } : {})
         end),
+        { "@type" => "MobileApplication", "@id" => "https://snowway.app/app#android", "name" => "SnowWay: Ski Snow Forecasts", "alternateName" => [ "SnowWay", "Snow Way" ],
+          "operatingSystem" => "Android", "applicationCategory" => "WeatherApplication", "installUrl" => AppLinks.play_store_url, "downloadUrl" => AppLinks.play_store_url, "url" => absolute_url(get_app_path),
+          "description" => "Ski resorts ranked by the next 7 days of snow, powder alerts, ski day tracking and crew trips. Free, no account.",
+          "offers" => { "@type" => "Offer", "price" => "0", "priceCurrency" => "USD" }, "publisher" => { "@id" => "https://snowway.app/#organization" } },
         { "@type" => "WebApplication", "name" => "SnowWay", "url" => "https://snowway.app/", "applicationCategory" => "WeatherApplication",
           "operatingSystem" => "iOS, Android, Windows, macOS", "browserRequirements" => "Requires a modern web browser",
           "description" => "Ski resorts ranked by the next 7 days of snow, with forecasts and snow reports for #{n} resorts.",
@@ -93,6 +103,7 @@
     </section>
 
     <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-32 md:pt-40 pb-6" aria-labelledby="inside">
+      <p class="tldr text-slate-200 text-lg leading-relaxed max-w-3xl mb-8"><%= definition %></p>
       <h2 id="inside" class="text-2xl md:text-3xl font-extrabold mb-2">What's inside</h2>
       <p class="text-slate-400 mb-5">Swipe through the app.</p>
       <ul class="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-4 px-4 sm:mx-0 sm:px-0">

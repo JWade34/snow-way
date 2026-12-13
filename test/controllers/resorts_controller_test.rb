@@ -12,7 +12,7 @@ class ResortsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "title", /Vail Snow Report, Weather & 14-Day Forecast/
     assert_select "h1", /Snow Report, Weather & Forecast/
-    assert_select "section", /ranking #2 of 3/
+    assert_select "section", /ranks #2 of 3/
     assert_select "a[href=?]", resort_path(resorts(:breckenridge))
 
     ld = css_select('script[type="application/ld+json"]').map { |s| JSON.parse(s.text) }

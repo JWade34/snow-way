@@ -55,7 +55,7 @@
 <% faqs << { question: "How is snowpack measured?",
              answer: "Most western ski resort snowpack numbers come from USDA NRCS SNOTEL stations. Each one has a snow pillow that weighs the snow to get its water content (snow water equivalent) and a sonic sensor that measures snow depth. They report automatically every day. In the East and Canada, SnowWay uses NOAA co-op and CoCoRaHS observers, who measure snow on the ground with a ruler each morning." } %>
 
-<% leader_sentence = top ? "#{top.resort.name} has the deepest ski resort snowpack: #{top.depth_in.round} inches at the #{top.station_name} SNOTEL station#{top.swe_in ? " (#{number_with_precision(top.swe_in, precision: 1)} in of snow water)" : ""}" : nil %>
+<% leader_sentence = top ? "#{top.resort.name} has the deepest ski resort snowpack SnowWay tracks: #{top.depth_in.round} inches at the #{top.station_name} SNOTEL station#{top.swe_in ? " (#{number_with_precision(top.swe_in, precision: 1)} in of snow water)" : ""}" : nil %>
 <% content_for(:title, fit_title("Ski Resort Snowpack Today: Snow Depth and Snow Water by Resort | SnowWay", "Ski Resort Snowpack Today: Snow Depth and Snow Water | SnowWay", "Ski Resort Snowpack Today | SnowWay")) %>
 <% content_for(:description, top ? "As of #{short_day}, #{leader_sentence}. Snow depth, snow water and 24-hour new snow at #{r.rows.size} ski resorts by state, from USDA SNOTEL." : "Snow depth and snow water at ski resorts by state, from USDA SNOTEL and NOAA stations, updated every morning.") %>
 <% content_for(:head) do %>

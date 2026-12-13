@@ -25,7 +25,7 @@ class SnowpackPageTest < ActionDispatch::IntegrationTest
     get snowpack_url
     assert_response :success
     # The NOAA reading is deeper but is never ranked with SNOTEL: Vail leads.
-    assert_select ".tldr", /Vail has the deepest ski resort snowpack: 34 inches at the Vail Mountain SNOTEL station/
+    assert_select ".tldr", /Vail has the deepest ski resort snowpack SnowWay tracks: 34 inches at the Vail Mountain SNOTEL station/
     assert_select "#colorado h2", "Colorado snowpack today"
     assert_select "#alaska h2", "Alaska snowpack today"
     assert_select "#colorado tbody tr", 2

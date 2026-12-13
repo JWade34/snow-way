@@ -22,7 +22,13 @@ class WeekendForecast
   def initialize(today = Date.current, region: nil)
     @today = today
     @region = region if REGIONS.key?(region)
-    friday = today.wday.between?(1, 4) ? today + (5 - today.wday) : today - ((today.wday - 5) % 7)
+    # Monday to Thursday: the coming weekend. Friday and Saturday: this one. Sunday: next weekend, because by Sunday
+    # "this weekend" searches (and AI answers, checked 12/13) mean the next one, and only one day of this one is left.
+    friday = case today.wday
+             when 1..4 then today + (5 - today.wday)
+             when 0 then today + 5
+             else today - (today.wday - 5)
+             end
     @days = (friday..(friday + 2)).to_a
   end
 
@@ -68,7 +74,7 @@ class WeekendForecast
     where = regional? ? "#{place_adj} ski resort" : "North American ski resort"
     return "As of #{date_label}, no #{where} SnowWay tracks has snow in the forecast for this weekend (#{label}). Check back: the forecast updates every 6 hours." unless top
     runners = ranked[1..2].select { |r| total(r) > 0 }
-    "As of #{date_label}, #{top.name} in #{top.state_province} leads #{regional? ? "#{place}'s" : "the"} weekend ski forecast with #{fmt(total(top))} of snow expected Friday through Sunday (#{label})" \
+    "As of #{date_label}, #{top.name} in #{top.state_province} leads SnowWay's #{regional? ? "#{place} " : ""}weekend ski forecast with #{fmt(total(top))} of snow expected Friday through Sunday (#{label})" \
       "#{runners.any? ? ", followed by #{runners.map { |r| "#{r.name} (#{fmt(total(r))})" }.to_sentence}" : ""}. " \
       "#{snowing.size} of #{resorts.size} #{regional? ? "#{place_adj} resorts SnowWay tracks" : "North American resorts"} #{snowing.size == 1 ? "has" : "have"} snow in the weekend forecast."
   end
