@@ -27,6 +27,7 @@
       <section class="mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
         <p class="text-slate-200 leading-relaxed"><%= meta[:faqs].first[:answer] %></p>
         <p class="text-slate-400 text-xs mt-3">Updated <%= updated_label(r.updated_at) %> · Forecasts refresh every 6 hours · <a href="#how" class="underline underline-offset-2">How this works</a></p>
+        <p class="text-slate-400 text-sm mt-1">As used in <a href="https://www.bostonglobe.com/2026/12/02/metro/new-england-ski-season-snow-forecast/" class="underline underline-offset-2">The Boston Globe's ski forecast column</a> (Dec 2, 2026). Free to use with a link back.</p>
       </section>
 
       <% if (lead = r.leader) %>
