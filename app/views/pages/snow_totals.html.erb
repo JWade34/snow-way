@@ -57,16 +57,40 @@
         </table>
       </div>
     <% end %>
-    <p class="text-slate-400 text-sm mb-10">New snow is the rise in the station's snow depth over each period, checked against its precipitation gauge. Snow settles as it piles up, so station numbers usually read a little lower than the resort's snow board. For a 7-day outlook, see <%= link_to "where it's snowing", where_is_it_snowing_path, class: "text-cyan-300 underline underline-offset-2" %>.</p>
+    <p class="text-slate-400 text-sm mb-10">New snow is the rise in the station's snow depth over each period, checked against its precipitation gauge. Snow settles as it piles up, so station numbers usually read a little lower than the resort's snow board. For a 7-day outlook, see <%= link_to "where it's snowing", where_is_it_snowing_path, class: "text-cyan-300 underline underline-offset-2" %>.<% if t.regional? && (est = t.unmeasured_estimates).any? %> No station yet at <%= est.first(2).map { |e| e.resort.name }.to_sentence %><%= " and #{est.size - 2} more" if est.size > 2 %>: <%= link_to "see their estimates", "#no-station", class: "text-cyan-300 underline underline-offset-2" %>.<% end %></p>
 
     <%= render "shared/alert_form", bonus: true, heading: "Get an email when a big storm lines up" %>
 
+    <% if t.regional? && (est = t.unmeasured_estimates).any? %>
+      <section aria-labelledby="no-station" class="mb-10">
+        <h2 id="no-station" class="text-lg font-bold mb-2 scroll-mt-20"><%= t.place_adj %> resorts with no station yet: estimated snow</h2>
+        <p class="text-slate-300 text-sm mb-3">These resorts have no snow station we trust, so they aren't in the measured table above. Here is the weather model's estimate instead (Open-Meteo, mid-mountain), snowiest week ahead first.</p>
+        <div class="overflow-x-auto border border-slate-700 rounded-xl">
+          <table class="w-full text-sm">
+            <caption class="sr-only"><%= t.place_adj %> ski resorts without a snow station: estimated snow, last 48 hours and next 7 days</caption>
+            <thead class="bg-slate-800/70 text-slate-300 text-left">
+              <tr>
+                <th scope="col" class="px-3 py-2 font-semibold">Resort</th>
+                <th scope="col" class="px-2 py-2 font-semibold text-right">Last 48 hr <span class="font-normal text-slate-400">(est.)</span></th>
+                <th scope="col" class="px-3 py-2 font-semibold text-right">Next 7 days</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800">
+              <% est.each do |e| %>
+                <tr class="hover:bg-slate-800/40">
+                  <th scope="row" class="px-3 py-2 text-left font-normal"><%= link_to e.resort.name, resort_path(e.resort), class: "font-semibold text-white hover:text-cyan-300 underline-offset-2 hover:underline" %><span class="block text-xs text-slate-400"><%= e.resort.state_province %></span></th>
+                  <td class="px-2 py-2 text-right text-slate-300"><%= e.last48 ? t.fmt(e.last48) : "n/a" %></td>
+                  <td class="px-3 py-2 text-right font-bold text-cyan-300"><%= e.next7 ? t.fmt(e.next7) : "n/a" %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    <% end %>
+
     <h2 class="text-lg font-bold mb-2">Snow totals by region</h2>
     <p class="text-sm mb-10"><%= safe_join(([ ([ "All western resorts", snow_totals_path ] if t.regional?) ].compact + SnowTotals::REGIONS.reject { |k, _| k == t.region }.map { |k, (name, _, _)| [ name.delete_prefix("the "), regional_snow_totals_path(k) ] }).map { |l, h| link_to(l, h, class: "text-cyan-300 underline underline-offset-2") }, " · ") %></p>
-
-    <% if t.unmeasured.any? && t.regional? %>
-      <p class="text-slate-400 text-sm mb-10">Not measured here yet (no station we trust): <%= safe_join(t.unmeasured.sort_by(&:name).map { |r| link_to(r.name, resort_path(r), class: "underline underline-offset-2 hover:text-cyan-300") }, ", ") %>.</p>
-    <% end %>
 
     <%= render "shared/faq", faqs: faqs, heading: "Snow totals: quick answers" %>
     <%= render "shared/cite_this", title: heading, url: "https://snowway.app#{t.path}" %>

@@ -27,6 +27,21 @@ class SnowTotals
   end
 
   def unmeasured = resorts - ranked
+
+  # Resorts with no trusted station, with what we do know: the weather model's last 48 hours and next 7 days, snowiest
+  # forecast first. So a reader looking for Mt. Baker or Breckenridge still finds a number, labeled as an estimate.
+  Estimate = Struct.new(:resort, :last48, :next7)
+
+  def unmeasured_estimates
+    @unmeasured_estimates ||= begin
+      ids = unmeasured.map(&:id)
+      ahead = Resort.projected_totals.slice(*ids)
+      back = SnowForecast.where(resort_id: ids, forecast_date: (Date.current - 2)..(Date.current - 1))
+        .group(:resort_id).sum(:snowfall_inches)
+      unmeasured.map { |r| Estimate.new(r, back[r.id]&.to_f&.round(1), ahead[r.id]) }
+        .sort_by { |e| [ -e.next7.to_f, e.resort.name ] }
+    end
+  end
   def snowed = ranked.select { |r| r.measured_24h_in.to_f >= 1 }
   def updated_at = ranked.map(&:measured_at).max
 
@@ -60,7 +75,7 @@ class SnowTotals
     list << { question: "Where do these snow totals come from?",
               answer: "From USDA NRCS SNOTEL stations: automated snow sensors on or near each mountain that report every hour. SnowWay picked one station per resort, checked for distance and elevation. New snow is the rise in snow depth over the period. Snow settles as it piles up, so these numbers usually read a little lower than the resort's own snow board." }
     list << { question: "Why is my resort missing?",
-              answer: "Only resorts with a station we trust are ranked. #{unmeasured.size} #{place_adj} resorts don't have one yet, so they're not listed. Their resort pages still show the weather-model estimate." }
+              answer: "Only resorts with a station we trust are ranked. #{unmeasured.size} #{place_adj} resorts don't have one yet#{" (including #{unmeasured_estimates.first(2).map { |e| e.resort.name }.to_sentence})" if regional? && unmeasured.any?}, so they're not in the measured table. #{regional? && unmeasured.any? ? "This page lists them separately with the weather model's estimate for the last 48 hours and the next 7 days." : "Their resort pages still show the weather-model estimate."}" }
     list
   end
 end
