@@ -20,6 +20,9 @@
   <% faqs << { question: "What month has the most powder days at #{@resort.name}?", answer: "#{month_name.(best_m)}. In a typical #{month_name.(best_m)}, #{@resort.name} gets 1 inch or more of fresh snow on about #{best_v}% of days (roughly #{(best_v * Time.days_in_month(best_m, 2026) / 100.0).round} days), #{odds_basis}." } %>
 <% end %>
 <% faqs << { question: "Is #{@resort.name} getting snow right now?", answer: @summary.answer } %>
+<% so_far = @summary.season_so_far %>
+<% season_label = Date.current.month >= 7 ? "#{Date.current.year}-#{(Date.current.year + 1) % 100}" : "#{Date.current.year - 1}-#{Date.current.year % 100}" %>
+<% faqs << { question: "How is the snow at #{@resort.name} this season?", answer: "As of #{Date.current.strftime("%B %-d, %Y")}: #{so_far}" } if so_far %>
 
 <%# Searchers ask "X ski season" and "does X have snow in December" (loop.json page_queries, 12/11), so the title names
     the season and, in season, the snippet answers this month first. %>
@@ -48,6 +51,13 @@
     <section class="mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed"><%= faqs.first[:answer] %></p>
     </section>
+    <% if so_far %>
+      <section class="mb-8 border border-cyan-800/60 bg-cyan-950/20 rounded-xl p-5" aria-labelledby="season-so-far">
+        <h2 id="season-so-far" class="text-lg font-bold mb-2"><%= @resort.name %> this season so far (<%= season_label %>)</h2>
+        <p class="text-slate-200 leading-relaxed"><span class="text-slate-400"><%= Date.current.strftime("%B %-d") %>:</span> <%= so_far %></p>
+        <p class="mt-2 text-sm"><%= link_to "Full #{@resort.name} snow report and 14-day forecast", resort_path(@resort), class: "text-cyan-300 underline" %></p>
+      </section>
+    <% end %>
 
     <% if top3.any? %>
       <h2 class="text-xl font-bold mb-2"><%= @resort.name %> snowfall by month</h2>

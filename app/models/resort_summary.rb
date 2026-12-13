@@ -184,6 +184,26 @@ class ResortSummary
     end
   end
 
+  # "This season so far" for the best-time page, which gets searched all season but only answered typical months: is
+  # it open, the measured snowpack against NRCS's median for the date, the last week and the next. nil without data.
+  def season_so_far
+    parts = []
+    parts << status_sentence if status_sentence
+    if (row = SnowpackReport.for(resort, as_of)) && row.depth_in
+      line = "The #{row.station_name.to_s.titleize} station measured #{inches(row.depth_in)} of snow on the ground on #{short_date(row.observed_on)}"
+      line += (pct = row.pct_of_median) ? ", with #{pct}% of the median snow water for the date (USDA NRCS)." : "."
+      parts << line
+    end
+    if (week = last_7_days) && week > 0
+      parts << "#{resort.name} got about #{inches(week)} of snow in the last 7 days."
+    end
+    if has_forecast?
+      parts << (total > 0 ? "Another #{inches(total)} is forecast over the next 7 days." : "No new snow is in the 7-day forecast.")
+    end
+    return if parts.size < 2
+    parts.join(" ")
+  end
+
   # One dated, quotable line for "[resort] snow report" and "is [resort] open": season status, measured snow on the
   # ground, new snow, the 7-day total and the biggest day. Each part shows only when we have it; nil without a forecast.
   def snow_report_today

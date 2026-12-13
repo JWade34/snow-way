@@ -32,6 +32,8 @@ class NativePlanApiTest < ActionDispatch::IntegrationTest
       alyeska = resorts(:alyeska)
       far_south = Resort.create!(name: "Cerro Test", slug: "cerro-test", state_province: "Tierra del Fuego", country: "Argentina",
                                  latitude: -54.7, longitude: -68.0, nearest_airport_code: "USH", opening_status: "opened", opening_date: Date.new(2026, 6, 15))
+      # Fixture forecasts are dated from the real today, which can land inside this trip; start clean.
+      SnowForecast.where(resort: [ @vail, alyeska ]).delete_all
       [ @vail, alyeska, far_south ].each { |r| r.snow_forecasts.create!(forecast_date: starts, snowfall_inches: 6) }
       @vail.update!(opening_status: "opened", opening_date: Date.new(2026, 11, 20))
       alyeska.update!(opening_status: "opened", opening_date: Date.new(2026, 11, 28))

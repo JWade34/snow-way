@@ -1,11 +1,24 @@
+<%# The next blackout window, counted from today, so the page answers "can I use my pass this weekend" mid-season.
+    Same sourced dates as the table below. %>
+<% windows = [
+     [ "Christmas week", { "Ikon Base and Session" => [ Date.new(2026, 12, 26), Date.new(2026, 12, 30) ], "Epic Local and Epic Day" => [ Date.new(2026, 12, 26), Date.new(2026, 12, 31) ], "Indy Base (resorts that chose it)" => [ Date.new(2026, 12, 19), Date.new(2027, 1, 3) ] } ],
+     [ "MLK weekend", { "Ikon Base and Session" => [ Date.new(2027, 1, 16), Date.new(2027, 1, 17) ], "Epic Local and Epic Day" => [ Date.new(2027, 1, 16), Date.new(2027, 1, 16) ], "Indy Base (resorts that chose it)" => [ Date.new(2027, 1, 16), Date.new(2027, 1, 18) ] } ],
+     [ "Presidents' Day weekend", { "Ikon Base and Session" => [ Date.new(2027, 2, 13), Date.new(2027, 2, 14) ], "Epic Local and Epic Day" => [ Date.new(2027, 2, 13), Date.new(2027, 2, 14) ], "Indy Base (resorts that chose it)" => [ Date.new(2027, 2, 13), Date.new(2027, 2, 15) ] } ]
+   ] %>
+<% today = Date.current %>
+<% next_window = windows.find { |_, passes| passes.values.any? { |_, last| last >= today } } %>
+<% span = ->(a, b) { a == b ? a.strftime("%B %-d") : (a.month == b.month ? "#{a.strftime("%B %-d")} to #{b.day}" : "#{a.strftime("%B %-d")} to #{b.strftime("%B %-d")}") } %>
+<% away = ->(a, b) { today.between?(a, b) ? "happening now" : (a > today ? "#{(a - today).to_i} days away" : nil) } %>
+<% next_line = next_window && "Next blackout days: #{next_window[0]}. " + next_window[1].filter_map { |pass, (a, b)| next if b < today; "#{pass}: #{span.(a, b)} (#{away.(a, b)})" }.join("; ") + "." %>
 <% checked = Date.new(2026, 11, 24) %>
 <% src = { ikon: "https://www.ikonpass.com/en/shop-passes/ikon-base-pass", abasin: "https://www.arapahoebasin.com/pass-benefits-26-27/", zr: "https://www.zrankings.com/articles/ikon-pass-blackout-dates",
            epic: "https://www.epicpass.com/info/peak-restricted-dates.aspx", vr: "https://news.vailresorts.com/2026-11-16-How-to-Save-on-Your-Ski-Season-Before-Epic-Passes-Go-Off-Sale-After-December-6",
            indy: "https://www.indyskipass.com/blackout-dates-reservations", mc: "https://mountaincollective.com", session: "https://www.ikonpass.com/en/shop-passes/ikon-session-pass" } %>
 <% faqs = [] %>
+<% faqs << { question: "When are the next ski pass blackout dates?", answer: "As of #{today.strftime("%B %-d, %Y")}: #{next_line}" } if next_line %>
 <% faqs << { question: "What are the Ikon Base Pass blackout dates for 2026-27?", answer: "December 26 to 30, 2026, January 16 to 17, 2027 (MLK weekend) and February 13 to 14, 2027 (Presidents' Day weekend). Ikon says they apply at select destinations, not everywhere: Arapahoe Basin says it has no blackout dates for Base holders, and ZRankings lists Copper, Winter Park, Eldora, Snowshoe and Tremblant as open to Base holders on those days too." } %>
 <% faqs << { question: "What are the Epic Local Pass blackout dates for 2026-27?", answer: "November 27 to 28 and December 26 to 31, 2026, January 16, 2027 and February 13 to 14, 2027. They apply only at Vail, Beaver Creek, Whistler Blackcomb, Park City, Heavenly, Northstar, Kirkwood, Stowe and Verbier. Breckenridge, Keystone and Crested Butte have no peak-date limits on the Epic Local Pass." } %>
-<% faqs << { question: "Does the Epic Day Pass have blackout dates?", answer: "Yes, unless you buy the version that includes peak dates. The standard Epic Day Pass can't be used November 27 to 28, December 26 to 31, January 16 or February 13 to 14 at any resort. Epic Day Passes are sold until December 6, 2026." } %>
+<% faqs << { question: "Does the Epic Day Pass have blackout dates?", answer: "Yes, unless you buy the version that includes peak dates. The standard Epic Day Pass can't be used November 27 to 28, December 26 to 31, January 16 or February 13 to 14 at any resort. Epic Day Pass sales ended December 6, 2026." } %>
 <% faqs << { question: "What are the Indy Pass blackout dates for 2026-27?", answer: "Each Indy Base resort picks its own from these windows: December 19, 2026 to January 3, 2027, MLK weekend (January 16 to 18), Presidents' weekend (February 13 to 15) and peak Saturdays or Sundays from January 9 to March 7. The Indy+ Pass has no blackout dates." } %>
 <% faqs << { question: "Do the full Epic Pass, Ikon Pass or Mountain Collective have blackout dates?", answer: "No. The full Epic Pass and full Ikon Pass have no blackout dates, and Mountain Collective says it has none. Some resorts still require reservations, such as Jackson Hole and Deer Valley on the Ikon Pass." } %>
 <% faqs << { question: "Where can I ski on blackout days with a base or local pass?", answer: "With an Ikon Base Pass: Arapahoe Basin (confirmed by the resort), and reportedly Copper, Winter Park, Eldora, Snowshoe and Tremblant. With an Epic Local Pass: Breckenridge, Keystone and Crested Butte. With an Indy Base Pass over Christmas: resorts that didn't pick that window, such as Cannon Mountain, Massanutten and Red Lodge Mountain." } %>
@@ -26,6 +39,7 @@
     <%= render "shared/byline", date: checked %>
     <section class="tldr mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed"><strong>SnowWay's short answer:</strong> the big blackout windows are Christmas week (December 26 to 30 or 31), MLK weekend (January 16 to 17) and Presidents' Day weekend (February 13 to 14). They hit the Ikon Base, Epic Local, Epic Day and Indy Base passes, but only at some resorts. The full Epic Pass, full Ikon Pass and Mountain Collective have no blackout dates.</p>
+      <% if next_line %><p class="text-cyan-200 leading-relaxed mt-3"><strong>As of <%= today.strftime("%B %-d") %>:</strong> <%= next_line %></p><% end %>
       <p class="text-slate-400 text-xs mt-3">Checked <%= checked.strftime("%B %-d, %Y") %> against ikonpass.com, epicpass.com, indyskipass.com and mountaincollective.com. Pass rules can change; confirm before you go.</p>
     </section>
 

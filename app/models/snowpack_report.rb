@@ -33,8 +33,12 @@ class SnowpackReport
 
   def self.current(today = Date.current) = new(today)
 
-  def initialize(today)
+  # One resort's row (or nil), for that resort's own pages. Reads only its observations.
+  def self.for(resort, today = Date.current) = new(today, resort: resort).rows.first
+
+  def initialize(today, resort: nil)
     @today = today
+    @resort = resort
     @rows = build_rows
   end
 
@@ -77,7 +81,9 @@ class SnowpackReport
   private
 
   def build_rows
-    obs = SnowObservation.includes(:resort).where(observed_on: (today - FRESH_DAYS - 1)..today).order(:observed_on).to_a
+    scope = SnowObservation.includes(:resort).where(observed_on: (today - FRESH_DAYS - 1)..today)
+    scope = scope.where(resort_id: @resort.id) if @resort
+    obs = scope.order(:observed_on).to_a
     obs.group_by(&:resort_id).filter_map do |_, list|
       current = list.reverse.find { |o| o.observed_on >= today - FRESH_DAYS && (o.snow_depth_in || o.swe_in) } or next
       prev = list.find { |o| o.observed_on == current.observed_on - 1 }
