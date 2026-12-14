@@ -112,6 +112,33 @@ class GrowthReport
   end
 
   # Questions from the latest AI citation check where no engine cited SnowWay, with who they cited instead.
+  # Google clicks for the searches we're built to win (12/13: impressions are padded by "alternatives to <brand>"
+  # searches that never click). Last 7 synced days vs the 7 before, per page group.
+  FOCUS_GROUPS = {
+    "region_forecast" => ->(path) { path.start_with?("/ski-resorts/") },
+    "resort_forecast" => ->(path) { path.match?(%r{\A/resorts/[^/]+\z}) },
+    "resort_weather" => ->(path) { path.match?(%r{\A/resorts/[^/]+/weather\z}) },
+    "near_me" => ->(path) { path.start_with?("/ski-resorts-near") },
+    "city_snow" => ->(path) { path.end_with?("-snow-forecast") },
+    "where_is_it_snowing" => ->(path) { path == "/where-is-it-snowing" || path == "/snow-forecast-map" }
+  }.freeze
+
+  def self.focus_clicks(through = SearchStat.where(source: "google").maximum(:date))
+    return {} unless through
+    windows = { "last_7" => (through - 6)..through, "prior_7" => (through - 13)..(through - 7) }
+    sums = windows.transform_values do |range|
+      SearchStat.pages.where(source: "google").between(range).group(:page).pluck(:page, Arel.sql("SUM(clicks)"), Arel.sql("SUM(impressions)"), Arel.sql("SUM(position * impressions)"))
+    end
+    groups = FOCUS_GROUPS.merge("all" => ->(_) { true })
+    { through: through }.merge(groups.to_h do |name, match|
+      [ name, windows.keys.to_h do |w|
+        rows = sums[w].select { |page, *| match.call(page.to_s) }
+        imps = rows.sum { |r| r[2].to_i }
+        [ w, { clicks: rows.sum { |r| r[1].to_i }, impressions: imps, position: imps.zero? ? nil : (rows.sum { |r| r[3].to_f } / imps).round(1) } ]
+      end ]
+    end)
+  end
+
   def self.citation_gaps
     AiCitationCheck.latest_run.where(error: nil).group_by(&:query).filter_map do |query, checks|
       next if checks.any?(&:cited)

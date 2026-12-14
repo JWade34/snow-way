@@ -32,6 +32,14 @@ cities:
   milwaukee: { name: Milwaukee, state: Wisconsin, lat: 43.05, lon: -87.95, near: true }
   buffalo: { name: Buffalo, state: New York, lat: 42.8864, lon: -78.8781, near: true }
   st-louis: { name: St. Louis, state: Missouri, lat: 38.6272, lon: -90.1978, near: true }
+  # 2026-12-13: "ski resorts near <city>" Dec-Jan searches (DataForSEO): Syracuse 880, Baltimore 720, Rochester 590,
+  # Madison 480, Richmond 480, Grand Rapids 480. Coordinates from the Wikipedia API, 2026-12-13.
+  syracuse: { name: Syracuse, state: New York, lat: 43.0469, lon: -76.1444, near: true }
+  baltimore: { name: Baltimore, state: Maryland, lat: 39.2894, lon: -76.6153, near: true }
+  rochester: { name: "Rochester, New York", state: New York, lat: 43.1656, lon: -77.6161, near: true }
+  madison: { name: "Madison, Wisconsin", state: Wisconsin, lat: 43.0747, lon: -89.3842, near: true }
+  richmond: { name: "Richmond, Virginia", state: Virginia, lat: 37.5408, lon: -77.4367, near: true }
+  grand-rapids: { name: Grand Rapids, state: Michigan, lat: 42.9633, lon: -85.6678, near: true }
 states:
   texas: { name: Texas, cities: [dallas, houston, austin, san-antonio] }
   florida: { name: Florida, cities: [jacksonville, orlando, tampa, miami] }

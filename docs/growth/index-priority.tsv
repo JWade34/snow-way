@@ -208,3 +208,14 @@
 /st-louis-snow-forecast	0	st louis snow forecast (volume not checked)	2026-12-11		2027-01-15
 /albuquerque-snow-forecast	0	albuquerque snow forecast (volume not checked)	2026-12-11		2027-01-15
 /reno-snow-forecast	0	reno snow forecast (volume not checked)	2026-12-11		2027-01-15
+/ski-resorts/lake-tahoe	14800	tahoe snow report (retitled 12/13 with snow forecast)	2026-12-13	33100,33100,14800,8100,1000,480,390,170,260,1600,33100,60500	2026-12-20
+/ski-resorts/colorado	18100	colorado ski report (retitled 12/13 with snow forecast)	2026-12-13	60500,49500,22200,8100,3600,880,720,390,880,4400,22200,60500	2026-12-20
+/ski-resorts/utah	9900	utah ski report (retitled 12/13 with snow forecast)	2026-12-13	33100,33100,14800,6600,880,390,170,110,140,2400,12100,33100	2026-12-20
+/resorts/mammoth-mountain	2900	mammoth snow forecast	2026-12-13	3600,8100,3600,2400,590,30,40,40,170,720,6600,9900	2026-12-20
+/resorts/park-city	2900	park city snow forecast	2026-12-13	6600,9900,2400,210,40,20,30,70,170,590,3600,8100	2026-12-20
+/ski-resorts-near-syracuse	320	ski resorts near syracuse	2026-12-13	720,480,210,140,90,90,110,110,170,210,320,880	2026-12-20
+/ski-resorts-near-baltimore	210	ski resorts near baltimore	2026-12-13	720,390,90,70,90,30,50,90,110,140,260,590	2026-12-20
+/ski-resorts-near-rochester	260	ski resorts near rochester ny	2026-12-13	590,480,110,110,90,50,110,90,140,210,320,590	2026-12-20
+/ski-resorts-near-madison	390	ski resorts near madison	2026-12-13	390,260,1600,880,50,40,50,70,90,140,260,480	2026-12-20
+/ski-resorts-near-richmond	170	ski resorts near richmond va	2026-12-13	390,210,70,70,40,30,40,70,110,170,260,480	2026-12-20
+/ski-resorts-near-grand-rapids	170	ski resorts near grand rapids	2026-12-13	390,260,70,50,50,40,50,70,50,110,260,480	2026-12-20

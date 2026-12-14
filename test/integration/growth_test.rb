@@ -92,6 +92,25 @@ class GrowthTest < ActionDispatch::IntegrationTest
     ENV.delete("LOOP_API_TOKEN")
   end
 
+  test "focus clicks group the forecast, near-me and weather pages, last 7 days vs the 7 before" do
+    day = Date.new(2026, 12, 11)
+    SearchStat.store!([
+      { date: day, source: "google", page: "/ski-resorts/colorado", query: "", clicks: 4, impressions: 100, position: 10.0 },
+      { date: day - 8, source: "google", page: "/ski-resorts/colorado", query: "", clicks: 1, impressions: 50, position: 20.0 },
+      { date: day, source: "google", page: "/resorts/vail", query: "", clicks: 2, impressions: 40, position: 8.0 },
+      { date: day, source: "google", page: "/resorts/vail/weather", query: "", clicks: 3, impressions: 60, position: 12.0 },
+      { date: day, source: "google", page: "/ski-resorts-near-syracuse", query: "", clicks: 5, impressions: 30, position: 6.0 },
+      { date: day, source: "google", page: "/guides/best-ski-brands", query: "", clicks: 0, impressions: 900, position: 4.0 }
+    ])
+    f = GrowthReport.focus_clicks(day)
+    assert_equal({ clicks: 4, impressions: 100, position: 10.0 }, f["region_forecast"]["last_7"])
+    assert_equal 1, f["region_forecast"]["prior_7"][:clicks]
+    assert_equal 2, f["resort_forecast"]["last_7"][:clicks]
+    assert_equal 3, f["resort_weather"]["last_7"][:clicks]
+    assert_equal 5, f["near_me"]["last_7"][:clicks]
+    assert_equal 14, f["all"]["last_7"][:clicks]
+  end
+
   test "audience counts each email once and lists the parts of the 1,000 goal" do
     Subscriber.create!(email: "a@snowfan.net")
     Subscriber.create!(email: "a@snowfan.net", resort: Resort.first) if Resort.any?

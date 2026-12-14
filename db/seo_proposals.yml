@@ -184,3 +184,16 @@
   kind: title
   value: "Ski Boot Bags: Backpack vs Duffel and How to Choose | SnowWay"
   reason: "1,564 impressions, 25 clicks, position 6.4. 'are backpack-style ski boot bags better than duffel-style ones?' (102, 3.0), 'backpack vs ski boots' (21). Page compares both styles."
+# Claude session 2026-12-13 (forecast searches; Justin: "do all these recommendations now")
+- path: /ski-resorts/lake-tahoe
+  kind: content
+  value: "Title, H1 and description add 'snow forecast': 'Lake Tahoe Snow Report & Snow Forecast Today: 10 Ski Resorts'. Leads with 'Snow Report' instead of 'Ski Report'."
+  reason: "Position 20.9, 1 click on 451 impressions in 28 days. 'tahoe snow report' 60,500 and 'lake tahoe snow forecast' 27,100 US searches in Dec vs 'lake tahoe ski report' 3,600 (DataForSEO, 2026-12-13). Title never said 'snow forecast'."
+- path: /ski-resorts/colorado
+  kind: content
+  value: "Title 'Colorado Ski Report & Snow Forecast Today: 22 Ski Resorts'; H1 'Colorado ski report, conditions and snow forecast today'; description adds 'snow forecast'."
+  reason: "Position 18.7, 3 clicks on 589 impressions. 'colorado snow forecast' 18,100 in Dec. 'colorado ski conditions' has the same volume as 'colorado ski report' (Google groups them), so 'Conditions' moves from the title to the H1."
+- path: /ski-resorts/utah
+  kind: content
+  value: "Same change as Colorado: 'Utah Ski Report & Snow Forecast Today: 12 Ski Resorts'."
+  reason: "Position 28.8, 1 click on 727 impressions. 'utah snow forecast' 6,600 in Dec-Feb."
