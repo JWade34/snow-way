@@ -197,3 +197,30 @@
   kind: content
   value: "Same change as Colorado: 'Utah Ski Report & Snow Forecast Today: 12 Ski Resorts'."
   reason: "Position 28.8, 1 click on 727 impressions. 'utah snow forecast' 6,600 in Dec-Feb."
+# Claude growth loop 2026-12-14
+- path: /compare/heavenly-vs-northstar
+  kind: content
+  value: "Comparison template (all /compare pages; logged on Heavenly vs Northstar): Powder Calendar email box moved from above the FAQ to right after the verdict and the 'Pick X if' cards, above the gear strip. Same box, nothing removed."
+  reason: "Conversion: 17 search clicks, 0 signups, 0 affiliate clicks in 28 days (loop.json conversion.pages, data through 2026-12-13). The only email box sat about 3.9 phone screens down on a 9-screen page; median scroll is 18-36%."
+- path: /getting-there/reno-to-lake-tahoe
+  kind: content
+  value: "Drive-route template (all /getting-there pages; logged on Reno to Lake Tahoe): Powder Calendar email box moved from above the FAQ to right after the short answer, stat cards, drive-time table and route. Same box, nothing removed."
+  reason: "Conversion: 23 search clicks, 0 signups, 1 affiliate click in 28 days (loop.json conversion.pages, data through 2026-12-13). The only email box sat about 4.1 phone screens down on a 9.8-screen page. Copilot cites route pages, so their visitors are worth catching early."
+- path: /compare/park-city-vs-deer-valley
+  kind: content
+  goal: citation
+  questions: ["park city vs deer valley"]
+  value: "Added the 'Best for' table (groups with snowboarders, most terrain, groomers, fewer crowds, town and nightlife, upscale lodges), the same quick-pick table Aspen vs Vail has."
+  reason: "AI citation gap: no engine cited Snow Way for 'park city vs deer valley'; google.com, wikipedia.org and slopelab.com were cited. Our page had a verdict but no side-by-side 'best for' answer. Ski-only and the daily skier cap from deervalley.com/about, fetched 2026-12-14."
+- path: /ski-resorts-near/sacramento
+  kind: title
+  value: "Closest Ski Resorts to Sacramento: Drive Times & Snow | SnowWay"
+  reason: "990 impressions, 2 clicks (0.2% CTR), position 8.1. Top named queries: 'closest ski resort to sacramento' (41, 7.8), 'closest snow to sacramento' (38, 8.6). Title now leads with 'closest'."
+- path: /ski-resorts-near/portland
+  kind: title
+  value: "Closest Ski Resorts to Portland, Oregon: Drive Times & Snow | SnowWay"
+  reason: "991 impressions, 4 clicks (0.4% CTR), position 13.9. 'closest ski resort to portland oregon' (27, 12.8) is the top named query. Title now leads with 'closest'."
+- path: /ski-resorts-near/charlotte
+  kind: title
+  value: "Skiing Near Charlotte, NC: Closest Ski Resorts & Drive Times | SnowWay"
+  reason: "872 impressions, 5 clicks (0.6% CTR), position 9.9. Top queries 'skiing in charlotte' (49, 14.2) and 'closest ski resort to charlotte nc' (21, 7.6); old title had neither 'skiing' nor 'closest'."

@@ -83,6 +83,9 @@
       <p class="text-slate-300 leading-relaxed mb-8"><%= pg.main_route %></p>
     <% end %>
 
+    <%# Calendar box after the short answer and route (was above the FAQ, ~4 phone screens down; median scroll on guides is 36%). %>
+    <%= render "shared/calendar_cta" %>
+
     <h2 class="text-xl font-bold mb-3">Ways to get from <%= pg.origin_name %> to <%= pg.destination %></h2>
     <div class="grid sm:grid-cols-2 gap-3 mb-4">
       <section data-booking class="bg-slate-800/40 border border-cyan-500/40 rounded-xl p-4">
@@ -160,7 +163,6 @@
       <%= link_to "Ski resorts near #{pg.origin_name}", hub_path(SkiHub.all.find { |h| h.airport == o["airport"] } || "denver"), class: "text-cyan-300 underline underline-offset-2" %>
     </p>
 
-    <%= render "shared/calendar_cta" %>
     <%= render "shared/faq", faqs: faqs, heading: "#{pg.title} FAQ" %>
 
     <% if pg.sources.any? %>

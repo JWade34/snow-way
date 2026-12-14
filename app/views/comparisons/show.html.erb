@@ -81,6 +81,9 @@
       <% end %>
     </div>
 
+    <%# Calendar box right after the verdict and the "Pick X if" cards (was above the FAQ, ~3.9 phone screens down). %>
+    <%= render "shared/calendar_cta" %>
+
     <%= render "shared/gear_strip", pick: GearPicks.winter, placement: "compare_gear" %>
 
     <h2 class="text-xl font-bold mb-3"><%= c.title %> by the numbers</h2>
@@ -119,7 +122,6 @@
         </div>
       <% end %>
     </div>
-    <%= render "shared/calendar_cta" %>
     <%= render "shared/faq", faqs: faqs, heading: "#{c.title} FAQ" %>
 
     <% related = (Comparison.for_resort(a) + Comparison.for_resort(b)).uniq(&:slug).reject { |x| x.slug == c.slug } %>

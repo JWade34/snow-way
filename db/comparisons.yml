@@ -43,6 +43,15 @@
   verdict: Neighbors in the same town with very different feels. Park City is huge, open to snowboarders, and has Main Street at its base; Deer Valley is skiers only, known for grooming and service.
   a_if: ["Anyone in your group snowboards", "You want the most terrain and a mix of everything", "You want Main Street restaurants and nightlife steps from a lift"]
   b_if: ["Everyone skis (Deer Valley doesn't allow snowboards)", "You want corduroy groomers and fewer crowds", "Upscale lodges and on-mountain dining are part of the trip"]
+  # Ski-only and the daily skier cap: deervalley.com/about ("offering a ski-only resort experience, and limiting daily
+  # skier visitation"), fetched 2026-12-14. Other rows restate a_if / b_if above.
+  best_for:
+    - ["Groups with snowboarders", "Park City: Deer Valley is ski-only"]
+    - ["Most terrain and variety", "Park City"]
+    - ["Groomed runs", "Deer Valley: known for its corduroy"]
+    - ["Fewer crowds", "Deer Valley: it limits how many skiers it sells to each day"]
+    - ["Town, food and nightlife", "Park City: Main Street is steps from a lift"]
+    - ["Upscale lodges and on-mountain dining", "Deer Valley"]
 
 - slug: jackson-hole-vs-big-sky
   a: jackson-hole
