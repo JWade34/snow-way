@@ -1,0 +1,80 @@
+# Press targets: 3 to 5 pitches a day
+
+Justin, 12/13: "I need to keep sending a few out every day." The growth lead drafts 3 to 5 press pitches every
+morning, in jm Drafts by 7 AM MT, and Justin sends them. This is the backlog it works through, top to bottom.
+
+## How each pitch works
+- **Find a real person.** Use the outlet's staff or contact page to find the reporter who covers skiing, outdoors,
+  weather or the local mountains. Only use an email printed on the outlet's own site, a byline page or a past reply.
+  If only a form or a phone line exists, skip the outlet and note it. Never guess an email pattern.
+- **The proof:** The Boston Globe ran our live New England forecast table in its Dec 2 ski column
+  (https://www.bostonglobe.com/2026/12/02/metro/new-england-ski-season-snow-forecast/).
+- **The offer:** the same live table or numbers for their area, free to use with a link back. Link the page we're
+  trying to rank. Region pages are /ski-resorts/<region>, city pages are /ski-resorts-near-<city> or /ski-resorts-near/<city> (use the link in the table), resort pages are
+  /resorts/<slug>, plus /where-is-it-snowing. Use today's numbers from the live page, with the time.
+- **Voice:** justin-voice skill. Under 120 words, one link, no attachments, plain subject.
+- **Rules:** log every pitch in outreach-tracker.md. Don't contact the same person twice within 7 days unless they
+  replied. Send one follow-up only, and only when there's a new reason, like a storm or a new study. Never send.
+  Check bounces before re-pitching anyone.
+
+## A. New outlets (never pitched)
+Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
+
+| # | Outlet | Market | Link to | Status |
+|---|---|---|---|---|
+| 1 | Syracuse.com / The Post-Standard (outdoors, weather) | Syracuse | /ski-resorts-near-syracuse | open |
+| 2 | Democrat & Chronicle | Rochester | /ski-resorts-near-rochester | open |
+| 3 | The Baltimore Sun / The Baltimore Banner | Baltimore | /ski-resorts-near-baltimore | open |
+| 4 | Wisconsin State Journal / Isthmus | Madison | /ski-resorts-near-madison | open |
+| 5 | Richmond Times-Dispatch / Axios Richmond | Richmond | /ski-resorts-near-richmond | open |
+| 6 | MLive (Grand Rapids, outdoors) | Grand Rapids | /ski-resorts-near-grand-rapids | open |
+| 7 | CPR News (weather, outdoors) | Colorado | /ski-resorts/colorado | open |
+| 8 | Axios Denver | Colorado | /ski-resorts/colorado | open |
+| 9 | Axios Salt Lake City | Utah | /ski-resorts/utah | open |
+| 10 | Deseret News (outdoors) | Utah | /ski-resorts/utah | open |
+| 11 | FOX 13 Salt Lake (weather) | Utah | /ski-resorts/utah | open |
+| 12 | SFGate (outdoors, Tahoe) | Tahoe | /ski-resorts/lake-tahoe | open |
+| 13 | KCRA 3 Sacramento (weather) | Tahoe | /ski-resorts/lake-tahoe | open |
+| 14 | Sacramento Bee (outdoors) | Tahoe | /ski-resorts-near/sacramento | open |
+| 15 | The Mammoth Times / Sierra Wave | Mammoth | /resorts/mammoth-mountain | open |
+| 16 | LA Times (outdoors, Big Bear) | Southern California | /ski-resorts-near/los-angeles | open |
+| 17 | Durango Herald | Colorado | /resorts/purgatory | open |
+| 18 | Aspen Daily News | Colorado | /resorts/aspen-snowmass | open |
+| 19 | KING 5 Seattle (weather) | Washington | /resorts/stevens-pass | open |
+| 20 | The Oregonian (outdoors) | Oregon | /resorts/mt-hood-meadows | open |
+| 21 | KGW Portland (weather) | Oregon | /resorts/mt-hood-meadows | open |
+| 22 | VTDigger | Vermont | /new-england | open |
+| 23 | Burlington Free Press | Vermont | /ski-resorts-near/burlington | open |
+| 24 | Seven Days (Vermont) | Vermont | /new-england | open |
+| 25 | NHPR / Concord Monitor | New Hampshire | /new-england | open |
+| 26 | Bangor Daily News (outdoors) | Maine | /new-england | open |
+| 27 | Axios Boston | New England | /ski-resorts-near/boston | open |
+| 28 | Times Union (Albany) | New York | /ski-resorts-near/albany | open |
+| 29 | Pittsburgh Post-Gazette (outdoors) | Pennsylvania | /ski-resorts-near/pittsburgh | open |
+| 30 | Star Tribune (outdoors) | Minnesota | /ski-resorts-near/minneapolis | open |
+| 31 | Detroit Free Press / MLive Detroit | Michigan | /ski-resorts-near/detroit | open |
+| 32 | Chicago Tribune / Block Club (travel) | Illinois | /ski-resorts-near/chicago | open |
+| 33 | Bozeman Daily Chronicle | Montana | /ski-resorts-near/bozeman | open |
+| 34 | Idaho Statesman | Idaho | /ski-resorts-near/boise | open |
+| 35 | Albuquerque Journal / Santa Fe New Mexican | New Mexico | /ski-resorts-near/albuquerque-santa-fe | open |
+
+## B. Pitched in November, no reply: one Globe-proof follow-up each
+From docs/outreach/2026-11-backlink-campaign.md, section 2. Before drafting, check the tracker and Gmail for a
+reply or a bounce. Reply in the same thread when one exists.
+
+| # | Outlet | Link to | Status |
+|---|---|---|---|
+| 1 | Summit Daily (Ryan Spencer) | /ski-resorts/colorado | open |
+| 2 | Steamboat Pilot & Today | /resorts/steamboat | open |
+| 3 | Sierra Sun (Truckee) | /ski-resorts/lake-tahoe | open |
+| 4 | Jackson Hole News&Guide | /resorts/jackson-hole | open |
+| 5 | Idaho Mountain Express | /resorts/sun-valley | open |
+| 6 | The Colorado Sun (tips desk) | /ski-resorts/colorado | open |
+| 7 | KSL / Deseret News (news@ksl.com) | /ski-resorts/utah | open |
+| 8 | Salt Lake Tribune (sports desk) | /ski-resorts/utah | open |
+| 9 | Portland Press Herald | /new-england | open |
+
+## Done
+Pitched 12/13 (sent): Julia Tellman (Cascadia Daily News), Loren Benoit (Wenatchee World), Rachel Saslow (Willamette Week),
+Noemi Arellano-Summer (Bend Bulletin), Michael Wright (Spokesman-Review), John LaConte (Vail Daily), Andrea
+Teres-Martinez (Aspen Times), Katelyn Welsh (Tahoe Daily Tribune), Marissa Vigevani and Emily Pike (Hearst).

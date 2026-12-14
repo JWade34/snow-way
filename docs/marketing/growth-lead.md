@@ -33,6 +33,10 @@ moves that number, and how soon.
    creators. Find people, check they are real and relevant, write each pitch in Justin's voice (justin-voice skill),
    put it in jm Gmail Drafts through the hub (`POST https://justinmckelvey.com/agent/v1/mail/drafts`, bearer from
    `~/.config/mckelvey/agent_api_token`, JSON `inbox: jm, to, subject, body`; the hub adds his signature), log it in the tracker with a follow-up date. Up to 5 new drafts and all due follow-ups a day.
+   **Press, every day (Justin, 12/13): 3 to 5 press pitches in jm Drafts by 7 AM MT, on top of the 5 above,**
+   worked top to bottom from `docs/marketing/press-targets.md` (how to pitch is at the top of that file). Mark each row
+   drafted, with the date and the person, and move it to Done once Justin sends (check jm Sent). On a storm day, put the
+   storm's local outlets first. Put "Send today's press pitches (N in jm Drafts)" in Justin's asks every day.
 2. **Social and sharing.** Which card to post today (storm, weekend, pass, crew), where, when, the caption and the
    tagged link. Post 7 days a week: weekends are when people ski and plan the next trip. Weekend default: Sat 9am a
    powder or first-timer tip card, Sun 9am a trip or family tip card (evergreen, so the Thursday review can prepare

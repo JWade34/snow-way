@@ -13,6 +13,7 @@ Flags in focus.md: Bing sent 0 pages three days running; loop.json shows 16 Gran
 - [x] Sent 12/11 and 12/12: 14 white Christmas TV pitches, 17 storm/app list/rental drafts, Steve's reply, 2 Cascades follow-ups. No replies yet.
 
 ## Do now (highest payoff first)
+- [ ] **Every morning: send the press pitches in jm Drafts (3 to 5, ready by 7 AM MT).** The growth lead drafts them from docs/marketing/press-targets.md. Each links one page we're pushing (region, city or resort). Skim, edit anything that sounds off, send. Started 12/13 (10 sent).
 - [x] **Accept Apple's updated agreement (2 min):** App Store Connect > Business. Until then Apple won't let us make new custom product pages (the keyword-targeted Snow Forecast, Ski Tracker and Trips with Friends pages).
 - [ ] **AlternativeTo (5 min, then Claude fills it).** Make a free account at alternativeto.net, open "Suggest new application", and tell Claude. Claude fills it in as an OpenSnow alternative. SaaSHub, Indie Hackers and Uneed are done 12/13.
 - [ ] **Get the first 10 App Store ratings (10 min of texts).** The iPhone app has 0 ratings in the US (Apple lookup, 12/11). Text the friends in your crews: "Could you rate SnowWay in the App Store? Takes 10 seconds." Once ratings exist, /app shows star ratings to Google on its own (the AggregateRating code is already there), and ratings also lift App Store search rank. Real ratings only.

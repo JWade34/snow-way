@@ -89,13 +89,13 @@ ski areas, 23% of the season's snow, snowiest at 9 of 16 stations, 2015-16 to 20
 >
 > Thanks,
 > Justin
-| 2026-12-13 | Julia Tellman, Cascadia Daily News | storm reporter (PNW) | juliatellman@cascadiadaily.com | /resorts/mt-baker (45" forecast, #4) | Drafted 12/13 (jm Drafts), numbers as of 10 AM MT | Justin sends 12/13 or by 9 AM PT 12/14; one follow-up only with a new storm |
-| 2026-12-13 | Loren Benoit, Wenatchee World | storm reporter (PNW) | loren.benoit@wenatcheeworld.com | /resorts/stevens-pass (50" forecast, #1; 9" in 48h) | Drafted 12/13 (jm Drafts), numbers as of 10 AM MT | Justin sends 12/13 or by 9 AM PT 12/14; one follow-up only with a new storm |
-| 2026-12-13 | Rachel Saslow, Willamette Week | storm reporter (PNW) | rsaslow@wweek.com | /pacific-northwest-snow-totals (Hood 7" in 48h), Meadows 31" forecast | Drafted 12/13 (jm Drafts), numbers as of 10 AM MT | Justin sends 12/13 or by 9 AM PT 12/14; one follow-up only with a new storm |
-| 2026-12-13 | Noemi Arellano-Summer, Bend Bulletin | storm reporter (PNW) | noemi.arellano-summer@bendbulletin.com | /resorts/mt-bachelor (15" forecast) | Drafted 12/13 (jm Drafts), numbers as of 10 AM MT | Justin sends 12/13 or by 9 AM PT 12/14; one follow-up only with a new storm |
-| 2026-12-13 | Michael Wright, Spokesman-Review | storm reporter (PNW) | michaelw@spokesman.com | /resorts/mt-spokane (3" in 24h, 10" forecast) | Drafted 12/13 (jm Drafts), numbers as of 10 AM MT | Justin sends 12/13 or by 9 AM PT 12/14; one follow-up only with a new storm |
-| 2026-12-13 | John LaConte, Vail Daily | press (Globe proof) | jlaconte@vaildaily.com | /ski-resorts/colorado | Draft in jm (reply to 11/9 thread): Globe used our NE table 12/2; same live table for Colorado | J sends. One email only |
-| 2026-12-13 | Andrea Teres-Martinez, Aspen Times | press (Globe proof) | ateres-martinez@aspentimes.com | /ski-resorts/colorado | Draft in jm (reply to 11/9 thread) | J sends. One email only |
-| 2026-12-13 | Katelyn Welsh, Tahoe Daily Tribune | press (Globe proof) | kwelsh@tahoedailytribune.com | /ski-resorts/lake-tahoe | Draft in jm (reply to 11/9 thread) | J sends. One email only |
-| 2026-12-13 | Marissa Vigevani, Hearst NH | press (Globe proof) | marissa.vigevani@hearst.com | /new-england | Draft in jm (3rd note in thread, new reason) | J sends. Last touch if no reply |
-| 2026-12-13 | Emily Pike, Hearst ME/NH | press (Globe proof) | Emily.Pike@hearst.com | /new-england | Draft in jm (3rd note in thread, new reason) | J sends. Last touch if no reply |
+| 2026-12-13 | Julia Tellman, Cascadia Daily News | storm reporter (PNW) | juliatellman@cascadiadaily.com | /resorts/mt-baker (45" forecast, #4) | Sent 12/13 (jm) 11:58 AM CT | Justin sends 12/13 or by 9 AM PT 12/14; one follow-up only with a new storm |
+| 2026-12-13 | Loren Benoit, Wenatchee World | storm reporter (PNW) | loren.benoit@wenatcheeworld.com | /resorts/stevens-pass (50" forecast, #1; 9" in 48h) | Sent 12/13 (jm) 11:58 AM CT | Justin sends 12/13 or by 9 AM PT 12/14; one follow-up only with a new storm |
+| 2026-12-13 | Rachel Saslow, Willamette Week | storm reporter (PNW) | rsaslow@wweek.com | /pacific-northwest-snow-totals (Hood 7" in 48h), Meadows 31" forecast | Sent 12/13 (jm) 11:58 AM CT | Justin sends 12/13 or by 9 AM PT 12/14; one follow-up only with a new storm |
+| 2026-12-13 | Noemi Arellano-Summer, Bend Bulletin | storm reporter (PNW) | noemi.arellano-summer@bendbulletin.com | /resorts/mt-bachelor (15" forecast) | Sent 12/13 (jm) 11:58 AM CT | Justin sends 12/13 or by 9 AM PT 12/14; one follow-up only with a new storm |
+| 2026-12-13 | Michael Wright, Spokesman-Review | storm reporter (PNW) | michaelw@spokesman.com | /resorts/mt-spokane (3" in 24h, 10" forecast) | Sent 12/13 (jm) 11:58 AM CT | Justin sends 12/13 or by 9 AM PT 12/14; one follow-up only with a new storm |
+| 2026-12-13 | John LaConte, Vail Daily | press (Globe proof) | jlaconte@vaildaily.com | /ski-resorts/colorado | Sent 12/13 (jm) 4:56 PM CT | J sends. One email only |
+| 2026-12-13 | Andrea Teres-Martinez, Aspen Times | press (Globe proof) | ateres-martinez@aspentimes.com | /ski-resorts/colorado | Sent 12/13 (jm) 4:56 PM CT | J sends. One email only |
+| 2026-12-13 | Katelyn Welsh, Tahoe Daily Tribune | press (Globe proof) | kwelsh@tahoedailytribune.com | /ski-resorts/lake-tahoe | Sent 12/13 (jm) 4:56 PM CT | J sends. One email only |
+| 2026-12-13 | Marissa Vigevani, Hearst NH | press (Globe proof) | marissa.vigevani@hearst.com | /new-england | Sent 12/13 (jm) 4:56 PM CT | J sends. Last touch if no reply |
+| 2026-12-13 | Emily Pike, Hearst ME/NH | press (Globe proof) | Emily.Pike@hearst.com | /new-england | Sent 12/13 (jm) 4:56 PM CT | J sends. Last touch if no reply |
