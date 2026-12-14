@@ -7,8 +7,9 @@ morning, in jm Drafts by 7 AM MT, and Justin sends them. This is the backlog it 
 - **Find a real person.** Use the outlet's staff or contact page to find the reporter who covers skiing, outdoors,
   weather or the local mountains. Only use an email printed on the outlet's own site, a byline page or a past reply.
   If only a form or a phone line exists, skip the outlet and note it. Never guess an email pattern.
-- **The proof:** The Boston Globe ran our live New England forecast table in its Dec 2 ski column
-  (https://www.bostonglobe.com/2026/12/02/metro/new-england-ski-season-snow-forecast/).
+- **The proof, in present tense (Justin, 12/13):** "The Boston Globe uses our live New England forecast table in its
+  ski forecast column." Link the Dec 2 column as the example:
+  https://www.bostonglobe.com/2026/12/02/metro/new-england-ski-season-snow-forecast/ . Never "ran" or "used".
 - **The offer:** the same live table or numbers for their area, free to use with a link back. Link the page we're
   trying to rank. Region pages are /ski-resorts/<region>, city pages are /ski-resorts-near-<city> or /ski-resorts-near/<city> (use the link in the table), resort pages are
   /resorts/<slug>, plus /where-is-it-snowing. Use today's numbers from the live page, with the time.
