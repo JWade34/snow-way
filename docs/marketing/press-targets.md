@@ -23,11 +23,11 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 
 | # | Outlet | Market | Link to | Status |
 |---|---|---|---|---|
-| 1 | Syracuse.com / The Post-Standard (outdoors, weather) | Syracuse | /ski-resorts-near-syracuse | open |
-| 2 | Democrat & Chronicle | Rochester | /ski-resorts-near-rochester | open |
-| 3 | The Baltimore Sun / The Baltimore Banner | Baltimore | /ski-resorts-near-baltimore | open |
-| 4 | Wisconsin State Journal / Isthmus | Madison | /ski-resorts-near-madison | open |
-| 5 | Richmond Times-Dispatch / Axios Richmond | Richmond | /ski-resorts-near-richmond | open |
+| 1 | Syracuse.com / The Post-Standard (outdoors, weather) | Syracuse | /ski-resorts-near-syracuse | open. 12/14: no printed email found (Express Desk bylines). Try again by browser |
+| 2 | Democrat & Chronicle | Rochester | /ski-resorts-near-rochester | open. 12/14 lead: Victoria E. Freile writes D&C snow stories (no printed email); Madison Scott's email is only on a 2025 Yahoo repost, so not used |
+| 3 | The Baltimore Sun / The Baltimore Banner | Baltimore | /ski-resorts-near-baltimore | drafted 12/14 (Sara Ruberg, Banner) |
+| 4 | Wisconsin State Journal / Isthmus | Madison | /ski-resorts-near-madison | drafted 12/14 (Barry Adams, WSJ) |
+| 5 | Richmond Times-Dispatch / Axios Richmond | Richmond | /ski-resorts-near-richmond | open. 12/14: sites not reachable by our tools. Note: nearest 3 resorts show 0" this week, lead with the snowiest |
 | 6 | MLive (Grand Rapids, outdoors) | Grand Rapids | /ski-resorts-near-grand-rapids | open |
 | 7 | CPR News (weather, outdoors) | Colorado | /ski-resorts/colorado | open |
 | 8 | Axios Denver | Colorado | /ski-resorts/colorado | open |
@@ -66,9 +66,9 @@ reply or a bounce. Reply in the same thread when one exists.
 | # | Outlet | Link to | Status |
 |---|---|---|---|
 | 1 | Summit Daily (Ryan Spencer) | /ski-resorts/colorado | open |
-| 2 | Steamboat Pilot & Today | /resorts/steamboat | open |
+| 2 | Steamboat Pilot & Today | /resorts/steamboat | drafted 12/14 (news@) |
 | 3 | Sierra Sun (Truckee) | /ski-resorts/lake-tahoe | open |
-| 4 | Jackson Hole News&Guide | /resorts/jackson-hole | open |
+| 4 | Jackson Hole News&Guide | /resorts/jackson-hole | drafted 12/14 (editor@) |
 | 5 | Idaho Mountain Express | /resorts/sun-valley | open |
 | 6 | The Colorado Sun (tips desk) | /ski-resorts/colorado | open |
 | 7 | KSL / Deseret News (news@ksl.com) | /ski-resorts/utah | open |
@@ -79,3 +79,5 @@ reply or a bounce. Reply in the same thread when one exists.
 Pitched 12/13 (sent): Julia Tellman (Cascadia Daily News), Loren Benoit (Wenatchee World), Rachel Saslow (Willamette Week),
 Noemi Arellano-Summer (Bend Bulletin), Michael Wright (Spokesman-Review), John LaConte (Vail Daily), Andrea
 Teres-Martinez (Aspen Times), Katelyn Welsh (Tahoe Daily Tribune), Marissa Vigevani and Emily Pike (Hearst).
+Bounced 12/13: Loren Benoit (Wenatchee World), find the right contact.
+Drafted 12/14: Sara Ruberg (Baltimore Banner), Barry Adams (Wisconsin State Journal), Steamboat Pilot news@, Jackson Hole News&Guide editor@.

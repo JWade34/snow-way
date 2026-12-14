@@ -1,13 +1,29 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-13 (daily).
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review).
 
 ## Why
-Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/13; about 100 without the unverified 21-crew burst). Signups beat traffic right now:
+Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
 a change that turns visitors into email signups or app installs is worth more than a new page this month.
 
-## This week (12/8 to 12/14), in order
+## 0. Google traffic fell off a cliff (new 12/14, before anything else)
+PostHog visitors from www.google.com by day (Denver): 12/9 46, 12/10 33, 12/11 26, 12/12 8, 12/13 1. Total visitors
+186 to 100. The drop is on every page, not a few (ski-boot-bag 8 to 1, ski-size-chart 7 to 0, home 7 to 0,
+best-time pages to 0). Bing and ChatGPT referrals still show up, so referrer tracking works. Search Console agrees in
+direction: last 7 days 220 clicks vs 428 the 7 before (loop.json `focus_clicks.all`, through 12/13).
+Live checks 12/14: robots.txt allows Google; home, /ski-size-chart, /best-places-to-ski-in-december and
+/guides/best-ski-brands return 200 to Googlebot with `index, follow` and self canonicals. A live US Google search for
+"best places to ski in december" (we averaged position 7.8) has no snowway.app result in the top 30, and a search for
+"snowway.app" returns no snowway.app result at all (DataForSEO, 12/14).
+Check, in this order: (1) Search Console > Security & Manual actions. (2) Page indexing report and URL Inspection on
+the home page and /ski-size-chart. (3) What shipped 12/10 to 12/12 that touches every page: 20 city snow forecast pages
+and the /city-snow-forecasts hub (f04b0a9), weather pages rebuilt to target "<town> weather" (a55c0d8), home fresh-snow
+list, header changes (c52b835, 1ee6be4), new icon. (4) Rendered HTML for Googlebot on a phone UA (blank body, a
+redirect, or a JS error would do this). Write what you find in RESUME-HERE.md and here. Do not mass-revert without a
+cause. Google is the source of about half our visitors and most of our signups.
+
+## Carried into week 2 (12/15 to 12/21), in order, after #0
 1. **Powder calendar signup box high on the top ChatGPT landing pages.** The calendar box brought 6 of the last 10
    signups (PostHog). Pages, by ChatGPT visits in 28 days: /where-is-it-snowing (32),
    /things-to-do-in-park-city-in-winter (27), /things-to-do-in-breckenridge-in-winter (22),
@@ -19,7 +35,7 @@ a change that turns visitors into email signups or app installs is worth more th
    /best-places-to-ski-in-january. Several are `blocked` (a change is being measured); do the ones that are not.
 3. **AI citation gaps that match pages we already have:** "ikon vs epic pass which is better", "which ski resorts are
    on the epic pass", "mammoth mountain snow forecast", "park city snow forecast this week", "vail snow forecast".
-4. **Index check on 12/14** for the 12/5 to 12/7 pushes (0 of 8 drive routes seen in search so far).
+4. **Index check done 12/14** (loop.json `initiatives`): drive routes 7 of 8 in search, 361 impressions, 1 click; snow map 1 of 1, 31 impressions, 0 clicks; snow timing studies 1 of 5, 66 impressions, 1 click, 1 signup. Little to gain on these until #0 is understood.
 
 5. **Christmas pages, before the window closes (new 12/10).** Christmas searches peak now and end 12/25
    ("will it snow on christmas": 14,800 Google searches in Dec 2025, 720 in Jan; DataForSEO). Our Christmas pages get
@@ -30,7 +46,7 @@ a change that turns visitors into email signups or app installs is worth more th
 6. **Android is live (12/9).** Checked 12/10: no page views say "coming soon" or iPhone only. Where a page shows
    only the App Store badge, add the Google Play badge next to it.
 
-7. **Bing URL submit failed 12/11 (new).** loop.json `indexing.bing_submit` at 5:30 MT: HTTP 400, "exceeded your daily url
+7. **Bing URL submit (fixed 12/14: `ok: true`, sent 45 at 5:30 MT).** Bing now has 773 pages indexed and 3,015 impressions in 28 days (was 404 on 12/8). History: loop.json `indexing.bing_submit` at 5:30 MT: HTTP 400, "exceeded your daily url
    submission quota: 100". Most likely the first batch sent when the job shipped on 12/10 used the day's quota (Bing's day may
    not match Denver's). If 12/12 fails too, check that only one job submits each day (config/recurring.yml, 5:30 MT).
    **12/12:** no error, but `sent: 0`, "Bing daily quota already used" at 5:30 MT, two days running. Something else is
@@ -43,7 +59,7 @@ a change that turns visitors into email signups or app installs is worth more th
    logged). If they are a bot or a test, remove them and add a guard (rate limit or honeypot on crew create). Until
    then the growth lead reports reach with and without them (117 vs 96).
 
-9. **Signup numbers disagree (new 12/13, check with #8).** loop.json `signups_last_week` says 25 signups, 16 of them
+9. **Signup numbers disagree (12/13; looks cleared 12/14: loop.json `signups_last_week` now shows 4, none from Grand Targhee, matching the flat list. Still worth knowing what the 16 rows were).** loop.json `signups_last_week` says 25 signups, 16 of them
    from /resorts/grand-targhee with platform `unknown`. But `audience.email_reachable` stayed at 39 to 40 all week, and
    PostHog has 1 `email_signup` since 12/10. Find out what those 16 rows are (bot, test, unconfirmed, or a counting
    bug) before anyone builds on the Grand Targhee number. If it's a bot, same guard as #8.

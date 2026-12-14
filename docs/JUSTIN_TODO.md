@@ -1,16 +1,19 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-13
+Last updated: 2026-12-14
 
-## Today (from the growth lead, Sun 12/13)
+## Today (from the growth lead, Mon 12/14, review)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-13.md, also in jm Drafts).
-Goal: 121 of 1,000 (about 100 without the unverified 21-crew burst). Checkpoint Mon 12/14: 200, we'll miss it by about 80. Need 49 a day, doing about 5.
-Flags in focus.md: Bing sent 0 pages three days running; loop.json shows 16 Grand Targhee signups the email list never got.
-- [ ] **Sun 9am card (2 min), or reply "no social".** Image https://snowway.app/social/tip.png?slug=holiday-crowds , link https://snowway.app/guides/holiday-ski-trips?utm_source=instagram&utm_medium=social&utm_campaign=tip-1213 , caption: "Skiing over the holidays? Book lessons and rentals now, ski first chair, and go midweek after New Year's if you can."
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-14.md, also in jm Drafts).
+Goal: 121 of 1,000. Checkpoint 1 (200) missed by 79. Need 52 a day, doing about 4.
+**Flag: Google visitors fell from 46 (12/9) to 1 (12/13), on every page.** Details in docs/marketing/focus.md #0.
+- [ ] **Google check (5 min).** Search Console for snowway.app: Security & Manual actions, then URL Inspection on https://snowway.app/ . Tell Claude what it says.
+- [ ] **Send the 4 press pitches in jm Drafts.** Baltimore Banner (Sara Ruberg), Wisconsin State Journal (Barry Adams: open his 11/25 snow guns story on madison.com first to confirm badams@madison.com), Steamboat Pilot, Jackson Hole News&Guide.
+- [ ] **Approve or skip proposals 21 to 25** (docs/marketing/opportunities.md, bottom). 21 is Qwoted: the Forbes "travel predictions for 2027" request is due Sat 12/19, 3:26pm CT.
 - [ ] **Google Play: new icon and 2.1.0 upload (from 12/12, about 5 min).** Play Console > Store presence > Main store listing > App icon: `docs/store-assets/play-icon-512.png`. Then upload `mobile/android/app/build/outputs/bundle/release/app-release.aab` to Production. Or tell Claude to do both in Chrome.
-- [x] Sent 12/11 and 12/12: 14 white Christmas TV pitches, 17 storm/app list/rental drafts, Steve's reply, 2 Cascades follow-ups. No replies yet.
+- [x] Sent 12/13: 10 press pitches and 5 PNW storm pitches. No replies yet; Wenatchee World bounced.
+- Dropped at the review: the daily Instagram card ask (0 visits from cards in 10 days). Thursday weekend card only.
 
 ## Do now (highest payoff first)
 - [ ] **Every morning: send the press pitches in jm Drafts (3 to 5, ready by 7 AM MT).** The growth lead drafts them from docs/marketing/press-targets.md. Each links one page we're pushing (region, city or resort). Skim, edit anything that sounds off, send. Started 12/13 (10 sent).

@@ -84,3 +84,44 @@ All open proposals (1 to 16) plus these four. Nothing here sends, posts or spend
 ## Kept / dropped
 - Dropped 12/10: Google Play promotional content (not eligible yet).
 - #6 (college clubs) folded into #16 (MLK club crews).
+
+## Push scorecard (Monday review 12/14)
+
+Checkpoint 1: 121 of 200 (missed by 79). 24 people added in 6 days, about 4 a day. 1,000 by 12/31 now needs 52 a day.
+Sources: loop.json 05:30 MT 12/14, PostHog 342148, jm Gmail.
+
+| Push | Started | Result (the number that decides it) | Call |
+|---|---|---|---|
+| **Google search (all pages)** | ongoing | PostHog Google visitors: 46 (12/9) to 1 (12/13). Search Console clicks 220 last 7 days vs 428 before. Not on Google for "snowway.app" (DataForSEO live, 12/14) | **Incident.** focus.md #0. Everything Google-based waits on the cause |
+| ChatGPT | ongoing | 1,141 referrals in 28 days (848 on 12/8, +35%). Now our biggest steady source | **Keep and lean in.** #5 boxes, #25 |
+| AI citations | 12/6 | 12/13 check: 27 of 324 answers cite us (8%). Perplexity 17 of 54, ChatGPT 7, Claude 3, Gemini, AI Mode and AI Overviews 0 | Keep. Google's engines at 0 fits #0 |
+| Link outreach, 42 emails | 12/3 | Quality domains 5 to 6 (coyotegulch.blog). 3 yes of 42 | **Keep** |
+| Forecaster round 1 (3) | 12/4 | Josh Fox yes, take live on /resorts/mad-river-glen. Steve warm. Errol quiet | **Keep.** Drop Errol 12/18 if quiet |
+| Widget pitches (19 sent) | 12/8 to 12/10 | 0 replies after 4 to 6 days | **Change:** one follow-up each 12/15 to 12/17, then drop the lane if 0 replies by 12/23 |
+| White Christmas TV (#13, 14 sent) | 12/11 | 0 replies in 3 days | Keep to the 12/18 follow-up. Stop rule 12/21 |
+| Storm totals pitches (13 sent) | 12/12 to 12/13 | 0 replies. 1 bounce (Loren Benoit, Wenatchee World) | Keep: one storm, one email. Fix the bounce before the next PNW storm |
+| Press, daily (Globe proof, 10 sent) | 12/13 | 0 replies in 1 day | **Keep.** Links matter more now that Google dropped us |
+| App lists and rental widgets (9 sent) | 12/12 | 0 replies. SnowSlang back 12/14 | Follow-up 12/19 |
+| Instagram tip and storm cards | 12/8 | 0 visits on any tip or storm campaign in 10 days (PostHog utm). 1 visit from "ig" | **Drop the daily card ask.** Thursday weekend card only, until a post shows a visit |
+| Signup box on winter town pages | 12/9 | Too early | Measure 12/16 |
+| 8 drive routes | 12/5 | 7 of 8 in search, 361 impressions, 1 click | **Drop** more route pages for now. Keep the 8 |
+| Snow forecast map | 12/5 | 31 impressions, 0 clicks | Hold |
+| Snow timing studies | 12/3 | 1 of 5 in search, 1 signup, 1 link | Keep, as pitch material |
+| Crews | 12/8 | 35 new crews in 7 days, 21 of them in one server-side hour (unverified). 0 joins from invite links. PostHog `crew_joined`: 0 since 12/10 | **Change:** #1 invite step is the fix. Count crews without the burst until it's checked |
+| iPhone | 12/8 | 20 first downloads in 7 days (App Store data through 12/11) | Keep. Product Hunt 12/16 |
+| Bing (#19) | 12/10 | Submit fixed (sent 45, 12/14). 773 pages indexed, 3,015 impressions in 28 days (404 on 12/8) | **Keep.** Our backup search engine right now |
+| Title tests (#20) | 12/7 | Measure 1/7 | Hold |
+
+## Proposed 2026-12-14 (Monday review)
+
+Scouted 7. Five are proposals; two were checked and left out.
+
+| # | Idea | How it works | Evidence | Expected result (math) | Cost | Status |
+|---|---|---|---|---|---|---|
+| 21 | **Answer ski and travel requests on Qwoted** | Justin's Qwoted profile went live 12/14. Each day the growth lead reads the Qwoted digest in jm, picks requests about skiing, winter travel, weather or travel tech, and drafts a short answer with one SnowWay number. Justin pastes it in Qwoted. First one: Forbes, "Travel Pros Share Their Predictions for 2027", due 12/19 3:26pm CT (asks for travel technology specialists). | Qwoted digest 12/13 (jm Gmail): 1,016 open requests, 1 of 9 in that email fits us (Forbes travel). A quote in Forbes usually carries a link or brand mention. Our win rate on Qwoted: no data. | Test: answer every fitting request through 1/10. Measure placements and referring domains. Stop if 0 placements from 8 answers. | Free. Claude drafts. Justin: 5 min per answer | proposed |
+| 22 | **Featured.com expert answers** | Same as #21 on Featured (Justin got a sign-in link 12/13). Featured publishes expert answers on partner sites with a link. | No data for us. | Test, run with #21: 5 answers, measure published links by 1/10. Stop if 0. | Free tier (not checked). Justin: 5 min per answer | proposed |
+| 23 | **Fix the Wenatchee World bounce, then add local weekly papers to storm pitches** | loren.benoit@wenatcheeworld.com bounced 12/13. Find the right Wenatchee contact from their staff page, and add small mountain-town weeklies (Leavenworth Echo, Methow Valley News, Hood River News) to the PNW storm list, since Stevens Pass leads the continent this week. | Stevens Pass 43.5" and Mt. Baker 44.8" forecast in 7 days (/where-is-it-snowing, 12/13). Our only yes from a backcountry/local blog came within a day (Coyote Gulch, 1 of 1). | 6 pitches x 7% = about 0.4 links. Small, but links now matter more than ever (#0). | Claude finds and drafts. Justin: 5 min | proposed |
+| 24 | **ChatGPT-first pages get the signup box first** | With Google down, ChatGPT is the steady source. Re-rank focus #1 by ChatGPT visits: /where-is-it-snowing 35, /things-to-do-in-park-city-in-winter 29, /wrightwood-snow-forecast 28 (new in the top 3), /things-to-do-in-breckenridge-in-winter 22, /resorts/beech-mountain 20. Put the calendar box after the short answer on any of these that lack it. | loop.json `ai.top_pages_28d` 12/14. ChatGPT 1,141 visits in 28 days. Site signup rate 3.02 per 100 clicks (loop.json `conversion.site`). | Top 5 pages: 134 visits in 28 days x 1 to 3% = 1 to 4 signups a month. Small but it is the traffic we still have. | Claude via focus.md. Justin: 0 min | proposed |
+| 25 | **A SnowWay app inside ChatGPT (test)** | Build a small ChatGPT app (OpenAI Apps SDK) that answers "where is it snowing" and "snow forecast for <resort>" from our own data, with a link back and the powder calendar signup. ChatGPT already sends us more visits than anything but Google. | ChatGPT referrals: 1,141 in 28 days (loop.json). Directory reach and install rates for ChatGPT apps: no data. Approval rules and timing: not checked yet, read OpenAI's Apps SDK docs before any build. | No data. Test: cap 2 Claude sessions to build and submit; measure visits with utm_source=chatgpt-app for 30 days after approval. Stop if under 50 visits in 30 days. | Claude: 2 sessions. Justin: 15 min to submit under his OpenAI account | proposed |
+
+Checked 12/14 and left out: **more SoCal snow-town pages.** /wrightwood-snow-forecast is now ChatGPT's #3 landing page, but Big Bear, Idyllwild, Lake Arrowhead and Flagstaff pages already exist (all return 200); only Mt. Baldy and Running Springs are missing, and with Google down a new page has no way in. Revisit after #0. **Perplexity push:** it cites us most (17 of 54 answers) but sent 8 visits in 28 days, so more citations there won't move the goal.
