@@ -2689,7 +2689,7 @@ valdez:
   longitude: -146.3494
   coords_source: https://nominatim.openstreetmap.org/search?format=json&limit=1&q=Valdez%2C%20Alaska
   resorts: []
-  checked_on: '2026-12-06'
+  checked_on: '2026-12-15'
   why: Valdez trails start right from town (Valdez Glacier, Robe Lake, Hogback, Solomon
     Gulch), and Thompson Pass in the Chugach Mountains is about 10 minutes up the Richardson
     Highway.
@@ -2702,10 +2702,12 @@ valdez:
   - name: Black Ops Valdez
     url: https://blackopsvaldez.com/sled-tours
     kind: guided tour
-    price_note: Full-day guided snowmobile tour $395, half day $295 (machine included,
-      2-person minimum). Extra passenger $195. Snowcat and sled skiing $350 per person
-      (about 6 runs).
-    price_from_usd: 395
+    price_note: Full-day guided snowmobile tour (4 to 5 hours) $495, half day (2 to 3
+      hours) $395, machine included, 2-person minimum. Extra passenger $295 full day,
+      $195 half day. Guide on your own sled $395 full day, $295 half day. Snowcat and
+      sled skiing $495 per person (about 6 runs); private snowcat $4,950 for up to 10
+      people.
+    price_from_usd: 495
     per: day
     includes: Snowmobile, helmet, avalanche beacon, harness, pack, shovel and probe.
     min_age_driver:
@@ -2721,3 +2723,5 @@ valdez:
     weather days. No driver age or license rule found. Searched for other Valdez sled outfitters
     12/6; Visit Valdez names Black Ops and Alaska Snowboard Guides, but ASG's site lists heli
     trips only. Alaska Backcountry Adventure Tours is in Palmer, not Valdez.
+  - 12/15 new 2027 prices at the owner's request (email 12/14), checked on /sled-tours and
+    /snowcat-and-sled-skiing the same day.
