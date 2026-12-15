@@ -1,19 +1,20 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 
-## Today (from the growth lead, Mon 12/14, review)
+## Today (from the growth lead, Tue 12/15)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-14.md, also in jm Drafts).
-Goal: 121 of 1,000. Checkpoint 1 (200) missed by 79. Need 52 a day, doing about 4.
-**Flag: Google visitors fell from 46 (12/9) to 1 (12/13), on every page.** Details in docs/marketing/focus.md #0.
-- [ ] **Google check (5 min).** Search Console for snowway.app: Security & Manual actions, then URL Inspection on https://snowway.app/ . Tell Claude what it says.
-- [ ] **Send the 4 press pitches in jm Drafts.** Baltimore Banner (Sara Ruberg), Wisconsin State Journal (Barry Adams: open his 11/25 snow guns story on madison.com first to confirm badams@madison.com), Steamboat Pilot, Jackson Hole News&Guide.
-- [ ] **Approve or skip proposals 21 to 25** (docs/marketing/opportunities.md, bottom). 21 is Qwoted: the Forbes "travel predictions for 2027" request is due Sat 12/19, 3:26pm CT.
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-15.md, also in jm Drafts).
+Goal: 122 of 1,000. Checkpoint 2 is 400 by 12/21 (46 a day). Doing about 4 a day.
+**Google is still down** (0 Google visitors 12/14; 162 Search Console clicks in 7 days vs 418). Pages are still indexed, so it's a ranking drop. Details in docs/marketing/focus.md #0.
+- [ ] **Send the 9 drafts in jm Drafts (10 min).** Press: Deseret News (Dennis Romboy), Idaho Mountain Express (Greg Foley), Sierra Sun (Victoria Mastrocola). Widget follow-ups: the 5 "Re: Free ... snow forecast" threads (Berthoud, Stevens and Blewett, Donner x2, Rogers). Black Ops Valdez: "Re: Black Ops Valdez rate update" (their new prices go on the page today via focus.md #11).
+- [ ] **Google check (5 min, from 12/14).** Search Console for snowway.app: Security & Manual actions, then URL Inspection on https://snowway.app/ . Tell Claude what it says.
+- [ ] **Approve or skip proposal 21, Qwoted** (docs/marketing/opportunities.md). Forbes "travel predictions for 2027" is due Sat 12/19, 3:26pm CT. 22 to 25 can wait for Thursday.
 - [ ] **Google Play: new icon and 2.1.0 upload (from 12/12, about 5 min).** Play Console > Store presence > Main store listing > App icon: `docs/store-assets/play-icon-512.png`. Then upload `mobile/android/app/build/outputs/bundle/release/app-release.aab` to Production. Or tell Claude to do both in Chrome.
-- [x] Sent 12/13: 10 press pitches and 5 PNW storm pitches. No replies yet; Wenatchee World bounced.
-- Dropped at the review: the daily Instagram card ask (0 visits from cards in 10 days). Thursday weekend card only.
+- [x] Sent 12/14: 4 press pitches (Baltimore Banner, Wisconsin State Journal, Steamboat Pilot, Jackson Hole News&Guide). No replies or bounces yet.
+- Won: TAOX's ski apps list now links SnowWay (website and iPhone), checked 12/15.
+- Wed 12/16: Product Hunt launch.
 
 ## Do now (highest payoff first)
 - [ ] **Every morning: send the press pitches in jm Drafts (3 to 5, ready by 7 AM MT).** The growth lead drafts them from docs/marketing/press-targets.md. Each links one page we're pushing (region, city or resort). Skim, edit anything that sounds off, send. Started 12/13 (10 sent).

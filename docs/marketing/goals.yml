@@ -35,6 +35,7 @@ actual:
   - { date: 2026-12-12, reach_ceiling: 117, email_reachable: 40, crew_members: 50, app_first_downloads: 27 } # loop.json 05:30 MT; App Store data through 12/10. RESTATED: app downloads now count first-time downloads only (fix df06853, 12/10), so the 58 and 85 on 12/10 and 12/11 were too high. Crew members +21 is one burst: 21 crews made 3pm CT 12/11, all server-side 'Website' in one hour (PostHog). Unverified; without it reach is 96
   - { date: 2026-12-13, reach_ceiling: 121, email_reachable: 39, crew_members: 50, app_first_downloads: 32 } # loop.json 05:30 MT; App Store data through 12/11 (+5). Email 40 -> 39. Still includes the unverified 21-crew burst; without it reach is about 100
   - { date: 2026-12-14, reach_ceiling: 121, email_reachable: 39, crew_members: 50, app_first_downloads: 32 } # loop.json 05:30 MT; App Store data still through 12/11 (no new day). Checkpoint 1 (200) missed by 79. Without the unverified 21-crew burst: about 100. Google referrals in PostHog fell from 46 (12/9) to 1 (12/13); see focus.md #0
+  - { date: 2026-12-15, reach_ceiling: 122, email_reachable: 40, crew_members: 50, app_first_downloads: 32 } # loop.json 05:30 MT; App Store data through 12/12 (0 new first downloads that day). Email 39 -> 40 (1 email_signup 12/14 in PostHog). Without the unverified 21-crew burst: about 101. Checkpoint 2 (400 by 12/21) needs 46 a day
 
 # Secondary numbers the agent reports but does not chase at the cost of the goal.
 watch:

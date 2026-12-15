@@ -1,7 +1,7 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review).
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), 12/15 daily notes in #0 and #11.
 
 ## Why
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
@@ -22,6 +22,15 @@ and the /city-snow-forecasts hub (f04b0a9), weather pages rebuilt to target "<to
 list, header changes (c52b835, 1ee6be4), new icon. (4) Rendered HTML for Googlebot on a phone UA (blank body, a
 redirect, or a JS error would do this). Write what you find in RESUME-HERE.md and here. Do not mass-revert without a
 cause. Google is the source of about half our visitors and most of our signups.
+
+**12/15 update (growth lead):** Still down, not recovering. PostHog Google visitors (Denver days): 12/14 0. Total visitors
+117. GSC agrees: last 7 days through 12/14 162 clicks vs 418 the 7 before (loop.json `focus_clicks.all`), position 16.1
+vs 14.4. The PostHog and GSC numbers match (PostHog Google 12/8 to 12/14 = 167), so this is a real loss, not a tracking
+gap. Direct visits did not rise to make up for it (deep-page direct entries 64 to 109 a day before, 94 on 12/14).
+Not a deindex: a live `site:snowway.app` Google search (DataForSEO, 12/15) still returns snowway.app pages (home,
+/snowmobile-rentals, resort webcam pages). So it looks like a ranking drop across the site, not a removal or manual
+block. Google Search Console > Manual actions is still the first check (Justin, not done yet). Bing is fine: 826
+pages in its index, Bing submit sent 97 today.
 
 ## Carried into week 2 (12/15 to 12/21), in order, after #0
 1. **Powder calendar signup box high on the top ChatGPT landing pages.** The calendar box brought 6 of the last 10
@@ -69,6 +78,16 @@ cause. Google is the source of about half our visitors and most of our signups.
    Baker and Crystal resort pages will get the visits. Make sure each shows the storm alert or calendar signup box in
    the first third (most readers stop at 18% scroll). /pacific-northwest-snow-totals lists 9 resorts; Mt. Baker has no
    station there, so a reader looking for Baker finds nothing. Worth a line pointing to its forecast.
+   **12/15:** round two is coming. /stevens-pass-snow-forecast shows 33.8" in the next 7 days, 13.0" on Saturday.
+
+11. **Black Ops Valdez new prices (new 12/15, small, do today).** The operator emailed 12/14 asking us to update
+   /snowmobile-rentals/valdez. Their own site shows the same prices (checked 12/15):
+   https://blackopsvaldez.com/sled-tours : full day tour $495 (4 to 5 hours, includes machine, minimum 2 people), half
+   day $395 (2 to 3 hours, minimum 2), additional passenger $295 full / $195 half, guide for full day on your own sled
+   $395, half day $295. https://blackopsvaldez.com/snowcat-and-sled-skiing : $495 per person, private snowcat $4,950 up
+   to 10 people. These replace $395/$295/$195 tours and the $350 cat day. Cite both pages. Check whether the Valdez
+   page or the /snowmobile-rentals hub shows a price range ("full-day rentals run $165 to $500") that needs a recheck.
+   Tell the growth lead when it's live so Justin can send Josh an "it's live" note.
 
 Done since 12/8: winter town pages got the calendar box after the short answer (12/9, measure 12/16).
 
