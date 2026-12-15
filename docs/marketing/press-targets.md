@@ -81,4 +81,4 @@ Noemi Arellano-Summer (Bend Bulletin), Michael Wright (Spokesman-Review), John L
 Teres-Martinez (Aspen Times), Katelyn Welsh (Tahoe Daily Tribune), Marissa Vigevani and Emily Pike (Hearst).
 Bounced 12/13: Loren Benoit (Wenatchee World), find the right contact.
 Drafted 12/14: Sara Ruberg (Baltimore Banner), Barry Adams (Wisconsin State Journal), Steamboat Pilot news@, Jackson Hole News&Guide editor@.
-Drafted 12/15: Dennis Romboy (Deseret News), Greg Foley (Idaho Mountain Express), Victoria Mastrocola (Sierra Sun). Sent 12/14: Baltimore Banner, Wisconsin State Journal, Steamboat Pilot, Jackson Hole News&Guide.
+Sent 12/15 (jm, 10:01 AM CT): Dennis Romboy (Deseret News), Greg Foley (Idaho Mountain Express), Victoria Mastrocola (Sierra Sun). Sent 12/14: Baltimore Banner, Wisconsin State Journal, Steamboat Pilot, Jackson Hole News&Guide.
