@@ -32,7 +32,7 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 7 | CPR News (weather, outdoors) | Colorado | /ski-resorts/colorado | open. 12/15: cpr.org returns 403 to our tools. Ski stories 12/1, 12/9, 12/11; bylines need a browser |
 | 8 | Axios Denver | Colorado | /ski-resorts/colorado | open. 12/15: axios.com 403. John Frank or Alayna Alvarez; 12/4 "new at Colorado ski resorts" story. Email is on their author pages (browser) |
 | 9 | Axios Salt Lake City | Utah | /ski-resorts/utah | open. 12/15: axios.com 403. Kim Bojórquez or Erin Alberty; 12/10 Utah ski resorts story. Email on author pages (browser) |
-| 10 | Deseret News (outdoors) | Utah | /ski-resorts/utah | drafted 12/15 (Dennis Romboy) |
+| 10 | Deseret News (outdoors) | Utah | /ski-resorts/utah | sent 12/15 (Dennis Romboy) |
 | 11 | FOX 13 Salt Lake (weather) | Utah | /ski-resorts/utah | open |
 | 12 | SFGate (outdoors, Tahoe) | Tahoe | /ski-resorts/lake-tahoe | open |
 | 13 | KCRA 3 Sacramento (weather) | Tahoe | /ski-resorts/lake-tahoe | open |
@@ -67,9 +67,9 @@ reply or a bounce. Reply in the same thread when one exists.
 |---|---|---|---|
 | 1 | Summit Daily (Ryan Spencer) | /ski-resorts/colorado | open |
 | 2 | Steamboat Pilot & Today | /resorts/steamboat | drafted 12/14 (news@) |
-| 3 | Sierra Sun (Truckee) | /ski-resorts/lake-tahoe | drafted 12/15 (Victoria Mastrocola). editor@ is letters only |
+| 3 | Sierra Sun (Truckee) | /ski-resorts/lake-tahoe | sent 12/15 (Victoria Mastrocola). editor@ is letters only |
 | 4 | Jackson Hole News&Guide | /resorts/jackson-hole | drafted 12/14 (editor@) |
-| 5 | Idaho Mountain Express | /resorts/sun-valley | drafted 12/15 (Greg Foley) |
+| 5 | Idaho Mountain Express | /resorts/sun-valley | sent 12/15 (Greg Foley) |
 | 6 | The Colorado Sun (tips desk) | /ski-resorts/colorado | open |
 | 7 | KSL / Deseret News (news@ksl.com) | /ski-resorts/utah | open |
 | 8 | Salt Lake Tribune (sports desk) | /ski-resorts/utah | open |
