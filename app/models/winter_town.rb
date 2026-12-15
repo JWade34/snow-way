@@ -31,6 +31,9 @@ class WinterTown
   def place = [ name, state ].compact.join(", ")
   def title = "Things to do in #{name} in winter"
   def path = "/things-to-do-in-#{slug}-in-winter"
+  # 2026-12-15 (Justin OK): Google cut the whole site ~90% on 12/12, likely the 12/8-9 spam update after ~500 template pages. Pages that earned ~0 Google clicks stay live for people, the app and links, but carry noindex and leave the sitemap, IndexNow and Bing submit. docs/growth/prune-proposal-2026-12-15.md
+  SEARCH_SLUGS = %w[vail jackson-hole].freeze
+  def search? = SEARCH_SLUGS.include?(slug)
 
   def resorts
     @resorts ||= Resort.where(slug: Array(data["resorts"])).index_by(&:slug).values_at(*Array(data["resorts"])).compact

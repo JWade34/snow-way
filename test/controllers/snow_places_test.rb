@@ -122,8 +122,10 @@ class SnowPlacesTest < ActionDispatch::IntegrationTest
     assert_response :success
     SnowPlace.cities.each { |pl| assert_select "a[href='#{pl.path}']" }
     assert_select "script[type='application/ld+json']", text: /Will it snow tomorrow\?/
-    assert_includes SitePages.all_paths, "/city-snow-forecasts"
-    assert_includes SitePages.all_paths, "/dc-snow-forecast"
+    # 2026-12-15 prune: city pages and their hub stay live but out of Google.
+    assert_select "meta[name=robots][content='noindex, follow']"
+    refute_includes SitePages.all_paths, "/city-snow-forecasts"
+    refute_includes SitePages.all_paths, "/dc-snow-forecast"
     with_forecasts { get "/mountain-pass-weather" }
     assert_select "a[href='/city-snow-forecasts']"
     get "/llms.txt"

@@ -1,4 +1,5 @@
 <% pl = @place %>
+<% content_for(:robots, "noindex, follow") unless pl.search? %>
 <% week = pl.week %>
 <% big = pl.biggest_day %>
 <% m = pl.measured %>

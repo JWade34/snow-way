@@ -1,6 +1,8 @@
 <%# locals: (kind:) -%>
 <%# Webcam and trail-map pages: the official link up top, then the live conditions that make the link worth checking. %>
 <% r = @resort %>
+<%# 2026-12-15: out of Google (6 clicks in 28 days); live for people and the app. SitePages. %>
+<% content_for(:robots, "noindex, follow") %>
 <% s = @summary %>
 <% cams = kind == :webcams %>
 <% url = @links[cams ? "webcams" : "trail_map"] %>

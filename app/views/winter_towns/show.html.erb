@@ -1,4 +1,5 @@
 <% t = @town %>
+<% content_for(:robots, "noindex, follow") unless t.search? %>
 <% r = t.primary %>
 <% snow = @totals.fetch(r.id, 0.0) %>
 <% cats = t.by_category %>

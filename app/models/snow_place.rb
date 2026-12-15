@@ -19,6 +19,11 @@ class SnowPlace
   end
 
   def path = "/#{slug}-snow-forecast"
+  # 2026-12-15 (Justin OK): Google cut the whole site ~90% on 12/12, likely the 12/8-9 spam update after ~500 template pages. Pages that earned ~0 Google clicks stay live for people, the app and links, but carry noindex and leave the sitemap, IndexNow and Bing submit. docs/growth/prune-proposal-2026-12-15.md
+  # Kept in search: real demand plus the pages our widget pitches link to.
+  SEARCH_SLUGS = %w[thompson-pass snoqualmie-pass stevens-pass donner-pass berthoud-pass rogers-pass blewett-pass big-bear lake-tahoe truckee].freeze
+  def search? = SEARCH_SLUGS.include?(slug)
+  def self.searchable = all.select(&:search?)
   def name = data["name"]
   def place = [ name, data["state"] ].compact.join(", ")
   def latitude = data["latitude"].to_f

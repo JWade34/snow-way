@@ -1,4 +1,4 @@
-# Prune proposal, 12/15 (waiting on Justin's OK; nothing changed yet)
+# Prune, 12/15 (Justin OK 12/15; items 1 to 5 live)
 
 ## What happened
 Google clicks by day (Search Console): 12/6 76, 12/9 48, 12/11 30, 12/12 7, 12/13 1. Impressions 14,244 on 12/6,

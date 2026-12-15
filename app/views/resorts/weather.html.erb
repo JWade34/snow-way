@@ -1,4 +1,6 @@
 <% r = @resort %>
+<%# 2026-12-15: out of Google (4 clicks in 28 days across 365 pages); live for people and the app. SitePages. %>
+<% content_for(:robots, "noindex, follow") %>
 <% s = @summary %>
 <% wn = r.weather_name %>
 <% hours = r.upcoming_hours %>

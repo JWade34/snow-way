@@ -1,5 +1,6 @@
 <%# City snow forecast pages (snow_places.yml city: true): "will it snow in <city> this week / tomorrow". -%>
 <% pl = @place %>
+<% content_for(:robots, "noindex, follow") unless pl.search? %>
 <% week = pl.week %>
 <% today = pl.today %>
 <% tomorrow = pl.day(today + 1) %>

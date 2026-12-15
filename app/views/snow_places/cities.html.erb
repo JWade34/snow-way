@@ -10,6 +10,7 @@
 <% end %>
 <% faqs << { question: "Where do these city snow forecasts come from?", answer: "Each city page uses the Open-Meteo forecast for downtown, updated every 6 hours: 7 days, the next 48 hours by the hour and a less reliable 8 to 14 day outlook. Snow is the model's snowfall, or precipitation in hours at or below freezing. Rain never counts." } %>
 <% faqs << { question: "Where is the nearest ski resort with snow?", answer: "Every city page lists the closest ski resorts SnowWay tracks with their own 7-day snow forecast, so you can see which mountain is getting the most." } %>
+<% content_for(:robots, "noindex, follow") %><%# 2026-12-15: every city page is out of Google, so the hub is too. %>
 <% content_for(:title, fit_title("City Snow Forecasts: Will It Snow This Week? #{places.size} US Cities | SnowWay", "City Snow Forecasts: Will It Snow This Week? | SnowWay")) %>
 <% content_for(:description, "Will it snow this week or tomorrow? 7-day, hourly and 14-day snow forecasts for #{places.size} US cities, from NYC, Boston and DC to Chicago, Denver and Seattle, ranked by snow.".truncate(158, separator: " ")) %>
 <% content_for(:head) do %>
