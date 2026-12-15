@@ -8,6 +8,11 @@ Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 1
 a change that turns visitors into email signups or app installs is worth more than a new page this month.
 
 ## 0. Google traffic fell off a cliff (new 12/14, before anything else)
+**12/15, Justin approved: no new template pages** (no new cities, passes, towns, near-me pages, state or resort
+subpages) until Google recovers. Daily runs improve existing pages, fix facts, or do outreach. Manual actions and
+Security issues both "No issues detected" (Search Console, 12/15). Prune list for Justin's OK:
+docs/growth/prune-proposal-2026-12-15.md.
+
 PostHog visitors from www.google.com by day (Denver): 12/9 46, 12/10 33, 12/11 26, 12/12 8, 12/13 1. Total visitors
 186 to 100. The drop is on every page, not a few (ski-boot-bag 8 to 1, ski-size-chart 7 to 0, home 7 to 0,
 best-time pages to 0). Bing and ChatGPT referrals still show up, so referrer tracking works. Search Console agrees in
