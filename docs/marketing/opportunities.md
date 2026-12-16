@@ -63,7 +63,7 @@ Every push since the growth lead started, with the number that decides it. Test 
 | Press follow-ups (Globe, 2 Hearst) | 12/5 to 12/7 | 0 replies | **Hold.** No new touch without a new reason |
 | Widget pitches, 10 sent | 12/8 and 12/9 | 0 replies after 1 to 2 days | **Keep** to the 12/15 and 12/16 follow-ups. 4 more drafted 12/10 |
 | Instagram storm card | 12/8 | 0 utm visits on storm-1208 and storm-1209 (PostHog). The cards weren't posted | **Change:** one post tonight. If it can't be posted, drop the daily card ask and keep only Thursday |
-| Signup box on winter town pages | 12/9 | Too early | Measure 12/16 |
+| Signup box on winter town pages | 12/9 | 12/16: 0 signups on 23 views in the 7 days after, 0 on 19 before (PostHog) | Keep the box (no cost). Too little traffic to judge; recheck 12/30 |
 | 8 drive routes | 12/5 | 7 of 8 in search, 56 impressions, 0 clicks | Keep to the 12/14 index check |
 | Snow forecast map | 12/5 | 1 of 1 in search, 22 impressions, 0 clicks | Keep to 12/14 |
 | When-does-it-snow studies | 12/3 | 1 of 5 in search, 1 signup, 1 link (Coyote Gulch) | Keep. Pitch Utah and Tahoe studies after 12/14 |
@@ -103,7 +103,7 @@ Sources: loop.json 05:30 MT 12/14, PostHog 342148, jm Gmail.
 | Press, daily (Globe proof, 10 sent) | 12/13 | 0 replies in 1 day | **Keep.** Links matter more now that Google dropped us |
 | App lists and rental widgets (9 sent) | 12/12 | 0 replies. SnowSlang back 12/14 | Follow-up 12/19 |
 | Instagram tip and storm cards | 12/8 | 0 visits on any tip or storm campaign in 10 days (PostHog utm). 1 visit from "ig" | **Drop the daily card ask.** Thursday weekend card only, until a post shows a visit |
-| Signup box on winter town pages | 12/9 | Too early | Measure 12/16 |
+| Signup box on winter town pages | 12/9 | 12/16: 0 signups on 23 views in the 7 days after, 0 on 19 before (PostHog) | Keep the box (no cost). Too little traffic to judge; recheck 12/30 |
 | 8 drive routes | 12/5 | 7 of 8 in search, 361 impressions, 1 click | **Drop** more route pages for now. Keep the 8 |
 | Snow forecast map | 12/5 | 31 impressions, 0 clicks | Hold |
 | Snow timing studies | 12/3 | 1 of 5 in search, 1 signup, 1 link | Keep, as pitch material |

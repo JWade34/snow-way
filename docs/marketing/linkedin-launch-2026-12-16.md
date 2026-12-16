@@ -1,6 +1,6 @@
 # LinkedIn post for launch day, Wed 12/16 (draft, Justin posts)
 
-Refresh the storm line with the day's #1 from snowway.app/where-is-it-snowing before posting. Put the Product Hunt
+Storm line refreshed 12/16 6:00 AM MT from snowway.app/where-is-it-snowing (Mt. Baker 35.1", #1, updated 12:02 AM MT). Put the Product Hunt
 link in the first comment, not the post. No upvote asks (Product Hunt rules).
 
 ---
@@ -13,6 +13,6 @@ It ranks every ski resort in North America by the snow coming in the next 7 days
 
 It's free on iPhone, Android and the web, and it launched on Product Hunt today.
 
-Right now Stevens Pass has 50" of snow in the forecast. Where are you skiing this winter?
+Right now Mt. Baker has 35" of snow in the 7-day forecast. Where are you skiing this winter?
 
 snowway.app

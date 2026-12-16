@@ -1,7 +1,7 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), 12/15 daily notes in #0 and #11.
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16 in #0, #11 and "Done since".
 
 ## Why
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
@@ -36,6 +36,12 @@ Not a deindex: a live `site:snowway.app` Google search (DataForSEO, 12/15) still
 /snowmobile-rentals, resort webcam pages). So it looks like a ranking drop across the site, not a removal or manual
 block. Google Search Console > Manual actions is still the first check (Justin, not done yet). Bing is fine: 826
 pages in its index, Bing submit sent 97 today.
+
+**12/16 update (growth lead):** Still down. PostHog Google visitors (Denver days): 12/15 1. Total visitors 116.
+GSC (loop.json `focus_clicks.all`, through 12/15): last 7 days 116 clicks vs 392 the 7 before, position 17.0 vs 14.3,
+impressions 30,671 vs 85,121. The prune (noindex on weather, webcam, trail-map, place and town pages) went live 12/15,
+so judge it from about 12/22 on, not before. Side effect for outreach: Red Mountain, Vail and Teton pass pages are now
+noindex (checked 12/16); Thompson Pass is still indexed. New pitches should link indexed pages only.
 
 ## Carried into week 2 (12/15 to 12/21), in order, after #0
 1. **Powder calendar signup box high on the top ChatGPT landing pages.** The calendar box brought 6 of the last 10
@@ -93,8 +99,11 @@ pages in its index, Bing submit sent 97 today.
    to 10 people. These replace $395/$295/$195 tours and the $350 cat day. Cite both pages. Check whether the Valdez
    page or the /snowmobile-rentals hub shows a price range ("full-day rentals run $165 to $500") that needs a recheck.
    Tell the growth lead when it's live so Justin can send Josh an "it's live" note.
+   **Done 12/15** (e457879), checked live 12/16. "It's live" note drafted for Josh 12/16.
 
 Done since 12/8: winter town pages got the calendar box after the short answer (12/9, measure 12/16).
+**Measured 12/16:** /things-to-do-in-*-in-winter pages, 7 days before vs after (PostHog): 19 vs 23 pageviews, 0 vs 0
+signups. Too few visits to judge. Keep the box; no more work on these pages until traffic comes back.
 
 ## Not this week
 New page types with no signup path. Gear pages. Anything that needs a new data source.

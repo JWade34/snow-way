@@ -14,6 +14,7 @@ morning, in jm Drafts by 7 AM MT, and Justin sends them. This is the backlog it 
   trying to rank. Region pages are /ski-resorts/<region>, city pages are /ski-resorts-near-<city> or /ski-resorts-near/<city> (use the link in the table), resort pages are
   /resorts/<slug>, plus /where-is-it-snowing. Use today's numbers from the live page, with the time.
 - **Voice:** justin-voice skill. Under 120 words, one link, no attachments, plain subject.
+- **Link indexed pages only (12/16).** Since the 12/15 prune, weather, webcam, trail-map, place, town and most pass pages are noindex. Check the robots meta before linking.
 - **Rules:** log every pitch in outreach-tracker.md. Don't contact the same person twice within 7 days unless they
   replied. Send one follow-up only, and only when there's a new reason, like a storm or a new study. Never send.
   Check bounces before re-pitching anyone.
@@ -41,9 +42,9 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 16 | LA Times (outdoors, Big Bear) | Southern California | /ski-resorts-near/los-angeles | open |
 | 17 | Durango Herald | Colorado | /resorts/purgatory | open |
 | 18 | Aspen Daily News | Colorado | /resorts/aspen-snowmass | open |
-| 19 | KING 5 Seattle (weather) | Washington | /resorts/stevens-pass | open |
-| 20 | The Oregonian (outdoors) | Oregon | /resorts/mt-hood-meadows | open |
-| 21 | KGW Portland (weather) | Oregon | /resorts/mt-hood-meadows | open |
+| 19 | KING 5 Seattle (weather) | Washington | /resorts/stevens-pass | open. 12/16 lead: Adam Claibon, aclaibon@king5.com (mailto on his king5.com bio). Draft next storm day |
+| 20 | The Oregonian (outdoors) | Oregon | /ski-resorts/oregon | drafted 12/16 (Chiara Profenna) |
+| 21 | KGW Portland (weather) | Oregon | /ski-resorts/oregon | drafted 12/16 (Joe Raineri) |
 | 22 | VTDigger | Vermont | /new-england | open |
 | 23 | Burlington Free Press | Vermont | /ski-resorts-near/burlington | open |
 | 24 | Seven Days (Vermont) | Vermont | /new-england | open |
@@ -58,6 +59,10 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 33 | Bozeman Daily Chronicle | Montana | /ski-resorts-near/bozeman | open |
 | 34 | Idaho Statesman | Idaho | /ski-resorts-near/boise | open |
 | 35 | Albuquerque Journal / Santa Fe New Mexican | New Mexico | /ski-resorts-near/albuquerque-santa-fe | open |
+
+| 36 | Seattle Times (outdoors) | Washington | /ski-resorts/washington | drafted 12/16 (Gregory Scruggs) |
+| 37 | Bellingham Herald | Washington | /resorts/mt-baker | drafted 12/16 (Robert Mittendorf) |
+| 38 | Wenatchee World | Washington | /resorts/stevens-pass | drafted 12/16 (Nathan Eshelman, ncwlife.com address) |
 
 ## B. Pitched in November, no reply: one Globe-proof follow-up each
 From docs/outreach/2026-11-backlink-campaign.md, section 2. Before drafting, check the tracker and Gmail for a
@@ -82,3 +87,4 @@ Teres-Martinez (Aspen Times), Katelyn Welsh (Tahoe Daily Tribune), Marissa Vigev
 Bounced 12/13: Loren Benoit (Wenatchee World), find the right contact.
 Drafted 12/14: Sara Ruberg (Baltimore Banner), Barry Adams (Wisconsin State Journal), Steamboat Pilot news@, Jackson Hole News&Guide editor@.
 Sent 12/15 (jm, 10:01 AM CT): Dennis Romboy (Deseret News), Greg Foley (Idaho Mountain Express), Victoria Mastrocola (Sierra Sun). Sent 12/14: Baltimore Banner, Wisconsin State Journal, Steamboat Pilot, Jackson Hole News&Guide.
+Drafted 12/16 (PNW storm): Robert Mittendorf (Bellingham Herald), Gregory Scruggs (Seattle Times), Chiara Profenna (Oregonian), Joe Raineri (KGW), Nathan Eshelman (Wenatchee World).
