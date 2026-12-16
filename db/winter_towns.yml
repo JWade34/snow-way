@@ -345,6 +345,17 @@ aspen:
     price: From $325 per single rider (Maroon Bells Tour), as listed on 2026-11-08
     url:
     tour_query: snowmobile tour Aspen Maroon Bells
+  - name: Electric MoonBike rental
+    category: snowmobile
+    what: A self-guided ride on an all-electric MoonBike, a quiet snow bike. You get
+      about a 30-minute safety briefing from an operator on site, then 90 to 120
+      minutes of riding. Sessions start at 10:30 am and 1:30 pm, and the meeting
+      spot depends on conditions. Riders must be 16 or older, at least 5'3" and up
+      to 265 lbs.
+    where: How's Your Aspen? Mountain Rentals
+    price: "$350 per bike, as listed on 2026-12-16"
+    url: https://howsyouraspen.com/products/aspen-snowmobiling-electric-rentals
+    tour_query:
   - name: Sleigh ride to Pine Creek Cookhouse
     category: sleigh-ride
     what: Percheron draft horses pull a wooden sleigh 1.5 miles up the Castle Creek
@@ -431,6 +442,8 @@ aspen:
   sources:
   - title: T-Lazy-7 Ranch snowmobile tours
     url: https://www.tlazy7.com/snowmobile-tours
+  - title: "How's Your Aspen? electric MoonBike rentals"
+    url: https://howsyouraspen.com/
   - title: Pine Creek Cookhouse winter
     url: https://www.pinecreekcookhouse.com/winter
   - title: Pine Creek Cookhouse winter 2026-27 pricing
