@@ -40,14 +40,14 @@
       <p class="text-sm mt-2"><%= link_to "Just the weekend: Friday to Sunday snow by resort", weekend_forecast_path, class: "inline-block py-1 text-cyan-300 underline underline-offset-2" %> · <%= link_to "See it on the snow forecast map", snow_map_path, class: "inline-block py-1 text-cyan-300 underline underline-offset-2" %></p>
     </section>
 
+    <%# Powder Calendar box right after the short answer (top ChatGPT landing page; the calendar box brings most signups). %>
+    <%= render "shared/calendar_cta" %>
+
     <h2 class="text-xl font-bold mb-4">Most snow in the next 7 days</h2>
     <div class="mb-10">
       <%= render "shared/snow_table", resorts: @ranked.first(15), totals: @totals, caption: "Top 15 ski resorts by 7-day forecast snowfall",
             extra: ->(r) { inches(@recent.fetch(r.id, 0.0)) }, extra_label: "Last 48h" %>
     </div>
-
-    <%# Alert box right after the ranking it extends (was at the bottom, 7 phone screens down). %>
-    <%= render "shared/alert_form", bonus: true, heading: "Get an email when the next big storm lines up" %>
 
     <%= render "shared/gear_strip", pick: GearPicks.powder, placement: "snowing_gear" %>
 
@@ -88,6 +88,9 @@
             extra: ->(r) { inches(@recent.fetch(r.id, 0.0)) }, extra_label: "Last 48h" %>
     </div>
     <p class="text-sm text-slate-400 mb-10">Browse <%= link_to "Japan", region_path("japan"), class: "text-cyan-300 underline underline-offset-2" %>, <%= link_to "the Alps", region_path("the-alps"), class: "text-cyan-300 underline underline-offset-2" %>, <%= link_to "South America", region_path("south-america"), class: "text-cyan-300 underline underline-offset-2" %>, or the <%= link_to "Southern Hemisphere", region_path("southern-hemisphere"), class: "text-cyan-300 underline underline-offset-2" %>.</p>
+
+    <%# Storm alert box just above the FAQ, for readers who scrolled the whole ranking. %>
+    <%= render "shared/alert_form", bonus: true, heading: "Get an email when the next big storm lines up" %>
 
     <%= render "shared/faq", faqs: faqs, heading: "Where it's snowing: quick answers" %>
     <%= render "shared/cite_this", title: "Where Is It Snowing This Week? Snowiest Ski Resorts", url: "https://snowway.app/where-is-it-snowing" %>
