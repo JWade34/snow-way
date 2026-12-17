@@ -24,6 +24,9 @@ class SnowPlacesTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "974.1 inches"
     assert_select "script[type='application/ld+json']", text: /How much snow does Thompson Pass get a year/
     assert_select "a[href='/snowmobile-rentals/valdez']"
+    # Powder Calendar box right after the short answer, storm alert box lower down.
+    assert_select ".tldr + aside[data-placement=calendar_cta]"
+    assert_select "section#alert-form"
   end
 
   test "page still renders when the forecast and station are down" do

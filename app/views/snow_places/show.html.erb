@@ -51,6 +51,9 @@
       <p class="text-slate-400 text-xs mt-3">Forecast from Open-Meteo for <%= pl.town? ? "the town" : "the pass" %>, updated every 6 hours.<% if st %> Snow depth measured by USDA SNOTEL.<% end %></p>
     </section>
 
+    <%# Powder Calendar box right after the short answer (/wrightwood-snow-forecast is the top ChatGPT landing page; the calendar box brings most signups). %>
+    <%= render "shared/calendar_cta" %>
+
     <h2 class="text-xl font-bold mb-3"><%= pl.name %> 7-day forecast</h2>
     <% if week.any? %>
       <div class="flex items-end gap-1 h-24 mb-1" role="img" aria-label="Daily snow forecast: <%= week.map { |d| "#{d.date.strftime("%a")} #{inches(d.inches)}" }.join(", ") %>">
@@ -134,7 +137,8 @@
       <% if town %><p class="mb-8"><%= link_to "Snowmobile tours in #{town.name}: prices and season", town.path, class: "text-cyan-300 underline underline-offset-2" %></p><% end %>
     <% end %>
 
-    <%= render "shared/inline_signup", magnet: "powder-calendar", id: "place-#{pl.slug}" %>
+    <%# Storm alert box lower down for readers who scrolled the whole page (the Powder Calendar offer now sits up top). %>
+    <%= render "shared/alert_form", bonus: true, heading: "Get an email when the next big storm lines up" %>
 
     <section class="my-10 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <h2 class="text-xl font-bold mb-2">Put this forecast on your site</h2>
