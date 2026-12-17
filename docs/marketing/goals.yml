@@ -37,6 +37,7 @@ actual:
   - { date: 2026-12-14, reach_ceiling: 121, email_reachable: 39, crew_members: 50, app_first_downloads: 32 } # loop.json 05:30 MT; App Store data still through 12/11 (no new day). Checkpoint 1 (200) missed by 79. Without the unverified 21-crew burst: about 100. Google referrals in PostHog fell from 46 (12/9) to 1 (12/13); see focus.md #0
   - { date: 2026-12-15, reach_ceiling: 122, email_reachable: 40, crew_members: 50, app_first_downloads: 32 } # loop.json 05:30 MT; App Store data through 12/12 (0 new first downloads that day). Email 39 -> 40 (1 email_signup 12/14 in PostHog). Without the unverified 21-crew burst: about 101. Checkpoint 2 (400 by 12/21) needs 46 a day
   - { date: 2026-12-16, reach_ceiling: 123, email_reachable: 41, crew_members: 50, app_first_downloads: 32 } # loop.json 05:30 MT; App Store data through 12/13 (0 new first downloads that day). Email 40 -> 41 (1 email_signup 12/15 in PostHog, /resorts/blue-mountain-ontario). Without the unverified 21-crew burst: about 102. Checkpoint 2 (400 by 12/21) needs 55 a day
+  - { date: 2026-12-17, reach_ceiling: 126, email_reachable: 41, crew_members: 52, app_first_downloads: 33 } # loop.json 05:30 MT; App Store data through 12/14 (+1). Crew members +2 (2 crew_created and 1 crew_joined 12/16 in PostHog). Email flat. Without the unverified 21-crew burst: about 105. Checkpoint 2 (400 by 12/21) needs 69 a day; 12/31 needs 62 a day
 
 # Secondary numbers the agent reports but does not chase at the cost of the goal.
 watch:

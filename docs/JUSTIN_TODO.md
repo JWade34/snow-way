@@ -1,20 +1,21 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-16
+Last updated: 2026-12-17
 
-## Today (from the growth lead, Wed 12/16)
+## Today (from the growth lead, Thu 12/17, review)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-16.md, also in jm Drafts).
-Goal: 123 of 1,000. Checkpoint 2 is 400 by 12/21 (55 a day). Doing about 4 a day.
-**Product Hunt is live today** (1 upvote, #69, no comments yet at 6:45 AM MT). **Storm day:** Mt. Baker 23.9" Wed to Fri, 35.1" this week.
-**Google is still down** (1 Google visitor 12/15; 116 Search Console clicks in 7 days vs 392). Prune live 12/15; judge from 12/22.
-- [ ] **Product Hunt (10 min).** Text https://www.producthunt.com/posts/snowway to friends (no upvote asks). Post the LinkedIn post in docs/marketing/linkedin-launch-2026-12-16.md (storm line refreshed 12/16), Product Hunt link in the first comment. Reply to any comments tonight.
-- [ ] **Send the 11 drafts in jm Drafts (10 min).** Press (PNW storm): Bellingham Herald (Robert Mittendorf), Seattle Times (Gregory Scruggs), Oregonian (Chiara Profenna), KGW (Joe Raineri), Wenatchee World (Nathan Eshelman). Widget follow-ups in their threads: Silverton Avalanche School, Shrine Mountain Inn (10th Mountain huts), Valdez CVB, Alaska Avalanche Information Center, Teton Backcountry Guides. Black Ops Valdez: "it's live" reply (new prices checked on the page 12/16).
-- [ ] **Approve or skip proposal 21, Qwoted** (docs/marketing/opportunities.md). Forbes "travel predictions for 2027" is due Sat 12/19, 3:26pm CT.
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-17.md, also in jm Drafts).
+Goal: 126 of 1,000 (about 105 without the unverified crew burst). Checkpoint 2 is 400 by 12/21 (69 a day). Doing about 3 a day.
+**Storm day:** Timberline 38.1", Meadows 34.7", Baker 33.0" this week. **Google is worse:** 68 Search Console clicks in 7 days vs 360. ChatGPT is still growing.
+Product Hunt finished with 3 points, 9 visitors and 0 signups, so it's dropped. First press reply came from Bellingham Herald (a thank-you).
+- [ ] **Send the 8 drafts in jm Drafts (10 min).** Press (storm): KING 5 (Adam Claibon), Columbia Gorge News (Trisha W.), Anchorage Daily News (Bella Biondini), Juneau Independent (Mark Sabbatini; cut the "covering Eaglecrest's season" line if it reads wrong, since his story we found is from 2025). Last widget follow-ups, each in its own thread: Kittitas Chamber, Washington Alpine Club, Packwood Lodge, Wallace Chamber.
+- [ ] **Post (10 min).** 1) Indie Hackers: docs/marketing/indie-hackers-post-2026-12-17.md. 2) Weekend cards in Metricool (Instagram):
+  - Sat 12/19 9am: https://snowway.app/social/tip.png?slug=ski-powder . Caption: "Skiing powder for the first time? Stay centered, keep your feet closer together, and keep moving. Oregon and Washington have 28 to 38 inches forecast this week. Full guide: link in bio." Link: https://snowway.app/guides/how-to-ski-powder?utm_source=instagram&utm_medium=social&utm_campaign=tip-1219
+  - Sun 12/20 9am: https://snowway.app/social/tip.png?slug=kids-stay-warm . Caption: "Taking the kids skiing over the holidays? Mittens beat gloves, skip cotton, and pack spare socks and gloves. More in our kids gear guide, link in bio." Link: https://snowway.app/guides/kids-ski-gear?utm_source=instagram&utm_medium=social&utm_campaign=tip-1220
+- [ ] **Approve or skip (5 min):** proposals 26 to 31 in docs/marketing/opportunities.md (ski club councils, The Ski Moms, Women Who Ski, ski podcasts, SkiTalk, an App Store MLK featuring nomination), and #21 Qwoted (Forbes "travel predictions for 2027" is due Sat 12/19, 3:26pm CT).
 - [ ] **Google Play: new icon and 2.1.0 upload (from 12/12, about 5 min).** Play Console > Store presence > Main store listing > App icon: `docs/store-assets/play-icon-512.png`. Then upload `mobile/android/app/build/outputs/bundle/release/app-release.aab` to Production. Or tell Claude to do both in Chrome.
-- [x] Sent 12/15: 3 press pitches, 5 widget follow-ups, Black Ops reply. No replies or bounces yet (checked 12/16).
-- Note: the 12/15 prune made Red Mountain, Vail and Teton pass pages noindex. New pitches link indexed pages only.
+- [x] Sent 12/16: 5 PNW press pitches, 4 widget follow-ups (Teton wasn't sent and is no longer in Drafts; leave it), and the Black Ops "it's live" note.
 
 ## Do now (highest payoff first)
 - [ ] **Every morning: send the press pitches in jm Drafts (3 to 5, ready by 7 AM MT).** The growth lead drafts them from docs/marketing/press-targets.md. Each links one page we're pushing (region, city or resort). Skim, edit anything that sounds off, send. Started 12/13 (10 sent).

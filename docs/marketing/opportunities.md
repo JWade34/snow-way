@@ -125,3 +125,50 @@ Scouted 7. Five are proposals; two were checked and left out.
 | 25 | **A SnowWay app inside ChatGPT (test)** | Build a small ChatGPT app (OpenAI Apps SDK) that answers "where is it snowing" and "snow forecast for <resort>" from our own data, with a link back and the powder calendar signup. ChatGPT already sends us more visits than anything but Google. | ChatGPT referrals: 1,141 in 28 days (loop.json). Directory reach and install rates for ChatGPT apps: no data. Approval rules and timing: not checked yet, read OpenAI's Apps SDK docs before any build. | No data. Test: cap 2 Claude sessions to build and submit; measure visits with utm_source=chatgpt-app for 30 days after approval. Stop if under 50 visits in 30 days. | Claude: 2 sessions. Justin: 15 min to submit under his OpenAI account | proposed |
 
 Checked 12/14 and left out: **more SoCal snow-town pages.** /wrightwood-snow-forecast is now ChatGPT's #3 landing page, but Big Bear, Idyllwild, Lake Arrowhead and Flagstaff pages already exist (all return 200); only Mt. Baldy and Running Springs are missing, and with Google down a new page has no way in. Revisit after #0. **Perplexity push:** it cites us most (17 of 54 answers) but sent 8 visits in 28 days, so more citations there won't move the goal.
+
+## Push scorecard (Thursday review 12/17)
+
+126 of 1,000 (about 105 without the unverified 21-crew burst). +29 in 9 days since 12/8, about 3 a day. Checkpoint 2
+(400 by 12/21) needs 69 a day; 1,000 by 12/31 needs 62 a day. Neither will happen on any lane we run today.
+Sources: loop.json 05:30 MT 12/17, PostHog 342148 (Denver days), jm Gmail, Product Hunt.
+
+| Push | Started | Result (the number that decides it) | Call |
+|---|---|---|---|
+| **Google search** | ongoing | Search Console 68 clicks last 7 days vs 360 the 7 before (through 12/16), position 17.0 vs 14.7. PostHog Google visitors 0 to 2 a day since 12/13 (46 on 12/8) | **Incident, wait.** Prune went live 12/15; judge from 12/22. No new template pages |
+| ChatGPT | ongoing | 1,290 referrals in 28 days (1,141 on 12/14). PostHog: 373 people from chatgpt.com in 10 days, the only source that grew | **Keep, lean in.** #24 boxes, #25 app |
+| Product Hunt (#3) | 12/16 | 3 points, #111 for the day, 1 comment (ours). 9 visitors, 0 signups, 0 installs (PostHog utm) | **Drop.** No more PH effort. The listing stays as a link |
+| LinkedIn launch post | 12/16 | 0 visits from linkedin in PostHog (not sure it was posted) | Hold. No new LinkedIn ask until a post shows a visit |
+| Press, daily (22 sent 12/13 to 12/16) | 12/13 | 1 reply (Bellingham Herald, 12/16: "thanks, I appreciate it"), 0 links yet. The one reply was a storm pitch to a reporter who had just written about Baker | **Keep, change:** storm-tied pitches to reporters who just covered that mountain first. Checking for coverage 12/21 |
+| Link outreach, 42 emails | 12/3 | Coyote Gulch still sends people: 8 visitors in 14 days. TAOX list: 0 visits. Globe: credit, no link | **Keep** |
+| White Christmas TV (#13, 14 sent) | 12/11 | 0 replies in 6 days | One follow-up 12/18 as planned, stop 12/21 |
+| Storm totals pitches (13 sent) | 12/12 | 0 replies in 5 days | **Stop** this format; fold into storm-tied press |
+| Widget pitches (19 sent, 9 follow-ups sent, 4 drafted 12/17) | 12/8 | 0 replies after 7 to 9 days. 3 of the pass pages are now noindex | Last follow-ups out 12/17. **Close the lane 12/23** if still 0 |
+| Instagram cards | 12/8 | 0 visits on any tip or storm campaign in 10 days. 1 visit from "ig" | Weekend cards only (2 a week). Drop fully 12/24 if still 0 |
+| Email signups | ongoing | 3 in 7 days (PostHog), 41 on the list (39 on 12/14). Powder calendar box 2 of the 4 in loop.json | Keep the calendar box work (#24). Welcome note still waiting on Resend Pro |
+| Crews | 12/8 | 24 new crews in 7 days incl. the burst; 2 real crews and 1 join on 12/16. 0 joins from invite links | **Change:** #1 invite step is still the fix, not built yet |
+| iPhone | 12/8 | 33 first downloads (+1, App Store data through 12/14). Android not counted (Play bucket not set) | Keep. Count Android once the bucket is set |
+| Bing (#19) | 12/10 | 903 pages indexed, 4,046 impressions and 52 clicks in 28 days. Today's submit: ok but sent 0, "Bing daily quota already used" | Keep. Check the submit job again (focus #7) |
+| Affiliate, inline box | 12/16 | 18 clicks in 7 days (Amazon 7, lodging 11), new placement | Keep. One test at a time |
+| Title tests (#20) | 12/7 | Measure 1/7 | Hold |
+
+## Proposed 2026-12-17 (Thursday review)
+
+Scouted 13. Six are proposals; seven were checked and left out. All are free. None has our own data yet, so each is a
+capped test. Shared reason: Google is down and links plus communities are what we have left. Crews fit groups that
+already plan trips together.
+
+| # | Idea | How it works | Evidence | Expected result (math) | Cost | Status |
+|---|---|---|---|---|---|---|
+| 26 | **Ski club councils (sharper #16)** | Pitch the National Ski Council Federation and 3 regional councils (Far West, Texas, Mid-Atlantic) once each: a free crew for every club trip (who's in, passes, the snow on trip dates), offered as a member benefit they can forward to club trip leaders. One council email reaches many clubs. | NSCF: 30 of the largest US ski councils, about 300,000 members, runs a member benefits program (https://skifederation.org/about-us/). Far West: 10 councils, "probably over 250" clubs (undated, https://skifederation.org/?p=374). Club response rate: no data. Our crews: 0.27 joins per crew from links (12/8). | Test: 4 pitches by 12/21. Decide 1/10 on club crews made. Stop if 0 replies by 1/5. One forwarded email to club leaders could mean several crews; no data on size. | Claude drafts. Justin: 10 min | proposed |
+| 27 | **The Ski Moms: partner listing or podcast guest** | Pitch The Ski Moms (podcast, Facebook group, partner program) on SnowWay crews for family trips: a free-tool listing in their partner list, or a guest spot on the podcast. | Group "over 15,000" members per their own podcast page (https://www.buzzsprout.com/1882919/episodes/16150220-growing-the-ski-moms-resources-and-community); podcast 1k to 10k monthly listeners (https://podcast.feedspot.com/skiing_podcasts/). They already run partner discounts (Ski Butlers). Our family pages: /guides/colorado-ski-resorts-for-families is cited by ChatGPT (12/13). | Test: 1 pitch. Measure utm visits and crews for 30 days after any mention. Stop if no reply in 14 days. | Claude drafts. Justin: 5 min | proposed |
+| 28 | **Women Who Ski: crew link for their group trips** | Pitch Women Who Ski on a free crew for each of their organized trips, through their "Partner With Us" page. | Facebook group passed 18,000 members (May 2026), runs group trips (Big Sky, Park City in 2026) (https://chrysalis-piccolo-xplj.squarespace.com/faqs). May expect paid partnerships (not checked). | Test: 1 pitch. Skip if they quote a fee (paid is a separate decision). | Claude drafts. Justin: 5 min | proposed |
+| 29 | **Ski podcast guest pitches** | Pitch 3 shows as "solo founder built a site that ranks 330 resorts by the snow coming": SnowBrains Podcast (has hosted app founders), Wintry Mix, Low Pressure. | Feedspot audience estimates: Wintry Mix and Low Pressure 10k to 50k monthly listeners each (https://podcast.feedspot.com/skiing_podcasts/). SnowBrains hosted the AspectAvy app founder (https://snowbrains.com/category/snowbrains-podcast/). | Test: 3 pitches. Episodes air weeks later, so this pays off in January. Measure utm visits per show. Stop if 0 replies in 21 days. | Claude drafts. Justin: 5 min to send, about 1 hour per recording | proposed |
+| 30 | **SkiTalk forum: ask the admins, then one useful thread** | Justin registers as a vendor (staff set industry badges) and asks the admins if a post is OK, then posts one useful thread (for example the measured-vs-forecast snow finding). Manual only. | About 12,787 members (undated). Has a thread on "Ski sites according to ChatGPT" (https://www.skitalk.com/threads/ski-sites-according-to-chatgpt.37028/post-1084678); vendor badge thread (https://www.skitalk.com/threads/attn-ski-industry-professionals.95/post-553). No written promo rule found. | Test: 1 thread. Measure visits from skitalk.com for 14 days. Stop at 1 post if under 10 visits. | Claude drafts the admin note and the thread. Justin: 20 min | proposed |
+| 31 | **App Store featuring nomination for a January storm event (moves #11 up)** | In App Store Connect > Featuring > Nominations, nominate powder alerts plus crews for MLK weekend. Apple wants at least 2 weeks' notice, so it has to go in by about 1/1. The Presidents' Day nomination stays as planned. | "All apps" qualify for App of the Day; at least 2 weeks' notice (https://developer.apple.com/app-store/getting-featured). Our base: about 1 to 5 first downloads a day (loop.json). 0 US ratings (12/11), which may hurt the odds. | No data. Test: 1 nomination. Measure first downloads the week of MLK vs the week before. | Claude drafts the text. Justin: 15 min in App Store Connect | proposed |
+
+Checked 12/17 and left out: **gift guides** (REI, Treeline, Freeskier and Outside 2026 guides list gear, not apps).
+**Perplexity Publishers Program and Microsoft's Copilot publisher marketplace** (invite-only or big publishers; no form
+for small sites). **Ski newsletters taking tool submissions** (none found). **Wikipedia** (we'd fail notability).
+**TikTok and Shorts storm clips** (only general benchmarks, TikTok 3.4% engagement per Dash Social; recurring time cost,
+and Instagram brought 0 visits in 10 days). **Ski Facebook groups and Discords, open posting** (sizes from a third-party
+directory, rules unknown; Reddit-style ban risk). **r/skiing wiki tools list** (could not fetch, not verified).

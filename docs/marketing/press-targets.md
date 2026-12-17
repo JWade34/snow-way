@@ -15,6 +15,8 @@ morning, in jm Drafts by 7 AM MT, and Justin sends them. This is the backlog it 
   /resorts/<slug>, plus /where-is-it-snowing. Use today's numbers from the live page, with the time.
 - **Voice:** justin-voice skill. Under 120 words, one link, no attachments, plain subject.
 - **Link indexed pages only (12/16).** Since the 12/15 prune, weather, webcam, trail-map, place, town and most pass pages are noindex. Check the robots meta before linking.
+- **What works so far (12/17 review):** the only reply in 22 pitches came from a reporter who had just written about
+  that mountain, pitched on a storm day. Lead with storm-tied pitches to people who just covered the mountain.
 - **Rules:** log every pitch in outreach-tracker.md. Don't contact the same person twice within 7 days unless they
   replied. Send one follow-up only, and only when there's a new reason, like a storm or a new study. Never send.
   Check bounces before re-pitching anyone.
@@ -42,9 +44,9 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 16 | LA Times (outdoors, Big Bear) | Southern California | /ski-resorts-near/los-angeles | open |
 | 17 | Durango Herald | Colorado | /resorts/purgatory | open |
 | 18 | Aspen Daily News | Colorado | /resorts/aspen-snowmass | open |
-| 19 | KING 5 Seattle (weather) | Washington | /resorts/stevens-pass | open. 12/16 lead: Adam Claibon, aclaibon@king5.com (mailto on his king5.com bio). Draft next storm day |
-| 20 | The Oregonian (outdoors) | Oregon | /ski-resorts/oregon | drafted 12/16 (Chiara Profenna) |
-| 21 | KGW Portland (weather) | Oregon | /ski-resorts/oregon | drafted 12/16 (Joe Raineri) |
+| 19 | KING 5 Seattle (weather) | Washington | /ski-resorts/washington | drafted 12/17 (Adam Claibon) |
+| 20 | The Oregonian (outdoors) | Oregon | /ski-resorts/oregon | sent 12/16 (Chiara Profenna) |
+| 21 | KGW Portland (weather) | Oregon | /ski-resorts/oregon | sent 12/16 (Joe Raineri) |
 | 22 | VTDigger | Vermont | /new-england | open |
 | 23 | Burlington Free Press | Vermont | /ski-resorts-near/burlington | open |
 | 24 | Seven Days (Vermont) | Vermont | /new-england | open |
@@ -60,9 +62,12 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 34 | Idaho Statesman | Idaho | /ski-resorts-near/boise | open |
 | 35 | Albuquerque Journal / Santa Fe New Mexican | New Mexico | /ski-resorts-near/albuquerque-santa-fe | open |
 
-| 36 | Seattle Times (outdoors) | Washington | /ski-resorts/washington | drafted 12/16 (Gregory Scruggs) |
-| 37 | Bellingham Herald | Washington | /resorts/mt-baker | drafted 12/16 (Robert Mittendorf) |
-| 38 | Wenatchee World | Washington | /resorts/stevens-pass | drafted 12/16 (Nathan Eshelman, ncwlife.com address) |
+| 36 | Seattle Times (outdoors) | Washington | /ski-resorts/washington | sent 12/16 (Gregory Scruggs) |
+| 37 | Bellingham Herald | Washington | /resorts/mt-baker | sent 12/16 (Robert Mittendorf). Replied 12/16: polite thanks |
+| 39 | Columbia Gorge News (Hood River) | Oregon | /ski-resorts/oregon | drafted 12/17 (Trisha W., managing editor) |
+| 40 | Anchorage Daily News | Alaska | /resorts/alyeska | drafted 12/17 (Bella Biondini) |
+| 41 | Juneau Independent | Alaska | /resorts/eaglecrest | drafted 12/17 (Mark Sabbatini). Juneau Empire's newsroom moved here in 2025 |
+| 38 | Wenatchee World | Washington | /resorts/stevens-pass | sent 12/16 (Nathan Eshelman, ncwlife.com address) |
 
 ## B. Pitched in November, no reply: one Globe-proof follow-up each
 From docs/outreach/2026-11-backlink-campaign.md, section 2. Before drafting, check the tracker and Gmail for a
@@ -87,4 +92,5 @@ Teres-Martinez (Aspen Times), Katelyn Welsh (Tahoe Daily Tribune), Marissa Vigev
 Bounced 12/13: Loren Benoit (Wenatchee World), find the right contact.
 Drafted 12/14: Sara Ruberg (Baltimore Banner), Barry Adams (Wisconsin State Journal), Steamboat Pilot news@, Jackson Hole News&Guide editor@.
 Sent 12/15 (jm, 10:01 AM CT): Dennis Romboy (Deseret News), Greg Foley (Idaho Mountain Express), Victoria Mastrocola (Sierra Sun). Sent 12/14: Baltimore Banner, Wisconsin State Journal, Steamboat Pilot, Jackson Hole News&Guide.
-Drafted 12/16 (PNW storm): Robert Mittendorf (Bellingham Herald), Gregory Scruggs (Seattle Times), Chiara Profenna (Oregonian), Joe Raineri (KGW), Nathan Eshelman (Wenatchee World).
+Sent 12/16 (PNW storm, jm 10:47 AM CT): Robert Mittendorf (Bellingham Herald), Gregory Scruggs (Seattle Times), Chiara Profenna (Oregonian), Joe Raineri (KGW), Nathan Eshelman (Wenatchee World).
+Drafted 12/17 (storm, PNW and Alaska): Adam Claibon (KING 5), Trisha W. (Columbia Gorge News), Bella Biondini (ADN), Mark Sabbatini (Juneau Independent). No email found 12/17: Coeur d'Alene Press and Shoshone News-Press (403 / 404), KREM, KTVZ, The Inlander.

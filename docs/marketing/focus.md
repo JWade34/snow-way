@@ -1,7 +1,7 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16 in #0, #11 and "Done since".
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7.
 
 ## Why
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
@@ -43,6 +43,11 @@ impressions 30,671 vs 85,121. The prune (noindex on weather, webcam, trail-map, 
 so judge it from about 12/22 on, not before. Side effect for outreach: Red Mountain, Vail and Teton pass pages are now
 noindex (checked 12/16); Thompson Pass is still indexed. New pitches should link indexed pages only.
 
+**12/17 update (Thursday review):** Worse, not better. GSC (loop.json `focus_clicks.all`, through 12/16): last 7 days 68
+clicks vs 360 the 7 before, impressions 19,954 vs 83,952, position 17.0 vs 14.7. PostHog Google visitors 12/16: 2.
+Still judge the prune from 12/22. ChatGPT is the only source that grew (1,290 referrals in 28 days, 1,141 on 12/14),
+so #1 below matters more than anything else the routines can do this week.
+
 ## Carried into week 2 (12/15 to 12/21), in order, after #0
 1. **Powder calendar signup box high on the top ChatGPT landing pages.** The calendar box brought 6 of the last 10
    signups (PostHog). Pages, by ChatGPT visits in 28 days: /where-is-it-snowing (32),
@@ -50,6 +55,11 @@ noindex (checked 12/16); Thompson Pass is still indexed. New pitches should link
    /guides/colorado-ski-resorts-for-families (20), /resorts/lake-louise (19), /resorts/cataloochee (18),
    /things-to-do-in-lake-tahoe-in-winter (16). Put `shared/calendar_cta` right after the short answer when the only box
    is lower down. Check `guard` first; approval pages go out as proposals.
+   **12/17 re-rank (loop.json `ai.top_pages_28d`):** /wrightwood-snow-forecast 45 (now #1), /where-is-it-snowing 36
+   (box added 12/16), /things-to-do-in-park-city-in-winter 28 (box added 12/9), /resorts/beech-mountain 22,
+   /things-to-do-in-lake-tahoe-in-winter 20, /lake-tahoe-snow-forecast 19, /resorts/snowshoe 19,
+   /guides/gifts-for-skiers 18, /resorts/cataloochee 18. Do /wrightwood-snow-forecast, /resorts/beech-mountain,
+   /lake-tahoe-snow-forecast and /resorts/snowshoe first if the box is not in the first third.
 2. **Signup box on the 5 pages with the most search clicks and zero signups:** /when-do-ski-pass-prices-go-up,
    /best-places-to-ski-in-december, /ikon-pass-resorts, /best-places-to-ski-in-february,
    /best-places-to-ski-in-january. Several are `blocked` (a change is being measured); do the ones that are not.
@@ -72,6 +82,8 @@ noindex (checked 12/16); Thompson Pass is still indexed. New pitches should link
    **12/12:** no error, but `sent: 0`, "Bing daily quota already used" at 5:30 MT, two days running. Something else is
    using the 100 a day, or Bing's quota day resets after 5:30 MT. Check config/recurring.yml for a second submitter and
    try moving the job later in the day.
+   **12/17:** back to `sent: 0`, "Bing daily quota already used" at 5:30 MT (12/14 sent 45, 12/15 sent 97). Same
+   pattern as 12/12. Look for a second submitter (IndexNow forecasts also ran 12/17) before moving the time.
 
 8. **21 crews in one hour (new 12/12, check before anything else counts on it).** PostHog: 21 `crew_created` on
    12/11 between 3 and 4pm CT, all from `snowway-server`, platform Website, 21 different ids, almost no app or page
@@ -100,6 +112,11 @@ noindex (checked 12/16); Thompson Pass is still indexed. New pitches should link
    page or the /snowmobile-rentals hub shows a price range ("full-day rentals run $165 to $500") that needs a recheck.
    Tell the growth lead when it's live so Justin can send Josh an "it's live" note.
    **Done 12/15** (e457879), checked live 12/16. "It's live" note drafted for Josh 12/16.
+
+12. **Check Mt. Hood Meadows' opening line (new 12/17, small).** /resorts/mt-hood-meadows says "opening is delayed, and
+   no new date has been announced". A press search on 12/17 found outlets reporting Meadows opened 12/12 (not
+   confirmed on skihood.com by the growth lead). Meadows is #2 of 330 this week, so the page is getting storm visits.
+   Check skihood.com and fix the status with a cited source if it's stale. Same check for /resorts/eaglecrest.
 
 Done since 12/8: winter town pages got the calendar box after the short answer (12/9, measure 12/16).
 **Measured 12/16:** /things-to-do-in-*-in-winter pages, 7 days before vs after (PostHog): 19 vs 23 pageviews, 0 vs 0
