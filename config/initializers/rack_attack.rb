@@ -28,7 +28,8 @@ class Rack::Attack
     BACKGROUND_PREFIXES = %w[/admin /unsubscribe/ /weekly/ /app_notifications /push_subscriptions /t/].freeze
     def app_write? = write? && !email_form_post? && BACKGROUND_PREFIXES.none? { |p| normalized_path.start_with?(p) }
     def admin_request? = normalized_path.start_with?("/admin")
-    def crew_create? = post? && normalized_path == "/crew"
+    # Both ways a crew gets made: "Start a crew" (/crew) and "Send to the crew" on a trip plan (/plan).
+    def crew_create? = post? && %w[/crew /plan].include?(normalized_path)
     def scanner_probe? = SCANNER_PATH.match?(path.to_s)
 
     def submitted_email
