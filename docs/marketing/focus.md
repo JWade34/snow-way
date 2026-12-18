@@ -1,7 +1,7 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7.
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12.
 
 ## Why
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
@@ -47,6 +47,14 @@ noindex (checked 12/16); Thompson Pass is still indexed. New pitches should link
 clicks vs 360 the 7 before, impressions 19,954 vs 83,952, position 17.0 vs 14.7. PostHog Google visitors 12/16: 2.
 Still judge the prune from 12/22. ChatGPT is the only source that grew (1,290 referrals in 28 days, 1,141 on 12/14),
 so #1 below matters more than anything else the routines can do this week.
+
+**12/18 update (growth lead):** Worse again. GSC (loop.json `focus_clicks.all`, through 12/17): last 7 days 38 clicks
+vs 337 the 7 before, impressions 10,668 vs 81,726, position 18.5 vs 15.0. PostHog Google visitors 12/17: 0.
+**New worry: ChatGPT visits are falling too.** PostHog unique visitors from chatgpt.com by Denver day: 12/14 56, 12/15 44,
+12/16 26, 12/17 18 (the 28-day total in loop.json is still 1,307 and lags). Total visitors held at about 100 a day.
+Worth a look by the routines: did the top ChatGPT landing pages change (#1 list below) or did any of them go noindex in
+the 12/15 prune? /wrightwood-snow-forecast and /lake-tahoe-snow-forecast are the first to check. Bing submit sent 0 again
+today ("daily quota already used", see #7).
 
 ## Carried into week 2 (12/15 to 12/21), in order, after #0
 1. **Powder calendar signup box high on the top ChatGPT landing pages.** The calendar box brought 6 of the last 10
@@ -117,6 +125,10 @@ so #1 below matters more than anything else the routines can do this week.
    no new date has been announced". A press search on 12/17 found outlets reporting Meadows opened 12/12 (not
    confirmed on skihood.com by the growth lead). Meadows is #2 of 330 this week, so the page is getting storm visits.
    Check skihood.com and fix the status with a cited source if it's stale. Same check for /resorts/eaglecrest.
+   **12/18:** two more outlets confirm it: Sandy Post, 12/15 (https://sandypost.com/2026/12/15/mt-hood-meadows-timberline-lodge-open-for-2026-27-ski-season/,
+   Meadows and Timberline opened Sat 12/12) and KATU. /resorts/mt-hood-meadows and /ski-resorts/oregon ("First to open: Mt. Hood
+   Meadows delayed (no new date)") still say delayed, and Meadows is #2 of 330 with 59" coming, so it's the page storm
+   readers land on. Confirm on skihood.com and fix today. Also /resorts/mt-spokane says "opening delayed"; check it.
 
 Done since 12/8: winter town pages got the calendar box after the short answer (12/9, measure 12/16).
 **Measured 12/16:** /things-to-do-in-*-in-winter pages, 7 days before vs after (PostHog): 19 vs 23 pageviews, 0 vs 0

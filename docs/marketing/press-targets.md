@@ -44,7 +44,7 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 16 | LA Times (outdoors, Big Bear) | Southern California | /ski-resorts-near/los-angeles | open |
 | 17 | Durango Herald | Colorado | /resorts/purgatory | open |
 | 18 | Aspen Daily News | Colorado | /resorts/aspen-snowmass | open |
-| 19 | KING 5 Seattle (weather) | Washington | /ski-resorts/washington | drafted 12/17 (Adam Claibon) |
+| 19 | KING 5 Seattle (weather) | Washington | /ski-resorts/washington | sent 12/17 (Adam Claibon) |
 | 20 | The Oregonian (outdoors) | Oregon | /ski-resorts/oregon | sent 12/16 (Chiara Profenna) |
 | 21 | KGW Portland (weather) | Oregon | /ski-resorts/oregon | sent 12/16 (Joe Raineri) |
 | 22 | VTDigger | Vermont | /new-england | open |
@@ -64,9 +64,14 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 
 | 36 | Seattle Times (outdoors) | Washington | /ski-resorts/washington | sent 12/16 (Gregory Scruggs) |
 | 37 | Bellingham Herald | Washington | /resorts/mt-baker | sent 12/16 (Robert Mittendorf). Replied 12/16: polite thanks |
-| 39 | Columbia Gorge News (Hood River) | Oregon | /ski-resorts/oregon | drafted 12/17 (Trisha W., managing editor) |
-| 40 | Anchorage Daily News | Alaska | /resorts/alyeska | drafted 12/17 (Bella Biondini) |
-| 41 | Juneau Independent | Alaska | /resorts/eaglecrest | drafted 12/17 (Mark Sabbatini). Juneau Empire's newsroom moved here in 2025 |
+| 39 | Columbia Gorge News (Hood River) | Oregon | /ski-resorts/oregon | sent 12/17 (Trisha W., managing editor) |
+| 40 | Anchorage Daily News | Alaska | /resorts/alyeska | sent 12/17 (Bella Biondini) |
+| 41 | Juneau Independent | Alaska | /resorts/eaglecrest | sent 12/17 (Mark Sabbatini). Juneau Empire's newsroom moved here in 2025 |
+| 42 | KATU Portland (Avery Elowitt, weather) | Oregon | /ski-resorts/oregon | drafted 12/18 |
+| 43 | Sandy Post (Christopher Keizur, via news@) | Oregon | /ski-resorts/oregon | drafted 12/18 |
+| 44 | NBC Right Now / KNDU Tri-Cities (Mark Rattner, via news@kndu.com) | Washington | /ski-resorts/washington | drafted 12/18 |
+| 45 | Elkhorn Media Group (Griffin Beach, Bluewood stories 12/10 and 12/15) | WA/OR | /ski-resorts/washington | open. 12/18: no email printed (phones only, elkhornmediagroup.com/contact) |
+| 46 | East Washingtonian (Dayton, Bluewood) | Washington | /ski-resorts/washington | open. 12/18: editorial email hidden by Cloudflare; needs a browser look |
 | 38 | Wenatchee World | Washington | /resorts/stevens-pass | sent 12/16 (Nathan Eshelman, ncwlife.com address) |
 
 ## B. Pitched in November, no reply: one Globe-proof follow-up each
@@ -93,4 +98,5 @@ Bounced 12/13: Loren Benoit (Wenatchee World), find the right contact.
 Drafted 12/14: Sara Ruberg (Baltimore Banner), Barry Adams (Wisconsin State Journal), Steamboat Pilot news@, Jackson Hole News&Guide editor@.
 Sent 12/15 (jm, 10:01 AM CT): Dennis Romboy (Deseret News), Greg Foley (Idaho Mountain Express), Victoria Mastrocola (Sierra Sun). Sent 12/14: Baltimore Banner, Wisconsin State Journal, Steamboat Pilot, Jackson Hole News&Guide.
 Sent 12/16 (PNW storm, jm 10:47 AM CT): Robert Mittendorf (Bellingham Herald), Gregory Scruggs (Seattle Times), Chiara Profenna (Oregonian), Joe Raineri (KGW), Nathan Eshelman (Wenatchee World).
-Drafted 12/17 (storm, PNW and Alaska): Adam Claibon (KING 5), Trisha W. (Columbia Gorge News), Bella Biondini (ADN), Mark Sabbatini (Juneau Independent). No email found 12/17: Coeur d'Alene Press and Shoshone News-Press (403 / 404), KREM, KTVZ, The Inlander.
+Sent 12/17 (storm, PNW and Alaska, jm 9:23 AM CT): Adam Claibon (KING 5), Trisha W. (Columbia Gorge News), Bella Biondini (ADN), Mark Sabbatini (Juneau Independent). No email found 12/17: Coeur d'Alene Press and Shoshone News-Press (403 / 404), KREM, KTVZ, The Inlander.
+Drafted 12/18 (Mt. Hood and Bluewood storm): Avery Elowitt (KATU), Christopher Keizur (Sandy Post, news@), Mark Rattner (KNDU, news@). Plus 14 White Christmas TV follow-ups in their threads.
