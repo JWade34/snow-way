@@ -27,6 +27,17 @@ class PushSubscription < ApplicationRecord
   # Whether this server can send to that kind of device.
   def self.platform_enabled?(platform) = { "ios" => Apns.enabled?, "android" => Fcm.enabled? }.fetch(platform) { web_enabled? }
 
+  # Drops utm_ tags from a link, keeping any other query and the #section.
+  def self.without_tracking(url)
+    uri = URI.parse(url.to_s)
+    return url unless uri.query
+    kept = URI.decode_www_form(uri.query).reject { |key, _| key.start_with?("utm_") }
+    uri.query = kept.empty? ? nil : URI.encode_www_form(kept)
+    uri.to_s
+  rescue URI::InvalidURIError, ArgumentError
+    url
+  end
+
   def web? = platform == "web"
   def ios? = platform == "ios"
   def android? = platform == "android"
@@ -34,7 +45,9 @@ class PushSubscription < ApplicationRecord
   # Sends one notification. Returns true when delivered. Forgets subscriptions the push service says are gone.
   # extras are phone-app touches (subtitle, buttons, Focus level, picture). Browsers ignore them.
   def deliver(title:, body:, url:, tag: "powder", **extras)
-    return deliver_native(Apns, title:, body:, url:, tag:, **extras) if ios?
+    # The iPhone app logs every tap itself (push_opened), and opens its native screens only for plain links, so a
+    # crew alert's ?utm_ tags sent it to the web crew page instead. iPhone links go out without them.
+    return deliver_native(Apns, title:, body:, url: self.class.without_tracking(url), tag:, **extras) if ios?
     return deliver_native(Fcm, title:, body:, url:, tag:, **extras) if android?
     return false unless self.class.web_enabled?
     WebPush.payload_send(message: { title:, body:, url:, tag: }.to_json, endpoint:, p256dh:, auth:,

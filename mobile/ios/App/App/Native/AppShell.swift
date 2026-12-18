@@ -215,7 +215,17 @@ final class AppShell: UITabBarController, UITabBarControllerDelegate {
         current?.web.webView?.evaluateJavaScript(js)
     }
 
-    func route(_ path: String) {
+    // Tracking tags (?utm_...) don't change which screen a link means: drop them, so a crew alert's link still
+    // opens the native crew screen.
+    static func withoutTracking(_ path: String) -> String {
+        guard var parts = URLComponents(string: path), let items = parts.queryItems else { return path }
+        let kept = items.filter { !$0.name.hasPrefix("utm_") }
+        parts.queryItems = kept.isEmpty ? nil : kept
+        return parts.string ?? path
+    }
+
+    func route(_ link: String) {
+        let path = Self.withoutTracking(link)
         let clean = path.components(separatedBy: ["?", "#"]).first ?? path
         // A sheet is up (Alerts, the profile): close it first, or the page opens out of sight beneath it.
         if let shown = presentedViewController, !shown.isBeingDismissed, !clean.hasPrefix("/notifications"), !(parts(clean).first == "r") {

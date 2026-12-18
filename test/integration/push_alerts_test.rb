@@ -130,6 +130,21 @@ class PushAlertsTest < ActionDispatch::IntegrationTest
     assert_equal small[:image], sent[:image]
   end
 
+  test "iPhone alert links drop utm tags so a crew alert opens the native crew screen" do
+    assert_equal "/crew/abcd1234", PushSubscription.without_tracking("/crew/abcd1234?utm_source=push&utm_medium=notification&utm_campaign=crew_alert")
+    assert_equal "/plan?when=mlk#trip", PushSubscription.without_tracking("/plan?when=mlk&utm_source=push#trip")
+    assert_equal "/resorts/vail", PushSubscription.without_tracking("/resorts/vail")
+
+    sub = PushSubscription.create!(platform: "ios", endpoint: "c" * 64, p256dh: "", auth: "", resort: resorts(:vail))
+    sent = nil
+    Apns.stub(:enabled?, true) do
+      Apns.stub(:deliver, ->(**kw) { sent = kw; Apns::Result.new(ok: true, gone: false) }) do
+        sub.deliver(title: "t", body: "b", url: "/crew/abcd1234?utm_source=push&utm_campaign=crew_alert")
+      end
+    end
+    assert_equal "/crew/abcd1234", sent[:url]
+  end
+
   test "gear deals are a separate opt-in per device" do
     post "/push_subscriptions", params: subscription_params.merge(resort_id: resorts(:vail).id), as: :json
     post "/push_subscriptions", params: subscription_params, as: :json
