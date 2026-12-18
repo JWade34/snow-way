@@ -434,9 +434,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date: 2026-12-04
-    opening_status: delayed
-    opening_source: https://katu.com/news/local/mt-hood-meadows-timberline-waiting-for-more-snow-to-start-ski-season-snowboarding-mount-government-camp-oregon-skiing-weather-snowing-forecast
+    opening_date: 2026-12-12
+    opening_status: opened
+    opening_source: https://sandypost.com/2026/12/15/mt-hood-meadows-timberline-lodge-open-for-2026-27-ski-season/
   timberline:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
