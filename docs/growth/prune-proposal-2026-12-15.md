@@ -47,3 +47,16 @@ near-me hubs (38), region pages, lift tickets, where-to-stay.
    take weeks to months after the fix; the next core update is due this month.
 
 Undo: each item is one switch in code. Nothing is deleted.
+
+## 12/18 update (Justin OK 12/18, commit e97e623)
+GSC 12/18: 14 impressions in 24 hours (was ~14,000/day on 12/6). Still indexed (site: works) but we don't rank even
+for "snowway". Technical checks clean again. PostHog last 7 days vs Dec 1-7 pageviews: Google 29 vs 611, ChatGPT
+362 vs 279 (now #1, citations not the ad), Bing 64 vs 8, Yahoo+DDG 25 vs 3.
+
+Text shared between sibling pages (3 samples, main content, name swapped): guides 6%, directory pages 12-26%
+(snowmobile towns, near-city, bike parks, getting-there, compare), resort pages 42-52%, best-time 40%, where-to-stay
+43-67%, lift tickets 55-65%. Directory pages kept as they are. Fixed the four resort templates: generic tips and FAQ
+answers replaced with resort-only data (lift ticket rank, state table, $/1,000 ft, pass break-even day; powder odds
+vs state), hidden notification states and the airport list moved into a <template>. Best-time pages stay in search
+only with measured station odds or a search/AI visit since 11/1 (db/best_time_search_pages.yml): 149 kept, 216
+noindexed. Sitemap resubmits itself daily (SitemapSubmitJob) and IndexNow runs on deploy.
