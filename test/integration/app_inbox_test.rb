@@ -13,7 +13,7 @@ class AppInboxTest < ActionDispatch::IntegrationTest
       end
     end
     n = AppNotification.last
-    assert_equal "/resorts/brighton?utm_source=push", n.url
+    assert_equal "/resorts/brighton", n.url # iPhone links drop utm tags (the app logs taps itself)
 
     post app_notifications_path, params: { endpoint: TOKEN }, as: :json
     data = JSON.parse(response.body)

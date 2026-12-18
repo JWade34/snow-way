@@ -28,6 +28,7 @@ class Rack::Attack
     BACKGROUND_PREFIXES = %w[/admin /unsubscribe/ /weekly/ /app_notifications /push_subscriptions /t/].freeze
     def app_write? = write? && !email_form_post? && BACKGROUND_PREFIXES.none? { |p| normalized_path.start_with?(p) }
     def admin_request? = normalized_path.start_with?("/admin")
+    def crew_create? = post? && normalized_path == "/crew"
     def scanner_probe? = SCANNER_PATH.match?(path.to_s)
 
     def submitted_email
@@ -55,6 +56,10 @@ class Rack::Attack
 
   # Everything else that writes: generous for real people, stops a script hammering crews and trips.
   throttle("writes/ip",       limit: 120, period: 10.minutes) { |r| r.client_ip if r.app_write? }
+  # Making crews: 21 were made in 2 seconds by a script on 12/11. Two in 2 seconds still lets a double tap through
+  # (create answers it with the same crew); 10 an hour is far more than any real person makes.
+  throttle("crews/create/burst", limit: 2,  period: 2)       { |r| r.client_ip if r.crew_create? }
+  throttle("crews/create/hour",  limit: 10, period: 1.hour)  { |r| r.client_ip if r.crew_create? }
   # Background app calls and click tracking: very loose (a carrier IP can hold many phones), just a ceiling.
   throttle("background/ip",   limit: 600, period: 10.minutes) { |r| r.client_ip if r.write? && !r.app_write? && !r.email_form_post? && !r.admin_request? }
 

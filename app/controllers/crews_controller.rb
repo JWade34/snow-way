@@ -47,6 +47,12 @@ class CrewsController < ApplicationController
       return render(json: native_crew(recent, me)) if request.format.json?
       return redirect_to(crew_page_path(recent.token, created: 1))
     end
+    # Already in a crew with this name on this device: ask before making a second one (people were ending up with
+    # copies). Only your own crews: other people's crews stay private, so a stranger's "Lost Valley" is never shown.
+    if !request.format.json? && params[:same_name].blank? && (@existing = my_crews.find { |c| c.name.casecmp?(name) })
+      @fields = request.request_parameters.except("authenticity_token")
+      return render(:same_name)
+    end
     dates = trip_dates
     # A resort and dates make the crew's trip; a resort alone is the crew's home mountain.
     crew = Crew.new(name: name, home_resort: (home unless dates))

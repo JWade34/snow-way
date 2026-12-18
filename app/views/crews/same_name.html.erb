@@ -1,0 +1,22 @@
+<% content_for(:title, "You already have this crew | SnowWay") %>
+<% content_for(:head) do %><meta name="robots" content="noindex, nofollow"><% end %>
+<div class="min-h-screen">
+  <%= render "shared/header" %>
+  <main id="main" class="max-w-xl mx-auto px-4 sm:px-6 py-8">
+    <h1 class="text-3xl md:text-4xl font-extrabold mb-3">You're already in "<%= @existing.name %>"</h1>
+    <p class="text-slate-300 sm:text-lg leading-relaxed mb-6">Want to use that crew, or start a new one with the same name?</p>
+    <div class="space-y-3">
+      <%= link_to "Open my #{@existing.name} crew", crew_page_path(@existing.token),
+            class: "block w-full text-center bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-bold rounded-lg px-4 py-3 transition" %>
+      <%= form_with url: crews_path do %>
+        <% @fields.each do |key, value| %>
+          <% Array(value).each do |v| %>
+            <%= hidden_field_tag(value.is_a?(Array) ? "#{key}[]" : key, v, id: nil) unless v.is_a?(Hash) %>
+          <% end %>
+        <% end %>
+        <%= hidden_field_tag :same_name, 1, id: nil %>
+        <button type="submit" class="w-full border border-slate-600 hover:border-slate-400 text-white font-semibold rounded-lg px-4 py-3 cursor-pointer transition">Start a new crew anyway</button>
+      <% end %>
+    </div>
+  </main>
+</div>
