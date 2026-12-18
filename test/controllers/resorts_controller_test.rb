@@ -108,8 +108,24 @@ class ResortsControllerTest < ActionDispatch::IntegrationTest
     get lift_tickets_resort_url(resorts(:vail))
     assert_response :success
     assert_select "h1", /Vail lift tickets/
+    assert_select "h2", /How Vail's price compares/
     get lift_tickets_resort_url(resorts(:alyeska))
     assert_response :not_found
+  end
+
+  test "best-time pages without station data or search visits stay live but leave search" do
+    r = resorts(:alyeska)
+    Resort.instance_variable_set(:@best_time_search_slugs, Set.new)
+    get best_time_resort_url(r)
+    assert_response :success
+    if r.best_time_in_search?
+      assert_select "meta[name=robots][content^=index]"
+    else
+      assert_select "meta[name=robots][content=?]", "noindex, follow"
+      assert_not_includes SitePages.resort_paths([ r ]), "/resorts/#{r.slug}/best-time-to-ski"
+    end
+  ensure
+    Resort.instance_variable_set(:@best_time_search_slugs, nil)
   end
 
   test "atom feed lists guides" do

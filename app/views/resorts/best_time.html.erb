@@ -1,3 +1,4 @@
+<% content_for(:robots, "noindex, follow") unless @resort.best_time_in_search? %>
 <% share = (@resort.monthly_snow_share || {}).transform_keys(&:to_i) %>
 <% months = (1..12).map { |m| [ m, share[m].to_f ] } %>
 <% top3 = @resort.snowiest_months(3) %>
@@ -22,7 +23,6 @@
 <% faqs << { question: "Is #{@resort.name} getting snow right now?", answer: @summary.answer } %>
 <% so_far = @summary.season_so_far %>
 <% season_label = Date.current.month >= 7 ? "#{Date.current.year}-#{(Date.current.year + 1) % 100}" : "#{Date.current.year - 1}-#{Date.current.year % 100}" %>
-<% faqs << { question: "How is the snow at #{@resort.name} this season?", answer: "As of #{Date.current.strftime("%B %-d, %Y")}: #{so_far}" } if so_far %>
 
 <%# Searchers ask "X ski season" and "does X have snow in December" (loop.json page_queries, 12/11), so the title names
     the season and, in season, the snippet answers this month first. %>
@@ -74,10 +74,7 @@
           <% end %>
         </div>
       </div>
-      <p class="text-slate-400 text-xs mb-10">
-        Source: Open-Meteo historical weather (ERA5-based reanalysis), July 2015 to June 2025, at <%= number_with_delimiter(@resort.elevation_summit) %> ft.
-        Weather models undercount total mountain snowfall, so this shows the seasonal pattern, not inch totals. For season totals, see <%= link_to "#{@resort.name}'s website", @resort.website_url, rel: "noopener", target: "_blank", class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %>.
-      </p>
+      <p class="text-slate-400 text-xs mb-10">Open-Meteo reanalysis at <%= number_with_delimiter(@resort.elevation_summit) %> ft, July 2015 to June 2025. It shows the pattern, not inch totals.</p>
 
       <% if odds&.values&.any?(&:positive?) %>
         <h2 class="text-xl font-bold mb-2">Chance of a fresh-snow day at <%= @resort.name %></h2>
@@ -101,11 +98,16 @@
         <p class="text-sm text-slate-300 mb-10">Compare every resort by month: <%= safe_join(SkiMonth.all.map { |x| link_to(x.name, ski_month_path(x), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200") }, " · ") %><% if (state_time = StateBestTime.for_state(@resort.state_province)) %>. Whole state: <%= link_to "best time to ski in #{state_time.name}", state_best_time_path(state_time), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %><% end %><% if (area = SnowTiming.all.find { |x| x.area? && x.resorts.include?(@resort) }) %>. Whole area: <%= link_to "when it snows at #{area.name}", snow_timing_path(area), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %><% end %></p>
       <% end %>
 
-      <h2 class="text-xl font-bold mb-3">How to time your trip</h2>
+      <% peer_odds = @resort.region_peers.filter_map { |r| (o, = PowderOdds.best(r)) && o&.values&.any?(&:positive?) && [ r, o.values.max ] } %>
+      <h2 class="text-xl font-bold mb-3"><%= @resort.name %>'s season in short</h2>
       <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-10">
-        <li><strong class="text-white">Deepest snow:</strong> <%= top3.map { |m, _| month_name.(m) }.to_sentence %> get the most snowfall, which usually means the best coverage and the most powder days.</li>
-        <li><strong class="text-white">Main season:</strong> months that bring at least 5% of the season's snow are <%= season.map { |m| Date::ABBR_MONTHNAMES[m] }.join(", ") %>. Actual opening and closing dates are set by the resort.</li>
-        <li><strong class="text-white">Book on the forecast:</strong> history tells you which months are reliable; the <%= link_to "7-day forecast", resort_path(@resort), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> tells you which week. SnowWay ranks every resort on it daily.</li>
+        <li><strong class="text-white">Main season:</strong> <%= season.map { |m| Date::ABBR_MONTHNAMES[m] }.join(", ") %> each bring at least 5% of the season's snow at <%= number_with_delimiter(@resort.elevation_summit) %> ft.</li>
+        <% if odds&.values&.any?(&:positive?) && peer_odds.size >= 2 %>
+          <% best_v = odds.values.max %>
+          <% avg = (peer_odds.sum(&:last) / peer_odds.size.to_f).round %>
+          <% top_peer = peer_odds.max_by(&:last) %>
+          <li><strong class="text-white">Against <%= @resort.region_name %>:</strong> <%= @resort.name %>'s best month has a fresh-snow day <%= best_v %>% of the time, against <%= avg %>% for the other <%= peer_odds.size %> <%= @resort.region_name %> resorts with station data<% if top_peer.last > best_v %>. <%= link_to top_peer.first.name, best_time_resort_path(top_peer.first), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> leads at <%= top_peer.last %>%<% end %>.</li>
+        <% end %>
       </ul>
     <% end %>
 
@@ -120,7 +122,6 @@
     <% end %>
 
     <%= render "shared/faq", faqs: faqs, heading: "#{@resort.name} season FAQ" %>
-    <%= render "shared/cite_this", title: "Best Time to Ski #{@resort.name}", url: "https://snowway.app/resorts/#{@resort.slug}/best-time-to-ski" %>
     <p class="text-sm text-slate-400"><%= link_to "#{@resort.name} snow forecast", resort_path(@resort), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> · <%= link_to "#{@resort.weather_name} weather forecast", weather_resort_path(@resort), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> · <%= link_to "Ski resorts in #{@resort.state_province}", region_path(@resort.region_slug), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %></p>
     <% pairs = Comparison.for_resort(@resort) %>
     <% if pairs.any? %>

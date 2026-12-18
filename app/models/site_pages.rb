@@ -17,7 +17,7 @@ module SitePages
   # /city-snow-forecasts hub (0), 23 of 25 things-to-do pages (1). SnowPlace#search?, WinterTown#search?.
   # docs/growth/prune-proposal-2026-12-15.md
   def resort_paths(resorts = Resort.order(:name))
-    resorts.flat_map { |r| [ "/resorts/#{r.slug}", "/resorts/#{r.slug}/best-time-to-ski" ] } + lodging_paths(resorts)
+    resorts.flat_map { |r| [ "/resorts/#{r.slug}", ("/resorts/#{r.slug}/best-time-to-ski" if r.best_time_in_search?) ].compact } + lodging_paths(resorts)
   end
 
   def lodging_paths(resorts = Resort.order(:name))

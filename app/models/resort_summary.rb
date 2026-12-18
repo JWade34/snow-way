@@ -240,7 +240,6 @@ class ResortSummary
     list << { question: "Is #{resort.name} open? When does it open for the #{season_label} season?", answer: opening_answer } if resort.opening_date
     list << { question: "What is the closest airport to #{resort.name}?", answer: airport_answer }
     list << { question: "How high is #{resort.name}?", answer: elevation_answer } if resort.vertical_drop
-    list << { question: "Where can I see #{resort.name} webcams and the trail map?", answer: links_answer } if links_answer
     list
   end
 
@@ -250,15 +249,6 @@ class ResortSummary
   end
 
   private
-
-  def links_answer
-    links = ResortLinks.for(resort)
-    parts = []
-    parts << "live mountain webcams" if links["webcams"]
-    parts << "the current trail map" if links["trail_map"]
-    return nil if parts.empty?
-    "#{resort.name} posts #{parts.to_sentence} on its official website; SnowWay links to both from this page, next to the snow report. Check the webcams before you drive up: they show real snow on the ground, which forecasts can't."
-  end
 
   def snow_report_answer
     return [ snow_report_today, conditions_sentence, "For lifts and trails open, check the official #{resort.name} snow report." ].compact.join(" ") if snow_report_today

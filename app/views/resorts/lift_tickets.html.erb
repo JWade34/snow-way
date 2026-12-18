@@ -5,15 +5,16 @@
 <% price = t["window_low"] && t["window_high"] ? "$#{t["window_low"]} to $#{t["window_high"]}" : "$#{t["window_high"] || t["window_low"]}" %>
 <% headline = t["window_low"] && t["window_high"] ? "#{name} adult day tickets at the ticket window run about #{price} for 2026-27" : "The highest reported #{name} adult day ticket price at the window for 2026-27 is #{price}" %>
 <% pass = @resort.pass_label %>
+<% cmp = LiftTickets.comparison(@resort) %>
 <% faqs = [
   { question: "How much is a lift ticket at #{name}?", answer: "#{headline}, per #{latest["publisher"]} (#{latest["date"]}). Prices change by date, and buying online ahead is #{t["advance_cheaper"] ? "usually cheaper" : "worth checking"}." },
   ({ question: "Is it cheaper to buy #{name} lift tickets online?", answer: "Yes. #{name} prices tickets bought online in advance below the walk-up window price. The earlier you buy and the quieter the date, the more you save." } if t["advance_cheaper"]),
   ({ question: "Do kids ski free at #{name}?", answer: t["kids_note"] } if t["kids_note"].present?),
   ({ question: "Is #{name} on the Epic or Ikon Pass?", answer: pass == "Independent" ? "#{name} isn't on the Epic or Ikon Pass for 2026-27. Check the resort's own season passes and multi-day tickets." : "#{name} is on the #{pass} for 2026-27. If you'll ski more than a few days, a pass often costs less than day tickets." } if pass),
-  { question: "When are #{name} lift tickets most expensive?", answer: "Holiday periods (Christmas to New Year's, MLK and Presidents' Day weekends) and Saturdays are usually the priciest days. Midweek days in early December, January and April are usually the cheapest." }
+  ({ question: "Is #{name} expensive compared with other ski resorts?", answer: "#{name}'s top reported adult window price, $#{cmp.price.round}, ranks #{cmp.rank.ordinalize} of the #{cmp.count} resorts SnowWay tracks for 2026-27. The middle resort is $#{cmp.median.round}." } if cmp)
 ].compact %>
 <% content_for(:title, fit_title("#{name} Lift Tickets 2026-27: Prices & How to Save | SnowWay", "#{name} Lift Tickets: Prices & How to Save | SnowWay", "#{name} Lift Tickets | SnowWay")) %>
-<% content_for(:description, "#{name} lift ticket prices for 2026-27: #{headline.sub(/\A#{Regexp.escape(name)} /, "")}. How to pay less, kids' tickets, and pass options.") %>
+<% content_for(:description, "#{name} lift ticket prices for 2026-27: #{headline.sub(/\A#{Regexp.escape(name)} /, "")}. How it compares, kids' tickets, and pass options.") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "Article", "headline" => "#{name} Lift Tickets 2026-27", "url" => absolute_url(lift_tickets_resort_path(@resort)),
@@ -51,14 +52,28 @@
     <%= render "shared/storm_deal", resort: @resort, summary: @summary %>
     <%= render "shared/trip_deals", resort: @resort, heading: "Book the rest of your #{name} trip", css: "mb-10" %>
     <%= render "shared/trip_bar", resort: @resort %>
-    <h2 class="text-xl font-bold mb-3">How to pay less for <%= name %> lift tickets</h2>
-    <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-10">
-      <li><strong class="text-white">Buy online, early.</strong> Most big resorts now use date-based pricing, and the walk-up window is the most expensive way to ski.</li>
-      <li><strong class="text-white">Ski midweek and avoid holidays.</strong> Saturdays and holiday weeks cost the most.</li>
-      <% if pass && pass != "Independent" %><li><strong class="text-white">Compare a pass.</strong> <%= name %> is on the <%= pass %>. Even a limited-day pass can beat a few day tickets; see <%= link_to "Ikon vs Epic", ikon_vs_epic_path, class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %>.</li><% end %>
-      <li><strong class="text-white">Buy multi-day.</strong> Per-day prices usually drop with each day you add.</li>
-      <li><strong class="text-white">Time it with the snow.</strong> If your dates are flexible, check the <%= link_to "#{name} snow forecast", resort_path(@resort), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> and the <%= link_to "best time to ski #{name}", best_time_resort_path(@resort), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> before you buy. More money-saving ideas are in <%= link_to "how to save money on a ski trip", guide_path("cheap-ski-trip"), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %>.</li>
+    <% if cmp %>
+    <h2 class="text-xl font-bold mb-3">How <%= name %>'s price compares</h2>
+    <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-4">
+      <li><strong class="text-white">Rank:</strong> $<%= cmp.price.round %> is the <%= cmp.rank.ordinalize %> highest top window price of the <%= cmp.count %> resorts we track. The middle one is $<%= cmp.median.round %><%= cmp.price > cmp.median ? ", so #{name} costs $#{(cmp.price - cmp.median).round} more" : (cmp.price < cmp.median ? ", so #{name} costs $#{(cmp.median - cmp.price).round} less" : "") %>.</li>
+      <% if cmp.per_1000_ft %><li><strong class="text-white">Per foot of vertical:</strong> about $<%= cmp.per_1000_ft %> per 1,000 ft of <%= name %>'s <%= number_with_delimiter(@resort.vertical_drop) %> ft drop.</li><% end %>
+      <% cmp.pass_breakeven.each do |b| %>
+        <li><strong class="text-white"><%= b[:name] %>:</strong> at $<%= number_with_delimiter(b[:price]) %> (<%= b[:off_sale] ? "its last price before sales closed #{b[:as_of].strftime("%b %-d")}" : "price as of #{b[:as_of].strftime("%b %-d")}" %>), it pays for itself by day <%= b[:days] %> at the top window price.</li>
+      <% end %>
     </ul>
+    <% if cmp.region_peers.any? %>
+      <% rows = (cmp.region_peers + [ [ @resort, cmp.price ] ]).sort_by { |_, p| -p } %>
+      <table class="w-full text-sm mb-3">
+        <caption class="text-left text-slate-400 text-xs mb-2">Top reported adult window price, <%= @resort.region_name %> resorts we track</caption>
+        <tbody>
+          <% rows.each do |r, p| %>
+            <tr class="border-b border-slate-800"><td class="py-1.5 <%= "font-bold text-white" if r == @resort %>"><%= r == @resort ? name : link_to(r.name, lift_tickets_resort_path(r), class: "text-cyan-300 underline underline-offset-2") %></td><td class="py-1.5 text-right">$<%= p.round %></td></tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+    <% end %>
+    <p class="text-slate-400 text-sm mb-10">Ways to pay less: <%= link_to "how to save money on a ski trip", guide_path("cheap-ski-trip"), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %><% if pass && pass != "Independent" %> and <%= link_to "Ikon vs Epic", ikon_vs_epic_path, class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %><% end %>.</p>
 
     <%= render "shared/alert_form", resort: @resort %>
     <%= render "shared/faq", faqs: faqs, heading: "#{name} lift tickets FAQ" %>

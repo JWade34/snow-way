@@ -366,6 +366,18 @@ class Resort < ApplicationRecord
     southern_hemisphere? ? (6..10).to_a : [ 11, 12, 1, 2, 3, 4, 5 ]
   end
 
+  # 2026-12-18 (Justin OK): best-time pages stay in search only with measured snow-station odds or a record of search
+  # visits (db/best_time_search_pages.yml). The other ~215 were mostly modeled data under a shared template, the
+  # pattern Google's 12/2026 spam update cut. They stay live for people and links, with noindex and out of the sitemap.
+  def best_time_in_search?
+    odds, = PowderOdds.best(self)
+    odds&.values&.any?(&:positive?) || self.class.best_time_search_slugs.include?(slug)
+  end
+
+  def self.best_time_search_slugs
+    @best_time_search_slugs ||= Array(YAML.load_file(Rails.root.join("db/best_time_search_pages.yml"))["slugs"]).to_set
+  end
+
   # Ski-season months ranked by share of a typical season's snowfall (modeled), e.g. [[1, 16.6], [3, 16.7], ...]
   # Shoulder months can model snowy at high summits while lifts are closed, so they're left out.
   def snowiest_months(limit = 3)

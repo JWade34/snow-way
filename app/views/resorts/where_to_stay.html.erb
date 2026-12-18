@@ -4,12 +4,13 @@
 <% slopeside = @lodging.slopeside %>
 <% cheapest = @lodging.cheapest %>
 <% total = @summary.has_forecast? ? @summary.total : nil %>
+<% top = @resort.snowiest_months(2) %>
 <% faqs = [
   { question: "Where should I stay in #{name}?", answer: @lodging.summary },
   ({ question: "Is there ski-in/ski-out lodging at #{name}?", answer: "Yes. For lodging at or steps from the lifts, look in #{slopeside.map(&:name).to_sentence}. Expect to pay the most for these areas, especially over holidays." } if slopeside.any?),
   { question: "Where is the cheapest place to stay near #{name}?", answer: "#{cheapest.name} is usually the lowest-cost area: #{cheapest.note}" },
-  { question: "What airport do you fly into for #{name}?", answer: "The closest major airport to #{name} is #{airport}. SnowWay lists it as the nearest airport with regular flights." },
-  { question: "When should I book lodging for #{name}?", answer: "Book Christmas to New Year's, Martin Luther King Jr. weekend, Presidents' Day weekend, and spring break months ahead, since slopeside lodging sells out first. For other weeks, refundable bookings let you hold a room and still move your trip toward the best snow forecast." }
+  { question: "What airport do you fly into for #{name}?", answer: "#{airport} is the closest major airport to #{name}." },
+  ({ question: "What is the snowiest time to stay at #{name}?", answer: "#{top.map { |m, _| Date::MONTHNAMES[m] }.to_sentence} bring #{top.sum { |_, v| v }.round}% of #{name}'s typical season snowfall, based on 10 seasons of weather data (2015 to 2025)." } if top.any?)
 ].compact %>
 <% content_for(:title, fit_title("Where to Stay in #{name}: Best Areas & Hotels Near the Lifts | SnowWay", "Where to Stay in #{name}: Best Areas & Hotels | SnowWay", "Where to Stay in #{name} | SnowWay")) %>
 <% content_for(:description, "Where to stay in #{name}: #{@lodging.summary}") %>
@@ -37,7 +38,6 @@
 
     <%= render "shared/storm_deal", resort: @resort, summary: @summary, css: "mb-6" %>
     <%= render "shared/trip_bar", resort: @resort %>
-    <%= render "shared/christmas_line", resort: @resort, css: "mb-8 -mt-4 px-1" %>
     <dl class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 text-sm">
       <div class="bg-slate-800/40 border border-slate-700 rounded-lg p-3"><dt class="text-slate-400 text-xs">Fly into</dt><dd class="font-semibold"><%= @resort.nearest_airport_code %></dd></div>
       <div class="bg-slate-800/40 border border-slate-700 rounded-lg p-3"><dt class="text-slate-400 text-xs">Pass</dt><dd class="font-semibold"><%= @resort.pass_label || "Check resort" %></dd></div>
@@ -87,14 +87,7 @@
       <%= affiliate_disclosure("Lodging map by Stay22. Bookings may earn SnowWay a commission.", css: "mt-2 mb-10") %>
     <% end %>
 
-    <h2 class="text-xl font-bold mb-3">Tips for booking a <%= name %> trip</h2>
-    <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-10">
-      <li><strong class="text-white">Holidays sell out first.</strong> Christmas week, MLK and Presidents' Day weekends, and spring break fill slopeside lodging months ahead. Other weeks often have deals close in.</li>
-      <li><strong class="text-white">Book refundable, then watch the snow.</strong> Hold a room you can cancel, then check the <%= link_to "#{name} snow forecast", resort_path(@resort), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> a week out. The <%= link_to "best time to ski #{name}", best_time_resort_path(@resort), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> page shows which months are usually snowiest.</li>
-      <li><strong class="text-white">Know what "ski-in/ski-out" means.</strong> Some listings are a long walk or a shuttle from the lifts. Read <%= link_to "what ski-in/ski-out really means", guide_path("ski-in-ski-out"), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> before paying extra.</li>
-      <% if LiftTickets.for(@resort) %><li><strong class="text-white">Budget for tickets.</strong> See <%= link_to "#{name} lift ticket prices", lift_tickets_resort_path(@resort), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> and how to pay less.</li><% end %>
-      <li><strong class="text-white">Traveling with kids?</strong> Stay close to ski school drop-off. See the <%= link_to "family ski trip guide", guide_path("family-ski-trip"), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> and the free <%= link_to "ski trip planner", ski_trip_planner_path, class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %>.</li>
-    </ul>
+    <p class="text-slate-400 text-sm mb-10">Before you book: <%= link_to "best time to ski #{name}", best_time_resort_path(@resort), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %><% if LiftTickets.for(@resort) %> · <%= link_to "#{name} lift ticket prices", lift_tickets_resort_path(@resort), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %><% end %> · <%= link_to "what ski-in/ski-out really means", guide_path("ski-in-ski-out"), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %></p>
 
     <%= render "shared/alert_form", resort: @resort %>
     <%= render "shared/faq", faqs: faqs, heading: "Where to stay in #{name}: FAQ" %>
@@ -105,6 +98,6 @@
       <% others.each do |r| %><li><%= link_to r.name, where_to_stay_resort_path(r), class: "inline-block bg-slate-800 hover:bg-slate-700 rounded-lg px-3 py-2" %></li><% end %>
     </ul>
     <p class="text-sm text-slate-400"><%= link_to "#{name} snow report", resort_path(@resort), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %> · <%= link_to "Ski resorts in #{@resort.region_name}", region_path(@resort.region_slug), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %></p>
-    <p class="text-xs text-slate-500 mt-4">Cost tiers are relative within <%= name %>, not quoted prices. Bus and shuttle routes can change by season, so confirm lift access with your lodging before you book.</p>
+    <p class="text-xs text-slate-500 mt-4">$ signs compare areas around <%= name %> with each other, not quoted prices.</p>
   </main>
 </div>
