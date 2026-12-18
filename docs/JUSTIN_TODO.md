@@ -18,6 +18,7 @@ Product Hunt finished with 3 points, 9 visitors and 0 signups, so it's dropped. 
 - [x] Sent 12/16: 5 PNW press pitches, 4 widget follow-ups (Teton wasn't sent and is no longer in Drafts; leave it), and the Black Ops "it's live" note.
 
 ## Do now (highest payoff first)
+- [ ] **Fri 12/18: look at Google Ads with Claude.** Play Console offers "$500 on Google Ads". Read the offer terms first (spend needed, end date), then pick where it points: iPhone app, Android app or the website. Compare against the ChatGPT ad numbers.
 - [ ] **ChatGPT ad is live ($25/day on the $500 credit, 12/16).** Calendar: switch headline Dec 24, pause Jan 2 (no end date, so it bills the card after the credit). Test the SnowWay agent's Start chat answers.
 - [x] **Spring Break In-App Event submitted 12/17 by Claude** (Waiting for Review, event id 6848941203) plus its New Content nomination (Mar 1). Apple emails when review is done.
 - [ ] **Every morning: send the press pitches in jm Drafts (3 to 5, ready by 7 AM MT).** The growth lead drafts them from docs/marketing/press-targets.md. Each links one page we're pushing (region, city or resort). Skim, edit anything that sounds off, send. Started 12/13 (10 sent).
