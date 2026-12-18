@@ -60,8 +60,9 @@ a[href$="/affiliate-disclosure"]:hover { opacity: 0.8; }
 .native-app .native-only.hidden { display: flex; }
 /* iPhone app: room for the bottom tab bar (shared/_app_tabs), clear of the home indicator. */
 .native-app body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
-/* Native tab bar builds: the app draws the tab bar itself, so only a little room at the bottom. */
-.native-tabs body { padding-bottom: 1.5rem; }
+/* Native tab bar builds: the app draws the tab bar itself, and pages run under it (iOS 26's floating bar),
+   so leave room for the bar plus the home indicator or the last section can't scroll into view. */
+.native-tabs body { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
 .app-tabs { padding-bottom: env(safe-area-inset-bottom); }
 .native-app { -webkit-tap-highlight-color: transparent; }
 /* "Book your trip" is one compact row in the app instead of three tall cards. */
