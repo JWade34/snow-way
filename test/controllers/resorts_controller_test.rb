@@ -123,6 +123,8 @@ class ResortsControllerTest < ActionDispatch::IntegrationTest
     else
       assert_select "meta[name=robots][content=?]", "noindex, follow"
       assert_not_includes SitePages.resort_paths([ r ]), "/resorts/#{r.slug}/best-time-to-ski"
+      get "/sitemap.xml"
+      assert_not_includes response.body, "/resorts/#{r.slug}/best-time-to-ski"
     end
   ensure
     Resort.instance_variable_set(:@best_time_search_slugs, nil)
