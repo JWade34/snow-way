@@ -49,7 +49,7 @@
             extra: ->(r) { inches(@recent.fetch(r.id, 0.0)) }, extra_label: "Last 48h" %>
     </div>
 
-    <%= render "shared/gear_strip", pick: GearPicks.powder, placement: "snowing_gear" %>
+    <%= render "shared/gear_strip", pick: GearPicks.warm, placement: "snowing_gear" %>
 
     <% if @region_leaders.any? %>
       <h2 class="text-xl font-bold mb-4">Snowiest resort in each state and province</h2>

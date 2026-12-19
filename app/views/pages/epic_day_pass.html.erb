@@ -57,6 +57,8 @@
       </div>
     <% end %>
 
+    <%= render "shared/gear_strip", pick: GearPicks.warm, placement: "epic_day_pass_gear" %>
+
     <h2 class="text-xl font-bold mb-3">Day Pass or full Epic Pass?</h2>
     <p class="text-slate-300 mb-8">The full Epic Pass is $1,245 for adults and $995 for ages 13 to 30, unlimited and with no blackout dates. The Epic Local Pass is $959 ($759 for ages 13 to 30) with peak-date limits at nine resorts. Seven Day Pass days at the top of the range come to about $742, so the full pass wins once you'll ski well past a week. More on <%= link_to "Epic Pass price", "/epic-pass-price", class: "text-cyan-300 underline" %> and <%= link_to "Ikon vs Epic", ikon_vs_epic_path, class: "text-cyan-300 underline" %>.</p>
     <%= render "shared/calendar_cta" %>

@@ -34,6 +34,17 @@ module GearPicks
                    guide: [ "Gifts for skiers", "gifts-for-skiers" ])
   GIFT_SEASON = [ 11, 20 ]..[ 12, 21 ] # [month, day], inclusive
 
+  # Named reviewer picks: the format that earns. Search-term rows got 0 clicks from 12/10 to 12/19 on home, months,
+  # powder report and where-is-it-snowing, while the heated socks guide (named picks with a reason) got 34 from 70 views.
+  # Each "why" comes from the cited guide: best-heated-socks (Outdoor Life) and best-hand-warmers (GearJunkie).
+  WARM_ITEMS = [
+    [ "ActionHeat AA heated socks", "actionheat aa heated socks", "Outdoor Life's best-value heated sock, about $50" ],
+    [ "Ignik hand warmers", "ignik hand warmers", "GearJunkie's top hand warmer, 10+ hours of heat" ],
+    [ "OCOOPA UT3 PRO", "ocoopa ut3 pro hand warmer", "GearJunkie's rechargeable pick, up to 15 hours" ]
+  ].freeze
+  WARM = Pick.new(heading: "Cold on the lift? Reviewers' picks", items: WARM_ITEMS, guide: [ "All heated sock picks", "best-heated-socks" ])
+  WARM_GIFTS = Pick.new(heading: "Last-minute gifts reviewers like", items: WARM_ITEMS, guide: [ "More gifts for skiers", "gifts-for-skiers" ])
+
   GUIDES = {
     LEARN => %w[how-to-ski how-to-snowboard how-to-ski-moguls how-to-stop-on-skis how-to-carve-on-a-snowboard ski-lessons-for-adults
                 ski-trail-ratings ski-terms goofy-vs-regular freestyle-vs-freeride-snowboarding camber-vs-rocker skiing-vs-snowboarding rent-or-buy-ski-gear],
@@ -60,6 +71,7 @@ module GearPicks
 
   def winter(today = Date.current) = gift_season?(today) ? GIFTS : WINTER
   def gift_season?(today = Date.current) = GIFT_SEASON.cover?([ today.month, today.day ])
+  def warm(today = Date.current) = gift_season?(today) ? WARM_GIFTS : WARM
   def travel = TRAVEL
   def powder = POWDER
   def snowmobile = SNOWMOBILE

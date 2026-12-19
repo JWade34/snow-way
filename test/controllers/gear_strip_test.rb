@@ -24,6 +24,18 @@ class GearStripTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "busy pages show named reviewer picks with a reason and a guide link" do
+    with_env("AMAZON_ASSOCIATE_TAG" => "snowway-20") do
+      { "/where-is-it-snowing" => "snowing_gear", "/ikon-pass-resorts" => "pass_gear", resort_path(resorts(:vail)) => "resort_top_gear" }.each do |path, placement|
+        get path
+        assert_response :success
+        assert_select "[data-placement=#{placement}] a[href*='amazon.com'][rel~=sponsored]", 3, path
+        assert_select "[data-placement=#{placement}]", text: /Ignik hand warmers/
+        assert_select "[data-placement=#{placement}] a[href^='/guides/']", 1, path
+      end
+    end
+  end
+
   private
 
   def with_env(vars)

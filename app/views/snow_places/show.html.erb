@@ -85,6 +85,7 @@
       <%= render "snow_places/outlook", pl: pl %>
     <% end %>
 
+    <%= render "shared/gear_strip", pick: GearPicks.warm, placement: "place_gear" %>
 
     <% if pl.webcams? %>
       <h2 id="webcams" class="text-xl font-bold mb-3 scroll-mt-20"><%= pl.name %> webcams</h2>

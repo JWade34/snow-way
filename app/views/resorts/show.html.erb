@@ -109,7 +109,7 @@
     <%= render "shared/forecaster_take", take: ForecasterTake.for_resort(@resort), place: @resort.name %>
     <%# Half of resort-page readers stop before 18% of the page (PostHog scroll depth, Nov 10 to Dec 10), so one small
         gear row sits here, in what they actually see. The full weather-matched box stays below the forecast. %>
-    <%= render "shared/gear_strip", pick: GearPicks.winter, placement: "resort_top_gear" %>
+    <%= render "shared/gear_strip", pick: GearPicks.warm, placement: "resort_top_gear" %>
 
     <!-- Snow report: new snow + mid-mountain conditions -->
     <section class="mb-10" aria-labelledby="report-heading">

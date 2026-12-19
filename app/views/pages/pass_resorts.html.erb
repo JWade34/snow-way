@@ -48,6 +48,8 @@
       <p class="text-slate-400 text-xs mt-3">Pass list checked <%= @prices[:checked_on]&.strftime("%B %-d, %Y") %> from <%= official %>. Snow updated <%= updated_label(@updated_at) %>.</p>
     </section>
 
+    <%= render "shared/gear_strip", pick: GearPicks.warm, placement: "pass_gear" %>
+
     <h2 class="text-xl font-bold mb-4"><%= @pass_name %> resorts ranked by snow this week</h2>
     <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
       <table class="w-full text-sm">
