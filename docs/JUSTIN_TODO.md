@@ -1,20 +1,18 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-18
+Last updated: 2026-12-19
 
-## Today (from the growth lead, Fri 12/18)
+## Today (from the growth lead, Sat 12/19)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-18.md, also in jm Drafts).
-Goal: 109 of 1,000, now clean (the bot crews were deleted). Checkpoint 2 is 400 by 12/21 (97 a day); 12/31 needs 69 a day. Doing about 4 a day.
-**Storm day:** Timberline 60", Mt. Hood Meadows 59", Ski Bluewood 45" this week. **Google is worse:** 38 Search Console clicks in 7 days vs 337. **ChatGPT visits are falling too** (56 on 12/14, 18 on 12/17); sent to the routines.
-- [ ] **Send the 17 drafts in jm Drafts (10 min).** 14 White Christmas TV follow-ups, each in its own thread (subjects start "Re: White Christmas odds"; last touch). 3 storm pitches: KATU's Avery Elowitt ("Mt. Hood: 60 inches in the 7-day forecast"), Sandy Post ("For Christopher Keizur: ..."), KNDU ("For Mark Rattner: ...").
-- [ ] **Post the storm card today (5 min).** Image: https://snowway.app/social/storm.png . Caption: "Mt. Hood is getting buried. Meadows and Timberline have over 50 inches coming in the next 3 days. Live list: link in bio." Link: https://snowway.app/where-is-it-snowing?utm_source=instagram&utm_medium=social&utm_campaign=storm-1218 . The weekend cards from 12/17 still stand:
-  - Sat 12/19 9am: https://snowway.app/social/tip.png?slug=ski-powder . Caption: "Skiing powder for the first time? Stay centered, keep your feet closer together, and keep moving. Mt. Hood has over 50 inches coming this weekend. Full guide: link in bio." Link: https://snowway.app/guides/how-to-ski-powder?utm_source=instagram&utm_medium=social&utm_campaign=tip-1219
-  - Sun 12/20 9am: https://snowway.app/social/tip.png?slug=kids-stay-warm . Caption: "Taking the kids skiing over the holidays? Mittens beat gloves, skip cotton, and pack spare socks and gloves. More in our kids gear guide, link in bio." Link: https://snowway.app/guides/kids-ski-gear?utm_source=instagram&utm_medium=social&utm_campaign=tip-1220
-- [ ] **Decide by Sat noon (5 min):** #21 Qwoted (Forbes "travel predictions for 2027" is due Sat 12/19, 3:26pm CT), and proposals 26 to 31 in docs/marketing/opportunities.md.
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-19.md, also in jm Drafts).
+Goal: 109 of 1,000, flat (App Store data still through 12/16). Checkpoint 2 is 400 by 12/21 (146 a day); 12/31 needs 75 a day. Doing about 4 a day.
+**Storm day:** Timberline 39.1", Meadows 39.0", White Pass 28.7" (14" in 48h), Tahoe about 20". **Google near zero:** 8 Search Console clicks in 7 days vs 334. ChatGPT steady at about 20 a day.
+- [ ] **Send the 12 drafts in jm Drafts (10 min).** 9 last-touch follow-ups in their threads (2 app lists, 7 rental lodges). 3 storm pitches: Yakima Herald ("White Pass: 14 inches..."), KCRA 3 ("Tahoe: about 20 inches in the 7-day forecast"), SFGate ("Tahoe: about 20 inches coming for Christmas week"; address is medium confidence, watch for a bounce).
+- [ ] **Decide on #21 Qwoted before 3:26pm CT (2 min).** Forbes "travel predictions for 2027" is due today. Say yes and Claude drafts the answer. Proposals 26 to 31 in docs/marketing/opportunities.md still wait.
+- [ ] **Post the powder card (5 min).** Image: https://snowway.app/social/tip.png?slug=ski-powder . Caption: "Skiing powder for the first time? Stay centered, keep your feet closer together, and keep moving. Mt. Hood has about 39 inches coming this week. Full guide: link in bio." Link: https://snowway.app/guides/how-to-ski-powder?utm_source=instagram&utm_medium=social&utm_campaign=tip-1219 . Sun 12/20 9am card from 12/17 still stands: https://snowway.app/social/tip.png?slug=kids-stay-warm , link https://snowway.app/guides/kids-ski-gear?utm_source=instagram&utm_medium=social&utm_campaign=tip-1220
 - [ ] **Google Play: new icon and 2.1.0 upload (from 12/12, about 5 min).** Play Console > Store presence > Main store listing > App icon: `docs/store-assets/play-icon-512.png`. Then upload `mobile/android/app/build/outputs/bundle/release/app-release.aab` to Production. Or tell Claude to do both in Chrome.
-- [x] Sent 12/17: 4 storm press pitches (KING 5, Columbia Gorge News, ADN, Juneau Independent) and the 4 last widget follow-ups.
+- [x] Sent 12/18: 14 White Christmas TV follow-ups and 3 storm press pitches (KATU, Sandy Post, KNDU).
 
 ## Do now (highest payoff first)
 - [ ] **Fri 12/18: look at Google Ads with Claude.** Play Console offers "$500 on Google Ads". Read the offer terms first (spend needed, end date), then pick where it points: iPhone app, Android app or the website. Compare against the ChatGPT ad numbers.

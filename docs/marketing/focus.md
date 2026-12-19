@@ -1,7 +1,7 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12.
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10.
 
 ## Why
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
@@ -55,6 +55,11 @@ vs 337 the 7 before, impressions 10,668 vs 81,726, position 18.5 vs 15.0. PostHo
 Worth a look by the routines: did the top ChatGPT landing pages change (#1 list below) or did any of them go noindex in
 the 12/15 prune? /wrightwood-snow-forecast and /lake-tahoe-snow-forecast are the first to check. Bing submit sent 0 again
 today ("daily quota already used", see #7).
+
+**12/19 update (growth lead):** Google is near zero. GSC (loop.json `focus_clicks.all`, through 12/18): last 7 days 8
+clicks vs 334 the 7 before, impressions 2,751 vs 78,780, position 24.3 vs 15.2. PostHog Google visitors 12/18: 2.
+ChatGPT stopped falling: sessions from chatgpt.com by Denver day 12/16 26, 12/17 18, 12/18 20. Total visitors held at
+about 110 a day. Still judge the prune from 12/22. Bing submit sent 0 again ("daily quota already used"), third time.
 
 ## Carried into week 2 (12/15 to 12/21), in order, after #0
 1. **Powder calendar signup box high on the top ChatGPT landing pages.** The calendar box brought 6 of the last 10
@@ -110,6 +115,10 @@ today ("daily quota already used", see #7).
    the first third (most readers stop at 18% scroll). /pacific-northwest-snow-totals lists 9 resorts; Mt. Baker has no
    station there, so a reader looking for Baker finds nothing. Worth a line pointing to its forecast.
    **12/15:** round two is coming. /stevens-pass-snow-forecast shows 33.8" in the next 7 days, 13.0" on Saturday.
+   **12/19:** storm still on. /where-is-it-snowing 12:04 AM MT: Timberline 39.1", Meadows 39.0", Skibowl 33.8", White Pass
+   28.7" (14.0" in 48h), Crystal 27.8" (13.0" in 48h), Snoqualmie 23.8" (12.0" in 48h). Tahoe joins: Boreal and Sugar
+   Bowl 19.7", Kirkwood 19.0", heaviest Sunday. Press pitches today point to /ski-resorts/washington and
+   /ski-resorts/lake-tahoe, so check the signup box sits in the first third on both.
 
 11. **Black Ops Valdez new prices (new 12/15, small, do today).** The operator emailed 12/14 asking us to update
    /snowmobile-rentals/valdez. Their own site shows the same prices (checked 12/15):

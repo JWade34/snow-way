@@ -37,8 +37,8 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 9 | Axios Salt Lake City | Utah | /ski-resorts/utah | open. 12/15: axios.com 403. Kim Bojórquez or Erin Alberty; 12/10 Utah ski resorts story. Email on author pages (browser) |
 | 10 | Deseret News (outdoors) | Utah | /ski-resorts/utah | sent 12/15 (Dennis Romboy) |
 | 11 | FOX 13 Salt Lake (weather) | Utah | /ski-resorts/utah | open |
-| 12 | SFGate (outdoors, Tahoe) | Tahoe | /ski-resorts/lake-tahoe | open |
-| 13 | KCRA 3 Sacramento (weather) | Tahoe | /ski-resorts/lake-tahoe | open |
+| 12 | SFGate (outdoors, Tahoe) | Tahoe | /ski-resorts/lake-tahoe | drafted 12/19 (Andrew Pridgen, medium confidence on address) |
+| 13 | KCRA 3 Sacramento (weather) | Tahoe | /ski-resorts/lake-tahoe | drafted 12/19 (Heather Waldman) |
 | 14 | Sacramento Bee (outdoors) | Tahoe | /ski-resorts-near/sacramento | open |
 | 15 | The Mammoth Times / Sierra Wave | Mammoth | /resorts/mammoth-mountain | open |
 | 16 | LA Times (outdoors, Big Bear) | Southern California | /ski-resorts-near/los-angeles | open |
@@ -59,7 +59,7 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 31 | Detroit Free Press / MLive Detroit | Michigan | /ski-resorts-near/detroit | open |
 | 32 | Chicago Tribune / Block Club (travel) | Illinois | /ski-resorts-near/chicago | open |
 | 33 | Bozeman Daily Chronicle | Montana | /ski-resorts-near/bozeman | open |
-| 34 | Idaho Statesman | Idaho | /ski-resorts-near/boise | open |
+| 34 | Idaho Statesman | Idaho | /ski-resorts-near/boise | open. 12/19: McClatchy site blocks our tools; needs a browser look |
 | 35 | Albuquerque Journal / Santa Fe New Mexican | New Mexico | /ski-resorts-near/albuquerque-santa-fe | open |
 
 | 36 | Seattle Times (outdoors) | Washington | /ski-resorts/washington | sent 12/16 (Gregory Scruggs) |
@@ -72,6 +72,8 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 44 | NBC Right Now / KNDU Tri-Cities (Mark Rattner, via news@kndu.com) | Washington | /ski-resorts/washington | drafted 12/18 |
 | 45 | Elkhorn Media Group (Griffin Beach, Bluewood stories 12/10 and 12/15) | WA/OR | /ski-resorts/washington | open. 12/18: no email printed (phones only, elkhornmediagroup.com/contact) |
 | 46 | East Washingtonian (Dayton, Bluewood) | Washington | /ski-resorts/washington | open. 12/18: editorial email hidden by Cloudflare; needs a browser look |
+| 47 | Yakima Herald-Republic (Luke Thompson, White Pass) | Washington | /ski-resorts/washington | drafted 12/19 |
+| 48 | The News Tribune, Tacoma (Crystal) | Washington | /ski-resorts/washington | open. 12/19: McClatchy site blocks our tools; needs a browser look |
 | 38 | Wenatchee World | Washington | /resorts/stevens-pass | sent 12/16 (Nathan Eshelman, ncwlife.com address) |
 
 ## B. Pitched in November, no reply: one Globe-proof follow-up each
@@ -100,3 +102,5 @@ Sent 12/15 (jm, 10:01 AM CT): Dennis Romboy (Deseret News), Greg Foley (Idaho Mo
 Sent 12/16 (PNW storm, jm 10:47 AM CT): Robert Mittendorf (Bellingham Herald), Gregory Scruggs (Seattle Times), Chiara Profenna (Oregonian), Joe Raineri (KGW), Nathan Eshelman (Wenatchee World).
 Sent 12/17 (storm, PNW and Alaska, jm 9:23 AM CT): Adam Claibon (KING 5), Trisha W. (Columbia Gorge News), Bella Biondini (ADN), Mark Sabbatini (Juneau Independent). No email found 12/17: Coeur d'Alene Press and Shoshone News-Press (403 / 404), KREM, KTVZ, The Inlander.
 Drafted 12/18 (Mt. Hood and Bluewood storm): Avery Elowitt (KATU), Christopher Keizur (Sandy Post, news@), Mark Rattner (KNDU, news@). Plus 14 White Christmas TV follow-ups in their threads.
+Sent 12/18 (jm 2:53 PM CT): Avery Elowitt (KATU), Sandy Post news@, KNDU news@, plus the 14 White Christmas TV follow-ups.
+Drafted 12/19 (storm, White Pass and Tahoe): Luke Thompson (Yakima Herald-Republic), Heather Waldman (KCRA 3), Andrew Pridgen (SFGate).
