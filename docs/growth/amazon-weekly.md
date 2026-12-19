@@ -41,7 +41,7 @@ Earnings: Amazon Associates reports (Justin checks, Claude has no login): https:
 | 11/23 | 1,113 | 30 | 14 | | |
 | 11/30 | 2,191 | 24 | 14 | | |
 | 12/07 | 1,624 | 17 | 21 | | Google drop starts about 12/8 |
-| 12/14 (to 12/19) | 940 | 5 | 3 | | Template fix 12/18, sitemap dates 12/18 |
+| 12/14 (to 12/19) | 940 | 5 | 3 | | Template fix 12/18, sitemap dates 12/18. 12/19: named reviewer picks replace search buttons (f02c85f) |
 
 Baseline 12/10: Amazon $20.88 for the last 30 days (106 clicks).
 
@@ -55,7 +55,18 @@ Baseline 12/10: Amazon $20.88 for the last 30 days (106 clicks).
   wrightwood-snow-forecast (36, all ChatGPT), epic pages.
 - The gear guides got their traffic from Google, so the Google drop hit Amazon clicks hardest (30 a week down to 5).
 
+## Changes to measure
+
+- **12/19 (f02c85f):** the generic Amazon search rows (0 clicks 12/10-12/19) became 3 named reviewer picks with a reason:
+  ActionHeat AA heated socks, Ignik hand warmers, OCOOPA UT3 PRO, plus a guide link. The heading is gift-themed through 12/21.
+  Placements: home_gear, snowing_gear, month_gear, powder_report_gear, resort_top_gear, region_gear, compare_gear,
+  and new ones: pass_gear (Ikon/Indy/other pass pages, near the top), epic_day_pass_gear, place_gear (town forecasts).
+  Check on 12/28: clicks by placement since 12/19. If a placement still has 0, move it higher or try other picks.
+
 ## What to fix, in order
+
+Done 12/19: fix 1 below (named picks on the big pages).
+
 
 1. Send visitors from big pages to the gear guides. Add a short "Gear for this trip" row with 2 or 3 picks
    (heated socks, goggles, hand warmers) near the top of where-is-it-snowing, the month pages, powder-report,
