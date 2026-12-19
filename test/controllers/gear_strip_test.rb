@@ -29,8 +29,9 @@ class GearStripTest < ActionDispatch::IntegrationTest
       { "/where-is-it-snowing" => "snowing_gear", "/ikon-pass-resorts" => "pass_gear", resort_path(resorts(:vail)) => "resort_top_gear" }.each do |path, placement|
         get path
         assert_response :success
-        assert_select "[data-placement=#{placement}] a[href*='amazon.com'][rel~=sponsored]", 3, path
+        assert_select "[data-placement=#{placement}] a[href*='amazon.com'][rel~=sponsored]", 4, path
         assert_select "[data-placement=#{placement}]", text: /Ignik hand warmers/
+        assert_select "[data-placement=#{placement}] a", text: /See more ski gear on Amazon/
         assert_select "[data-placement=#{placement}] a[href^='/guides/']", 1, path
       end
     end

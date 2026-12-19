@@ -1,7 +1,7 @@
 # Short lists of Amazon searches for the gear strip, matched to the page. Every click starts Amazon's 24-hour
 # window, so anything the reader buys that day earns a commission, not just the item we showed.
 module GearPicks
-  Pick = Struct.new(:heading, :items, :guide, keyword_init: true) # items: [[label, query]], guide: [label, slug]
+  Pick = Struct.new(:heading, :items, :guide, :browse, keyword_init: true) # items: [[label, query]], guide: [label, slug], browse: [label, query]
 
   WINTER = Pick.new(heading: "Ski day essentials",
                     items: [ [ "Hand warmers", "hand warmers" ], [ "Ski socks", "ski socks" ], [ "Ski goggles", "ski goggles" ], [ "Merino base layers", "merino base layer" ] ],
@@ -42,8 +42,10 @@ module GearPicks
     [ "Ignik hand warmers", "ignik hand warmers", "GearJunkie's top hand warmer, 10+ hours of heat" ],
     [ "OCOOPA UT3 PRO", "ocoopa ut3 pro hand warmer", "GearJunkie's rechargeable pick, up to 15 hours" ]
   ].freeze
-  WARM = Pick.new(heading: "Cold on the lift? Reviewers' picks", items: WARM_ITEMS, guide: [ "All heated sock picks", "best-heated-socks" ])
-  WARM_GIFTS = Pick.new(heading: "Last-minute gifts reviewers like", items: WARM_ITEMS, guide: [ "More gifts for skiers", "gifts-for-skiers" ])
+  # A quiet "see more" link: says plainly it goes to Amazon (Justin 12/19: subtle, never tricky).
+  BROWSE = [ "See more ski gear on Amazon", "ski accessories" ].freeze
+  WARM = Pick.new(heading: "Cold on the lift? Reviewers' picks", items: WARM_ITEMS, guide: [ "All heated sock picks", "best-heated-socks" ], browse: BROWSE)
+  WARM_GIFTS = Pick.new(heading: "Last-minute gifts reviewers like", items: WARM_ITEMS, guide: [ "More gifts for skiers", "gifts-for-skiers" ], browse: BROWSE)
 
   GUIDES = {
     LEARN => %w[how-to-ski how-to-snowboard how-to-ski-moguls how-to-stop-on-skis how-to-carve-on-a-snowboard ski-lessons-for-adults
