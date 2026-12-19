@@ -108,6 +108,7 @@
       <p class="text-sm -mt-5 mb-8">Skiing with kids? See the <%= link_to "best #{@region.name} ski resorts for families", guide_path("#{@region.slug}-ski-resorts-for-families"), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %>.</p>
     <% end %>
 
+    <% alert_box = capture do %><%= render "shared/alert_form", bonus: true, heading: "Get an email when a big storm lines up in #{label}", blurb: "We'll email you when a big storm lines up at the resorts SnowWay tracks, including #{label}. You'll also get our free weekly snow report on Thursdays." %><% end %>
     <%= render "shared/forecaster_take", take: ForecasterTake.for_region(WeekendForecast.for_region_page(@region.slug)), place: place %>
 
     <% if picks.any? %>
@@ -117,6 +118,8 @@
           <li class="bg-slate-800/40 border border-slate-700 rounded-lg px-4 py-3"><span class="block text-xs uppercase tracking-wider text-cyan-300"><%= label %></span><%= link_to r.name, resort_path(r), class: "font-semibold hover:text-cyan-300" %> <span class="text-slate-400 text-sm"><%= why %></span></li>
         <% end %>
       </ul>
+      <%# Storm box after the short picks, before the long table: it sat 2.8 phone screens down, below the gear strip (12/19). %>
+      <%= alert_box %>
     <% end %>
 
     <h2 class="text-xl font-bold mb-4"><%= label %> snow forecast: ski resorts ranked by snow this week</h2>
@@ -156,8 +159,7 @@
 
     <%= render "shared/gear_strip", pick: GearPicks.winter, placement: "region_gear" %>
 
-    <%# State and region pages had no signup form at all. %>
-    <%= render "shared/alert_form", bonus: true, heading: "Get an email when a big storm lines up in #{label}", blurb: "We'll email you when a big storm lines up at the resorts SnowWay tracks, including #{label}. You'll also get our free weekly snow report on Thursdays." %>
+    <% unless picks.any? %><%= alert_box %><% end %>
 
     <%= render "shared/sponsor", placement: "region:#{@region.slug}" %>
 
