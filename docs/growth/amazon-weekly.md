@@ -43,7 +43,14 @@ Earnings: Amazon Associates reports (Justin checks, Claude has no login): https:
 | 12/07 | 1,624 | 17 | 21 | | Google drop starts about 12/8 |
 | 12/14 (to 12/19) | 940 | 5 | 3 | | Template fix 12/18, sitemap dates 12/18. 12/19: named reviewer picks replace search buttons (f02c85f) |
 
-Baseline 12/10: Amazon $20.88 for the last 30 days (106 clicks).
+Baseline 12/10: Amazon $20.88 for the last 30 days (106 clicks), about $0.20 earned per click.
+
+Justin's hypothesis (12/19): clicks are the goal, because Amazon pays on anything the visitor buys in the 24 hours after
+a click, not only the item we showed. Test it weekly:
+- Earnings per click = Amazon $ / Amazon clicks. If it holds steady while clicks rise, more clicks means more money.
+- In the Amazon Orders report, count items bought that we never linked. That share is the indirect income.
+Rules that still apply: links must be clearly Amazon (no disguised links, no rewards for clicking), and no Amazon
+links in emails (Amazon does not allow them there; ours have none).
 
 ## What the data says (30 days to 12/19)
 
