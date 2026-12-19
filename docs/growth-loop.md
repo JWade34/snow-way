@@ -15,6 +15,9 @@ what already works, and every change must look solid on a phone and a desktop (`
 - The Monday email / `/admin/growth` for the human view.
 
 ## Every Monday
+0. **Amazon check first (Justin's money goal, 12/19/2026):** follow `docs/growth/amazon-weekly.md`. Pull the weekly totals and
+   the page table from PostHog (project 342148), add a row to its log, and pick one or two fixes from its list.
+   The cloud routine has no PostHog connector, so it leaves this step to the next Mac session.
 1. Read loop.json. Skip pages whose `guard` is `blocked` (too little data, or a change is already being measured).
    A page takes one change at a time, so pick one change per page (a title and a description on the same page: the
    second one gets skipped).
