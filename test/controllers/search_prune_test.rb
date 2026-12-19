@@ -35,5 +35,6 @@ class SearchPruneTest < ActionDispatch::IntegrationTest
     get "/sitemap.xml"
     assert_match %r{<loc>https://snowway.app/where-is-it-snowing</loc><lastmod>}, response.body
     assert_match %r{<loc>https://snowway.app/ski-size-chart</loc></url>}, response.body
+    assert_match %r{/lift-tickets</loc><lastmod>2026-12-18</lastmod>}, response.body
   end
 end

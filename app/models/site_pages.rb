@@ -1,6 +1,8 @@
 # Every public, indexable URL. One list feeds the sitemap, /llms.txt, and IndexNow.
 module SitePages
   BASE = "https://snowway.app".freeze
+  # Lift-ticket, where-to-stay and best-time templates were rewritten on this day (commit e97e623). Sitemap lastmod.
+  RESORT_SUBPAGES_CHANGED_ON = Date.new(2026, 12, 18)
 
   module_function
 
