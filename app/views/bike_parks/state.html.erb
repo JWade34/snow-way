@@ -1,3 +1,5 @@
+<%# 2026-12-20: out of Google until the spring bike push (prune proposal, 12/20 update). %>
+<% content_for(:robots, "noindex, follow") %>
 <% parks = @parks.sort_by { |p| [ -(p.trail_count || 0), p.name ] } %>
 <% st = @state %>
 <% priced = parks.select(&:day_price).sort_by(&:day_price) %>

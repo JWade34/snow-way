@@ -13,7 +13,8 @@
 <% faqs << { question: "Can you rent a mountain bike at #{p.name}?", answer: "Yes. #{p.rentals["price_note"]}".squish } if p.rentals["available"] && p.rentals["price_note"].present? %>
 <% faqs << { question: "Are e-bikes allowed at #{p.name}?", answer: p.ebikes } if p.ebikes %>
 <% faqs << { question: "Does a ski pass include the bike park at #{p.name}?", answer: p.pass_note } if p.pass_note %>
-<% content_for(:robots, "noindex, follow") if p.thin? %>
+<%# 2026-12-20: out of Google (prune proposal, 12/20 update); live for people and links. %>
+<% content_for(:robots, "noindex, follow") %>
 <% content_for(:title, fit_title("#{p.name}: Tickets, Hours, Trail Map and #{yr} Dates | SnowWay", "#{p.name}: Tickets, Hours and Trails | SnowWay", "#{p.name}: Lift Tickets, Trails and Dates | SnowWay", "#{p.name} Guide | SnowWay")) %>
 <% content_for(:description, "#{p.summary} Trails by level, rentals, lessons, e-bike rules and where to stay.".squish.truncate(300)) %>
 <% content_for(:head) do %>

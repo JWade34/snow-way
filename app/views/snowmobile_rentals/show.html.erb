@@ -11,7 +11,8 @@
 <% h = t.heading.sub(/\A./, &:upcase) %>
 <% content_for(:title, t.tours_only? ? fit_title("#{h.titleize.gsub(" And ", " and ")} in #{t.name}: Prices (#{checked.year}) | SnowWay", "#{h.titleize.gsub(" And ", " and ")} in #{t.name} | SnowWay", "Guided Snowmobile Tours in #{t.name}: Prices | SnowWay", "Snowmobile Tours in #{t.name} | SnowWay") : fit_title("Snowmobile Rentals in #{t.name}: Prices, Tours and Rules (#{checked.year}) | SnowWay", "Snowmobile Rentals in #{t.name}: Prices and Tours | SnowWay", "Snowmobile Rentals in #{t.name} | SnowWay")) %>
 <% content_for(:description, t.summary.truncate(300)) %>
-<% content_for(:robots, "noindex, follow") if t.thin? %>
+<%# 2026-12-20: out of Google (prune proposal, 12/20 update); live for people and links. %>
+<% content_for(:robots, "noindex, follow") %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "Article", "headline" => "#{h} in #{t.place}", "url" => absolute_url(t.path), "author" => author_schema,

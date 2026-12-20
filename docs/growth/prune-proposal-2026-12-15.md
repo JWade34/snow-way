@@ -60,3 +60,25 @@ answers replaced with resort-only data (lift ticket rank, state table, $/1,000 f
 vs state), hidden notification states and the airport list moved into a <template>. Best-time pages stay in search
 only with measured station odds or a search/AI visit since 11/1 (db/best_time_search_pages.yml): 149 kept, 216
 noindexed. Sitemap resubmits itself daily (SitemapSubmitJob) and IndexNow runs on deploy.
+
+## 12/20 update (Justin OK 12/20: "lets do all those steps")
+Search Console still near zero: 16 to 112 impressions a day 12/14 to 12/18, 0 clicks. Manual actions and Security
+issues: "No issues detected" again (Justin, 12/20). URL Inspection on 39 pages (top 25 by clicks 11/15 to 12/9 plus a
+sample of every group): 4 indexed (home, /resorts/brighton, /getting-there/denver-to-breckenridge, /guides/trip-planning),
+31 "Crawled - currently not indexed" across every group (ski size chart, best-places months, guides, compare, resorts),
+3 never seen. Site-level, as above.
+
+Pages that earned nothing in the 28 days before the drop (11/14 to 12/11), now out of search:
+| Group | Pages | Impressions | Clicks | Change |
+|---|---|---|---|---|
+| /bike-parks/<park>, /bike-parks-in-<state>, /bike-parks-near-me | 72 + state + near-me | 230 | 0 | noindex, out of the sitemap until the spring bike push; /bike-parks hub stays |
+| /snowmobile-rentals/<town> | 36 | 0 | 0 | noindex, out of the sitemap; /snowmobile-rentals hub (815 impressions, 6 clicks) stays |
+
+Kept, they earn: /ski-resorts-near/* (38 clicks), /getting-there/* (64), /compare/* (51).
+Pages stay live for people, the app, operators and links. Undo: SitePages.bike_park_paths / snowmobile_paths and the
+robots line in each view. Removed from ~/.config/snowway/index-queue.txt.
+
+Rules until Google recovers: no new pages of any kind (not just templates); daily runs improve the pages that earned
+clicks before 12/12 (guides, single pages, best-time with data, resort pages, getting-there, compare, near-me).
+Next read: Mon 1/18 (Search Console daily clicks, branded "snowway", URL Inspection on the same 39 pages). The December
+core update had not started as of 12/20.

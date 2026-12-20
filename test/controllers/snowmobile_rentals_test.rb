@@ -18,8 +18,8 @@ class SnowmobileRentalsTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
-  test "thin towns stay out of the sitemap" do
+  test "town pages stay out of the sitemap (out of search since 12/20)" do
     get "/sitemap.xml"
-    SnowmobileTown.all.each { |t| assert_equal !t.thin?, response.body.include?("https://snowway.app#{t.path}<"), t.slug }
+    SnowmobileTown.all.each { |t| refute response.body.include?("https://snowway.app#{t.path}<"), t.slug }
   end
 end

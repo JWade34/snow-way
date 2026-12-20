@@ -62,7 +62,7 @@ class BikeParksTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "parks that aren't bike parks get no page, and every page is in the sitemap" do
+  test "parks that aren't bike parks get no page, and no park page is in the sitemap (out of search since 12/20)" do
     skip "no bike park data" if BikePark.all.empty?
     closed = BikePark.data.find { |_, d| d["status"] != "open" }&.first
     if closed
@@ -70,7 +70,7 @@ class BikeParksTest < ActionDispatch::IntegrationTest
       assert_response :not_found
     end
     get "/sitemap.xml"
-    BikePark.all.each { |p| assert_equal !p.thin?, response.body.include?("https://snowway.app#{p.path}<"), p.slug }
+    BikePark.all.each { |p| refute response.body.include?("https://snowway.app#{p.path}<"), p.slug }
   end
 
   test "resort page links to its bike park" do

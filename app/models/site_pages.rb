@@ -71,7 +71,9 @@ module SitePages
 
   def snowmobile_paths
     return [] if SnowmobileTown.all.empty?
-    [ "/snowmobile-rentals" ] + SnowmobileTown.all.reject(&:thin?).map(&:path)
+    # 2026-12-20 (Justin OK): town pages earned 0 Google impressions in the 28 days before the 12/12 drop. They stay live for
+    # people and links but leave search; the hub (6 clicks) stays. docs/growth/prune-proposal-2026-12-15.md, 12/20 update
+    [ "/snowmobile-rentals" ]
   end
 
   def closest_paths
@@ -80,7 +82,9 @@ module SitePages
 
   def bike_park_paths
     return [] if BikePark.all.empty?
-    [ "/bike-parks", "/bike-parks-near-me" ] + BikePark.states.keys.map { |s| "/bike-parks-in-#{BikePark.state_slug(s)}" } + BikePark.all.reject(&:thin?).map(&:path)
+    # 2026-12-20 (Justin OK): 0 Google clicks before the 12/12 drop and out of season. Park, state and near-me pages stay live
+    # but leave search until the spring bike push; only the /bike-parks hub stays. Prune proposal, 12/20 update
+    [ "/bike-parks" ]
   end
 
   def all_paths

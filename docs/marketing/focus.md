@@ -8,7 +8,7 @@ Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 1
 a change that turns visitors into email signups or app installs is worth more than a new page this month.
 
 ## 0. Google traffic fell off a cliff (new 12/14, before anything else)
-**12/15, Justin approved: no new template pages** (no new cities, passes, towns, near-me pages, state or resort
+**12/20, Justin approved: no new pages of any kind** until Google recovers (bike park and snowmobile town pages also left search 12/20, docs/growth/prune-proposal-2026-12-15.md). **12/15, Justin approved: no new template pages** (no new cities, passes, towns, near-me pages, state or resort
 subpages) until Google recovers. Daily runs improve existing pages, fix facts, or do outreach. Manual actions and
 Security issues both "No issues detected" (Search Console, 12/15). Prune list for Justin's OK:
 docs/growth/prune-proposal-2026-12-15.md.

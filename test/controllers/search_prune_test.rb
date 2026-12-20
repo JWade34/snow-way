@@ -37,4 +37,18 @@ class SearchPruneTest < ActionDispatch::IntegrationTest
     assert_match %r{<loc>https://snowway.app/ski-size-chart</loc></url>}, response.body
     assert_match %r{/lift-tickets</loc><lastmod>2026-12-18</lastmod>}, response.body
   end
+  test "bike park and snowmobile town pages stay live, noindexed and out of search; hubs stay" do
+    park, town = BikePark.all.first, SnowmobileTown.all.first
+    [ park.path, "/bike-parks-near-me", "/bike-parks-in-#{BikePark.state_slug(BikePark.states.keys.first)}", town.path ].each do |path|
+      get path
+      assert_response :success
+      assert_select NOINDEX
+      refute_includes SitePages.all_paths, path
+    end
+    %w[/bike-parks /snowmobile-rentals].each do |hub|
+      get hub
+      assert_select "meta[name=robots][content^='index, follow']"
+      assert_includes SitePages.all_paths, hub
+    end
+  end
 end
