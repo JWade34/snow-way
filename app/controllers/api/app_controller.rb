@@ -133,6 +133,8 @@ module Api
         max_days: Trip::MAX_DAYS,
         places: (Resort.distinct.order(:state_province).pluck(:state_province).compact if params[:places].present?),
         place_resorts: (place_resorts if params[:places].present?),
+        # "Where are you headed?" starts with the resorts closest to the phone (nearby=1, with lat and lng).
+        nearby: (nearby_resorts(near) if params[:nearby].present? && near),
         picks: picks.map { |p|
           { slug: p.resort.slug, name: p.resort.name, region: region(p.resort), airport: p.resort.nearest_airport_code,
             kind: p.kind.to_s, value: p.value, coverage: p.coverage_label, everyone: p.everyone?, your_pick: p.resort == resort }
@@ -188,6 +190,11 @@ module Api
     # Dates someone picked: today or later, at most Trip::MAX_DAYS long (the same rule as /plan).
     # Planning facts for the Plan tab (2.1+): getting there, what a day costs, whether it's open, and the pages that
     # book the trip. Older apps ignore these keys.
+    def nearby_resorts(near, count = 4)
+      Resort.all.min_by(count) { |r| r.exact_miles_from(*near) }
+        .map { |r| { slug: r.slug, name: r.name, region: region(r), miles: r.miles_from(*near) } }
+    end
+
     def trip_facts(r)
       tickets = LiftTickets.for(r)
       { airport_name: r.airport_name, opening: r.opening_label,

@@ -27,6 +27,16 @@ class NativePlanApiTest < ActionDispatch::IntegrationTest
     assert body["date_options"].any?
   end
 
+  test "nearby=1 lists the resorts closest to the phone, closest first, for Where are you headed" do
+    get "/api/app/plan", params: { nearby: 1, lat: @vail.latitude, lng: @vail.longitude }
+    nearby = response.parsed_body["nearby"]
+    assert_equal "vail", nearby.first["slug"]
+    assert_equal 0, nearby.first["miles"]
+    assert_equal nearby.map { |r| r["miles"] }.sort, nearby.map { |r| r["miles"] }
+    get "/api/app/plan", params: { lat: @vail.latitude, lng: @vail.longitude }
+    assert_nil response.parsed_body["nearby"]
+  end
+
   test "picks are open resorts in season, and the same snow ranks the closest first" do
     travel_to Date.new(2026, 12, 10) do
       starts = Date.current + 2
