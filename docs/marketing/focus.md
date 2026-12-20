@@ -1,7 +1,7 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10.
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10.
 
 ## Why
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
@@ -61,6 +61,15 @@ clicks vs 334 the 7 before, impressions 2,751 vs 78,780, position 24.3 vs 15.2. 
 ChatGPT stopped falling: sessions from chatgpt.com by Denver day 12/16 26, 12/17 18, 12/18 20. Total visitors held at
 about 110 a day. Still judge the prune from 12/22. Bing submit sent 0 again ("daily quota already used"), third time.
 
+**12/20 update (growth lead):** Google is gone, not just low. GSC (loop.json `focus_clicks.all`, through 12/19): last 7
+days 1 click vs 295, impressions 486 vs 69,230, position 45.6 vs 15.4. Every bucket (resort forecast, region forecast,
+near me, weather) shows 0 clicks and under 70 impressions. Impressions falling this fast looks more like pages leaving
+the index than a ranking slide, so the 12/22 prune check should start with Search Console > Pages (indexed count by
+day) and a live `site:snowway.app` search, before anything else. PostHog Google visitors 12/19: 0. ChatGPT sessions
+12/19: 4 by first-touch referrer (method differs from 12/19's 20, so not comparable; loop.json 28-day ChatGPT total
+1,335, up from 1,307 on 12/18). Total visitors about 103 a day, flat. Bing submit sent 0 again, fourth time. Bing
+itself is growing: 988 pages in its index (826 on 12/15), 5,758 impressions and 79 clicks in 28 days.
+
 ## Carried into week 2 (12/15 to 12/21), in order, after #0
 1. **Powder calendar signup box high on the top ChatGPT landing pages.** The calendar box brought 6 of the last 10
    signups (PostHog). Pages, by ChatGPT visits in 28 days: /where-is-it-snowing (32),
@@ -119,6 +128,11 @@ about 110 a day. Still judge the prune from 12/22. Bing submit sent 0 again ("da
    28.7" (14.0" in 48h), Crystal 27.8" (13.0" in 48h), Snoqualmie 23.8" (12.0" in 48h). Tahoe joins: Boreal and Sugar
    Bowl 19.7", Kirkwood 19.0", heaviest Sunday. Press pitches today point to /ski-resorts/washington and
    /ski-resorts/lake-tahoe, so check the signup box sits in the first third on both.
+   **12/20:** the Sierra takes over for Christmas weekend. /where-is-it-snowing 12:03 AM MT: Meadows 40.7" and Timberline
+   40.3" (23" in the last 48h), Sugar Bowl 37.6", Bear Valley 37.3" (18.3" on Sat 12/26), Boreal 35.7", Palisades 34.0".
+   Press today points to /ski-resorts/lake-tahoe and /resorts/bear-valley. /ski-resorts/lake-tahoe has the storm alert
+   box near the top (checked 12/20). On /resorts/bear-valley the first box after the answer is the Amazon gifts row;
+   check a signup box also sits in the first third.
 
 11. **Black Ops Valdez new prices (new 12/15, small, do today).** The operator emailed 12/14 asking us to update
    /snowmobile-rentals/valdez. Their own site shows the same prices (checked 12/15):

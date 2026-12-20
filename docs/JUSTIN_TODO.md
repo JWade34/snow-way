@@ -1,18 +1,18 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
-## Today (from the growth lead, Sat 12/19)
+## Today (from the growth lead, Sun 12/20)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-19.md, also in jm Drafts).
-Goal: 109 of 1,000, flat (App Store data still through 12/16). Checkpoint 2 is 400 by 12/21 (146 a day); 12/31 needs 75 a day. Doing about 4 a day.
-**Storm day:** Timberline 39.1", Meadows 39.0", White Pass 28.7" (14" in 48h), Tahoe about 20". **Google near zero:** 8 Search Console clicks in 7 days vs 334. ChatGPT steady at about 20 a day.
-- [ ] **Send the 12 drafts in jm Drafts (10 min).** 9 last-touch follow-ups in their threads (2 app lists, 7 rental lodges). 3 storm pitches: Yakima Herald ("White Pass: 14 inches..."), KCRA 3 ("Tahoe: about 20 inches in the 7-day forecast"), SFGate ("Tahoe: about 20 inches coming for Christmas week"; address is medium confidence, watch for a bounce).
-- [ ] **Decide on #21 Qwoted before 3:26pm CT (2 min).** Forbes "travel predictions for 2027" is due today. Say yes and Claude drafts the answer. Proposals 26 to 31 in docs/marketing/opportunities.md still wait.
-- [ ] **Post the powder card (5 min).** Image: https://snowway.app/social/tip.png?slug=ski-powder . Caption: "Skiing powder for the first time? Stay centered, keep your feet closer together, and keep moving. Mt. Hood has about 39 inches coming this week. Full guide: link in bio." Link: https://snowway.app/guides/how-to-ski-powder?utm_source=instagram&utm_medium=social&utm_campaign=tip-1219 . Sun 12/20 9am card from 12/17 still stands: https://snowway.app/social/tip.png?slug=kids-stay-warm , link https://snowway.app/guides/kids-ski-gear?utm_source=instagram&utm_medium=social&utm_campaign=tip-1220
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-20.md, also in jm Drafts).
+Goal: 111 of 1,000 (+2; App Store data through 12/17). Checkpoint 2 (400 by 12/21) will be missed; 12/31 needs 81 a day. Doing about 2 a day.
+**Google is gone:** 1 Search Console click and 486 impressions in 7 days, vs 295 and 69,230. Looks like pages leaving the index. **Storm:** Sierra for Christmas weekend, Sugar Bowl 37.6", Bear Valley 37.3".
+- [ ] **Send the 3 drafts in jm Drafts (5 min).** KCRA newsroom ("Tahoe: Sugar Bowl has 37.6 inches..."; Heather Waldman's auto-reply pointed there), myMotherLode ("Bear Valley: 37 inches..."; opens "Hi B.J. and team", his byline is from last season, so make it "Hi team" if you'd rather), KTVN's Jackson Chastain ("Tahoe resorts: 30-plus inches...").
+- [ ] **Search Console > Indexing > Pages (5 min).** Tell Claude the indexed count and whether it drops after 12/12. That decides the Monday review.
+- [ ] **Post the Sunday card (5 min).** Image: https://snowway.app/social/tip.png?slug=kids-stay-warm . Link: https://snowway.app/guides/kids-ski-gear?utm_source=instagram&utm_medium=social&utm_campaign=tip-1220
 - [ ] **Google Play: new icon and 2.1.0 upload (from 12/12, about 5 min).** Play Console > Store presence > Main store listing > App icon: `docs/store-assets/play-icon-512.png`. Then upload `mobile/android/app/build/outputs/bundle/release/app-release.aab` to Production. Or tell Claude to do both in Chrome.
-- [x] Sent 12/18: 14 White Christmas TV follow-ups and 3 storm press pitches (KATU, Sandy Post, KNDU).
+- [x] Sent 12/19: 9 last-touch follow-ups (2 app lists, 7 rental lodges) and 3 storm pitches (Yakima Herald, KCRA 3, SFGate).
 
 ## Do now (highest payoff first)
 - [ ] **Fri 12/18: look at Google Ads with Claude.** Play Console offers "$500 on Google Ads". Read the offer terms first (spend needed, end date), then pick where it points: iPhone app, Android app or the website. Compare against the ChatGPT ad numbers.
