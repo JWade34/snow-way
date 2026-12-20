@@ -77,6 +77,7 @@ class TripsController < ApplicationController
     url = trip_page_url(@trip.token, host: "snowway.app", protocol: "https")
     going, waiting = @trip.going, @trip.waiting
     odds = @trip.powder_odds unless @trip.forecast?
+    facts = TripFacts.for(@trip.resort) # stay_path there is the where-to-stay guide; here stay_path is the lodging search
     {
       token: @trip.token, title: @trip.title, url: url, share_url: @me ? "#{url}?from=#{@me.id}" : url,
       share_text: "#{@crew.name == @trip.title ? "" : "#{@crew.name}: "}#{@trip.resort.name}, #{@trip.dates_label}. #{going.size} of us #{going.size == 1 ? "is" : "are"} in. Who's coming?",
@@ -96,7 +97,9 @@ class TripsController < ApplicationController
       going_unnamed: (going - [ @me ]).count { |m| m.name.blank? },
       stay_path: "/resorts/#{@trip.resort.slug}/stay?checkin=#{@trip.starts_on.iso8601}&checkout=#{@trip.ends_on.iso8601}&adults=#{@trip.adults}&utm_source=ios_app&utm_medium=app&utm_campaign=trip",
       calendar_url: trip_calendar_url(@trip.token, host: "snowway.app", protocol: "https"),
-      recap: native_recap
+      recap: native_recap,
+      airport_name: facts[:airport_name], opening: facts[:opening], lift_ticket: facts[:lift_ticket],
+      lift_tickets_path: facts[:lift_tickets_path], where_to_stay_path: facts[:stay_path], gear_path: TripFacts.gear_path
     }
   end
 

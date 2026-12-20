@@ -136,11 +136,11 @@ module Api
         # "Where are you headed?" starts with the resorts closest to the phone (nearby=1, with lat and lng).
         nearby: (nearby_resorts(near) if params[:nearby].present? && near),
         # "Gear reviewers like": the same seasonal guide as the website's gear strip (it carries the Amazon links).
-        gear_path: "/guides/#{GearPicks.warm(Date.current).guide.last}",
+        gear_path: TripFacts.gear_path,
         picks: picks.map { |p|
           { slug: p.resort.slug, name: p.resort.name, region: region(p.resort), airport: p.resort.nearest_airport_code,
             kind: p.kind.to_s, value: p.value, coverage: p.coverage_label, everyone: p.everyone?, your_pick: p.resort == resort }
-            .merge(trip_facts(p.resort))
+            .merge(TripFacts.for(p.resort))
         }
       }.compact
     end
@@ -195,14 +195,6 @@ module Api
     def nearby_resorts(near, count = 4)
       Resort.all.min_by(count) { |r| r.exact_miles_from(*near) }
         .map { |r| { slug: r.slug, name: r.name, region: region(r), miles: r.miles_from(*near) } }
-    end
-
-    def trip_facts(r)
-      tickets = LiftTickets.for(r)
-      { airport_name: r.airport_name, opening: r.opening_label,
-        lift_ticket: (tickets && LiftTickets.top_price(tickets)&.round),
-        lift_tickets_path: ("/resorts/#{r.slug}/lift-tickets" if tickets),
-        stay_path: ("/resorts/#{r.slug}/where-to-stay" if Lodging.slugs.include?(r.slug)) }.compact
     end
 
     def plan_dates

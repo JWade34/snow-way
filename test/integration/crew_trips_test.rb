@@ -62,6 +62,11 @@ class CrewTripsTest < ActionDispatch::IntegrationTest
     assert_equal [ false, true ], recap["rows"].map { |r| r["me"] }
     assert_equal 22966, recap["total_vertical_ft"]
     assert_includes recap["share_text"], "2 of us skied 22,966 vertical feet. Sam led with 13,123."
+    # The trip's planning facts, like the Plan tab: the airport, and the pages that book and pack the trip.
+    body = response.parsed_body
+    assert body["airport_name"].present?
+    assert_match %r{\A/resorts/vail/stay\?}, body["stay_path"], "stay_path stays the lodging search"
+    assert_match %r{\A/guides/}, body["gear_path"]
   end
 
   test "a friend opening the invite on the web sees the trip it names, not this week's pick" do
