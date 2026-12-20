@@ -136,6 +136,7 @@ module Api
         picks: picks.map { |p|
           { slug: p.resort.slug, name: p.resort.name, region: region(p.resort), airport: p.resort.nearest_airport_code,
             kind: p.kind.to_s, value: p.value, coverage: p.coverage_label, everyone: p.everyone?, your_pick: p.resort == resort }
+            .merge(trip_facts(p.resort))
         }
       }.compact
     end
@@ -185,6 +186,16 @@ module Api
     def date_json(o) = { key: o.key, label: o.label, starts_on: o.starts_on.iso8601, ends_on: o.ends_on.iso8601 }
 
     # Dates someone picked: today or later, at most Trip::MAX_DAYS long (the same rule as /plan).
+    # Planning facts for the Plan tab (2.1+): getting there, what a day costs, whether it's open, and the pages that
+    # book the trip. Older apps ignore these keys.
+    def trip_facts(r)
+      tickets = LiftTickets.for(r)
+      { airport_name: r.airport_name, opening: r.opening_label,
+        lift_ticket: (tickets && LiftTickets.top_price(tickets)&.round),
+        lift_tickets_path: ("/resorts/#{r.slug}/lift-tickets" if tickets),
+        stay_path: ("/resorts/#{r.slug}/where-to-stay" if Lodging.slugs.include?(r.slug)) }.compact
+    end
+
     def plan_dates
       from, to = Date.parse(params[:starts_on].to_s), Date.parse(params[:ends_on].to_s)
       return unless from >= Date.current && to >= from && (to - from).to_i < Trip::MAX_DAYS

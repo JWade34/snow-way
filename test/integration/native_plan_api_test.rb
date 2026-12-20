@@ -19,6 +19,7 @@ class NativePlanApiTest < ActionDispatch::IntegrationTest
     assert_equal %w[vail breckenridge], body["picks"].first(2).map { |p| p["slug"] }
     assert_equal 9, body["picks"].first["value"]
     assert_equal "forecast", body["picks"].first["kind"]
+    assert body["picks"].first["airport_name"].present?
     assert_includes body["places"], "Colorado"
     colorado = body["place_resorts"].find { |g| g["state"] == "Colorado" }
     assert_includes colorado["resorts"].map { |r| r["slug"] }, "vail"
