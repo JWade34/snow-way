@@ -135,6 +135,8 @@ module Api
         place_resorts: (place_resorts if params[:places].present?),
         # "Where are you headed?" starts with the resorts closest to the phone (nearby=1, with lat and lng).
         nearby: (nearby_resorts(near) if params[:nearby].present? && near),
+        # "Gear reviewers like": the same seasonal guide as the website's gear strip (it carries the Amazon links).
+        gear_path: "/guides/#{GearPicks.warm(Date.current).guide.last}",
         picks: picks.map { |p|
           { slug: p.resort.slug, name: p.resort.name, region: region(p.resort), airport: p.resort.nearest_airport_code,
             kind: p.kind.to_s, value: p.value, coverage: p.coverage_label, everyone: p.everyone?, your_pick: p.resort == resort }

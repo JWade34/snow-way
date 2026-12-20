@@ -35,6 +35,7 @@ class NativePlanApiTest < ActionDispatch::IntegrationTest
     assert_equal nearby.map { |r| r["miles"] }.sort, nearby.map { |r| r["miles"] }
     get "/api/app/plan", params: { lat: @vail.latitude, lng: @vail.longitude }
     assert_nil response.parsed_body["nearby"]
+    assert_match %r{\A/guides/(best-heated-socks|gifts-for-skiers)\z}, response.parsed_body["gear_path"]
   end
 
   test "picks are open resorts in season, and the same snow ranks the closest first" do
