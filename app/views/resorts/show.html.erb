@@ -106,6 +106,10 @@
       <% end %>
     </section>
 
+    <%# Alert form right after the short answer (12/20). It sat below the 7-day forecast, 3,154px down on a phone
+        (4.7 screens) on /resorts/bear-valley during the Sierra storm, past where half of readers stop (18%). %>
+    <%= render "shared/alert_form", resort: @resort %>
+
     <%= render "shared/forecaster_take", take: ForecasterTake.for_resort(@resort), place: @resort.name %>
     <%# Half of resort-page readers stop before 18% of the page (PostHog scroll depth, Nov 10 to Dec 10), so one small
         gear row sits here, in what they actually see. The full weather-matched box stays below the forecast. %>
@@ -168,9 +172,6 @@
         <% end %>
       </div>
     </div>
-
-    <%# Alert form right after the 7-day forecast it extends (was below the 14-day and hourly forecasts, ~2,000px down on phones). %>
-    <%= render "shared/alert_form", resort: @resort %>
 
     <%# Moved up from near the end on 12/10: it sat below most readers' scroll and got 6 clicks a month. %>
     <div id="gear" class="scroll-mt-6"><%= render "shared/conditions_gear", summary: @summary %></div>
