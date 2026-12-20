@@ -172,6 +172,7 @@
         <% end %>
       </div>
     </div>
+    <%= render "shared/weather_tip", tip: WeatherTip.for(WeatherTip.from_forecasts(@daily_forecasts)) %>
 
     <%# Moved up from near the end on 12/10: it sat below most readers' scroll and got 6 clicks a month. %>
     <div id="gear" class="scroll-mt-6"><%= render "shared/conditions_gear", summary: @summary %></div>

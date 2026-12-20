@@ -37,6 +37,16 @@ class GearStripTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "resort page shows a weather tip with a plain Amazon note when it's very cold" do
+    vail = resorts(:vail)
+    vail.snow_forecasts.where(forecast_date: Date.current).update_all(temp_low_f: -3)
+    with_env("AMAZON_ASSOCIATE_TAG" => "snowway-20") do
+      get resort_path(vail)
+      assert_select "[data-placement=weather_tip] a[href*='amazon.com'][rel~=sponsored]", 1
+      assert_select "[data-placement=weather_tip]", text: /heated socks \(Amazon\)/
+    end
+  end
+
   private
 
   def with_env(vars)

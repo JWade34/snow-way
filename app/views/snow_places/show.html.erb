@@ -77,6 +77,7 @@
         </table>
       </div>
       <p class="text-slate-400 text-xs mb-8">Last 48 hours: <%= inches(pl.recent.sum(&:inches)) %> of new snow (model estimate). Wind is the day's top sustained wind at 10 meters; gusts on the pass run much higher.</p>
+      <%= render "shared/weather_tip", tip: WeatherTip.for(week.map { |d| WeatherTip::Day.new(date: d.date, low_f: d.low_f, wind_mph: d.wind_mph, inches: d.inches) }) %>
     <% else %>
       <p class="text-slate-300 mb-8">The forecast is updating. Check back in a few minutes.</p>
     <% end %>

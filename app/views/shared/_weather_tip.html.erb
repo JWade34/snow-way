@@ -1,0 +1,7 @@
+<%# locals: (tip:) -%>
+<%# A gear tip that reads like advice, under the 7-day forecast. Small "on Amazon" note keeps it honest. -%>
+<% if tip && Affiliate.amazon_tag %>
+  <p class="text-sm text-slate-300 -mt-6 mb-8" data-placement="weather_tip">
+    <span class="text-cyan-300 font-semibold">Tip:</span> <%= tip.lead %><%= link_to tip.link_text, Affiliate.amazon_url(tip.query), rel: "sponsored nofollow noopener", target: "_blank", class: "text-cyan-300 underline underline-offset-2" %> <span class="text-slate-400 text-xs">(Amazon)</span><%= tip.tail %>
+  </p>
+<% end %>
