@@ -388,16 +388,17 @@ private fun Results(m: PlanModel, open: (String) -> Unit, starting: Boolean, onS
 }
 
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 private fun TopPick(m: PlanModel, pick: PlanPick, f: PlanFeed, open: (String) -> Unit, starting: Boolean, onStart: (PlanPick) -> Unit) {
-    val mood = mood(pick)
+    val mood = Mood.Bluebird // planning, not powder (Justin 12/20)
     val shape = RoundedCornerShape(28.dp)
     Column(Modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(shape)
         .background(Brush.verticalGradient(listOf(mood.top, mood.top.copy(alpha = 0.6f), Brand.ink)))
         .border(1.dp, Color.White.copy(alpha = 0.14f), shape)) {
         Column(Modifier.fillMaxWidth().clickable { open("/resorts/${pick.slug}") }.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 12.dp)
             .semantics(mergeDescendants = true) {
-                contentDescription = "${if (pick.yourPick) "Your pick" else "Best pick"} for ${dateRange(f.whenDates)}: ${pick.name}, ${pick.region}. ${spoken(pick, f)}." +
-                    (pick.coverage?.let { " $it." } ?: "")
+                contentDescription = "${if (pick.yourPick) "Your pick" else "Best pick"} for ${dateRange(f.whenDates)}: ${pick.name}, ${pick.region}. " +
+                    facts(pick).joinToString(". ") { it.second } + ". " + reason(f)
             }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text((if (pick.yourPick) "Your pick" else "Best pick").uppercase(),
@@ -407,18 +408,18 @@ private fun TopPick(m: PlanModel, pick: PlanPick, f: PlanFeed, open: (String) ->
                 Text(dateRange(f.whenDates), color = Brand.label, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                 Icon(Icons.Filled.ChevronRight, null, Modifier.size(18.dp), tint = Brand.label)
             }
-            Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.Bottom) {
-                Column(Modifier.weight(1f).padding(end = 12.dp)) {
-                    Text(pick.name, fontSize = 28.sp, fontWeight = FontWeight.Bold, lineHeight = 32.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    Text(listOfNotNull(pick.region.ifEmpty { null }, pick.coverage, pick.airport?.let { "fly $it" }).joinToString(" · "),
-                        color = Brand.label, fontSize = 14.sp)
-                }
-                Column(horizontalAlignment = Alignment.End) {
-                    Text(value(pick), style = TextStyle(fontSize = 56.sp, fontWeight = FontWeight.Black, letterSpacing = (-1).sp, lineHeight = 58.sp,
-                        brush = Brush.verticalGradient(listOf(Color.White, Brand.ice, Brand.snow))))
-                    Text(valueLabel(pick, f), color = Brand.label, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.End)
+            Text(pick.name, Modifier.padding(top = 12.dp), fontSize = 28.sp, fontWeight = FontWeight.Bold, lineHeight = 32.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (pick.region.isNotEmpty()) Text(pick.region, color = Brand.label, fontSize = 14.sp)
+            FlowRow(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                facts(pick).forEach { (icon, text) ->
+                    Row(Modifier.background(Color.White.copy(alpha = 0.12f), RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Icon(icon, null, Modifier.size(15.dp))
+                        Text(text, Modifier.padding(start = 5.dp), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    }
                 }
             }
+            Text(reason(f), Modifier.padding(top = 10.dp), color = Brand.label, fontSize = 13.sp)
         }
         Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 16.dp)) {
             val existing = m.existingTrip(pick)
@@ -429,14 +430,7 @@ private fun TopPick(m: PlanModel, pick: PlanPick, f: PlanFeed, open: (String) ->
                 PrimaryButton(if (m.crewToken == null) "Start this trip" else "Send to the crew", Icons.AutoMirrored.Filled.Send,
                     busy = starting, enabled = !starting) { onStart(pick) }
             }
-            Row(Modifier.fillMaxWidth().padding(top = 8.dp).clip(RoundedCornerShape(12.dp)).clickable {
-                Analytics.capture("stay_tapped", mapOf("resort" to pick.slug, "from" to "plan", "storm_dates" to true))
-                open(m.stayPath(pick))
-            }.padding(vertical = 10.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.Hotel, null, Modifier.size(18.dp))
-                Text("Places to stay and flights", Modifier.padding(horizontal = 6.dp), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                Icon(Icons.Filled.ChevronRight, null, Modifier.size(16.dp))
-            }
+            PlanTheTrip(m, pick, open)
         }
     }
 }
@@ -448,14 +442,17 @@ private fun Others(rest: List<PlanPick>, f: PlanFeed, open: (String) -> Unit) {
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).glassCard(22.dp)) {
             rest.forEachIndexed { i, pick ->
                 Row(Modifier.fillMaxWidth().clickable { open("/resorts/${pick.slug}") }.padding(horizontal = 16.dp, vertical = 12.dp)
-                    .semantics(mergeDescendants = true) { contentDescription = "${pick.name}, ${pick.region}. ${spoken(pick, f)}." + (pick.coverage?.let { " $it." } ?: "") },
+                    .semantics(mergeDescendants = true) { contentDescription = "${pick.name}, ${pick.region}." + (pick.coverage?.let { " $it." } ?: "") + (pick.airport?.let { " Fly into $it." } ?: "") },
                     verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f).padding(end = 8.dp)) {
                         Text(pick.name, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(listOfNotNull(pick.region.ifEmpty { null }, pick.coverage).joinToString(" · "), color = Brand.muted, fontSize = 13.sp,
                             maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
-                    Text(value(pick), color = if ((pick.value ?: 0) > 0) Brand.snow else Brand.muted, fontSize = 22.sp, fontWeight = FontWeight.Black)
+                    pick.airport?.let { code ->
+                        Icon(Icons.Filled.Flight, null, Modifier.size(15.dp), tint = Brand.label)
+                        Text(code, Modifier.padding(start = 4.dp), color = Brand.label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    }
                 }
                 if (i < rest.size - 1) HorizontalDivider(Modifier.padding(start = 16.dp), color = Color.White.copy(alpha = 0.1f))
             }
@@ -674,31 +671,42 @@ private fun dateRange(o: PlanDate): String {
 
 private fun shortRange(o: PlanDate): String = if (o.startsOn == o.endsOn) monthDay(o.start) else "${monthDay(o.start)} to ${o.end.dayOfMonth}"
 
-private fun value(p: PlanPick): String {
-    val v = p.value ?: return "?"
-    return if (p.kind == "forecast") "$v″" else "$v%"
+// Chips: getting there, pass, opening, what a day costs.
+private fun facts(p: PlanPick): List<Pair<ImageVector, String>> = buildList {
+    p.airport?.let { code -> add(Icons.Filled.Flight to (p.airportName?.let { "Fly $code, $it" } ?: "Fly $code")) }
+    p.coverage?.let { add(Icons.Filled.ConfirmationNumber to it) }
+    p.opening?.let { add(Icons.Filled.CalendarMonth to it) }
+    p.liftTicket?.let { add(Icons.Filled.LocalOffer to "Lift ticket up to $$it") }
 }
 
-private fun valueLabel(p: PlanPick, f: PlanFeed): String {
-    if (p.value == null) return "no snow data for ${f.month} yet"
-    return if (p.kind == "forecast") "forecast ${days(f.whenDates)}" else "of ${f.month} days get 1″+"
-}
+private fun reason(f: PlanFeed): String =
+    if (f.forecast) "Picked for the best snow on your dates." else "Picked for the best snow odds in ${f.month}."
 
-// Which days the number covers ("Fri to Sun"), so it doesn't read like the resort page's 7-day total.
-private fun days(o: PlanDate): String {
-    if (o.startsOn == o.endsOn) return o.start.dayOfWeek.getDisplayName(DayStyle.FULL, Locale.US)
-    return "${o.start.dayOfWeek.getDisplayName(DayStyle.SHORT, Locale.US)} to ${o.end.dayOfWeek.getDisplayName(DayStyle.SHORT, Locale.US)}"
-}
-
-private fun spoken(p: PlanPick, f: PlanFeed): String {
-    val v = p.value ?: return "No snow data for ${f.month} yet"
-    return if (p.kind == "forecast") "$v inches in the forecast, ${days(f.whenDates)}" else "$v percent of ${f.month} days get an inch or more"
-}
-
-private fun mood(p: PlanPick): Mood {
-    val v = p.value
-    if (p.kind != "forecast" || v == null) return Mood.Bluebird
-    return if (v >= 12) Mood.Storm else if (v >= 1) Mood.Snowing else Mood.Bluebird
+// The trip checklist: pages that book and pack the trip (lodging and gear links live on those pages).
+@Composable
+private fun PlanTheTrip(m: PlanModel, pick: PlanPick, open: (String) -> Unit) {
+    val rows = buildList {
+        add(Triple(Icons.Filled.Hotel, "Places to stay and flights", m.stayPath(pick)) to "stay")
+        pick.liftTicketsPath?.let { add(Triple(Icons.Filled.ConfirmationNumber, "Lift ticket prices", it) to "lift_tickets") }
+        pick.stayPath?.let { add(Triple(Icons.Filled.Map, "Best areas to stay", it) to "where_to_stay") }
+        add(Triple(Icons.Filled.Luggage, "Ski trip packing list", "/guides/ski-trip-packing-list") to "packing_list")
+        add(Triple(Icons.Filled.AcUnit, "What to wear skiing", "/guides/what-to-wear-skiing") to "what_to_wear")
+    }
+    Column(Modifier.padding(top = 12.dp)) {
+        Text("PLAN THE TRIP", color = Brand.label, fontSize = 11.sp, fontWeight = FontWeight.Black)
+        rows.forEachIndexed { i, (row, key) ->
+            val (icon, title, path) = row
+            Row(Modifier.fillMaxWidth().clickable {
+                Analytics.capture(if (key == "stay") "stay_tapped" else "plan_link_tapped", mapOf("resort" to pick.slug, "from" to "plan", "link" to key))
+                open(path)
+            }.padding(vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(icon, null, Modifier.size(20.dp), tint = Brand.label)
+                Text(title, Modifier.weight(1f).padding(start = 10.dp), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                Icon(Icons.Filled.ChevronRight, null, Modifier.size(16.dp), tint = Brand.muted)
+            }
+            if (i < rows.size - 1) HorizontalDivider(color = Color.White.copy(alpha = 0.1f))
+        }
+    }
 }
 
 private fun footnote(f: PlanFeed, crew: Boolean): String {

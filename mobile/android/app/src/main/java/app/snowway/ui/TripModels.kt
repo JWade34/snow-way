@@ -43,6 +43,12 @@ data class PlanPick(
     val coverage: String? = null,
     val everyone: Boolean = true,
     @SerialName("your_pick") val yourPick: Boolean = false,
+    // Trip facts (server 12/20/2026).
+    @SerialName("airport_name") val airportName: String? = null,
+    val opening: String? = null,
+    @SerialName("lift_ticket") val liftTicket: Int? = null,
+    @SerialName("lift_tickets_path") val liftTicketsPath: String? = null,
+    @SerialName("stay_path") val stayPath: String? = null,
 )
 
 @Serializable

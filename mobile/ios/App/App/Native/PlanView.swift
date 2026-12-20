@@ -26,8 +26,18 @@ struct PlanFeed: Decodable {
         let coverage: String?
         let everyone: Bool
         let yourPick: Bool
+        // Trip facts (server 12/20/2026; optional so an older server still decodes).
+        let airportName: String?
+        let opening: String?
+        let liftTicket: Int?
+        let liftTicketsPath: String?
+        let stayPath: String?
         var id: String { slug }
-        enum CodingKeys: String, CodingKey { case slug, name, region, airport, kind, value, coverage, everyone; case yourPick = "your_pick" }
+        enum CodingKeys: String, CodingKey {
+            case slug, name, region, airport, kind, value, coverage, everyone, opening
+            case yourPick = "your_pick", airportName = "airport_name", liftTicket = "lift_ticket"
+            case liftTicketsPath = "lift_tickets_path", stayPath = "stay_path"
+        }
     }
     let dateOptions: [DateOption]
     let when: DateOption
@@ -572,30 +582,27 @@ struct PlanView: View {
                         Text(dateRange(f.when)).font(.caption.weight(.bold)).foregroundStyle(Brand.label)
                         Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Brand.label)
                     }
-                    let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(alignment: .lastTextBaseline))
-                    layout {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(pick.name).font(.title.weight(.bold)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.7)
-                                .multilineTextAlignment(.leading)
-                            Text([pick.region, pick.coverage, pick.airport.map { "fly \($0)" }].compactMap { $0 }.joined(separator: " · "))
-                                .font(.subheadline).foregroundStyle(Brand.label).multilineTextAlignment(.leading)
-                        }
-                        if !typeSize.isAccessibilitySize { Spacer(minLength: 12) }
-                        VStack(alignment: typeSize.isAccessibilitySize ? .leading : .trailing, spacing: 0) {
-                            Text(value(pick)).font(.snowNumber(56))
-                                .foregroundStyle(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
-                                .shadow(color: Brand.snow.opacity(0.35), radius: 16, y: 4)
-                            Text(valueLabel(pick, f)).font(.caption.weight(.semibold)).foregroundStyle(Brand.label)
-                                .multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(pick.name).font(.title.weight(.bold)).foregroundStyle(.white).lineLimit(2).minimumScaleFactor(0.7)
+                            .multilineTextAlignment(.leading)
+                        Text(pick.region).font(.subheadline).foregroundStyle(Brand.label).multilineTextAlignment(.leading)
+                    }
+                    // Planning facts, not powder numbers (Justin 12/20: the Plan tab looked too much like Powder).
+                    FlowLayout(spacing: 8, lineSpacing: 8) {
+                        ForEach(facts(pick), id: \.1) { symbol, text in
+                            Label(text, systemImage: symbol).font(.footnote.weight(.semibold)).foregroundStyle(.white)
+                                .padding(.horizontal, 10).padding(.vertical, 6)
+                                .background(.white.opacity(0.12), in: Capsule())
                         }
                     }
+                    Text(reason(f)).font(.footnote).foregroundStyle(Brand.label).multilineTextAlignment(.leading)
                 }
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(pick.yourPick ? "Your pick" : "Best pick") for \(dateRange(f.when)): \(pick.name), \(pick.region). \(spoken(pick, f)).\(pick.coverage.map { " \($0)." } ?? "")")
-            .accessibilityHint("Shows the full forecast")
+            .accessibilityLabel("\(pick.yourPick ? "Your pick" : "Best pick") for \(dateRange(f.when)): \(pick.name), \(pick.region). \(facts(pick).map(\.1).joined(separator: ". ")). \(reason(f))")
+            .accessibilityHint("Shows the resort")
             .accessibilityAddTraits(.isButton)
 
             if let existing = store.existingTrip(pick) {
@@ -620,27 +627,11 @@ struct PlanView: View {
             .buttonStyle(PrimaryButtonStyle())
             .accessibilityHint("Makes a trip page you can share")
             }
-            Button {
-                Analytics.capture("stay_tapped", ["resort": pick.slug, "from": "plan", "storm_dates": true])
-                let url = store.stayURL(pick)
-                AppShell.openWeb(url.path + (url.query.map { "?" + $0 } ?? ""))
-            } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: "bed.double.fill")
-                    Text("Places to stay and flights")
-                    Image(systemName: "chevron.right").font(.caption.weight(.bold))
-                }
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 4)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
+            planTheTrip(pick)
         }
         .padding(20)
         .background {
-            SkyBackground(mood: mood(pick, f), height: 300)
+            SkyBackground(mood: .bluebird, height: 300)
                 .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
         }
         .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(.white.opacity(0.14)))
@@ -663,8 +654,9 @@ struct PlanView: View {
                                     .font(.footnote).foregroundStyle(Brand.muted).lineLimit(typeSize.isAccessibilitySize ? 3 : 1)
                             }
                             Spacer(minLength: 8)
-                            Text(value(pick)).font(.snowNumber(22))
-                                .foregroundStyle((pick.value ?? 0) > 0 ? Brand.snow : Brand.muted)
+                            if let code = pick.airport {
+                                Label(code, systemImage: "airplane").font(.footnote.weight(.semibold)).foregroundStyle(Brand.label)
+                            }
                         }
                         .padding(.horizontal, 16).padding(.vertical, 12)
                         .contentShape(Rectangle())
@@ -672,7 +664,7 @@ struct PlanView: View {
                     .buttonStyle(.plain)
                     .zoomSource(pick.slug, in: zoom)
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("\(pick.name), \(pick.region). \(spoken(pick, f)).\(pick.coverage.map { " \($0)." } ?? "")")
+                    .accessibilityLabel("\(pick.name), \(pick.region).\(pick.coverage.map { " \($0)." } ?? "")\(pick.airport.map { " Fly into \($0)." } ?? "")")
                     .accessibilityAddTraits(.isButton)
                     if index < rest.count - 1 { Divider().overlay(.white.opacity(0.1)).padding(.leading, 16) }
                 }
@@ -736,30 +728,51 @@ struct PlanView: View {
         return "\(a) to \(sameMonth ? o.end.formatted(.dateTime.day()) : o.end.formatted(.dateTime.month(.abbreviated).day()))"
     }
 
-    private func value(_ p: PlanFeed.Pick) -> String {
-        guard let v = p.value else { return "?" }
-        return p.kind == "forecast" ? v.inches : "\(v)%"
+    // (SF Symbol, text) chips: getting there, pass, opening, what a day costs.
+    private func facts(_ p: PlanFeed.Pick) -> [(String, String)] {
+        var list: [(String, String)] = []
+        if let code = p.airport { list.append(("airplane", p.airportName.map { "Fly \(code), \($0)" } ?? "Fly \(code)")) }
+        if let c = p.coverage { list.append(("ticket", c)) }
+        if let o = p.opening { list.append(("calendar", o)) }
+        if let t = p.liftTicket { list.append(("tag", "Lift ticket up to $\(t)")) }
+        return list
     }
 
-    private func valueLabel(_ p: PlanFeed.Pick, _ f: PlanFeed) -> String {
-        if p.value == nil { return "no snow data for \(f.month) yet" }
-        return p.kind == "forecast" ? "forecast \(days(f.when))" : "of \(f.month) days get 1″+"
+    private func reason(_ f: PlanFeed) -> String {
+        f.forecast ? "Picked for the best snow on your dates." : "Picked for the best snow odds in \(f.month)."
     }
 
-    // Which days the number covers ("Fri to Sun"), so it doesn't read like the resort page's 7-day total.
-    private func days(_ o: PlanFeed.DateOption) -> String {
-        if o.startsOn == o.endsOn { return o.start.formatted(.dateTime.weekday(.wide)) }
-        return "\(o.start.formatted(.dateTime.weekday(.abbreviated))) to \(o.end.formatted(.dateTime.weekday(.abbreviated)))"
-    }
-
-    private func spoken(_ p: PlanFeed.Pick, _ f: PlanFeed) -> String {
-        guard let v = p.value else { return "No snow data for \(f.month) yet" }
-        return p.kind == "forecast" ? "\(v) inches in the forecast, \(days(f.when))" : "\(v) percent of \(f.month) days get an inch or more"
-    }
-
-    private func mood(_ p: PlanFeed.Pick, _ f: PlanFeed) -> SkyMood {
-        guard p.kind == "forecast", let v = p.value else { return .bluebird }
-        return v >= 12 ? .storm : v >= 1 ? .snowing : .bluebird
+    // The trip checklist: the pages that book and pack the trip (lodging and gear links live on those pages).
+    private func planTheTrip(_ pick: PlanFeed.Pick) -> some View {
+        var rows: [(String, String, String, String)] = [ // symbol, title, path, analytics key
+            ("bed.double.fill", "Places to stay and flights", { let u = store.stayURL(pick); return u.path + (u.query.map { "?" + $0 } ?? "") }(), "stay")
+        ]
+        if let path = pick.liftTicketsPath { rows.append(("ticket.fill", "Lift ticket prices", path, "lift_tickets")) }
+        if let path = pick.stayPath { rows.append(("map.fill", "Best areas to stay", path, "where_to_stay")) }
+        rows.append(("suitcase.fill", "Ski trip packing list", "/guides/ski-trip-packing-list", "packing_list"))
+        rows.append(("snowflake", "What to wear skiing", "/guides/what-to-wear-skiing", "what_to_wear"))
+        return VStack(alignment: .leading, spacing: 0) {
+            Text("Plan the trip").font(.caption.weight(.heavy)).textCase(.uppercase).foregroundStyle(Brand.label)
+                .padding(.bottom, 6)
+            ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
+                Button {
+                    Analytics.capture(row.3 == "stay" ? "stay_tapped" : "plan_link_tapped",
+                                      ["resort": pick.slug, "from": "plan", "link": row.3])
+                    AppShell.openWeb(row.2)
+                } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: row.0).frame(width: 22).foregroundStyle(Brand.label)
+                        Text(row.1).font(.subheadline.weight(.semibold)).foregroundStyle(.white)
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(Brand.muted)
+                    }
+                    .padding(.vertical, 10)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                if index < rows.count - 1 { Divider().overlay(.white.opacity(0.1)) }
+            }
+        }
     }
 
     private func footnote(_ f: PlanFeed) -> String {
