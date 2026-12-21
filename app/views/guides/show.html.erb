@@ -5,8 +5,9 @@
   <% body = body.sub(%r{(<div class="tldr">.*?</div>)}m) { "#{$1}#{xmas}" }.html_safe %>
 <% end %>
 <%# Focus 12/10: these guides get ChatGPT or Christmas visitors and had their calendar box only at the end. It goes
-    right after the short answer instead of the end, where it stacked under the trip planner box. %>
-<% top_cta = %w[holiday-ski-trips colorado-ski-resorts-for-families].include?(@guide.slug) && body.include?('<div class="tldr">') %>
+    right after the short answer instead of the end, where it stacked under the trip planner box.
+    12/21: ski-trail-ratings too (most search clicks with no signup last week; its only box sat 5 phone screens down). %>
+<% top_cta = %w[holiday-ski-trips colorado-ski-resorts-for-families ski-trail-ratings].include?(@guide.slug) && body.include?('<div class="tldr">') %>
 <% if top_cta %>
   <% cta = render("shared/calendar_cta") %>
   <% body = body.sub(%r{(<div class="tldr">.*?</div>)}m) { "#{$1}#{cta}" }.html_safe %>

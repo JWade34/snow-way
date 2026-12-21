@@ -16,8 +16,10 @@ class BingSubmitJob < ApplicationJob
     bing = BingWebmaster.new
     # Ask first: a batch bigger than what's left of today's quota is refused whole (12/11 run).
     quota = [ bing.submission_quota, DAILY_LIMIT ].min
+    monthly = bing.monthly_submission_quota if bing.respond_to?(:monthly_submission_quota)
     if quota.zero?
-      Rails.cache.write(STATUS_KEY, { "at" => Time.current, "ok" => true, "sent" => 0, "note" => "Bing daily quota already used" }, expires_in: 30.days)
+      note = monthly.nil? ? "Bing daily quota already used" : "Bing daily quota already used (monthly quota left: #{monthly})"
+      Rails.cache.write(STATUS_KEY, { "at" => Time.current, "ok" => true, "sent" => 0, "note" => note, "monthly_left" => monthly }.compact, expires_in: 30.days)
       return
     end
 
@@ -28,7 +30,7 @@ class BingSubmitJob < ApplicationJob
     bing.submit_urls(urls)
     today = Date.current.to_s
     Rails.cache.write(SENT_KEY, sent.merge(urls.index_with { today }))
-    Rails.cache.write(STATUS_KEY, { "at" => Time.current, "ok" => true, "sent" => urls.size }, expires_in: 30.days)
+    Rails.cache.write(STATUS_KEY, { "at" => Time.current, "ok" => true, "sent" => urls.size, "monthly_left" => monthly }.compact, expires_in: 30.days)
   rescue StandardError => e
     Rails.cache.write(STATUS_KEY, { "at" => Time.current, "ok" => false, "error" => e.message.to_s.truncate(200) }, expires_in: 30.days)
     Rails.logger.error("[bing_submit] #{e.class}: #{e.message}")

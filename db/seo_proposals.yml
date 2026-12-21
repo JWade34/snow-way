@@ -224,3 +224,14 @@
   kind: title
   value: "Skiing Near Charlotte, NC: Closest Ski Resorts & Drive Times | SnowWay"
   reason: "872 impressions, 5 clicks (0.6% CTR), position 9.9. Top queries 'skiing in charlotte' (49, 14.2) and 'closest ski resort to charlotte nc' (21, 7.6); old title had neither 'skiing' nor 'closest'."
+# Claude growth loop 2026-12-21 (Google near zero: no title tests; conversion and citation only)
+- path: /guides/ski-trail-ratings
+  kind: content
+  value: "Powder Calendar email box moved from the end of the guide to right after the short answer (same box, the end copy is dropped as on the other top_cta guides)."
+  reason: "Conversion: most search clicks with no signup last week (loop.json signups_last_week.no_signups, 4). The only email box sat about 5.3 phone screens down on an 11-screen page; median guide scroll is 36%. Copilot cites this page, so its visitors are worth catching early."
+- path: /ski-boot-size-chart
+  kind: content
+  goal: citation
+  questions: ["ski boot size chart mondopoint"]
+  value: "Source line under the mondopoint chart (evo's conversion chart, comfort vs performance fit, checked 2026-12-21) and a new FAQ: comfort fit vs performance fit."
+  reason: "AI citation gap: no engine cited Snow Way for 'ski boot size chart mondopoint'; skitutor.com, rei.com and evo.com were cited. Our chart had no source and no comfort vs performance answer, which evo's has. Fetched https://www.evo.com/guides/ski-boot-size-chart-mondo-point-conversion 2026-12-21; our +18 men's / +17 women's rule matches its comfort-fit column."

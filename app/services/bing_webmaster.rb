@@ -35,8 +35,14 @@ class BingWebmaster
     uri = URI("#{API}/GetUrlSubmissionQuota?siteUrl=#{CGI.escape(SITE)}&apikey=#{ENV.fetch("BING_WEBMASTER_API_KEY")}")
     response = Net::HTTP.get_response(uri)
     raise "Bing GetUrlSubmissionQuota HTTP #{response.code}" unless response.is_a?(Net::HTTPSuccess)
-    JSON.parse(response.body).dig("d", "DailyQuota").to_i
+    data = JSON.parse(response.body)["d"] || {}
+    @monthly_submission_quota = data["MonthlyQuota"]&.to_i
+    data["DailyQuota"].to_i
   end
+
+  # What GetUrlSubmissionQuota said was left this month (set by submission_quota). Bing has a monthly cap too, and
+  # a used-up month reads as a daily quota of 0, which would explain "daily quota already used" five mornings in 8.
+  attr_reader :monthly_submission_quota
 
   # Bing's URL Submission API (100 URLs a day for this site). A second way in besides IndexNow.
   def submit_urls(urls)

@@ -47,6 +47,13 @@ class BingSubmitJobTest < ActiveJob::TestCase
           BingWebmaster.stub(:new, used_up) { BingSubmitJob.perform_now }
           assert_equal 0, store.read(BingSubmitJob::STATUS_KEY)["sent"]
           assert store.read(BingSubmitJob::STATUS_KEY)["ok"]
+
+          month_used = Object.new
+          def month_used.submission_quota = 0
+          def month_used.monthly_submission_quota = 0
+          BingWebmaster.stub(:new, month_used) { BingSubmitJob.perform_now }
+          assert_equal 0, store.read(BingSubmitJob::STATUS_KEY)["monthly_left"]
+          assert_includes store.read(BingSubmitJob::STATUS_KEY)["note"], "monthly quota left: 0"
         end
       end
     end
