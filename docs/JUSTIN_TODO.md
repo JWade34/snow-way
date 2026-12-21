@@ -15,7 +15,7 @@ Goal: 114 of 1,000 (+3; App Store data through 12/17). Checkpoint 2 (400) missed
 - [x] Sent 12/20: 3 Sierra storm pitches (KCRA newsroom, myMotherLode, KTVN). No replies yet.
 
 ## Do now (highest payoff first)
-- [x] **iPhone 2.2 (build 12) submitted 2026-12-21: Waiting for Review.** Where-first Plan tab and the new trip page. Releases automatically after approval. Next: the last App Store screenshot ("Pick the best weekend to go") still shows the old Plan screen; Claude can make a new one.
+- [x] **iPhone 2.2 (build 12) submitted 2026-12-21: Waiting for Review.** Where-first Plan tab and the new trip page. Releases automatically after approval. Same day: the old "Pick the best weekend to go" screenshot was swapped for a new "Plan the whole trip" one (iPhone, Duo, iPad), and 2.2 was resubmitted. Google Play got the same new screenshot; its review restarted with the 2.1.0 release and icon. Nothing for you to do.
 - [ ] **Fri 12/18: look at Google Ads with Claude.** Play Console offers "$500 on Google Ads". Read the offer terms first (spend needed, end date), then pick where it points: iPhone app, Android app or the website. Compare against the ChatGPT ad numbers.
 - [ ] **ChatGPT ad is live ($25/day on the $500 credit, 12/16).** Calendar: switch headline Dec 24, pause Jan 2 (no end date, so it bills the card after the credit). Test the SnowWay agent's Start chat answers.
 - [x] **Spring Break In-App Event submitted 12/17 by Claude** (Waiting for Review, event id 6848941203) plus its New Content nomination (Mar 1). Apple emails when review is done.

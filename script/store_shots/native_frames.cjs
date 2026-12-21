@@ -46,7 +46,9 @@ const SLIDES = [
   { name: "crewdetail", pop: [48, 885, 1272, 1990], k: 1.04, h1: "Plan the ski trip with <em>friends</em>", sub: "One link for the group chat: where, when, the snow for your dates and who's in." },
   { name: "logbook", android: false, pop: [48, 760, 1272, 1120], k: 1.15, h1: "Your whole <em>season</em> in one place", sub: "Every day and every mountain, season after season." },
   { name: "near", phone: false, h1: "The deepest snow <em>near you</em>", sub: "Every resort within a drive, most snow first." },
-  { name: "plan", pop: [48, 745, 1272, 1560], k: 1.1, h1: "Pick the <em>best weekend</em> to go", sub: "Pick your dates. We rank where the snow will be." },
+  // 12/21: the where-first Plan tab (Aspen Snowmass, next weekend). Its checklist lifts out. No lift ticket row in the
+  // shot: a price on a screenshot breaks the no-price-words rule (docs/app-store-submit-checklist.md).
+  { name: "plan", pop: [48, 1577, 1272, 2460], k: 1.05, h1: "Plan the whole <em>trip</em>", sub: "Pick the mountain. Flights, where to stay and what to pack, in one list." },
 ]
 
 // Hero: feature chips, the device showing Powder (its big snow number stays clear) shifted right, and the share picture tilted

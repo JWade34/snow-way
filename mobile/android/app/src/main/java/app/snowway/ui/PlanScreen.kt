@@ -355,13 +355,16 @@ private fun ChipDivider() {
 // One part of the slim planner bar: a small label with a down arrow, the choice under it.
 @Composable
 private fun PlannerChip(label: String, value: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Column(modifier.clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 12.dp)
+    Column(modifier.clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 12.dp)
         .semantics(mergeDescendants = true) { contentDescription = "$label: $value" }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(label.uppercase(), color = Brand.label, fontSize = 11.sp, fontWeight = FontWeight.Bold)
             Icon(Icons.Filled.KeyboardArrowDown, null, Modifier.size(14.dp), tint = Brand.label)
         }
-        Text(value, Modifier.padding(top = 3.dp), fontSize = 15.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        // Long choices ("Aspen Snowmass", "This weekend") shrink to fit, down to 11sp, like the iPhone chip, before they cut off.
+        var size by remember(value) { mutableStateOf(15f) }
+        Text(value, Modifier.padding(top = 3.dp), fontSize = size.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false,
+            overflow = TextOverflow.Ellipsis, onTextLayout = { if (it.hasVisualOverflow && size > 11f) size -= 1f })
     }
 }
 
