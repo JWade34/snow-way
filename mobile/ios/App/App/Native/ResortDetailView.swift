@@ -469,7 +469,15 @@ struct ResortDetailView: View {
                 }
                 .font(.footnote.weight(.semibold)).foregroundStyle(Brand.amber)
             }
-            (typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))) {
+            // Most people already know where they're going (Justin 12/20), so a trip here gets its own full-width row:
+            // Plan with this resort picked, asking for the dates. Sending just the forecast is the share button at the top.
+            VStack(spacing: 10) {
+                Button { AppShell.planTrip(at: f.name) } label: {
+                    Label("Start a trip here", systemImage: "calendar.badge.plus").font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity).padding(.vertical, 6)
+                }
+                .glassButton()
+                .accessibilityHint("Pick your dates, then get flights, lift tickets and places to stay")
                 if f.stormStay == nil { // with a storm, the storm card above is the one way to rooms
                     Button { openStay(stay(f, from: "resort")) } label: {
                         Label("Places to stay", systemImage: "bed.double.fill").font(.subheadline.weight(.semibold))
@@ -477,13 +485,6 @@ struct ResortDetailView: View {
                     }
                     .glassButton()
                 }
-                // A trip here with the crew: Plan with this resort picked, asking for the dates. Sending just the forecast
-                // is the share button at the top.
-                Button { AppShell.planTrip(at: f.name) } label: {
-                    Label("Plan a trip here", systemImage: "calendar.badge.plus").font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: .infinity).padding(.vertical, 6)
-                }
-                .glassButton()
             }
         }
     }

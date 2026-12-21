@@ -183,7 +183,13 @@ fun route(nav: NavHostController, path: String) {
         }
         // A crew trip: native screen (its calendar file and other sub-pages stay on the web).
         parts.size == 2 && parts[0] == "trip" && parts[1].matches(Regex("[a-z0-9]{8}")) && !path.contains('#') -> nav.navigate("trip/${parts[1]}")
-        clean == "/plan" -> nav.navigate(Tab.Plan.route) { launchSingleTop = true }
+        clean == "/plan" -> {
+            // "Start a trip here" (?where=) and a crew's "Plan a trip" (?crew=) set up the Plan tab first.
+            val q = Uri.parse(path)
+            q.getQueryParameter("where")?.takeIf { it.isNotBlank() }?.let { PlanRequests.place = it }
+            q.getQueryParameter("crew")?.takeIf { it.matches(Regex("[a-z0-9]{8}")) }?.let { PlanRequests.crew = it }
+            nav.navigate(Tab.Plan.route) { launchSingleTop = true }
+        }
         clean == "/alerts" || clean == "/app/alerts" -> nav.navigate("alerts") { launchSingleTop = true }
         else -> nav.navigate("web?path=" + Uri.encode(path))
     }

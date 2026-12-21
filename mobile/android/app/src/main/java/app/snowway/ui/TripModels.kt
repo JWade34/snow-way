@@ -19,7 +19,12 @@ data class PlanFeed(
     val places: List<String>? = null,
     @SerialName("place_resorts") val placeResorts: List<PlanPlaceGroup>? = null,
     val picks: List<PlanPick> = emptyList(),
+    @SerialName("gear_path") val gearPath: String? = null, // "Gear reviewers like": the seasonal gear guide
+    val nearby: List<PlanNearby>? = null, // the resorts closest to the phone, for "Where are you headed?"
 )
+
+@Serializable
+data class PlanNearby(val slug: String, val name: String, val region: String = "", val miles: Int = 0)
 
 @Serializable
 data class PlanDate(
@@ -48,6 +53,7 @@ data class PlanPick(
     val opening: String? = null,
     @SerialName("lift_ticket") val liftTicket: Int? = null,
     @SerialName("lift_tickets_path") val liftTicketsPath: String? = null,
+    @SerialName("lift_ticket_line") val liftTicketLine: String? = null,
     @SerialName("stay_path") val stayPath: String? = null,
 )
 
@@ -145,6 +151,14 @@ data class TripPage(
     @SerialName("stay_path") val stayPath: String = "",
     @SerialName("calendar_url") val calendarUrl: String = "",
     val recap: TripRecap? = null,
+    // Planning facts (server 12/20/2026).
+    @SerialName("airport_name") val airportName: String? = null,
+    val opening: String? = null,
+    @SerialName("lift_ticket") val liftTicket: Int? = null,
+    @SerialName("lift_tickets_path") val liftTicketsPath: String? = null,
+    @SerialName("lift_ticket_line") val liftTicketLine: String? = null,
+    @SerialName("where_to_stay_path") val whereToStayPath: String? = null,
+    @SerialName("gear_path") val gearPath: String? = null,
 )
 
 @Serializable

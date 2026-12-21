@@ -13,6 +13,11 @@ object Prefs {
         get() = p.getString("pass", null)
         set(v) = p.edit().putString("pass", v).apply()
 
+    // The Plan tab's "Where": the place you're headed, kept between launches ("" = not picked yet).
+    var planPlace: String
+        get() = p.getString("planPlace", "") ?: ""
+        set(v) = p.edit().putString("planPlace", v).apply()
+
     var welcomed: Boolean
         get() = p.getBoolean("welcomed", false)
         set(v) = p.edit().putBoolean("welcomed", v).apply()

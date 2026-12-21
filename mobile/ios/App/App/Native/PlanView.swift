@@ -31,12 +31,13 @@ struct PlanFeed: Decodable {
         let opening: String?
         let liftTicket: Int?
         let liftTicketsPath: String?
+        let liftTicketLine: String?
         let stayPath: String?
         var id: String { slug }
         enum CodingKeys: String, CodingKey {
             case slug, name, region, airport, kind, value, coverage, everyone, opening
             case yourPick = "your_pick", airportName = "airport_name", liftTicket = "lift_ticket"
-            case liftTicketsPath = "lift_tickets_path", stayPath = "stay_path"
+            case liftTicketsPath = "lift_tickets_path", liftTicketLine = "lift_ticket_line", stayPath = "stay_path"
         }
     }
     let dateOptions: [DateOption]
@@ -49,6 +50,9 @@ struct PlanFeed: Decodable {
     let places: [String]?
     let placeResorts: [PlaceGroup]?
     let picks: [Pick]
+    let gearPath: String? // "Gear reviewers like": the seasonal gear guide, as on the website
+    let nearby: [Nearby]? // the resorts closest to the phone, for "Where are you headed?"
+    struct Nearby: Decodable, Hashable, Identifiable { let slug: String; let name: String; let region: String; let miles: Int; var id: String { slug } }
     struct PlaceGroup: Codable, Hashable, Identifiable {
         struct Resort: Codable, Hashable, Identifiable { let name: String; let slug: String; var id: String { slug } }
         let state: String
@@ -56,13 +60,22 @@ struct PlanFeed: Decodable {
         var id: String { state }
     }
     enum CodingKeys: String, CodingKey {
-        case when, forecast, month, places, picks
+        case when, forecast, month, places, picks, nearby
         case placeResorts = "place_resorts"
         case dateOptions = "date_options"
         case whereLabel = "where_label"
         case whereMissed = "where_missed"
         case maxDays = "max_days"
+        case gearPath = "gear_path"
     }
+}
+
+// The one-line previews under the "Plan the trip" rows, shared by the Plan tab and the trip page.
+enum PlanRows {
+    static let whereToStay = "Where to base yourself"
+    static let packing = "What to bring"
+    static let wear = "Layers for cold days"
+    static let gear = "Picks with strong reviews"
 }
 
 struct TripSummary: Decodable, Identifiable {
@@ -106,7 +119,15 @@ final class PlanStore {
     // What you picked.
     var whenKey: String?
     var custom: (from: Date, to: Date)?
-    var place = "" // "" = anywhere
+    // The place you're headed. Kept between launches: once you pick Vail, the tab opens on your Vail trip.
+    var place = UserDefaults.standard.string(forKey: PlanStore.placeKey) ?? "" { // "" = not picked yet, or anywhere
+        didSet { UserDefaults.standard.set(place, forKey: PlanStore.placeKey) }
+    }
+    static let placeKey = "plan.place"
+    // No place yet: the tab asks "Where are you headed?" first (Justin 12/20: most people already know). "Go where the
+    // snow is" shows the ranked picks instead, until you pick a place.
+    var browsingSnow = false
+    var asking: Bool { place.isEmpty && !browsingSnow }
     var crewToken: String? // nil = just me
     var pass: PassChoice = .saved
     // Where ties go to the closest: the place picked on Near me, else the phone's last fix, else the time zone's city.
@@ -140,6 +161,7 @@ final class PlanStore {
             items.append(URLQueryItem(name: "when", value: whenKey))
         }
         if !place.isEmpty { items.append(URLQueryItem(name: "where", value: place)) }
+        else { items.append(URLQueryItem(name: "nearby", value: "1")) }
         if let crewToken { items.append(URLQueryItem(name: "crew", value: crewToken)) }
         else if let p = pass.apiValue { items.append(URLQueryItem(name: "pass", value: p)) }
         // Roughly where you are (the last fix if location is on, else the time zone's city), to the nearest ~7 miles:
@@ -295,9 +317,9 @@ struct PlanView: View {
             #if DEBUG
             .task(id: store.guides == nil) {
                 // Screenshots: SNOWWAY_SCROLL=guides scrolls to the guides once they load.
-                guard store.guides != nil, ProcessInfo.processInfo.environment["SNOWWAY_SCROLL"] == "guides" else { return }
+                guard store.guides != nil, let target = ProcessInfo.processInfo.environment["SNOWWAY_SCROLL"] else { return }
                 try? await Task.sleep(for: .seconds(1))
-                proxy.scrollTo("guides", anchor: .top)
+                withAnimation { proxy.scrollTo(target, anchor: .center) } // guides, or ready (Get ready for the trip)
             }
             #endif
             }
@@ -335,6 +357,9 @@ struct PlanView: View {
             #endif
             .onAppear { Analytics.screen("plan") }
             #if DEBUG
+            .task { // screenshots: SNOWWAY_PLAN_WHERE=Vail picks that place, or "" for a first visit (nothing picked yet)
+                if let place = ProcessInfo.processInfo.environment["SNOWWAY_PLAN_WHERE"] { store.place = place; store.browsingSnow = false; await reload(all: false) }
+            }
             .task { // screenshots: SNOWWAY_PLAN_WHEN=next-weekend picks those dates
                 if let key = ProcessInfo.processInfo.environment["SNOWWAY_PLAN_WHEN"] { store.whenKey = key; await reload(all: false) }
             }
@@ -349,6 +374,7 @@ struct PlanView: View {
             #endif
             .sheet(isPresented: $choosingPlace) { PlacePicker(places: store.places, groups: store.placeResorts, current: store.place) { picked in
                 store.place = picked
+                if picked.isEmpty { store.browsingSnow = true } // "Anywhere": the best snow
                 change()
             } }
             .sheet(isPresented: $choosingDates) {
@@ -483,7 +509,10 @@ struct PlanView: View {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { choosingDates = true }
     }
 
-    private var whereText: String { store.place.isEmpty || store.feed?.whereMissed == true ? "Anywhere" : store.place }
+    private var whereText: String {
+        if store.asking { return "Pick one" }
+        return store.place.isEmpty || store.feed?.whereMissed == true ? "Anywhere" : store.place
+    }
 
     private func whereToken(compact: Bool) -> some View {
         Button { choosingPlace = true } label: {
@@ -554,7 +583,10 @@ struct PlanView: View {
             WaitingForConnection(what: "the planner", rows: 4) { await reload(all: true) }
         case .loaded:
             if let f = store.feed {
-                if let top = f.picks.first {
+                if store.asking {
+                    whereFirst(f)
+                    getReady(f).id("ready")
+                } else if let top = f.picks.first {
                     topPick(top, f)
                     let rest = Array(f.picks.dropFirst())
                     if !rest.isEmpty { others(rest, f) }
@@ -575,7 +607,7 @@ struct PlanView: View {
             Button { path.append(pick.slug) } label: {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack {
-                        Text(pick.yourPick ? "Your pick" : "Best pick").font(.caption.weight(.heavy)).textCase(.uppercase)
+                        Text(pick.yourPick ? "Your trip" : "Best pick").font(.caption.weight(.heavy)).textCase(.uppercase)
                             .padding(.horizontal, 10).padding(.vertical, 5)
                             .background(.white, in: Capsule()).foregroundStyle(Brand.ink)
                         Spacer()
@@ -595,13 +627,13 @@ struct PlanView: View {
                                 .background(.white.opacity(0.12), in: Capsule())
                         }
                     }
-                    Text(reason(f)).font(.footnote).foregroundStyle(Brand.label).multilineTextAlignment(.leading)
+                    Text(pick.yourPick ? snowLine(pick, f) : reason(f)).font(.footnote).foregroundStyle(Brand.label).multilineTextAlignment(.leading)
                 }
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel("\(pick.yourPick ? "Your pick" : "Best pick") for \(dateRange(f.when)): \(pick.name), \(pick.region). \(facts(pick).map(\.1).joined(separator: ". ")). \(reason(f))")
+            .accessibilityLabel("\(pick.yourPick ? "Your trip" : "Best pick") for \(dateRange(f.when)): \(pick.name), \(pick.region). \(facts(pick).map(\.1).joined(separator: ". ")). \(pick.yourPick ? snowLine(pick, f) : reason(f))")
             .accessibilityHint("Shows the resort")
             .accessibilityAddTraits(.isButton)
 
@@ -627,7 +659,7 @@ struct PlanView: View {
             .buttonStyle(PrimaryButtonStyle())
             .accessibilityHint("Makes a trip page you can share")
             }
-            planTheTrip(pick)
+            planTheTrip(pick).id("checklist")
         }
         .padding(20)
         .background {
@@ -642,7 +674,7 @@ struct PlanView: View {
 
     private func others(_ rest: [PlanFeed.Pick], _ f: PlanFeed) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            SectionLabel(f.picks.first?.yourPick == true ? "Also nearby" : "Also great").padding(.horizontal)
+            SectionLabel(f.picks.first?.yourPick == true ? "Nearby, ranked by snow" : "Also great").padding(.horizontal)
             LazyVStack(spacing: 0) {
                 ForEach(Array(rest.enumerated()), id: \.element.id) { index, pick in
                     NavigationLink(value: pick.slug) {
@@ -670,6 +702,127 @@ struct PlanView: View {
                 }
             }
             .glassCard(22)
+            .padding(.horizontal)
+        }
+    }
+
+    // MARK: Where are you headed?
+
+    // No place picked yet: ask, with search and the resorts closest to you. Going wherever the snow is best is the
+    // second choice, one tap away.
+    private func whereFirst(_ f: PlanFeed) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Where are you headed?").font(.title2.weight(.bold)).foregroundStyle(.white)
+                Text("Pick the mountain and we'll line up the rest: flights, lift tickets, where to stay and what to pack.")
+                    .font(.subheadline).foregroundStyle(Brand.label)
+            }
+            Button {
+                Analytics.capture("plan_where_search_tapped")
+                choosingPlace = true
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "magnifyingglass")
+                    Text("Search resorts or states")
+                    Spacer()
+                }
+                .font(.body.weight(.semibold)).foregroundStyle(Brand.ink)
+                .padding(.horizontal, 16).padding(.vertical, 14)
+                .background(.white, in: Capsule())
+                .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Search resorts or states")
+            if let near = f.nearby, !near.isEmpty {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text("Close to you").font(.caption.weight(.heavy)).textCase(.uppercase).foregroundStyle(Brand.label)
+                        .padding(.bottom, 6)
+                    ForEach(Array(near.enumerated()), id: \.element.id) { index, r in
+                        Button {
+                            Analytics.capture("plan_where_nearby_tapped", ["resort": r.slug])
+                            store.place = r.name
+                            change()
+                        } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: "mountain.2.fill").frame(width: 22).foregroundStyle(Brand.label)
+                                VStack(alignment: .leading, spacing: 1) {
+                                    Text(r.name).font(.subheadline.weight(.semibold)).foregroundStyle(.white)
+                                    Text(r.region).font(.caption).foregroundStyle(Brand.muted)
+                                }
+                                Spacer()
+                                Text("\(r.miles) mi").font(.footnote.weight(.semibold)).foregroundStyle(Brand.label)
+                                Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(Brand.muted)
+                            }
+                            .padding(.vertical, 10)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("\(r.name), \(r.region), \(r.miles) miles away")
+                        if index < near.count - 1 { Divider().overlay(.white.opacity(0.1)) }
+                    }
+                }
+            }
+            Divider().overlay(.white.opacity(0.14))
+            Button {
+                Analytics.capture("plan_snow_browse_tapped")
+                tick += 1
+                withAnimation(.snappy) { store.browsingSnow = true }
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "snowflake").frame(width: 22)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("Not sure yet? Go where the snow is").font(.subheadline.weight(.semibold))
+                        Text("The best snow for \(dateRange(f.when)), ranked").font(.caption).foregroundStyle(Brand.muted)
+                    }
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(Brand.muted)
+                }
+                .foregroundStyle(.white)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(20)
+        .background {
+            SkyBackground(mood: .bluebird, height: 300)
+                .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        }
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(.white.opacity(0.14)))
+        .shadow(color: .black.opacity(0.4), radius: 24, y: 12)
+        .padding(.horizontal)
+    }
+
+    private func gearPath(_ f: PlanFeed?) -> String { f?.gearPath ?? "/guides/best-heated-socks" }
+
+    // Useful before you've picked a place: three tiles to the guides that pack the trip (the gear guide carries the
+    // Amazon links, with reviewers' reasons). Quiet, like the rest of the page.
+    private func getReady(_ f: PlanFeed) -> some View {
+        let tiles: [(String, String, String, String)] = [ // symbol, title, path, analytics key
+            ("star.fill", "Gear reviewers like", gearPath(f), "gear"),
+            ("suitcase.fill", "Packing list", "/guides/ski-trip-packing-list", "packing_list"),
+            ("snowflake", "What to wear", "/guides/what-to-wear-skiing", "what_to_wear"),
+        ]
+        return VStack(alignment: .leading, spacing: 10) {
+            SectionLabel("Get ready for the trip").padding(.horizontal)
+            HStack(spacing: 10) {
+                ForEach(tiles, id: \.3) { t in
+                    Button {
+                        Analytics.capture("plan_link_tapped", ["from": "plan_get_ready", "link": t.3])
+                        AppShell.openWeb(t.2)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Image(systemName: t.0).font(.title3).foregroundStyle(.white)
+                            Text(t.1).font(.subheadline.weight(.bold)).foregroundStyle(.white).multilineTextAlignment(.leading)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 84, alignment: .topLeading)
+                        .padding(12)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .glassCard(18)
+                }
+            }
             .padding(.horizontal)
         }
     }
@@ -734,8 +887,14 @@ struct PlanView: View {
         if let code = p.airport { list.append(("airplane", p.airportName.map { "Fly \(code), \($0)" } ?? "Fly \(code)")) }
         if let c = p.coverage { list.append(("ticket", c)) }
         if let o = p.opening { list.append(("calendar", o)) }
-        if let t = p.liftTicket { list.append(("tag", "Lift ticket up to $\(t)")) }
         return list
+    }
+
+    // Your own pick: the snow is one plain line on the card, not the headline.
+    private func snowLine(_ p: PlanFeed.Pick, _ f: PlanFeed) -> String {
+        guard let v = p.value else { return "Snow forecast: we'll show it here 14 days before your trip." }
+        if f.forecast { return v > 0 ? "Snow forecast for your dates: \(v)″ of new snow." : "No new snow in the forecast for your dates yet." }
+        return "In \(f.month), \(v)% of days here get 1″ or more of new snow."
     }
 
     private func reason(_ f: PlanFeed) -> String {
@@ -744,33 +903,41 @@ struct PlanView: View {
 
     // The trip checklist: the pages that book and pack the trip (lodging and gear links live on those pages).
     private func planTheTrip(_ pick: PlanFeed.Pick) -> some View {
-        var rows: [(String, String, String, String)] = [ // symbol, title, path, analytics key
-            ("bed.double.fill", "Places to stay and flights", { let u = store.stayURL(pick); return u.path + (u.query.map { "?" + $0 } ?? "") }(), "stay")
+        var rows: [(String, String, String?, String, String)] = [ // symbol, title, detail, path, analytics key
+            ("bed.double.fill", "Places to stay and flights", store.feed.map { dateRange($0.when) },
+             { let u = store.stayURL(pick); return u.path + (u.query.map { "?" + $0 } ?? "") }(), "stay")
         ]
-        if let path = pick.liftTicketsPath { rows.append(("ticket.fill", "Lift ticket prices", path, "lift_tickets")) }
-        if let path = pick.stayPath { rows.append(("map.fill", "Best areas to stay", path, "where_to_stay")) }
-        rows.append(("suitcase.fill", "Ski trip packing list", "/guides/ski-trip-packing-list", "packing_list"))
-        rows.append(("snowflake", "What to wear skiing", "/guides/what-to-wear-skiing", "what_to_wear"))
+        if let path = pick.liftTicketsPath { rows.append(("ticket.fill", "Lift ticket prices", pick.liftTicketLine, path, "lift_tickets")) }
+        if let path = pick.stayPath { rows.append(("map.fill", "Best areas to stay", PlanRows.whereToStay, path, "where_to_stay")) }
+        rows.append(("suitcase.fill", "Ski trip packing list", PlanRows.packing, "/guides/ski-trip-packing-list", "packing_list"))
+        rows.append(("snowflake", "What to wear skiing", PlanRows.wear, "/guides/what-to-wear-skiing", "what_to_wear"))
+        rows.append(("star.fill", "Gear reviewers like", PlanRows.gear, gearPath(store.feed), "gear"))
         return VStack(alignment: .leading, spacing: 0) {
             Text("Plan the trip").font(.caption.weight(.heavy)).textCase(.uppercase).foregroundStyle(Brand.label)
                 .padding(.bottom, 6)
             ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
                 Button {
-                    Analytics.capture(row.3 == "stay" ? "stay_tapped" : "plan_link_tapped",
-                                      ["resort": pick.slug, "from": "plan", "link": row.3])
-                    AppShell.openWeb(row.2)
+                    Analytics.capture(row.4 == "stay" ? "stay_tapped" : "plan_link_tapped",
+                                      ["resort": pick.slug, "from": "plan", "link": row.4])
+                    AppShell.openWeb(row.3)
                 } label: {
                     HStack(spacing: 10) {
-                        Image(systemName: row.0).frame(width: 22).foregroundStyle(Brand.label)
-                        Text(row.1).font(.subheadline.weight(.semibold)).foregroundStyle(.white)
+                        Image(systemName: row.0).frame(width: 22).foregroundStyle(index == 0 ? .white : Brand.label)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(row.1).font(.subheadline.weight(index == 0 ? .bold : .semibold)).foregroundStyle(.white)
+                            if let d = row.2 { Text(d).font(.caption).foregroundStyle(Brand.label) }
+                        }
                         Spacer()
-                        Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(Brand.muted)
+                        Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(index == 0 ? .white : Brand.muted)
                     }
                     .padding(.vertical, 10)
+                    .padding(.horizontal, index == 0 ? 12 : 0)
+                    .background(index == 0 ? .white.opacity(0.14) : .clear, in: RoundedRectangle(cornerRadius: 14))
+                    .padding(.bottom, index == 0 ? 6 : 0)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                if index < rows.count - 1 { Divider().overlay(.white.opacity(0.1)) }
+                if index > 0 && index < rows.count - 1 { Divider().overlay(.white.opacity(0.1)) }
             }
         }
     }
@@ -810,7 +977,7 @@ private struct PlacePicker: View {
             ScrollViewReader { proxy in
                 List {
                     if query.isEmpty {
-                        Button { choose("") } label: { row("Anywhere", symbol: "globe.americas.fill", on: current.isEmpty) }
+                        Button { choose("") } label: { row("Anywhere", detail: "Wherever the snow is best", symbol: "globe.americas.fill", on: current.isEmpty) }
                             .listRowBackground(Color.white.opacity(0.06))
                     }
                     ForEach(shown) { g in

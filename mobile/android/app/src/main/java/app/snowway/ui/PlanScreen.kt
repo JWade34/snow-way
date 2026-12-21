@@ -69,7 +69,15 @@ private class PlanModel {
     // What you picked.
     var whenKey by mutableStateOf<String?>(null)
     var custom by mutableStateOf<Pair<LocalDate, LocalDate>?>(null)
-    var place by mutableStateOf("") // "" = anywhere
+    // The place you're headed, kept between launches: once you pick Vail, the tab opens on your Vail trip.
+    private var placeState = mutableStateOf(Prefs.planPlace) // "" = not picked yet, or anywhere
+    var place: String
+        get() = placeState.value
+        set(v) { placeState.value = v; Prefs.planPlace = v }
+    // No place yet: ask "Where are you headed?" first (Justin 12/20: most people already know). "Go where the snow is"
+    // shows the ranked picks instead, until a place is picked.
+    var browsingSnow by mutableStateOf(false)
+    val asking: Boolean get() = place.isEmpty() && !browsingSnow
     var crewToken by mutableStateOf<String?>(null) // null = just me
     var pass by mutableStateOf(Prefs.pass) // null = every mountain
 
@@ -94,7 +102,7 @@ private class PlanModel {
         val c = custom
         if (c != null) { q += "starts_on" to c.first.toString(); q += "ends_on" to c.second.toString() }
         else whenKey?.let { q += "when" to it }
-        if (place.isNotEmpty()) q += "where" to place
+        if (place.isNotEmpty()) q += "where" to place else q += "nearby" to "1"
         val crew = crewToken
         if (crew != null) q += "crew" to crew else pass?.let { q += "pass" to it }
         q += "lat" to "%.1f".format(Locale.US, near.first)
@@ -228,7 +236,7 @@ fun PlanScreen(open: (String) -> Unit) {
                 if (m.trips.isNotEmpty()) { YourTrips(m.trips, open); Spacer(Modifier.height(22.dp)) }
                 Planner(m, { choosingDates = true }, { choosingPlace = true }, ::change)
                 Spacer(Modifier.height(22.dp))
-                Results(m, open, startingTrip, onStart = { pick ->
+                Results(m, open, startingTrip, ask = { choosingPlace = true }, pickPlace = { name -> m.place = name; change() }, onStart = { pick ->
                     Analytics.capture("start_trip_tapped", mapOf("resort" to pick.slug, "crew" to (m.crewToken != null)))
                     startingTrip = true
                     scope.launch {
@@ -246,6 +254,7 @@ fun PlanScreen(open: (String) -> Unit) {
     if (choosingPlace) PlaceSheet(m.places, m.placeResorts, m.place, close = { choosingPlace = false }) { picked ->
         choosingPlace = false
         m.place = picked
+        if (picked.isEmpty()) m.browsingSnow = true // "Anywhere": the best snow
         change()
     }
     if (choosingDates) DatesSheet(m.feed?.maxDays ?: 14, m.feed?.whenDates, m.feed?.dateOptions.orEmpty(), close = { choosingDates = false },
@@ -291,7 +300,7 @@ private fun Planner(m: PlanModel, chooseDates: () -> Unit, choosePlace: () -> Un
     var whoOpen by remember { mutableStateOf(false) }
     val f = m.feed
     val whenText = f?.whenDates?.let { if (it.key == "custom") dateRange(it) else it.label } ?: "This weekend"
-    val whereText = if (m.place.isEmpty() || f?.whereMissed == true) "Anywhere" else m.place
+    val whereText = if (m.asking) "Pick one" else if (m.place.isEmpty() || f?.whereMissed == true) "Anywhere" else m.place
     val crew = m.crewToken?.let { t -> m.crews.firstOrNull { it.token == t } }
     val whoShort = crew?.name ?: if (m.pass == null) "Just me" else "Me, ${Prefs.passName(m.pass)}"
     Column(Modifier.padding(horizontal = 16.dp)) {
@@ -359,7 +368,7 @@ private fun PlannerChip(label: String, value: String, modifier: Modifier = Modif
 // MARK: Results
 
 @Composable
-private fun Results(m: PlanModel, open: (String) -> Unit, starting: Boolean, onStart: (PlanPick) -> Unit, retry: () -> Unit) {
+private fun Results(m: PlanModel, open: (String) -> Unit, starting: Boolean, ask: () -> Unit, pickPlace: (String) -> Unit, onStart: (PlanPick) -> Unit, retry: () -> Unit) {
     val f = m.feed
     when {
         m.phase == PlanModel.Phase.Loading || (m.phase == PlanModel.Phase.Loaded && f == null) ->
@@ -367,6 +376,11 @@ private fun Results(m: PlanModel, open: (String) -> Unit, starting: Boolean, onS
         m.phase == PlanModel.Phase.Failed -> Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Text("Can't reach the planner right now.", fontWeight = FontWeight.SemiBold)
             TextButton(retry) { Text("Try again", color = Brand.snow) }
+        }
+        f != null && m.asking -> Column {
+            WhereFirst(m, f, ask, pickPlace)
+            Spacer(Modifier.height(22.dp))
+            GetReady(f, open)
         }
         f != null -> {
             val top = f.picks.firstOrNull()
@@ -397,11 +411,11 @@ private fun TopPick(m: PlanModel, pick: PlanPick, f: PlanFeed, open: (String) ->
         .border(1.dp, Color.White.copy(alpha = 0.14f), shape)) {
         Column(Modifier.fillMaxWidth().clickable { open("/resorts/${pick.slug}") }.padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 12.dp)
             .semantics(mergeDescendants = true) {
-                contentDescription = "${if (pick.yourPick) "Your pick" else "Best pick"} for ${dateRange(f.whenDates)}: ${pick.name}, ${pick.region}. " +
-                    facts(pick).joinToString(". ") { it.second } + ". " + reason(f)
+                contentDescription = "${if (pick.yourPick) "Your trip" else "Best pick"} for ${dateRange(f.whenDates)}: ${pick.name}, ${pick.region}. " +
+                    facts(pick).joinToString(". ") { it.second } + ". " + (if (pick.yourPick) snowLine(pick, f) else reason(f))
             }) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text((if (pick.yourPick) "Your pick" else "Best pick").uppercase(),
+                Text((if (pick.yourPick) "Your trip" else "Best pick").uppercase(),
                     Modifier.background(Color.White, RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 5.dp),
                     color = Brand.ink, fontSize = 11.sp, fontWeight = FontWeight.Black)
                 Spacer(Modifier.weight(1f))
@@ -419,7 +433,7 @@ private fun TopPick(m: PlanModel, pick: PlanPick, f: PlanFeed, open: (String) ->
                     }
                 }
             }
-            Text(reason(f), Modifier.padding(top = 10.dp), color = Brand.label, fontSize = 13.sp)
+            Text(if (pick.yourPick) snowLine(pick, f) else reason(f), Modifier.padding(top = 10.dp), color = Brand.label, fontSize = 13.sp)
         }
         Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 16.dp)) {
             val existing = m.existingTrip(pick)
@@ -438,7 +452,7 @@ private fun TopPick(m: PlanModel, pick: PlanPick, f: PlanFeed, open: (String) ->
 @Composable
 private fun Others(rest: List<PlanPick>, f: PlanFeed, open: (String) -> Unit) {
     Column(Modifier.padding(horizontal = 16.dp)) {
-        SectionLabel(if (f.picks.firstOrNull()?.yourPick == true) "Also nearby" else "Also great")
+        SectionLabel(if (f.picks.firstOrNull()?.yourPick == true) "Nearby, ranked by snow" else "Also great")
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).glassCard(22.dp)) {
             rest.forEachIndexed { i, pick ->
                 Row(Modifier.fillMaxWidth().clickable { open("/resorts/${pick.slug}") }.padding(horizontal = 16.dp, vertical = 12.dp)
@@ -535,7 +549,7 @@ private fun PlaceSheet(places: List<String>, groups: List<PlanPlaceGroup>, curre
             colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = Brand.line, focusedBorderColor = Brand.snow),
         )
         LazyColumn(Modifier.fillMaxWidth(), state = list, contentPadding = PaddingValues(bottom = 32.dp)) {
-            if (q.isEmpty()) item(key = "anywhere") { PlaceRow(Icons.Filled.Public, "Anywhere", null, current.isEmpty()) { pick("") } }
+            if (q.isEmpty()) item(key = "anywhere") { PlaceRow(Icons.Filled.Public, "Anywhere", "Wherever the snow is best", current.isEmpty()) { pick("") } }
             shown.forEach { g ->
                 item(key = "h-" + g.state) { SectionLabel(g.state, Modifier.padding(start = 20.dp, top = 16.dp)) }
                 item(key = "s-" + g.state) {
@@ -676,7 +690,87 @@ private fun facts(p: PlanPick): List<Pair<ImageVector, String>> = buildList {
     p.airport?.let { code -> add(Icons.Filled.Flight to (p.airportName?.let { "Fly $code, $it" } ?: "Fly $code")) }
     p.coverage?.let { add(Icons.Filled.ConfirmationNumber to it) }
     p.opening?.let { add(Icons.Filled.CalendarMonth to it) }
-    p.liftTicket?.let { add(Icons.Filled.LocalOffer to "Lift ticket up to $$it") }
+}
+
+// Your own pick: the snow is one plain line on the card, not the headline.
+private fun snowLine(p: PlanPick, f: PlanFeed): String {
+    val v = p.value ?: return "Snow forecast: we'll show it here 14 days before your trip."
+    if (f.forecast) return if (v > 0) "Snow forecast for your dates: $v″ of new snow." else "No new snow in the forecast for your dates yet."
+    return "In ${f.month}, $v% of days here get 1″ or more of new snow."
+}
+
+// No place picked yet: ask, with search and the resorts closest to you. Going wherever the snow is best is the second
+// choice, one tap away.
+@Composable
+private fun WhereFirst(m: PlanModel, f: PlanFeed, ask: () -> Unit, pickPlace: (String) -> Unit) {
+    val shape = RoundedCornerShape(28.dp)
+    Column(Modifier.padding(horizontal = 16.dp).fillMaxWidth().clip(shape)
+        .background(Brush.verticalGradient(listOf(Mood.Bluebird.top, Mood.Bluebird.top.copy(alpha = 0.6f), Brand.ink)))
+        .border(1.dp, Color.White.copy(alpha = 0.14f), shape).padding(20.dp)) {
+        Text("Where are you headed?", fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Text("Pick the mountain and we'll line up the rest: flights, lift tickets, where to stay and what to pack.",
+            Modifier.padding(top = 6.dp), color = Brand.label, fontSize = 14.sp)
+        Row(Modifier.padding(top = 16.dp).fillMaxWidth().clip(RoundedCornerShape(50)).background(Color.White)
+            .clickable { Analytics.capture("plan_where_search_tapped"); ask() }.padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.Search, null, Modifier.size(20.dp), tint = Brand.ink)
+            Text("Search resorts or states", Modifier.padding(start = 10.dp), color = Brand.ink, fontWeight = FontWeight.SemiBold)
+        }
+        val near = f.nearby.orEmpty()
+        if (near.isNotEmpty()) {
+            Text("CLOSE TO YOU", Modifier.padding(top = 16.dp, bottom = 4.dp), color = Brand.label, fontSize = 11.sp, fontWeight = FontWeight.Black)
+            near.forEachIndexed { i, r ->
+                Row(Modifier.fillMaxWidth().clickable {
+                    Analytics.capture("plan_where_nearby_tapped", mapOf("resort" to r.slug)); pickPlace(r.name)
+                }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.Landscape, null, Modifier.size(20.dp), tint = Brand.label)
+                    Column(Modifier.padding(start = 10.dp).weight(1f)) {
+                        Text(r.name, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        if (r.region.isNotEmpty()) Text(r.region, color = Brand.muted, fontSize = 12.sp)
+                    }
+                    Text("${r.miles} mi", color = Brand.label, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Icon(Icons.Filled.ChevronRight, null, Modifier.size(18.dp), tint = Brand.muted)
+                }
+                if (i < near.size - 1) HorizontalDivider(color = Color.White.copy(alpha = 0.1f))
+            }
+        }
+        HorizontalDivider(Modifier.padding(vertical = 12.dp), color = Color.White.copy(alpha = 0.14f))
+        Row(Modifier.fillMaxWidth().clickable { Analytics.capture("plan_snow_browse_tapped"); m.browsingSnow = true }.padding(vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.AcUnit, null, Modifier.size(20.dp))
+            Column(Modifier.padding(start = 10.dp).weight(1f)) {
+                Text("Not sure yet? Go where the snow is", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                Text("The best snow for ${dateRange(f.whenDates)}, ranked", color = Brand.muted, fontSize = 12.sp)
+            }
+            Icon(Icons.Filled.ChevronRight, null, Modifier.size(18.dp), tint = Brand.muted)
+        }
+    }
+}
+
+private fun gearPath(f: PlanFeed?): String = f?.gearPath ?: "/guides/best-heated-socks"
+
+// Useful before a place is picked: three tiles to the guides that pack the trip (the gear guide carries the Amazon
+// links, with reviewers' reasons). Quiet, like the rest of the page.
+@Composable
+private fun GetReady(f: PlanFeed, open: (String) -> Unit) {
+    val tiles = listOf(
+        listOf("Gear reviewers like", gearPath(f), "gear") to Icons.Filled.Star,
+        listOf("Packing list", "/guides/ski-trip-packing-list", "packing_list") to Icons.Filled.Luggage,
+        listOf("What to wear", "/guides/what-to-wear-skiing", "what_to_wear") to Icons.Filled.AcUnit,
+    )
+    Column(Modifier.padding(horizontal = 16.dp)) {
+        SectionLabel("Get ready for the trip")
+        Row(Modifier.padding(top = 10.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            tiles.forEach { (t, icon) ->
+                Column(Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(18.dp)).background(Brand.card)
+                    .clickable { Analytics.capture("plan_link_tapped", mapOf("from" to "plan_get_ready", "link" to t[2])); open(t[1]) }
+                    .padding(12.dp)) {
+                    Icon(icon, null, Modifier.size(22.dp))
+                    Text(t[0], Modifier.padding(top = 8.dp), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
 }
 
 private fun reason(f: PlanFeed): String =
@@ -686,26 +780,49 @@ private fun reason(f: PlanFeed): String =
 @Composable
 private fun PlanTheTrip(m: PlanModel, pick: PlanPick, open: (String) -> Unit) {
     val rows = buildList {
-        add(Triple(Icons.Filled.Hotel, "Places to stay and flights", m.stayPath(pick)) to "stay")
-        pick.liftTicketsPath?.let { add(Triple(Icons.Filled.ConfirmationNumber, "Lift ticket prices", it) to "lift_tickets") }
-        pick.stayPath?.let { add(Triple(Icons.Filled.Map, "Best areas to stay", it) to "where_to_stay") }
-        add(Triple(Icons.Filled.Luggage, "Ski trip packing list", "/guides/ski-trip-packing-list") to "packing_list")
-        add(Triple(Icons.Filled.AcUnit, "What to wear skiing", "/guides/what-to-wear-skiing") to "what_to_wear")
+        add(PlanItem(Icons.Filled.Hotel, "Places to stay and flights", m.feed?.let { dateRange(it.whenDates) }, m.stayPath(pick), "stay"))
+        pick.liftTicketsPath?.let { add(PlanItem(Icons.Filled.ConfirmationNumber, "Lift ticket prices", pick.liftTicketLine, it, "lift_tickets")) }
+        pick.stayPath?.let { add(PlanItem(Icons.Filled.Map, "Best areas to stay", PlanRows.WHERE_TO_STAY, it, "where_to_stay")) }
+        add(PlanItem(Icons.Filled.Luggage, "Ski trip packing list", PlanRows.PACKING, "/guides/ski-trip-packing-list", "packing_list"))
+        add(PlanItem(Icons.Filled.AcUnit, "What to wear skiing", PlanRows.WEAR, "/guides/what-to-wear-skiing", "what_to_wear"))
+        add(PlanItem(Icons.Filled.Star, "Gear reviewers like", PlanRows.GEAR, gearPath(m.feed), "gear"))
     }
     Column(Modifier.padding(top = 12.dp)) {
         Text("PLAN THE TRIP", color = Brand.label, fontSize = 11.sp, fontWeight = FontWeight.Black)
-        rows.forEachIndexed { i, (row, key) ->
-            val (icon, title, path) = row
-            Row(Modifier.fillMaxWidth().clickable {
-                Analytics.capture(if (key == "stay") "stay_tapped" else "plan_link_tapped", mapOf("resort" to pick.slug, "from" to "plan", "link" to key))
-                open(path)
-            }.padding(vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(icon, null, Modifier.size(20.dp), tint = Brand.label)
-                Text(title, Modifier.weight(1f).padding(start = 10.dp), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
-                Icon(Icons.Filled.ChevronRight, null, Modifier.size(16.dp), tint = Brand.muted)
+        rows.forEachIndexed { i, r ->
+            PlanRow(r.icon, r.title, r.detail, first = i == 0) {
+                Analytics.capture(if (r.key == "stay") "stay_tapped" else "plan_link_tapped", mapOf("resort" to pick.slug, "from" to "plan", "link" to r.key))
+                open(r.path)
             }
-            if (i < rows.size - 1) HorizontalDivider(color = Color.White.copy(alpha = 0.1f))
+            if (i in 1 until rows.size - 1) HorizontalDivider(color = Color.White.copy(alpha = 0.1f))
         }
+    }
+}
+
+private class PlanItem(val icon: ImageVector, val title: String, val detail: String?, val path: String, val key: String)
+
+// The one-line previews under the "Plan the trip" rows, shared by the Plan tab and the trip page.
+object PlanRows {
+    const val WHERE_TO_STAY = "Where to base yourself"
+    const val PACKING = "What to bring"
+    const val WEAR = "Layers for cold days"
+    const val GEAR = "Picks with strong reviews"
+}
+
+// One "Plan the trip" row. The first (places to stay) stands out: it's the one to do first.
+@Composable
+fun PlanRow(icon: ImageVector, title: String, detail: String?, first: Boolean, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
+    Row(Modifier.fillMaxWidth().padding(bottom = if (first) 6.dp else 0.dp).clip(shape)
+        .background(if (first) Color.White.copy(alpha = 0.14f) else Color.Transparent, shape)
+        .clickable(onClick = onClick).padding(horizontal = if (first) 12.dp else 0.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Icon(icon, null, Modifier.size(20.dp), tint = if (first) Color.White else Brand.label)
+        Column(Modifier.weight(1f).padding(start = 12.dp)) {
+            Text(title, fontSize = 15.sp, fontWeight = if (first) FontWeight.Bold else FontWeight.SemiBold)
+            detail?.let { Text(it, color = Brand.label, fontSize = 12.sp) }
+        }
+        Icon(Icons.Filled.ChevronRight, null, Modifier.size(18.dp), tint = if (first) Color.White else Brand.muted)
     }
 }
 

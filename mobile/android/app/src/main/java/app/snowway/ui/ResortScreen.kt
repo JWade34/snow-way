@@ -149,12 +149,14 @@ private fun ColumnScope.Body(f: ResortForecast, summit: Boolean, setSummit: (Boo
         StormStayCard(f.name, s) { openWeb(stayPath(f, "storm_card")) }
         Spacer(Modifier.height(10.dp))
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (f.stormStay == null) GlassButton("Places to stay", Icons.Filled.Hotel, Modifier.weight(1f)) { openWeb(stayPath(f, "resort")) }
-        GlassButton("Plan a trip here", Icons.Filled.EventAvailable, Modifier.weight(1f)) {
+    // Most people already know where they're going (Justin 12/20): a trip here gets its own full-width row, and opens
+    // the Plan tab set to this resort, asking for the dates.
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        GlassButton("Start a trip here", Icons.Filled.EventAvailable, Modifier.fillMaxWidth()) {
             Analytics.capture("plan_tapped", mapOf("resort" to f.slug, "from" to "resort"))
             openWeb("/plan?where=" + URLEncoder.encode(f.name, "UTF-8"))
         }
+        if (f.stormStay == null) GlassButton("Places to stay", Icons.Filled.Hotel, Modifier.fillMaxWidth()) { openWeb(stayPath(f, "resort")) }
     }
     Spacer(Modifier.height(10.dp))
     ResortAlert(f)

@@ -106,10 +106,7 @@ fun TripScreen(token: String, back: () -> Unit, open: (String) -> Unit) {
 
     LaunchedEffect(token) { Analytics.screen("trip"); load() }
 
-    val mood = page?.let { p ->
-        val inches = p.forecastInches ?: 0
-        if (inches >= 12) Mood.Storm else if (inches > 0) Mood.Snowing else if (p.forecast) Mood.Bluebird else Mood.Snowing
-    } ?: Mood.Cloudy
+    val mood = if (page == null) Mood.Cloudy else Mood.Bluebird // planning, not powder (Justin 12/20), like the Plan tab
 
     Box(Modifier.fillMaxSize().background(Brand.ink)) {
         Box(Modifier.fillMaxWidth().height(480.dp).background(Brush.verticalGradient(listOf(mood.top, mood.top.copy(alpha = 0.55f), Brand.ink))))
@@ -121,11 +118,20 @@ fun TripScreen(token: String, back: () -> Unit, open: (String) -> Unit) {
                     p != null -> Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
                         Hero(p)
                         p.recap?.let { Recap(p, it) }
-                        WhosIn(p)
-                        if (p.status == null || changing) Ask(p, answering, ::answer)
-                        NextStep(p) { openStay(p, open) }
-                        if (p.status != null && !changing) AnsweredLine(p) { changing = true }
-                        StayCard(p) { openStay(p, open) }
+                        if (justMe(p) && !changing) {
+                            // Just you: planning comes first, and the invite sits under it with one quiet line.
+                            PlanTheTrip(p, open)
+                            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                Text("Just you so far. Send the link and friends can join.", color = Brand.label, fontSize = 14.sp)
+                                NextStep(p) { openStay(p, open) }
+                            }
+                        } else {
+                            WhosIn(p)
+                            if (p.status == null || changing) Ask(p, answering, ::answer)
+                            NextStep(p) { openStay(p, open) }
+                            if (p.status != null && !changing && !justMe(p)) AnsweredLine(p) { changing = true }
+                            PlanTheTrip(p, open)
+                        }
                         Links(p, open, cancelling) { confirmCancel = true }
                     }
                     gone -> Column(Modifier.fillMaxWidth().padding(top = 80.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -169,38 +175,50 @@ private fun openStay(p: TripPage, open: (String) -> Unit) {
 
 // The snow for your dates and how long until you go.
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 private fun Hero(p: TripPage) {
     Column(Modifier.fillMaxWidth().glassCard(26.dp).padding(20.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("${p.resort.name} · ${p.dates}".uppercase(), Modifier.weight(1f), color = Brand.label, fontSize = 12.sp, fontWeight = FontWeight.Black,
+            Text(p.dates.uppercase(), Modifier.weight(1f), color = Brand.label, fontSize = 12.sp, fontWeight = FontWeight.Black,
                 letterSpacing = 1.2.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(p.countdown, Modifier.padding(start = 8.dp).background(Color.White, RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 5.dp),
                 color = Brand.ink, fontSize = 12.sp, fontWeight = FontWeight.Black)
         }
         Text(p.crew.name, Modifier.padding(top = 10.dp), fontSize = 34.sp, fontWeight = FontWeight.Black, lineHeight = 38.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        val inches = p.forecastInches
-        val pct = p.oddsPercent
-        val month = p.oddsMonth
-        when {
-            p.forecast && inches != null && inches > 0 -> BigLine("$inches″", "forecast for your dates")
-            p.forecast -> Text("No new snow in the forecast yet", Modifier.padding(top = 10.dp), fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            pct != null && month != null -> BigLine("$pct%", "of $month days get a powder day")
+        // Getting there and what it costs, then the snow as one plain line (the same as the Plan tab's trip card).
+        FlowRow(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            tripFacts(p).forEach { (icon, text) ->
+                Row(Modifier.background(Color.White.copy(alpha = 0.12f), RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    Icon(icon, null, Modifier.size(15.dp))
+                    Text(text, Modifier.padding(start = 5.dp), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                }
+            }
         }
-        if (!p.forecast) runCatching { LocalDate.parse(p.forecastFrom) }.getOrNull()?.let { from ->
-            Text("The live forecast for your dates starts ${from.month.getDisplayName(DayStyle.SHORT, Locale.US)} ${from.dayOfMonth}.",
-                Modifier.padding(top = 10.dp), color = Brand.label, fontSize = 13.sp)
-        }
+        Text(tripSnowLine(p), Modifier.padding(top = 10.dp), color = Brand.label, fontSize = 13.sp)
     }
 }
 
-@Composable
-private fun BigLine(number: String, label: String) {
-    Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.Bottom) {
-        Text(number, style = TextStyle(fontSize = 56.sp, fontWeight = FontWeight.Black, letterSpacing = (-1).sp, lineHeight = 58.sp,
-            brush = Brush.verticalGradient(listOf(Color.White, Brand.ice, Brand.snow))))
-        Text(label, Modifier.padding(start = 8.dp, bottom = 10.dp), color = Brand.label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-    }
+private fun tripFacts(p: TripPage): List<Pair<ImageVector, String>> = buildList {
+    p.resort.airport?.let { code -> add(Icons.Filled.Flight to (p.airportName?.let { "Fly $code, $it" } ?: "Fly $code")) }
+    p.opening?.let { add(Icons.Filled.CalendarMonth to it) }
 }
+
+private fun tripSnowLine(p: TripPage): String {
+    if (p.forecast) {
+        val v = p.forecastInches
+        return if (v != null && v > 0) "Snow forecast for your dates: $v″ of new snow." else "No new snow in the forecast for your dates yet."
+    }
+    val from = runCatching { LocalDate.parse(p.forecastFrom) }.getOrNull()
+        ?.let { " The live forecast starts ${it.month.getDisplayName(DayStyle.SHORT, Locale.US)} ${it.dayOfMonth}." } ?: ""
+    val pct = p.oddsPercent
+    val month = p.oddsMonth
+    return if (pct != null && month != null) "In $month, $pct% of days here get 1″ or more of new snow.$from"
+    else "The snow forecast shows here 14 days before your trip.$from"
+}
+
+// Only you in the crew so far: "You said: I'm in" says nothing new, so it waits until others join.
+private fun justMe(p: TripPage) = p.goingMe == true && others(p).isEmpty() && (p.goingUnnamed ?: 0) == 0 && p.waiting.isEmpty()
 
 // The trip's leaderboard: each person's vertical, days, runs and top speed in the trip dates, and one tap to the chat.
 @Composable
@@ -324,25 +342,41 @@ private fun NextStep(p: TripPage, stay: () -> Unit) {
         } else {
             PrimaryButton("Book a place for ${p.adults}", Icons.Filled.Hotel, onClick = stay)
         }
-        GlassAction(if (copied) "Copied" else "Copy trip link", if (copied) Icons.Filled.Check else Icons.Filled.Link, Modifier.fillMaxWidth()) {
+        TextButton({
             clipboard.setText(AnnotatedString(p.shareUrl.ifEmpty { p.url }))
             copied = true
             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+        }, Modifier.align(Alignment.CenterHorizontally)) {
+            Icon(if (copied) Icons.Filled.Check else Icons.Filled.Link, null, Modifier.size(18.dp), tint = Brand.label)
+            Text(if (copied) "Copied" else "Copy trip link", Modifier.padding(start = 6.dp), color = Brand.label, fontWeight = FontWeight.SemiBold)
         }
     }
 }
 
+// The trip checklist, like the Plan tab's: lodging and flights for the dates and group size on our stay page (Stay22
+// turns those into paid links there), then the pages that price and pack the trip (gear links live on those pages).
 @Composable
-private fun StayCard(p: TripPage, open: () -> Unit) {
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).glassCard(20.dp).clickable(onClick = open).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(44.dp).background(Color.White, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
-            Icon(Icons.Filled.Hotel, null, tint = Brand.ink)
+private fun PlanTheTrip(p: TripPage, open: (String) -> Unit) {
+    data class Item(val icon: ImageVector, val title: String, val detail: String?, val path: String, val key: String)
+    val rows = buildList {
+        add(Item(Icons.Filled.Hotel, "Places to stay${if (p.resort.airport != null) " and flights" else ""}", p.dates, "", "stay"))
+        p.liftTicketsPath?.let { add(Item(Icons.Filled.ConfirmationNumber, "Lift ticket prices", p.liftTicketLine, it, "lift_tickets")) }
+        p.whereToStayPath?.let { add(Item(Icons.Filled.Map, "Best areas to stay", PlanRows.WHERE_TO_STAY, it, "where_to_stay")) }
+        add(Item(Icons.Filled.Luggage, "Ski trip packing list", PlanRows.PACKING, "/guides/ski-trip-packing-list", "packing_list"))
+        add(Item(Icons.Filled.AcUnit, "What to wear skiing", PlanRows.WEAR, "/guides/what-to-wear-skiing", "what_to_wear"))
+        add(Item(Icons.Filled.Star, "Gear reviewers like", PlanRows.GEAR, p.gearPath ?: "/guides/best-heated-socks", "gear"))
+    }
+    Column(Modifier.fillMaxWidth().glassCard(22.dp).padding(horizontal = 16.dp, vertical = 12.dp)) {
+        Text("PLAN THE TRIP", Modifier.padding(bottom = 4.dp), color = Brand.label, fontSize = 11.sp, fontWeight = FontWeight.Black)
+        rows.forEachIndexed { i, r ->
+            PlanRow(r.icon, r.title, r.detail, first = i == 0) {
+                if (r.key == "stay") openStay(p, open) else {
+                    Analytics.capture("plan_link_tapped", mapOf("resort" to p.resort.slug, "from" to "trip", "link" to r.key))
+                    open(r.path)
+                }
+            }
+            if (i in 1 until rows.size - 1) HorizontalDivider(color = Color.White.copy(alpha = 0.1f))
         }
-        Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
-            Text("Places to stay${if (p.resort.airport != null) " and flights" else ""}", fontSize = 15.sp, fontWeight = FontWeight.Bold)
-            Text("${p.dates} · for ${p.adults}", color = Brand.label, fontSize = 14.sp)
-        }
-        Icon(Icons.Filled.ChevronRight, null, tint = Brand.label)
     }
 }
 

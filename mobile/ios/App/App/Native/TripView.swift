@@ -45,6 +45,14 @@ struct TripPage: Codable {
         enum CodingKeys: String, CodingKey { case title, rows; case totalVerticalM = "total_vertical_m" }
     }
     var recap: Recap? // once the trip starts: what everyone skied in its dates
+    // Planning facts (server 12/20/2026; optional so an older server still decodes).
+    var airportName: String?
+    var opening: String?
+    var liftTicket: Int?
+    var liftTicketsPath: String?
+    var liftTicketLine: String?
+    var whereToStayPath: String?
+    var gearPath: String?
 
     enum CodingKeys: String, CodingKey {
         case token, title, url, resort, crew, dates, countdown, over, adults, forecast, status, creator, statuses, going, waiting
@@ -52,6 +60,8 @@ struct TripPage: Codable {
         case goingMe = "going_me", goingOthers = "going_others", goingUnnamed = "going_unnamed"
         case oddsMonth = "odds_month", forecastFrom = "forecast_from", meId = "me_id", stayPath = "stay_path", calendarUrl = "calendar_url"
         case recap
+        case airportName = "airport_name", opening, liftTicket = "lift_ticket", liftTicketsPath = "lift_tickets_path"
+        case liftTicketLine = "lift_ticket_line", whereToStayPath = "where_to_stay_path", gearPath = "gear_path"
     }
 }
 
@@ -159,11 +169,21 @@ struct TripView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     hero(p)
                     if let r = p.recap { recap(p, r) }
-                    whosIn(p)
-                    if p.status == nil || changing { ask(p) }
-                    nextStep(p)
-                    if p.status != nil && !changing { answeredLine(p) }
-                    stay(p)
+                    if justMe(p) && !changing {
+                        // Just you: planning comes first, and the invite sits under it with one quiet line.
+                        planTheTrip(p)
+                        VStack(spacing: 10) {
+                            Text("Just you so far. Send the link and friends can join.").font(.subheadline).foregroundStyle(Brand.label)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            nextStep(p)
+                        }
+                    } else {
+                        whosIn(p)
+                        if p.status == nil || changing { ask(p) }
+                        nextStep(p)
+                        if p.status != nil && !changing && !justMe(p) { answeredLine(p) }
+                        planTheTrip(p)
+                    }
                     links(p)
                 }
                 .padding()
@@ -256,47 +276,52 @@ struct TripView: View {
         return "\(p.resort.name), \(p.dates): \(who) skied \(Units.vertical(r.totalVerticalM)) of vertical.\(r.rows.count > 1 ? lead : "")"
     }
 
-    private var mood: SkyMood {
-        guard let p = store.page else { return .cloudy }
-        let inches = p.forecastInches ?? 0
-        return inches >= 12 ? .storm : inches > 0 ? .snowing : (p.forecast ? .bluebird : .snowing)
-    }
+    // Planning, not powder (Justin 12/20): one calm sky, like the Plan tab.
+    private var mood: SkyMood { store.page == nil ? .cloudy : .bluebird }
+
+    // Only you in the crew so far: "You said: I'm in" says nothing new, so it waits until others join.
+    private func justMe(_ p: TripPage) -> Bool { p.goingMe == true && others(p).isEmpty && (p.goingUnnamed ?? 0) == 0 && p.waiting.isEmpty }
 
     // The snow for your dates and how long until you go.
     private func hero(_ p: TripPage) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Text("\(p.resort.name) · \(p.dates)".uppercased()).font(.caption.weight(.heavy)).tracking(1.2).foregroundStyle(Brand.label)
+                Text(p.dates.uppercased()).font(.caption.weight(.heavy)).tracking(1.2).foregroundStyle(Brand.label)
                     .lineLimit(1).minimumScaleFactor(0.8)
                 Spacer()
                 Text(p.countdown).font(.caption.weight(.heavy)).padding(.horizontal, 10).padding(.vertical, 5)
                     .background(.white, in: Capsule()).foregroundStyle(Brand.ink)
             }
             Text(p.crew.name).font(.largeTitle.weight(.heavy)).lineLimit(2).minimumScaleFactor(0.7)
-            HStack(alignment: .lastTextBaseline, spacing: 8) {
-                if p.forecast, let inches = p.forecastInches, inches > 0 {
-                    bigNumber("\(inches)″")
-                    Text("forecast for your dates").font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
-                } else if p.forecast {
-                    Text("No new snow in the forecast yet").font(.title3.weight(.bold))
-                } else if let pct = p.oddsPercent, let month = p.oddsMonth {
-                    bigNumber("\(pct)%")
-                    Text("of \(month) days get a powder day").font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
+            // Getting there and what it costs, then the snow as one plain line (the same as the Plan tab's trip card).
+            FlowLayout(spacing: 8, lineSpacing: 8) {
+                ForEach(facts(p), id: \.1) { symbol, text in
+                    Label(text, systemImage: symbol).font(.footnote.weight(.semibold)).foregroundStyle(.white)
+                        .padding(.horizontal, 10).padding(.vertical, 6)
+                        .background(.white.opacity(0.12), in: Capsule())
                 }
             }
-            if !p.forecast, let from = NativeAPI.dayFormatter.date(from: p.forecastFrom) {
-                Text("The live forecast for your dates starts \(from.formatted(.dateTime.month(.abbreviated).day())).")
-                    .font(.footnote).foregroundStyle(Brand.label)
-            }
+            Text(snowLine(p)).font(.footnote).foregroundStyle(Brand.label)
         }
         .padding(20)
         .glassCard(26)
     }
 
-    private func bigNumber(_ text: String) -> some View {
-        Text(text).font(.snowNumber(56))
-            .foregroundStyle(LinearGradient(colors: [.white, Brand.ice, Brand.snow], startPoint: .top, endPoint: .bottom))
-            .shadow(color: Brand.snow.opacity(0.35), radius: 16, y: 4)
+    private func facts(_ p: TripPage) -> [(String, String)] {
+        var list: [(String, String)] = []
+        if let code = p.resort.airport { list.append(("airplane", p.airportName.map { "Fly \(code), \($0)" } ?? "Fly \(code)")) }
+        if let o = p.opening { list.append(("calendar", o)) }
+        return list
+    }
+
+    private func snowLine(_ p: TripPage) -> String {
+        if p.forecast {
+            guard let v = p.forecastInches, v > 0 else { return "No new snow in the forecast for your dates yet." }
+            return "Snow forecast for your dates: \(v)″ of new snow."
+        }
+        let from = NativeAPI.dayFormatter.date(from: p.forecastFrom).map { " The live forecast starts \($0.formatted(.dateTime.month(.abbreviated).day()))." } ?? ""
+        if let pct = p.oddsPercent, let month = p.oddsMonth { return "In \(month), \(pct)% of days here get 1″ or more of new snow.\(from)" }
+        return "The snow forecast shows here 14 days before your trip.\(from)"
     }
 
     private func whosIn(_ p: TripPage) -> some View {
@@ -405,30 +430,54 @@ struct TripView: View {
                 Task { try? await Task.sleep(for: .seconds(2)); copied = false }
             } label: {
                 Label(copied ? "Copied" : "Copy trip link", systemImage: copied ? "checkmark" : "link")
-                    .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, 6)
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
             }
-            .glassButton()
+            .buttonStyle(.plain)
         }
     }
 
-    // Lodging and flights for the dates and group size, on our stay page (Stay22 turns those into paid links there).
-    private func stay(_ p: TripPage) -> some View {
-        Button { openStay(p) } label: {
-            HStack(spacing: 14) {
-                Image(systemName: "bed.double.fill").font(.title3).foregroundStyle(Brand.ink)
-                    .frame(width: 44, height: 44).background(.white, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Places to stay\(p.resort.airport != nil ? " and flights" : "")").font(.subheadline.weight(.bold)).foregroundStyle(.white)
-                    Text("\(p.dates) · for \(p.adults)").font(.subheadline).foregroundStyle(Brand.label)
+    // The trip checklist, like the Plan tab's: lodging and flights for the dates and group size on our stay page (Stay22
+    // turns those into paid links there), then the pages that price and pack the trip (gear links live on those pages).
+    private func planTheTrip(_ p: TripPage) -> some View {
+        var rows: [(String, String, String?, String, String)] = [ // symbol, title, detail, path, analytics key
+            ("bed.double.fill", "Places to stay\(p.resort.airport != nil ? " and flights" : "")", p.dates, p.stayPath, "stay")
+        ]
+        if let path = p.liftTicketsPath { rows.append(("ticket.fill", "Lift ticket prices", p.liftTicketLine, path, "lift_tickets")) }
+        if let path = p.whereToStayPath { rows.append(("map.fill", "Best areas to stay", PlanRows.whereToStay, path, "where_to_stay")) }
+        rows.append(("suitcase.fill", "Ski trip packing list", PlanRows.packing, "/guides/ski-trip-packing-list", "packing_list"))
+        rows.append(("snowflake", "What to wear skiing", PlanRows.wear, "/guides/what-to-wear-skiing", "what_to_wear"))
+        rows.append(("star.fill", "Gear reviewers like", PlanRows.gear, p.gearPath ?? "/guides/best-heated-socks", "gear"))
+        return VStack(alignment: .leading, spacing: 0) {
+            Text("Plan the trip").font(.caption.weight(.heavy)).textCase(.uppercase).foregroundStyle(Brand.label)
+                .padding(.bottom, 6)
+            ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
+                Button {
+                    if row.4 == "stay" { openStay(p) } else {
+                        Analytics.capture("plan_link_tapped", ["resort": p.resort.slug, "from": "trip", "link": row.4])
+                        AppShell.openWeb(row.3)
+                    }
+                } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: row.0).frame(width: 22).foregroundStyle(index == 0 ? .white : Brand.label)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(row.1).font(.subheadline.weight(index == 0 ? .bold : .semibold)).foregroundStyle(.white)
+                            if let d = row.2 { Text(d).font(.caption).foregroundStyle(Brand.label) }
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(index == 0 ? .white : Brand.muted)
+                    }
+                    .padding(.vertical, 10)
+                    .padding(.horizontal, index == 0 ? 12 : 0)
+                    .background(index == 0 ? .white.opacity(0.14) : .clear, in: RoundedRectangle(cornerRadius: 14))
+                    .padding(.bottom, index == 0 ? 6 : 0)
+                    .contentShape(Rectangle())
                 }
-                Spacer()
-                Image(systemName: "chevron.right").font(.footnote.weight(.bold)).foregroundStyle(Brand.label)
+                .buttonStyle(.plain)
+                if index > 0 && index < rows.count - 1 { Divider().overlay(.white.opacity(0.1)) }
             }
-            .padding(14)
-            .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
-        .glassCard(20)
+        .padding(.horizontal, 16).padding(.vertical, 12)
+        .glassCard(22)
     }
 
     private func links(_ p: TripPage) -> some View {
