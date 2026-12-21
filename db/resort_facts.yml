@@ -656,9 +656,9 @@ resorts:
       Dec 26-30, Jan 16-17, Feb 13-14)
     pass_source: https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date: 2026-12-11
-    opening_status: delayed
-    opening_source: https://www.dcski.com/resorts/snowshoe
+    opening_date: 2026-12-18
+    opening_status: opened
+    opening_source: https://www.dcski.com/articles/1885
   grand-targhee:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; 2 days on Mountain Collective
@@ -693,8 +693,8 @@ resorts:
       across RCR resorts on Epic Pass; not on Epic Local'
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx
     other_passes: []
-    opening_date: 2026-12-11
-    opening_status: delayed
+    opening_date: 2026-12-19
+    opening_status: opened
     opening_source: https://kickinghorseresort.com/winter-hours/
   lake-louise:
     pass: ikon
@@ -1077,7 +1077,7 @@ resorts:
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date: 2026-12-04
+    opening_date: 2026-12-23
     opening_status: delayed
     opening_source: https://www.skinh.com/conditions
   pats-peak:
@@ -1126,7 +1126,7 @@ resorts:
     other_passes:
     - indy
     opening_date: 2026-12-19
-    opening_status: delayed
+    opening_status: opened
     opening_source: https://www.greekpeak.net/hours-of-operation
   lutsen-mountains:
     pass: ikon
@@ -1300,8 +1300,8 @@ resorts:
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date: 2026-12-05
-    opening_status: delayed
+    opening_date: 2026-12-20
+    opening_status: opened
     opening_source: https://www.mtspokane.com/
   49-degrees-north:
     pass: independent
@@ -1583,8 +1583,8 @@ resorts:
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date: 2026-12-18
-    opening_status: delayed
+    opening_date: 2026-12-19
+    opening_status: opened
     opening_source: https://mtseymour.ca/the-mountain/hours-of-operation
   silverstar:
     pass: ikon
@@ -2069,7 +2069,7 @@ resorts:
     pass_note: Independent. Not a Vail Resorts (Epic) mountain
     pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
-    opening_date: 2026-12-12
+    opening_date: 2026-12-26
     opening_status: delayed
     opening_source: https://plattekill.com/
   song-mountain:
@@ -2174,7 +2174,7 @@ resorts:
     pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
     opening_date: 2026-12-19
-    opening_status: delayed
+    opening_status: opened
     opening_source: https://www.christiemountain.com/
   mountain-top-at-grand-geneva:
     pass: independent
@@ -2214,7 +2214,7 @@ resorts:
     pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
     opening_date: 2026-12-19
-    opening_status: delayed
+    opening_status: opened
     opening_source: https://www.showdownmontana.com/
   sandia-peak:
     pass: independent

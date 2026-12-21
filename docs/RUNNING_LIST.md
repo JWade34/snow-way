@@ -1,6 +1,6 @@
 # SnowWay running list: everything we should do
 
-**Updated 2026-12-14.** One list for the season, in priority order. Claude updates it after every session.
+**Updated 2026-12-21.** One list for the season, in priority order. Claude updates it after every session.
 Owner: **J** = Justin, **C** = Claude. Step-by-step instructions for Justin's items stay in `docs/JUSTIN_TODO.md`.
 The why behind most items: `docs/marketing/2026-12-growth-plan.md`.
 
@@ -10,6 +10,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 
 ## Now (this week)
 - **State page storm box moved up 12/19 (C, done).** On every /ski-resorts/<state> page the storm alert box now sits right after the "by the numbers" picks, before the long table (phone: Washington 2,401px to 1,488px, Lake Tahoe 2,456px to 1,658px). Judge signups from these pages around 12/29 (PostHog `email_signup` with form_target alert-form).
+- **Opening status sweep 12/21 (C, done).** All 25 "delayed" resorts rechecked on official sites. Opened: Snowshoe 12/18, Mt. Spokane 12/20, Kicking Horse, Greek Peak, Mount Seymour, Christie, Showdown 12/19. New dates: Gunstock 12/23, Plattekill 12/26. Still delayed (confirmed): Blue Mountain Ontario, Eaglecrest. Open now but no opening date found, so still shown as delayed: Mad River Glen, Windham, Pats Peak, McIntyre ("reopen 12/23"), Lost Valley, Sapphire Valley, Bluewood, SilverStar. Not fetchable (bot wall): Mount Snow, Sunlight. Next: find dates for those (DCSki, skivermont.com opening dates, resort socials) so their pages stop saying "delayed".
 - **Opening status fix 12/18 (C, done).** Mt. Hood Meadows set to opened 12/12 (Sandy Post 12/15). Open question: Timberline is listed as opened 12/5 (timberlinelodge.com), but Sandy Post says it opened 12/12. Recheck Timberline when its conditions page shows an opening date. Mt. Spokane and Eaglecrest still not open as of 12/18.
 - **Measured new snow, follow-ups (12/12).** Shipped 6f3d081: hourly SNOTEL gains drive "last 24/48 hours" and the 5 AM alert (model said 0.7" at Vail, board said 7"). Next: (1) home page list shipped 12/12 with Justin's OK; (2) 13 resorts on SNOTEL aren't approved stations yet, and Breckenridge and Keystone have none, so find stations for them; (3) East resorts use NOAA co-op daily reports, not hourly; (4) /where-is-it-snowing's "just fell" list now uses measured numbers through Resort.recent_totals (no template edit, so the 12/15 measurement isn't touched).
 
