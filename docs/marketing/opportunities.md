@@ -172,3 +172,52 @@ for small sites). **Ski newsletters taking tool submissions** (none found). **Wi
 **TikTok and Shorts storm clips** (only general benchmarks, TikTok 3.4% engagement per Dash Social; recurring time cost,
 and Instagram brought 0 visits in 10 days). **Ski Facebook groups and Discords, open posting** (sizes from a third-party
 directory, rules unknown; Reddit-style ban risk). **r/skiing wiki tools list** (could not fetch, not verified).
+
+## Push scorecard (Monday review 12/21)
+
+Checkpoint 2: 114 of 400, missed by 286. 12/14 was about 100 clean (121 minus the 21 bot crews), so +14 in 7 days,
+2 a day. 1,000 by 12/31 needs 89 a day. Sources: loop.json 05:30 MT 12/21 (App Store data through 12/17),
+PostHog 342148 (Denver days), jm Gmail.
+
+| Push | Started | Result (the number that decides it) | Call |
+|---|---|---|---|
+| **Google search** | ongoing | Search Console 0 clicks and 281 impressions in the 7 days to 12/20, vs 220 and 55,080 the 7 before. PostHog Google visitors 3 in 7 days | **Incident, wait.** Prune judged from 12/22. Search Console > Pages is the first check |
+| **Bing and its partners** | 12/10 | 84 people in 7 days (Bing 57, Yahoo 14, DuckDuckGo 11, Ecosia 2) vs 3 from Google. Bing 1,001 pages indexed, 83 clicks in 28 days. But the daily submit sent 0 again (5th time) | **Keep, fix the submit.** Proposal 32 |
+| **ChatGPT** | ongoing | Visitors tagged utm_source=chatgpt.com by day: 56 (12/14), 18 (12/17), 31 (12/20). 467 in 14 days. Recovering | **Keep, lean in.** #24 boxes |
+| AI citations | 12/6 | 12/20: 33 of 317 answers cite us (10%, was 8% on 12/13). Perplexity 28 of 54 (was 17), ChatGPT 2 (was 7), Claude 3, Google's three engines 0 | Keep. ChatGPT citations fell while ChatGPT visits held |
+| Quality backlinks | 12/3 | 8 (6 on 12/13). New: mountaincars.com, sheepnav.com. 83 domains in all | Keep |
+| Press, daily (about 45 sent 12/13 to 12/20) | 12/13 | 1 reply (polite thanks), 0 stories or links found. Tracked visits in 14 days: KBOI 2, KATU 1, Sandy Post 1, KNDU 1 | **Keep to 12/31** (Justin's daily ask), storm-tied only. If 0 coverage by 12/31, propose cutting to 3 a week |
+| White Christmas TV (#13, 14 + 14 follow-ups) | 12/11 | 0 replies. 2 visits (KBOI) | **Stop** (stop rule 12/21 met). No more touches |
+| Widget pitches (19 + follow-ups) | 12/8 | 0 replies in 13 days | Close 12/23 as planned |
+| App lists and rental widgets (9 + 9 follow-ups) | 12/12 | 0 replies, 1 auto-reply (Mitch Tobin, out to 1/4) | **Close.** Last touch sent 12/19 |
+| Instagram cards | 12/8 | 1 visit from "ig" in 14 days, 0 on any tip campaign | Drop fully 12/24 if still 0 (rule from 12/17) |
+| Product Hunt | 12/16 | 14 visitors in 14 days, 0 signups | Dropped 12/17. The listing stays |
+| Email signups | ongoing | 43 (+4 in 7 days). 2 of the 4 came from Canadian resort pages (Blue Mountain, Mont-Sainte-Anne) | Keep. Proposal 33 |
+| Crews | 12/8 | 4 new crews in 7 days, 2 joins on 12/20, 0 from invite links | #1 invite step still the fix |
+| iPhone | 12/8 | 38 first downloads (+6 in 7 days). 1 US rating (Apple lookup 12/21; 0 on 12/11) | Keep. Proposal 34 |
+| Affiliate, inline box | 12/16 | 12 clicks in 7 days (9 the week before) | Keep |
+| Qwoted (#21) | 12/14 | Not approved. 12/19 and 12/20 digests: nothing that fits | Hold |
+
+## Proposed 2026-12-21 (Monday review)
+
+Scouted 7. Five are proposals; two were checked and left out.
+
+| # | Idea | How it works | Evidence | Expected result (math) | Cost | Status |
+|---|---|---|---|---|---|---|
+| 32 | **IndexNow for every changed page, not just forecasts** | The daily Bing URL submit hits "daily quota already used" (sent 0 on 5 of the last 8 days). IndexNow has no such cap: one POST takes up to 10,000 URLs, and Bing, Yandex and others share it. Send every page we change each day (and the prune's noindex pages once, so Bing drops them too). Page routine work through focus.md, no page change. | IndexNow docs: "You can submit up to 10,000 URLs per post" (https://www.indexnow.org/documentation, fetched 12/21). Bing and its partners sent 84 people in 7 days vs 3 from Google (PostHog). loop.json `indexnow_forecasts_sent_on` is null today. | No data on lift. Test: 14 days. Measure Bing pages in index (1,001) and Bing clicks (83 in 28 days). Keep if either grows faster than the last 14 days (826 to 1,001 pages). | Claude, 1 routine session. Justin: 0 min | proposed |
+| 33 | **Canada press and clubs on storm days** | Add BC, Alberta, Ontario and Quebec outlets to press-targets.md, pitched on storm days like the US list. Today Mount Washington (BC) leads North America with 42.2" in 7 days. | 2 of the 4 signups last week came from Canadian resort pages (loop.json `signups_last_week`). /resorts/blue-mountain-ontario is #7 of ChatGPT's landing pages (21 visits in 28 days). Canadian pitch results: no data. | Test: 5 pitches by 12/31, same rules as US press. Measure replies and utm visits. Stop if 0 replies by 1/10. | Claude drafts. Justin: 5 min | proposed (1 drafted today as the first test, Justin sends or skips) |
+| 34 | **Ask for an App Store rating at a second happy moment** | The iPhone app asks for a rating only after a tracked ski day (TrackView). Add the same Apple prompt after a powder alert is opened or a crew join, where Apple's limit allows. Same on Android (AppReview.kt). App change, so Justin approves and it ships with the next build. | 1 US rating (Apple lookup, 12/21). Apple: "You can prompt for ratings up to three times in a 365-day period" (https://developer.apple.com/app-store/ratings-and-reviews/). 29 app push devices (loop.json). | No data on prompt rate. Test: 1 build. Measure US rating count 14 days after release. Ratings also unlock star ratings on /app (already coded). | Claude, part of the next build. Justin: 0 min beyond the release | proposed |
+| 35 | **New Year crew ask in the Thursday 12/24 email** | One short block in the Thursday report: "Skiing with friends over New Year or MLK? Start a crew" with the crew link. The list already gets the Thursday email, so nothing new to set up. | 43 subscribers (loop.json). 2 crew joins 12/20 (PostHog), so holiday groups are forming. Our email open and click rates: no data shown yet. | Test: 1 email. Measure crew_created with utm_source=newsletter by 12/31. At most a few crews, each 2 to 6 people. | Claude drafts the block. Justin: 2 min to OK | proposed |
+| 36 | **Close the dead lanes, move the time to storm press and Bing** | White Christmas TV, app lists and rental widgets get no more touches. The widget lane closes 12/23. That frees about 9 drafts a day of review time. | 0 replies from 28 White Christmas emails, 18 app list and rental emails, 19+ widget emails (tracker). | Saves Justin about 10 minutes a day. | 0 | proposed (needs only an OK) |
+
+Checked 12/21 and left out: **YouTube creators who link us** (6 visits from youtube.com in 30 days, but the referrer
+shows no video, so we can't find who). **Facebook shares** (about 15 visits in 30 days spread over 12 pages; organic,
+nothing to pitch).
+
+## Open opportunities, ranked 12/21 (people per hour of Justin's time)
+1. #36 close dead lanes (0 min, saves time). 2. #32 IndexNow (0 min, Bing is our only growing search source).
+3. #35 New Year crew ask (2 min). 4. #24 calendar box on ChatGPT pages (0 min, approval pages only). 5. #1 crew invite
+step (0 min, build). 6. #34 rating prompt (next build). 7. #33 Canada press (5 min). 8. #31 App Store MLK nomination
+(due by about 1/1). 9. #26 ski club councils. 10. #29 ski podcasts. 11. #27 Ski Moms. 12. #28 Women Who Ski.
+13. #30 SkiTalk. 14. #21 Qwoted (no fitting requests in 3 digests). 15. #22 Featured. 16. #25 ChatGPT app.
+Dropped or closed: #3 Product Hunt, #13 White Christmas TV, widget lane (12/23), app lists and rental widgets.

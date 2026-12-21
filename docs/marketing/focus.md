@@ -1,7 +1,7 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10.
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10.
 
 ## Why
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
@@ -70,6 +70,14 @@ day) and a live `site:snowway.app` search, before anything else. PostHog Google 
 1,335, up from 1,307 on 12/18). Total visitors about 103 a day, flat. Bing submit sent 0 again, fourth time. Bing
 itself is growing: 988 pages in its index (826 on 12/15), 5,758 impressions and 79 clicks in 28 days.
 
+**12/21 update (Monday review):** Google is at zero. GSC (loop.json `focus_clicks.all`, through 12/20): last 7 days 0
+clicks and 281 impressions vs 220 and 55,080, position 41.4. PostHog Google visitors: 3 in 7 days. The prune check
+starts tomorrow (12/22): Search Console > Pages (indexed count by day since 12/8), then a live `site:snowway.app`.
+**Bing and its partners now send far more than Google:** 84 people in 7 days (Bing 57, Yahoo 14, DuckDuckGo 11,
+Ecosia 2) vs 3 from Google (PostHog referrers). Bing has 1,001 pages indexed. **ChatGPT is recovering:** visitors with
+utm_source=chatgpt.com by Denver day 12/17 18, 12/18 19, 12/19 27, 12/20 31 (56 on 12/14). Use utm_source, not the
+referrer domain, for ChatGPT from now on: the referrer catches only about 1 in 10.
+
 ## Carried into week 2 (12/15 to 12/21), in order, after #0
 1. **Powder calendar signup box high on the top ChatGPT landing pages.** The calendar box brought 6 of the last 10
    signups (PostHog). Pages, by ChatGPT visits in 28 days: /where-is-it-snowing (32),
@@ -82,6 +90,11 @@ itself is growing: 988 pages in its index (826 on 12/15), 5,758 impressions and 
    /things-to-do-in-lake-tahoe-in-winter 20, /lake-tahoe-snow-forecast 19, /resorts/snowshoe 19,
    /guides/gifts-for-skiers 18, /resorts/cataloochee 18. Do /wrightwood-snow-forecast, /resorts/beech-mountain,
    /lake-tahoe-snow-forecast and /resorts/snowshoe first if the box is not in the first third.
+   **12/21 re-rank (loop.json `ai.top_pages_28d`):** /wrightwood-snow-forecast 45, /where-is-it-snowing 35,
+   /resorts/beech-mountain 28, /lake-tahoe-snow-forecast 25, /things-to-do-in-park-city-in-winter 23, /resorts/snowshoe 22,
+   /resorts/blue-mountain-ontario 21 (new, and it brought a signup last week), /things-to-do-in-breckenridge-in-winter 19,
+   /snowmobile-rentals/winter-park 18, /donner-pass-snow-forecast 18. Same order of work: Wrightwood, Beech, Lake Tahoe,
+   Snowshoe, then Blue Mountain.
 2. **Signup box on the 5 pages with the most search clicks and zero signups:** /when-do-ski-pass-prices-go-up,
    /best-places-to-ski-in-december, /ikon-pass-resorts, /best-places-to-ski-in-february,
    /best-places-to-ski-in-january. Several are `blocked` (a change is being measured); do the ones that are not.
@@ -106,6 +119,9 @@ itself is growing: 988 pages in its index (826 on 12/15), 5,758 impressions and 
    try moving the job later in the day.
    **12/17:** back to `sent: 0`, "Bing daily quota already used" at 5:30 MT (12/14 sent 45, 12/15 sent 97). Same
    pattern as 12/12. Look for a second submitter (IndexNow forecasts also ran 12/17) before moving the time.
+   **12/21:** sent 0 again ("daily quota already used"), the 5th time in 8 days. Bing is now our main search source (see
+   #0), so this matters more than it did. Find what uses the quota first (config/recurring.yml, any other job calling
+   the Bing URL API). Proposal 32 (IndexNow for all changed pages) waits on Justin.
 
 8. **21 crews in one hour (new 12/12, check before anything else counts on it).** PostHog: 21 `crew_created` on
    12/11 between 3 and 4pm CT, all from `snowway-server`, platform Website, 21 different ids, almost no app or page
@@ -133,6 +149,10 @@ itself is growing: 988 pages in its index (826 on 12/15), 5,758 impressions and 
    Press today points to /ski-resorts/lake-tahoe and /resorts/bear-valley. /ski-resorts/lake-tahoe has the storm alert
    box near the top (checked 12/20). On /resorts/bear-valley the first box after the answer is the Amazon gifts row;
    check a signup box also sits in the first third.
+   **12/21:** the storm spreads. /where-is-it-snowing 12:05 AM MT: Mount Washington (BC) 42.2" leads North America,
+   Sugar Bowl 35.5", Boreal 34.1", Mt. Baker 31.5", Palisades 30.8", Mt. Hood Meadows 30.4" (22" in the last 48h),
+   Mt. Bachelor 30.2". Today's press points to /resorts/mount-washington-alpine-resort, /resorts/mt-bachelor,
+   /resorts/bridger-bowl and /resorts/hoodoo; check the signup box sits in the first third on each.
 
 11. **Black Ops Valdez new prices (new 12/15, small, do today).** The operator emailed 12/14 asking us to update
    /snowmobile-rentals/valdez. Their own site shows the same prices (checked 12/15):

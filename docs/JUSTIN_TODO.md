@@ -1,18 +1,18 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
-## Today (from the growth lead, Sun 12/20)
+## Today (from the growth lead, Mon 12/21, review)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-20.md, also in jm Drafts).
-Goal: 111 of 1,000 (+2; App Store data through 12/17). Checkpoint 2 (400 by 12/21) will be missed; 12/31 needs 81 a day. Doing about 2 a day.
-**Google is gone:** 1 Search Console click and 486 impressions in 7 days, vs 295 and 69,230. Looks like pages leaving the index. **Storm:** Sierra for Christmas weekend, Sugar Bowl 37.6", Bear Valley 37.3".
-- [ ] **Send the 3 drafts in jm Drafts (5 min).** KCRA newsroom ("Tahoe: Sugar Bowl has 37.6 inches..."; Heather Waldman's auto-reply pointed there), myMotherLode ("Bear Valley: 37 inches..."; opens "Hi B.J. and team", his byline is from last season, so make it "Hi team" if you'd rather), KTVN's Jackson Chastain ("Tahoe resorts: 30-plus inches...").
-- [ ] **Search Console > Indexing > Pages (5 min).** Tell Claude the indexed count and whether it drops after 12/12. That decides the Monday review.
-- [ ] **Post the Sunday card (5 min).** Image: https://snowway.app/social/tip.png?slug=kids-stay-warm . Link: https://snowway.app/guides/kids-ski-gear?utm_source=instagram&utm_medium=social&utm_campaign=tip-1220
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-21.md, also in jm Drafts).
+Goal: 114 of 1,000 (+3; App Store data through 12/17). Checkpoint 2 (400) missed by 286. 12/31 needs 89 a day. Doing about 2 a day.
+**Google is at zero** (0 clicks in 7 days). **Bing, Yahoo and DuckDuckGo sent 84 people in 7 days**, Google 3. **ChatGPT is recovering** (31 on 12/20). **Storm:** Mount Washington (BC) #1 in North America at 42.2", Mt. Bachelor 30.2", Hoodoo 28.7".
+- [ ] **Send the 3 drafts in jm Drafts (5 min).** Comox Valley Record ("Mount Washington leads North America..."), Bend Bulletin ("Re: Mt. Bachelor snow forecast this week", follow-up in the thread), Statesman Journal ("Hoodoo: 28.7 inches..."; address from a syndicated copy of Zach Urness's story, skip it if it looks off).
+- [ ] **Search Console > Indexing > Pages (5 min).** Tell Claude the indexed count and whether it drops after 12/12. The prune check starts 12/22.
+- [ ] **Approve or skip proposals 32 to 36 (5 min)** in docs/marketing/opportunities.md: IndexNow for Bing, Canada press, a second App Store rating prompt, a New Year crew ask in Thursday's email, closing the dead lanes.
 - [ ] **Google Play: new icon and 2.1.0 upload (from 12/12, about 5 min; rebuilt 12/20 with the new planning-focused Plan tab).** Play Console > Store presence > Main store listing > App icon: `docs/store-assets/play-icon-512.png`. Then upload `mobile/android/app/build/outputs/bundle/release/app-release.aab` to Production. Or tell Claude to do both in Chrome.
-- [x] Sent 12/19: 9 last-touch follow-ups (2 app lists, 7 rental lodges) and 3 storm pitches (Yakima Herald, KCRA 3, SFGate).
+- [x] Sent 12/20: 3 Sierra storm pitches (KCRA newsroom, myMotherLode, KTVN). No replies yet.
 
 ## Do now (highest payoff first)
 - [ ] **Next iPhone build: includes the new Plan tab (12/20).** Planning facts and a trip checklist instead of powder numbers. Code is in main; Claude archives and submits when you say go (run docs/app-store-submit-checklist.md first).

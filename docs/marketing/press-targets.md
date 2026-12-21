@@ -58,7 +58,7 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 30 | Star Tribune (outdoors) | Minnesota | /ski-resorts-near/minneapolis | open |
 | 31 | Detroit Free Press / MLive Detroit | Michigan | /ski-resorts-near/detroit | open |
 | 32 | Chicago Tribune / Block Club (travel) | Illinois | /ski-resorts-near/chicago | open |
-| 33 | Bozeman Daily Chronicle | Montana | /ski-resorts-near/bozeman | open |
+| 33 | Bozeman Daily Chronicle | Montana | /ski-resorts-near/bozeman | open. 12/21 lead: Leah Veress, lveress@dailychronicle.com (author box on her 12/11 Bridger Bowl opening story). Wait for a Bridger storm (2.3" in 7 days on 12/21) |
 | 34 | Idaho Statesman | Idaho | /ski-resorts-near/boise | open. 12/19: McClatchy site blocks our tools; needs a browser look |
 | 35 | Albuquerque Journal / Santa Fe New Mexican | New Mexico | /ski-resorts-near/albuquerque-santa-fe | open |
 
@@ -67,15 +67,17 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 39 | Columbia Gorge News (Hood River) | Oregon | /ski-resorts/oregon | sent 12/17 (Trisha W., managing editor) |
 | 40 | Anchorage Daily News | Alaska | /resorts/alyeska | sent 12/17 (Bella Biondini) |
 | 41 | Juneau Independent | Alaska | /resorts/eaglecrest | sent 12/17 (Mark Sabbatini). Juneau Empire's newsroom moved here in 2025 |
-| 42 | KATU Portland (Avery Elowitt, weather) | Oregon | /ski-resorts/oregon | drafted 12/18 |
-| 43 | Sandy Post (Christopher Keizur, via news@) | Oregon | /ski-resorts/oregon | drafted 12/18 |
-| 44 | NBC Right Now / KNDU Tri-Cities (Mark Rattner, via news@kndu.com) | Washington | /ski-resorts/washington | drafted 12/18 |
+| 42 | KATU Portland (Avery Elowitt, weather) | Oregon | /ski-resorts/oregon | sent 12/18 |
+| 43 | Sandy Post (Christopher Keizur, via news@) | Oregon | /ski-resorts/oregon | sent 12/18 |
+| 44 | NBC Right Now / KNDU Tri-Cities (Mark Rattner, via news@kndu.com) | Washington | /ski-resorts/washington | sent 12/18 |
 | 45 | Elkhorn Media Group (Griffin Beach, Bluewood stories 12/10 and 12/15) | WA/OR | /ski-resorts/washington | open. 12/18: no email printed (phones only, elkhornmediagroup.com/contact) |
 | 46 | East Washingtonian (Dayton, Bluewood) | Washington | /ski-resorts/washington | open. 12/18: editorial email hidden by Cloudflare; needs a browser look |
 | 47 | Yakima Herald-Republic (Luke Thompson, White Pass) | Washington | /ski-resorts/washington | sent 12/19 |
 | 48 | The News Tribune, Tacoma (Crystal) | Washington | /ski-resorts/washington | open. 12/19: McClatchy site blocks our tools; needs a browser look |
-| 49 | myMotherLode / Clarke Broadcasting, Sonora (Bear Valley, Dodge Ridge) | California | /resorts/bear-valley | drafted 12/20 (news@csbroadcasting.com) |
-| 50 | KTVN 2 News Reno (Jackson Chastain, weather) | Tahoe | /ski-resorts/lake-tahoe | drafted 12/20 |
+| 49 | myMotherLode / Clarke Broadcasting, Sonora (Bear Valley, Dodge Ridge) | California | /resorts/bear-valley | sent 12/20 (news@csbroadcasting.com) |
+| 50 | KTVN 2 News Reno (Jackson Chastain, weather) | Tahoe | /ski-resorts/lake-tahoe | sent 12/20 |
+| 51 | Comox Valley Record (Marc Kitteringham, Mount Washington) | British Columbia | /resorts/mount-washington-alpine-resort | drafted 12/21 (first Canada test, proposal 33) |
+| 52 | Statesman Journal, Salem (Zach Urness, outdoors; Hoodoo) | Oregon | /resorts/hoodoo | drafted 12/21 (email seen on Yahoo's syndicated copy of his 12/1 story; statesmanjournal.com blocks our tools) |
 | 38 | Wenatchee World | Washington | /resorts/stevens-pass | sent 12/16 (Nathan Eshelman, ncwlife.com address) |
 
 ## B. Pitched in November, no reply: one Globe-proof follow-up each
