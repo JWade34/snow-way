@@ -65,6 +65,7 @@ class CrewTripsTest < ActionDispatch::IntegrationTest
     # The trip's planning facts, like the Plan tab: the airport, and the pages that book and pack the trip.
     body = response.parsed_body
     assert body["airport_name"].present?
+    assert_match(/\AUp to \$\d+ at the window/, body["lift_ticket_line"])
     assert_match %r{\A/resorts/vail/stay\?}, body["stay_path"], "stay_path stays the lodging search"
     assert_match %r{\A/guides/}, body["gear_path"]
   end

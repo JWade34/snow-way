@@ -99,7 +99,8 @@ class TripsController < ApplicationController
       calendar_url: trip_calendar_url(@trip.token, host: "snowway.app", protocol: "https"),
       recap: native_recap,
       airport_name: facts[:airport_name], opening: facts[:opening], lift_ticket: facts[:lift_ticket],
-      lift_tickets_path: facts[:lift_tickets_path], where_to_stay_path: facts[:stay_path], gear_path: TripFacts.gear_path
+      lift_tickets_path: facts[:lift_tickets_path], lift_ticket_line: facts[:lift_ticket_line],
+      where_to_stay_path: facts[:stay_path], gear_path: TripFacts.gear_path
     }
   end
 
