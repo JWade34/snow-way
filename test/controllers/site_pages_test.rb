@@ -11,8 +11,8 @@ class SitePagesTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "sitemap lists every indexable page" do
-    get "/sitemap.xml"
+  test "sitemap-all lists every indexable page (Bing; Google gets only the core)" do
+    get "/sitemap-all.xml"
     SitePages.all_paths.each { |path| assert_includes response.body, "<loc>#{SitePages.url(path)}</loc>" }
   end
 

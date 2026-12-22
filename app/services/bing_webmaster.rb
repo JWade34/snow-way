@@ -52,6 +52,14 @@ class BingWebmaster
     true
   end
 
+  # Tells Bing about a sitemap (SubmitFeed). Bing gets /sitemap-all.xml: every indexable page, not only Google's core.
+  def submit_feed(feed_url)
+    uri = URI("#{API}/SubmitFeed?apikey=#{ENV.fetch("BING_WEBMASTER_API_KEY")}")
+    response = Net::HTTP.post(uri, { siteUrl: SITE, feedUrl: feed_url }.to_json, "Content-Type" => "application/json; charset=utf-8")
+    raise "Bing SubmitFeed HTTP #{response.code}: #{response.body.to_s.truncate(200)}" unless response.is_a?(Net::HTTPSuccess)
+    true
+  end
+
   private
 
   def date(value)

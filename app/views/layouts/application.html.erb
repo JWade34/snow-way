@@ -62,6 +62,8 @@
             "knowsAbout" => [ "Skiing", "Snowboarding", "Ski resorts", "Snow forecasting", "Ski trip planning" ] }
         ] }) %>
     <meta name="robots" content="<%= content_for?(:robots) ? yield(:robots) : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" %>" />
+    <%# Google sees only the core pages (GoogleCore); Bing and the AI engines still index the rest. -%>
+    <% if !content_for?(:robots) && !GoogleCore.include?(request.path) %><meta name="googlebot" content="noindex, follow" /><% end %>
     <link rel="alternate" type="text/plain" href="https://snowway.app/llms.txt" title="LLM-friendly site index" />
     <link rel="alternate" type="text/plain" href="https://snowway.app/llms-full.txt" title="LLM-friendly full data" />
     <link rel="alternate" type="application/atom+xml" href="https://snowway.app/feed.xml" title="SnowWay powder reports and guides" />

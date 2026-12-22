@@ -30,7 +30,7 @@ class HighwaysTest < ActionDispatch::IntegrationTest
         Highway.all.each { |hw| assert_select "a[href='#{hw.path}']" }
       end
     end
-    get "/sitemap.xml"
+    get "/sitemap-all.xml"
     assert_includes response.body, "/i-80-road-conditions"
     get "/llms.txt"
     assert_includes response.body, "/i-90-road-conditions"

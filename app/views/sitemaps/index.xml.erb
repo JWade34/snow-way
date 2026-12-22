@@ -1,34 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<%# /sitemap.xml (Google, robots.txt) lists only GoogleCore pages; /sitemap-all.xml lists every indexable page (Bing). -%>
 <%# lastmod only where it is true: forecast pages change daily; pages without a real change date leave it out (SitePages.fresh_paths). -%>
 <% (SitePages.static_paths + ChristmasTown.all.map(&:path) + [ "/mountain-pass-weather" ] + SnowPlace.searchable.map(&:path) + Highway.all.map(&:path) + SitePages.optional_paths + SitePages.region_paths + SitePages.hub_paths + SitePages.comparison_paths + SitePages.month_paths + SitePages.travel_paths + SitePages.trip_route_paths + SitePages.closest_paths).each do |path| %>
-  <url><loc><%= SitePages.url(path) %></loc><% if SitePages.fresh_paths.include?(path) %><lastmod><%= @latest.iso8601 %></lastmod><% end %></url>
+  <% next if @core_only && !GoogleCore.include?(path) %><url><loc><%= SitePages.url(path) %></loc><% if SitePages.fresh_paths.include?(path) %><lastmod><%= @latest.iso8601 %></lastmod><% end %></url>
 <% end %>
 <% @resorts.each do |resort| %>
+<% if !@core_only || GoogleCore.include?("/resorts/#{resort.slug}") %>
   <url><loc><%= SitePages.url("/resorts/#{resort.slug}") %></loc><lastmod><%= (@forecast_updated[resort.id] || resort.updated_at).to_date.iso8601 %></lastmod></url>
-<% if resort.best_time_in_search? %>
+<% end %>
+<% if resort.best_time_in_search? && (!@core_only || GoogleCore.include?("/resorts/#{resort.slug}/best-time-to-ski")) %>
   <url><loc><%= SitePages.url("/resorts/#{resort.slug}/best-time-to-ski") %></loc><lastmod><%= [ resort.updated_at.to_date, SitePages::RESORT_SUBPAGES_CHANGED_ON ].max.iso8601 %></lastmod></url>
 <% end %>
 <% end %>
 <% SitePages.lodging_paths(@resorts).each do |path| %>
-  <url><loc><%= SitePages.url(path) %></loc><lastmod><%= SitePages::RESORT_SUBPAGES_CHANGED_ON.iso8601 %></lastmod></url>
+  <% next if @core_only && !GoogleCore.include?(path) %><url><loc><%= SitePages.url(path) %></loc><lastmod><%= SitePages::RESORT_SUBPAGES_CHANGED_ON.iso8601 %></lastmod></url>
 <% end %>
 <% SitePages.report_paths.each do |path| %>
-  <url><loc><%= SitePages.url(path) %></loc><lastmod><%= path.split("/").last %></lastmod></url>
+  <% next if @core_only && !GoogleCore.include?(path) %><url><loc><%= SitePages.url(path) %></loc><lastmod><%= path.split("/").last %></lastmod></url>
 <% end %>
 <% SitePages.night_skiing_paths.each do |path| %>
-  <url><loc><%= SitePages.url(path) %></loc><lastmod><%= NightSkiing.checked_on.iso8601 %></lastmod></url>
+  <% next if @core_only && !GoogleCore.include?(path) %><url><loc><%= SitePages.url(path) %></loc><lastmod><%= NightSkiing.checked_on.iso8601 %></lastmod></url>
 <% end %>
 <% SitePages.snowmobile_paths.each do |path| %>
-  <url><loc><%= SitePages.url(path) %></loc><lastmod><%= SnowmobileTown.checked_on.iso8601 %></lastmod></url>
+  <% next if @core_only && !GoogleCore.include?(path) %><url><loc><%= SitePages.url(path) %></loc><lastmod><%= SnowmobileTown.checked_on.iso8601 %></lastmod></url>
 <% end %>
 <% SitePages.bike_park_paths.each do |path| %>
-  <url><loc><%= SitePages.url(path) %></loc><lastmod><%= BikePark.checked_on.iso8601 %></lastmod></url>
+  <% next if @core_only && !GoogleCore.include?(path) %><url><loc><%= SitePages.url(path) %></loc><lastmod><%= BikePark.checked_on.iso8601 %></lastmod></url>
 <% end %>
 <% GuideTopic.all.each do |t| %>
+<% next if @core_only && !GoogleCore.include?("/guides/#{t.slug}") %>
   <url><loc><%= SitePages.url("/guides/#{t.slug}") %></loc><lastmod><%= t.guides.map(&:updated_on).max&.iso8601 || "2026-11-05" %></lastmod></url>
 <% end %>
 <% Guide.all.each do |g| %>
+<% next if @core_only && !GoogleCore.include?("/guides/#{g.slug}") %>
   <url><loc><%= SitePages.url("/guides/#{g.slug}") %></loc><lastmod><%= g.updated_on.iso8601 %></lastmod></url>
 <% end %>
 </urlset>
