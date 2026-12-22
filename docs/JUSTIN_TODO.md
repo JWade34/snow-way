@@ -1,18 +1,17 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
-## Today (from the growth lead, Mon 12/21, review)
+## Today (from the growth lead, Tue 12/22)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-21.md, also in jm Drafts).
-Goal: 114 of 1,000 (+3; App Store data through 12/17). Checkpoint 2 (400) missed by 286. 12/31 needs 89 a day. Doing about 2 a day.
-**Google is at zero** (0 clicks in 7 days). **Bing, Yahoo and DuckDuckGo sent 84 people in 7 days**, Google 3. **ChatGPT is recovering** (31 on 12/20). **Storm:** Mount Washington (BC) #1 in North America at 42.2", Mt. Bachelor 30.2", Hoodoo 28.7".
-- [ ] **Send the 3 drafts in jm Drafts (5 min).** Comox Valley Record ("Mount Washington leads North America..."), Bend Bulletin ("Re: Mt. Bachelor snow forecast this week", follow-up in the thread), Statesman Journal ("Hoodoo: 28.7 inches..."; address from a syndicated copy of Zach Urness's story, skip it if it looks off).
-- [ ] **Search Console > Indexing > Pages (5 min).** Tell Claude the indexed count and whether it drops after 12/12. The prune check starts 12/22.
-- [ ] **Approve or skip proposals 32 to 36 (5 min)** in docs/marketing/opportunities.md: IndexNow for Bing, Canada press, a second App Store rating prompt, a New Year crew ask in Thursday's email, closing the dead lanes.
-- [x] **Google Play: new icon and 2.1.0 (6) sent for review 2026-12-21 by Claude.** Full rollout to production once Google approves (usually within 7 days). Check Publishing overview if it stalls.
-- [x] Sent 12/20: 3 Sierra storm pitches (KCRA newsroom, myMotherLode, KTVN). No replies yet.
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-22.md, also in jm Drafts).
+Goal: 119 of 1,000 (+5; App Store data still through 12/17). Checkpoint 3 (700 by 12/28) needs 97 a day. Doing about 2 a day.
+**Google prune check, day 1:** still 0 clicks. A live `site:snowway.app` search shows only 5 pages, and a brand search shows none. Looks like pages leaving the index. Nothing on our side blocks Google (checked 12/22). **Bing** 1,015 pages indexed. **ChatGPT** 32 visitors 12/21. **Storm:** Mammoth 32.7" (#1 in North America), China Peak 30.7"; Sierra-at-Tahoe and Palisades 16" in 48h.
+- [ ] **Send the 3 drafts in jm Drafts (5 min).** The Sheet, Mammoth ("Mammoth leads North America for snow this week"; their editor's printed contact is a Gmail address), GV Wire, Fresno ("China Peak: 30.7 inches..."), Sacramento Bee, Daniel Hunt ("More Sierra snow coming...").
+- [ ] **Search Console > Indexing > Pages (5 min).** Tell Claude the indexed count by day since 12/8 and the top "why not indexed" reasons. This is the prune check.
+- [ ] **Approve or skip proposals 32 to 36 (5 min)** in docs/marketing/opportunities.md. #35 (New Year crew ask) needs a yes by Thursday morning for the 12/24 email.
+- [x] Sent 12/21: Comox Valley Record (editor out until 12/29), Bend Bulletin follow-up, Statesman Journal (no bounce). No replies yet.
 
 ## Do now (highest payoff first)
 - [x] **iPhone 2.2 (build 12) approved 2026-12-21** (Apple email, submission 0dd5d91c). Auto-release is on, so it goes live on its own; the store can take up to 24 hours to show it (Apple lookup still said 2.1 right after). Submitted earlier the same day: Where-first Plan tab and the new trip page. Releases automatically after approval. Same day: the old "Pick the best weekend to go" screenshot was swapped for a new "Plan the whole trip" one (iPhone, Duo, iPad), and 2.2 was resubmitted. Google Play got the same new screenshot; its review restarted with the 2.1.0 release and icon. Nothing for you to do.

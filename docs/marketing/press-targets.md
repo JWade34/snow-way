@@ -39,8 +39,9 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 11 | FOX 13 Salt Lake (weather) | Utah | /ski-resorts/utah | open |
 | 12 | SFGate (outdoors, Tahoe) | Tahoe | /ski-resorts/lake-tahoe | sent 12/19 (Andrew Pridgen, medium confidence on address; no bounce 12/20) |
 | 13 | KCRA 3 Sacramento (weather) | Tahoe | /ski-resorts/lake-tahoe | sent 12/19 (Heather Waldman, out of office). Drafted 12/20 to news@kcra.com, per her auto-reply |
-| 14 | Sacramento Bee (outdoors) | Tahoe | /ski-resorts-near/sacramento | open |
-| 15 | The Mammoth Times / Sierra Wave | Mammoth | /resorts/mammoth-mountain | open |
+| 14 | Sacramento Bee (outdoors) | Tahoe | /ski-resorts-near/sacramento | drafted 12/22 (Daniel Hunt, wrote the 12/21 Sierra storm story) |
+| 15 | The Mammoth Times / Sierra Wave | Mammoth | /resorts/mammoth-mountain | drafted 12/22 to The Sheet (Paige Fisher, editor). Mammoth Times and Sierra Wave still open |
+| 15b | GV Wire (Fresno) | China Peak | /resorts/china-peak | drafted 12/22 (Anthony Haddad). ABC30 and KMPH print no reporter emails (KMPH desk: NewsDesk@kmph.com) |
 | 16 | LA Times (outdoors, Big Bear) | Southern California | /ski-resorts-near/los-angeles | open |
 | 17 | Durango Herald | Colorado | /resorts/purgatory | open |
 | 18 | Aspen Daily News | Colorado | /resorts/aspen-snowmass | open |

@@ -1,7 +1,7 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10.
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10.
 
 ## Why
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
@@ -78,6 +78,18 @@ Ecosia 2) vs 3 from Google (PostHog referrers). Bing has 1,001 pages indexed. **
 utm_source=chatgpt.com by Denver day 12/17 18, 12/18 19, 12/19 27, 12/20 31 (56 on 12/14). Use utm_source, not the
 referrer domain, for ChatGPT from now on: the referrer catches only about 1 in 10.
 
+**12/22 update (growth lead, prune check day 1):** Google is still at zero. GSC (loop.json `focus_clicks.all`, through
+12/21): last 7 days 0 clicks and 168 impressions vs 162 and 41,920, position 32.4. **A live `site:snowway.app` Google
+search (DataForSEO, US, 12/22) returns only 5 snowway.app pages** (home, /resorts/kicking-horse trail map, /guides/snowmobiling,
+/powder-report, the trip planner guide), with depth set to 50 (12/15 it returned home, /snowmobile-rentals and resort webcam pages; count not logged). A
+brand search for "snowway.app" returns no snowway.app result. That reads as pages leaving Google's index, not a ranking
+slide. Live checks 12/22 with a Googlebot phone UA: home, /ski-size-chart, /best-places-to-ski-in-december,
+/resorts/mammoth-mountain and /ski-resorts/lake-tahoe all return 200, `index, follow`, self canonical, no X-Robots-Tag;
+robots.txt allows them. So nothing on our side blocks Google today. Next step is Justin's Search Console > Pages read
+(indexed count by day, and the top "Why pages aren't indexed" reasons), then URL Inspection on home and /ski-size-chart.
+Bing keeps growing: 1,015 pages in its index, 6,587 impressions and 93 clicks in 28 days. PostHog visitors from Bing,
+Yahoo, DuckDuckGo and Ecosia: 12/20 22, 12/21 19. ChatGPT (utm_source): 12/19 27, 12/20 31, 12/21 32.
+
 ## Carried into week 2 (12/15 to 12/21), in order, after #0
 1. **Powder calendar signup box high on the top ChatGPT landing pages.** The calendar box brought 6 of the last 10
    signups (PostHog). Pages, by ChatGPT visits in 28 days: /where-is-it-snowing (32),
@@ -122,6 +134,7 @@ referrer domain, for ChatGPT from now on: the referrer catches only about 1 in 1
    **12/21:** sent 0 again ("daily quota already used"), the 5th time in 8 days. Bing is now our main search source (see
    #0), so this matters more than it did. Find what uses the quota first (config/recurring.yml, any other job calling
    the Bing URL API). Proposal 32 (IndexNow for all changed pages) waits on Justin.
+   **12/22:** sent 0 again ("daily quota already used", monthly 900 left). 6th time in 9 days. IndexNow forecasts did send today.
 
 8. **21 crews in one hour (new 12/12, check before anything else counts on it).** PostHog: 21 `crew_created` on
    12/11 between 3 and 4pm CT, all from `snowway-server`, platform Website, 21 different ids, almost no app or page
@@ -153,6 +166,11 @@ referrer domain, for ChatGPT from now on: the referrer catches only about 1 in 1
    Sugar Bowl 35.5", Boreal 34.1", Mt. Baker 31.5", Palisades 30.8", Mt. Hood Meadows 30.4" (22" in the last 48h),
    Mt. Bachelor 30.2". Today's press points to /resorts/mount-washington-alpine-resort, /resorts/mt-bachelor,
    /resorts/bridger-bowl and /resorts/hoodoo; check the signup box sits in the first third on each.
+   **12/22:** the Sierra leads. /where-is-it-snowing 12:05 AM MT: Mammoth 32.7" (#1 in North America), China Peak 30.7",
+   Bear Valley 29.4", Alyeska 28.7", Dodge Ridge 28.4", Sierra-at-Tahoe 27.0" (16.0" in the last 48h), Palisades 24.8"
+   (16.0" in 48h). Mount Washington fell to 22.7" (#13). Today's press points to /resorts/mammoth-mountain,
+   /resorts/china-peak and /ski-resorts-near/sacramento. All three are `index, follow` and show the storm alert box
+   near the top (checked 12/22).
 
 11. **Black Ops Valdez new prices (new 12/15, small, do today).** The operator emailed 12/14 asking us to update
    /snowmobile-rentals/valdez. Their own site shows the same prices (checked 12/15):
