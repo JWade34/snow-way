@@ -1,6 +1,6 @@
 <%# locals: (resort:, heading: nil, css: "mb-8") -%>
 <% checkin, checkout = Date.current + 2, Date.current + 5 %>
-<section data-booking class="<%= css %> bg-slate-800/40 border border-slate-700 rounded-xl p-4" aria-label="Plan a trip to <%= resort.name %>">
+<section data-nosnippet data-booking class="<%= css %> bg-slate-800/40 border border-slate-700 rounded-xl p-4" aria-label="Plan a trip to <%= resort.name %>">
   <p class="font-bold mb-3"><%= heading || "Plan a trip to #{resort.name}" %></p>
   <div class="grid grid-cols-3 gap-2 text-sm font-semibold">
     <a href="<%= Affiliate.hotels_url(resort, checkin: checkin, checkout: checkout) %>" target="_blank" rel="sponsored nofollow noopener" class="text-center bg-cyan-500 hover:bg-cyan-400 text-slate-900 rounded-lg py-2 transition">Hotels</a>

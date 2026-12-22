@@ -2,15 +2,24 @@
 <p class="text-sm mb-2"><%= link_to "← All resorts", admin_visits_path, class: "text-slate-400 hover:text-cyan-300" %></p>
 <h1 class="text-2xl font-extrabold mb-1"><%= @resort.name %></h1>
 <p class="text-slate-400 text-sm mb-6"><%= @resort.region_name %> · <%= link_to "View page ↗", resort_path(@resort), class: "underline", target: "_blank" %></p>
-<%= form_with model: @visit, url: admin_visit_path(@resort.slug), method: :patch, class: "space-y-5" do |f| %>
+<%= form_with model: @visit, url: admin_visit_path(@resort.slug), method: :patch, class: "space-y-5", data: { controller: "dictation", dictation_url_value: tidy_admin_visit_path(@resort.slug) } do |f| %>
+  <div class="bg-slate-800/60 border border-cyan-500/40 rounded-lg p-4">
+    <label for="dictation-notes" class="block text-sm font-semibold mb-1">Just talk 🎙️</label>
+    <p class="text-slate-400 text-sm mb-2">Tap the mic on your phone keyboard and ramble: when you went, the snow, the runs, the crowds, where you parked and ate, what surprised you. Then tap Clean it up. It keeps only what you said, tidies it into your take and tips below, and saves nothing until you hit Save.</p>
+    <textarea id="dictation-notes" rows="6" data-dictation-target="notes" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2" placeholder="So I rode here in February with my brother…"></textarea>
+    <div class="flex items-center gap-3 mt-2">
+      <button type="button" data-dictation-target="button" data-action="dictation#tidy" class="bg-cyan-400 text-slate-900 font-bold rounded-lg px-4 py-2 disabled:opacity-50">Clean it up</button>
+      <p data-dictation-target="status" class="text-sm text-slate-300" aria-live="polite"></p>
+    </div>
+  </div>
   <% if @visit.errors.any? %><p class="text-red-300 text-sm"><%= @visit.errors.full_messages.to_sentence %></p><% end %>
   <div>
-    <%= f.label :take, "Your take (one to three sentences: who it's for, what makes it great, what to skip)", class: "block text-sm font-semibold mb-1" %>
-    <%= f.text_area :take, rows: 5, class: "w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2" %>
+    <%= f.label :take, "Your take (your story: who it's for, what makes it great, what to skip)", class: "block text-sm font-semibold mb-1" %>
+    <%= f.text_area :take, rows: 7, data: { dictation_target: "take" }, class: "w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2" %>
   </div>
   <div>
     <%= f.label :tips, "Tips (one per line, optional)", class: "block text-sm font-semibold mb-1" %>
-    <%= f.text_area :tips, rows: 4, placeholder: "Park at the bottom lot before 8 on a powder day", class: "w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2" %>
+    <%= f.text_area :tips, rows: 5, data: { dictation_target: "tips" }, placeholder: "Park at the bottom lot before 8 on a powder day", class: "w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2" %>
   </div>
   <div class="grid grid-cols-2 gap-4">
     <div>

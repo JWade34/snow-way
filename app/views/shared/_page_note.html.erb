@@ -1,0 +1,15 @@
+<%# locals: (note: PageNote.for(request.path), css: "mb-10") -%>
+<%# A page's own sourced write-up (PageNote). Plain text plus [text](/path) links and **bold**. -%>
+<% if note %>
+  <section class="<%= css %> bg-slate-800/40 border border-slate-700 rounded-xl p-5 sm:p-6" aria-labelledby="page-note-heading">
+    <h2 id="page-note-heading" class="text-xl font-bold mb-3"><%= note.heading %></h2>
+    <div class="space-y-3 text-slate-200 leading-relaxed">
+      <% note.paragraphs.each do |para| %><p><%= page_note_text(para) %></p><% end %>
+    </div>
+    <% if note.sources.any? %>
+      <p class="text-slate-400 text-sm mt-4">Sources:
+        <% note.sources.each_with_index do |s, i| %><%= ", " if i.positive? %><a href="<%= s.url %>" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-cyan-300"><%= s.name %></a><% end %>
+      </p>
+    <% end %>
+  </section>
+<% end %>

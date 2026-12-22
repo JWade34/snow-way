@@ -111,6 +111,8 @@
     <% alert_box = capture do %><%= render "shared/alert_form", bonus: true, heading: "Get an email when a big storm lines up in #{label}", blurb: "We'll email you when a big storm lines up at the resorts SnowWay tracks, including #{label}. You'll also get our free weekly snow report on Thursdays." %><% end %>
     <%= render "shared/forecaster_take", take: ForecasterTake.for_region(WeekendForecast.for_region_page(@region.slug)), place: place %>
 
+    <%= render "shared/page_note" %>
+
     <% if picks.any? %>
       <h2 class="text-xl font-bold mb-4">Best <%= label %> ski resorts by the numbers</h2>
       <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-10">

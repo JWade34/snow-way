@@ -76,6 +76,8 @@
       <p class="text-sm text-slate-400 mb-8">Routes checked <%= SkiFlights.checked_on.strftime("%B %-d, %Y") %> against airline, airport and resort air-program schedules. Seasonal flights may not run every day; check the airline before you plan around one.</p>
     <% end %>
 
+    <%= render "shared/page_note" %>
+
     <h2 class="text-xl font-bold mb-3"><%= flights.any? ? "If you drive: nearest ski resorts" : "Nearest ski resorts by drive time" %></h2>
     <div class="overflow-x-auto border border-slate-700 rounded-xl mb-3">
       <table class="w-full text-sm">

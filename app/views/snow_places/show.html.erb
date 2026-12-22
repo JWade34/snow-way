@@ -116,6 +116,8 @@
       <% if (hws = Highway.for_place(pl)).any? %><p class="text-slate-300 mb-8">Driving the whole route? <%= safe_join(hws.map { |h| link_to("#{h.title_name} road conditions and snow forecast", h.path, class: "text-cyan-300 underline underline-offset-2") }, " · ") %></p><% end %>
     <% end %>
 
+    <%= render "shared/page_note" %>
+
     <h2 class="text-xl font-bold mb-3"><%= pl.name %> snow facts</h2>
     <div class="overflow-x-auto border border-slate-700 rounded-xl mb-8">
       <table class="w-full text-sm">

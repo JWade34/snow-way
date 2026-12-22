@@ -6,7 +6,7 @@
 <% cold = gear.cold? %>
 <% storm = gear.storm? %>
 <% sets = gear.sets.map { |g| [ g.title, g.items, [ g.guide_label, guide_path(g.guide_slug) ] ] } %>
-<section class="mb-10 bg-slate-800/40 border border-slate-700 rounded-xl p-5" aria-labelledby="gear-heading" data-placement="gear">
+<section data-nosnippet class="mb-10 bg-slate-800/40 border border-slate-700 rounded-xl p-5" aria-labelledby="gear-heading" data-placement="gear">
   <h2 id="gear-heading" class="text-xl font-bold mb-1">Gear for this week at <%= resort.name %></h2>
   <p class="text-slate-400 text-sm mb-4">Matched to the <%= storm ? "#{inches(summary.total)} of snow" : "weather" %> in the forecast<%= cold ? " and lows near #{lows.min}°F" : "" %>.</p>
   <% sets.each do |title, links, (guide_label, guide_url)| %>

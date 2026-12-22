@@ -2,7 +2,7 @@
 <%# Phone notification option for powder alerts. Hidden until push_controller.js knows what this browser supports. -%>
 <% return unless PushSubscription.enabled? %>
 <% what = crew ? "#{crew.name} crew powder alerts" : (resort ? "#{resort.name} powder alerts" : "powder alerts") %>
-<div data-controller="defer" class="contents"><template>
+<div data-nosnippet data-controller="defer" class="contents"><template>
 <div data-controller="push" data-push-resort-id-value="<%= resort&.id %>" data-push-placement-value="<%= placement %>"<% if crew %> data-push-crew-token-value="<%= crew.token %>"<% end %>
      class="hidden <%= if hero then "hero-push mt-4 text-sm" elsif card then "bg-slate-800/40 border border-slate-700 rounded-xl p-5 mb-10" else "mt-3 pt-3 border-t border-slate-700/60 text-sm" end %>">
   <% if card %><h2 class="text-xl font-bold mb-2"><%= crew ? "Get a crew powder alert" : "Powder alerts on your phone" %></h2><% end %>

@@ -77,6 +77,11 @@ GEM
       uri (>= 0.13.1)
     addressable (2.8.8)
       public_suffix (>= 2.0.2, < 8.0)
+    anthropic (2.24.0)
+      base64 (~> 0.1)
+      connection_pool (>= 2, < 4)
+      opentelemetry-api (>= 1.2.4, < 2)
+      standardwebhooks (~> 1.0)
     apnotic (1.8.0)
       base64
       connection_pool (>= 2, < 4)
@@ -308,6 +313,8 @@ GEM
     nokogiri (1.19.0-x86_64-linux-musl)
       racc (~> 1.4)
     openssl (4.0.2)
+    opentelemetry-api (1.12.0)
+      logger
     os (1.1.4)
     ostruct (0.6.3)
     parallel (1.27.0)
@@ -470,6 +477,8 @@ GEM
       net-sftp (>= 2.1.2)
       net-ssh (>= 2.8.0)
       ostruct
+    standardwebhooks (1.4.2)
+      base64 (~> 0.3.0)
     stimulus-rails (1.3.4)
       railties (>= 6.0.0)
     stringio (3.2.0)
@@ -534,6 +543,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
+  anthropic (~> 2.24)
   apnotic (~> 1.8)
   aws-sdk-s3 (~> 1.210)
   bootsnap

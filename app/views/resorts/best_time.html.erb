@@ -112,6 +112,8 @@
     <% end %>
 
     <%= render "shared/trip_deals", resort: @resort, heading: "Found your month? Plan a trip to #{@resort.name}", css: "mb-10" %>
+
+    <%= render "shared/page_note" %>
     <%= render "shared/calendar_cta" %>
     <% peers = @resort.region_peers.order(:name).limit(10) %>
     <% if peers.any? %>

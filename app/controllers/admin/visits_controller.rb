@@ -1,5 +1,5 @@
 class Admin::VisitsController < Admin::BaseController
-  before_action :set_resort, only: [ :edit, :update ]
+  before_action :set_resort, only: [ :edit, :update, :tidy ]
 
   # The checklist: every resort, ridden ones checked.
   def index
@@ -29,6 +29,20 @@ class Admin::VisitsController < Admin::BaseController
     else
       render :edit, status: :unprocessable_entity
     end
+  end
+
+  # Voice-to-text ramble in, clean take and tips out (DictationTidy). Fills the form; nothing is saved until Justin hits Save.
+  def tidy
+    return render(json: { error: "Set ANTHROPIC_API_KEY on Railway to turn this on." }, status: :service_unavailable) unless DictationTidy.configured?
+
+    notes = params[:notes].to_s.strip
+    return render(json: { error: "Nothing to clean up yet." }, status: :unprocessable_entity) if notes.blank?
+
+    result = DictationTidy.call(resort_name: @resort.name, notes: notes.first(8000))
+    render json: { take: result.take, tips: result.tips.join("\n") }
+  rescue StandardError => e
+    Rails.logger.warn("DictationTidy failed: #{e.class}: #{e.message}")
+    render json: { error: "Clean-up failed. Your notes are still in the box. Try again in a minute." }, status: :bad_gateway
   end
 
   private

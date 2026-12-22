@@ -61,6 +61,8 @@
 
     <%= render "shared/alert_form", bonus: true, heading: "Get an email when a big storm lines up" %>
 
+    <%= render "shared/page_note" %>
+
     <h2 class="text-lg font-bold mb-2">Snow totals by region</h2>
     <p class="text-sm mb-10"><%= safe_join(([ ([ "All western resorts", snow_totals_path ] if t.regional?) ].compact + SnowTotals::REGIONS.reject { |k, _| k == t.region }.map { |k, (name, _, _)| [ name.delete_prefix("the "), regional_snow_totals_path(k) ] }).map { |l, h| link_to(l, h, class: "text-cyan-300 underline underline-offset-2") }, " · ") %></p>
 

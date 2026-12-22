@@ -88,6 +88,8 @@
       </details>
     <% end %>
 
+    <%= render "shared/page_note" %>
+
     <%= render "shared/trip_deals", resort: top.first[0], heading: "Plan a trip to #{top.first[0].name}" %>
     <%= render "shared/calendar_cta" %>
 

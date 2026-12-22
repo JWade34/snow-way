@@ -39,6 +39,8 @@
       <ul class="space-y-3 list-none p-0"><% @gear.each { |d| deal_card.call(d) } %></ul>
     <% end %>
 
+    <%= render "shared/page_note" %>
+
     <h2 class="text-2xl font-bold mt-10 mb-3">Small gear worth grabbing on sale</h2>
     <p class="text-slate-300 mb-3">These run out fast once the season starts. Prices change through the weekend, so check the price before you buy.</p>
     <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 list-none p-0">

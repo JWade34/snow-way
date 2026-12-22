@@ -1,7 +1,7 @@
 <%# locals: (pick:, placement:, css: "mb-8") -%>
 <%# One compact row of Amazon searches. Divs, not a list, so guide article styles (bullets, underlines) don't apply. Small on purpose: it sits high on busy pages without pushing the answer down. -%>
 <% if Affiliate.amazon_tag && pick %>
-  <aside class="<%= css %> bg-slate-800/40 border border-slate-700 rounded-xl p-4" data-placement="<%= placement %>" aria-label="<%= pick.heading %>">
+  <aside data-nosnippet class="<%= css %> bg-slate-800/40 border border-slate-700 rounded-xl p-4" data-placement="<%= placement %>" aria-label="<%= pick.heading %>">
     <div class="font-semibold text-sm mb-2"><%= pick.heading %> <span class="font-normal text-slate-400">on Amazon</span></div>
     <% if pick.items.first.size == 3 %>
       <div class="grid gap-2 sm:grid-cols-3">

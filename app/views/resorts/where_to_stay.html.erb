@@ -62,6 +62,8 @@
     </div>
     <%= affiliate_disclosure("Hotel searches show prices for #{checkin.strftime("%b %-d")} to #{checkout.strftime("%b %-d")}; change dates on the next page. Bookings may earn SnowWay a commission.", css: "mb-10") %>
 
+    <%= render "shared/page_note" %>
+
     <h2 class="text-xl font-bold mb-3"><%= name %> lodging areas compared</h2>
     <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
       <table class="w-full text-sm">

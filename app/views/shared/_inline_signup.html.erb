@@ -4,7 +4,7 @@
 <% offer = magnet == "packing-checklist" ?
      { heading: "Free printable ski packing checklist", sub: "Every item on one page. Instant download.", button: "Send it" } :
      { heading: "Free #{PowderCalendarPdf.season_label} Powder Calendar", sub: "When each resort really gets its snow. Instant download.", button: "Get it free" } %>
-<aside class="not-prose my-8 rounded-xl border border-cyan-500/30 bg-slate-800/50 p-4" data-placement="inline_signup" aria-labelledby="<%= id %>-signup-heading">
+<aside data-nosnippet class="not-prose my-8 rounded-xl border border-cyan-500/30 bg-slate-800/50 p-4" data-placement="inline_signup" aria-labelledby="<%= id %>-signup-heading">
   <p id="<%= id %>-signup-heading" class="font-bold text-white leading-snug"><%= offer[:heading] %></p>
   <p class="text-slate-300 text-sm mb-3"><%= offer[:sub] %></p>
   <%= form_with model: Subscriber.new, url: subscribers_path, class: "flex flex-col sm:flex-row gap-2" do |f| %>

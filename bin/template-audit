@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""How templated do our Google core pages read? (12/2026, see docs/growth/google-recovery-2026-12.md)
+
+  bin/template-audit                       # fetch every core page from snowway.app, print the summary
+  bin/template-audit --base http://127.0.0.1:3123 /resorts/vail   # also show which sentences are templated
+
+Counts only sentences (lines of 7+ words) inside <main>, skipping scripts, nav, forms and anything marked
+data-nosnippet (signup, gear and booking boxes). Digits count as one symbol, so "5 inches" equals "12 inches".
+template % = share of a page's 8-word phrases that also appear on 3+ other core pages, leaving out site-wide
+phrases found on 30%+ of pages. Over 30 reads as templated. Writes docs/growth/template-audit.tsv.
+"""
+import sys, re, html, collections, concurrent.futures as cf, urllib.request, os
+from html.parser import HTMLParser
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+args = sys.argv[1:]
+base = "https://snowway.app"
+if args[:1] == ["--base"]: base, args = args[1], args[2:]
+paths = [l.strip()[2:].strip().strip('"') for l in open(os.path.join(ROOT, "db/google_core_pages.yml")) if l.strip().startswith("- ")]
+SKIP = {"script", "style", "nav", "header", "footer", "svg", "noscript", "form", "button", "template"}
+VOID = {"br", "img", "input", "meta", "link", "hr", "source", "wbr", "area", "col", "embed", "track", "param"}
+BLOCK = {"p", "li", "h1", "h2", "h3", "h4", "td", "th", "div", "tr", "dd", "dt", "section", "aside", "summary", "figcaption"}
+
+class Text(HTMLParser):
+    def __init__(s): super().__init__(); s.stack = []; s.skip = 0; s.main = 0; s.out = []
+    def handle_starttag(s, t, a):
+        if t in VOID: return
+        hide = t in SKIP or any(k == "data-nosnippet" for k, _ in a)
+        s.stack.append((t, hide)); s.skip += hide; s.main += t == "main"
+    def handle_endtag(s, t):
+        if t in VOID: return
+        while s.stack:
+            tag, hide = s.stack.pop(); s.skip -= hide; s.main -= tag == "main"
+            if tag == t: break
+        if t in BLOCK: s.out.append("\n")
+    def handle_data(s, d):
+        if not s.skip and s.main > 0: s.out.append(d)
+
+def fetch(p):
+    req = urllib.request.Request(base + p, headers={"User-Agent": "SnowWayTemplateAudit/1.0"})
+    try: return p, urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "ignore")
+    except Exception as e: print("fetch failed", p, e, file=sys.stderr); return p, ""
+
+def lines(doc):
+    x = Text(); x.feed(doc); t = re.sub(r"\d+([.,]\d+)?", "#", html.unescape("".join(x.out)).lower())
+    return [w for w in (re.findall(r"[a-z#']+", l) for l in t.split("\n")) if len(w) >= 7]
+
+N = 8
+grams = lambda l: [" ".join(l[i:i + N]) for i in range(len(l) - N + 1)]
+with cf.ThreadPoolExecutor(6) as ex: pages = dict(ex.map(fetch, paths))
+L = {p: lines(d) for p, d in pages.items()}
+S = {p: {g for l in ls for g in grams(l)} for p, ls in L.items()}
+cnt = collections.Counter(g for s in S.values() for g in s)
+B = 0.3 * len(paths)
+
+def pct(p):
+    s = [g for g in S[p] if cnt[g] < B]
+    return round(100 * sum(cnt[g] >= 3 for g in s) / len(s)) if s else 0
+
+rows = sorted(((p, pct(p), sum(map(len, L[p]))) for p in paths), key=lambda r: -r[1])
+with open(os.path.join(ROOT, "docs/growth/template-audit.tsv"), "w") as f:
+    f.write("path\ttemplate_pct\tsentence_words\n"); [f.write(f"{p}\t{v}\t{w}\n") for p, v, w in rows]
+over = [r for r in rows if r[1] > 30]
+print(f"{len(over)} of {len(rows)} core pages over 30% templated. Worst:")
+for p, v, w in over[:25]: print(f"  {v:3}%  {w:5} words  {p}")
+for p in args:
+    print("=====", p, f"{pct(p)}%")
+    for l in L.get(p, []):
+        g = grams(l); t = sum(3 <= cnt[x] < B for x in g) / max(1, len(g))
+        print("T" if t > .5 else " ", " ".join(l)[:170])

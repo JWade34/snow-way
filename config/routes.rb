@@ -200,7 +200,9 @@ Rails.application.routes.draw do
         post :revert
       end
     end
-    resources :visits, only: [ :index, :edit, :update ], param: :slug, path: "resorts"
+    resources :visits, only: [ :index, :edit, :update ], param: :slug, path: "resorts" do
+      post :tidy, on: :member
+    end
     patch "resorts" => "visits#checklist", as: :visits_checklist
     get "import" => "imports#new", as: :import
     post "import" => "imports#create"

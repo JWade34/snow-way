@@ -2,7 +2,7 @@
 <%# Optional tips. Hidden until a Stripe Payment Link is set. Website only: never in the apps. Google Play requires its -%>
 <%# own billing, and the iPhone app sells SnowWay Plus through Apple, so a second way to pay there would confuse review. -%>
 <% return if !TipJar.enabled? || native_app? %>
-<div data-tip-jar class="<%= card ? "bg-slate-800/40 border border-slate-700 rounded-xl p-5 my-8" : "mt-3 text-sm" %>">
+<div data-nosnippet data-tip-jar class="<%= card ? "bg-slate-800/40 border border-slate-700 rounded-xl p-5 my-8" : "mt-3 text-sm" %>">
   <% if card %>
     <h2 class="text-xl font-bold mb-1 mt-0">Like SnowWay?</h2>
     <p class="text-slate-300 mb-3">It's free, with no ads and no account. If it found you a powder day, you can say thanks.</p>

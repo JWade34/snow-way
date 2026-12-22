@@ -52,6 +52,8 @@
     <%= render "shared/storm_deal", resort: @resort, summary: @summary %>
     <%= render "shared/trip_deals", resort: @resort, heading: "Book the rest of your #{name} trip", css: "mb-10" %>
     <%= render "shared/trip_bar", resort: @resort %>
+    <%= render "shared/page_note" %>
+
     <% if cmp %>
     <h2 class="text-xl font-bold mb-3">How <%= name %>'s price compares</h2>
     <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-4">
