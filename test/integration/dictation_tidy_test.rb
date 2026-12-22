@@ -18,9 +18,12 @@ class DictationTidyTest < ActionDispatch::IntegrationTest
   end
 
   test "tidy says how to turn it on when there is no key" do
+    old = ENV.delete("OPENAI_API_KEY")
     ENV.delete("ANTHROPIC_API_KEY")
     post "/admin/resorts/#{@slug}/tidy", params: { notes: "rode it" }, headers: @auth, as: :json
     assert_response :service_unavailable
+  ensure
+    ENV["OPENAI_API_KEY"] = old if old
   end
 
   test "tidy returns a clean take and tips, and saves nothing" do
@@ -48,5 +51,24 @@ class DictationTidyTest < ActionDispatch::IntegrationTest
     r = DictationTidy.call(resort_name: "Vail", notes: "notes", client: client)
     assert_equal "Deep day, best ever.", r.take
     assert_equal [ "Go early, really" ], r.tips
+  end
+
+  test "with only an OpenAI key it uses OpenAI's strict JSON output" do
+    old_a = ENV.delete("ANTHROPIC_API_KEY")
+    old_o = ENV["OPENAI_API_KEY"]
+    ENV["OPENAI_API_KEY"] = "test"
+    sent = nil
+    body = { "status" => "completed", "output" => [ { "type" => "message", "content" => [ { "type" => "output_text", "text" => { take: "Deep day — best ever.", tips: [ "Park early" ] }.to_json } ] } ] }
+    DictationTidy.stub(:openai_post, ->(payload) { sent = payload; body }) do
+      r = DictationTidy.call(resort_name: "Vail", notes: "um deep day")
+      assert_equal "Deep day, best ever.", r.take
+      assert_equal [ "Park early" ], r.tips
+    end
+    assert_equal "json_schema", sent[:text][:format][:type]
+    assert_includes sent[:input], "um deep day"
+    assert DictationTidy.configured?
+  ensure
+    ENV["ANTHROPIC_API_KEY"] = old_a if old_a
+    old_o ? ENV["OPENAI_API_KEY"] = old_o : ENV.delete("OPENAI_API_KEY")
   end
 end

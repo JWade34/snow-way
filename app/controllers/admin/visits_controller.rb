@@ -33,7 +33,7 @@ class Admin::VisitsController < Admin::BaseController
 
   # Voice-to-text ramble in, clean take and tips out (DictationTidy). Fills the form; nothing is saved until Justin hits Save.
   def tidy
-    return render(json: { error: "Set ANTHROPIC_API_KEY on Railway to turn this on." }, status: :service_unavailable) unless DictationTidy.configured?
+    return render(json: { error: "Set OPENAI_API_KEY or ANTHROPIC_API_KEY on Railway to turn this on." }, status: :service_unavailable) unless DictationTidy.configured?
 
     notes = params[:notes].to_s.strip
     return render(json: { error: "Nothing to clean up yet." }, status: :unprocessable_entity) if notes.blank?
