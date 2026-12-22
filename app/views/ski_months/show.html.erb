@@ -12,13 +12,13 @@
 <% opening = m.number == 11 || m.number == 12 ? Resort.north_america.select { |r| r.opening_date && r.opening_date.month == m.number && r.opening_date.year == m.year }.sort_by(&:opening_date) : [] %>
 <% live = m.number == Date.current.month %>
 <% week = live ? @ranked.map(&:first).sort_by { |r| -@totals.fetch(r.id, 0.0) }.first(5).select { |r| @totals.fetch(r.id, 0.0) > 0 } : [] %>
-<% answer = top.any? ? "The best places to ski in #{m.name}, ranked by how often it snows: #{top.first(3).map(&line).to_sentence}. That's from 10 seasons of measured snow at USDA snow stations on or near each mountain, counting days with about an inch or more of new snow." : nil %>
+<% answer = top.any? ? "The best places to ski in #{m.name}, ranked by how often it snows: #{top.first(3).map(&line).to_sentence} (10 seasons of measured snow)." : nil %>
 <% faqs = [] %>
 <% faqs << { question: "Where is the best place to ski in #{m.name}?", answer: answer } if answer %>
 <% { "Colorado" => "Colorado", "Utah" => "Utah", "California" => "California", "Canada" => %w[British\ Columbia Alberta Quebec] }.each do |label, states| %>
-  <% if (r, o, kind = pick.(states)) && r %><% faqs << { question: "Where is the best skiing in #{label} in #{m.name}?", answer: "#{r.name}. In a typical #{m.name} it gets an inch or more of new snow on about #{o}% of days, roughly #{m.powder_days(o)} days, #{kind == :measured ? "the most of any #{label} resort with a snow station SnowWay measures" : "the most of any #{label == "Canada" ? "Canadian" : label} resort with a nearby weather station SnowWay measures"}." } %><% end %>
+  <% if (r, o, kind = pick.(states)) && r %><% faqs << { question: "Where is the best skiing in #{label} in #{m.name}?", answer: "#{r.name}: new snow on about #{o}% of #{m.name} days (about #{m.powder_days(o)}), tops in #{label}#{kind == :measured ? "" : " by nearest-station count"}." } %><% end %>
 <% end %>
-<% if northeast %><% faqs << { question: "Where is the best East Coast skiing in #{m.name}?", answer: "#{northeast[0].name}, #{northeast[0].state_province}, with new snow on about #{m.powder_days(northeast[1])} of #{m.days} days in a typical #{m.name}, the most of any Northeast resort with a nearby NOAA weather station SnowWay measures." } %><% end %>
+<% if northeast %><% faqs << { question: "Where is the best East Coast skiing in #{m.name}?", answer: "#{northeast[0].name}, #{northeast[0].state_province}: new snow on about #{m.powder_days(northeast[1])} of #{m.days} #{m.name} days, tops in the Northeast." } %><% end %>
 <% faqs << { question: "Is #{m.name} a good month to ski?", answer: "Across #{measured_resorts.size} western US resorts with snow stations, #{m.name} averages new snow on #{month_avgs[m.slug]}% of days, #{rank_of_month.ordinalize} of the six main ski months (#{SkiMonth.all.max_by { |x| month_avgs[x.slug] }.name} is snowiest at #{month_avgs.values.max}%).#{m.number == 11 ? " Many resorts are still opening, so check opening dates before you book." : ""}#{m.number == 4 ? " High, northern resorts keep the best snow; many smaller resorts close in early April." : ""}" } %>
 <% if week.any? %><% faqs << { question: "Where is it snowing right now?", answer: "As of #{Date.current.strftime("%B %-d, %Y")}, the most snow in the 7-day forecast is at #{week.first(3).map { |r| "#{r.name} (#{inches(@totals[r.id])})" }.to_sentence}." } %><% end %>
 
@@ -55,7 +55,7 @@
     <section class="tldr mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed"><%= answer %></p>
     </section>
-    <p class="text-slate-400 text-xs -mt-6 mb-8">"Snow days" = days with about an inch or more of new snow, averaged over 10 seasons. A measure of how often it snows, not how deep. <a href="#how-we-count" class="underline underline-offset-2">How we count</a></p>
+    <p class="text-slate-400 text-xs -mt-6 mb-8">Snow days: an inch or more of new snow, 10-season average. <a href="#how-we-count" class="underline underline-offset-2">How we count</a></p>
     <% stay_picks = [ top.first&.first, *[ "Colorado", "Utah", "California", [ "British Columbia", "Alberta" ], %w[Vermont New\ Hampshire Maine New\ York] ].map { |s| pick.(s)&.first } ].compact.uniq(&:id).first(5) %>
     <%= render "ski_months/stay", month: m, picks: stay_picks if stay_picks.any? %>
 
@@ -71,7 +71,7 @@
 
     <%= render "shared/christmas_week" if m.slug == "december" && Date.current <= Date.new(m.year, 12, 24) %>
     <h2 class="text-xl font-bold mb-2">The <%= top.size %> snowiest resorts in <%= m.name %></h2>
-    <p class="text-slate-400 text-sm mb-4">Western US resorts, ranked by how many <%= m.name %> days get new snow in a typical season, measured at a USDA snow station on or near each mountain.</p>
+    <p class="text-slate-400 text-sm mb-4">Western US, by <%= m.name %> snow days at a USDA station on each mountain.</p>
     <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
       <table class="w-full text-sm">
         <caption class="sr-only">Ski resorts ranked by snow days in <%= m.name %></caption>
@@ -90,7 +90,7 @@
 
     <% if est_top.any? %>
       <h2 class="text-xl font-bold mb-2">The East, Canada and other resorts with a nearby weather station</h2>
-      <p class="text-slate-400 text-sm mb-4">These resorts have no USDA snow station, so the count comes from the NOAA weather station closest to the mountain, where an observer measures new snow each day. Most of these stations sit at the base or in the valley, so the slopes likely see snow more often. Compare these resorts with each other, not with the list above.</p>
+      <p class="text-slate-400 text-sm mb-4">Counted at the nearest NOAA station, usually at the base, so compare these only with each other.</p>
       <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
         <table class="w-full text-sm">
           <caption class="sr-only">Snow days in <%= m.name %> measured at NOAA weather stations</caption>
@@ -112,7 +112,7 @@
         <li class="bg-slate-800/40 border border-slate-700 rounded-lg px-4 py-2 flex justify-between gap-2"><span><span class="text-slate-400"><%= state %>:</span> <%= link_to r.name, resort_path(r), class: "font-semibold hover:text-cyan-300" %></span><span class="<%= kind == :measured ? "text-cyan-300" : "text-slate-300" %> font-bold whitespace-nowrap"><%= m.powder_days(o) %> days</span></li>
       <% end %>
     </ul>
-    <p class="text-slate-400 text-xs mb-10">Highlighted counts are from snow stations on the mountain; the rest are from the nearest NOAA weather station, usually lower down.</p>
+    <div class="mb-10"></div>
 
     <% if opening.any? %>
       <h2 class="text-xl font-bold mb-3">Opening in <%= m.name %> <%= m.year %></h2>
@@ -141,7 +141,7 @@
     <%= render "shared/faq", faqs: faqs, heading: "#{m.name} skiing questions" %>
     <p class="text-sm text-slate-300 mb-8">Best time to ski by state: <%= safe_join(StateBestTime.all.map { |x| link_to(x.name, state_best_time_path(x), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200") }, " · ") %></p>
 
-    <p id="how-we-count" class="text-slate-400 text-sm mb-6 scroll-mt-20">How we count: <%= PowderOdds.measured_source %> Each resort is matched by hand to one station on the mountain or in the same drainage; details in the <%= link_to "powder day odds study", powder_study_path, class: "underline underline-offset-2" %>. Resorts without a SNOTEL station (the East, Canada and a few big western names) use the nearest NOAA weather station within 5 miles (<%= PowderOdds.weather_source %>), shown in its own list because those stations mostly sit lower on the mountain. Resorts with neither get no number. Each resort's page shows its own month-by-month odds.</p>
+    <p id="how-we-count" class="text-slate-400 text-sm mb-6 scroll-mt-20">How we count: USDA SNOTEL stations for the West, the nearest NOAA station for the East and Canada. Method and sources in the <%= link_to "powder day odds study", powder_study_path, class: "underline underline-offset-2" %>.</p>
     <p class="text-sm text-slate-300 mb-10">More: <%= link_to "Powder day odds study (10 years of measured snow, free data)", powder_study_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "Snowiest ski resorts", snowiest_resorts_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "Where is it snowing?", where_is_it_snowing_path, class: "text-cyan-300 underline underline-offset-2" %> · <%= link_to "Getting to the resorts", trip_routes_path, class: "text-cyan-300 underline underline-offset-2" %></p>
     <%= render "shared/cite_this", title: "Best places to ski in #{m.name} #{m.year}", url: absolute_url(ski_month_path(m)) %>
   </main>

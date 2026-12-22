@@ -11,7 +11,6 @@
 <% if top3.any? %>
   <% faqs << { question: "What is the best time to ski #{@resort.name}?", answer: "For the best snow, ski #{@resort.name} in #{top3.map { |m, _| month_name.(m) }.to_sentence}. Those months bring #{top3.sum { |_, v| v }.round}% of a typical season's snowfall at the summit, based on 10 seasons of modeled weather data (2015–2025)." } %>
   <% faqs << { question: "What is the snowiest month at #{@resort.name}?", answer: "#{month_name.(top3.first[0])} is typically the snowiest month at #{@resort.name}, with about #{top3.first[1].round}% of the season's snow." } %>
-  <% faqs << { question: "Does #{@resort.name} have good snow in #{month_name.(early)}?", answer: "#{month_name.(early)} brings about #{dec_share.round}% of #{@resort.name}'s typical seasonal snowfall#{top3.map(&:first).include?(early) ? ", making it one of the snowiest months" : (dec_share >= 10 ? ", a solid month though not the peak" : ", so early-season coverage can be thin")}. Check the live forecast before booking." } %>
 <% end %>
 <% odds, odds_kind = PowderOdds.best(@resort) %>
 <% st = PowderOdds.any_station(@resort) if odds_kind %>
@@ -20,7 +19,10 @@
   <% best_m, best_v = odds.max_by { |_, v| v } %>
   <% faqs << { question: "What month has the most powder days at #{@resort.name}?", answer: "#{month_name.(best_m)}. In a typical #{month_name.(best_m)}, #{@resort.name} gets 1 inch or more of fresh snow on about #{best_v}% of days (roughly #{(best_v * Time.days_in_month(best_m, 2026) / 100.0).round} days), #{odds_basis}." } %>
 <% end %>
-<% faqs << { question: "Is #{@resort.name} getting snow right now?", answer: @summary.answer } %>
+<%# The data line leads the page; when the page has its own write-up (PageNote), the FAQ answers with that instead,
+    so the answer isn't the same sentence pattern as on every other resort (bin/template-audit, 12/22). -%>
+<% lead = faqs.first&.dig(:answer) || @summary.answer %>
+<% if faqs.any? && (pn = PageNote.for(request.path)) %><% faqs[0] = faqs[0].merge(answer: pn.paragraphs.first.gsub(/\[([^\]]+)\]\([^)]+\)/, '\1').delete("*")) %><% end %>
 <% so_far = @summary.season_so_far %>
 <% season_label = Date.current.month >= 7 ? "#{Date.current.year}-#{(Date.current.year + 1) % 100}" : "#{Date.current.year - 1}-#{Date.current.year % 100}" %>
 
@@ -31,7 +33,7 @@
      "Does #{@resort.name} have snow in #{month_name.(now_m)}? It gets about #{share[now_m].to_f.round}% of a typical season's snowfall in #{month_name.(now_m)}. Snowiest months: #{top3.map { |m, _| Date::ABBR_MONTHNAMES[m] }.to_sentence(last_word_connector: " and ")}."
    end %>
 <% content_for(:title, fit_title("Best Time to Ski #{@resort.name}: Ski Season and Snow by Month | SnowWay", "Best Time to Ski #{@resort.name}: Snow by Month | SnowWay", "Best Time to Ski #{@resort.name} | SnowWay")) %>
-<% content_for(:description, (month_answer || faqs.first[:answer]).truncate(158)) %>
+<% content_for(:description, (month_answer || lead || faqs.first&.dig(:answer).to_s).truncate(158)) %>
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "Article", "headline" => "Best Time to Ski #{@resort.name}", "url" => absolute_url("/resorts/#{@resort.slug}/best-time-to-ski"),
@@ -49,7 +51,7 @@
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Best time to ski <%= @resort.name %></h1>
     <%= render "shared/byline", date: Date.current %>
     <section class="mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
-      <p class="text-slate-200 leading-relaxed"><%= faqs.first[:answer] %></p>
+      <p class="text-slate-200 leading-relaxed"><%= lead %></p>
     </section>
     <% if so_far %>
       <section class="mb-8 border border-cyan-800/60 bg-cyan-950/20 rounded-xl p-5" aria-labelledby="season-so-far">
@@ -74,7 +76,7 @@
           <% end %>
         </div>
       </div>
-      <p class="text-slate-400 text-xs mb-10">Open-Meteo reanalysis at <%= number_with_delimiter(@resort.elevation_summit) %> ft, July 2015 to June 2025. It shows the pattern, not inch totals.</p>
+      <p class="text-slate-400 text-xs mb-10">Open-Meteo reanalysis at <%= number_with_delimiter(@resort.elevation_summit) %> ft, 2015 to 2025.</p>
 
       <% if odds&.values&.any?(&:positive?) %>
         <h2 class="text-xl font-bold mb-2">Chance of a fresh-snow day at <%= @resort.name %></h2>
