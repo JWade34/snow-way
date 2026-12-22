@@ -18,7 +18,7 @@ if [ -s "$CONF/claude_token" ]; then export CLAUDE_CODE_OAUTH_TOKEN="$(cat "$CON
 QUEUE="$CONF/index-queue.txt"
 DONE="$CONF/index-done.log"
 TODAY="$(date +%F)"
-BATCH="${INDEX_BATCH:-15}"
+BATCH="${INDEX_BATCH:-12}"
 touch "$QUEUE" "$DONE"
 
 # New pages shipped by the daily content routine go first.
@@ -30,14 +30,18 @@ if git -C "$REPO" fetch -q origin main 2>/dev/null; then
       done
 fi
 
-# Highest value first: monthly searches per page (docs/growth/index-priority.tsv, then the content log).
-"$REPO/bin/index-priority" "$QUEUE" || true
+# Google recovery (12/22): Google may index only the core pages (db/google_core_pages.yml), so only they are requested.
+# The queue keeps the order it was built in (homepage and best pages first, then by past clicks), not bin/index-priority.
+CORE="$(git -C "$REPO" show origin/main:db/google_core_pages.yml 2>/dev/null || cat "$REPO/db/google_core_pages.yml")"
+echo "$CORE" | sed -n 's/^  - "\(.*\)"$/\1/p' > "$CONF/index-core.txt"
+grep -xF -f "$CONF/index-core.txt" "$QUEUE" > "$QUEUE.tmp" || true; mv "$QUEUE.tmp" "$QUEUE"
 
 URLS="$(grep -v '^\s*$' "$QUEUE" | head -n "$BATCH" | sed 's#^#https://snowway.app#')"
 [ -z "$URLS" ] && { echo "$TODAY queue empty"; exit 0; }
 
 PROMPT="In Google Search Console (property sc-domain:snowway.app, https://search.google.com/search-console?resource_id=sc-domain%3Asnowway.app),
-request indexing for these URLs, in order. Open your own new tab. For each URL: type it into the 'Inspect any URL' box at
+request indexing for these URLs, in order. Use only the Claude in Chrome tools (mcp__claude-in-chrome__*), which drive
+Justin's own Chrome where Search Console is already signed in. Never use Playwright. Open your own new tab. For each URL: type it into the 'Inspect any URL' box at
 the top and press Enter, wait for the result. If it says 'URL is on Google', don't request it. Otherwise click
 'Request indexing' and wait (up to a minute) for the 'Indexing requested' dialog, then dismiss it. If a 'Quota Exceeded'
 dialog appears, stop. Only use Search Console. Don't change any settings. Close your tab when done.
@@ -48,7 +52,8 @@ $URLS
 End your reply with one line per URL you handled, exactly in this form, and nothing after them:
 RESULT <url> <requested|indexed|quota|error>"
 
-OUT="$(cd "$REPO" && claude -p --chrome --allowedTools "mcp__claude-in-chrome" -- "$PROMPT" 2>&1)" || true
+# Use Justin's own Chrome (signed in to Search Console). Playwright opens a signed-out browser: every run 12/12 to 12/22 failed on it.
+OUT="$(cd "$REPO" && claude -p --chrome --allowedTools "mcp__claude-in-chrome" --disallowedTools "mcp__plugin_playwright_playwright" -- "$PROMPT" 2>&1)" || true
 { echo "== $TODAY $(date +%T)"; echo "$OUT"; } >> "$CONF/index-daily.log"
 { echo "$OUT" | grep '^RESULT ' || true; } | while read -r _ url status; do
   path="${url#https://snowway.app}"
