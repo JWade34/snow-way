@@ -21,7 +21,7 @@
    snowpack, real photos, resort-specific notes. No new template pages until Google recovers.
    **Done 12/22:** bin/template-audit measures it (sentences only; over 30% shared with 3+ core pages reads as a
    template). 187 of 293 were over. Each now has its own researched, sourced write-up (db/page_notes/*.yml), repeated
-   method notes and FAQs were cut, promo boxes are data-nosnippet. 48 left at 31 to 40% (mostly resort forecast data).
+   method notes and FAQs were cut, promo boxes are data-nosnippet. 0 of 293 over 30% by the end of 12/22.
    Rule from now on: no core page ships without a PageNote, and re-run bin/template-audit after template changes.
    Justin's first-hand ride notes (admin, "Clean it up") are the strongest next step.
 3. **Links and brand, as fast as possible.** Press pitches with our data (the Boston Globe already uses our table),
