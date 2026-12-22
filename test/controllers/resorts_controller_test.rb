@@ -22,7 +22,7 @@ class ResortsControllerTest < ActionDispatch::IntegrationTest
     assert_includes types, "FAQPage"
     assert_includes types, "BreadcrumbList"
     faq = graph.find { |n| n["@type"] == "FAQPage" }
-    assert_equal "What is the snow report for Vail today?", faq["mainEntity"].first["name"]
+    assert_equal "Will it snow at Vail this week?", faq["mainEntity"].first["name"]
   end
 
   test "stay page: dated booking links for any resort, noindex, bad dates fall back" do

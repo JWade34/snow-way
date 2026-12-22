@@ -48,7 +48,7 @@ class ResortSummaryTest < ActiveSupport::TestCase
     assert_includes ResortSummary.new(resort).snow_report_today, "open (opened #{(Date.current - 5).strftime("%b %-d")})"
     resort.update!(opening_date: Date.current + 3, opening_status: nil)
     assert_includes ResortSummary.new(resort).snow_report_today, "scheduled to open"
-    assert_includes ResortSummary.new(resort).faqs.first[:answer], "Snow report for Vail"
+    assert_includes ResortSummary.new(resort).snow_report_answer, "Snow report for Vail"
     assert_includes ResortSummary.new(resorts(:alyeska)).snow_report_today, "no snow in the 7-day forecast"
   end
 
