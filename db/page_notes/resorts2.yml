@@ -5,7 +5,7 @@
 
     The lodge came first. The Works Progress Administration built it between 1936 and 1938, and President Franklin D. Roosevelt dedicated it on September 28, 1937. It is a National Historic Landmark, and its exterior stood in for the Overlook Hotel in The Shining. The Magic Mile chairlift opened in November 1939 and was called the longest chairlift in the world at the time. Summer skiing began in 1956 and still runs on the Palmer Glacier, mostly in the morning.
 
-    The lift network is seven chairs: Bruno, Molly's Express, Pucci, Stormin' Norman, Magic Mile, Palmer Express and the Jeff Flood Express. Jeff Flood opened for 2007-08 and added Still Creek Basin, the lower, tree-lined zone where you go when wind and fog shut down the exposed upper lifts. On stormy Cascade days that matters. Pacific moisture hits Hood hard, and visibility above the lodge can vanish.
+    The lift network is seven chairs: Bruno, Molly's Express, Pucci, Stormin' Norman, Magic Mile, Palmer Express and the Jeff Flood Express. Jeff Flood opened for 2007-08 and added Still Creek Basin to the skiable terrain. The Pucci chair became a detachable quad in 2020.
 
     Getting there is the part first-timers underestimate. From Portland, follow US-26 east through Sandy, Welches and Government Camp, then turn onto Timberline Road for about 6 miles of climbing. Parking is free, but Oregon Sno-Park permits are required at state-maintained lots from November 1 to April 30. The lot by the main lodge is for hotel guests. The Timberline Shuttle runs daily between Summit Pass on US-26 and the Wy'East Day Lodge, free for passholders and online ticket buyers. The Mt. Hood Express public bus runs from Sandy to the lodge for $2 each way.
 
@@ -22,11 +22,11 @@
 "/resorts/mount-washington-alpine-resort":
   heading: "Vancouver Island's big hill: deep coastal snow, with a rain caveat"
   body: |-
-    Mount Washington is the largest ski area on Vancouver Island, a coastal mountain above the Comox Valley where Pacific storms can bury the slopes in a week and rain can strip them just as fast. It suits island families, Comox and Courtenay locals, and mainland skiers who like pairing a ferry trip with a quieter hill.
+    Mount Washington is the largest ski area on Vancouver Island, a coastal mountain above the Comox Valley where a good snowpack can be hurt fast by a warm, wet storm. It suits island families, Comox and Courtenay locals, and mainland skiers who like pairing a ferry trip with a quieter hill.
 
     Two Campbell River businessmen, Henry Norie and Alex Linton, opened the resort in 1979. Linton's name lives on in Linton's Loop, the longest run. Today the lift network centres on the Hawk 6 Pack and the Eagle Quad, with the Sunrise Quad, Whiskey Jack and the Boomerang Quad filling out the map. Eagle reaches the top-of-mountain terrain such as Powder Face, Harry's Trees and the Top of the World Chutes. Boomerang serves the steeper glades and chutes like North Bowl, Sucker Chutes and Thunderdome. Sunrise and the Easy Acres zone are gentler.
 
-    The snow climate is the thing to understand. Storms come straight off the ocean, so the snow is often heavy and plentiful. Warm spells are the risk. In February 2015 the resort suspended operations after heavy rain melted much of its snowpack, the second winter in a row with a mid-season shutdown. That history is why locals watch freezing levels as closely as snowfall totals.
+    The snow climate is the thing to understand. This is a coastal mountain, and warm spells are the main risk. In February 2015 the resort suspended operations after heavy rain melted much of its snowpack, the second winter in a row with a mid-season shutdown. That history is why locals watch freezing levels as closely as snowfall totals.
 
     Access is simple once you are on the island. The resort sits about 15 minutes off Highway 19, the Inland Island Highway. Comox Valley Airport (YQQ) and Campbell River Airport are each about 40 minutes away. From Vancouver, BC Ferries run to Nanaimo, and from Powell River to Comox. A separate Nordic area at Raven Lodge looks out over Strathcona Provincial Park, a good half-day when the alpine is socked in.
   sources:
@@ -54,7 +54,7 @@
     - name: "Wikipedia, Girdwood, Anchorage"
       url: "https://en.wikipedia.org/wiki/Girdwood,_Anchorage"
 "/resorts/aspen-snowmass":
-  heading: "Four mountains, one ticket, and a free bus between them"
+  heading: "Four mountains, four personalities, and a free bus to each"
   body: |-
     Aspen Snowmass is not one ski area but four, all run by the Aspen Skiing Company in Pitkin County: Aspen Mountain, Aspen Highlands, Buttermilk and Snowmass. Picking the right one for each day is the real skill here, because they ski very differently.
 
@@ -77,7 +77,7 @@
     - name: "Wikipedia, Independence Pass (Colorado)"
       url: "https://en.wikipedia.org/wiki/Independence_Pass_(Colorado)"
 "/resorts/bear-valley":
-  heading: "Highway 4's old-school Sierra hill, with a backside bus"
+  heading: "Highway 4's Sierra hill, with a bus back from the backside"
   body: |-
     Bear Valley is a mid-size Central Sierra ski area off Highway 4 in Alpine County, roughly halfway between Lake Tahoe and Yosemite. It draws Central Valley and Bay Area skiers who want Sierra snow without the Tahoe traffic, and it is about three hours southeast of Sacramento and an hour from Angels Camp.
 
@@ -100,7 +100,7 @@
 "/resorts/china-peak":
   heading: "Fresno's mountain: one road in, and it decides your day"
   body: |-
-    China Peak is the closest real ski area to Fresno, a Sierra National Forest resort on the south shore of Huntington Lake, roughly 65 to 70 miles northeast of the city. For the San Joaquin Valley it is the home hill. The single biggest factor in any trip is Highway 168, the only road up.
+    China Peak is a Sierra National Forest ski area on the south shore of Huntington Lake, roughly 65 to 70 miles northeast of Fresno. For the San Joaquin Valley it is the home hill. The single biggest factor in any trip is Highway 168, the only road up.
 
     The resort opened in 1958 under the China Peak name, taken from nearby Chinese Peak. Snow Summit bought it in 1981 and renamed it Sierra Summit, and the original name came back for the 2010-11 season. Tim Cohee ran it from 2010 until December 2022, when Invision Capital and Karl Kapuscinski of Mountain High bought it. They wanted a central California mountain for their multi-resort pass, the same group that now owns Bear Valley and Dodge Ridge.
 
@@ -154,3 +154,142 @@
       url: "https://en.wikipedia.org/wiki/Corbet%27s_Couloir"
     - name: "Wikipedia, START Bus"
       url: "https://en.wikipedia.org/wiki/START_Bus"
+"/resorts/mammoth-mountain":
+  heading: "A volcano that skis from November to May, and sometimes summer"
+  body: |-
+    Mammoth Mountain is a big, high Eastern Sierra volcano with about 3,500 skiable acres and 25 lifts, and most of its skiers drive up from the Los Angeles area. The season typically runs from November into May, and in big years it stretches into summer.
+
+    The mountain itself is a lava-dome complex on the southwest rim of Long Valley Caldera, last active about 50,000 years ago. Dave McCoy built the ski area, starting with a portable rope tow he bought from the Eastern Sierra Ski Club in 1941. Chair 1, the first permanent lift, went in during 1955. Alterra Mountain Company owns it today.
+
+    Snow is the draw. The resort cites an average of about 350 inches a year at Main Lodge, and big seasons go far past that. The 2022-23 winter was its snowiest on record: 715 inches at Main Lodge and close to 900 at the summit. That depth is why spring skiing here is a real season, not a few slushy weekends.
+
+    Mammoth has several bases, and picking one shapes your day. Main Lodge sits beside the Unbound Main terrain park. Canyon Lodge is reached by gondola from The Village in town and hosts the April pond skim. Eagle Lodge is the lowest base. From town, State Route 203 climbs to the ski area and continues over Minaret Summit. Eastern Sierra Transit runs local buses. For air travel, Mammoth Yosemite Airport is the closest, but scheduled flights have been routed through the Eastern Sierra Regional Airport in Bishop, so check which one your ticket uses.
+
+    Driving from SoCal? Start with [Los Angeles to Mammoth](/getting-there/los-angeles-to-mammoth), then pick a base in [where to stay at Mammoth](/resorts/mammoth-mountain/where-to-stay).
+  sources:
+    - name: "Wikipedia, Mammoth Mountain Ski Area"
+      url: "https://en.wikipedia.org/wiki/Mammoth_Mountain_Ski_Area"
+    - name: "Wikipedia, Mammoth Lakes, California"
+      url: "https://en.wikipedia.org/wiki/Mammoth_Lakes,_California"
+    - name: "Mammoth Mountain, Snowfall history"
+      url: "https://mammothmountain.com/on-the-mountain/snowfall-history"
+"/resorts/purgatory":
+  heading: "A front side, a big back basin, and short lines north of Durango"
+  body: |-
+    Purgatory is the San Juan Mountains ski area about 25 miles north of Durango, a relaxed mountain where lift lines rarely build. It suits families, Four Corners locals and Texas spring breakers who want Colorado snow without I-70 crowds.
+
+    Forest Service ranger Chet Anderson and oilman Ray Duncan founded it in 1965, and two runs, Chet's and Ray's Ridge, still carry their names. The resort takes its name from Purgatory Creek at the base, which explains trail names like Styx, Pandemonium and Angel's Tread. It was called Durango Mountain Resort from 2000 until James Coleman bought it in 2015 and restored the original name.
+
+    The terrain has two personalities. The front side rises straight from the village. The backside drops into a big basin served by its own lifts, and the Legends trail is the main route to Lift 8, with flat stretches that test snowboarders. The steepest in-bounds lines, Monkey Gully, Monkey Brains and Monkey Launch Chutes off Lift 6, are unpatrolled double blacks. Beginners do better on the lower-mountain Twilight lift than on the catwalk-style upper greens.
+
+    Parking is free in the Main Village and Overflow lots, with a free shuttle from overflow to the base. Holiday weeks and Texas spring break bring the only real waits. Purgatory is the flagship of the Power Pass, which for 2026-27 also covers mountains like Arizona Snowbowl, Brian Head, Lee Canyon, Sipapu and Sandia Peak with no blackout dates on the full pass.
+
+    Planning your timing? See [the best time to ski Purgatory](/resorts/purgatory/best-time-to-ski) and [where to stay](/resorts/purgatory/where-to-stay).
+  sources:
+    - name: "Wikipedia, Purgatory Resort"
+      url: "https://en.wikipedia.org/wiki/Purgatory_Resort"
+    - name: "Denver Gazette, A skier's guide to Purgatory Resort (Dec 2025)"
+      url: "https://www.denvergazette.com/2025/12/31/a-skiers-guide-to-purgatory-resort-terrain-dining-lodging-parking-and-more/"
+    - name: "Peak Rankings, Mountain review: Purgatory"
+      url: "https://www.peakrankings.com/content/purgatory"
+    - name: "Purgatory Resort, Power Pass"
+      url: "https://www.purgatory.ski/power-pass/"
+"/resorts/red-river":
+  heading: "Chairlifts off Main Street and a long Texas tradition"
+  body: |-
+    Red River is a small, family-run New Mexico ski area whose lifts rise straight out of a walkable mountain town. Two chairs come directly from town, a setup one ski writer compared to Park City and Aspen at a much smaller scale. That convenience, plus an unhurried, family pace, has drawn Texas and Oklahoma skiers since the start.
+
+    The area opened in December 1959. Oklahoma businessman Stokes E. Bolton built it to give a summer resort town a winter draw, and the first lift towers used surplus steel from oil derricks. Toni Woerndle, an alternate on the 1936 German Olympic team, started the ski school and sold all-inclusive packages, mostly to guests from Texas and Oklahoma. Red River was also one of the first Rocky Mountain areas to make snow, starting in the early 1960s. Drew Judycki began as an instructor in 1968, later bought the area, and his son Linton runs it now.
+
+    The mountain is compact, with 64 trails and an average of about 214 inches of snow. Platinum Chair serves tree runs and the Hollywood terrain park. Silver Chair mixes groomed cruisers with mogul runs. Green Chair covers the family zone, and Copper Chair was set for replacement with a fixed-grip triple.
+
+    Red River sits on the Enchanted Circle Scenic Byway, NM 38, about 36 miles from Taos, in the Sangre de Cristo Mountains within Carson National Forest. Expect about three hours from Albuquerque and four and a half from Denver. The owners say they have not missed an opening day in 40 years. For the rest of the state, see [New Mexico ski resorts](/ski-resorts/new-mexico).
+  sources:
+    - name: "Discover Taos, Red River Rewind: sixty years of family-friendly skiing"
+      url: "https://discovertaos.com/?p=10392"
+    - name: "New Mexico Magazine, Home on the slopes"
+      url: "https://www.newmexicomagazine.org/blog/post/home-on-the-slopes/"
+    - name: "SnowBrains, Red River Ski Area report (Mar 2024)"
+      url: "https://snowbrains.com/red-river-ski-area-nm-report-your-new-favorite-mountain-town"
+    - name: "Wikipedia, Red River, New Mexico (Red River Ski & Summer Area)"
+      url: "https://en.wikipedia.org/wiki/Red_River_Ski_%26_Summer_Area"
+"/resorts/steamboat":
+  heading: "Why the snow is called Champagne, and where the trees are"
+  body: |-
+    Steamboat is a big northern Colorado resort on Mount Werner, above the town of Steamboat Springs, and it is best known for light, dry snow and tree skiing. It suits families, groups of mixed ability and tree skiers, and it is a longer drive from Denver than the I-70 resorts.
+
+    The snow has a story. Rancher Joe McElroy is credited in the 1950s with saying it tickled his nose like Champagne. The resort later trademarked the phrase, which slipped past the usual ban on descriptive marks because it was quirky enough. The science backs the branding: Storm Peak Lab's director has said Steamboat powder tends to run closer to 7 percent water, against about 15 percent elsewhere. The north-south Park Range forces storms upward, and cold air produces large, airy flakes.
+
+    The ski area opened as Storm Mountain on January 12, 1963, and was renamed in 1965 for local Olympian Buddy Werner. Today it covers about 3,741 acres. The Sundown Express serves Shadows, widely called some of the hardest glade skiing in the continental US, and Ikon Pass tips pair it with nearby Closets. A recent expansion opened about 650 acres on Mahogany Ridge and Fish Creek Canyon. The two-stage Wild Blue Gondola runs from the base to the top of Sunshine Peak. Beginners head to the wide trails at Greenhorn Ranch.
+
+    Down in town, Howelsen Hill opened in 1914, is called the oldest continuously operating ski area in North America, and has produced 89 Olympians. From Denver, allow about four hours and be ready for winter driving over Rabbit Ears Pass on US-40. Once there, the town's free bus system connects much of the lodging.
+
+    Timing a trip? Read [the best time to ski Steamboat](/resorts/steamboat/best-time-to-ski) or [Denver to Steamboat](/getting-there/denver-to-steamboat).
+  sources:
+    - name: "Wikipedia, Steamboat Ski Resort"
+      url: "https://en.wikipedia.org/wiki/Steamboat_Ski_Resort"
+    - name: "Steamboat Pilot via Aspen Times, What makes Steamboat's snow Champagne (Dec 2022)"
+      url: "https://www.aspentimes.com/news/what-makes-steamboats-champagne"
+    - name: "Wikipedia, Howelsen Hill Ski Area"
+      url: "https://en.wikipedia.org/wiki/Howelsen_Hill_Ski_Area"
+    - name: "Ikon Pass, Tips up: Steamboat"
+      url: "https://lifted.ikonpass.com/tips-up-steamboat/"
+    - name: "Denver Gazette, This Colorado resort trademarked its Champagne Powder snow (Feb 2026)"
+      url: "https://www.denvergazette.com/2026/02/03/this-colorado-resort-trademarked-its-champagne-powder-snow-heres-what-makes-it-different/"
+"/resorts/stevens-pass":
+  heading: "Front side, Mill Valley backside, and night laps on US 2"
+  body: |-
+    Stevens Pass is the ski area at the Cascade crest on US 2, the highway linking the Seattle area with Leavenworth, spread across Cowboy Mountain and Big Chief Mountain near Skykomish. It is a two-sided mountain: steep, busy front-side terrain above the pass, and the quieter Mill Valley backside with sparser trees and more room.
+
+    Don Adams and Bruce Kehr started the ski area in the winter of 1937-38. Vail Resorts completed its purchase on August 15, 2018, which is why the mountain is on the Epic Pass. The 2021-22 season was rough: staffing shortages and high avalanche risk left only five lifts and about 40 percent of the terrain open for stretches, and Vail brought in a new general manager before the next winter.
+
+    Know the lifts and you know the mountain. Skyline Express has the longest front-side intermediate and advanced runs. Double Diamond is expert-only. Over the ridge, the same physical lift runs as Southern Cross, with the longest vertical at the resort. Jupiter Express is the backside's main intermediate lift, and Tye Mill also reaches the backside. In midseason, night skiing runs until 10 pm on most days except Mondays and Tuesdays.
+
+    The pass itself has heavy history. The Great Northern Railway surveyed it in 1890, and the BNSF Cascade Tunnel runs about 1,180 feet below the summit. The 1910 Wellington avalanche killed 96 people nearby, and a 2012 slide near Tunnel Creek killed three backcountry skiers. Treat the terrain outside the boundary with that respect. Leavenworth sits 37 miles east on US 2, a popular base for a longer trip.
+
+    Comparing Cascade options? See [Washington ski resorts](/ski-resorts/washington).
+  sources:
+    - name: "Wikipedia, Stevens Pass Ski Area"
+      url: "https://en.wikipedia.org/wiki/Stevens_Pass_Ski_Area"
+    - name: "Wikipedia, Stevens Pass"
+      url: "https://en.wikipedia.org/wiki/Stevens_Pass"
+"/resorts/stowe":
+  heading: "Mount Mansfield's Front Four and the Spruce Peak side"
+  body: |-
+    Stowe is a two-mountain resort on Mount Mansfield, the highest peak in Vermont, and on neighboring Spruce Peak. It has some of the steepest lift-served terrain in the East and a northern location that brings colder air and more snow events than ski areas farther south. It suits strong eastern skiers, Epic Pass holders and families who stay on the Spruce Peak side.
+
+    Skiing here goes back a long way. The Civilian Conservation Corps cut the first trails on Mansfield in 1933, the first single chair went in during 1940, and the Mount Mansfield Ski Patrol, founded in 1934, is called the oldest in the nation. Vail Resorts bought the ski operations on February 21, 2017.
+
+    The famous terrain is the Front Four: Goat, Starr, Liftline and National, all off the FourRunner quad. Goat and Starr are narrow, steep and variable. Liftline and National are just as steep but wider. Snowmaking does not cover every trail, and Stowe is cautious about opening its best expert runs. Reviewers warn against planning a trip around Goat or Starr before late January or after a dry spell. Off the gondola, Chin Clip holds a long, sustained pitch with no easy bail-out.
+
+    Spruce Peak is the gentler side, with the best beginner terrain and a quieter base village. The Over Easy gondola links it to Mansfield. On busy days the Mansfield Gondola has the worst lines, and the access road can jam for hours on holiday mornings. Most lots charge on Fridays, weekends and holidays, but carpools of four or more park free. Route 108 through Smugglers' Notch closes to cars from November through April, so there is no winter shortcut north to Smugglers' Notch Resort.
+
+    Flying in? See [Burlington to Stowe](/getting-there/burlington-to-stowe), or weigh [Stowe vs Killington](/compare/stowe-vs-killington).
+  sources:
+    - name: "Wikipedia, Stowe Mountain Resort"
+      url: "https://en.wikipedia.org/wiki/Stowe_Mountain_Resort"
+    - name: "Wikipedia, Mount Mansfield"
+      url: "https://en.wikipedia.org/wiki/Mount_Mansfield"
+    - name: "Peak Rankings, Mountain review: Stowe"
+      url: "https://peakrankings.com/content/stowe"
+    - name: "Wikipedia, Smugglers' Notch"
+      url: "https://en.wikipedia.org/wiki/Smugglers%27_Notch"
+"/resorts/sun-valley":
+  heading: "Where the first chairlifts went in, and what Baldy skis like"
+  body: |-
+    Sun Valley is the Idaho resort the Union Pacific Railroad opened in 1936 beside the town of Ketchum, and it skis as two mountains: big Bald Mountain for most of the skiing and small, treeless Dollar Mountain for beginners. Lift lines are rarely long, even at peak times.
+
+    Union Pacific chairman W. Averell Harriman built the resort to sell train tickets. Count Felix Schaffgotsch scouted the West and chose the Bald Mountain site, and the Sun Valley Lodge opened on December 21, 1936. That fall the world's first chairlifts went in on Proctor and Dollar mountains. Ernest Hemingway finished For Whom the Bell Tolls at the Lodge in 1939. Earl Holding bought the resort through Sinclair Oil in 1977, and the Holding family still owns it.
+
+    Baldy is the main event. Most of the mountain is tree-lined trails and glades, with upper bowls off Lookout and Christmas ridges that feel unlike anything else here when they open. Blues get regular grooming, while blacks are left with big moguls. Seattle Ridge is almost all green, but the pitch surprises true beginners. The Warm Springs base got the Challenger six-pack and Flying Squirrel quad for 2023-24, and River Run is the other main base.
+
+    The honest trade-off is snowfall. Baldy averages under 200 inches a season, much less than rival destination resorts, and it can get crusty after a dry spell. The resort answers with snowmaking on about 645 acres, backing 78 percent of groomable terrain. Getting around is simple: free Mountain Rides buses link Ketchum, Sun Valley, River Run, Warm Springs and Dollar. Friedman Memorial Airport in Hailey is about 15 miles south.
+
+    Choosing between Idaho and Wyoming? Read [Sun Valley vs Jackson Hole](/compare/sun-valley-vs-jackson-hole).
+  sources:
+    - name: "Wikipedia, Sun Valley, Idaho"
+      url: "https://en.wikipedia.org/wiki/Sun_Valley,_Idaho"
+    - name: "Peak Rankings, Mountain review: Sun Valley"
+      url: "https://peakrankings.com/content/sun-valley"
+    - name: "Visit Sun Valley, Getting around Sun Valley and Ketchum"
+      url: "https://visitsunvalley.com/getting-around/"

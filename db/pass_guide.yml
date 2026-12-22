@@ -55,8 +55,9 @@ passes:
     - Free 1-year Protect Our Winters membership
     resort_count: 27 destinations
     source: https://mountaincollective.com/
-    checked_on: 2026-12-06
-    on_sale: true
+    checked_on: 2026-12-22
+    on_sale: false
+    off_sale_note: mountaincollective.com says it is no longer on sale for the 26/27 season (checked December 22, 2026).
     sources:
     - https://mountaincollective.com/
   epic:

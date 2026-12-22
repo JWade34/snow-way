@@ -275,7 +275,7 @@
     </div>
 
     <!-- Book Your Trip -->
-    <div id="trip" class="mb-10 scroll-mt-6" data-placement="book_trip">
+    <div id="trip" data-nosnippet class="mb-10 scroll-mt-6" data-placement="book_trip">
       <h2 class="text-xl font-bold mb-4">Book Your Trip</h2>
 
       <% departure_date = (Date.today + 2.days).strftime("%Y-%m-%d") %>
@@ -385,7 +385,7 @@
    </div>
 
    <aside class="hidden lg:block" aria-label="Plan a trip">
-    <div class="sticky top-6 space-y-4">
+    <div data-nosnippet class="sticky top-6 space-y-4">
       <% checkin, checkout = Date.current + 2, Date.current + 5 %>
       <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-4">
         <p class="font-bold mb-1">Plan a trip to <%= @resort.name %></p>

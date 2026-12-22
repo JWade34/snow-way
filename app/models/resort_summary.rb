@@ -227,19 +227,16 @@ class ResortSummary
   def faqs
     return [] unless has_forecast?
 
+    # Trimmed 12/22: the 48-hour, next-snow, weather, 14-day and elevation answers repeated the page's own sections
+    # word for word on every resort, which made the pages read as templates (bin/template-audit).
     list = [
       { question: "What is the snow report for #{resort.name} today?", answer: snow_report_answer },
-      { question: "Will it snow at #{resort.name} this week?", answer: snow_this_week_answer },
-      { question: "When is snow expected at #{resort.name}?", answer: next_snow_answer },
-      { question: "How much snow has #{resort.name} gotten in the last 48 hours?", answer: recent_answer }
+      { question: "Will it snow at #{resort.name} this week?", answer: snow_this_week_answer }
     ]
     list << { question: "How does #{resort.name} compare to other #{resort.region_name} ski resorts this week?", answer: peers_answer } if state_peers.any?
-    list << { question: "What's the weather at #{resort.name} this week?", answer: weather_answer } if weather_answer
-    list << { question: "What is the 14-day snow forecast for #{resort.name}?", answer: fourteen_day_answer } if extended_forecasts.any?
     list << { question: "Is #{resort.name} on the Epic or Ikon Pass?", answer: pass_answer } if resort.pass.present?
     list << { question: "Is #{resort.name} open? When does it open for the #{season_label} season?", answer: opening_answer } if resort.opening_date
     list << { question: "What is the closest airport to #{resort.name}?", answer: airport_answer }
-    list << { question: "How high is #{resort.name}?", answer: elevation_answer } if resort.vertical_drop
     list
   end
 
@@ -414,5 +411,5 @@ class ResortSummary
   end
 
   # Used by the weather page.
-  public :weekend_forecasts, :weekend_weather_answer, :weather_answer, :next_snow_answer, :snow_report_answer, :opening_answer
+  public :weekend_forecasts, :weekend_weather_answer, :weather_answer, :next_snow_answer, :snow_report_answer, :opening_answer, :fourteen_day_answer
 end
