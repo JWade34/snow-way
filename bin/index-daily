@@ -12,9 +12,9 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 CONF="$HOME/.config/snowway"
 
-# Long-lived sign-in for unattended runs (made once with `claude setup-token`, saved to $CONF/claude_token).
-# The normal login expires every few weeks and would stop this job silently.
-if [ -s "$CONF/claude_token" ]; then export CLAUDE_CODE_OAUTH_TOKEN="$(cat "$CONF/claude_token")"; fi
+# Uses Justin's normal Claude login, not the long-lived setup-token: with that token the Claude in Chrome tools don't
+# load at all (tested 12/22). The normal login expires every few weeks, so a run with no results shows a Mac alert.
+unset CLAUDE_CODE_OAUTH_TOKEN
 QUEUE="$CONF/index-queue.txt"
 DONE="$CONF/index-done.log"
 TODAY="$(date +%F)"
@@ -66,3 +66,7 @@ done
 count() { echo "$OUT" | grep -c "^RESULT .* $1\$" || true; }
 echo "$TODAY $(count requested) requested, $(count indexed) already indexed, $(count quota) stopped by quota, $(grep -c . "$QUEUE" || true) left"
 echo "$OUT" | grep -q '^RESULT ' || { echo "$TODAY no results; Claude said:"; echo "$OUT" | tail -5; }
+# Nothing requested and no quota stop means the run failed (signed out of Claude or Google, Chrome closed): say so.
+if [ "$(count requested)$(count indexed)$(count quota)" = "000" ]; then
+  osascript -e 'display notification "Request indexing failed. See ~/.config/snowway/index-daily.log" with title "SnowWay indexing"' 2>/dev/null || true
+fi
