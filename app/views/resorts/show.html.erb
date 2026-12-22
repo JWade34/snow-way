@@ -253,7 +253,7 @@
       <p class="mb-3 text-sm text-slate-300">Off the slopes: <%= link_to "things to do in #{town.name} in winter", winter_town_path(town), class: "text-cyan-300 underline underline-offset-2" %> (tours, hot springs, free things).</p>
     <% end %>
     <% if hubs.any? %>
-      <p class="mb-3 text-sm text-slate-300">Nearby cities: <%= safe_join(hubs.map { |h| link_to("ski resorts near #{h.city}", hub_path(h), class: "text-cyan-300 underline underline-offset-2") }, " · ") %></p>
+      <nav aria-label="Nearby cities" class="mb-3 text-sm text-slate-300">Nearby cities: <%= safe_join(hubs.map { |h| link_to("ski resorts near #{h.city}", hub_path(h), class: "inline-block py-1 text-cyan-300 underline underline-offset-2") }, " · ") %></nav>
     <% end %>
     <p class="mb-10 text-sm">
       <%= link_to "Best time to ski #{@resort.name}: snowiest months →", best_time_resort_path(@resort), class: "text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %>
