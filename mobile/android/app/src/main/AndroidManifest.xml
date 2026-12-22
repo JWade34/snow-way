@@ -54,6 +54,8 @@
         <service android:name="com.capacitorjs.plugins.pushnotifications.MessagingService" tools:node="remove" />
         <!-- Records a ski day with the screen off (location only while recording, with a notification showing). -->
         <receiver android:name=".ui.PlusReminderReceiver" android:exported="false" />
+        <!-- Which app a trip or crew share went to (the share sheet's callback), for analytics. -->
+        <receiver android:name=".ui.ShareSentReceiver" android:exported="false" />
         <receiver android:name=".ui.PowderWidgetReceiver" android:exported="true" android:label="@string/widget_powder">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_powder" />

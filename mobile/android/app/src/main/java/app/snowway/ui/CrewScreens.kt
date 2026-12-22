@@ -81,7 +81,7 @@ private fun moodOf(week: Int, three: Int, today: Double) = when {
 
 private fun shareInvite(context: Context, line: String, url: String, from: String) {
     Analytics.capture("crew_share_tapped", mapOf("from" to from))
-    Share.text(context, line, url)
+    Share.text(context, line, url, "crew_invite_sent", from)
 }
 
 @Composable
@@ -426,6 +426,27 @@ fun CrewScreen(token: String, back: () -> Unit, open: (String) -> Unit) {
     // Again on every return (joined on the web page, answered on a trip).
     LaunchedEffect(token) { lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { load() } }
 
+    // The one-tap weekend trip: made the same way as the Plan tab's "Start this trip", then the same share sheet.
+    var starting by remember { mutableStateOf(false) }
+    var startProblem by remember { mutableStateOf<String?>(null) }
+    var made by remember { mutableStateOf<PlanTripMade?>(null) }
+    val startKeys = remember { mutableMapOf<String, String>() } // one per offer: a double tap gets back the trip it made
+    fun startTrip(o: CrewPage.StartTrip) {
+        if (starting) return
+        starting = true; startProblem = null
+        val key = startKeys.getOrPut("${o.resort.slug}|${o.startsOn}|${o.endsOn}") { UUID.randomUUID().toString() }
+        scope.launch {
+            val r = Server.post("/plan", listOf("resort" to o.resort.slug, "starts_on" to o.startsOn, "ends_on" to o.endsOn, "idem" to key, "crew" to token))
+            val m = if (r.ok) runCatching { Api.json.decodeFromString(PlanTripMade.serializer(), r.body) }.getOrNull() else null
+            starting = false
+            if (m == null) { startProblem = r.error ?: "That didn't go through. Check your connection and try again."; return@launch }
+            Analytics.capture("crew_start_trip", mapOf("resort" to o.resort.slug, "crew_size" to (page?.members?.size ?: 0), "everyone" to o.everyone))
+            made = m
+            PlanRequests.tripsChanged++
+            load()
+        }
+    }
+
     fun answer(key: String) {
         val lead = page?.lead ?: return
         answering = key
@@ -446,17 +467,24 @@ fun CrewScreen(token: String, back: () -> Unit, open: (String) -> Unit) {
                 p != null -> {
                     Header(p)
                     if (p.meId == null) JoinCard(p) { open("/crew/$token?from=app") }
-                    Top(p, open, answering, changing, { changing = true }, ::answer)
-                    SeasonBoard(p)
-                    Column(Modifier.fillMaxWidth().glassCard(22.dp).padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text(if (p.members.size < 2) "Get your crew in" else "Invite more friends", fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                        Text("Anyone with the link can join. No app or account needed; each friend adds their pass.", color = Brand.label, fontSize = 15.sp)
-                        WhiteButton("Share to group chat", Icons.AutoMirrored.Filled.Message) { shareInvite(context, p.inviteLine(), p.url, "crew_page") }
-                        GlassButton(if (copied) "Copied" else "Copy link", if (copied) Icons.Default.Check else Icons.Default.Link) {
-                            (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Crew link", p.url))
-                            copied = true; scope.launch { delay(2000); copied = false }
+                    // A crew of one: the invite first. Then the one-tap weekend trip (members only), then the rest.
+                    val invite: @Composable () -> Unit = {
+                        Column(Modifier.fillMaxWidth().glassCard(22.dp).padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Text(if (p.members.size < 2) "Get your crew in" else "Invite more friends", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                            Text("Anyone with the link can join. No app or account needed; each friend adds their pass.", color = Brand.label, fontSize = 15.sp)
+                            WhiteButton("Share to group chat", Icons.AutoMirrored.Filled.Message) { shareInvite(context, p.inviteLine(), p.url, "crew_page") }
+                            GlassButton(if (copied) "Copied" else "Copy link", if (copied) Icons.Default.Check else Icons.Default.Link) {
+                                (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Crew link", p.url))
+                                copied = true; scope.launch { delay(2000); copied = false }
+                            }
                         }
                     }
+                    if (p.isSolo) invite()
+                    val offer = p.startable?.takeIf { p.meId != null }
+                    if (offer != null) StartTripCard(p, offer, starting, startProblem, open) { startTrip(offer) }
+                    Top(p, open, answering, changing, { changing = true }, ::answer, planButton = offer == null)
+                    SeasonBoard(p)
+                    if (!p.isSolo) invite()
                     Chasing(p, open, answering, changing, { changing = true }, ::answer)
                     TextButton({ settings = true }, Modifier.fillMaxWidth()) {
                         Icon(Icons.Default.Settings, null, tint = Brand.label)
@@ -473,6 +501,7 @@ fun CrewScreen(token: String, back: () -> Unit, open: (String) -> Unit) {
             }
         }
     }
+    made?.let { m -> TripReadySheet(m, close = { made = null }) { made = null; open("/trip/${m.token}") } }
     if (settings && p != null) CrewSettingsSheet(p, close = { settings = false }, changed = { scope.launch { load() } }, left = { settings = false; back() })
 }
 
@@ -506,13 +535,41 @@ private fun JoinCard(p: CrewPage, join: () -> Unit) {
 }
 
 // The top: the crew's trip when it has one; a home crew keeps its mountain up top; anyone else gets the plan card.
+// planButton is false when the one-tap weekend trip card is showing: it has its own "Other dates or places".
 @Composable
-private fun Top(p: CrewPage, open: (String) -> Unit, answering: String?, changing: Boolean, change: () -> Unit, answer: (String) -> Unit) {
+private fun Top(p: CrewPage, open: (String) -> Unit, answering: String?, changing: Boolean, change: () -> Unit, answer: (String) -> Unit, planButton: Boolean = true) {
     val t = p.nextTrip
     when {
         t != null -> TripCard(p, t, open)
-        p.home && p.lead != null -> { WeeklyPick(p, p.lead, open, answering, changing, change, answer); PlanCard(p, primary = false, open) }
-        else -> PlanCard(p, primary = true, open)
+        p.home && p.lead != null -> { WeeklyPick(p, p.lead, open, answering, changing, change, answer); if (planButton) PlanCard(p, primary = false, open) }
+        planButton -> PlanCard(p, primary = true, open)
+    }
+}
+
+// No trip coming up: this weekend at the crew's best mountain, one tap to make it a trip.
+@Composable
+private fun StartTripCard(p: CrewPage, o: CrewPage.StartTrip, starting: Boolean, problem: String?, open: (String) -> Unit, start: () -> Unit) {
+    val inches = o.forecastInches ?: 0
+    Column(Modifier.fillMaxWidth().glassCard(24.dp).padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (o.label.isNotEmpty()) Text(o.label.uppercase(), color = Brand.snow, fontSize = 12.sp, fontWeight = FontWeight.Black, letterSpacing = 1.5.sp)
+        Text(o.resort.name + if (inches > 0) ": $inches″ forecast" else "", fontSize = 24.sp, fontWeight = FontWeight.Black, lineHeight = 28.sp)
+        if (o.everyone) Text("On everyone's pass.", color = Brand.label, fontSize = 15.sp)
+        Text("Make it a trip and you get:", color = Brand.label, fontSize = 15.sp)
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            val rooms = if (o.roomsFor > 0) "Rooms for ${o.roomsFor}" else "Rooms for the crew"
+            for (line in listOf("Who's in, with one tap each", "Snow alerts for your dates", "$rooms, and flights from each person's airport")) {
+                Row(verticalAlignment = Alignment.Top) {
+                    Icon(Icons.Default.Check, null, Modifier.padding(top = 2.dp).size(16.dp), tint = Brand.snow)
+                    Text(line, Modifier.padding(start = 8.dp), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                }
+            }
+        }
+        problem?.let { Text(it, color = Brand.amber, fontSize = 13.sp, fontWeight = FontWeight.SemiBold) }
+        WhiteButton("Start a ${o.resort.name} trip", Icons.AutoMirrored.Filled.Send, Modifier.padding(top = 4.dp), busy = starting, onClick = start)
+        TextButton({
+            Analytics.capture("crew_plan_tapped", mapOf("crew_size" to p.members.size, "primary" to false, "from" to "start_trip_card"))
+            open("/plan?crew=${p.token}")
+        }, Modifier.align(Alignment.CenterHorizontally)) { Text("Other dates or places", color = Brand.label, fontWeight = FontWeight.SemiBold) }
     }
 }
 

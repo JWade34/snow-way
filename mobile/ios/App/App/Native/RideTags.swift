@@ -86,7 +86,7 @@ enum RideTagAPI {
 // MARK: Contacts and Messages (UIKit sheets, shown over whatever is on screen)
 
 @MainActor
-private enum Presenter {
+enum Presenter { // the view controller on top, for UIKit sheets (also ShareSheet)
     static var top: UIViewController? {
         let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first { $0.activationState == .foregroundActive }
             ?? UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first

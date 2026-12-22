@@ -176,7 +176,8 @@ fun route(nav: NavHostController, path: String) {
         clean == "/crew/new" -> { Crews.pendingNew = true; nav.navigate(Tab.Crew.route) { launchSingleTop = true } }
         // A crew link with nothing extra: the native crew. A claim link (from "Start a crew" on the website) makes this
         // phone a member first. Invites (?from=) stay on the web page, where you add your name and pass.
-        parts.size == 2 && parts[0] == "crew" && parts[1].matches(Regex("[a-z0-9]{8}")) && !path.contains('?') && !path.contains('#') ->
+        // Tracking tags (a push's ?utm_...) don't count as extra.
+        parts.size == 2 && parts[0] == "crew" && parts[1].matches(Regex("[a-z0-9]{8}")) && withoutUtm(path).let { !it.contains('?') && !it.contains('#') } ->
             nav.navigate("crew/${parts[1]}")
         parts.size == 3 && parts[0] == "crew" && parts[2] == "claim" -> kotlinx.coroutines.MainScope().launch {
             Crews.claim(path); nav.navigate("crew/${parts[1]}")
@@ -193,6 +194,15 @@ fun route(nav: NavHostController, path: String) {
         clean == "/alerts" || clean == "/app/alerts" -> nav.navigate("alerts") { launchSingleTop = true }
         else -> nav.navigate("web?path=" + Uri.encode(path))
     }
+}
+
+// The path without its utm_ tracking params (other params and the #anchor stay).
+private fun withoutUtm(path: String): String {
+    val hash = path.indexOf('#').let { if (it < 0) "" else path.substring(it) }
+    val noHash = path.removeSuffix(hash)
+    if (!noHash.contains('?')) return path
+    val kept = noHash.substringAfter('?').split('&').filter { it.isNotEmpty() && !it.startsWith("utm_") }
+    return noHash.substringBefore('?') + (if (kept.isEmpty()) "" else "?" + kept.joinToString("&")) + hash
 }
 
 // A snowway.app page in the app's web view (the site serves its app layout to this user agent).

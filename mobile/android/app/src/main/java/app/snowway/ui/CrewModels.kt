@@ -48,7 +48,20 @@ data class CrewPage(
     val ranking: List<Resort> = emptyList(),
     val season: List<SeasonRow>? = null,
     @SerialName("next_trip") val nextTrip: NextTrip? = null,
+    // Server 12/22/2026. solo: under 2 members (null from older servers: count the members). start_trip: a one-tap
+    // trip for the coming weekend, null when the crew already has a trip coming up.
+    val solo: Boolean? = null,
+    @SerialName("start_trip") val startTrip: StartTrip? = null,
 ) {
+    @Serializable data class StartTrip(
+        val resort: NextTrip.Place = NextTrip.Place("", ""),
+        @SerialName("starts_on") val startsOn: String = "",
+        @SerialName("ends_on") val endsOn: String = "",
+        val label: String = "",
+        @SerialName("forecast_inches") val forecastInches: Int? = null,
+        val everyone: Boolean = false,
+        @SerialName("rooms_for") val roomsFor: Int = 0,
+    )
     @Serializable data class Member(val id: Int, val name: String, val pass: String = "No pass", val me: Boolean = false)
     @Serializable data class Resort(
         val id: Int, val slug: String, val name: String, val region: String = "",
@@ -93,6 +106,12 @@ fun invitePath(text: String): String? {
 // The share text without its link (the link goes separately, so it previews as a card).
 fun CrewSummary.inviteLine() = inviteText.replace(url, "").trim()
 fun CrewPage.inviteLine() = inviteText.replace(url, "").trim()
+
+// A crew of one: the invite comes first.
+val CrewPage.isSolo: Boolean get() = solo ?: (members.size < 2)
+
+// The one-tap weekend trip, when the server sent a usable one.
+val CrewPage.startable: CrewPage.StartTrip? get() = startTrip?.takeIf { it.resort.slug.isNotEmpty() && it.startsOn.isNotEmpty() && it.endsOn.isNotEmpty() }
 
 // "5 skiers · 3 Ikon, 1 Epic, 1 no pass": the biggest group first.
 fun passLine(passes: List<String>): String {

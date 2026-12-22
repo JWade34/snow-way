@@ -8,9 +8,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.automirrored.filled.Message
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -29,6 +31,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -627,11 +631,17 @@ private fun DatesSheet(maxDays: Int, current: PlanDate?, options: List<PlanDate>
     }
 }
 
-// The trip is made: share it to the group chat right away, or open its page.
+// The trip is made: share it to the group chat right away, or open its page. Also opens from a crew's one-tap
+// weekend trip. No name for you in the crew yet: one small field first, so the invite says who's asking.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun TripReadySheet(made: PlanTripMade, close: () -> Unit, openTrip: () -> Unit) {
+internal fun TripReadySheet(made: PlanTripMade, close: () -> Unit, openTrip: () -> Unit) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var name by remember { mutableStateOf(Prefs.myName) }
+    var named by remember { mutableStateOf(!made.askName) }
+    var shareText by remember { mutableStateOf(made.shareText) }
+    var saving by remember { mutableStateOf(false) }
     ModalBottomSheet(close, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Brand.card) {
         Column(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Mood.Snowing.top, Brand.card))).padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally) {
@@ -642,9 +652,21 @@ private fun TripReadySheet(made: PlanTripMade, close: () -> Unit, openTrip: () -
             Text("$crewPart${made.dates}. Send it to the group chat so everyone can say they're in.", Modifier.padding(top = 14.dp),
                 color = Brand.label, fontSize = 18.sp, textAlign = TextAlign.Center)
             Spacer(Modifier.height(20.dp))
-            PrimaryButton("Share to group chat", Icons.Filled.Message) {
+            if (!named) { WhosComing(name, { name = it }); Spacer(Modifier.height(14.dp)) }
+            PrimaryButton("Share to group chat", Icons.AutoMirrored.Filled.Message, busy = saving, enabled = !saving) {
                 Analytics.capture("trip_share_tapped", mapOf("from" to "trip_ready"))
-                Share.text(context, made.shareText, made.shareUrl.ifEmpty { "https://snowway.app/trip/${made.token}" })
+                val url = made.shareUrl.ifEmpty { "https://snowway.app/trip/${made.token}" }
+                val typed = name.trim()
+                if (named || typed.isEmpty()) { Share.text(context, shareText, url, "trip_share_sent", "trip_ready"); return@PrimaryButton }
+                saving = true
+                scope.launch {
+                    saveTripName(made.token, typed)?.let { saved ->
+                        named = true; Prefs.myName = typed
+                        if (saved.shareText.isNotEmpty()) shareText = saved.shareText
+                    }
+                    saving = false
+                    Share.text(context, shareText, url, "trip_share_sent", "trip_ready")
+                }
             }
             TextButton(openTrip, Modifier.padding(top = 8.dp)) { Text("Open the trip page", color = Color.White, fontWeight = FontWeight.SemiBold) }
             Spacer(Modifier.height(24.dp))
@@ -653,6 +675,30 @@ private fun TripReadySheet(made: PlanTripMade, close: () -> Unit, openTrip: () -
 }
 
 // MARK: Shared with the trip page
+
+// "Who's coming?": your first name, so the invite says who's asking. Shown when the crew has no name for you yet.
+@Composable
+internal fun WhosComing(name: String, change: (String) -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth()) {
+        Text("Who's coming?", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+        OutlinedTextField(name, { change(it.take(30)) }, Modifier.fillMaxWidth().padding(top = 8.dp),
+            label = { Text("Your first name") }, placeholder = { Text("Alex", color = Brand.muted) }, singleLine = true,
+            shape = RoundedCornerShape(14.dp),
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
+            colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = Color.White.copy(alpha = 0.08f), unfocusedContainerColor = Color.White.copy(alpha = 0.08f),
+                focusedBorderColor = Color.White.copy(alpha = 0.3f), unfocusedBorderColor = Color.White.copy(alpha = 0.14f),
+                focusedLabelColor = Brand.label, unfocusedLabelColor = Brand.muted, cursorColor = Brand.snow))
+        Text("So friends know who's asking.", Modifier.padding(top = 6.dp), color = Brand.muted, fontSize = 13.sp)
+    }
+}
+
+// Saves your name on the trip's crew. The answer has the share text that now leads with it; null when it didn't save.
+internal suspend fun saveTripName(token: String, name: String): TripNameSaved? {
+    val r = Server.post("/trip/$token/name", listOf("member_name" to name))
+    val saved = if (r.ok) runCatching { Api.json.decodeFromString(TripNameSaved.serializer(), r.body) }.getOrNull() else null
+    Analytics.capture("trip_name_added", mapOf("ok" to (saved?.ok == true)))
+    return saved?.takeIf { it.ok }
+}
 
 // The white button with ink text, full width.
 @Composable

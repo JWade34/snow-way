@@ -12,6 +12,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Help
+import androidx.compose.material.icons.automirrored.filled.Message
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
@@ -123,12 +125,12 @@ fun TripScreen(token: String, back: () -> Unit, open: (String) -> Unit) {
                             PlanTheTrip(p, open)
                             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                                 Text("Just you so far. Send the link and friends can join.", color = Brand.label, fontSize = 14.sp)
-                                NextStep(p) { openStay(p, open) }
+                                NextStep(p, { scope.launch { load() } }) { openStay(p, open) }
                             }
                         } else {
                             WhosIn(p)
                             if (p.status == null || changing) Ask(p, answering, ::answer)
-                            NextStep(p) { openStay(p, open) }
+                            NextStep(p, { scope.launch { load() } }) { openStay(p, open) }
                             if (p.status != null && !changing && !justMe(p)) AnsweredLine(p) { changing = true }
                             PlanTheTrip(p, open)
                         }
@@ -242,7 +244,7 @@ private fun Recap(p: TripPage, r: TripRecap) {
                 if (i < r.rows.size - 1) HorizontalDivider(Modifier.padding(start = 50.dp), color = Color.White.copy(alpha = 0.08f))
             }
         }
-        PrimaryButton("Send to the group chat", Icons.Filled.Message) {
+        PrimaryButton("Send to the group chat", Icons.AutoMirrored.Filled.Message) {
             Analytics.capture("trip_recap_shared", mapOf("people" to r.rows.size))
             Share.text(context, recapLine(p, r), p.shareUrl.ifEmpty { p.url })
         }
@@ -319,25 +321,42 @@ private fun Ask(p: TripPage, answering: String?, answer: (String) -> Unit) {
 private fun AnsweredLine(p: TripPage, change: () -> Unit) {
     val label = p.statuses.firstOrNull { it.key == p.status }?.label.orEmpty()
     Row(Modifier.fillMaxWidth().glassCard(18.dp).padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Icon(when (p.status) { "in" -> Icons.Filled.CheckCircle; "maybe" -> Icons.Filled.Help; else -> Icons.Filled.Cancel }, null, Modifier.size(20.dp))
+        Icon(when (p.status) { "in" -> Icons.Filled.CheckCircle; "maybe" -> Icons.AutoMirrored.Filled.Help; else -> Icons.Filled.Cancel }, null, Modifier.size(20.dp))
         Text("You said: $label", Modifier.weight(1f).padding(start = 8.dp), fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
         TextButton(change) { Text("Change", color = Brand.label, fontWeight = FontWeight.SemiBold) }
     }
 }
 
-// The one thing to do next: get the crew in, or book a place for everyone.
+// The one thing to do next: get the crew in, or book a place for everyone. No name for you in the crew yet (and
+// you made the trip or you're in): "Who's coming?" sits above the invite, saved before it's sent.
 @Composable
-private fun NextStep(p: TripPage, stay: () -> Unit) {
+private fun NextStep(p: TripPage, named: () -> Unit, stay: () -> Unit) {
     val context = LocalContext.current
     val clipboard = LocalClipboardManager.current
     val haptics = LocalHapticFeedback.current
+    val scope = rememberCoroutineScope()
     var copied by remember { mutableStateOf(false) }
+    var name by remember { mutableStateOf(Prefs.myName) }
+    var saving by remember { mutableStateOf(false) }
     LaunchedEffect(copied) { if (copied) { delay(2000); copied = false } }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (p.waiting.isNotEmpty() || p.going.size < 2) {
-            PrimaryButton(if (p.waiting.isEmpty()) "Invite the crew" else "Get ${andList(p.waiting.take(2))} in", Icons.Filled.Message) {
+            val askName = p.askName && (p.creator || p.goingMe == true || p.status == "in")
+            if (askName) WhosComing(name, { name = it }, Modifier.padding(bottom = 4.dp))
+            PrimaryButton(if (p.waiting.isEmpty()) "Invite the crew" else "Get ${andList(p.waiting.take(2))} in", Icons.AutoMirrored.Filled.Message,
+                busy = saving, enabled = !saving) {
                 Analytics.capture("trip_share_tapped", mapOf("from" to "trip"))
-                Share.text(context, p.shareText, p.shareUrl.ifEmpty { "https://snowway.app/trip/${p.token}" })
+                val url = p.shareUrl.ifEmpty { "https://snowway.app/trip/${p.token}" }
+                val typed = name.trim()
+                if (!askName || typed.isEmpty()) { Share.text(context, p.shareText, url, "trip_share_sent", "trip_page"); return@PrimaryButton }
+                saving = true
+                scope.launch {
+                    val saved = saveTripName(p.token, typed)
+                    saving = false
+                    if (saved != null) Prefs.myName = typed
+                    Share.text(context, saved?.shareText?.ifEmpty { null } ?: p.shareText, url, "trip_share_sent", "trip_page")
+                    if (saved != null) named()
+                }
             }
         } else {
             PrimaryButton("Book a place for ${p.adults}", Icons.Filled.Hotel, onClick = stay)

@@ -206,19 +206,29 @@ final class PlanStore {
         let claimPath: String?
         var resort: String?
         var crewName: String?
+        var askName: Bool? // this phone's crew member has no name yet: ask before the first invite (server 12/22/2026)
         var id: String { token }
-        enum CodingKeys: String, CodingKey { case token, url, title, dates, resort; case shareUrl = "share_url", shareText = "share_text", crewToken = "crew_token", claimPath = "claim_path", crewName = "crew_name" }
+        enum CodingKeys: String, CodingKey { case token, url, title, dates, resort; case shareUrl = "share_url", shareText = "share_text", crewToken = "crew_token", claimPath = "claim_path", crewName = "crew_name", askName = "ask_name" }
     }
 
     // Makes the trip (for the crew, or a new one just for you) in one step, as the website does.
     func startTrip(_ pick: PlanFeed.Pick) async -> TripMade? {
         guard let f = feed, feedQuery == query() else { return nil } // never a trip for an old answer's dates
+        guard let made = await Self.makeTrip(resort: pick.slug, startsOn: f.when.startsOn, endsOn: f.when.endsOn, crew: crewToken) else { return nil }
+        madeHere["\(made.crewToken)|\(pick.slug)|\(f.when.startsOn)|\(f.when.endsOn)"] = made.token
+        if crewToken == nil { crewToken = made.crewToken } // "just me" made a crew for this trip: plan for it from now on
+        return made
+    }
+
+    // POST /plan: the trip, for the crew (or a new crew just for you when crew is nil). Also the crew screen's
+    // one-tap weekend trip.
+    static func makeTrip(resort slug: String, startsOn: String, endsOn: String, crew crewToken: String?) async -> TripMade? {
         let tapKey = UUID().uuidString // one per tap: the server answers a repeat with the trip it already made
         var parts = URLComponents(url: NativeAPI.base, resolvingAgainstBaseURL: false)!
         parts.path = "/plan"
         var form = URLComponents()
-        form.queryItems = [URLQueryItem(name: "resort", value: pick.slug), URLQueryItem(name: "starts_on", value: f.when.startsOn),
-                           URLQueryItem(name: "ends_on", value: f.when.endsOn), URLQueryItem(name: "idem", value: tapKey)]
+        form.queryItems = [URLQueryItem(name: "resort", value: slug), URLQueryItem(name: "starts_on", value: startsOn),
+                           URLQueryItem(name: "ends_on", value: endsOn), URLQueryItem(name: "idem", value: tapKey)]
             + (crewToken.map { [URLQueryItem(name: "crew", value: $0)] } ?? [])
         var request = URLRequest(url: parts.url!, timeoutInterval: 15)
         request.httpMethod = "POST"
@@ -230,8 +240,6 @@ final class PlanStore {
         await CrewPageStore.addCrewCookies(to: &request) // you, in your crew
         guard let data = try? await NativeAPI.fetch(request), let made = try? JSONDecoder().decode(TripMade.self, from: data) else { return nil }
         if let claim = made.claimPath { AppShell.rememberCrew(claimPath: claim) } // the phone remembers the crew
-        madeHere["\(made.crewToken)|\(pick.slug)|\(f.when.startsOn)|\(f.when.endsOn)"] = made.token
-        if crewToken == nil { crewToken = made.crewToken } // "just me" made a crew for this trip: plan for it from now on
         return made
     }
 
@@ -1199,6 +1207,8 @@ struct FlowLayout: Layout {
 struct TripReadyView: View {
     let made: PlanStore.TripMade
     let done: () -> Void
+    @State private var name = ""
+    @State private var sharing = false
 
     var body: some View {
         VStack(spacing: 18) {
@@ -1209,11 +1219,15 @@ struct TripReadyView: View {
             Text("\(made.crewName.map { $0 == made.title ? "" : "\($0) · " } ?? "")\(made.dates). Send it to the group chat so everyone can say they're in.")
                 .font(.title3).foregroundStyle(Brand.label).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            ShareLink(item: URL(string: made.shareUrl) ?? URL(string: "https://snowway.app/trip/\(made.token)")!, message: Text(made.shareText)) {
-                Label("Share to group chat", systemImage: "message.fill")
+            if made.askName == true { NameField(name: $name) }
+            Button { share() } label: {
+                HStack(spacing: 8) {
+                    if sharing { ProgressView().tint(Brand.ink) }
+                    Label("Share to group chat", systemImage: "message.fill")
+                }
             }
             .buttonStyle(PrimaryButtonStyle())
-            .simultaneousGesture(TapGesture().onEnded { Analytics.capture("trip_share_tapped", ["from": "trip_ready"]) })
+            .disabled(sharing)
             Button("Open the trip page") {
                 done()
                 AppShell.openTrip(made.token)
@@ -1224,9 +1238,26 @@ struct TripReadyView: View {
         .padding(24)
         .frame(maxWidth: .infinity)
         .background { SkyBackground(mood: .snowing, height: 420).ignoresSafeArea() }
-        .presentationDetents([.fraction(0.6), .large])
+        .presentationDetents([.fraction(made.askName == true ? 0.75 : 0.6), .large])
         .sensoryFeedback(.success, trigger: made.token)
         .preferredColorScheme(.dark)
         .tint(.white)
+    }
+
+    // A name typed: save it first, so the invite says who's asking ("Alex wants to ski Vail"). Then the share sheet.
+    private func share() {
+        Analytics.capture("trip_share_tapped", ["from": "trip_ready"])
+        let url = URL(string: made.shareUrl) ?? URL(string: "https://snowway.app/trip/\(made.token)")!
+        let typed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard made.askName == true, !typed.isEmpty else {
+            ShareSheet.present(url: url, text: made.shareText, event: "trip_share_sent", from: "trip_ready")
+            return
+        }
+        sharing = true
+        Task {
+            let text = await TripStore.saveName(typed, trip: made.token) ?? made.shareText
+            sharing = false
+            ShareSheet.present(url: url, text: text, event: "trip_share_sent", from: "trip_ready")
+        }
     }
 }

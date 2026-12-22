@@ -66,10 +66,30 @@ struct CrewPage: Codable {
         }
     }
     var nextTrip: NextTrip? // most crews are one trip: it leads the screen
+    // Server 12/22/2026 (optional so an older server still decodes): a crew of one leads with the invite, and with no
+    // trip coming up the crew gets a one-tap weekend trip.
+    var solo: Bool?
+    struct StartTrip: Codable, Hashable {
+        struct Place: Codable, Hashable { let slug: String; let name: String }
+        let resort: Place
+        let startsOn: String
+        let endsOn: String
+        var label: String?
+        var forecastInches: Int?
+        var everyone: Bool?
+        var roomsFor: Int?
+        enum CodingKeys: String, CodingKey {
+            case resort, label, everyone
+            case startsOn = "starts_on", endsOn = "ends_on", forecastInches = "forecast_inches", roomsFor = "rooms_for"
+        }
+    }
+    // Decoded on its own: a card the app can't read is dropped, and the rest of the crew screen still loads.
+    private var startTripData: Lenient<StartTrip>?
+    var startTrip: StartTrip? { startTripData?.value }
 
     enum CodingKeys: String, CodingKey {
-        case token, name, url, home, creator, members, lead, rsvps, ranking, season
-        case nextTrip = "next_trip"
+        case token, name, url, home, creator, members, lead, rsvps, ranking, season, solo
+        case nextTrip = "next_trip", startTripData = "start_trip"
         case homeName = "home_name", emailsOn = "emails_on"
         case inviteText = "invite_text", meId = "me_id", rsvpOptions = "rsvp_options", myRsvp = "my_rsvp", rankingTitle = "ranking_title"
     }
@@ -171,6 +191,9 @@ struct CrewDetailView: View {
     @State private var changing = false
     @State private var answering: String?
     @State private var settingsOpen = false
+    @State private var tripMade: PlanStore.TripMade?
+    @State private var startingTrip = false
+    @State private var tripFailed = false
     @AppStorage("snowway.emailSaved") private var emailSaved = false
     @Environment(\.horizontalSizeClass) private var sizeClass
 
@@ -185,8 +208,9 @@ struct CrewDetailView: View {
                     header(p)
                     HStack(alignment: .top, spacing: 24) {
                         VStack(alignment: .leading, spacing: 20) {
+                            first(p)
                             top(p)
-                            invite(p)
+                            if !solo(p) { invite(p) }
                         }
                         .frame(maxWidth: 500)
                         VStack(alignment: .leading, spacing: 20) {
@@ -206,9 +230,10 @@ struct CrewDetailView: View {
             } else if let p = store.page {
                 VStack(alignment: .leading, spacing: 20) {
                     header(p)
+                    first(p)
                     top(p)
                     seasonBoard(p).id("season")
-                    invite(p)
+                    if !solo(p) { invite(p) }
                     chasing(p)
                     if !emailSaved {
                         EmailSignup(placement: "crew_page").padding(16).glassCard(22)
@@ -234,6 +259,10 @@ struct CrewDetailView: View {
             if let p = store.page { CrewSettingsSheet(store: store, page: p) }
         }
         .onAppear { Analytics.screen("crew_page") }
+        .sheet(item: $tripMade) { made in TripReadyView(made: made) { tripMade = nil } }
+        .alert("That didn't go through", isPresented: $tripFailed) { Button("OK", role: .cancel) {} } message: {
+            Text("Check your connection and try again.")
+        }
         .sensoryFeedback(.success, trigger: copied) { _, now in now }
         .animation(.snappy, value: store.page?.myRsvp)
         .animation(.snappy, value: changing)
@@ -421,9 +450,80 @@ struct CrewDetailView: View {
             tripCard(p, trip)
         } else if p.home, let lead = p.lead {
             weeklyPick(p, lead)
-            planCard(p, primary: false)
-        } else {
+            if p.startTrip == nil { planCard(p, primary: false) }
+        } else if p.startTrip == nil {
             planCard(p, primary: true)
+        }
+    }
+
+    // Under the header: a crew of one gets the invite first (a crew is friends), then the one-tap weekend trip.
+    @ViewBuilder private func first(_ p: CrewPage) -> some View {
+        if solo(p) { invite(p) }
+        if let offer = p.startTrip { startTripCard(p, offer) }
+    }
+
+    private func solo(_ p: CrewPage) -> Bool { p.solo ?? (p.members.count < 2) }
+
+    // No trip coming up: this weekend at the crew's best mountain, made in one tap. The same trip-made sheet as the
+    // Plan tab follows, to send it to the group chat.
+    private func startTripCard(_ p: CrewPage, _ offer: CrewPage.StartTrip) -> some View {
+        let inches = offer.forecastInches ?? 0
+        let perks = ["Who's in, with one tap each", "Snow alerts for your dates",
+                     "Rooms for \(offer.roomsFor ?? max(p.members.count, 2)), and flights from each person's airport"]
+        return VStack(alignment: .leading, spacing: 12) {
+            if let label = offer.label {
+                Text(label).font(.caption.weight(.heavy)).tracking(1.5).textCase(.uppercase).foregroundStyle(Brand.snow)
+            }
+            Text(inches > 0 ? "\(offer.resort.name): \(inches)″ forecast" : offer.resort.name)
+                .font(.title2.weight(.heavy)).foregroundStyle(.white).fixedSize(horizontal: false, vertical: true)
+            if offer.everyone == true {
+                Text("On everyone's pass.").font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
+            }
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Make it a trip and you get:").font(.subheadline).foregroundStyle(Brand.label)
+                ForEach(perks, id: \.self) { line in
+                    Label { Text(line).fixedSize(horizontal: false, vertical: true) } icon: {
+                        Image(systemName: "checkmark").font(.footnote.weight(.bold)).foregroundStyle(Brand.snow)
+                    }
+                    .font(.subheadline).foregroundStyle(.white)
+                }
+            }
+            Button { makeTrip(p, offer) } label: {
+                HStack(spacing: 8) {
+                    if startingTrip { ProgressView().tint(Brand.ink) }
+                    Label("Start a \(offer.resort.name) trip", systemImage: "paperplane.fill").lineLimit(2).minimumScaleFactor(0.8)
+                }
+            }
+            .buttonStyle(PrimaryButtonStyle())
+            .disabled(startingTrip)
+            .accessibilityHint("Makes a trip page you can share")
+            Button {
+                Analytics.capture("crew_plan_tapped", ["crew_size": p.members.count, "primary": false, "from": "start_trip"])
+                AppShell.planWithCrew(p.token)
+            } label: {
+                Text("Other dates or places").font(.subheadline.weight(.semibold)).foregroundStyle(Brand.label)
+                    .frame(maxWidth: .infinity).padding(.vertical, 4).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(18)
+        .glassCard(24)
+    }
+
+    private func makeTrip(_ p: CrewPage, _ offer: CrewPage.StartTrip) {
+        guard !startingTrip else { return }
+        Analytics.capture("crew_start_trip", ["resort": offer.resort.slug, "crew_size": p.members.count, "solo": solo(p),
+                                              "forecast_inches": offer.forecastInches ?? 0])
+        startingTrip = true
+        Task {
+            if let made = await PlanStore.makeTrip(resort: offer.resort.slug, startsOn: offer.startsOn, endsOn: offer.endsOn, crew: p.token) {
+                tripMade = made
+                NotificationCenter.default.post(name: .snowWayTripsChanged, object: made.token) // the Plan tab lists it
+                await store.load()
+            } else {
+                tripFailed = true
+            }
+            startingTrip = false
         }
     }
 
@@ -534,19 +634,23 @@ struct CrewDetailView: View {
                 weeklyPick(p, lead)
             }
         }
-        if p.nextTrip != nil, p.home { planCard(p, primary: false) } // a home crew on a trip can still plan the next one
+        if p.nextTrip != nil, p.home, p.startTrip == nil { planCard(p, primary: false) } // a home crew on a trip can still plan the next one
         ranking(p)
     }
 
     private func invite(_ p: CrewPage) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(p.members.count < 2 ? "Get your crew in" : "Invite more friends").font(.title3.weight(.bold))
+            Text(solo(p) ? "Get your crew in" : "Invite more friends").font(.title3.weight(.bold))
             Text("Anyone with the link can join. No app or account needed; each friend adds their pass.").font(.subheadline).foregroundStyle(Brand.label)
-            ShareLink(item: URL(string: p.url) ?? URL(string: "https://snowway.app/crew/\(p.token)")!, message: Text(p.inviteText.replacingOccurrences(of: p.url, with: "").trimmingCharacters(in: .whitespaces))) {
+            Button {
+                Analytics.capture("crew_share_tapped", ["from": "crew_page"])
+                ShareSheet.present(url: URL(string: p.url) ?? URL(string: "https://snowway.app/crew/\(p.token)")!,
+                                   text: p.inviteText.replacingOccurrences(of: p.url, with: "").trimmingCharacters(in: .whitespaces),
+                                   event: "crew_invite_sent", from: "crew_page")
+            } label: {
                 Label("Share to group chat", systemImage: "message.fill")
             }
             .buttonStyle(PrimaryButtonStyle())
-            .simultaneousGesture(TapGesture().onEnded { Analytics.capture("crew_share_tapped", ["from": "crew_page"]) })
             Button {
                 UIPasteboard.general.string = p.url
                 copied = true
@@ -749,4 +853,11 @@ private struct GlassIf: ViewModifier {
     func body(content: Content) -> some View {
         if on { content.glassCard(radius) } else { content }
     }
+}
+
+// A value that decodes to nil instead of failing everything around it.
+struct Lenient<T: Codable & Hashable>: Codable, Hashable {
+    let value: T?
+    init(from decoder: Decoder) throws { value = try? T(from: decoder) }
+    func encode(to encoder: Encoder) throws { try value.encode(to: encoder) }
 }

@@ -53,6 +53,7 @@ struct TripPage: Codable {
     var liftTicketLine: String?
     var whereToStayPath: String?
     var gearPath: String?
+    var askName: Bool? // this phone's crew member has no name yet (server 12/22/2026)
 
     enum CodingKeys: String, CodingKey {
         case token, title, url, resort, crew, dates, countdown, over, adults, forecast, status, creator, statuses, going, waiting
@@ -62,6 +63,7 @@ struct TripPage: Codable {
         case recap
         case airportName = "airport_name", opening, liftTicket = "lift_ticket", liftTicketsPath = "lift_tickets_path"
         case liftTicketLine = "lift_ticket_line", whereToStayPath = "where_to_stay_path", gearPath = "gear_path"
+        case askName = "ask_name"
     }
 }
 
@@ -119,6 +121,26 @@ final class TripStore {
         await load()
     }
 
+    // Your first name on the trip, so the invite reads "Alex wants to ski Vail". Returns the share text with the name
+    // in it, or nil when it didn't go through (share the old text then).
+    static func saveName(_ name: String, trip token: String) async -> String? {
+        var parts = URLComponents(url: NativeAPI.base, resolvingAgainstBaseURL: false)!
+        parts.path = "/trip/\(token)/name"
+        var form = URLComponents()
+        form.queryItems = [URLQueryItem(name: "member_name", value: name)]
+        var request = URLRequest(url: parts.url!, timeoutInterval: 15)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue("1", forHTTPHeaderField: "X-SnowWay-Native")
+        request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
+        request.httpBody = (form.percentEncodedQuery ?? "").replacingOccurrences(of: "+", with: "%2B").data(using: .utf8)
+        await CrewPageStore.addCrewCookies(to: &request)
+        guard let data = try? await NativeAPI.fetch(request),
+              let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any], json["ok"] as? Bool == true else { return nil }
+        Analytics.capture("trip_name_saved")
+        return json["share_text"] as? String
+    }
+
     func cancel() async -> Bool {
         guard !cancelling else { return false }
         cancelling = true
@@ -160,6 +182,8 @@ struct TripView: View {
     @State private var confirmCancel = false
     @State private var calendar: URL?
     @State private var cancelFailed = false
+    @State private var name = ""
+    @State private var sharing = false
 
     init(token: String) { _store = State(initialValue: TripStore(token: token)) }
 
@@ -415,11 +439,15 @@ struct TripView: View {
     @ViewBuilder private func nextStep(_ p: TripPage) -> some View {
         VStack(spacing: 10) {
             if !p.waiting.isEmpty || p.going.count < 2 {
-                ShareLink(item: URL(string: p.shareUrl) ?? URL(string: "https://snowway.app/trip/\(p.token)")!, message: Text(p.shareText)) {
-                    Label(p.waiting.isEmpty ? "Invite the crew" : "Get \(p.waiting.prefix(2).formatted(.list(type: .and))) in", systemImage: "message.fill")
+                if askName(p) { NameField(name: $name) }
+                Button { share(p) } label: {
+                    HStack(spacing: 8) {
+                        if sharing { ProgressView().tint(Brand.ink) }
+                        Label(p.waiting.isEmpty ? "Invite the crew" : "Get \(p.waiting.prefix(2).formatted(.list(type: .and))) in", systemImage: "message.fill")
+                    }
                 }
                 .buttonStyle(PrimaryButtonStyle())
-                .simultaneousGesture(TapGesture().onEnded { Analytics.capture("trip_share_tapped", ["from": "trip"]) })
+                .disabled(sharing)
             } else {
                 Button { openStay(p) } label: { Label("Book a place for \(p.adults)", systemImage: "bed.double.fill") }
                     .buttonStyle(PrimaryButtonStyle())
@@ -504,12 +532,77 @@ struct TripView: View {
         .padding(.top, 4)
     }
 
+    // Ask for a first name only from the people who'd send the invite: the trip's maker, or someone who's in.
+    private func askName(_ p: TripPage) -> Bool {
+        p.askName == true && (p.creator || p.goingMe == true || p.status == "in")
+    }
+
+    // A name typed: save it first, so the invite says who's asking. Then the share sheet.
+    private func share(_ p: TripPage) {
+        Analytics.capture("trip_share_tapped", ["from": "trip"])
+        let url = URL(string: p.shareUrl) ?? URL(string: "https://snowway.app/trip/\(p.token)")!
+        let typed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard askName(p), !typed.isEmpty else {
+            ShareSheet.present(url: url, text: p.shareText, event: "trip_share_sent", from: "trip_page")
+            return
+        }
+        sharing = true
+        Task {
+            let text = await TripStore.saveName(typed, trip: p.token) ?? p.shareText
+            sharing = false
+            ShareSheet.present(url: url, text: text, event: "trip_share_sent", from: "trip_page")
+            await store.load()
+        }
+    }
+
     private func openStay(_ p: TripPage) {
         Analytics.capture("stay_tapped", ["resort": p.resort.slug, "from": "trip", "storm_dates": false])
         AppShell.openWeb(p.stayPath)
     }
 }
 
+
+// "Who's coming?": a first name before the first invite, so friends know who's asking. Used on the trip-made sheet
+// and the trip page.
+struct NameField: View {
+    @Binding var name: String
+    static let maxLength = 30
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Who's coming?").font(.caption.weight(.heavy)).textCase(.uppercase).foregroundStyle(Brand.label)
+            TextField("Alex", text: $name, prompt: Text("Alex").foregroundStyle(Brand.muted))
+                .textContentType(.givenName)
+                .textInputAutocapitalization(.words)
+                .autocorrectionDisabled()
+                .submitLabel(.done)
+                .font(.body.weight(.semibold)).foregroundStyle(.white)
+                .padding(.horizontal, 14).padding(.vertical, 12)
+                .background(.white.opacity(0.1), in: RoundedRectangle(cornerRadius: 14))
+                .accessibilityLabel("Your first name")
+                .onChange(of: name) { _, now in if now.count > Self.maxLength { name = String(now.prefix(Self.maxLength)) } }
+            Text("So friends know who's asking.").font(.caption).foregroundStyle(Brand.label)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+// The share sheet, with a report of what happened: SwiftUI's ShareLink can't tell whether anything was sent.
+// Captures `event` with where it came from, the app picked, and whether it went.
+@MainActor
+enum ShareSheet {
+    static func present(url: URL, text: String, event: String, from: String) {
+        guard let top = Presenter.top else { return }
+        let items: [Any] = text.isEmpty ? [url] : [text, url]
+        let sheet = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        sheet.completionWithItemsHandler = { activity, completed, _, _ in
+            Analytics.capture(event, ["from": from, "activity": activity?.rawValue ?? "none", "completed": completed])
+        }
+        sheet.popoverPresentationController?.sourceView = top.view // iPad: a popover near the bottom middle
+        sheet.popoverPresentationController?.sourceRect = CGRect(x: top.view.bounds.midX, y: top.view.bounds.maxY - 80, width: 1, height: 1)
+        top.present(sheet, animated: true)
+    }
+}
 
 // The trip recap picture for the group chat: story size, the resort and dates, everyone's vertical together, and the
 // leaderboard. Same look as the ski day picture.

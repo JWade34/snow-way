@@ -116,6 +116,15 @@ data class PlanTripMade(
     @SerialName("claim_path") val claimPath: String? = null,
     val resort: String? = null,
     @SerialName("crew_name") val crewName: String? = null,
+    @SerialName("ask_name") val askName: Boolean = false, // this phone's crew member has no name yet (server 12/22/2026)
+)
+
+// POST /trip/:token/name: the name is saved, and the share text now says who's asking.
+@Serializable
+data class TripNameSaved(
+    val ok: Boolean = false,
+    val name: String = "",
+    @SerialName("share_text") val shareText: String = "",
 )
 
 // GET /trip/:token (Accept: application/json): one trip page.
@@ -159,6 +168,7 @@ data class TripPage(
     @SerialName("lift_ticket_line") val liftTicketLine: String? = null,
     @SerialName("where_to_stay_path") val whereToStayPath: String? = null,
     @SerialName("gear_path") val gearPath: String? = null,
+    @SerialName("ask_name") val askName: Boolean = false, // this phone's crew member has no name yet (server 12/22/2026)
 )
 
 @Serializable
