@@ -339,7 +339,8 @@ struct PowderControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: "app.snowway.powder-control") {
             ControlWidgetButton(action: OpenPowderIntent()) {
-                Label("Where's the powder", image: "snowway.peak")
+                // Control Center draws only built-in symbols here: the custom peak showed as a blank circle (12/22).
+                Label("Where's the powder", systemImage: "snowflake")
             }
         }
         .displayName("Where's the powder")
