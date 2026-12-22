@@ -5,7 +5,7 @@
 <% year = dec.year %>
 <% checkin, checkout = Date.new(year, 12, 26), Date.new(year + 1, 1, 2) %>
 <% rows = dec.regional_picks(per_region) %>
-<section class="not-prose mb-10" aria-labelledby="christmas-week-heading" data-placement="christmas_week">
+<section data-nosnippet class="not-prose mb-10" aria-labelledby="christmas-week-heading" data-placement="christmas_week">
   <%= content_tag heading_tag, "Christmas week #{year}: where to book now", id: "christmas-week-heading", class: "text-xl font-bold mb-2" %>
   <p class="text-slate-300 text-sm mb-4">Christmas to New Year's is the busiest week of the ski season, and the rooms closest to the lifts go first. These are the two resorts in each region that get new snow most often in December, from 10 seasons of station data. Each link searches <%= checkin.strftime("%B %-d") %> to <%= checkout.strftime("%B %-d") %>; change the dates on the next page.</p>
   <div class="overflow-x-auto border border-slate-700 rounded-xl">

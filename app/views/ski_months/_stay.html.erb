@@ -6,7 +6,7 @@
 <% checkin = start + ((4 - start.wday) % 7) %>
 <% checkin = Date.current + 2 if checkin < Date.current + 2 %>
 <% checkout = checkin + 3 %>
-<section class="mb-10 bg-slate-800/40 border border-slate-700 rounded-xl p-4" aria-labelledby="stay-heading" data-placement="month_stay" data-booking>
+<section data-nosnippet class="mb-10 bg-slate-800/40 border border-slate-700 rounded-xl p-4" aria-labelledby="stay-heading" data-placement="month_stay" data-booking>
   <h2 id="stay-heading" class="text-lg font-bold mb-1">Where to stay in <%= month.name %></h2>
   <p class="text-slate-300 text-sm mb-3">The resort with new snow most often this month, then the snowiest in each big ski region. Each link searches <%= checkin.strftime("%b %-d") %> to <%= checkout.strftime("%b %-d") %>; change the dates on the next page.</p>
   <ul class="divide-y divide-slate-700/70 text-sm">
