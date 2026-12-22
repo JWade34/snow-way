@@ -63,6 +63,21 @@ class Trip < ApplicationRecord
   # Once the trip starts: what the crew skied in its dates (from ski days members share with the crew).
   def recap = (underway? || over?) ? CrewSkiDay.recap(crew, starts_on..[ ends_on, Date.current ].min) : []
 
+  # What a friend reads in the text: who's asking, where and when, the snow hook, then the ask (12/22: the old
+  # "1 of us is in. Who's coming?" from "A friend" got 0 opens).
+  def invite_text
+    host = created_by&.name.presence
+    named = going.filter_map { |m| m.name.presence }
+    lead = host ? "#{host} wants to ski #{resort.name}, #{dates_label}." : "Ski trip: #{resort.name}, #{dates_label}."
+    hook = if forecast? && forecast_inches.positive? then "#{forecast_inches}\" of snow in the forecast for those dates."
+           elsif (odds = powder_odds) then "#{odds[0]}% of #{Date::MONTHNAMES[starts_on.month]} days get fresh snow there."
+           end
+    others = named - [ host ]
+    who = "#{others.to_sentence} #{others.size == 1 ? "is" : "are"} in too." if others.any? && host
+    who ||= "#{named.to_sentence} are in." if named.size >= 2
+    [ lead, hook, who, "You in?" ].compact.join(" ")
+  end
+
   def going = members_by_status.fetch("in", [])
   def waiting = members_by_status.fetch("waiting", [])
 

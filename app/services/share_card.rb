@@ -32,6 +32,17 @@ class ShareCard
                          days: lead ? week(lead[0]) : [] })
   end
 
+  # The trip link preview: who's going, where, when, and the snow for those dates (or the month's powder odds).
+  def self.trip(trip, format: :square)
+    odds = trip.powder_odds unless trip.forecast?
+    host = trip.created_by&.name.presence
+    named = trip.going.filter_map { |m| m.name.presence }
+    new(format:, data: { kind: :trip, name: trip.resort.name, dates: trip.dates_label, countdown: trip.countdown_label,
+                         forecast: trip.forecast?, inches: trip.forecast? ? trip.forecast_inches.to_i : 0,
+                         odds: odds&.first, month: Date::MONTHNAMES[trip.starts_on.month],
+                         who: named.size >= 2 ? "#{named.first(3).to_sentence} are in" : host ? "#{host} is in" : nil })
+  end
+
   # Inches for each of the next 7 days (mid-mountain).
   def self.week(resort)
     window = Resort.forecast_window(days: 7).to_a
@@ -51,7 +62,7 @@ class ShareCard
     @c = AppLook::Canvas.new(@w, @h, mood: AppLook.mood(week: inches, three: days.first(3).sum, today: days.first.to_f), flakes: flakes(inches), flake_size: story? ? 1.6..3.4 : 1.2..2.6)
     @c.glow(@w / 2, story? ? 820 : 520, story? ? 560 : 420, AppLook::SNOW, strength: inches.positive? ? 0.28 : 0.1)
     mountains(inches)
-    d[:kind] == :crew ? draw_crew : draw_storm
+    case d[:kind] when :crew then draw_crew when :trip then draw_trip else draw_storm end
     @c.to_png
   end
 
@@ -141,6 +152,34 @@ class ShareCard
       @c.text("Add your pass and we'll find where we can all ski.", cx, y + 40, size: gap(56, 42), weight: "SemiBold", align: :center, width: @w - 200)
     end
     footer(d[:members].to_i > 1 ? "#{d[:members]} of us so far. Join the crew on snowway.app" : "Join the crew on snowway.app")
+  end
+
+  def draw_trip
+    d = @data
+    y = gap(200, 64)
+    @c.wordmark(cx, y, size: gap(56, 42), align: :center)
+    y += gap(220, 150)
+    head = (d[:who] || "Ski trip").upcase
+    _, h = @c.text(head, cx, y, size: fit_size(head, gap(40, 32), @w - 160), weight: "ExtraBold", color: AppLook::SNOW, align: :center)
+    y += h + gap(36, 26)
+    _, h = @c.text(d[:name].to_s, cx, y, size: fit_size(d[:name], gap(104, 80), @w - 140), weight: "ExtraBold", align: :center)
+    y += h + gap(30, 22)
+    _, h = @c.text("#{d[:dates]} · #{d[:countdown]}", cx, y, size: gap(42, 32), weight: "SemiBold", color: AppLook::LABEL, align: :center)
+    y += h + gap(90, 60)
+    if d[:forecast] && d[:inches].to_i.positive?
+      y += big_number(d[:inches], y, gap(320, 200)) + gap(50, 30)
+      _, h = @c.text("of snow forecast for the trip", cx, y, size: gap(44, 32), weight: "Bold", align: :center)
+    elsif d[:odds]
+      _, h = @c.text("#{d[:odds]}%", cx, y, size: gap(320, 200), weight: "ExtraBold", gradient: NUMBER, align: :center)
+      y += h + gap(50, 30)
+      _, h = @c.text("of #{d[:month]} days get fresh snow", cx, y, size: gap(44, 32), weight: "Bold", align: :center)
+    else
+      _, h = @c.text("Live forecast once it's close", cx, y + gap(60, 40), size: gap(56, 40), weight: "Bold", align: :center)
+      h += gap(60, 40)
+    end
+    y += h + gap(90, 60)
+    @c.pill("You in?", cx, y, size: gap(64, 44), align: :center, fill: AMBER)
+    footer("Say I'm in with one tap. No app needed.")
   end
 
   def biggest_day

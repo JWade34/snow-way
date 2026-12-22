@@ -48,6 +48,15 @@ class OgImagesController < ApplicationController
     send_share(png, "snowway-crew-#{size}.png")
   end
 
+  # A trip's link preview (square, like crews). Keyed on who's in and the forecast, so a re-sent link shows today's news.
+  def trip
+    trip = Trip.includes(:resort, :rsvps, crew: :members).find_by!(token: params[:token])
+    key = [ "share_card", "trip", 1, trip.id, trip.rsvps.maximum(:updated_at).to_i, trip.crew.members.maximum(:updated_at).to_i,
+            (trip.forecast? ? trip.forecast_inches : nil), Date.current ]
+    png = Rails.cache.fetch(key, expires_in: 1.day) { ShareCard.trip(trip).to_png }
+    send_share(png, "snowway-trip.png")
+  end
+
   private
 
   def share_size = ShareCard::FORMATS.key?(params[:size]&.to_sym) ? params[:size].to_sym : :story

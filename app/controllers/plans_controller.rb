@@ -12,7 +12,8 @@ class PlansController < ApplicationController
     resort, state = TripPlanner.resolve_where(@where)
     @where_label = resort&.name || state
     @crews = my_crews
-    @crew = @crews.find { |c| c.token == params[:crew] } || (params[:crew] == "none" ? nil : @crews.first)
+    # Default to a crew with friends in it; a solo "Mammoth trip" crew shouldn't swallow the next trip somewhere else.
+    @crew = @crews.find { |c| c.token == params[:crew] } || (params[:crew] == "none" ? nil : @crews.find { |c| c.members.size > 1 })
     @pass = params[:pass].presence_in(Resort::PICKABLE_PASSES.keys)
     @where_missed = @where.present? && !@where.casecmp?("anywhere") && @where_label.nil?
     @planner = TripPlanner.new(starts_on: @when.starts_on, ends_on: @when.ends_on, crew: @crew, pass: @pass, resort: resort, state: state)
@@ -33,6 +34,10 @@ class PlansController < ApplicationController
     crew = my_crews.find { |c| c.token == params[:crew] }
     crew ||= Crew.create!(name: "#{resort.name} trip".truncate(40, omission: ""))
     me = join_crew(crew)
+    # A name this phone already gave in another crew goes on the invite too ("Alex wants to ski...").
+    if me && me.name.blank? && (known = (my_crews - [ crew ]).filter_map { |c| crew_member_for(c)&.name.presence }.first)
+      me.update(name: known)
+    end
     # The same crew, resort and dates is the same trip: a second tap (or a second phone) opens it, never a copy.
     trip = crew.trips.find_by(resort: resort, starts_on: starts_on, ends_on: ends_on)
     unless trip
@@ -52,10 +57,9 @@ class PlansController < ApplicationController
   # link lets the app's web view remember the crew (the trip may have made a new one).
   def native_trip(trip, crew, me)
     url = "https://snowway.app/trip/#{trip.token}"
-    going = trip.rsvps.where(status: "in").count
     key = me && Rails.application.message_verifier(:crew_claim).generate(me.id, purpose: crew.token, expires_in: 2.days)
     { token: trip.token, url: url, share_url: me ? "#{url}?from=#{me.id}" : url, title: trip.title, dates: trip.dates_label,
-      share_text: "#{crew.name == trip.title ? "" : "#{crew.name}: "}#{trip.resort.name}, #{trip.dates_label}. #{going} of us #{going == 1 ? "is" : "are"} in. Who's coming?",
+      share_text: trip.invite_text,
       resort: trip.resort.name, crew_name: crew.name,
       crew_token: crew.token, claim_path: key && crew_claim_path(crew.token, key: key) }
   end

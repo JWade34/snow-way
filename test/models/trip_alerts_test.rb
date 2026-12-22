@@ -38,4 +38,15 @@ class TripAlertsTest < ActiveSupport::TestCase
     @trip.update_columns(starts_on: Date.current - 5, ends_on: Date.current - 3)
     assert_no_enqueued_jobs { TripAlerts.daily(@trip) }
   end
+
+  test "the invite says who's asking, the snow hook and the ask" do
+    text = @trip.invite_text
+    assert text.start_with?("Justin wants to ski Vail, #{@trip.dates_label}.")
+    assert text.end_with?("You in?")
+    @trip.rsvps.create!(crew_member: @jay, status: "in")
+    assert_includes @trip.reload.invite_text, "Jay is in too."
+    @host.update!(name: nil)
+    assert @trip.reload.invite_text.start_with?("Ski trip: Vail")
+  end
 end
+

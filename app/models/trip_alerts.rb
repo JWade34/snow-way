@@ -1,5 +1,6 @@
 # Push notifications for a trip, sent to the crew's subscribed phones (each also lands in the app's Alerts inbox).
-# Real changes only: a friend joined, the live forecast starting or moving 3"+, and 7 days to go.
+# Real changes only: a friend joined, the live forecast starting or moving 3"+, and 7 days to go. Invite nudges for
+# trips nobody else has joined live in CrewAlerts.
 # At most one daily alert per trip, and friend-joined alerts at most every 2 hours.
 module TripAlerts
   MOVE_INCHES = 3
@@ -40,8 +41,9 @@ module TripAlerts
                  body: inches.positive? ? "#{inches}\" forecast for #{trip.dates_label}." : "No new snow forecast yet for #{trip.dates_label}. We'll tell you if that changes." }
       elsif (inches - before).abs >= MOVE_INCHES
         word = inches > before ? "up" : "down"
+        solo = word == "up" && trip.crew.members.size == 1 ? " Tell the crew." : ""
         return { title: "Snow for your trip went #{word}", tag: "forecast",
-                 body: "#{trip.resort.name}: #{inches}\" forecast for #{trip.dates_label}, #{word} #{(inches - before).abs}\"." }
+                 body: "#{trip.resort.name}: #{inches}\" forecast for #{trip.dates_label}, #{word} #{(inches - before).abs}\".#{solo}" }
       end
     end
     if trip.days_to_go == 7

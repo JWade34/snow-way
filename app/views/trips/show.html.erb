@@ -1,12 +1,15 @@
 <% content_for(:title, "#{@trip.title}, #{@trip.dates_label} | #{@crew.name} | SnowWay") %>
-<% content_for(:description, "#{@trip.title} with the #{@crew.name} crew, #{@trip.dates_label}. See the snow for those dates and say if you're in.") %>
+<% content_for(:description, "#{@trip.invite_text} See the snow for those dates and say I'm in with one tap.") %>
 <% content_for(:head) do %><meta name="robots" content="noindex, follow"><% end %>
 <% url = trip_page_url(@trip.token, host: "snowway.app", protocol: "https") %>
 <% share_url = @me ? "#{url}?from=#{@me.id}" : url %>
 <% going, waiting = @trip.going, @trip.waiting %>
 <% odds = @trip.powder_odds unless @trip.forecast? %>
 <% forecast_from = @trip.ends_on - (Trip::FORECAST_DAYS - 1) %>
-<% share_text = "#{"#{@crew.name}: " unless @crew.name == @trip.title}#{@trip.resort.name}, #{@trip.dates_label}. #{going.size} of us #{going.size == 1 ? "is" : "are"} in. Who's coming?" %>
+<% share_text = @trip.invite_text %>
+<%# The link preview is the trip itself: who's in, where, when and the snow (ShareCard.trip). d turns caches over. -%>
+<% content_for(:og_image, trip_og_image_url(@trip.token, d: "#{Date.current.strftime("%Y%m%d")}#{going.size}", host: "snowway.app", protocol: "https")) %>
+<% content_for(:og_image_size, "1080x1080") %>
 <% trip_inches = @trip.forecast? ? @trip.forecast_inches.to_i : 0 %>
 <div class="min-h-screen sky sky-<%= @trip.forecast? ? sky_mood(trip_inches) : "snowing" %>">
   <%= render "shared/header" %>
@@ -32,7 +35,7 @@
 
     <div class="px-4 pt-5 space-y-6">
       <% if params[:created] && @me %>
-        <p role="status" class="rounded-xl bg-cyan-400/15 border border-cyan-400/50 text-cyan-100 px-4 py-3"><strong class="text-white">Your trip is ready.</strong> Send it to the crew below. Friends join with one tap, no app needed.</p>
+        <p role="status" class="rounded-xl bg-cyan-400/15 border border-cyan-400/50 text-cyan-100 px-4 py-3"><strong class="text-white">Your trip is ready.</strong> Send it to a few friends. They say I'm in with one tap, no app needed.</p>
       <% end %>
       <% if params[:joined] && @status == "in" %>
         <p role="status" class="rounded-xl bg-cyan-400 text-slate-900 font-extrabold px-4 py-3 text-center">You're in. We'll tell you when the snow for your dates changes.</p>
@@ -46,7 +49,7 @@
           <% end %>
         </div>
         <div class="min-w-0">
-          <h1 id="whos-in" class="font-extrabold text-white"><%= going.any? ? "#{going.size} in: #{going.map(&:display_name).to_sentence}" : "Nobody's in yet" %></h1>
+          <h1 id="whos-in" class="font-extrabold text-white"><%= going.any? ? "#{going.size} in: #{going.sort_by { |m| m == @me ? 0 : 1 }.map { |m| m == @me ? "You" : m.display_name }.to_sentence}" : "Nobody's in yet" %></h1>
           <% if waiting.any? %><p class="text-sm text-slate-400">Waiting on <%= waiting.map(&:display_name).to_sentence %></p><% end %>
         </div>
       </section>
@@ -66,11 +69,12 @@
             <button type="submit" name="status" value="in" data-haptic="success" class="flex-[2] min-h-[52px] rounded-full bg-white hover:bg-slate-200 text-slate-900 font-extrabold text-lg cursor-pointer">I'm in</button>
             <button type="submit" name="status" value="maybe" formnovalidate class="flex-1 min-h-[52px] rounded-full bg-white/10 border border-white/15 text-white font-bold cursor-pointer">Maybe</button>
           </div>
-          <% if !@me && @crew.members.any? %>
+          <% others = @crew.members.reject { |m| m == @inviter } %>
+          <% if !@me && others.any? %>
             <div class="pt-3 border-t border-slate-700/60">
               <p class="text-sm text-slate-400 mb-2">Already in the <%= @crew.name %> crew? Tap your name:</p>
               <div class="flex flex-wrap gap-2">
-                <% @crew.members.sort_by(&:created_at).each do |m| %>
+                <% others.sort_by(&:created_at).each do |m| %>
                   <button type="submit" name="member_id" value="<%= m.id %>" formaction="<%= trip_rsvp_path(@trip.token, status: "in") %>" formnovalidate class="rounded-full border border-slate-600 hover:border-cyan-400 px-4 py-2 text-sm font-semibold text-white cursor-pointer"><%= m.display_name %></button>
                 <% end %>
               </div>
@@ -79,8 +83,19 @@
         <% end %>
       <% end %>
 
+      <% if @me && @me.name.blank? %>
+        <%= form_with url: trip_name_path(@trip.token), class: "glass p-4 space-y-3" do %>
+          <label for="trip_member_name" class="block font-extrabold text-white">Your first name</label>
+          <p class="text-sm text-slate-400 -mt-2">So friends know who's asking.</p>
+          <div class="flex gap-2">
+            <input id="trip_member_name" name="member_name" placeholder="Alex" required maxlength="30" autocomplete="given-name" data-controller="saved-name" data-action="change->saved-name#save" class="flex-1 min-w-0 rounded-lg bg-slate-900 border border-slate-600 px-4 py-3 text-white">
+            <button type="submit" class="shrink-0 min-h-[48px] rounded-full bg-white hover:bg-slate-200 px-5 font-bold text-slate-900 cursor-pointer">Save</button>
+          </div>
+        <% end %>
+      <% end %>
+
       <% if @me %>
-        <div data-controller="share" data-share-url-value="<%= share_url %>" data-share-text-value="<%= share_text %>" data-share-placement-value="trip">
+        <div id="invite" class="scroll-mt-20" data-controller="share" data-share-url-value="<%= share_url %>" data-share-text-value="<%= share_text %>" data-share-placement-value="trip">
           <% if waiting.any? || going.size < 2 %>
             <button type="button" data-action="share#share" data-share-target="native" hidden class="w-full flex items-center justify-between rounded-full bg-white hover:bg-slate-200 text-slate-900 px-5 py-3 cursor-pointer">
               <span class="text-left"><span class="block text-[11px] font-extrabold tracking-widest">NEXT STEP</span><span class="text-base font-extrabold"><%= waiting.any? ? "Get #{waiting.map(&:display_name).first(2).to_sentence} in" : "Invite the crew" %></span></span>

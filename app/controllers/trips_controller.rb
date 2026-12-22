@@ -48,6 +48,13 @@ class TripsController < ApplicationController
     redirect_to crew_page_path(@trip.crew.token), notice: "Your #{name} trip is cancelled. The crew is still here."
   end
 
+  # "Your first name": so the invite says "Alex wants to ski Mammoth", not "A friend".
+  def name
+    me = crew_member_for(@trip.crew)
+    me&.update(name: clean_name) if clean_name
+    redirect_to trip_page_path(@trip.token, anchor: "invite")
+  end
+
   # "Flying from?": this person's home airport, so their flight link is their real round trip.
   def airport
     me = crew_member_for(@trip.crew)
@@ -80,7 +87,7 @@ class TripsController < ApplicationController
     facts = TripFacts.for(@trip.resort) # stay_path there is the where-to-stay guide; here stay_path is the lodging search
     {
       token: @trip.token, title: @trip.title, url: url, share_url: @me ? "#{url}?from=#{@me.id}" : url,
-      share_text: "#{@crew.name == @trip.title ? "" : "#{@crew.name}: "}#{@trip.resort.name}, #{@trip.dates_label}. #{going.size} of us #{going.size == 1 ? "is" : "are"} in. Who's coming?",
+      share_text: @trip.invite_text,
       resort: { slug: @trip.resort.slug, name: @trip.resort.name, airport: @trip.resort.nearest_airport_code },
       crew: { token: @crew.token, name: @crew.name },
       dates: @trip.dates_label, starts_on: @trip.starts_on.iso8601, ends_on: @trip.ends_on.iso8601,

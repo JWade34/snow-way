@@ -21,7 +21,7 @@
 <%# iOS's own App Store banner can't carry the crew into the app. Members (and friends about to be) get our "Get it" card, which can. %>
 <% content_for(:no_app_banner, "1") if @me || @auto_join %>
 <% invite_box = capture do %>
-    <section data-controller="crew-invite" data-crew-invite-url-value="<%= url %>" data-crew-invite-text-value="<%= invite %>"
+    <section id="crew-invite" data-controller="crew-invite" data-crew-invite-url-value="<%= url %>" data-crew-invite-text-value="<%= invite %>"
              class="<%= params[:created] ? "bg-cyan-400/10 border-cyan-400/40" : "bg-slate-800/40 border-slate-700" %> border rounded-xl p-5 mb-8">
       <h2 class="text-xl font-bold mb-1"><%= params[:created] ? "Your crew is ready. Share it to the group chat." : (@me && @crew.members.count < 2 ? "Get your crew in" : "Invite your crew") %></h2>
       <p class="text-slate-400 text-sm mb-3">Anyone with the link can join. They don't need the app or an account. Each friend adds their pass, so the list below shows where you can all ski.</p>
@@ -132,10 +132,39 @@
   <% end %>
 <% end %>
 <%# Members: the next trip, and the two next steps: plan a trip together, or find rooms for everyone (our stay page earns). %>
+<%# No trip coming up: turn this weekend's best bet into a trip in one tap, and say what a trip gets you (12/22). -%>
+<% upcoming = @next_trip && !@next_trip.over? %>
+<% weekend = TripPlanner.date_options.first %>
+<% if @me && show_lead && !upcoming %>
+  <% draft = Trip.new(resort: lead[0], starts_on: weekend.starts_on, ends_on: weekend.ends_on) %>
+  <% inches = draft.forecast? ? draft.forecast_inches : nil %>
+  <% passes = @crew.members.map(&:pass).reject { |p| p.blank? || p == "none" } %>
+  <% everyone = @crew.members.size > 1 && passes.size == @crew.members.size && passes.all? { |p| lead[0].on_pass?(p) } %>
+  <% start_card = capture do %>
+    <section id="start-trip" aria-labelledby="start-trip-heading" class="glass p-5 mb-5 scroll-mt-20">
+      <p class="text-cyan-300 text-xs font-bold uppercase tracking-widest"><%= weekend.label %> · <%= weekend.starts_on.strftime("%b %-d") %> to <%= weekend.ends_on.strftime("%b %-d") %></p>
+      <h2 id="start-trip-heading" class="text-xl font-extrabold text-white mt-1"><%= lead[0].name %><%= inches&.positive? ? ": #{inches}\" forecast" : "" %></h2>
+      <p class="text-slate-300 text-sm mt-1"><%= everyone ? "On everyone's pass. " : "" %>Make it a trip and you get:</p>
+      <ul class="text-sm text-slate-200 mt-2 space-y-1">
+        <li>✓ Who's in, with one tap each</li>
+        <li>✓ Snow alerts for your dates</li>
+        <li>✓ Rooms for <%= [ @crew.members.size, 2 ].max %>, and flights from each person's airport</li>
+      </ul>
+      <%= form_with url: plan_trip_path, class: "mt-4" do %>
+        <input type="hidden" name="resort" value="<%= lead[0].slug %>">
+        <input type="hidden" name="starts_on" value="<%= weekend.starts_on.iso8601 %>">
+        <input type="hidden" name="ends_on" value="<%= weekend.ends_on.iso8601 %>">
+        <input type="hidden" name="crew" value="<%= @crew.token %>">
+        <button type="submit" data-haptic="success" data-capture="crew_start_trip" class="w-full min-h-[52px] rounded-full bg-white hover:bg-slate-200 text-slate-900 font-extrabold cursor-pointer">Start a <%= lead[0].name %> trip</button>
+      <% end %>
+      <p class="text-center mt-3"><%= link_to "Other dates or places", plan_path(crew: @crew.token), class: "text-sm text-cyan-300 underline underline-offset-2" %></p>
+    </section>
+  <% end %>
+<% end %>
 <% trip_actions = capture do %>
   <% if @me %>
     <div class="space-y-2 mb-8">
-      <%= link_to plan_path(crew: @crew.token), class: "pill-btn white" do %>📅 Plan a trip with this crew<% end %>
+      <% if start_card %><%= start_card %><% else %><%= link_to plan_path(crew: @crew.token), class: "pill-btn white" do %>📅 Plan a trip with this crew<% end %><% end %>
       <% if @next_trip && !@next_trip.underway? && !@next_trip.over? %>
         <%= link_to stay_resort_path(@next_trip.resort, checkin: @next_trip.starts_on, checkout: @next_trip.ends_on, adults: [ @next_trip.going.size, 2 ].max, utm_source: "crew_page", utm_medium: "web", utm_campaign: "crew_trip"), class: "pill-btn quiet" do %>🛏️ Places to stay in <%= @next_trip.resort.name %> for the crew<% end %>
       <% elsif show_lead && !@next_trip %>
@@ -228,12 +257,15 @@
       <%= get_app_card %>
     <% end %>
 
-    <%# Members: who's in, the crew's mountain, then trips and sharing (the app's order). %>
+    <%# Members: who's in, the crew's mountain, then trips and sharing (the app's order). A crew of one leads with
+        the invite: getting a friend in is the next step, and nothing else on the page works without one (12/22). %>
+    <% solo = @me && @crew.members.size == 1 %>
+    <%= invite_box if solo %>
     <%= whos_in if @me && mine.nil? %>
     <%= lead_card %>
     <%= whos_in unless @me && mine.nil? %>
     <%= trip_actions %>
-    <%= invite_box if @me %>
+    <%= invite_box if @me && !solo %>
 
     <%= get_app_card unless guest %>
 
@@ -330,7 +362,7 @@
         <% end %>
       </section>
     <% end %>
-    <%= render "shared/push_alert", placement: "crew", card: true, crew: @crew %>
+    <div id="alerts" class="scroll-mt-20"><%= render "shared/push_alert", placement: "crew", card: true, crew: @crew %></div>
     <% if lead %><p class="text-sm text-slate-400">Heading to <%= lead[0].name %>? <%= link_to "See places to stay", where_to_stay_resort_path(lead[0]), class: "text-cyan-300 underline underline-offset-2" if Lodging.for(lead[0]) %></p><% end %>
   </main>
 </div>

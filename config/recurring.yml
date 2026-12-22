@@ -39,6 +39,10 @@ production:
     class: TripAlertJob
     queue: default
     schedule: every day at 4pm America/Denver
+  crew_alerts:
+    class: CrewAlertJob
+    queue: default
+    schedule: every day at 5pm America/Denver
   trip_reminders:
     class: TripReminderJob
     queue: default

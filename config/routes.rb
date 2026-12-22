@@ -119,6 +119,7 @@ Rails.application.routes.draw do
   post "plan" => "plans#create", as: :plan_trip
   get "trip/:token" => "trips#show", as: :trip_page, constraints: { token: /[a-z0-9]{8}/ }
   post "trip/:token/rsvp" => "trips#rsvp", as: :trip_rsvp, constraints: { token: /[a-z0-9]{8}/ }
+  post "trip/:token/name" => "trips#name", as: :trip_name, constraints: { token: /[a-z0-9]{8}/ }
   post "trip/:token/airport" => "trips#airport", as: :trip_airport, constraints: { token: /[a-z0-9]{8}/ }
   delete "trip/:token" => "trips#destroy", as: :trip_cancel, constraints: { token: /[a-z0-9]{8}/ }
   get "trip/:token/calendar.ics" => "trips#calendar", as: :trip_calendar, constraints: { token: /[a-z0-9]{8}/ }, format: false
@@ -165,6 +166,7 @@ Rails.application.routes.draw do
   get "share/resorts/:id.png" => "og_images#share_resort", as: :resort_share_image
   get "share/crew/:token.png" => "og_images#share_crew", as: :crew_share_image, constraints: { token: /[a-z0-9]{8}/ }
   # The same square crew picture as the group-chat link preview (/og/ is open in robots.txt, so X and Facebook fetch it).
+  get "og/trips/:token.png" => "og_images#trip", as: :trip_og_image, constraints: { token: /[a-z0-9]{8}/ }
   get "og/crews/:token.png" => "og_images#share_crew", as: :crew_og_image, defaults: { size: "square" }, constraints: { token: /[a-z0-9]{8}/ }
   get "social/:kind.png" => "og_images#social", as: :social_card, constraints: { kind: /report|brand|calendar|tip|storm|regions|pass/ }
 

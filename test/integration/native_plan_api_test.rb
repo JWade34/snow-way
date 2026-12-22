@@ -129,7 +129,8 @@ class NativePlanApiTest < ActionDispatch::IntegrationTest
     body = response.parsed_body
     trip = Trip.find_by(token: body["token"])
     assert_equal resorts(:vail), trip.resort
-    assert_includes body["share_text"], "1 of us is in"
+    assert body["share_text"].start_with?("Ski trip: Vail"), body["share_text"]
+    assert body["share_text"].end_with?("You in?")
     assert_match %r{\A/crew/[a-z0-9]{8}/claim\?key=}, body["claim_path"]
   ensure
     ActionController::Base.allow_forgery_protection = false

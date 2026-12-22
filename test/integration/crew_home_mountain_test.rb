@@ -81,4 +81,28 @@ class CrewHomeMountainTest < ActionDispatch::IntegrationTest
     get crew_page_path(crew.token)
     assert_select "input#member_name[data-controller=saved-name]"
   end
+
+  test "with no trip coming up, the crew page turns this weekend at the crew's mountain into a trip in one tap" do
+    post "/crew", params: { name: "", member_name: "Jo", pass: "epic", resort_slug: @vail.slug }
+    crew = Crew.last
+    get crew_page_path(crew.token)
+    assert_select "#start-trip h2", /Vail/
+    assert_select "#start-trip li", /Snow alerts for your dates/
+    weekend = TripPlanner.date_options.first
+    assert_difference -> { crew.trips.count } => 1 do
+      post plan_trip_path, params: { resort: @vail.slug, starts_on: weekend.starts_on.iso8601, ends_on: weekend.ends_on.iso8601, crew: crew.token }
+    end
+    get crew_page_path(crew.token)
+    assert_select "#start-trip", count: 0 # the trip card takes over
+  end
+
+  test "a crew of one leads with the invite; with a friend in, this weekend's trip card leads" do
+    post "/crew", params: { name: "", member_name: "Jo", pass: "epic", resort_slug: @vail.slug }
+    crew = Crew.last
+    get crew_page_path(crew.token)
+    assert_operator response.body.index('id="crew-invite"'), :<, response.body.index('id="start-trip"')
+    crew.members.create!(member_token: "pal", name: "Pal")
+    get crew_page_path(crew.token)
+    assert_operator response.body.index('id="start-trip"'), :<, response.body.index('id="crew-invite"')
+  end
 end

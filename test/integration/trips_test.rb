@@ -13,7 +13,7 @@ class TripsTest < ActionDispatch::IntegrationTest
   test "the trip page shows the snow for the dates, who's in, and lodging sized to the crew" do
     get trip_page_path(@trip.token)
     assert_response :success
-    assert_select "h1", /1 in: Justin/
+    assert_select "h1", /1 in: You/
     assert_select "section[aria-label='Snow and countdown']", /forecast for your dates|No new snow in the forecast yet/
     assert_select "#stay a[href*='vrbo.com'][href*='startDate=#{@trip.starts_on.iso8601}'][href*='adults=2']"
     assert_select "#stay a[href*='booking.com'][href*='group_adults=2']"
@@ -30,7 +30,7 @@ class TripsTest < ActionDispatch::IntegrationTest
     jay = @crew.members.find_by(name: "Jay")
     assert_equal @host, jay.invited_by
     follow_redirect!
-    assert_select "h1", /2 in: Justin and Jay/
+    assert_select "h1", /2 in: You and Justin/
     assert_select "[role=status]", /You're in/
     assert_select "#stay a[href*='vrbo.com'][href*='adults=2']"
   end
@@ -92,4 +92,33 @@ class TripsTest < ActionDispatch::IntegrationTest
     refute Trip.exists?(trip.id)
     assert Crew.exists?(trip.crew_id)
   end
+
+  test "the trip link preview is the trip card, and the card renders" do
+    get trip_page_path(@trip.token)
+    assert_select "meta[property='og:image'][content*='/og/trips/#{@trip.token}.png']"
+    assert_select "meta[name=description][content^='Justin wants to ski Vail']"
+    get trip_og_image_path(@trip.token)
+    assert_response :success
+    assert_equal "image/png", response.media_type
+  end
+
+  test "a creator with no name is asked for one, and it goes on the invite" do
+    @host.update!(name: nil)
+    get trip_page_path(@trip.token)
+    assert_select "form[action=?] input[name=member_name]", trip_name_path(@trip.token)
+    post trip_name_path(@trip.token), params: { member_name: "Alex" }
+    assert_equal "Alex", @host.reload.name
+    get trip_page_path(@trip.token)
+    assert_select "form[action=?]", trip_name_path(@trip.token), count: 0
+    assert_select "[data-share-text-value^='Alex wants to ski Vail']"
+  end
+
+  test "a new trip from a phone that already gave a name in another crew uses that name" do
+    post plan_trip_path, params: { resort: @vail.slug, starts_on: (Date.current + 9).iso8601, ends_on: (Date.current + 10).iso8601 }
+    trip = Trip.order(:created_at).last
+    assert_not_equal @crew, trip.crew
+    assert_equal "Justin", trip.created_by.name
+    assert trip.invite_text.start_with?("Justin wants to ski Vail")
+  end
 end
+
