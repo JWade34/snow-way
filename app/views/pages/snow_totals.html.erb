@@ -57,7 +57,7 @@
         </table>
       </div>
     <% end %>
-    <p class="text-slate-400 text-sm mb-10">New snow is the rise in the station's snow depth over each period, checked against its precipitation gauge. Snow settles as it piles up, so station numbers usually read a little lower than the resort's snow board. For a 7-day outlook, see <%= link_to "where it's snowing", where_is_it_snowing_path, class: "text-cyan-300 underline underline-offset-2" %>.</p>
+    <p class="text-slate-400 text-sm mb-10">Station snow settles, so it reads a bit below resort snow boards. 7-day outlook: <%= link_to "where it's snowing", where_is_it_snowing_path, class: "text-cyan-300 underline underline-offset-2" %>.</p>
 
     <%= render "shared/alert_form", bonus: true, heading: "Get an email when a big storm lines up" %>
 

@@ -71,11 +71,11 @@ class StateBestTime
     december = month_avgs[12]
     [
       { question: "What is the best month to ski in #{name}?",
-        answer: "#{month_name(b)}. #{name} resorts with snow stations get new snow on #{month_avgs[b]}% of #{month_name(b)} days on average, the most of any ski month. #{month_name(s)} is close behind at #{month_avgs[s]}%." },
+        answer: "#{month_name(b)}: new snow on #{month_avgs[b]}% of days, then #{month_name(s)} at #{month_avgs[s]}%." },
       { question: "When is the best time to ski in #{name} for powder?",
         answer: answer },
       { question: "Is December a good time to ski in #{name}?",
-        answer: "December gets new snow on #{december}% of days at #{name} resorts with snow stations, #{ranked_months.index(12) + 1}#{ordinal_suffix(ranked_months.index(12) + 1)} of the six main ski months. Christmas to New Year's is the busiest week of the season, so book lodging early." },
+        answer: "#{december}% snow days, #{ranked_months.index(12) + 1}#{ordinal_suffix(ranked_months.index(12) + 1)} of six ski months. Christmas week is the busiest, so book early." },
       { question: "Which #{name} resort gets new snow most often?",
         answer: (r, m, o = resort_rows.first) && "#{r.name}, in #{month_name(m)}: an inch or more of new snow on #{o}% of days, about #{snow_days(m, o)} days in a typical #{month_name(m)}." }
     ]

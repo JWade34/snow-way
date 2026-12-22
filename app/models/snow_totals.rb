@@ -57,10 +57,8 @@ class SnowTotals
       list << { question: "Which #{place_adj} ski resort got the most snow in the last 48 hours?",
                 answer: "#{top48.name}, with #{fmt(top48.measured_48h_in)} of new snow in the last 48 hours at its station (as of #{updated_label})." }
     end
-    list << { question: "Where do these snow totals come from?",
-              answer: "From USDA NRCS SNOTEL stations: automated snow sensors on or near each mountain that report every hour. SnowWay picked one station per resort, checked for distance and elevation. New snow is the rise in snow depth over the period. Snow settles as it piles up, so these numbers usually read a little lower than the resort's own snow board." }
     list << { question: "Why is my resort missing?",
-              answer: "Only resorts with a station we trust are ranked. #{unmeasured.size} #{place_adj} resorts don't have one yet, so they're not listed. Their resort pages still show the weather-model estimate." }
+              answer: "It has no station we trust yet (#{unmeasured.size} #{place_adj} resorts). Its resort page still shows the model estimate." }
     list
   end
 end

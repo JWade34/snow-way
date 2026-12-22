@@ -1,6 +1,8 @@
 <% st = @state %>
 <% b = st.best_month %>
 <% faqs = st.faqs.select { |f| f[:answer].present? } %>
+<%# The powder-timing answer comes from the page's own write-up when it has one (PageNote), not a shared template. -%>
+<% if (pn = PageNote.for(state_best_time_path(st))) && (i = faqs.index { |f| f[:question].include?("for powder") }) %><% faqs[i] = faqs[i].merge(answer: pn.paragraphs.first.gsub(/\[([^\]]+)\]\([^)]+\)/, '\1').delete("*")) %><% end %>
 <% hub = st.resorts.first.region_slug %>
 <% path = state_best_time_path(st) %>
 <% content_for(:title, fit_title("Best Time to Ski in #{st.name} for Powder: Month by Month | SnowWay", "Best Time to Ski in #{st.name} for Powder | SnowWay", "Best Time to Ski in #{st.name} | SnowWay")) %>
@@ -34,7 +36,7 @@
         <p class="text-slate-200 leading-relaxed mt-2">By amount, <%= amounts.month_name(sm) %> brings the most new snow: <%= amounts.share[sm] %>% of the November to May total at <%= amounts.stations.size %> <%= st.name %> ski areas (<%= link_to "snow by month", snow_timing_path(amounts), class: "text-cyan-300 underline underline-offset-2" %>).</p>
       <% end %>
     </section>
-    <p class="text-slate-400 text-sm mb-8">"Snow days" = days with about an inch or more of new snow, averaged over 10 seasons. A measure of how often it snows, not how deep. <a href="#how-we-count" class="underline underline-offset-2">How we count</a></p>
+    <p class="text-slate-400 text-sm mb-8">Snow days: an inch or more of new snow, 10-season average. <a href="#how-we-count" class="underline underline-offset-2">How we count</a></p>
 
     <h2 class="text-xl font-bold mb-3"><%= st.name %> snow by month</h2>
     <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
@@ -76,16 +78,15 @@
     <h2 class="text-xl font-bold mb-3">Picking your dates</h2>
     <ul class="list-disc pl-5 space-y-2 text-slate-300 mb-10">
       <li><strong class="text-white">For the best odds of fresh snow:</strong> <%= st.month_name(b) %>, then <%= st.month_name(st.runner_up) %>.</li>
-      <li><strong class="text-white">Early season (November):</strong> new snow on <%= st.month_avgs[11] %>% of days, but many resorts are still opening with limited terrain. Check <%= link_to "ski resort opening dates", opening_dates_path, class: "text-cyan-300 underline underline-offset-2" %> before you book.</li>
-      <li><strong class="text-white">Holidays:</strong> Christmas to New Year's and Presidents' Day weekend are the busiest times on the mountain, with the highest lodging prices.</li>
-      <li><strong class="text-white">Spring (April):</strong> new snow on <%= st.month_avgs[4] %>% of days. Many smaller resorts close in early April, so confirm closing dates.</li>
+      <li><strong class="text-white">Early season (November):</strong> <%= st.month_avgs[11] %>% snow days; see <%= link_to "opening dates", opening_dates_path, class: "text-cyan-300 underline underline-offset-2" %>.</li>
+      <li><strong class="text-white">Spring (April):</strong> <%= st.month_avgs[4] %>% snow days; smaller resorts close early.</li>
       <% if (timing = SnowTiming.for_state(st.name)) %><li><strong class="text-white">How much snow each month:</strong> <%= link_to "when does it snow in #{st.name}", snow_timing_path(timing), class: "text-cyan-300 underline underline-offset-2" %> adds measured snow amounts, May included.</li><% end %>
       <li><strong class="text-white">Chasing a storm instead:</strong> the <%= link_to "#{st.name} ski report", region_path(hub), class: "text-cyan-300 underline underline-offset-2" %> ranks every resort by the next 7 days of snow.</li>
     </ul>
 
     <%= render "shared/faq", faqs: faqs, heading: "Best time to ski in #{st.name}: quick answers" %>
 
-    <p id="how-we-count" class="text-slate-400 text-sm mb-6 scroll-mt-20">How we count: <%= PowderOdds.measured_source %> Each resort is matched by hand to one station on the mountain or in the same drainage. The state average uses the <%= st.resorts.size %> <%= st.name %> resorts with an approved station: <%= st.resorts.map(&:name).to_sentence %>. Details in the <%= link_to "powder day odds study", powder_study_path, class: "underline underline-offset-2" %>.</p>
+    <p id="how-we-count" class="text-slate-400 text-sm mb-6 scroll-mt-20">How we count: <%= st.resorts.size %> <%= st.name %> resorts with a USDA snow station (<%= st.resorts.map(&:name).to_sentence %>). Method in the <%= link_to "powder day odds study", powder_study_path, class: "underline underline-offset-2" %>.</p>
 
     <nav aria-label="Other states" class="mb-6">
       <h2 class="font-bold mb-3">Best time to ski in other states</h2>

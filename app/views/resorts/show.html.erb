@@ -101,7 +101,7 @@
       <% if @summary.updated_at %>
         <p class="text-slate-400 text-xs mt-3">
           Updated <time datetime="<%= @summary.updated_at.iso8601 %>"><%= @summary.updated_at.in_time_zone("America/Denver").strftime("%b %-d, %Y at %-l:%M %p MT") %></time>
-          · Mid-mountain forecast (<%= number_with_delimiter(@resort.mid_elevation) %> ft) with summit totals, from Open-Meteo
+          · Open-Meteo, <%= number_with_delimiter(@resort.mid_elevation) %> ft
         </p>
       <% end %>
     </section>
@@ -182,7 +182,7 @@
     <% if @summary.extended_forecasts.any? %>
       <section class="mb-10" aria-labelledby="extended-heading">
         <h2 id="extended-heading" class="text-xl font-bold mb-1"><%= @resort.name %> 14-Day Snow Forecast</h2>
-        <p class="text-slate-400 text-sm mb-4"><%= inches(@summary.total_14) %> over 14 days. Days 8 to 14 are low-confidence and change often.</p>
+        <p class="text-slate-400 text-sm mb-4"><%= inches(@summary.total_14) %> total. Days 8 to 14: low confidence.</p>
         <div class="flex gap-2 overflow-x-auto pb-2">
           <% @summary.extended_forecasts.each do |forecast| %>
             <div class="flex-1 min-w-[4.5rem] bg-slate-800/30 border border-dashed border-slate-700 rounded-lg p-3 text-center">
@@ -199,7 +199,7 @@
     <% if hours.any? %>
       <section class="mb-10" aria-labelledby="hourly-heading">
         <h2 id="hourly-heading" class="text-xl font-bold mb-1"><%= @resort.name %> hour-by-hour forecast</h2>
-        <p class="text-slate-400 text-sm mb-4">Next 3 days at mid-mountain, every 3 hours, local time. Snow per 3 hours.</p>
+        <p class="text-slate-400 text-sm mb-4">Mid-mountain, 3-hour steps, local time.</p>
         <% hours.group_by { |h| h["t"][0, 10] }.each_with_index do |(day, rows), i| %>
           <details class="mb-2 bg-slate-800/40 border border-slate-700 rounded-lg" <%= "open" if i.zero? %>>
             <summary class="cursor-pointer px-4 py-2 font-semibold"><%= Date.parse(day).strftime("%A, %b %-d") %></summary>
