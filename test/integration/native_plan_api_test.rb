@@ -195,4 +195,40 @@ class NativePlanApiTest < ActionDispatch::IntegrationTest
                   headers: { "X-SnowWay-Native" => "1", "Accept" => "application/json" }
     assert_response :unprocessable_entity
   end
+
+  test "the app's Who's coming step asks the maker's name once, and the invite then leads with it" do
+    native = { "X-SnowWay-Native" => "1", "Accept" => "application/json", "User-Agent" => "SnowWay/2 SnowWayApp/1.0 (iOS) SnowWayTabs/1" }
+    starts = Date.current + 3
+    post "/plan", params: { resort: resorts(:vail).slug, starts_on: starts.iso8601, ends_on: (starts + 1).iso8601 }, headers: native
+    made = response.parsed_body
+    assert made["ask_name"]
+    get "/trip/#{made["token"]}", headers: { "Accept" => "application/json" }
+    assert response.parsed_body["ask_name"]
+
+    post "/trip/#{made["token"]}/name", params: { member_name: "Alex" }, headers: native
+    saved = response.parsed_body
+    assert_equal "Alex", saved["name"]
+    assert_match(/\AAlex wants to ski Vail/, saved["share_text"])
+    get "/trip/#{made["token"]}", headers: { "Accept" => "application/json" }
+    assert_not response.parsed_body["ask_name"]
+  end
+
+  test "the app's crew screen gets the one-tap weekend trip, and solo while it's a crew of one" do
+    native = { "X-SnowWay-Native" => "1", "Accept" => "application/json", "User-Agent" => "SnowWay/2 SnowWayApp/1.0 (iOS) SnowWayTabs/1" }
+    post "/crew", params: { name: "Ridge", member_name: "Jo", pass: "epic", resort_slug: resorts(:vail).slug }, headers: native
+    token = Crew.last.token
+    get "/crew/#{token}", headers: { "Accept" => "application/json" }
+    body = response.parsed_body
+    assert body["solo"]
+    weekend = TripPlanner.date_options.first
+    assert_equal "vail", body.dig("start_trip", "resort", "slug")
+    assert_equal weekend.starts_on.iso8601, body.dig("start_trip", "starts_on")
+    assert_equal 2, body.dig("start_trip", "rooms_for")
+
+    post "/plan", params: { resort: "vail", starts_on: body.dig("start_trip", "starts_on"), ends_on: body.dig("start_trip", "ends_on"), crew: token }, headers: native
+    assert_response :success
+    get "/crew/#{token}", headers: { "Accept" => "application/json" }
+    assert_nil response.parsed_body["start_trip"], "a trip coming up replaces the offer"
+  end
 end
+

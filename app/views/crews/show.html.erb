@@ -134,26 +134,23 @@
 <%# Members: the next trip, and the two next steps: plan a trip together, or find rooms for everyone (our stay page earns). %>
 <%# No trip coming up: turn this weekend's best bet into a trip in one tap, and say what a trip gets you (12/22). -%>
 <% upcoming = @next_trip && !@next_trip.over? %>
-<% weekend = TripPlanner.date_options.first %>
-<% if @me && show_lead && !upcoming %>
-  <% draft = Trip.new(resort: lead[0], starts_on: weekend.starts_on, ends_on: weekend.ends_on) %>
-  <% inches = draft.forecast? ? draft.forecast_inches : nil %>
-  <% passes = @crew.members.map(&:pass).reject { |p| p.blank? || p == "none" } %>
-  <% everyone = @crew.members.size > 1 && passes.size == @crew.members.size && passes.all? { |p| lead[0].on_pass?(p) } %>
+<% offer = @me && @crew.start_trip_offer(lead) %>
+<% if offer %>
+  <% inches, everyone = offer[:inches], offer[:everyone] %>
   <% start_card = capture do %>
     <section id="start-trip" aria-labelledby="start-trip-heading" class="glass p-5 mb-5 scroll-mt-20">
-      <p class="text-cyan-300 text-xs font-bold uppercase tracking-widest"><%= weekend.label %> · <%= weekend.starts_on.strftime("%b %-d") %> to <%= weekend.ends_on.strftime("%b %-d") %></p>
+      <p class="text-cyan-300 text-xs font-bold uppercase tracking-widest"><%= offer[:label] %></p>
       <h2 id="start-trip-heading" class="text-xl font-extrabold text-white mt-1"><%= lead[0].name %><%= inches&.positive? ? ": #{inches}\" forecast" : "" %></h2>
       <p class="text-slate-300 text-sm mt-1"><%= everyone ? "On everyone's pass. " : "" %>Make it a trip and you get:</p>
       <ul class="text-sm text-slate-200 mt-2 space-y-1">
         <li>✓ Who's in, with one tap each</li>
         <li>✓ Snow alerts for your dates</li>
-        <li>✓ Rooms for <%= [ @crew.members.size, 2 ].max %>, and flights from each person's airport</li>
+        <li>✓ Rooms for <%= offer[:rooms_for] %>, and flights from each person's airport</li>
       </ul>
       <%= form_with url: plan_trip_path, class: "mt-4" do %>
         <input type="hidden" name="resort" value="<%= lead[0].slug %>">
-        <input type="hidden" name="starts_on" value="<%= weekend.starts_on.iso8601 %>">
-        <input type="hidden" name="ends_on" value="<%= weekend.ends_on.iso8601 %>">
+        <input type="hidden" name="starts_on" value="<%= offer[:starts_on].iso8601 %>">
+        <input type="hidden" name="ends_on" value="<%= offer[:ends_on].iso8601 %>">
         <input type="hidden" name="crew" value="<%= @crew.token %>">
         <button type="submit" data-haptic="success" data-capture="crew_start_trip" class="w-full min-h-[52px] rounded-full bg-white hover:bg-slate-200 text-slate-900 font-extrabold cursor-pointer">Start a <%= lead[0].name %> trip</button>
       <% end %>

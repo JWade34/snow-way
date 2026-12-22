@@ -59,7 +59,7 @@ class PlansController < ApplicationController
     url = "https://snowway.app/trip/#{trip.token}"
     key = me && Rails.application.message_verifier(:crew_claim).generate(me.id, purpose: crew.token, expires_in: 2.days)
     { token: trip.token, url: url, share_url: me ? "#{url}?from=#{me.id}" : url, title: trip.title, dates: trip.dates_label,
-      share_text: trip.invite_text,
+      share_text: trip.invite_text, ask_name: me.present? && me.name.blank?,
       resort: trip.resort.name, crew_name: crew.name,
       crew_token: crew.token, claim_path: key && crew_claim_path(crew.token, key: key) }
   end

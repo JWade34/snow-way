@@ -48,6 +48,22 @@ class Crew < ApplicationRecord
 
   # The crew's mountain this week: [resort, 7-day inches, 3-day inches]. The home mountain when the crew has one,
   # else the snowiest resort everyone can ski.
+  # "Start a trip" for this weekend at the crew's pick (web card and the apps' native card). nil when the crew
+  # has a trip coming up or no mountain worth showing.
+  def start_trip_offer(lead = self.lead)
+    return unless lead && (home_resort || lead[1].to_i.positive?)
+    return if next_trip && !next_trip.over?
+    weekend = TripPlanner.date_options.first
+    resort = lead[0]
+    draft = Trip.new(resort: resort, starts_on: weekend.starts_on, ends_on: weekend.ends_on)
+    passes = members.map(&:pass).reject { |p| p.blank? || p == "none" }
+    { resort: resort, starts_on: weekend.starts_on, ends_on: weekend.ends_on,
+      label: "#{weekend.label} · #{weekend.starts_on.strftime("%b %-d")} to #{weekend.ends_on.strftime("%b %-d")}",
+      inches: (draft.forecast_inches if draft.forecast?),
+      everyone: members.size > 1 && passes.size == members.size && passes.all? { |p| resort.on_pass?(p) },
+      rooms_for: [ members.size, 2 ].max }
+  end
+
   def lead
     return ranking.first unless home_resort
     week, three = Resort.projected_totals(days: 7), Resort.projected_totals(days: 3)

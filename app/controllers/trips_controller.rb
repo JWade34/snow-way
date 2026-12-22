@@ -5,7 +5,7 @@ class TripsController < ApplicationController
 
   before_action :find_trip
   # The iPhone app's native trip screen answers and cancels with its crew cookie, not a page's form token.
-  skip_forgery_protection only: [ :rsvp, :destroy ], if: -> { request.headers["X-SnowWay-Native"] == "1" }
+  skip_forgery_protection only: [ :rsvp, :destroy, :name ], if: -> { request.headers["X-SnowWay-Native"] == "1" }
 
   def show
     @crew = @trip.crew
@@ -52,6 +52,8 @@ class TripsController < ApplicationController
   def name
     me = crew_member_for(@trip.crew)
     me&.update(name: clean_name) if clean_name
+    # The apps' "Who's coming?" step: the saved name and the invite text that now leads with it.
+    return render(json: { ok: me.present?, name: me&.name, share_text: @trip.reload.invite_text }) if request.format.json?
     redirect_to trip_page_path(@trip.token, anchor: "invite")
   end
 
@@ -95,7 +97,7 @@ class TripsController < ApplicationController
       forecast: @trip.forecast?, forecast_inches: (@trip.forecast_inches if @trip.forecast?),
       odds_percent: odds&.first, odds_month: (Date::MONTHNAMES[@trip.starts_on.month] if odds),
       forecast_from: (@trip.ends_on - (Trip::FORECAST_DAYS - 1)).iso8601,
-      me_id: @me&.id, status: @status, creator: @me.present? && @trip.created_by_id == @me.id,
+      me_id: @me&.id, ask_name: @me.present? && @me.name.blank?, status: @status, creator: @me.present? && @trip.created_by_id == @me.id,
       statuses: TripRsvp::STATUSES.map { |k, v| { key: k, label: v } },
       going: going.map(&:display_name), waiting: waiting.map(&:display_name),
       # The app says "You" instead of your own name (or "A friend"), then everyone else who's in.

@@ -222,7 +222,12 @@ class CrewsController < ApplicationController
       overlap: @crew.overlap?,
       ranking: @ranking.map { |r, week, three| card.(r, week, three) },
       season: CrewSkiDay.leaderboard(@crew).map { |r| { name: r[:member].display_name, days: r[:days], vertical_m: r[:vertical_m], me: r[:member] == @me } },
-      next_trip: native_next_trip(@crew.next_trip)
+      next_trip: native_next_trip(@crew.next_trip),
+      # 12/22: a crew of one leads with the invite; otherwise the one-tap weekend trip leads (no trip coming up).
+      solo: @crew.members.size < 2,
+      start_trip: (o = @me && @crew.start_trip_offer(@lead)) && {
+        resort: { slug: o[:resort].slug, name: o[:resort].name }, starts_on: o[:starts_on].iso8601, ends_on: o[:ends_on].iso8601,
+        label: o[:label], forecast_inches: o[:inches], everyone: o[:everyone], rooms_for: o[:rooms_for] }
     }
   end
 
