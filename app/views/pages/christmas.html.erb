@@ -133,7 +133,7 @@
       <li><strong>Epic Local Pass</strong>: restricted December 26 to 31 at Vail, Beaver Creek, Whistler Blackcomb, Park City, Heavenly, Northstar, Kirkwood and Stowe. Breckenridge, Keystone and Crested Butte have no peak-date limits.</li>
       <li><strong>Ikon Base Pass</strong>: blacked out December 26 to 30, 2026 at select destinations. Arapahoe Basin has none.</li>
       <li>Full list and where you can still ski: <%= link_to "ski pass blackout dates", blackouts_path, class: "text-cyan-300 underline" %>. Going on an Epic Day Pass? Buy the peak-dates version: <%= link_to "Epic Day Pass", epic_day_pass_path, class: "text-cyan-300 underline" %>.</li>
-      <li>Epic Passes are on sale until December 6, 2026. Compare them on <%= link_to "Ikon vs Epic", ikon_vs_epic_path, class: "text-cyan-300 underline" %>.</li>
+      <li><%= Date.current > Date.new(2026, 12, 6) ? "Epic Passes went off sale after December 6, 2026." : "Epic Passes are on sale until December 6, 2026." %> Compare them on <%= link_to "Ikon vs Epic", ikon_vs_epic_path, class: "text-cyan-300 underline" %>.</li>
     </ul>
 
     <h2 class="text-xl font-bold mb-3">How to plan a Christmas ski trip</h2>

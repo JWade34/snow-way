@@ -1,6 +1,6 @@
 # SnowWay running list: everything we should do
 
-**Updated 2026-12-21.** One list for the season, in priority order. Claude updates it after every session.
+**Updated 2026-12-22.** One list for the season, in priority order. Claude updates it after every session.
 Owner: **J** = Justin, **C** = Claude. Step-by-step instructions for Justin's items stay in `docs/JUSTIN_TODO.md`.
 The why behind most items: `docs/marketing/2026-12-growth-plan.md`.
 
@@ -9,6 +9,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 **Focus from 12/8 (J): all effort on growth** (search and AI traffic, app installs, signups, crews spreading). Parked: Stripe web checkout for Plus (A5b; revisit at about 100+ Plus sales a month) and any desktop app (the website covers desktop).
 
 ## Now (this week)
+- **Stale Epic gift tip fixed 12/22 (C, done).** /guides/gifts-for-skiers (top-10 ChatGPT landing page) and /guides/gifts-for-snowboarders still told readers to give an Epic Day Pass "sold until December 6"; now they say passes went off sale and to give dated lift tickets bought online (snow.com, Vail Resorts) or Epic Friend Tickets. /best-ski-resorts-for-christmas line now flips to "went off sale" after 12/6. Next: other pages that still state future-tense Dec 6 pass deadlines (pass_deals FAQ, pass_price_dates) are worded as past facts already; recheck after Christmas for any "buy now" Christmas copy that goes stale on 12/26.
 - **State page storm box moved up 12/19 (C, done).** On every /ski-resorts/<state> page the storm alert box now sits right after the "by the numbers" picks, before the long table (phone: Washington 2,401px to 1,488px, Lake Tahoe 2,456px to 1,658px). Judge signups from these pages around 12/29 (PostHog `email_signup` with form_target alert-form).
 - **Opening status sweep 12/21 (C, done).** All 25 "delayed" resorts rechecked on official sites. Opened: Snowshoe 12/18, Mt. Spokane 12/20, Kicking Horse, Greek Peak, Mount Seymour, Christie, Showdown 12/19. New dates: Gunstock 12/23, Plattekill 12/26. Still delayed (confirmed): Blue Mountain Ontario, Eaglecrest. Open now but no opening date found, so still shown as delayed: Mad River Glen, Windham, Pats Peak, McIntyre ("reopen 12/23"), Lost Valley, Sapphire Valley, Bluewood, SilverStar. Not fetchable (bot wall): Mount Snow, Sunlight. Next: find dates for those (DCSki, skivermont.com opening dates, resort socials) so their pages stop saying "delayed".
 - **Opening status fix 12/18 (C, done).** Mt. Hood Meadows set to opened 12/12 (Sandy Post 12/15). Open question: Timberline is listed as opened 12/5 (timberlinelodge.com), but Sandy Post says it opened 12/12. Recheck Timberline when its conditions page shows an opening date. Mt. Spokane and Eaglecrest still not open as of 12/18.
