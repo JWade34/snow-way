@@ -221,3 +221,13 @@ step (0 min, build). 6. #34 rating prompt (next build). 7. #33 Canada press (5 m
 (due by about 1/1). 9. #26 ski club councils. 10. #29 ski podcasts. 11. #27 Ski Moms. 12. #28 Women Who Ski.
 13. #30 SkiTalk. 14. #21 Qwoted (no fitting requests in 3 digests). 15. #22 Featured. 16. #25 ChatGPT app.
 Dropped or closed: #3 Product Hunt, #13 White Christmas TV, widget lane (12/23), app lists and rental widgets.
+
+## Notes 2026-12-23 (daily)
+- **#35, New Year crew ask: copy ready for Thursday 12/24, waits on Justin's yes.** Block for the Thursday report:
+  "**Skiing with friends over New Year or MLK?** Start a crew and send one link. Everyone adds their pass, and you see the
+  resorts you can all ski, ranked by the snow coming. [Start a crew](https://snowway.app/crew?utm_source=newsletter&utm_medium=email&utm_campaign=new-year-crew)"
+- **#33, Canada press:** the top 5 in North America today include 4 BC resorts (Mount Washington 43.0", Mount Seymour 36.4",
+  Grouse 35.6", Cypress 33.3"). Vancouver outlets are the obvious pitch. Held until Justin approves.
+- **Press lane, first win:** GV Wire published 12/22 with our China Peak numbers. That is 1 story from about 48 press emails.
+  It sent 5 visitor-days and 0 signups so far (PostHog), so count it as a local link first and traffic second.
+- **Widget lane closed 12/23** as planned (part of #36).

@@ -1,7 +1,7 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10.
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10. Daily note 12/23 in #0, #7, #10 and #13.
 
 ## Why
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
@@ -90,6 +90,12 @@ robots.txt allows them. So nothing on our side blocks Google today. Next step is
 Bing keeps growing: 1,015 pages in its index, 6,587 impressions and 93 clicks in 28 days. PostHog visitors from Bing,
 Yahoo, DuckDuckGo and Ecosia: 12/20 22, 12/21 19. ChatGPT (utm_source): 12/19 27, 12/20 31, 12/21 32.
 
+**12/23 update (growth lead):** Still zero. GSC (loop.json `focus_clicks.all`, through 12/22): last 7 days 0 clicks and 119
+impressions vs 116 and 30,671, position 23.3. **New baseline: 12/22 is the day the recovery fix shipped** (Google list cut
+to 293 pages, every templated one given its own sourced write-up, indexing requests working again, 9 on the first run). Don't
+judge it on daily numbers: compare from 12/29, and don't add pages to the list before then. PostHog Google visitors 12/22: 2.
+Total visitors 149 on 12/22, the most in the 9 days checked. ChatGPT 34 (32 on 12/21), Bing and partners 21.
+
 ## Carried into week 2 (12/15 to 12/21), in order, after #0
 1. **Powder calendar signup box high on the top ChatGPT landing pages.** The calendar box brought 6 of the last 10
    signups (PostHog). Pages, by ChatGPT visits in 28 days: /where-is-it-snowing (32),
@@ -135,6 +141,8 @@ Yahoo, DuckDuckGo and Ecosia: 12/20 22, 12/21 19. ChatGPT (utm_source): 12/19 27
    #0), so this matters more than it did. Find what uses the quota first (config/recurring.yml, any other job calling
    the Bing URL API). Proposal 32 (IndexNow for all changed pages) waits on Justin.
    **12/22:** sent 0 again ("daily quota already used", monthly 900 left). 6th time in 9 days. IndexNow forecasts did send today.
+   **12/23:** sent 0 again ("daily quota already used"), but the monthly quota fell from 900 to 800 since yesterday. So
+   about 100 URLs did go to Bing in the last day, just not from the 5:30 job's own count. Something sends first: find it.
 
 8. **21 crews in one hour (new 12/12, check before anything else counts on it).** PostHog: 21 `crew_created` on
    12/11 between 3 and 4pm CT, all from `snowway-server`, platform Website, 21 different ids, almost no app or page
@@ -172,6 +180,13 @@ Yahoo, DuckDuckGo and Ecosia: 12/20 22, 12/21 19. ChatGPT (utm_source): 12/19 27
    /resorts/china-peak and /ski-resorts-near/sacramento. All three are `index, follow` and show the storm alert box
    near the top (checked 12/22).
 
+   **12/23:** BC and Mt. Baker lead. /where-is-it-snowing 12:05 AM MT: Mount Washington (BC) 43.0", Mt. Baker 42.9" (15.7"
+   today), Mount Seymour 36.4", Grouse 35.6", Cypress 33.3", Boreal and Sugar Bowl 26.9". Northern New England is next: Bretton
+   Woods 21.5" (17.9" on Mon 12/28), Saddleback 20.0", Cannon 19.4", Jay Peak 17.8". Today's press points to
+   /resorts/mt-baker and /new-england; both are open to Google (checked 12/23). /new-england calls the Mount Washington Valley's
+   Cranmore 3.7" at mid-mountain and 1.6" at the summit, and Attitash 3.3" vs 9.1". Check whether that is the model or a
+   wrong elevation, since New Hampshire reporters will look at it.
+
 11. **Black Ops Valdez new prices (new 12/15, small, do today).** The operator emailed 12/14 asking us to update
    /snowmobile-rentals/valdez. Their own site shows the same prices (checked 12/15):
    https://blackopsvaldez.com/sled-tours : full day tour $495 (4 to 5 hours, includes machine, minimum 2 people), half
@@ -190,6 +205,11 @@ Yahoo, DuckDuckGo and Ecosia: 12/20 22, 12/21 19. ChatGPT (utm_source): 12/19 27
    Meadows and Timberline opened Sat 12/12) and KATU. /resorts/mt-hood-meadows and /ski-resorts/oregon ("First to open: Mt. Hood
    Meadows delayed (no new date)") still say delayed, and Meadows is #2 of 330 with 59" coming, so it's the page storm
    readers land on. Confirm on skihood.com and fix today. Also /resorts/mt-spokane says "opening delayed"; check it.
+
+13. **App and crew numbers to check (new 12/23, small).** (a) `audience.app_store_data_through` has said 12/17 for 4 runs in a
+   row. See if the App Store import is failing or Apple is late. (b) 7 `crew_joined` events on 12/22, each the only join in a
+   brand new crew (ids 64 to 71), 3 of them around the 12/22 Android build. If any are our own tests, remove them so the goal
+   number stays honest.
 
 Done since 12/8: winter town pages got the calendar box after the short answer (12/9, measure 12/16).
 **Measured 12/16:** /things-to-do-in-*-in-winter pages, 7 days before vs after (PostHog): 19 vs 23 pageviews, 0 vs 0

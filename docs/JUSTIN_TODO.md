@@ -1,17 +1,19 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
-## Today (from the growth lead, Tue 12/22)
+## Today (from the growth lead, Wed 12/23)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-22.md, also in jm Drafts).
-Goal: 119 of 1,000 (+5; App Store data still through 12/17). Checkpoint 3 (700 by 12/28) needs 97 a day. Doing about 2 a day.
-**Google prune check, day 1:** still 0 clicks. A live `site:snowway.app` search shows only 5 pages, and a brand search shows none. Looks like pages leaving the index. Nothing on our side blocks Google (checked 12/22). **Bing** 1,015 pages indexed. **ChatGPT** 32 visitors 12/21. **Storm:** Mammoth 32.7" (#1 in North America), China Peak 30.7"; Sierra-at-Tahoe and Palisades 16" in 48h.
-- [ ] **Send the 3 drafts in jm Drafts (5 min).** The Sheet, Mammoth ("Mammoth leads North America for snow this week"; their editor's printed contact is a Gmail address), GV Wire, Fresno ("China Peak: 30.7 inches..."), Sacramento Bee, Daniel Hunt ("More Sierra snow coming...").
-- [ ] **Search Console > Indexing > Pages (5 min).** Tell Claude the indexed count by day since 12/8 and the top "why not indexed" reasons. This is the prune check.
-- [ ] **Approve or skip proposals 32 to 36 (5 min)** in docs/marketing/opportunities.md. #35 (New Year crew ask) needs a yes by Thursday morning for the 12/24 email.
-- [x] Sent 12/21: Comox Valley Record (editor out until 12/29), Bend Bulletin follow-up, Statesman Journal (no bounce). No replies yet.
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-23.md, also in jm Drafts).
+Goal: 125 of 1,000 (+6 crew members, not confirmed; App Store data still through 12/17). Checkpoint 3 (700 by 12/28) needs 115 a day. Doing about 2 a day.
+**First press story:** GV Wire (Fresno) published our China Peak numbers on 12/22. **Google:** still 0 clicks; judge yesterday's fix from 12/29. **ChatGPT** 34 visitors 12/22. **Storm:** Mount Washington (BC) 43.0", Mt. Baker 42.9"; Bretton Woods 21.5", mostly Monday.
+- [ ] **Send today's press pitches (4 in jm Drafts) and the GV Wire thank-you (5 min).** Cascadia Daily (Mt. Baker), Concord Monitor, Conway Daily Sun, WCAX. There are two GV Wire drafts: send the one that says "seeing readers come over", delete the one that says "Fresno readers".
+- [ ] **#35, New Year crew ask: yes or no by Thursday morning (1 min).** Copy is at the bottom of docs/marketing/opportunities.md.
+- [ ] **#33, Canada press: yes or no (1 min).** 4 of today's top 5 resorts are in BC.
+- [ ] **Search Console > Indexing > Pages (5 min).** Tell Claude the indexed count by day since 12/8 and the top "why not indexed" reasons.
+- [ ] **Proposals 32, 34 and 36: approve or skip (3 min)** in docs/marketing/opportunities.md.
+- [x] Sent 12/22: The Sheet, GV Wire (published the same day), Sacramento Bee.
 
 ## Do now (highest payoff first)
 - [ ] **Dictate your resort notes (works now, 12/22).** "Clean it up" runs on the OpenAI key already on Railway, so there is nothing to set up. Go to /admin/resorts, tick every resort you've ridden, open one, tap the mic on your phone keyboard and ramble. Clean it up turns it into your take and tips using only what you said. Read it, fix anything off, tick Publish, Save. These first-hand notes are the strongest proof of quality we can show Google. Start with places Google already shows us for: Mammoth, Jackson Hole, Vail, Park City, Breckenridge, the Tahoe resorts.

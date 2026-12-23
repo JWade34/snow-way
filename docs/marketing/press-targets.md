@@ -14,6 +14,11 @@ morning, in jm Drafts by 7 AM MT, and Justin sends them. This is the backlog it 
   trying to rank. Region pages are /ski-resorts/<region>, city pages are /ski-resorts-near-<city> or /ski-resorts-near/<city> (use the link in the table), resort pages are
   /resorts/<slug>, plus /where-is-it-snowing. Use today's numbers from the live page, with the time.
 - **Voice:** justin-voice skill. Under 120 words, one link, no attachments, plain subject.
+- **First story (12/22):** GV Wire (Fresno) ran our China Peak numbers the day we pitched. He had written about that
+  mountain's snow before, and the pitch led with one mountain and one number. Copy that shape.
+- **Link only pages on the Google list (12/23).** Since 12/22 Google may index only the 293 pages in
+  db/google_core_pages.yml. Every link in the tables below is on it (checked 12/23). State pages for Maine, New Hampshire,
+  Vermont, Michigan and Wisconsin are not, so use /new-england for the first three.
 - **Link indexed pages only (12/16).** Since the 12/15 prune, weather, webcam, trail-map, place, town and most pass pages are noindex. Check the robots meta before linking.
 - **What works so far (12/17 review):** the only reply in 22 pitches came from a reporter who had just written about
   that mountain, pitched on a storm day. Lead with storm-tied pitches to people who just covered the mountain.
@@ -39,9 +44,9 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 11 | FOX 13 Salt Lake (weather) | Utah | /ski-resorts/utah | open |
 | 12 | SFGate (outdoors, Tahoe) | Tahoe | /ski-resorts/lake-tahoe | sent 12/19 (Andrew Pridgen, medium confidence on address; no bounce 12/20) |
 | 13 | KCRA 3 Sacramento (weather) | Tahoe | /ski-resorts/lake-tahoe | sent 12/19 (Heather Waldman, out of office). Drafted 12/20 to news@kcra.com, per her auto-reply |
-| 14 | Sacramento Bee (outdoors) | Tahoe | /ski-resorts-near/sacramento | drafted 12/22 (Daniel Hunt, wrote the 12/21 Sierra storm story) |
-| 15 | The Mammoth Times / Sierra Wave | Mammoth | /resorts/mammoth-mountain | drafted 12/22 to The Sheet (Paige Fisher, editor). Mammoth Times and Sierra Wave still open |
-| 15b | GV Wire (Fresno) | China Peak | /resorts/china-peak | drafted 12/22 (Anthony Haddad). ABC30 and KMPH print no reporter emails (KMPH desk: NewsDesk@kmph.com) |
+| 14 | Sacramento Bee (outdoors) | Tahoe | /ski-resorts-near/sacramento | sent 12/22 (Daniel Hunt, wrote the 12/21 Sierra storm story) |
+| 15 | The Mammoth Times / Sierra Wave | Mammoth | /resorts/mammoth-mountain | sent 12/22 to The Sheet (Paige Fisher, editor). Mammoth Times and Sierra Wave still open |
+| 15b | GV Wire (Fresno) | China Peak | /resorts/china-peak | **Won 12/22:** Anthony Haddad published with our numbers. Thank-you drafted 12/23. ABC30 and KMPH print no reporter emails (KMPH desk: NewsDesk@kmph.com) |
 | 16 | LA Times (outdoors, Big Bear) | Southern California | /ski-resorts-near/los-angeles | open |
 | 17 | Durango Herald | Colorado | /resorts/purgatory | open |
 | 18 | Aspen Daily News | Colorado | /resorts/aspen-snowmass | open |
@@ -51,8 +56,8 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 22 | VTDigger | Vermont | /new-england | open |
 | 23 | Burlington Free Press | Vermont | /ski-resorts-near/burlington | open |
 | 24 | Seven Days (Vermont) | Vermont | /new-england | open |
-| 25 | NHPR / Concord Monitor | New Hampshire | /new-england | open |
-| 26 | Bangor Daily News (outdoors) | Maine | /new-england | open |
+| 25 | NHPR / Concord Monitor | New Hampshire | /new-england | drafted 12/23 (David Brooks, Monitor; his ski story also ran on NHPR) |
+| 26 | Bangor Daily News (outdoors) | Maine | /new-england | open. 12/23 lead: the Sun Journal and Press Herald ran a 12/17 western Maine snow story (site 403 to our tools, needs a browser look for the byline and email) |
 | 27 | Axios Boston | New England | /ski-resorts-near/boston | open |
 | 28 | Times Union (Albany) | New York | /ski-resorts-near/albany | open |
 | 29 | Pittsburgh Post-Gazette (outdoors) | Pennsylvania | /ski-resorts-near/pittsburgh | open |
@@ -79,6 +84,9 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 50 | KTVN 2 News Reno (Jackson Chastain, weather) | Tahoe | /ski-resorts/lake-tahoe | sent 12/20 |
 | 51 | Comox Valley Record (Marc Kitteringham, Mount Washington) | British Columbia | /resorts/mount-washington-alpine-resort | drafted 12/21 (first Canada test, proposal 33) |
 | 52 | Statesman Journal, Salem (Zach Urness, outdoors; Hoodoo) | Oregon | /resorts/hoodoo | drafted 12/21 (email seen on Yahoo's syndicated copy of his 12/1 story; statesmanjournal.com blocks our tools) |
+| 53 | Conway Daily Sun (Tom Eastman) | New Hampshire | /new-england | drafted 12/23 |
+| 54 | WCAX Burlington (Dave Busch, via weather@) | Vermont | /new-england | drafted 12/23 |
+| 55 | WLUC TV6 (Joe Smith) | Upper Michigan | needs a page on the Google list | open. JSmith@wluctv6.com is printed on his 12/11 Ski Brule story. No Upper Michigan page of ours is on the Google list, so hold |
 | 38 | Wenatchee World | Washington | /resorts/stevens-pass | sent 12/16 (Nathan Eshelman, ncwlife.com address) |
 
 ## B. Pitched in November, no reply: one Globe-proof follow-up each
@@ -111,3 +119,5 @@ Sent 12/18 (jm 2:53 PM CT): Avery Elowitt (KATU), Sandy Post news@, KNDU news@, 
 Drafted 12/19 (storm, White Pass and Tahoe): Luke Thompson (Yakima Herald-Republic), Heather Waldman (KCRA 3), Andrew Pridgen (SFGate).
 Sent 12/19 (jm 10:54 AM CT): Luke Thompson (Yakima Herald-Republic), Heather Waldman (KCRA 3, out of office), Andrew Pridgen (SFGate, no bounce).
 Drafted 12/20 (Sierra storm, Christmas weekend): KCRA 3 news@ (per Waldman's auto-reply), myMotherLode news@ (Bear Valley), Jackson Chastain (KTVN). Skipped: Katelyn Welsh (Tahoe Daily Tribune) already had 2 emails, Sierra Sun pitched 12/15.
+Sent 12/22 (jm 8:55 AM CT): The Sheet, GV Wire (**published the same day**), Sacramento Bee.
+Drafted 12/23 (Baker and northern New England storms): Julia Tellman (Cascadia Daily News, follow-up), David Brooks (Concord Monitor), Tom Eastman (Conway Daily Sun), Dave Busch (WCAX), plus a thank-you to Anthony Haddad (GV Wire). Held: Vancouver-area outlets (proposal 33 needs Justin's OK).
