@@ -42,6 +42,9 @@
       <% if next_line %><p class="text-cyan-200 leading-relaxed mt-3"><strong>As of <%= today.strftime("%B %-d") %>:</strong> <%= next_line %></p><% end %>
       <p class="text-slate-400 text-xs mt-3">Checked <%= checked.strftime("%B %-d, %Y") %> against ikonpass.com, epicpass.com, indyskipass.com and mountaincollective.com. Pass rules can change; confirm before you go.</p>
     </section>
+    <%# 12/23: 3,468 search impressions and 0 signups in 28 days (loop.json), and the only box sat below the lists, about
+        4 phone screens down. Right after the short answer now, like the Christmas and compare pages. %>
+    <%= render "shared/calendar_cta" %>
 
     <h2 class="text-xl font-bold mb-3">Blackout dates by pass</h2>
     <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">
@@ -68,7 +71,6 @@
     </ul>
     <p class="text-slate-300 mb-4">Skiing a holiday weekend anyway? See where the snow is usually best on <%= link_to "MLK weekend", mlk_skiing_path, class: "text-cyan-300 underline" %> and <%= link_to "Presidents' Day weekend", presidents_day_skiing_path, class: "text-cyan-300 underline" %>, from 16 years of measured snow.</p>
     <p class="text-slate-300 mb-8">Also on SnowWay: <%= link_to "Epic Day Pass", "/epic-day-pass", class: "text-cyan-300 underline" %> · <%= link_to "Epic Pass price", "/epic-pass-price", class: "text-cyan-300 underline" %> · <%= link_to "Ikon Pass price", "/ikon-pass-price", class: "text-cyan-300 underline" %> · <%= link_to "Ikon vs Epic", ikon_vs_epic_path, class: "text-cyan-300 underline" %> · <%= link_to "best ski resorts for Christmas", christmas_skiing_path, class: "text-cyan-300 underline" %></p>
-    <%= render "shared/calendar_cta" %>
     <%= render "shared/faq", faqs: faqs, heading: "Blackout dates FAQ" %>
   </main>
 </div>
