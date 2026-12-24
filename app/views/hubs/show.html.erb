@@ -18,11 +18,16 @@
 <% faqs = [] %>
 <% today = Date.current %>
 <% status = ->(r) { st = r.season_status(today); next unless st; next if r.opening_status == "scheduled" && r.opening_date <= today; st[:label] } %>
-<% checked_open = Resort.openings_checked_on %>
+<% checked_open = Resort.openings_checked_on(@hub.slug) %>
 <% open_now = nearby.map(&:first).select { |r| r.opening_status == "opened" } %>
 <% opening_soon = nearby.map(&:first).select { |r| r.opening_status != "opened" && r.opening_date && r.opening_date > today } %>
 <% faqs << { question: "What is the closest ski resort to #{city}?", answer: closest_drive ? "#{closest.name} is the closest ski resort to #{city}, about #{fmt.(closest_drive["minutes"])} by car (#{closest_drive["miles"]} road miles from #{@hub.airport}) without traffic." : "#{closest.name} is the closest ski resort SnowWay tracks to #{city}, about #{closest_mi} miles in a straight line from #{@hub.airport}. Driving distance is longer." } %>
 <% if open_now.any? || opening_soon.any? %><% faqs << { question: "Are ski resorts near #{city} open right now?", answer: [ (open_now.any? ? "Yes. As of #{(checked_open || today).strftime("%B %-d, %Y")}, these ski resorts near #{city} are open: #{open_now.map(&:name).to_sentence}." : "Not yet, as of #{(checked_open || today).strftime("%B %-d, %Y")}."), (opening_soon.any? ? "Opening soon: #{opening_soon.sort_by(&:opening_date).map { |r| "#{r.name} (#{r.opening_date.strftime("%B %-d")})" }.to_sentence}." : nil) ].compact.join(" ") } %><% end %>
+<%# The short answer names the nearest few open resorts; the FAQ answer keeps the full list. %>
+<% hero_open = if open_now.size > 6
+     [ "Yes. As of #{(checked_open || today).strftime("%B %-d, %Y")}, #{open_now.size} ski resorts near #{city} are open, nearest first: #{open_now.first(5).map(&:name).join(", ")}, and more (full list in the FAQ below).",
+       (opening_soon.any? ? "Opening soon: #{opening_soon.sort_by(&:opening_date).map { |r| "#{r.name} (#{r.opening_date.strftime("%B %-d")})" }.to_sentence}." : nil) ].compact.join(" ")
+   end %>
 <% faqs << { question: "Which ski resort near #{city} is getting the most snow this week?", answer: @totals.fetch(snowiest.id, 0.0) > 0 ? "As of #{Date.current.strftime("%B %-d, %Y")}, #{snowiest.name} has the most snow forecast near #{city}: #{inches(@totals[snowiest.id])} over the next 7 days." : "As of #{Date.current.strftime("%B %-d, %Y")}, none of the ski resorts near #{city} have new snow in the 7-day forecast." } %>
 <% if best_day %><% faqs << { question: "What is the best day trip ski resort from #{city}?", answer: "For the most terrain on a day trip, #{best_day.name} has the biggest vertical drop (#{number_with_delimiter(best_day.vertical_drop)} ft) of the resorts within about 2.5 hours of #{city}, roughly #{fmt.(drive.(best_day)["minutes"])} each way. #{day_trips.size > 1 ? "Other day trips: #{(day_trips.map(&:first) - [ best_day ]).first(4).map(&:name).to_sentence}." : ""}".strip } %><% end %>
 <% if best_weekend %><% faqs << { question: "Where should I ski for a weekend trip from #{city}?", answer: "For a weekend, #{best_weekend.name} is the biggest mountain within about 4.5 hours of #{city} (#{number_with_delimiter(best_weekend.vertical_drop)} ft of vertical, about #{fmt.(drive.(best_weekend)["minutes"])} away). #{weekend.size > 1 ? "Also worth the drive: #{(weekend.map(&:first) - [ best_weekend ]).first(4).map(&:name).to_sentence}." : ""}".strip } %><% end %>
@@ -46,7 +51,7 @@
     <%= render "shared/breadcrumbs", crumbs: [ [ "Ski Resorts by State", regions_path ], [ "Near #{city}", nil ] ] %>
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Ski resorts near <%= city %></h1>
     <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
-      <p class="text-slate-200 leading-relaxed"><%= faqs[0][:answer] %> <%= faqs[1][:answer] %></p>
+      <p class="text-slate-200 leading-relaxed"><%= faqs[0][:answer] %> <%= hero_open || faqs[1][:answer] %></p>
       <p class="text-slate-400 text-xs mt-3"><%= closest_drive ? "Drive times are estimates from #{Resort::AIRPORTS.fetch(@hub.airport, @hub.airport)} (#{@hub.airport}) without traffic or snow, based on OpenStreetMap routing; allow extra time on storm days and weekends." : "Distances are straight-line miles from #{Resort::AIRPORTS.fetch(@hub.airport, @hub.airport)} (#{@hub.airport}), not driving distance." %> Snow updated <%= updated_label(@updated_at) %>.</p>
     </section>
 

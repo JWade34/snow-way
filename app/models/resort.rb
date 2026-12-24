@@ -172,10 +172,12 @@ class Resort < ApplicationRecord
     end
   end
 
-  # When opening dates were last rechecked (they change weekly in season; pass prices don't).
-  def self.openings_checked_on
+  # When opening dates were last rechecked (they change weekly in season; pass prices don't). Pass a hub slug to get
+  # the later date its nearby list was rechecked on, if hub_openings_checked_on has one.
+  def self.openings_checked_on(hub_slug = nil)
     facts = File.exist?(FACTS_FILE) ? YAML.load_file(FACTS_FILE, permitted_classes: [ Date ]) : {}
-    facts["openings_checked_on"]
+    hub_date = (facts["hub_openings_checked_on"] || {})[hub_slug] if hub_slug
+    [ facts["openings_checked_on"], hub_date ].compact.max
   end
 
   def self.pass_prices

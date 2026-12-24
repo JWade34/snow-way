@@ -23,4 +23,14 @@ class ResortTest < ActiveSupport::TestCase
     assert_empty orphans, "add these guides to a topic in GuideTopic::TOPICS"
     assert_empty GuideTopic.all.flat_map(&:guide_slugs) - Guide.all.map(&:slug), "topic lists a guide that doesn't exist"
   end
+
+  test "a hub rechecked after the global openings date answers with its own date" do
+    facts = YAML.load_file(Resort::FACTS_FILE, permitted_classes: [ Date ])
+    global = facts["openings_checked_on"]
+    assert_equal global, Resort.openings_checked_on
+    assert_equal global, Resort.openings_checked_on("no-such-hub")
+    (facts["hub_openings_checked_on"] || {}).each do |slug, date|
+      assert_equal [ global, date ].max, Resort.openings_checked_on(slug)
+    end
+  end
 end

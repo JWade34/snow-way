@@ -4,6 +4,10 @@
 checked_on: 2026-11-24
 # Opening dates and statuses are rechecked separately from pass prices.
 openings_checked_on: 2026-12-13
+# A hub's (/ski-resorts-near/<slug>) open list rechecked later than openings_checked_on: slug => date.
+# Albany 12/24: Ski Vermont opening dates (updated 12/23), Ski NH conditions, and resort sites.
+hub_openings_checked_on:
+  albany: 2026-12-24
 passes:
   epic:
     adult_price_usd: 1245
@@ -374,8 +378,8 @@ resorts:
     pass_source: https://www.ikonpass.com/en/destinations
     other_passes: []
     opening_date:
-    opening_status:
-    opening_source:
+    opening_status: opened
+    opening_source: https://www.skinh.com/conditions
   ski-santa-fe:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
@@ -554,17 +558,17 @@ resorts:
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date: 2026-12-12
-    opening_status: delayed
-    opening_source: https://www.madriverglen.com/conditions
+    opening_date: 2026-12-18
+    opening_status: opened
+    opening_source: https://www.madriverglen.com/calendar/opening-day-of-the-2026-2027-ski-season
   mount-snow:
     pass: epic
     pass_note: Unlimited on Epic Pass and Epic Local Pass
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx
     other_passes: []
-    opening_date: 2026-12-12
-    opening_status: delayed
-    opening_source: https://www.wcax.com/2026/12/04/smugglers-notch-opens-skiing-with-several-other-resorts-deck/
+    opening_date:
+    opening_status: opened
+    opening_source: https://skivermont.com/opening-dates
   okemo:
     pass: epic
     pass_note: Unlimited on Epic Pass and Epic Local Pass
@@ -903,7 +907,7 @@ resorts:
     pass_note: 7 days on Ikon Pass, 5 on Ikon Base Pass
     pass_source: https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date: 2026-12-18
+    opening_date: 2026-12-26
     opening_status: scheduled
     opening_source: https://www.skibluemt.com/
   camelback:
@@ -927,8 +931,8 @@ resorts:
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date: 2026-12-19
-    opening_status: delayed
+    opening_date:
+    opening_status: opened
     opening_source: https://www.windhammountainclub.com/
   wintergreen:
     pass: independent
@@ -1035,9 +1039,9 @@ resorts:
     pass_note: Unlimited on Epic Pass and Epic Local Pass
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-20
+    opening_status: opened
+    opening_source: https://www.skinh.com/news
   wildcat-mountain:
     pass: epic
     pass_note: Unlimited on Epic Pass and Epic Local Pass
@@ -1052,8 +1056,8 @@ resorts:
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx
     other_passes: []
     opening_date:
-    opening_status:
-    opening_source:
+    opening_status: opened
+    opening_source: https://www.skinh.com/conditions
   waterville-valley:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; on Indy Pass
@@ -1077,8 +1081,8 @@ resorts:
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date: 2026-12-23
-    opening_status: delayed
+    opening_date:
+    opening_status: opened
     opening_source: https://www.skinh.com/conditions
   pats-peak:
     pass: independent
@@ -1087,8 +1091,8 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date: 2026-12-19
-    opening_status: delayed
+    opening_date:
+    opening_status: opened
     opening_source: https://www.skinh.com/conditions
   bolton-valley:
     pass: independent
@@ -1107,17 +1111,17 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date: 2026-12-12
-    opening_status: delayed
-    opening_source: https://skivermont.com/conditions
+    opening_date:
+    opening_status: opened
+    opening_source: https://skivermont.com/opening-dates ; https://www.magicmtn.com/
   jiminy-peak:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
     opening_date:
-    opening_status:
-    opening_source:
+    opening_status: opened
+    opening_source: https://www.jiminypeak.com/mountain/snow-report/
   greek-peak:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; on Indy Pass
@@ -2006,16 +2010,16 @@ resorts:
     pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
     opening_date:
-    opening_status:
-    opening_source:
+    opening_status: opened
+    opening_source: https://www.skinh.com/conditions
   mcintyre:
     pass: independent
     pass_note: Independent. Not a Vail Resorts (Epic) mountain
     pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
-    opening_date: 2026-12-19
-    opening_status: delayed
-    opening_source: https://www.skinh.com/conditions
+    opening_date:
+    opening_status: opened
+    opening_source: https://www.skinh.com/conditions ; https://www.mcintyreskiarea.com/
   ragged-mountain:
     pass: independent
     pass_note: Independent. Not a Vail Resorts (Epic) mountain
@@ -2029,7 +2033,7 @@ resorts:
     pass_note: Independent. Not a Vail Resorts (Epic) mountain
     pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
-    opening_date: 2026-12-18
+    opening_date: 2026-12-26
     opening_status: scheduled
     opening_source: https://www.skinh.com/conditions
   whaleback:
@@ -2037,17 +2041,17 @@ resorts:
     pass_note: Independent. Not a Vail Resorts (Epic) mountain
     pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-26
+    opening_status: scheduled
+    opening_source: https://www.skinh.com/conditions
   saskadena-six:
     pass: independent
     pass_note: Independent. Not a Vail Resorts (Epic) mountain
     pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
     opening_date: 2026-12-19
-    opening_status: delayed
-    opening_source: https://www.saskadenasix.com/
+    opening_status: opened
+    opening_source: https://www.wcax.com/2026/12/18/snow-helps-vermont-ski-resorts-open-after-warm-wet-start/ ; https://skivermont.com/opening-dates
   wisp:
     pass: independent
     pass_note: Independent. Not a Vail Resorts (Epic) mountain
@@ -2814,7 +2818,7 @@ resorts:
     pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
     opening_date: 2026-12-18
-    opening_status: scheduled
+    opening_status: delayed
     opening_source: https://www.skinh.com/conditions
   granite-gorge:
     pass: independent
@@ -2830,8 +2834,8 @@ resorts:
     pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
     opening_date:
-    opening_status:
-    opening_source:
+    opening_status: opened
+    opening_source: https://www.skinh.com/conditions
   yawgoo-valley:
     pass: independent
     pass_note: Independent. Not a Vail Resorts (Epic) mountain
@@ -2853,9 +2857,9 @@ resorts:
     pass_note: Independent. Not a Vail Resorts (Epic) mountain
     pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-21
+    opening_status: opened
+    opening_source: https://www.wcax.com/2026/12/18/snow-helps-vermont-ski-resorts-open-after-warm-wet-start/ ; https://skivermont.com/opening-dates
   burke-mountain:
     pass: independent
     pass_note: Independent. Not a Vail Resorts (Epic) mountain
@@ -2870,8 +2874,8 @@ resorts:
     pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
     opening_date:
-    opening_status:
-    opening_source:
+    opening_status: opened
+    opening_source: https://skivermont.com/opening-dates
   northeast-slopes:
     pass: independent
     pass_note: Independent. Not a Vail Resorts (Epic) mountain
@@ -2893,9 +2897,9 @@ resorts:
     pass_note: Independent. Not a Vail Resorts (Epic) mountain
     pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
-    opening_date: 2026-12-26
-    opening_status: delayed
-    opening_source: https://skivermont.com/conditions
+    opening_date:
+    opening_status:
+    opening_source:
   campgaw-mountain:
     pass: independent
     pass_note: Independent. Not a Vail Resorts (Epic) mountain
