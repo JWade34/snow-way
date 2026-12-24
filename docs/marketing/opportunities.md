@@ -231,3 +231,47 @@ Dropped or closed: #3 Product Hunt, #13 White Christmas TV, widget lane (12/23),
 - **Press lane, first win:** GV Wire published 12/22 with our China Peak numbers. That is 1 story from about 48 press emails.
   It sent 5 visitor-days and 0 signups so far (PostHog), so count it as a local link first and traffic second.
 - **Widget lane closed 12/23** as planned (part of #36).
+
+## Push scorecard (Thursday review 12/24)
+
+127 of 1,000. +18 in the last 7 days (loop.json: email 3, crew members 13, iPhone 2), about 3 a day, and 8 of those are
+one-person crews we can't confirm. 1,000 by 12/31 needs 125 a day and will not happen. Sources: loop.json 05:30 MT 12/24
+(App Store data through 12/19), PostHog 342148 (last 7 days vs the 7 before), jm Gmail.
+
+| Push | Started | Result (the number that decides it) | Call |
+|---|---|---|---|
+| **12/15 prune (all-engine noindex)** | 12/15 | ChatGPT visitors to the pruned page types: 16 to 25 a day (12/11 to 12/15), then 0 to 3 a day since. Google is still at 0, so there is no gain yet to set against it | **Change.** Proposal 37: hide them from Google only |
+| **Google recovery (293 pages)** | 12/22 | 0 clicks and 106 impressions in 7 days. Too early | Judge from 12/29 |
+| **Bing and its partners** | 12/10 | About 105 people in 7 days (Bing 68, DuckDuckGo 21, Yahoo 15, Ecosia 1) vs 55 the 7 before | **Keep.** Growing fastest |
+| **ChatGPT** | ongoing | 194 people in 7 days vs 278 the 7 before. The drop matches the prune; indexed pages held | **Keep**, fix with 37 |
+| ChatGPT ad ($25 a day) | 12/16 | No visit in PostHog carries an ad tag, so we can't see one result from it | **Check today.** Proposal 38 |
+| **Press, storm-tied** (about 52 sent) | 12/13 | 1 story (GV Wire), 6 visitors, 0 signups, and the reporter now wants an update before each big storm. The Fresno Chamber looks to have reposted it (search result; the page gave our tools a 404) | **Keep.** Proposal 39 |
+| Instagram cards | 12/8 | 1 visitor in 7 days, 0 on any tip or storm campaign | **Dropped** (rule set 12/17). No more card asks |
+| Widget lane, White Christmas TV, app lists | 12/8 to 12/12 | 0 yes | Closed |
+| Email signups | ongoing | 3 in 7 days (Snowshoe, Mont-Sainte-Anne, Deer Valley), all resort pages. List 44 | Keep. #24 boxes, new order in focus.md #1 |
+| Crews | 12/8 | 14 new crews and 13 members in 7 days, 0 joins from links. The new sharing apps are in store review | Hold. Judge 14 days after they go live |
+| iPhone | 12/8 | 39 first downloads, +2 in 7 days (data through 12/19) | Keep. #31 nomination is due about 1/1 |
+| Affiliate, inline box | 12/16 | 6 clicks in 7 days vs 18 the 7 before. Dated stay pages: 15 clicks (12 on one page, Mt. Baldy, so maybe one person) | Keep the test to 12/30, then decide |
+| New Year crew ask (#35) | not run | No yes before today's 7:30 AM report | Move to 12/31 for MLK (proposal 40) |
+
+## Proposed 2026-12-24 (Thursday review)
+
+| # | Idea | How it works | Evidence | Expected result (math) | Cost | Status |
+|---|---|---|---|---|---|---|
+| 37 | **Give the pruned pages back to ChatGPT and Bing, still hidden from Google** | The 12/15 prune used a tag every engine obeys. Swap it for the Google-only tag the site already uses since 12/22, and put the pages back in the Bing sitemap and IndexNow. No visible page change. | OpenAI: noindex keeps a page out of ChatGPT search ([publisher FAQ](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq)). Pruned types: about 20 ChatGPT visitors a day on 12/11 to 12/14, 2 a day on 12/16 to 12/23. Compared pages that stayed indexed: 52 to 53. | If they all come back: 18 more a day, about 125 a week. At 0.5 to 1 signup per 100 visitors (3 signups in 7 days, about 1 per 100 on 12/8) that is about 1 signup a week. It is mostly traffic. How fast ChatGPT picks them up again: no data. | Claude, 1 routine session. Justin: 1 min. Risk: Google gets the same signal as today, so low | proposed, **do first** |
+| 38 | **Check the ChatGPT ad, then tag it or pause it** | Open the ad, read clicks and spend, and add utm_source=chatgpt-ad to its link. If it has no clicks, pause it now instead of 1/2. | Live since 12/16 at $25 a day on the $500 credit (JUSTIN_TODO), so up to about $200 used. PostHog shows no campaign tag for it in 10 days. It may be sending people untagged or to the app stores; we can't tell. | No data. Stop rule: pause if under 20 tagged visits in the next 4 days. | Justin: 5 min. Saves up to $25 a day of credit, and of the card once the credit runs out | proposed |
+| 39 | **Storm heads-up list for reporters** | Anyone who replies or publishes gets a short note with their mountain's numbers a few days before a big storm. Claude drafts it on storm days, Justin sends. | Anthony Haddad (GV Wire) asked for exactly this 12/23. About 52 press emails brought 1 story and 1 other friendly reply (Bellingham Herald). | One person today. Repeat stories from a warm reporter: no data. Measure stories per update through 1/31. | Justin: 1 min per storm | started with GV Wire (he said yes); proposed as the standard step |
+| 40 | **#35 moved to the 12/31 report, aimed at MLK** | Same block, new first line: "Skiing with friends over MLK weekend (Jan 16 to 18)? Start a crew and send one link." | Missed today's report. 44 subscribers. "mlk weekend ski" had 1,300 Google searches in Jan 2026 (DataForSEO, 12/10). | At most a few crews. Measure crew_created with utm_source=newsletter by 1/7. | Justin: 1 min to OK | proposed (replaces #35) |
+| 41 | **Get listed as an Open-Meteo app** | Open-Meteo's GitHub README has a "Who is using Open-Meteo?" list and takes additions by pull request. | [The README](https://github.com/open-meteo/open-meteo/blob/main/README.md) (read through search results 12/24, not opened). We have 8 quality linking domains. | 1 link and a few developer visits. No data on visits. | Do it **after** the paid Open-Meteo plan (already on Justin's list): their free API is for non-commercial use. Justin: 2 min | proposed, waits on the paid plan |
+
+Looked at and left out: **road condition and "closest ski resort to" pages as a new push** (about 21 and 15 visitor-days in
+two weeks, too small for a proposal; the road pages went into focus.md #1). **More Berkshires and Connecticut pages** (no new
+pages until Google recovers).
+
+## Open opportunities, ranked 12/24 (people per hour of Justin's time)
+1. #37 pruned pages back to ChatGPT and Bing (1 min). 2. #38 ChatGPT ad check (5 min, today). 3. #32 IndexNow for all changed
+pages (0 min, pairs with 37). 4. #40 MLK crew ask (1 min, by 12/30). 5. #31 App Store MLK nomination (15 min, by about 1/1).
+6. #39 storm heads-up list. 7. #33 Canada press. 8. #1 crew invite step (partly shipped 12/22, in store review). 9. #34 rating
+prompt. 10. #26 ski club councils. 11. #29 podcasts. 12. #27 Ski Moms. 13. #28 Women Who Ski. 14. #30 SkiTalk. 15. #41
+Open-Meteo. 16. #21 Qwoted. 17. #22 Featured. 18. #25 ChatGPT app.
+Dropped: Instagram cards (12/24). #35 replaced by #40.

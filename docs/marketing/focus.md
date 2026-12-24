@@ -1,11 +1,27 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10. Daily note 12/23 in #0, #7, #10 and #13.
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10. Daily note 12/23 in #0, #7, #10 and #13. Thursday review 12/24 in #00, #0, #1, #7, #10 and #13.
 
 ## Why
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
 a change that turns visitors into email signups or app installs is worth more than a new page this month.
+
+## 00. The 12/15 prune also took us out of ChatGPT (new 12/24, WAITS ON JUSTIN'S OK, proposal 37)
+**What happened:** the pages pruned 12/15 carry `<meta name="robots" content="noindex, follow">`, which applies to every
+engine. OpenAI says the noindex tag is how a page is kept out of ChatGPT search
+(https://help.openai.com/en/articles/12627856-publishers-and-developers-faq, seen in search results 12/24).
+**The numbers (PostHog, visitors with utm_source=chatgpt.com, Denver days):** pruned page types (weather, webcams,
+trail-map, things-to-do, snowmobile towns, and the pass and town forecasts not on the keep list) had 16, 19, 21 and 25
+visitors on 12/11 to 12/14 and 22 on 12/15. Then 2, 3, 3, 2, 3, 2, 0 and 1 on 12/16 to 12/23. By page, 12/7 to 12/14 vs
+12/16 to 12/23: 63 pages that are noindex today went 111 to 16 visitors (sum of per-page counts); 16 indexed pages we
+compared went 52 to 53. Wrightwood, our old #1, went 23 to 0. So the ChatGPT "dip" of 12/16 was mostly this. It is a
+before and after comparison, not a controlled test, but the timing and the split are hard to explain another way.
+**The fix, once Justin says yes:** on those templates swap the all-engine robots noindex for the googlebot-only noindex the
+site already uses since 12/22 (GoogleCore in layouts/application.html.erb). Google still sees only the 293 pages. Put the
+pages back in /sitemap-all.xml, IndexNow and the Bing submit (they were removed from SitePages). Templates: snow_places,
+winter_towns, snowmobile_rentals, resorts/weather, resorts/_link_page. Leave crews, plans, trips, /stay and admin alone.
+**Measure:** ChatGPT visitors to those page types, 14 days after, vs 2 a day now. Check robots and googlebot tags live after.
 
 ## 0. Google traffic fell off a cliff (new 12/14, before anything else)
 **12/20, Justin approved: no new pages of any kind** until Google recovers (bike park and snowmobile town pages also left search 12/20, docs/growth/prune-proposal-2026-12-15.md). **12/15, Justin approved: no new template pages** (no new cities, passes, towns, near-me pages, state or resort
@@ -96,6 +112,11 @@ to 293 pages, every templated one given its own sourced write-up, indexing reque
 judge it on daily numbers: compare from 12/29, and don't add pages to the list before then. PostHog Google visitors 12/22: 2.
 Total visitors 149 on 12/22, the most in the 9 days checked. ChatGPT 34 (32 on 12/21), Bing and partners 21.
 
+**12/24 update (Thursday review):** Still zero. GSC (loop.json `focus_clicks.all`, through 12/23): last 7 days 0 clicks and
+106 impressions vs 68 and 19,954, position 23.1. PostHog Google visitors 12/23: 0. The 12/22 fix is judged from 12/29.
+Bing keeps growing: 1,054 pages in its index, 8,158 impressions and 110 clicks in 28 days. Bing, Yahoo, DuckDuckGo and
+Ecosia sent about 105 people in the last 7 days vs 55 the 7 before (PostHog). ChatGPT 32 on 12/23, total visitors 100.
+
 ## Carried into week 2 (12/15 to 12/21), in order, after #0
 1. **Powder calendar signup box high on the top ChatGPT landing pages.** The calendar box brought 6 of the last 10
    signups (PostHog). Pages, by ChatGPT visits in 28 days: /where-is-it-snowing (32),
@@ -113,6 +134,11 @@ Total visitors 149 on 12/22, the most in the 9 days checked. ChatGPT 34 (32 on 1
    /resorts/blue-mountain-ontario 21 (new, and it brought a signup last week), /things-to-do-in-breckenridge-in-winter 19,
    /snowmobile-rentals/winter-park 18, /donner-pass-snow-forecast 18. Same order of work: Wrightwood, Beech, Lake Tahoe,
    Snowshoe, then Blue Mountain.
+   **12/24 re-rank by RECENT ChatGPT visitors (PostHog, 12/16 to 12/23). Use this one:** the 28-day list in loop.json still
+   shows Wrightwood and Park City on top, but both are noindex and get 0 now. /big-bear-snow-forecast 16,
+   /donner-pass-snow-forecast 13, /lake-tahoe-snow-forecast 9, /resorts/snowshoe 8, /resorts/beech-mountain 6,
+   /snoqualmie-pass-snow-forecast 6, /resorts/stowe 6, /resorts/sugar-mountain 5, /resorts/taos-ski-valley 5,
+   /i-90-road-conditions 5, /i-80-road-conditions 4. Tahoe and Donner first: the storm peaks Sat 12/26 and Wed 12/30.
 2. **Signup box on the 5 pages with the most search clicks and zero signups:** /when-do-ski-pass-prices-go-up,
    /best-places-to-ski-in-december, /ikon-pass-resorts, /best-places-to-ski-in-february,
    /best-places-to-ski-in-january. Several are `blocked` (a change is being measured); do the ones that are not.
@@ -143,6 +169,8 @@ Total visitors 149 on 12/22, the most in the 9 days checked. ChatGPT 34 (32 on 1
    **12/22:** sent 0 again ("daily quota already used", monthly 900 left). 6th time in 9 days. IndexNow forecasts did send today.
    **12/23:** sent 0 again ("daily quota already used"), but the monthly quota fell from 900 to 800 since yesterday. So
    about 100 URLs did go to Bing in the last day, just not from the 5:30 job's own count. Something sends first: find it.
+   **12/24:** sent 0 again ("daily quota already used"), monthly quota 800 to 700. Same pattern: about 100 a day do go out
+   before the 5:30 job. Bing's index grew to 1,054 pages, so this is a reporting puzzle more than a leak. Low priority.
 
 8. **21 crews in one hour (new 12/12, check before anything else counts on it).** PostHog: 21 `crew_created` on
    12/11 between 3 and 4pm CT, all from `snowway-server`, platform Website, 21 different ids, almost no app or page
@@ -186,6 +214,13 @@ Total visitors 149 on 12/22, the most in the 9 days checked. ChatGPT 34 (32 on 1
    /resorts/mt-baker and /new-england; both are open to Google (checked 12/23). /new-england calls the Mount Washington Valley's
    Cranmore 3.7" at mid-mountain and 1.6" at the summit, and Attitash 3.3" vs 9.1". Check whether that is the model or a
    wrong elevation, since New Hampshire reporters will look at it.
+   **12/24:** Tahoe leads the continent. /where-is-it-snowing 12:02 AM MT: Boreal 60.5", Sugar Bowl 60.4", Palisades 50.6",
+   Tahoe Donner 49.9", Mount Washington (BC) 46.5", Bear Valley 45.6", Mammoth 38.9". Boreal: 22.4" on Saturday, 25.0" on Wed
+   12/30. In the East most of it is Mon 12/28: Bretton Woods 21.1", Catamount 18.8", Mohawk 18.7", Butternut 16.7". Today's
+   press points to /ski-resorts/lake-tahoe, /ski-resorts-near/albany and /resorts/china-peak, all open to Google (checked
+   12/24). Two fixes: (a) /ski-resorts-near/albany and /ski-resorts-near/sacramento say "As of December 13, 2026, these
+   ski resorts are open". That is 11 days old. Recheck and update, Berkshire opening dates too. (b) /new-england shows
+   Vermont, New Hampshire and Maine only, so Berkshires and Connecticut readers have no table there.
 
 11. **Black Ops Valdez new prices (new 12/15, small, do today).** The operator emailed 12/14 asking us to update
    /snowmobile-rentals/valdez. Their own site shows the same prices (checked 12/15):
@@ -210,6 +245,8 @@ Total visitors 149 on 12/22, the most in the 9 days checked. ChatGPT 34 (32 on 1
    row. See if the App Store import is failing or Apple is late. (b) 7 `crew_joined` events on 12/22, each the only join in a
    brand new crew (ids 64 to 71), 3 of them around the 12/22 Android build. If any are our own tests, remove them so the goal
    number stays honest.
+    **12/24:** (a) moved: App Store data now runs through 12/19. (b) One more on 12/23 (crew 72). The running list (0k) says trips
+    make a one-person crew, so these may be people starting trips. Confirm, and if so stop counting a crew of one as reach.
 
 Done since 12/8: winter town pages got the calendar box after the short answer (12/9, measure 12/16).
 **Measured 12/16:** /things-to-do-in-*-in-winter pages, 7 days before vs after (PostHog): 19 vs 23 pageviews, 0 vs 0

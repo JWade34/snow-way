@@ -56,7 +56,7 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 22 | VTDigger | Vermont | /new-england | open |
 | 23 | Burlington Free Press | Vermont | /ski-resorts-near/burlington | open |
 | 24 | Seven Days (Vermont) | Vermont | /new-england | open |
-| 25 | NHPR / Concord Monitor | New Hampshire | /new-england | drafted 12/23 (David Brooks, Monitor; his ski story also ran on NHPR) |
+| 25 | NHPR / Concord Monitor | New Hampshire | /new-england | sent 12/23 (David Brooks, Monitor; his ski story also ran on NHPR) |
 | 26 | Bangor Daily News (outdoors) | Maine | /new-england | open. 12/23 lead: the Sun Journal and Press Herald ran a 12/17 western Maine snow story (site 403 to our tools, needs a browser look for the byline and email) |
 | 27 | Axios Boston | New England | /ski-resorts-near/boston | open |
 | 28 | Times Union (Albany) | New York | /ski-resorts-near/albany | open |
@@ -84,9 +84,15 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 50 | KTVN 2 News Reno (Jackson Chastain, weather) | Tahoe | /ski-resorts/lake-tahoe | sent 12/20 |
 | 51 | Comox Valley Record (Marc Kitteringham, Mount Washington) | British Columbia | /resorts/mount-washington-alpine-resort | drafted 12/21 (first Canada test, proposal 33) |
 | 52 | Statesman Journal, Salem (Zach Urness, outdoors; Hoodoo) | Oregon | /resorts/hoodoo | drafted 12/21 (email seen on Yahoo's syndicated copy of his 12/1 story; statesmanjournal.com blocks our tools) |
-| 53 | Conway Daily Sun (Tom Eastman) | New Hampshire | /new-england | drafted 12/23 |
-| 54 | WCAX Burlington (Dave Busch, via weather@) | Vermont | /new-england | drafted 12/23 |
+| 53 | Conway Daily Sun (Tom Eastman) | New Hampshire | /new-england | sent 12/23 |
+| 54 | WCAX Burlington (Dave Busch, via weather@) | Vermont | /new-england | sent 12/23 |
 | 55 | WLUC TV6 (Joe Smith) | Upper Michigan | needs a page on the Google list | open. JSmith@wluctv6.com is printed on his 12/11 Ski Brule story. No Upper Michigan page of ours is on the Google list, so hold |
+| 56 | SFGate (Julie Brown Davis, mountain towns) | Tahoe | /ski-resorts/lake-tahoe | drafted 12/24 |
+| 57 | KOLO 8 Reno (Jeff Thompson, weather) | Tahoe | /ski-resorts/lake-tahoe | drafted 12/24 |
+| 58 | Berkshire Eagle (Clarence Fanto) | Massachusetts | /ski-resorts-near/albany | drafted 12/24 |
+| 59 | The Union, Grass Valley (Nathan Levinson) | Tahoe | /ski-resorts/lake-tahoe | drafted 12/24 |
+| 60 | South Tahoe Now (Paula Peterson) | Tahoe | /ski-resorts/lake-tahoe | open. 12/24: she wrote the 12/23 storm story, but only a story form was found, no email |
+| 61 | KRNV News 4 Reno (Shelby Sheehan) | Tahoe | /ski-resorts/lake-tahoe | open. ssheehan@sbgtv.com is on her station page; role not checked 12/24. ABC10 Sacramento prints desk@abc10.com only |
 | 38 | Wenatchee World | Washington | /resorts/stevens-pass | sent 12/16 (Nathan Eshelman, ncwlife.com address) |
 
 ## B. Pitched in November, no reply: one Globe-proof follow-up each
@@ -121,3 +127,5 @@ Sent 12/19 (jm 10:54 AM CT): Luke Thompson (Yakima Herald-Republic), Heather Wal
 Drafted 12/20 (Sierra storm, Christmas weekend): KCRA 3 news@ (per Waldman's auto-reply), myMotherLode news@ (Bear Valley), Jackson Chastain (KTVN). Skipped: Katelyn Welsh (Tahoe Daily Tribune) already had 2 emails, Sierra Sun pitched 12/15.
 Sent 12/22 (jm 8:55 AM CT): The Sheet, GV Wire (**published the same day**), Sacramento Bee.
 Drafted 12/23 (Baker and northern New England storms): Julia Tellman (Cascadia Daily News, follow-up), David Brooks (Concord Monitor), Tom Eastman (Conway Daily Sun), Dave Busch (WCAX), plus a thank-you to Anthony Haddad (GV Wire). Held: Vancouver-area outlets (proposal 33 needs Justin's OK).
+Sent 12/23 (jm 1:07 PM CT): Cascadia Daily News, Concord Monitor, Conway Daily Sun, WCAX, GV Wire thank-you.
+Drafted 12/24 (Tahoe and Berkshires storms): Julie Brown Davis (SFGate), Jeff Thompson (KOLO 8), Clarence Fanto (Berkshire Eagle), Nathan Levinson (The Union), plus the first storm update for Anthony Haddad (GV Wire).
