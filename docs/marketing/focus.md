@@ -1,7 +1,7 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10. Daily note 12/23 in #0, #7, #10 and #13. Thursday review 12/24 in #00, #0, #1, #7, #10 and #13.
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10. Daily note 12/23 in #0, #7, #10 and #13. Thursday review 12/24 in #00, #0, #1, #7, #10 and #13. Daily note 12/25 in #0 and #10.
 
 ## Why
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
@@ -117,6 +117,10 @@ Total visitors 149 on 12/22, the most in the 9 days checked. ChatGPT 34 (32 on 1
 Bing keeps growing: 1,054 pages in its index, 8,158 impressions and 110 clicks in 28 days. Bing, Yahoo, DuckDuckGo and
 Ecosia sent about 105 people in the last 7 days vs 55 the 7 before (PostHog). ChatGPT 32 on 12/23, total visitors 100.
 
+**12/25 update (growth lead):** Still zero. GSC (loop.json `focus_clicks.all`, through 12/24): last 7 days 0 clicks and 120
+impressions vs 38 and 10,670, position 22.5. PostHog visitors 12/24: 127 in all, ChatGPT 30, Bing and partners 20, Google 2.
+loop.json `indexing.bing` was null at 5:30 and 10:44 MT today, so there is no Bing index count for 12/25.
+
 ## Carried into week 2 (12/15 to 12/21), in order, after #0
 1. **Powder calendar signup box high on the top ChatGPT landing pages.** The calendar box brought 6 of the last 10
    signups (PostHog). Pages, by ChatGPT visits in 28 days: /where-is-it-snowing (32),
@@ -221,6 +225,18 @@ Ecosia sent about 105 people in the last 7 days vs 55 the 7 before (PostHog). Ch
    12/24). Two fixes: (a) /ski-resorts-near/albany and /ski-resorts-near/sacramento say "As of December 13, 2026, these
    ski resorts are open". That is 11 days old. Recheck and update, Berkshire opening dates too. (b) /new-england shows
    Vermont, New Hampshire and Maine only, so Berkshires and Connecticut readers have no table there.
+   **12/25:** the Sierra forecast nearly doubled. 6:00 AM MT: Boreal and Sugar Bowl 106.3", Palisades 97.9", Kirkwood 82.4", Bear
+   Valley 78.5", Northstar 72.7", Dodge Ridge 69.6", Mammoth 63.3", Mt. Rose 60.6", China Peak 47.9". Wed 12/30 is the big day
+   everywhere (41.9" at Boreal), Sat 12/26 is next (25.3"). The National Weather Service also expects more than 10 feet on the
+   crest by New Year's Day (https://www.sfchronicle.com/weather/article/tahoe-snow-storms-22596751.php). Two things to do:
+   (a) **Add a travel safety line to the big storm box on Sierra pages, before Tuesday.** The box says "Rooms for Dec 29 to Jan 1
+   go fast on powder weeks. Find a room", for the same days the weather service warns about people being stuck on roads and
+   gives a 50% chance of "extreme" impacts on I-80 and Highway 50 on New Year's Eve (same story). Add one line above the
+   room link: check the NWS warning and Caltrans before you drive, with links to weather.gov/rev and
+   quickmap.dot.ca.gov (open both first). It is useful to readers and keeps us honest. Check `guard` on each page.
+   (b) /ski-resorts-near/new-york-city still says "As of December 13, 2026, 10 ski resorts are open". Recheck it like Albany
+   (12/24) and Sacramento (12/25). Hunter (17.8") and Windham (16.9") have a big Monday 12/28.
+   New England's Monday storm shrank: Bretton Woods 14.2" for the week (21.1" yesterday), Catamount 2.5" (18.8").
 
 11. **Black Ops Valdez new prices (new 12/15, small, do today).** The operator emailed 12/14 asking us to update
    /snowmobile-rentals/valdez. Their own site shows the same prices (checked 12/15):

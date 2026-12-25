@@ -1,21 +1,23 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
-## Today (from the growth lead, Thu 12/24, review day)
+## Today (from the growth lead, Fri 12/25)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-24.md, also in jm Drafts).
-Goal: 127 of 1,000 (App Store data through 12/19). 1,000 by 12/31 needs 125 a day; we do about 3, so we won't reach it.
-**Biggest find:** the 12/15 Google cleanup also hid those pages from ChatGPT (about 20 visitors a day before, 2 a day since). **Google:** still 0 clicks; judge the 12/22 fix from 12/29. **Storm:** Tahoe has the top 4 in North America, Boreal 60.5".
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-25.md, also in jm Drafts).
+Goal: 129 of 1,000 (App Store data through 12/22). 1,000 by 12/31 needs 145 a day; we do about 3, so we won't reach it.
+**Storm:** the Tahoe forecast went from 60" to 106" since Thursday (Boreal, Sugar Bowl). Biggest days: Wed 12/30, then Sat 12/26. **Google:** still 0 clicks; judge the 12/22 fix from 12/29.
+- [ ] **Send today's press pitches (8 in jm Drafts, dated 12/25, 8 min).** SF Chronicle, Union Democrat, KRNV Reno, Daily Freeman, SFGate, KOLO 8, The Union, GV Wire. Today is best, Saturday morning still works.
+- [ ] **Delete the 6 older drafts (1 min).** The 5 from Thursday 12/24 and the short GV Wire reply from 12/23. Don't send the Berkshire Eagle one: that storm dropped from 18.8" to 2.5".
 - [ ] **#37: yes or no (1 min).** Show the pruned pages to ChatGPT and Bing again, still hidden from Google. Details in docs/marketing/opportunities.md.
-- [ ] **Send today's press pitches (4 in jm Drafts) and the GV Wire update (5 min).** SFGate, KOLO 8 Reno, Berkshire Eagle, The Union. Two GV Wire drafts are there: send the one with 28.9 inches, delete the short one.
-- [ ] **Check the ChatGPT ad (5 min, #38).** $25 a day since 12/16 and no tagged visit in PostHog. Tell Claude its clicks and spend. Pause it if there are none. The headline switch is due today too.
-- [ ] **#40, MLK crew ask in the 12/31 email: yes or no by 12/30 (1 min).** It replaces #35, which missed today's email.
+
+Can wait until Monday:
+- [ ] **Check the ChatGPT ad (5 min, #38).** $25 a day since 12/16 and still no tagged visit in PostHog. Tell Claude its clicks and spend. Pause it if there are none. The headline switch was due 12/24.
+- [ ] **#40, MLK crew ask in the 12/31 email: yes or no by 12/30 (1 min).**
 - [ ] **#31, App Store nomination for MLK (15 min, by about 1/1).** Say yes and Claude drafts the text.
 - [ ] **#32, #33 and #34: approve or skip (3 min)** in docs/marketing/opportunities.md.
 - [ ] **Search Console > Indexing > Pages (5 min).** Tell Claude the indexed count by day since 12/8 and the top "why not indexed" reasons.
-- [x] Sent 12/23: Cascadia Daily, Concord Monitor, Conway Daily Sun, WCAX, GV Wire thank-you.
 
 ## Do now (highest payoff first)
 - [ ] **Dictate your resort notes (works now, 12/22).** "Clean it up" runs on the OpenAI key already on Railway, so there is nothing to set up. Go to /admin/resorts, tick every resort you've ridden, open one, tap the mic on your phone keyboard and ramble. Clean it up turns it into your take and tips using only what you said. Read it, fix anything off, tick Publish, Save. These first-hand notes are the strongest proof of quality we can show Google. Start with places Google already shows us for: Mammoth, Jackson Hole, Vail, Park City, Breckenridge, the Tahoe resorts.
