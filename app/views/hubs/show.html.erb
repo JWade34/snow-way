@@ -55,6 +55,9 @@
       <p class="text-slate-400 text-xs mt-3"><%= closest_drive ? "Drive times are estimates from #{Resort::AIRPORTS.fetch(@hub.airport, @hub.airport)} (#{@hub.airport}) without traffic or snow, based on OpenStreetMap routing; allow extra time on storm days and weekends." : "Distances are straight-line miles from #{Resort::AIRPORTS.fetch(@hub.airport, @hub.airport)} (#{@hub.airport}), not driving distance." %> Snow updated <%= updated_label(@updated_at) %>.</p>
     </section>
 
+    <%# Hubs had no signup field at all; press pitches send readers here (focus.md #10). %>
+    <%= render "shared/calendar_cta" %>
+
     <% picks = [ ([ "Closest", closest, closest_drive ? fmt.(closest_drive["minutes"]) : "~#{closest_mi} mi" ]),
                  ([ "Best day trip", best_day, "#{number_with_delimiter(best_day.vertical_drop)} ft vertical" ] if best_day),
                  ([ "Best weekend trip", best_weekend, "#{number_with_delimiter(best_weekend.vertical_drop)} ft vertical" ] if best_weekend),

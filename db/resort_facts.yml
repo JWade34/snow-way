@@ -8,6 +8,8 @@ openings_checked_on: 2026-12-13
 # Albany 12/24: Ski Vermont opening dates (updated 12/23), Ski NH conditions, and resort sites.
 hub_openings_checked_on:
   albany: 2026-12-24
+  # Sacramento 12/25: OnTheSnow California and Nevada reports (all 15 listed open, June Mountain open 7/7), granlibakken.com.
+  sacramento: 2026-12-25
 passes:
   epic:
     adult_price_usd: 1245
@@ -1490,9 +1492,10 @@ resorts:
     pass_note: Unlimited on Ikon Pass and Ikon Base Pass (Base blackout dates apply)
     pass_source: https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date: 2026-12-19
-    opening_status: scheduled
-    opening_source: https://www.ikonpass.com/en/opening-closing-dates
+    # Open with 7 of 7 lifts on OnTheSnow's California report, fetched 2026-12-25. The planned 12/19 day is not confirmed.
+    opening_date:
+    opening_status: opened
+    opening_source: https://www.onthesnow.com/california/skireport
   blue-mountain-ontario:
     pass: ikon
     pass_note: Unlimited on Ikon Pass and Ikon Base Pass (Base blackout dates apply)
@@ -2681,9 +2684,10 @@ resorts:
     pass_note: Independent. Not a Vail Resorts (Epic) mountain
     pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
+    # "Ski & Sled Hill are Open", last update 12/22/2026 on granlibakken.com, fetched 2026-12-25.
     opening_date:
-    opening_status:
-    opening_source:
+    opening_status: opened
+    opening_source: https://granlibakken.com/tag/historic-sled-hill
   snow-valley:
     pass: independent
     pass_note: Independent. Not a Vail Resorts (Epic) mountain
