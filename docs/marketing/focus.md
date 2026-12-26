@@ -1,7 +1,7 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10. Daily note 12/23 in #0, #7, #10 and #13. Thursday review 12/24 in #00, #0, #1, #7, #10 and #13. Daily note 12/25 in #0 and #10.
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10. Daily note 12/23 in #0, #7, #10 and #13. Thursday review 12/24 in #00, #0, #1, #7, #10 and #13. Daily note 12/25 in #0 and #10. Daily note 12/26 in #0 and #10.
 
 ## Why
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
@@ -121,6 +121,13 @@ Ecosia sent about 105 people in the last 7 days vs 55 the 7 before (PostHog). Ch
 impressions vs 38 and 10,670, position 22.5. PostHog visitors 12/24: 127 in all, ChatGPT 30, Bing and partners 20, Google 2.
 loop.json `indexing.bing` was null at 5:30 and 10:44 MT today, so there is no Bing index count for 12/25.
 
+**12/26 update (growth lead):** Still zero. GSC (loop.json `focus_clicks.all`, through 12/25): last 7 days 0 clicks and 98
+impressions vs 8 and 2,751, position 19.5. Judge the 12/22 fix from 12/29. Bing's numbers are back: 1,098 pages in its index,
+9,317 impressions and 122 clicks in 28 days. Bing submit sent 0 again (daily quota already used). PostHog visitors 12/25: 153
+in all, the most in the 10 days checked. ChatGPT 53 (30 on 12/24), Bing and partners 12, Google 2. The ChatGPT visits were
+spread over about 38 pages, nearly all of them resort pages (Beech Mountain 5; Wintergreen, Jack Frost and Snowshoe 3 each).
+It is one holiday, so don't read it as a trend yet. Nobody signed up on 12/25.
+
 ## Carried into week 2 (12/15 to 12/21), in order, after #0
 1. **Powder calendar signup box high on the top ChatGPT landing pages.** The calendar box brought 6 of the last 10
    signups (PostHog). Pages, by ChatGPT visits in 28 days: /where-is-it-snowing (32),
@@ -225,6 +232,11 @@ loop.json `indexing.bing` was null at 5:30 and 10:44 MT today, so there is no Bi
    12/24). Two fixes: (a) /ski-resorts-near/albany and /ski-resorts-near/sacramento say "As of December 13, 2026, these
    ski resorts are open". That is 11 days old. Recheck and update, Berkshire opening dates too. (b) /new-england shows
    Vermont, New Hampshire and Maine only, so Berkshires and Connecticut readers have no table there.
+   **12/26:** the Sierra forecast came down a little in the north and went up in the south. 12:00 AM MT, 7 days: Boreal 91.5" (106.3"
+   on Friday), Sugar Bowl 90.9", Bear Valley 81.3", Palisades 80.5", Dodge Ridge 80.0", Kirkwood 79.0", Mammoth 71.1", China Peak
+   60.5" (47.9"). Biggest day everywhere: Wed 12/30 (Boreal 37.2"). Keep these pages' open status and road safety lines right
+   through 1/1. Today's press links: /ski-resorts/lake-tahoe, /resorts/bear-valley, /resorts/mammoth-mountain,
+   /resorts/china-peak, /ski-resorts-near/sacramento, /ski-resorts-near/albany.
    **12/25:** the Sierra forecast nearly doubled. 6:00 AM MT: Boreal and Sugar Bowl 106.3", Palisades 97.9", Kirkwood 82.4", Bear
    Valley 78.5", Northstar 72.7", Dodge Ridge 69.6", Mammoth 63.3", Mt. Rose 60.6", China Peak 47.9". Wed 12/30 is the big day
    everywhere (41.9" at Boreal), Sat 12/26 is next (25.3"). The National Weather Service also expects more than 10 feet on the

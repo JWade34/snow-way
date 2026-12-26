@@ -1,15 +1,15 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
-## Today (from the growth lead, Fri 12/25)
+## Today (from the growth lead, Sat 12/26)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-25.md, also in jm Drafts).
-Goal: 129 of 1,000 (App Store data through 12/22). 1,000 by 12/31 needs 145 a day; we do about 3, so we won't reach it.
-**Storm:** the Tahoe forecast went from 60" to 106" since Thursday (Boreal, Sugar Bowl). Biggest days: Wed 12/30, then Sat 12/26. **Google:** still 0 clicks; judge the 12/22 fix from 12/29.
-- [ ] **Send today's press pitches (8 in jm Drafts, dated 12/25, 8 min).** SF Chronicle, Union Democrat, KRNV Reno, Daily Freeman, SFGate, KOLO 8, The Union, GV Wire. Today is best, Saturday morning still works.
-- [ ] **Delete the 6 older drafts (1 min).** The 5 from Thursday 12/24 and the short GV Wire reply from 12/23. Don't send the Berkshire Eagle one: that storm dropped from 18.8" to 2.5".
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-26.md, also in jm Drafts).
+Goal: 131 of 1,000 (App Store data through 12/22). 1,000 by 12/31 needs 174 a day; we do about 3, so we won't reach it.
+**Storm:** Boreal 91.5" over 7 days (106" on Friday), Mammoth 71", China Peak 60.5". Biggest day: Wed 12/30. **ChatGPT:** 53 visitors on Christmas, up from 30. **Google:** still 0 clicks; judge the 12/22 fix from 12/29.
+- [ ] **Send today's press pitches (12 in jm Drafts, dated 12/26, 12 min).** Send first: GV Wire (he asked for it), SF Chronicle, SFGate, Abridged. Then KOLO 8, KRNV, The Union, Union Democrat, Daily Freeman (its big day is Monday), Ledger Dispatch, Sierra Wave, Mountain Democrat.
+- [ ] **Delete the 14 older SnowWay pitches (2 min).** They are dated 12/23, 12/24 and 12/25, and their numbers are out of date.
 - [ ] **#37: yes or no (1 min).** Show the pruned pages to ChatGPT and Bing again, still hidden from Google. Details in docs/marketing/opportunities.md.
 
 Can wait until Monday:
