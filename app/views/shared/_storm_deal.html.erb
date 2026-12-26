@@ -5,6 +5,10 @@
     <p class="flex-1 text-sm text-left">
       <span class="block font-bold text-white text-base">❄️ Big storm: <%= inches(storm[:total]) %> forecast for <%= resort.name %></span>
       <span class="text-slate-300">Heaviest snow <%= storm[:peak] == Date.current ? "today" : storm[:peak].strftime("%A") %>. Rooms for <%= storm[:checkin].strftime("%b %-d") %> to <%= storm[:checkout].strftime("%b %-d") %> go fast on powder weeks.</span>
+      <% if (nws = nws_point_forecast_url(resort)) %>
+        <% road = storm_road_map(resort) %>
+        <span class="block mt-1.5 text-slate-300">Driving? Check the <a href="<%= nws %>" target="_blank" rel="nofollow noopener" class="text-cyan-300 underline">weather service warnings</a><% if road %> and <a href="<%= road[1] %>" target="_blank" rel="nofollow noopener" class="text-cyan-300 underline"><%= road[0] %></a> for chains and closures<% end %> before you go.</span>
+      <% end %>
     </p>
     <div class="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
       <a href="<%= Affiliate.hotels_url(resort, checkin: storm[:checkin], checkout: storm[:checkout]) %>" target="_blank" rel="sponsored nofollow noopener" class="bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold rounded-lg px-4 py-2.5 text-sm text-center transition">Find a room</a>
