@@ -1,7 +1,7 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10. Daily note 12/23 in #0, #7, #10 and #13. Thursday review 12/24 in #00, #0, #1, #7, #10 and #13. Daily note 12/25 in #0 and #10. Daily note 12/26 in #0 and #10.
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10. Daily note 12/23 in #0, #7, #10 and #13. Thursday review 12/24 in #00, #0, #1, #7, #10 and #13. Daily note 12/25 in #0 and #10. Daily note 12/26 in #0 and #10. Daily note 12/27 in #0 and #10.
 
 ## Why
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
@@ -128,6 +128,12 @@ in all, the most in the 10 days checked. ChatGPT 53 (30 on 12/24), Bing and part
 spread over about 38 pages, nearly all of them resort pages (Beech Mountain 5; Wintergreen, Jack Frost and Snowshoe 3 each).
 It is one holiday, so don't read it as a trend yet. Nobody signed up on 12/25.
 
+**12/27 update (growth lead):** Still zero. GSC (loop.json `focus_clicks.all`, through 12/26): last 7 days 0 clicks and 97
+impressions vs 1 and 490, position 21.8. Judge the 12/22 fix from 12/29. Bing: 1,111 pages in its index, 9,677 impressions and
+128 clicks in 28 days. Bing submit sent 0 again (daily quota already used). PostHog visitors 12/26: 154, ChatGPT 41, Bing and
+partners 22, Google 2. Top ChatGPT pages 12/26: /resorts/beech-mountain 5, /donner-pass-snow-forecast 4,
+/resorts/mountain-high 4. Nobody signed up on 12/25 or 12/26, on our two busiest days, so #1 (signup box) matters most.
+
 ## Carried into week 2 (12/15 to 12/21), in order, after #0
 1. **Powder calendar signup box high on the top ChatGPT landing pages.** The calendar box brought 6 of the last 10
    signups (PostHog). Pages, by ChatGPT visits in 28 days: /where-is-it-snowing (32),
@@ -232,6 +238,13 @@ It is one holiday, so don't read it as a trend yet. Nobody signed up on 12/25.
    12/24). Two fixes: (a) /ski-resorts-near/albany and /ski-resorts-near/sacramento say "As of December 13, 2026, these
    ski resorts are open". That is 11 days old. Recheck and update, Berkshire opening dates too. (b) /new-england shows
    Vermont, New Hampshire and Maine only, so Berkshires and Connecticut readers have no table there.
+   **12/27:** the peak moved. 12:00 AM MT, 7 days: Bear Valley 110.8" (81.3" on Saturday), Mammoth 93.1", Dodge Ridge 92.2",
+   Kirkwood 86.3", China Peak 85.6" (60.5"), Boreal and Sugar Bowl 78.5" (91.5" at Boreal), Palisades 77.0". The biggest day is
+   now Thu 12/31 at Bear Valley, Dodge Ridge, Mammoth, June and China Peak, and still Wed 12/30 at Kirkwood and north. Measured
+   in 48 hours: Mt. Rose 24.0", Boreal and Sugar Bowl 20.0", Kirkwood 17.0". Monday 12/28 in the East: Killington 16.3", Hunter
+   15.3", Windham 14.3". **Do today:** /ski-resorts-near/new-york-city still says "As of December 13, 2026, 10 ski resorts" are
+   open. Recheck it before the Catskills storm. The travel safety line from 12/25 (a) is live (56173d7). New press link:
+   /new-england.
    **12/26:** the Sierra forecast came down a little in the north and went up in the south. 12:00 AM MT, 7 days: Boreal 91.5" (106.3"
    on Friday), Sugar Bowl 90.9", Bear Valley 81.3", Palisades 80.5", Dodge Ridge 80.0", Kirkwood 79.0", Mammoth 71.1", China Peak
    60.5" (47.9"). Biggest day everywhere: Wed 12/30 (Boreal 37.2"). Keep these pages' open status and road safety lines right

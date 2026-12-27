@@ -1,15 +1,15 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-26
+Last updated: 2026-12-27
 
-## Today (from the growth lead, Sat 12/26)
+## Today (from the growth lead, Sun 12/27)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-26.md, also in jm Drafts).
-Goal: 131 of 1,000 (App Store data through 12/22). 1,000 by 12/31 needs 174 a day; we do about 3, so we won't reach it.
-**Storm:** Boreal 91.5" over 7 days (106" on Friday), Mammoth 71", China Peak 60.5". Biggest day: Wed 12/30. **ChatGPT:** 53 visitors on Christmas, up from 30. **Google:** still 0 clicks; judge the 12/22 fix from 12/29.
-- [ ] **Send today's press pitches (12 in jm Drafts, dated 12/26, 12 min).** Send first: GV Wire (he asked for it), SF Chronicle, SFGate, Abridged. Then KOLO 8, KRNV, The Union, Union Democrat, Daily Freeman (its big day is Monday), Ledger Dispatch, Sierra Wave, Mountain Democrat.
-- [ ] **Delete the 14 older SnowWay pitches (2 min).** They are dated 12/23, 12/24 and 12/25, and their numbers are out of date.
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-27.md, also in jm Drafts).
+Goal: 134 of 1,000 (App Store data through 12/23). 1,000 by 12/31 needs 217 a day; we do about 3, so we won't reach it.
+**Storm:** Bear Valley 110.8" over 7 days, Mammoth 93.1", Kirkwood 86.3". Biggest day in the central Sierra is now Thu 12/31. Killington 16.3" tomorrow. **ChatGPT:** 41 visitors Saturday. **Google:** still 0 clicks; judge the 12/22 fix from 12/29.
+- [ ] **Send today's press pitches (14 in jm Drafts, dated 12/27, 14 min).** Only useful today: Rutland Herald, Valley News, Daily Freeman (their storm is Monday). Then GV Wire (he asked for it), Union Democrat, SF Chronicle, SFGate. If you have time: Abridged, KOLO 8, KRNV, The Union, Ledger Dispatch, Sierra Wave, Mountain Democrat.
+- [ ] **Delete the 26 older SnowWay pitches (12/23 to 12/26), plus today's one to Alex at Moonshine Ink (3 min).** The old ones have out-of-date numbers. Alex already had 2 emails from you, so that draft was a mistake.
 - [ ] **#37: yes or no (1 min).** Show the pruned pages to ChatGPT and Bing again, still hidden from Google. Details in docs/marketing/opportunities.md.
 
 Can wait until Monday:
