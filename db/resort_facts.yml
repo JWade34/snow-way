@@ -10,6 +10,9 @@ hub_openings_checked_on:
   albany: 2026-12-24
   # Sacramento 12/25: OnTheSnow California and Nevada reports (all 15 listed open, June Mountain open 7/7), granlibakken.com.
   sacramento: 2026-12-25
+  # New York City 12/27: OnTheSnow New York, Pennsylvania and Massachusetts reports, plus wachusett.com, elkskier.com,
+  # plattekill.com, skibluemt.com (flood repairs, goal Mon 12/28) and shawneemt.com (closed through 12/30, opening 12/31).
+  new-york-city: 2026-12-27
 passes:
   epic:
     adult_price_usd: 1245
@@ -413,8 +416,8 @@ resorts:
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx
     other_passes: []
     opening_date:
-    opening_status:
-    opening_source:
+    opening_status: opened
+    opening_source: https://www.onthesnow.com/new-york/skireport
   whiteface:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; 2 days on Mountain Collective
@@ -839,8 +842,8 @@ resorts:
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
     opening_date:
-    opening_status:
-    opening_source:
+    opening_status: opened
+    opening_source: https://www.wachusett.com/the-mountain/your-visit/snow-report/
   ober-mountain:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; on Indy Pass
@@ -909,8 +912,8 @@ resorts:
     pass_note: 7 days on Ikon Pass, 5 on Ikon Base Pass
     pass_source: https://www.ikonpass.com/en/destinations
     other_passes: []
-    opening_date: 2026-12-26
-    opening_status: scheduled
+    opening_date: 2026-12-28
+    opening_status: delayed
     opening_source: https://www.skibluemt.com/
   camelback:
     pass: ikon
@@ -918,8 +921,8 @@ resorts:
     pass_source: https://www.ikonpass.com/en/destinations
     other_passes: []
     opening_date:
-    opening_status:
-    opening_source:
+    opening_status: opened
+    opening_source: https://www.onthesnow.com/pennsylvania/skireport
   holiday-valley:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
@@ -1033,9 +1036,9 @@ resorts:
       ; https://www.indyskipass.com/our-resorts
     other_passes:
     - indy
-    opening_date:
-    opening_status:
-    opening_source:
+    opening_date: 2026-12-31
+    opening_status: scheduled
+    opening_source: https://www.shawneemt.com/
   attitash:
     pass: epic
     pass_note: Unlimited on Epic Pass and Epic Local Pass
@@ -1236,8 +1239,8 @@ resorts:
     pass_source: https://www.epicpass.com/passes/epic-pass.aspx ; https://www.ikonpass.com/en/destinations
     other_passes: []
     opening_date:
-    opening_status:
-    opening_source:
+    opening_status: opened
+    opening_source: https://www.elkskier.com/
   boston-mills-brandywine:
     pass: epic
     pass_note: Unlimited on Epic Pass and Epic Local Pass (Boston Mills and Brandywine
@@ -2076,8 +2079,8 @@ resorts:
     pass_note: Independent. Not a Vail Resorts (Epic) mountain
     pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
-    opening_date: 2026-12-26
-    opening_status: delayed
+    opening_date:
+    opening_status: opened
     opening_source: https://plattekill.com/
   song-mountain:
     pass: independent
@@ -2790,8 +2793,8 @@ resorts:
     pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
     opening_date:
-    opening_status:
-    opening_source:
+    opening_status: opened
+    opening_source: https://www.onthesnow.com/massachusetts/skireport
   butternut:
     pass: independent
     pass_note: Independent. Not a Vail Resorts (Epic) mountain
