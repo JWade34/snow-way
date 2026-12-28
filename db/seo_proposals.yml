@@ -235,3 +235,15 @@
   questions: ["ski boot size chart mondopoint"]
   value: "Source line under the mondopoint chart (evo's conversion chart, comfort vs performance fit, checked 2026-12-21) and a new FAQ: comfort fit vs performance fit."
   reason: "AI citation gap: no engine cited Snow Way for 'ski boot size chart mondopoint'; skitutor.com, rei.com and evo.com were cited. Our chart had no source and no comfort vs performance answer, which evo's has. Fetched https://www.evo.com/guides/ski-boot-size-chart-mondo-point-conversion 2026-12-21; our +18 men's / +17 women's rule matches its comfort-fit column."
+- path: /snowboard-size-chart
+  kind: content
+  goal: citation
+  questions: ["snowboard size chart by height"]
+  value: "Chart by height now shows the typical rider weight under each height (evo's chart), a source line with the date checked, a new FAQ 'What size snowboard do I need for my height and weight?', and a dated Updated line."
+  reason: "AI citation gap: no engine cited Snow Way for 'snowboard size chart by height'; evo.com (3) and jonessnowboards.com were cited. Our chart had no weight and no source, which evo's has. Fetched https://www.evo.com/guides/snowboard-size-chart 2026-12-28 (e.g. 5'10\", 160-185 lb, 150-162 cm). Lengths unchanged; the source line says evo runs a few cm longer for riders under 5'8\"."
+- path: /guides/what-to-wear-skiing
+  kind: content
+  goal: citation
+  questions: ["what to wear skiing for kids"]
+  value: "New section 'What kids should wear skiing' (mittens with long cuffs, bibs, neck gaiter, one pair of socks, helmet and goggles that fit together, spare layers) with links to the kids gear guide and kids packing list, plus the FAQ 'What should kids wear skiing?'."
+  reason: "AI citation gap: no engine cited anyone for 'what to wear skiing for kids'. The guide had no kids answer. Advice matches our existing /guides/kids-ski-gear guide; no new facts."
