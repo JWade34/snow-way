@@ -87,25 +87,25 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 53 | Conway Daily Sun (Tom Eastman) | New Hampshire | /new-england | sent 12/23 |
 | 54 | WCAX Burlington (Dave Busch, via weather@) | Vermont | /new-england | sent 12/23 |
 | 55 | WLUC TV6 (Joe Smith) | Upper Michigan | needs a page on the Google list | open. JSmith@wluctv6.com is printed on his 12/11 Ski Brule story. No Upper Michigan page of ours is on the Google list, so hold |
-| 56 | SFGate (Julie Brown Davis, mountain towns) | Tahoe | /ski-resorts/lake-tahoe | redrafted 12/27 |
-| 57 | KOLO 8 Reno (Jeff Thompson, weather) | Tahoe | /ski-resorts/lake-tahoe | redrafted 12/27 |
+| 56 | SFGate (Julie Brown Davis, mountain towns) | Tahoe | /ski-resorts/lake-tahoe | redrafted 12/27, redrafted 12/28 |
+| 57 | KOLO 8 Reno (Jeff Thompson, weather) | Tahoe | /ski-resorts/lake-tahoe | redrafted 12/27. Not sent, open again 12/28 |
 | 58 | Berkshire Eagle (Clarence Fanto) | Massachusetts | /ski-resorts-near/albany | open. The 12/24 draft was not sent and is out of date (storm forecast collapsed 12/25). Wait for a real storm |
-| 59 | The Union, Grass Valley (Nathan Levinson) | Tahoe | /ski-resorts/lake-tahoe | redrafted 12/27 |
+| 59 | The Union, Grass Valley (Nathan Levinson) | Tahoe | /ski-resorts/lake-tahoe | redrafted 12/27. Not sent, open again 12/28 |
 | 60 | South Tahoe Now (Paula Peterson) | Tahoe | /ski-resorts/lake-tahoe | open. 12/24: she wrote the 12/23 storm story, but only a story form was found, no email |
-| 61 | KRNV News 4 Reno (Matt Monroe, chief meteorologist) | Tahoe | /ski-resorts/lake-tahoe | drafted 12/25, redrafted 12/27. Shelby Sheehan is an evening anchor, so not her. ABC10 Sacramento prints desk@abc10.com only |
-| 62 | San Francisco Chronicle (Anthony Edwards, meteorologist) | Tahoe | /ski-resorts/lake-tahoe | drafted 12/25, redrafted 12/27 |
-| 63 | Union Democrat, Sonora (Guy McCarthy) | California | /resorts/bear-valley | drafted 12/25, redrafted 12/27 |
-| 64 | Daily Freeman, Kingston (news@) | New York | /ski-resorts-near/albany | drafted 12/25, redrafted 12/27 |
+| 61 | KRNV News 4 Reno (Matt Monroe, chief meteorologist) | Tahoe | /ski-resorts/lake-tahoe | drafted 12/25, redrafted 12/27. Shelby Sheehan is an evening anchor, so not her. ABC10 Sacramento prints desk@abc10.com only. Not sent, open again 12/28 |
+| 62 | San Francisco Chronicle (Anthony Edwards, meteorologist) | Tahoe | /ski-resorts/lake-tahoe | drafted 12/25, redrafted 12/27, redrafted 12/28 |
+| 63 | Union Democrat, Sonora (Guy McCarthy) | California | /resorts/bear-valley | drafted 12/25, redrafted 12/27, redrafted 12/28 |
+| 64 | Daily Freeman, Kingston (news@) | New York | /ski-resorts-near/albany | drafted 12/25, redrafted 12/27. Not sent, expired 12/28 (storm was Monday). Open for the next storm |
 | 65 | ABC7 San Francisco (Drew Tuma, weather) | Tahoe | /ski-resorts/lake-tahoe | open. 12/25: wrote the 12/23 Tahoe storm story; only the web team's address is printed on his page |
 | 66 | Active NorCal | Tahoe | /ski-resorts/lake-tahoe | open. 12/25: ran a "10 feet by New Year's Day" story; site 403 to our tools, needs a browser look |
-| 67 | Ledger Dispatch, Jackson (Jeremy Malamed, editor; Kirkwood) | Tahoe | /ski-resorts/lake-tahoe | drafted 12/26, redrafted 12/27. /resorts/kirkwood is not on the Google list |
-| 68 | Sierra Wave, Bishop (Dennis Mattinson, weather, via news@) | Mammoth | /resorts/mammoth-mountain | drafted 12/26, redrafted 12/27 |
-| 69 | Mountain Democrat, Placerville (newsroom; Sierra-at-Tahoe) | Tahoe | /ski-resorts/lake-tahoe | drafted 12/26, redrafted 12/27 |
-| 70 | Abridged, KVIE Sacramento (Annie Biebl) | Tahoe | /ski-resorts-near/sacramento | drafted 12/26, redrafted 12/27 |
+| 67 | Ledger Dispatch, Jackson (Jeremy Malamed, editor; Kirkwood) | Tahoe | /ski-resorts/lake-tahoe | drafted 12/26, redrafted 12/27. /resorts/kirkwood is not on the Google list. Not sent, open again 12/28 |
+| 68 | Sierra Wave, Bishop (Dennis Mattinson, weather, via news@) | Mammoth | /resorts/mammoth-mountain | drafted 12/26, redrafted 12/27, redrafted 12/28 |
+| 69 | Mountain Democrat, Placerville (newsroom; Sierra-at-Tahoe) | Tahoe | /ski-resorts/lake-tahoe | drafted 12/26, redrafted 12/27. Not sent, open again 12/28 |
+| 70 | Abridged, KVIE Sacramento (Annie Biebl) | Tahoe | /ski-resorts-near/sacramento | drafted 12/26, redrafted 12/27. Not sent, open again 12/28 |
 | 71 | Carson Now (Jeff Munson) and Record-Courier (Carson Valley) | Tahoe | /ski-resorts/lake-tahoe | open. 12/26: both cover every Sierra storm, but no email is printed on the story pages we could open; needs a browser look |
 | 72 | KTVN 2 News Reno (Angela Schilling) | Tahoe | /ski-resorts/lake-tahoe | open. 12/26: aschilling@ktvn.com is printed on her weekend storm story. KTVN was pitched 12/20, so wait until after 12/27 |
-| 73 | Rutland Herald (Jim Sabataso, news editor) | Vermont | /new-england | drafted 12/27. /resorts/killington is not on the Google list |
-| 74 | Valley News (newseditor@) | Vermont and New Hampshire | /new-england | drafted 12/27 |
+| 73 | Rutland Herald (Jim Sabataso, news editor) | Vermont | /new-england | drafted 12/27. /resorts/killington is not on the Google list. Not sent, expired 12/28 (storm was Monday). Open for the next storm |
+| 74 | Valley News (newseditor@) | Vermont and New Hampshire | /new-england | drafted 12/27. Not sent, expired 12/28 (storm was Monday). Open for the next storm |
 | 75 | The Mountain Times (Killington) | Vermont | /new-england | open. 12/27: emails hidden by Cloudflare; needs a browser look |
 | 76 | Calaveras Enterprise (Bear Valley) | California | /resorts/bear-valley | open. 12/27: the two contact links tried were 404; needs a browser look |
 | 77 | Moonshine Ink (Truckee) | Tahoe | none | closed. Alex Hoeft had 2 emails (12/3, 12/4), no reply found |
@@ -148,3 +148,4 @@ Drafted 12/24 (Tahoe and Berkshires storms): Julie Brown Davis (SFGate), Jeff Th
 Not sent as of 12/25: all of the 12/24 drafts. Drafted 12/25 (Sierra and Catskills storms): Anthony Edwards (SF Chronicle), Guy McCarthy (Union Democrat), Matt Monroe (KRNV), Daily Freeman news@. Redrafted with Friday's numbers: SFGate, KOLO 8, The Union, GV Wire. Dropped: Berkshire Eagle.
 Not sent as of 12/26: all of the 12/24 and 12/25 drafts. Drafted 12/26 (Sierra storm): Jeremy Malamed (Ledger Dispatch), Dennis Mattinson (Sierra Wave), Mountain Democrat, Annie Biebl (Abridged). Redrafted with Saturday's numbers: all 8 from 12/25.
 Not sent as of 12/27: all of the 12/26 drafts. Drafted 12/27 (Vermont storm on Monday): Jim Sabataso (Rutland Herald), Valley News newseditor@. Redrafted with Sunday's numbers: all 12 from 12/26.
+Not sent as of 12/28: all of the 12/27 drafts. **Change from 12/28: 5 press drafts a day at most, best first, and a draft that isn't sent the same day is dead.** Drafted 12/28 (Sierra storm, peak Thu 12/31): Anthony Haddad (GV Wire), Guy McCarthy (Union Democrat), Anthony Edwards (SF Chronicle), Julie Brown Davis (SFGate), Dennis Mattinson (Sierra Wave). Back to open, never contacted by email in this storm: KOLO 8, KRNV, The Union, Ledger Dispatch, Mountain Democrat, Abridged. Expired (Monday's East storm): Rutland Herald, Valley News, Daily Freeman.

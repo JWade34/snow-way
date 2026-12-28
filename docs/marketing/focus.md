@@ -1,7 +1,7 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10. Daily note 12/23 in #0, #7, #10 and #13. Thursday review 12/24 in #00, #0, #1, #7, #10 and #13. Daily note 12/25 in #0 and #10. Daily note 12/26 in #0 and #10. Daily note 12/27 in #0 and #10.
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10. Daily note 12/23 in #0, #7, #10 and #13. Thursday review 12/24 in #00, #0, #1, #7, #10 and #13. Daily note 12/25 in #0 and #10. Daily note 12/26 in #0 and #10. Daily note 12/27 in #0 and #10. Monday review 12/28 in #00, #0, #1 and #10.
 
 ## Why
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
@@ -22,6 +22,10 @@ site already uses since 12/22 (GoogleCore in layouts/application.html.erb). Goog
 pages back in /sitemap-all.xml, IndexNow and the Bing submit (they were removed from SitePages). Templates: snow_places,
 winter_towns, snowmobile_rentals, resorts/weather, resorts/_link_page. Leave crews, plans, trips, /stay and admin alone.
 **Measure:** ChatGPT visitors to those page types, 14 days after, vs 2 a day now. Check robots and googlebot tags live after.
+
+**12/28, more evidence, still waiting on Justin:** /big-bear-snow-forecast is hidden from Google only (googlebot noindex, robots
+index, checked live 12/28) and it tied for our #1 ChatGPT page last week (25 ChatGPT visitors in 7 days). So the Google-only tag does
+not cost ChatGPT visits. The pages with the all-engine tag got 0 to 2 ChatGPT visitors a day from 12/19 to 12/27.
 
 ## 0. Google traffic fell off a cliff (new 12/14, before anything else)
 **12/20, Justin approved: no new pages of any kind** until Google recovers (bike park and snowmobile town pages also left search 12/20, docs/growth/prune-proposal-2026-12-15.md). **12/15, Justin approved: no new template pages** (no new cities, passes, towns, near-me pages, state or resort
@@ -134,6 +138,12 @@ impressions vs 1 and 490, position 21.8. Judge the 12/22 fix from 12/29. Bing: 1
 partners 22, Google 2. Top ChatGPT pages 12/26: /resorts/beech-mountain 5, /donner-pass-snow-forecast 4,
 /resorts/mountain-high 4. Nobody signed up on 12/25 or 12/26, on our two busiest days, so #1 (signup box) matters most.
 
+**12/28 update (Monday review):** Still zero. GSC (loop.json `focus_clicks.all`, through 12/27): last 7 days 0 clicks and 96
+impressions vs 0 and 281, position 21.7. Judge the 12/22 fix from 12/29. Everything else had its best day: 184 visitors on 12/27, the
+most in the 16 days checked (ChatGPT 55, Bing and partners 33, Google 3). Last 7 days vs the 7 before (PostHog): ChatGPT 274 vs 217,
+DuckDuckGo 44 vs 11, Yahoo 26 vs 14, Bing 58 vs 57. Bing has 1,128 pages in its index, 10,240 impressions and 136 clicks in 28 days,
+and today's submit worked (sent 76).
+
 ## Carried into week 2 (12/15 to 12/21), in order, after #0
 1. **Powder calendar signup box high on the top ChatGPT landing pages.** The calendar box brought 6 of the last 10
    signups (PostHog). Pages, by ChatGPT visits in 28 days: /where-is-it-snowing (32),
@@ -156,6 +166,13 @@ partners 22, Google 2. Top ChatGPT pages 12/26: /resorts/beech-mountain 5, /donn
    /donner-pass-snow-forecast 13, /lake-tahoe-snow-forecast 9, /resorts/snowshoe 8, /resorts/beech-mountain 6,
    /snoqualmie-pass-snow-forecast 6, /resorts/stowe 6, /resorts/sugar-mountain 5, /resorts/taos-ski-valley 5,
    /i-90-road-conditions 5, /i-80-road-conditions 4. Tahoe and Donner first: the storm peaks Sat 12/26 and Wed 12/30.
+   **12/28 re-rank by ChatGPT visitors, last 7 days (PostHog). Use this one:** /donner-pass-snow-forecast 25,
+   /big-bear-snow-forecast 25, /resorts/beech-mountain 17, /resorts/snowshoe 8, /resorts/mountain-high 8,
+   /snoqualmie-pass-snow-forecast 8, /resorts/sugar-mountain 7, /lake-tahoe-snow-forecast 5. Donner and Big Bear already have the
+   calendar box right after the short answer, and brought 0 signups from about 58 visitors. **Do next, one test:** on the pass and
+   town forecast pages, offer a storm alert for that place ("Email me when Donner Pass gets a big storm") instead of the PDF
+   calendar, if the alert form can take a pass. 4 of the 5 signups since 12/19 came from resort pages, which offer that
+   alert. Check `guard` first. Judge 14 days after on signups per 100 visitors.
 2. **Signup box on the 5 pages with the most search clicks and zero signups:** /when-do-ski-pass-prices-go-up,
    /best-places-to-ski-in-december, /ikon-pass-resorts, /best-places-to-ski-in-february,
    /best-places-to-ski-in-january. Several are `blocked` (a change is being measured); do the ones that are not.
@@ -238,6 +255,11 @@ partners 22, Google 2. Top ChatGPT pages 12/26: /resorts/beech-mountain 5, /donn
    12/24). Two fixes: (a) /ski-resorts-near/albany and /ski-resorts-near/sacramento say "As of December 13, 2026, these
    ski resorts are open". That is 11 days old. Recheck and update, Berkshire opening dates too. (b) /new-england shows
    Vermont, New Hampshire and Maine only, so Berkshires and Connecticut readers have no table there.
+   **12/28:** New Year's Eve is now the biggest day across most of the Sierra. 12:06 AM MT, 7 days: Bear Valley 100.3", Mammoth 99.9",
+   Sugar Bowl 95.3", Boreal 93.4", Kirkwood 88.3", Palisades 88.1", Dodge Ridge 84.3", China Peak 74.7" (biggest day Fri 1/1, 25.5").
+   Other forecasts run lower: OnTheSnow's 12/27 range was 45 to 83" at Palisades and 56 to 78" at Kirkwood
+   (https://www.onthesnow.com/news/snow-before-you-go/). /ski-resorts-near/new-york-city was rechecked 12/27 (16 open). Done.
+   **After the storm (by Sat 1/2):** recheck closures and road status lines on the Sierra pages.
    **12/27:** the peak moved. 12:00 AM MT, 7 days: Bear Valley 110.8" (81.3" on Saturday), Mammoth 93.1", Dodge Ridge 92.2",
    Kirkwood 86.3", China Peak 85.6" (60.5"), Boreal and Sugar Bowl 78.5" (91.5" at Boreal), Palisades 77.0". The biggest day is
    now Thu 12/31 at Bear Valley, Dodge Ridge, Mammoth, June and China Peak, and still Wed 12/30 at Kirkwood and north. Measured

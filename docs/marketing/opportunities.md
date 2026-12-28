@@ -275,3 +275,51 @@ pages (0 min, pairs with 37). 4. #40 MLK crew ask (1 min, by 12/30). 5. #31 App 
 prompt. 10. #26 ski club councils. 11. #29 podcasts. 12. #27 Ski Moms. 13. #28 Women Who Ski. 14. #30 SkiTalk. 15. #41
 Open-Meteo. 16. #21 Qwoted. 17. #22 Featured. 18. #25 ChatGPT app.
 Dropped: Instagram cards (12/24). #35 replaced by #40.
+
+## Push scorecard (Monday review 12/28)
+
+Checkpoint 3: 137 of 700, missed by 563. +23 since 12/21 (email +3, crew members +16, iPhone +4), about 3 a day. Many of the crew
+members are alone in new crews, so the firm part is smaller. 1,000 by 12/31 needs 288 a day and will not happen. Sources: loop.json
+05:30 MT 12/28 (App Store data through 12/23), PostHog 342148 (last 7 days vs the 7 before), jm Gmail.
+
+| Push | Started | Result (the number that decides it) | Call |
+|---|---|---|---|
+| **ChatGPT** | ongoing | 274 people in 7 days vs 217. 55 on 12/27 | **Keep.** Biggest source. Add #37 |
+| **Bing and its partners** | 12/10 | Bing 58 (57), DuckDuckGo 44 (11), Yahoo 26 (14), Ecosia 4 (2). 1,128 pages indexed. Submit sent 76 today | **Keep** |
+| **All visitors** | ongoing | 184 on 12/27, the best of the 16 days checked | Traffic grows, signups don't. Work on signups |
+| **12/15 prune (all-engine noindex)** | 12/15 | Pruned types: 0 to 2 ChatGPT visitors a day (12/19 to 12/27). Big Bear, hidden from Google only: 25 in 7 days | **Change**, #37, waiting on Justin since 12/24 |
+| **Google recovery (293 pages)** | 12/22 | 0 clicks, 96 impressions in 7 days | Judge from 12/29 |
+| **Press, storm-tied** | 12/13 | Sent: 1 story (GV Wire), 6 visitors in 7 days, 0 signups. **Not sent: every draft since 12/24** | **Change.** 5 a day at most, #42. The 12/31 call: keep, because the one story brought a repeat reporter, but only at that size |
+| ChatGPT ad ($25 a day) | 12/16 | 0 visits with an ad or paid tag in 16 days | **Pause unless Justin sees clicks**, #38 |
+| Email signups | ongoing | 3 in the last 7 days (Deer Valley, a gear guide, Sugarloaf). List 46 | Keep. Test in focus.md #1 |
+| App email offer | since 12/7 | Shown 318 times to 54 people in 21 days. 1 signup in the iPhone app in the same time | **Change**, #43 |
+| Crews | 12/8 | 17 new crews and 16 members in 7 days, 0 joins from links | Hold. Judge 14 days after the 12/22 builds go live |
+| iPhone | 12/8 | 42 first downloads, +1 in loop.json's last 7 days (data through 12/23) | Keep. #31 is due by about 1/1 |
+| AI citations | 12/6 | 12/27: 2 of 259 usable answers cite us, 5 of 263 on 12/20 for the same engines. Perplexity was not measured: its API is out of credit (it was 28 of 54 on 12/20) | Keep. Don't read the drop in the total as real |
+| Quality backlinks | 12/3 | loop.json says 11 (8 on 12/20). One of the 3 new ones, firstsited.com, sells lists of new websites, so count 10. morningupdate.org would not open for us. All domains fell 83 to 17; cause not checked | Keep |
+| Affiliate, inline box | 12/16 | 14 clicks in 7 days vs 12. Stay pages 14, but 12 are on one page (Mt. Baldy), so maybe one person | Keep to 12/30, then decide |
+
+## Proposed 2026-12-28 (Monday review)
+
+| # | Idea | How it works | Evidence | Expected result (math) | Cost | Status |
+|---|---|---|---|---|---|---|
+| 42 | **Press: 5 drafts a day at most, one-day life** | Best first. Anything not sent that day is dead and is not redrafted, unless the storm still matters and it is still a top 5 pitch. | 0 press sends since 12/23, while 40 pitches sat in Drafts. When drafts did go out, about 52 emails brought 1 story. | 5 a day x 1 in 52 = about 1 story every 10 sending days, if they are sent. | Justin: 5 min a day, down from 14 | started 12/28, Justin can change it |
+| 43 | **Fix the email offer in the iPhone app** | It is shown about 6 times per person and almost nobody signs up. Show it once, right after someone adds a mountain or turns on an alert, with one line about what they get. Ships with the next build. First check that in-app signups are tracked under this event. | PostHog, 21 days: shown 318 times to 54 people, closed by 11, 1 signup from the iPhone app. | 54 people in 21 days is about 18 a week. At 5 to 10% that is about 1 to 2 emails a week, vs 0.3 now. The 5 to 10% is a guess, so it is a **test**: judge 14 days after release, keep if above 1 in 54. | Claude, part of the next build. Justin: 0 min beyond the release | proposed |
+| 44 | **Storm scorecard: forecast vs what fell** | On Mon 1/4, compare our 12/28 forecast with the snow the stations measured at Tahoe and Mammoth, good or bad. Send it to GV Wire and any reporter who wrote back, and put it in the 1/7 Thursday report. No new page. | Forecasts disagree a lot right now: OnTheSnow had Palisades at 45 to 83" on 12/27 (https://www.onthesnow.com/news/snow-before-you-go/), Mountainwatch 290 cm, about 114" (https://www.mountainwatch.com/Snow-news/world-snow-wrap-december-28-2026-christmas-storms-deliver-powder-across-the-northern-hemisphere/), we have 88". Coyote Gulch ran our measured-snow study within a day. | No data on this format. Test: 5 emails, stop if 0 replies by 1/15. Risk: our forecast may look bad. Saying so is the point. | Claude. Justin: 5 min on 1/4 | proposed |
+| 45 | **New England Weather Guy (Substack)** | One pitch: our /new-england table, free to use with a link. | "Over 5,000 subscribers" on the sign-up page (https://neweatherguy.substack.com). AI engines cite it for "New England ski forecast this weekend", where they don't cite us (loop.json, 12/27). The Boston Globe already uses that table. No contact email was found and we could not see posts. | 1 pitch at our 7% yes rate. Visits: no data. Stop if no reply in 14 days. | Claude finds the contact. Justin: 1 min | proposed |
+| 46 | **Unofficial Networks and SnowBrains: a storm table** | One email each on a storm day with the top 10 resorts and the measured 48-hour totals. | Unofficial Networks is cited on 4 of the questions where AI leaves us out, SnowBrains on 1 (loop.json, 12/27). SnowBrains invites submissions (https://snowbrains.com/contact/). Both had one pitch in November, no reply logged. | 2 pitches at 7%. Small odds, but links from sites AI already reads. Stop after 1 each. | Claude. Justin: 2 min | proposed |
+| 47 | **Ski bus riders: a crew link and forecast for each bus day** | Pitch one operator, Sports Basement (Saturday Tahoe bus and a Big Bear bus): a free forecast and crew link in the rider email. | Its Sierra-at-Tahoe bus leaves every Saturday from $109 a seat (https://www.sportsbasement.com/products/sierra-at-tahoe-ski-bus, seen in search results 12/28, the page would not open for us). Riders per bus and reply rate: no data. | No data. Test: 1 pitch in January, measure crews and utm visits for 30 days. | Claude. Justin: 1 min | proposed |
+
+Checked 12/28: **#25 ChatGPT app.** OpenAI now takes apps as part of a plugin, and the review needs a live server address
+(https://developers.openai.com/apps-sdk/deploy/submission, read through search results). That is more work than the two sessions we
+guessed, so it stays low. **Bing's AI Performance report** shows Copilot citations by page for free
+(https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview); add it to the
+monthly Copilot check. **Bluesky and Threads snow accounts:** one search found nothing useful, so no proposal.
+
+## Open opportunities, ranked 12/28 (people per hour of Justin's time)
+1. #37 pruned pages back to ChatGPT and Bing (1 min). 2. #38 ChatGPT ad check or pause (5 min). 3. #43 app email offer (0 min, next
+build). 4. #40 MLK crew ask (1 min, by 12/30). 5. #31 App Store MLK nomination (15 min, by about 1/1). 6. #32 IndexNow for all changed
+pages (0 min). 7. #44 storm scorecard (5 min, 1/4). 8. #39 storm heads-up list. 9. #46 Unofficial Networks and SnowBrains. 10. #45 New
+England Weather Guy. 11. #1 crew invite step (in store review 12/22). 12. #34 rating prompt. 13. #33 Canada press. 14. #26 ski club
+councils. 15. #29 podcasts. 16. #47 ski buses. 17. #27 Ski Moms. 18. #28 Women Who Ski. 19. #30 SkiTalk. 20. #41 Open-Meteo.
+21. #21 Qwoted. 22. #22 Featured. 23. #25 ChatGPT app.

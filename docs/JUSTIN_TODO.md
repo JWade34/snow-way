@@ -1,23 +1,24 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-27
+Last updated: 2026-12-28
 
-## Today (from the growth lead, Sun 12/27)
+## Today (from the growth lead, Mon 12/28)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-27.md, also in jm Drafts).
-Goal: 134 of 1,000 (App Store data through 12/23). 1,000 by 12/31 needs 217 a day; we do about 3, so we won't reach it.
-**Storm:** Bear Valley 110.8" over 7 days, Mammoth 93.1", Kirkwood 86.3". Biggest day in the central Sierra is now Thu 12/31. Killington 16.3" tomorrow. **ChatGPT:** 41 visitors Saturday. **Google:** still 0 clicks; judge the 12/22 fix from 12/29.
-- [ ] **Send today's press pitches (14 in jm Drafts, dated 12/27, 14 min).** Only useful today: Rutland Herald, Valley News, Daily Freeman (their storm is Monday). Then GV Wire (he asked for it), Union Democrat, SF Chronicle, SFGate. If you have time: Abridged, KOLO 8, KRNV, The Union, Ledger Dispatch, Sierra Wave, Mountain Democrat.
-- [ ] **Delete the 26 older SnowWay pitches (12/23 to 12/26), plus today's one to Alex at Moonshine Ink (3 min).** The old ones have out-of-date numbers. Alex already had 2 emails from you, so that draft was a mistake.
-- [ ] **#37: yes or no (1 min).** Show the pruned pages to ChatGPT and Bing again, still hidden from Google. Details in docs/marketing/opportunities.md.
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-28.md, also in jm Drafts).
+Goal: 137 of 1,000 (App Store data through 12/23). 1,000 by 12/31 needs 288 a day; we do about 3, so we won't reach it.
+**Traffic:** 184 visitors Sunday, best of the 16 days checked (ChatGPT 55). **Storm:** Bear Valley 100.3", Mammoth 99.9", biggest day Thu 12/31. **Google:** still 0 clicks, first read of the fix tomorrow.
+- [ ] **Send today's press pitches (5 in jm Drafts, dated 12/28, 5 min).** GV Wire first (he asked for it), then Union Democrat, SF Chronicle, SFGate, Sierra Wave. Then delete the 40 older SnowWay pitches (12/24 to 12/27; Gmail search: in:drafts snowway.app after:2026/12/22 before:2026/12/28), including the one to Alex at Moonshine Ink. From now on it's 5 a day at most.
+- [ ] **#37: yes or no (1 min).** Show the pruned pages to ChatGPT and Bing again, still hidden from Google. Big Bear already works that way and got 25 ChatGPT visitors last week.
+- [ ] **#38: check the ChatGPT ad (5 min).** $25 a day since 12/16 and no tagged visit in PostHog. Tell Claude its clicks and spend. Pause it if there are none.
 
-Can wait until Monday:
-- [ ] **Check the ChatGPT ad (5 min, #38).** $25 a day since 12/16 and still no tagged visit in PostHog. Tell Claude its clicks and spend. Pause it if there are none. The headline switch was due 12/24.
+Also waiting:
 - [ ] **#40, MLK crew ask in the 12/31 email: yes or no by 12/30 (1 min).**
 - [ ] **#31, App Store nomination for MLK (15 min, by about 1/1).** Say yes and Claude drafts the text.
-- [ ] **#32, #33 and #34: approve or skip (3 min)** in docs/marketing/opportunities.md.
+- [ ] **New ideas #43 to #47, plus #32, #33 and #34: approve or skip (5 min)** in docs/marketing/opportunities.md.
+- [ ] **Perplexity API credit.** The account is out of credit, so the weekly AI citation check can't measure Perplexity. Top it up or tell Claude to leave it out.
 - [ ] **Search Console > Indexing > Pages (5 min).** Tell Claude the indexed count by day since 12/8 and the top "why not indexed" reasons.
+- [ ] **Pick a January goal.** At 3 a day we'd be near 240 people on 1/31. Claude brings the numbers Thursday.
 
 ## Do now (highest payoff first)
 - [ ] **Dictate your resort notes (works now, 12/22).** "Clean it up" runs on the OpenAI key already on Railway, so there is nothing to set up. Go to /admin/resorts, tick every resort you've ridden, open one, tap the mic on your phone keyboard and ramble. Clean it up turns it into your take and tips using only what you said. Read it, fix anything off, tick Publish, Save. These first-hand notes are the strongest proof of quality we can show Google. Start with places Google already shows us for: Mammoth, Jackson Hole, Vail, Park City, Breckenridge, the Tahoe resorts.
