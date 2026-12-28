@@ -29,6 +29,20 @@ class SnowPlacesTest < ActionDispatch::IntegrationTest
     assert_select "section#alert-form"
   end
 
+  test "a place with a nearby resort leads with that resort's storm alert and keeps the calendar box lower down" do
+    sugar = Resort.create!(name: "Sugar Bowl", slug: "sugar-bowl", latitude: 39.30, longitude: -120.33, state_province: "California", country: "USA", nearest_airport_code: "RNO")
+    PlaceForecast.stub(:for, DAYS) do
+      SnowPlace.stub_any_instance_measured(MEASURED) { get "/donner-pass-snow-forecast" }
+    end
+    assert_response :success
+    assert_select ".tldr + section#alert-form h2", text: "Get a Donner Pass storm alert"
+    assert_select "section#alert-form", count: 1
+    assert_select "section#alert-form input[name='subscriber[resort_id]'][value='#{sugar.id}']"
+    assert_select "section#alert-form", text: /forecast at Sugar Bowl, the ski resort near Donner Pass/
+    assert_select "aside[data-placement=calendar_cta]", count: 1
+    assert_select ".tldr + aside[data-placement=calendar_cta]", count: 0
+  end
+
   test "page still renders when the forecast and station are down" do
     PlaceForecast.stub(:for, nil) do
       SnowPlace.stub_any_instance_measured(nil) { get "/thompson-pass-snow-forecast" }

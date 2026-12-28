@@ -51,8 +51,15 @@
       <p class="text-slate-400 text-xs mt-3">Forecast from Open-Meteo for <%= pl.town? ? "the town" : "the pass" %>, updated every 6 hours.<% if st %> Snow depth measured by USDA SNOTEL.<% end %></p>
     </section>
 
-    <%# Powder Calendar box right after the short answer (/wrightwood-snow-forecast is the top ChatGPT landing page; the calendar box brings most signups). %>
-    <%= render "shared/calendar_cta" %>
+    <%# 12/28 test (focus.md #1): places with a nearby resort get a storm alert for that resort right after the short answer, the box
+        resort pages use (4 of 5 signups 12/19 to 12/27 came from it). Donner and Big Bear had the calendar box here and 0 signups from
+        about 58 ChatGPT visitors. The calendar box moves down to where the alert box was. Judge 1/11 on signups per 100 visitors. %>
+    <% if (alert_resort = pl.resorts.first) %>
+      <%= render "shared/alert_form", resort: alert_resort, heading: "Get a #{pl.name} storm alert",
+            blurb: "We'll email you when the forecast at #{alert_resort.name}, the ski resort near #{pl.name}, calls for a big dump. You'll also get our free weekly snow report on Thursdays." %>
+    <% else %>
+      <%= render "shared/calendar_cta" %>
+    <% end %>
 
     <h2 class="text-xl font-bold mb-3"><%= pl.name %> 7-day forecast</h2>
     <% if week.any? %>
@@ -141,8 +148,12 @@
       <% if town %><p class="mb-8"><%= link_to "Snowmobile tours in #{town.name}: prices and season", town.path, class: "text-cyan-300 underline underline-offset-2" %></p><% end %>
     <% end %>
 
-    <%# Storm alert box lower down for readers who scrolled the whole page (the Powder Calendar offer now sits up top). %>
-    <%= render "shared/alert_form", bonus: true, heading: "Get an email when the next big storm lines up" %>
+    <%# Second offer lower down for readers who scrolled the whole page: whichever box did not sit up top. %>
+    <% if alert_resort %>
+      <%= render "shared/calendar_cta" %>
+    <% else %>
+      <%= render "shared/alert_form", bonus: true, heading: "Get an email when the next big storm lines up" %>
+    <% end %>
 
     <section class="my-10 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <h2 class="text-xl font-bold mb-2">Put this forecast on your site</h2>
