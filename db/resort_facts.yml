@@ -13,6 +13,12 @@ hub_openings_checked_on:
   # New York City 12/27: OnTheSnow New York, Pennsylvania and Massachusetts reports, plus wachusett.com, elkskier.com,
   # plattekill.com, skibluemt.com (flood repairs, goal Mon 12/28) and shawneemt.com (closed through 12/30, opening 12/31).
   new-york-city: 2026-12-27
+  # Los Angeles 12/29: OnTheSnow California report (Mt. Baldy open, 3 of 4 lifts; Mountain High, Snow Valley, Snow Summit
+  # and Bear Mountain open). mtbaldyresort.com loads its status by script, so it could not be read.
+  los-angeles: 2026-12-29
+  # Richmond 12/29: OnTheSnow Virginia report (Wintergreen, Massanutten, Bryce and Omni Homestead all open; Wintergreen 14"
+  # in 24 hours on Dec 28, per its OnTheSnow resort report).
+  richmond: 2026-12-29
 passes:
   epic:
     adult_price_usd: 1245
@@ -947,8 +953,8 @@ resorts:
     other_passes:
     - indy
     opening_date:
-    opening_status:
-    opening_source:
+    opening_status: opened
+    opening_source: https://www.onthesnow.com/virginia/skireport
   massanutten:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists; on Indy Pass
@@ -957,8 +963,8 @@ resorts:
     other_passes:
     - indy
     opening_date:
-    opening_status:
-    opening_source:
+    opening_status: opened
+    opening_source: https://www.onthesnow.com/virginia/skireport
   beech-mountain:
     pass: independent
     pass_note: Not on Epic or Ikon 2026-27 resort lists
@@ -2272,8 +2278,8 @@ resorts:
     pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
     opening_date:
-    opening_status:
-    opening_source:
+    opening_status: opened
+    opening_source: https://www.onthesnow.com/california/skireport
   tahoe-donner-downhill:
     pass: independent
     pass_note: Independent. Not a Vail Resorts (Epic) mountain
@@ -3009,5 +3015,5 @@ resorts:
     pass_source: https://en.wikipedia.org/wiki/Vail_Resorts
     other_passes: []
     opening_date:
-    opening_status:
-    opening_source:
+    opening_status: opened
+    opening_source: https://www.onthesnow.com/virginia/skireport

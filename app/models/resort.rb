@@ -180,6 +180,13 @@ class Resort < ApplicationRecord
     [ facts["openings_checked_on"], hub_date ].compact.max
   end
 
+  # The date a page's own nearby open list was rechecked (hub_openings_checked_on), or nil when it has none. Pages without
+  # one don't claim what is open, so they never show a stale date.
+  def self.hub_openings_checked_on(slug)
+    facts = File.exist?(FACTS_FILE) ? YAML.load_file(FACTS_FILE, permitted_classes: [ Date ]) : {}
+    (facts["hub_openings_checked_on"] || {})[slug]
+  end
+
   def self.pass_prices
     facts = File.exist?(FACTS_FILE) ? YAML.load_file(FACTS_FILE, permitted_classes: [ Date ]) : {}
     { checked_on: facts["checked_on"], passes: facts.fetch("passes", {}) || {} }
