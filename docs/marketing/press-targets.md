@@ -22,6 +22,9 @@ morning, in jm Drafts by 7 AM MT, and Justin sends them. This is the backlog it 
 - **Link indexed pages only (12/16).** Since the 12/15 prune, weather, webcam, trail-map, place, town and most pass pages are noindex. Check the robots meta before linking.
 - **What works so far (12/17 review):** the only reply in 22 pitches came from a reporter who had just written about
   that mountain, pitched on a storm day. Lead with storm-tied pitches to people who just covered the mountain.
+- **One draft per person, ever (12/29).** Monday 12/28 all 30 waiting drafts went out at once, old versions too, so 9 outlets got the
+  same pitch 2 or 3 times. Never draft for someone who already has an unsent draft in Gmail. If the numbers go stale, leave the old one
+  and pitch someone new. Before drafting, check in:drafts and in:sent for the address.
 - **Rules:** log every pitch in outreach-tracker.md. Don't contact the same person twice within 7 days unless they
   replied. Send one follow-up only, and only when there's a new reason, like a storm or a new study. Never send.
   Check bounces before re-pitching anyone.
@@ -35,7 +38,7 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 2 | Democrat & Chronicle | Rochester | /ski-resorts-near-rochester | open. 12/14 lead: Victoria E. Freile writes D&C snow stories (no printed email); Madison Scott's email is only on a 2025 Yahoo repost, so not used |
 | 3 | The Baltimore Sun / The Baltimore Banner | Baltimore | /ski-resorts-near-baltimore | drafted 12/14 (Sara Ruberg, Banner) |
 | 4 | Wisconsin State Journal / Isthmus | Madison | /ski-resorts-near-madison | drafted 12/14 (Barry Adams, WSJ) |
-| 5 | Richmond Times-Dispatch / Axios Richmond | Richmond | /ski-resorts-near-richmond | open. 12/14: sites not reachable by our tools. Note: nearest 3 resorts show 0" this week, lead with the snowiest |
+| 5 | Richmond Times-Dispatch / Axios Richmond | Richmond | /ski-resorts-near-richmond | open. WMRA (Randi B. Hagi) drafted 12/29 with this page after the Virginia storm. RTD and Axios Richmond still not reachable by our tools |
 | 6 | MLive (Grand Rapids, outdoors) | Grand Rapids | /ski-resorts-near-grand-rapids | open. 12/15: mlive.com blocks our tools; needs a browser look |
 | 7 | CPR News (weather, outdoors) | Colorado | /ski-resorts/colorado | open. 12/15: cpr.org returns 403 to our tools. Ski stories 12/1, 12/9, 12/11; bylines need a browser |
 | 8 | Axios Denver | Colorado | /ski-resorts/colorado | open. 12/15: axios.com 403. John Frank or Alayna Alvarez; 12/4 "new at Colorado ski resorts" story. Email is on their author pages (browser) |
@@ -47,7 +50,7 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 14 | Sacramento Bee (outdoors) | Tahoe | /ski-resorts-near/sacramento | sent 12/22 (Daniel Hunt, wrote the 12/21 Sierra storm story) |
 | 15 | The Mammoth Times / Sierra Wave | Mammoth | /resorts/mammoth-mountain | sent 12/22 to The Sheet (Paige Fisher, editor). Mammoth Times and Sierra Wave still open |
 | 15b | GV Wire (Fresno) | China Peak | /resorts/china-peak | **Won 12/22:** Anthony Haddad published with our numbers. Thank-you drafted 12/23. ABC30 and KMPH print no reporter emails (KMPH desk: NewsDesk@kmph.com) |
-| 16 | LA Times (outdoors, Big Bear) | Southern California | /ski-resorts-near/los-angeles | open |
+| 16 | LA Times (outdoors, Big Bear) | Southern California | /ski-resorts-near/los-angeles | drafted 12/29 (Ron Lin; link is /resorts/mammoth-mountain) |
 | 17 | Durango Herald | Colorado | /resorts/purgatory | open |
 | 18 | Aspen Daily News | Colorado | /resorts/aspen-snowmass | open |
 | 19 | KING 5 Seattle (weather) | Washington | /ski-resorts/washington | sent 12/17 (Adam Claibon) |
@@ -87,28 +90,31 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 53 | Conway Daily Sun (Tom Eastman) | New Hampshire | /new-england | sent 12/23 |
 | 54 | WCAX Burlington (Dave Busch, via weather@) | Vermont | /new-england | sent 12/23 |
 | 55 | WLUC TV6 (Joe Smith) | Upper Michigan | needs a page on the Google list | open. JSmith@wluctv6.com is printed on his 12/11 Ski Brule story. No Upper Michigan page of ours is on the Google list, so hold |
-| 56 | SFGate (Julie Brown Davis, mountain towns) | Tahoe | /ski-resorts/lake-tahoe | redrafted 12/27, redrafted 12/28 |
-| 57 | KOLO 8 Reno (Jeff Thompson, weather) | Tahoe | /ski-resorts/lake-tahoe | redrafted 12/27. Not sent, open again 12/28 |
+| 56 | SFGate (Julie Brown Davis, mountain towns) | Tahoe | /ski-resorts/lake-tahoe | sent 12/28, 3 versions at once. No touch before 1/4 unless they reply |
+| 57 | KOLO 8 Reno (Jeff Thompson, weather) | Tahoe | /ski-resorts/lake-tahoe | bounced 12/28 (jeff.thompson@gray.tv, no such user, though the team page still prints it). Closed unless we find a new address |
 | 58 | Berkshire Eagle (Clarence Fanto) | Massachusetts | /ski-resorts-near/albany | open. The 12/24 draft was not sent and is out of date (storm forecast collapsed 12/25). Wait for a real storm |
-| 59 | The Union, Grass Valley (Nathan Levinson) | Tahoe | /ski-resorts/lake-tahoe | redrafted 12/27. Not sent, open again 12/28 |
+| 59 | The Union, Grass Valley (Nathan Levinson) | Tahoe | /ski-resorts/lake-tahoe | sent 12/28, 2 versions at once. No touch before 1/4 unless they reply |
 | 60 | South Tahoe Now (Paula Peterson) | Tahoe | /ski-resorts/lake-tahoe | open. 12/24: she wrote the 12/23 storm story, but only a story form was found, no email |
-| 61 | KRNV News 4 Reno (Matt Monroe, chief meteorologist) | Tahoe | /ski-resorts/lake-tahoe | drafted 12/25, redrafted 12/27. Shelby Sheehan is an evening anchor, so not her. ABC10 Sacramento prints desk@abc10.com only. Not sent, open again 12/28 |
-| 62 | San Francisco Chronicle (Anthony Edwards, meteorologist) | Tahoe | /ski-resorts/lake-tahoe | drafted 12/25, redrafted 12/27, redrafted 12/28 |
-| 63 | Union Democrat, Sonora (Guy McCarthy) | California | /resorts/bear-valley | drafted 12/25, redrafted 12/27, redrafted 12/28 |
-| 64 | Daily Freeman, Kingston (news@) | New York | /ski-resorts-near/albany | drafted 12/25, redrafted 12/27. Not sent, expired 12/28 (storm was Monday). Open for the next storm |
+| 61 | KRNV News 4 Reno (Matt Monroe, chief meteorologist) | Tahoe | /ski-resorts/lake-tahoe | mmonroe@krnv.com blocked 12/28. Drafted 12/29 to mattmonroe@krnv.com (in the station bio text) |
+| 62 | San Francisco Chronicle (Anthony Edwards, meteorologist) | Tahoe | /ski-resorts/lake-tahoe | sent 12/28, 3 versions at once. No touch before 1/4 unless they reply |
+| 63 | Union Democrat, Sonora (Guy McCarthy) | California | /resorts/bear-valley | sent 12/28, 3 versions at once. No touch before 1/4 unless they reply |
+| 64 | Daily Freeman, Kingston (news@) | New York | /ski-resorts-near/albany | sent 12/28, 2 versions at once. No touch before 1/4 unless they reply |
 | 65 | ABC7 San Francisco (Drew Tuma, weather) | Tahoe | /ski-resorts/lake-tahoe | open. 12/25: wrote the 12/23 Tahoe storm story; only the web team's address is printed on his page |
 | 66 | Active NorCal | Tahoe | /ski-resorts/lake-tahoe | open. 12/25: ran a "10 feet by New Year's Day" story; site 403 to our tools, needs a browser look |
-| 67 | Ledger Dispatch, Jackson (Jeremy Malamed, editor; Kirkwood) | Tahoe | /ski-resorts/lake-tahoe | drafted 12/26, redrafted 12/27. /resorts/kirkwood is not on the Google list. Not sent, open again 12/28 |
-| 68 | Sierra Wave, Bishop (Dennis Mattinson, weather, via news@) | Mammoth | /resorts/mammoth-mountain | drafted 12/26, redrafted 12/27, redrafted 12/28 |
-| 69 | Mountain Democrat, Placerville (newsroom; Sierra-at-Tahoe) | Tahoe | /ski-resorts/lake-tahoe | drafted 12/26, redrafted 12/27. Not sent, open again 12/28 |
-| 70 | Abridged, KVIE Sacramento (Annie Biebl) | Tahoe | /ski-resorts-near/sacramento | drafted 12/26, redrafted 12/27. Not sent, open again 12/28 |
+| 67 | Ledger Dispatch, Jackson (Jeremy Malamed, editor; Kirkwood) | Tahoe | /ski-resorts/lake-tahoe | sent 12/28, 2 versions at once. No touch before 1/4 unless they reply |
+| 68 | Sierra Wave, Bishop (Dennis Mattinson, weather, via news@) | Mammoth | /resorts/mammoth-mountain | sent 12/28, 3 versions at once. No touch before 1/4 unless they reply |
+| 69 | Mountain Democrat, Placerville (newsroom; Sierra-at-Tahoe) | Tahoe | /ski-resorts/lake-tahoe | sent 12/28, 2 versions at once. No touch before 1/4 unless they reply |
+| 70 | Abridged, KVIE Sacramento (Annie Biebl) | Tahoe | /ski-resorts-near/sacramento | sent 12/28, 2 versions at once. No touch before 1/4 unless they reply |
 | 71 | Carson Now (Jeff Munson) and Record-Courier (Carson Valley) | Tahoe | /ski-resorts/lake-tahoe | open. 12/26: both cover every Sierra storm, but no email is printed on the story pages we could open; needs a browser look |
 | 72 | KTVN 2 News Reno (Angela Schilling) | Tahoe | /ski-resorts/lake-tahoe | open. 12/26: aschilling@ktvn.com is printed on her weekend storm story. KTVN was pitched 12/20, so wait until after 12/27 |
-| 73 | Rutland Herald (Jim Sabataso, news editor) | Vermont | /new-england | drafted 12/27. /resorts/killington is not on the Google list. Not sent, expired 12/28 (storm was Monday). Open for the next storm |
-| 74 | Valley News (newseditor@) | Vermont and New Hampshire | /new-england | drafted 12/27. Not sent, expired 12/28 (storm was Monday). Open for the next storm |
+| 73 | Rutland Herald (Jim Sabataso, news editor) | Vermont | /new-england | sent 12/28. Out of office to 1/4 (backup: steven.pappas@timesargus.com, only for a new storm) |
+| 74 | Valley News (newseditor@) | Vermont and New Hampshire | /new-england | sent 12/28. No touch before 1/4 unless they reply |
 | 75 | The Mountain Times (Killington) | Vermont | /new-england | open. 12/27: emails hidden by Cloudflare; needs a browser look |
 | 76 | Calaveras Enterprise (Bear Valley) | California | /resorts/bear-valley | open. 12/27: the two contact links tried were 404; needs a browser look |
-| 77 | Moonshine Ink (Truckee) | Tahoe | none | closed. Alex Hoeft had 2 emails (12/3, 12/4), no reply found |
+| 77 | Moonshine Ink (Truckee) | Tahoe | none | closed. Alex Hoeft has now had 3 emails (12/3, 12/4, 12/28) |
+| 78 | Mercury News / Bay Area News Group (Paul Rogers) | Tahoe | /lake-tahoe-snow-totals | drafted 12/29 |
+| 79 | WHSV Harrisonburg and 29News Charlottesville | Virginia | /ski-resorts-near-richmond | open. newsroom@whsv.com and newsdesk@29news.com are printed on their contact pages (12/29). Wait to hear from WMRA or for the next Virginia storm |
+| 80 | WSET Lynchburg (Thomas Battle) | Virginia | /ski-resorts-near-richmond | open. Wrote the 12/28 Virginia snow totals story; no email printed on it |
 | 38 | Wenatchee World | Washington | /resorts/stevens-pass | sent 12/16 (Nathan Eshelman, ncwlife.com address) |
 
 ## B. Pitched in November, no reply: one Globe-proof follow-up each
@@ -149,3 +155,5 @@ Not sent as of 12/25: all of the 12/24 drafts. Drafted 12/25 (Sierra and Catskil
 Not sent as of 12/26: all of the 12/24 and 12/25 drafts. Drafted 12/26 (Sierra storm): Jeremy Malamed (Ledger Dispatch), Dennis Mattinson (Sierra Wave), Mountain Democrat, Annie Biebl (Abridged). Redrafted with Saturday's numbers: all 8 from 12/25.
 Not sent as of 12/27: all of the 12/26 drafts. Drafted 12/27 (Vermont storm on Monday): Jim Sabataso (Rutland Herald), Valley News newseditor@. Redrafted with Sunday's numbers: all 12 from 12/26.
 Not sent as of 12/28: all of the 12/27 drafts. **Change from 12/28: 5 press drafts a day at most, best first, and a draft that isn't sent the same day is dead.** Drafted 12/28 (Sierra storm, peak Thu 12/31): Anthony Haddad (GV Wire), Guy McCarthy (Union Democrat), Anthony Edwards (SF Chronicle), Julie Brown Davis (SFGate), Dennis Mattinson (Sierra Wave). Back to open, never contacted by email in this storm: KOLO 8, KRNV, The Union, Ledger Dispatch, Mountain Democrat, Abridged. Expired (Monday's East storm): Rutland Herald, Valley News, Daily Freeman.
+**Correction, 12/29:** all 30 drafts from 12/26, 12/27 and 12/28 were sent on Mon 12/28 (jm Sent). See the 12/28 "What really went out" row in outreach-tracker.md.
+Drafted 12/29: Ron Lin (LA Times), Randi B. Hagi (WMRA), Paul Rogers (Mercury News), Matt Monroe (KRNV, second address). All new to us or never reached.

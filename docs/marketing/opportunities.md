@@ -316,6 +316,9 @@ guessed, so it stays low. **Bing's AI Performance report** shows Copilot citatio
 (https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview); add it to the
 monthly Copilot check. **Bluesky and Threads snow accounts:** one search found nothing useful, so no proposal.
 
+**12/29 note on #42:** the "0 press sends" evidence is out of date. Justin's inbox sent all 30 waiting drafts on 12/28. The 5 a day cap stays, and
+now there is only ever one draft per person (press-targets.md). Judge this batch on 1/4: 26 emails delivered to 13 outlets, 4 bounced.
+
 ## Open opportunities, ranked 12/28 (people per hour of Justin's time)
 1. #37 pruned pages back to ChatGPT and Bing (1 min). 2. #38 ChatGPT ad check or pause (5 min). 3. #43 app email offer (0 min, next
 build). 4. #40 MLK crew ask (1 min, by 12/30). 5. #31 App Store MLK nomination (15 min, by about 1/1). 6. #32 IndexNow for all changed

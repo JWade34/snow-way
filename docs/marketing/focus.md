@@ -1,7 +1,7 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10. Daily note 12/23 in #0, #7, #10 and #13. Thursday review 12/24 in #00, #0, #1, #7, #10 and #13. Daily note 12/25 in #0 and #10. Daily note 12/26 in #0 and #10. Daily note 12/27 in #0 and #10. Monday review 12/28 in #00, #0, #1 and #10.
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10. Daily note 12/23 in #0, #7, #10 and #13. Thursday review 12/24 in #00, #0, #1, #7, #10 and #13. Daily note 12/25 in #0 and #10. Daily note 12/26 in #0 and #10. Daily note 12/27 in #0 and #10. Monday review 12/28 in #00, #0, #1 and #10. Daily note 12/29 in #0, #1, #10 and #13.
 
 ## Why
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
@@ -144,6 +144,15 @@ most in the 16 days checked (ChatGPT 55, Bing and partners 33, Google 3). Last 7
 DuckDuckGo 44 vs 11, Yahoo 26 vs 14, Bing 58 vs 57. Bing has 1,128 pages in its index, 10,240 impressions and 136 clicks in 28 days,
 and today's submit worked (sent 76).
 
+**12/29, first read of the 12/22 fix (293 pages): no recovery yet.** GSC (loop.json `focus_clicks.all`, through 12/28): last 7 days 1 click
+and 94 impressions vs 0 and 168, position 21.0. A live `site:snowway.app` search (DataForSEO, US, depth 50) returns 4 pages: home,
+/powder-report (dated Nov 5), /ski-trip-planner and the Kicking Horse trail map (noindex now, still listed). It was 5 on 12/22. PostHog
+shows 5 visitors from Google on 12/28, the most since 12/12, but too few to call. 56 different pages have been requested by
+bin/index-daily since 12/22 (index-done.log). Keep the list as it is and add no pages. Next read Tue 1/5. The missing piece is still
+Search Console > Pages (Justin): it says why pages are left out, and we can't see that from here.
+Bing keeps growing: 1,140 pages in its index, 10,813 impressions and 152 clicks in 28 days. Submit sent 0 (daily quota already used).
+Total visitors 12/28: 181 (184 on 12/27). ChatGPT 51, Bing and partners 21.
+
 ## Carried into week 2 (12/15 to 12/21), in order, after #0
 1. **Powder calendar signup box high on the top ChatGPT landing pages.** The calendar box brought 6 of the last 10
    signups (PostHog). Pages, by ChatGPT visits in 28 days: /where-is-it-snowing (32),
@@ -173,6 +182,10 @@ and today's submit worked (sent 76).
    town forecast pages, offer a storm alert for that place ("Email me when Donner Pass gets a big storm") instead of the PDF
    calendar, if the alert form can take a pass. 4 of the 5 signups since 12/19 came from resort pages, which offer that
    alert. Check `guard` first. Judge 14 days after on signups per 100 visitors.
+   **12/29:** the storm alert test is live on the pass and town forecast pages (0e0566a, 12/28). Judge it 1/11. Donner Pass had 11 visitors
+   on 12/28, 10 of them from ChatGPT. **State page storm box, moved 12/19:** /ski-resorts/* had 53 visitors and 0 signups in the 10 days
+   after vs 62 and 0 in the 10 days before (PostHog). Too few to judge. Keep it, no more work there. The last 3 signups all came from resort
+   pages: Sugarloaf, Mt. Spokane, Arizona Snowbowl.
 2. **Signup box on the 5 pages with the most search clicks and zero signups:** /when-do-ski-pass-prices-go-up,
    /best-places-to-ski-in-december, /ikon-pass-resorts, /best-places-to-ski-in-february,
    /best-places-to-ski-in-january. Several are `blocked` (a change is being measured); do the ones that are not.
@@ -255,6 +268,11 @@ and today's submit worked (sent 76).
    12/24). Two fixes: (a) /ski-resorts-near/albany and /ski-resorts-near/sacramento say "As of December 13, 2026, these
    ski resorts are open". That is 11 days old. Recheck and update, Berkshire opening dates too. (b) /new-england shows
    Vermont, New Hampshire and Maine only, so Berkshires and Connecticut readers have no table there.
+   **12/29:** the peak moved back to **Wed 12/30** at Bear Valley, Mammoth and Mt. Rose. 12:05 AM MT, 7 days: Bear Valley 89.6", Sugar Bowl
+   87.1", Boreal 84.7", Palisades 84.2", Kirkwood 80.8", Mammoth 80.7", China Peak 76.7" (biggest day Sat 1/2, 17.2"). Virginia got a
+   surprise: Wintergreen reported 14" in 24 hours (https://www.onthesnow.com/virginia/wintergreen-resort/skireport, 12/28). Two to do:
+   (a) /ski-resorts-near/los-angeles still says "As of December 13, 2026" for what is open. Recheck it, rain and snow reach LA Wednesday.
+   (b) /ski-resorts-near-richmond has no open status and no measured snow. Add Wintergreen's and Massanutten's status with a source.
    **12/28:** New Year's Eve is now the biggest day across most of the Sierra. 12:06 AM MT, 7 days: Bear Valley 100.3", Mammoth 99.9",
    Sugar Bowl 95.3", Boreal 93.4", Kirkwood 88.3", Palisades 88.1", Dodge Ridge 84.3", China Peak 74.7" (biggest day Fri 1/1, 25.5").
    Other forecasts run lower: OnTheSnow's 12/27 range was 45 to 83" at Palisades and 56 to 78" at Kirkwood
@@ -310,6 +328,8 @@ and today's submit worked (sent 76).
    number stays honest.
     **12/24:** (a) moved: App Store data now runs through 12/19. (b) One more on 12/23 (crew 72). The running list (0k) says trips
     make a one-person crew, so these may be people starting trips. Confirm, and if so stop counting a crew of one as reach.
+    **12/29:** `audience.app_first_downloads` fell from 42 to 39 while the App Store data date stayed at 12/23. Find out why (Apple restating
+    a day, or the import double counting) and which number is right.
 
 Done since 12/8: winter town pages got the calendar box after the short answer (12/9, measure 12/16).
 **Measured 12/16:** /things-to-do-in-*-in-winter pages, 7 days before vs after (PostHog): 19 vs 23 pageviews, 0 vs 0
