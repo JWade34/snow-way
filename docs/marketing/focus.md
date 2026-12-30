@@ -13,13 +13,18 @@ a change that turns visitors into email signups or app installs is worth more th
 - Sierra-at-Tahoe: "Sierra Will Be Closed Wed. Dec. 30", rest of the week decided day by day (https://www.sierraattahoe.com/weather-snow-report/)
 - Sugar Bowl: "closed tomorrow, Wednesday, December 30, due to severe winter conditions" (https://www.sugarbowl.com/conditions)
 - Mt. Rose: "CLOSED WEDNESDAY - Dec 30 DUE TO STRONG AND DAMAGING WINDS" (https://skirose.com/snow-report/)
+- Heavenly: "Heavenly Closed 12/30 due to winter storm" (https://www.skiheavenly.com/explore-the-resort/about-the-resort/hours-of-operation.aspx)
+- Boreal: "closed Wednesday, December 30, due to severe winter weather", expects to reopen Thu 12/31 (https://www.rideboreal.com/)
 - Bear Valley: "Bear Valley Closed Wednesday 12/30", hopes to open Thu 12/31 (https://www.bearvalley.com/the-latest)
 
-**Not settled, check before writing anything:** Kirkwood (the Sacramento Bee lists it among resorts closing "some or all of their terrain", its own page is unclear), Northstar (the Bee says only the backside), China Peak (planned to open, decision after 6 AM), Boreal, Heavenly, Homewood, Mammoth, Dodge Ridge. The Bee story:
-https://www.yahoo.com/news/weather-news/articles/storm-big-one-even-tahoe-225542038.html
+**Not settled, check before writing anything:** Homewood (banner says "Closed today", but its lift list says "Expected", https://www.skihomewood.com/).
+Kirkwood (its own pages don't say; KTVN lists it as closed Wednesday:
+https://www.2news.com/news/california/multiple-ski-resorts-to-be-closed-on-wednesday-due-to-weather-northstar-cancelling-new-years/article_72af21e4-be91-4a66-9bfa-1e0c44fb7970.html).
+Northstar (the Sacramento Bee says only the backside: https://www.yahoo.com/news/weather-news/articles/storm-big-one-even-tahoe-225542038.html).
+China Peak (planned to open, decision after 6 AM: https://www.skichinapeak.com/get-the-latest). Dodge Ridge and Mammoth (no clear status found).
 
-**What our pages said at 6:30 AM MT:** /ski-resorts/lake-tahoe says "10 of 10 Lake Tahoe resorts SnowWay tracks are open". The Palisades, Sierra-at-Tahoe,
-Sugar Bowl, Mt. Rose and Bear Valley pages say "December 30, 2026: open". The big storm box says "Rooms for Dec 30 to Jan 2 go fast on powder weeks. Find a room", while
+**What our pages said at 5:35 AM MT:** /ski-resorts/lake-tahoe says "10 of 10 Lake Tahoe resorts SnowWay tracks are open". The Palisades, Heavenly, Sierra-at-Tahoe,
+Sugar Bowl, Boreal, Mt. Rose and Bear Valley pages say "December 30, 2026: open". The big storm box says "Rooms for Dec 30 to Jan 2 go fast on powder weeks. Find a room", while
 the weather service calls travel to the ski areas "difficult if not impossible" (quoted in the Bee story).
 **Fix:** (a) a dated "closed today for the storm" status for each confirmed resort, with its source link, that expires by itself after the day it covers.
 (b) The Tahoe count and any "are open" list (/ski-resorts-near/sacramento and /ski-resorts-near/reno if it exists) must use it. (c) Hide the rooms and flights links in the
@@ -172,6 +177,10 @@ Search Console > Pages (Justin): it says why pages are left out, and we can't se
 Bing keeps growing: 1,140 pages in its index, 10,813 impressions and 152 clicks in 28 days. Submit sent 0 (daily quota already used).
 Total visitors 12/28: 181 (184 on 12/27). ChatGPT 51, Bing and partners 21.
 
+**12/30 update (growth lead):** No change. GSC (loop.json `focus_clicks.all`, through 12/29): last 7 days 1 click and 94 impressions vs 0 and 119,
+position 20.9. Next read Tue 1/5. Bing: 1,153 pages in its index, 11,609 impressions and 161 clicks in 28 days. Submit sent 0 (daily quota already
+used), and only 100 of the monthly quota is left. PostHog visitors 12/29: 164 (ChatGPT 46, Bing and partners 32, Google 5).
+
 ## Carried into week 2 (12/15 to 12/21), in order, after #0
 1. **Powder calendar signup box high on the top ChatGPT landing pages.** The calendar box brought 6 of the last 10
    signups (PostHog). Pages, by ChatGPT visits in 28 days: /where-is-it-snowing (32),
@@ -205,6 +214,9 @@ Total visitors 12/28: 181 (184 on 12/27). ChatGPT 51, Bing and partners 21.
    on 12/28, 10 of them from ChatGPT. **State page storm box, moved 12/19:** /ski-resorts/* had 53 visitors and 0 signups in the 10 days
    after vs 62 and 0 in the 10 days before (PostHog). Too few to judge. Keep it, no more work there. The last 3 signups all came from resort
    pages: Sugarloaf, Mt. Spokane, Arizona Snowbowl.
+   **12/30:** Donner Pass is the #1 page after home: 44 visitors in 7 days, 39 from ChatGPT, 0 signups. The alert test there is 2 days old, judge it 1/11.
+   **Winter town box, last check:** 45 visitors and 0 signups since 12/9, vs 34 and 0 in the 3 weeks before (PostHog). Keep it, stop checking.
+   **Inline affiliate box (decided 12/30):** keep it for good. 17 clicks in 7 days vs 10, 40 in 28 days, more than any other box (loop.json).
 2. **Signup box on the 5 pages with the most search clicks and zero signups:** /when-do-ski-pass-prices-go-up,
    /best-places-to-ski-in-december, /ikon-pass-resorts, /best-places-to-ski-in-february,
    /best-places-to-ski-in-january. Several are `blocked` (a change is being measured); do the ones that are not.
@@ -287,6 +299,9 @@ Total visitors 12/28: 181 (184 on 12/27). ChatGPT 51, Bing and partners 21.
    12/24). Two fixes: (a) /ski-resorts-near/albany and /ski-resorts-near/sacramento say "As of December 13, 2026, these
    ski resorts are open". That is 11 days old. Recheck and update, Berkshire opening dates too. (b) /new-england shows
    Vermont, New Hampshire and Maine only, so Berkshires and Connecticut readers have no table there.
+   **12/30:** see URGENT at the top. 12:04 AM MT, 7 days: Kirkwood 71.8", China Peak 70.2", Mammoth 69.4", Bear Valley 68.3", Sierra-at-Tahoe 66.2".
+   Measured in 24 hours (stations, 4 AM MT): Boreal and Sugar Bowl 18", Mt. Rose 17", Homewood 14", Kirkwood 11". Palisades shows only 2" at its station
+   while OnTheSnow lists 21" in 3 days for the resort. Check that station before the storm scorecard (#44) uses it.
    **12/29:** the peak moved back to **Wed 12/30** at Bear Valley, Mammoth and Mt. Rose. 12:05 AM MT, 7 days: Bear Valley 89.6", Sugar Bowl
    87.1", Boreal 84.7", Palisades 84.2", Kirkwood 80.8", Mammoth 80.7", China Peak 76.7" (biggest day Sat 1/2, 17.2"). Virginia got a
    surprise: Wintergreen reported 14" in 24 hours (https://www.onthesnow.com/virginia/wintergreen-resort/skireport, 12/28). Two to do:

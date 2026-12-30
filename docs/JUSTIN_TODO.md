@@ -1,19 +1,19 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
-## Today (from the growth lead, Tue 12/29)
+## Today (from the growth lead, Wed 12/30)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-29.md).
-Goal: 136 of 1,000 (App Store data through 12/23, restated from 42 to 39). 1,000 by 12/31 needs 432 a day; we do about 3, so we won't reach it.
-**Traffic:** 181 visitors Monday (ChatGPT 51). **Storm:** biggest day is now Wed 12/30. Bear Valley 89.6", Mammoth 80.7". **Google:** first read of the fix, no recovery yet (1 click in 7 days).
-**Press:** all 30 waiting drafts went out Monday, old versions too, so 9 outlets got the same pitch 2 or 3 times. Leave them alone until 1/4.
-- [ ] **Send today's press pitches (4 in jm Drafts, 4 min).** LA Times, WMRA (Virginia), Mercury News, KRNV Reno. None of them has heard from us before.
-- [ ] **#37 and #40: yes or no (2 min).** #37 shows the pruned pages to ChatGPT and Bing again, still hidden from Google. #40 is the MLK crew ask in Thursday's email, needed by Wed 12/30.
-- [ ] **Search Console > Indexing > Pages (5 min).** Tell Claude the indexed count by day since 12/8 and the top "why not indexed" reasons. Only you can see this.
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-30.md).
+Goal: 136 of 1,000, flat (App Store data through 12/23). The deadline is tomorrow and we won't reach it.
+**Traffic:** 164 visitors Tuesday (ChatGPT 46). **Storm:** 18" measured in 24 hours at Boreal and Sugar Bowl. At least 7 Sierra resorts are closed today.
+- [ ] **Get the closure fix live (2 min).** Our Tahoe page says 10 of 10 resorts are open, but at least 6 of them, plus Bear Valley, say they're closed today. Open Claude Code and say "do the URGENT item in focus.md".
+- [ ] **Press (4 min).** Delete Tuesday's drafts to LA Times, Mercury News and KRNV (old numbers). Then send 4: KTVU, KUNR, KVPR, and Tuesday's WMRA one.
+- [ ] **#40 and #37: yes or no (2 min).** #40 is the MLK crew ask in tomorrow's email, so it needs a yes today. #37 shows the pruned pages to ChatGPT and Bing again, still hidden from Google.
 
 Also waiting:
+- [ ] **Search Console > Indexing > Pages (5 min).** Tell Claude the indexed count by day since 12/8 and the top "why not indexed" reasons. Only you can see this.
 - [ ] **#38: check the ChatGPT ad (5 min).** $25 a day since 12/16 and no tagged visit in PostHog. Pause it if it shows no clicks.
 - [ ] **#31, App Store nomination for MLK (15 min, by about 1/1).** Say yes and Claude drafts the text.
 - [ ] **New ideas #43 to #47, plus #32, #33 and #34: approve or skip (5 min)** in docs/marketing/opportunities.md.

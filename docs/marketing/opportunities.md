@@ -326,3 +326,6 @@ pages (0 min). 7. #44 storm scorecard (5 min, 1/4). 8. #39 storm heads-up list. 
 England Weather Guy. 11. #1 crew invite step (in store review 12/22). 12. #34 rating prompt. 13. #33 Canada press. 14. #26 ski club
 councils. 15. #29 podcasts. 16. #47 ski buses. 17. #27 Ski Moms. 18. #28 Women Who Ski. 19. #30 SkiTalk. 20. #41 Open-Meteo.
 21. #21 Qwoted. 22. #22 Featured. 23. #25 ChatGPT app.
+
+**12/30 decisions:** the inline affiliate box stays for good (17 clicks in 7 days vs 10, 40 in 28 days, loop.json), test closed. Next affiliate test gets picked
+at Thursday's review. The winter town signup box stays, no more checks (45 visitors, 0 signups since 12/9). #44 (storm scorecard) needs the Palisades station checked first.

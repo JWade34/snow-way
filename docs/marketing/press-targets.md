@@ -115,6 +115,10 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 78 | Mercury News / Bay Area News Group (Paul Rogers) | Tahoe | /lake-tahoe-snow-totals | drafted 12/29 |
 | 79 | WHSV Harrisonburg and 29News Charlottesville | Virginia | /ski-resorts-near-richmond | open. newsroom@whsv.com and newsdesk@29news.com are printed on their contact pages (12/29). Wait to hear from WMRA or for the next Virginia storm |
 | 80 | WSET Lynchburg (Thomas Battle) | Virginia | /ski-resorts-near-richmond | open. Wrote the 12/28 Virginia snow totals story; no email printed on it |
+| 81 | KTVU Oakland (Zak Sos) | Tahoe | /lake-tahoe-snow-totals | drafted 12/30. Also printed: mark.tamayo@foxtv.com (weather), newstips@fox.com. Don't use them this storm |
+| 82 | KUNR Reno (Maria Palma, Lake Tahoe) | Tahoe | /lake-tahoe-snow-totals | drafted 12/30. Desk: news@kunr.org |
+| 83 | KVPR Fresno (Cresencio Rodriguez-Delgado) | China Peak | /where-is-it-snowing | drafted 12/30. Desk: news@kvpr.org |
+| 84 | CapRadio Sacramento (Greg Micek) | Tahoe | /lake-tahoe-snow-totals | open. 12/30: wrote the 12/29 storm story; email hidden on his page, newsroom is form only |
 | 38 | Wenatchee World | Washington | /resorts/stevens-pass | sent 12/16 (Nathan Eshelman, ncwlife.com address) |
 
 ## B. Pitched in November, no reply: one Globe-proof follow-up each
@@ -157,3 +161,4 @@ Not sent as of 12/27: all of the 12/26 drafts. Drafted 12/27 (Vermont storm on M
 Not sent as of 12/28: all of the 12/27 drafts. **Change from 12/28: 5 press drafts a day at most, best first, and a draft that isn't sent the same day is dead.** Drafted 12/28 (Sierra storm, peak Thu 12/31): Anthony Haddad (GV Wire), Guy McCarthy (Union Democrat), Anthony Edwards (SF Chronicle), Julie Brown Davis (SFGate), Dennis Mattinson (Sierra Wave). Back to open, never contacted by email in this storm: KOLO 8, KRNV, The Union, Ledger Dispatch, Mountain Democrat, Abridged. Expired (Monday's East storm): Rutland Herald, Valley News, Daily Freeman.
 **Correction, 12/29:** all 30 drafts from 12/26, 12/27 and 12/28 were sent on Mon 12/28 (jm Sent). See the 12/28 "What really went out" row in outreach-tracker.md.
 Drafted 12/29: Ron Lin (LA Times), Randi B. Hagi (WMRA), Paul Rogers (Mercury News), Matt Monroe (KRNV, second address). All new to us or never reached.
+Not sent as of 12/30: all four 12/29 drafts. Drafted 12/30 (storm, measured totals): Zak Sos (KTVU), Maria Palma (KUNR), Cresencio Rodriguez-Delgado (KVPR). While resorts are closed, link /lake-tahoe-snow-totals, not /ski-resorts/lake-tahoe (it says they are open).
