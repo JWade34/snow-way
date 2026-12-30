@@ -1,11 +1,30 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10. Daily note 12/23 in #0, #7, #10 and #13. Thursday review 12/24 in #00, #0, #1, #7, #10 and #13. Daily note 12/25 in #0 and #10. Daily note 12/26 in #0 and #10. Daily note 12/27 in #0 and #10. Monday review 12/28 in #00, #0, #1 and #10. Daily note 12/29 in #0, #1, #10 and #13.
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10. Daily note 12/23 in #0, #7, #10 and #13. Thursday review 12/24 in #00, #0, #1, #7, #10 and #13. Daily note 12/25 in #0 and #10. Daily note 12/26 in #0 and #10. Daily note 12/27 in #0 and #10. Monday review 12/28 in #00, #0, #1 and #10. Daily note 12/29 in #0, #1, #10 and #13. Daily note 12/30 in URGENT, #0, #1 and #10.
 
 ## Why
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
 a change that turns visitors into email signups or app installs is worth more than a new page this month.
+
+## URGENT 12/30: our Sierra pages say "open" while resorts are closed for the blizzard (do this first)
+**Closed today, from each resort's own page (read early 12/30):**
+- Palisades Tahoe: "mountain operations will be closed Wednesday, Dec. 30" (https://www.palisadestahoe.com/mountain-information/mountain-report)
+- Sierra-at-Tahoe: "Sierra Will Be Closed Wed. Dec. 30", rest of the week decided day by day (https://www.sierraattahoe.com/weather-snow-report/)
+- Sugar Bowl: "closed tomorrow, Wednesday, December 30, due to severe winter conditions" (https://www.sugarbowl.com/conditions)
+- Mt. Rose: "CLOSED WEDNESDAY - Dec 30 DUE TO STRONG AND DAMAGING WINDS" (https://skirose.com/snow-report/)
+- Bear Valley: "Bear Valley Closed Wednesday 12/30", hopes to open Thu 12/31 (https://www.bearvalley.com/the-latest)
+
+**Not settled, check before writing anything:** Kirkwood (the Sacramento Bee lists it among resorts closing "some or all of their terrain", its own page is unclear), Northstar (the Bee says only the backside), China Peak (planned to open, decision after 6 AM), Boreal, Heavenly, Homewood, Mammoth, Dodge Ridge. The Bee story:
+https://www.yahoo.com/news/weather-news/articles/storm-big-one-even-tahoe-225542038.html
+
+**What our pages said at 6:30 AM MT:** /ski-resorts/lake-tahoe says "10 of 10 Lake Tahoe resorts SnowWay tracks are open". The Palisades, Sierra-at-Tahoe,
+Sugar Bowl, Mt. Rose and Bear Valley pages say "December 30, 2026: open". The big storm box says "Rooms for Dec 30 to Jan 2 go fast on powder weeks. Find a room", while
+the weather service calls travel to the ski areas "difficult if not impossible" (quoted in the Bee story).
+**Fix:** (a) a dated "closed today for the storm" status for each confirmed resort, with its source link, that expires by itself after the day it covers.
+(b) The Tahoe count and any "are open" list (/ski-resorts-near/sacramento and /ski-resorts-near/reno if it exists) must use it. (c) Hide the rooms and flights links in the
+big storm box while a resort is closed for weather. Keep the warning and Caltrans links. (d) Recheck each resort the morning of 12/31 and 1/1. OnTheSnow still
+listed closed resorts as open, so use the resorts' own pages. Check `guard` first; a winner page still needs Justin's OK.
 
 ## 00. The 12/15 prune also took us out of ChatGPT (new 12/24, WAITS ON JUSTIN'S OK, proposal 37)
 **What happened:** the pages pruned 12/15 carry `<meta name="robots" content="noindex, follow">`, which applies to every
