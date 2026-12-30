@@ -19,6 +19,39 @@ hub_openings_checked_on:
   # Richmond 12/29: OnTheSnow Virginia report (Wintergreen, Massanutten, Bryce and Omni Homestead all open; Wintergreen 14"
   # in 24 hours on Dec 28, per its OnTheSnow resort report).
   richmond: 2026-12-29
+# Days a resort said on its own site that it is closed for weather (storm, wind). Each entry covers one date and
+# expires by itself after it. Pages then show "closed today" instead of "open", drop it from open counts and lists,
+# and hide the room and flight links in the big storm box. Add only from the resort's own page, read that day.
+# 12/30 entries read 2026-12-30 (morning, Pacific) on each source page.
+weather_closures:
+  palisades-tahoe:
+    - date: 2026-12-30
+      note: "Palisades Tahoe mountain operations will be closed Wednesday, Dec. 30."
+      source: https://www.palisadestahoe.com/mountain-information/mountain-report
+  sierra-at-tahoe:
+    - date: 2026-12-30
+      note: "Sierra-at-Tahoe will be closed Wednesday, December 30 as our team works to navigate blizzard-like conditions."
+      source: https://www.sierraattahoe.com/weather-snow-report/
+  sugar-bowl:
+    - date: 2026-12-30
+      note: "The resort is closed tomorrow, Wednesday, December 30, due to severe winter conditions."
+      source: https://www.sugarbowl.com/conditions
+  mt-rose:
+    - date: 2026-12-30
+      note: "CLOSED WEDNESDAY - Dec 30 DUE TO STRONG AND DAMAGING WINDS."
+      source: https://skirose.com/snow-report/
+  heavenly:
+    - date: 2026-12-30
+      note: "Heavenly Closed 12/30 due to winter storm."
+      source: https://www.skiheavenly.com/explore-the-resort/about-the-resort/hours-of-operation.aspx
+  boreal:
+    - date: 2026-12-30
+      note: "Closed Wednesday, December 30, due to severe winter weather. Anticipated reopening Thursday, December 31, conditions permitting."
+      source: https://www.rideboreal.com/
+  bear-valley:
+    - date: 2026-12-30
+      note: "Bear Valley Closed Wednesday 12/30."
+      source: https://www.bearvalley.com/the-latest
 passes:
   epic:
     adult_price_usd: 1245

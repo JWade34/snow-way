@@ -187,6 +187,18 @@ class Resort < ApplicationRecord
     (facts["hub_openings_checked_on"] || {})[slug]
   end
 
+  # { slug => [ { date:, note:, source: } ] } from db/resort_facts.yml weather_closures: days a resort said on its own
+  # site that it is closed for weather. Read once per file change, since hub pages ask for every nearby resort.
+  def self.weather_closures
+    mtime = File.exist?(FACTS_FILE) ? File.mtime(FACTS_FILE) : nil
+    return @weather_closures if @weather_closures && @weather_closures_mtime == mtime
+    facts = mtime ? YAML.load_file(FACTS_FILE, permitted_classes: [ Date ]) : {}
+    @weather_closures_mtime = mtime
+    @weather_closures = (facts["weather_closures"] || {}).transform_values do |days|
+      Array(days).filter_map { |d| { date: d["date"], note: d["note"], source: d["source"] } if d["date"].is_a?(Date) }
+    end
+  end
+
   def self.pass_prices
     facts = File.exist?(FACTS_FILE) ? YAML.load_file(FACTS_FILE, permitted_classes: [ Date ]) : {}
     { checked_on: facts["checked_on"], passes: facts.fetch("passes", {}) || {} }
@@ -269,8 +281,22 @@ class Resort < ApplicationRecord
     first["at"] <= now.to_i ? [ nil, true ] : [ Time.at(first["at"]), false ]
   end
 
+  # The resort's own "closed today for weather" notice for this date (db/resort_facts.yml weather_closures), or nil.
+  # It expires by itself: an entry only ever covers its own date.
+  def weather_closure(today = Date.current)
+    Resort.weather_closures.fetch(slug, []).find { |c| c[:date] == today }
+  end
+
+  # Open for the season and not closed for weather today. Use this for "is open" counts and lists.
+  def open_today?(today = Date.current)
+    opening_status == "opened" && !weather_closure(today)
+  end
+
   def season_status(today = Date.current)
     return unless opening_date
+    if opening_status == "opened" && weather_closure(today)
+      return { label: "Closed today", detail: "Closed #{today.strftime("%b %-d")} for the storm, per the resort" }
+    end
     if opening_status == "opened"
       { label: "Open", detail: "Opened #{opening_date.strftime("%b %-d")}" }
     elsif opening_status == "delayed"

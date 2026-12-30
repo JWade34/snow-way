@@ -35,11 +35,14 @@
 
 <% fresh = @resorts.select { |r| @recent.fetch(r.id, 0.0) > 0 }.sort_by { |r| -@recent[r.id] } %>
 <% open_now = @region.resorts.select { |x| x.season_status&.dig(:label) == "Open" } %>
+<%# Open for the season but closed today for weather, from each resort's own site (db/resort_facts.yml weather_closures). %>
+<% closed_today = @region.resorts.select { |x| x.opening_status == "opened" && x.weather_closure } %>
+<% closed_note = closed_today.any? ? "Closed today, #{Date.current.strftime("%B %-d")}, for the storm: #{closed_today.map(&:name).sort.to_sentence}." : nil %>
 <% upcoming = @region.resorts.select { |x| x.opening_date && x.opening_status != "opened" && x.opening_date > Date.current }.sort_by(&:opening_date) %>
-<% if open_now.any? || upcoming.any? %>
-  <% faqs << { question: "Which #{label} ski resorts are open?", answer: [ (open_now.any? ? "Open for the season: #{open_now.map(&:name).to_sentence}." : "No #{name} resort SnowWay tracks has confirmed opening yet."), (upcoming.any? ? "Opening soon: #{upcoming.first(5).map { |x| "#{x.name} (#{x.opening_date.strftime("%b %-d")})" }.to_sentence}." : nil) ].compact.join(" ") } %>
+<% if open_now.any? || upcoming.any? || closed_today.any? %>
+  <% faqs << { question: "Which #{label} ski resorts are open?", answer: [ (open_now.any? ? "Open: #{open_now.map(&:name).to_sentence}." : (closed_today.any? ? nil : "No #{name} resort SnowWay tracks has confirmed opening yet.")), closed_note, (upcoming.any? ? "Opening soon: #{upcoming.first(5).map { |x| "#{x.name} (#{x.opening_date.strftime("%b %-d")})" }.to_sentence}." : nil) ].compact.join(" ") } %>
 <% end %>
-<% faqs.unshift({ question: "What is the #{label} snow report today?", answer: [ (open_now.any? ? "#{open_now.size} of #{@region.resorts.size} #{name} resorts SnowWay tracks are open." : nil), (fresh.any? ? "In the last 48 hours, #{fresh.first(3).map { |r| "#{r.name} got #{inches(@recent[r.id])}" }.to_sentence}." : "No #{name} resort has had measurable new snow in the last 48 hours."), faqs.find { |f| f[:question].start_with?("Which #{label} ski resort is getting") }[:answer] ].join(" ") }) %>
+<% faqs.unshift({ question: "What is the #{label} snow report today?", answer: [ (open_now.any? ? "#{open_now.size} of #{@region.resorts.size} #{name} resorts SnowWay tracks are open." : nil), closed_note, (fresh.any? ? "In the last 48 hours, #{fresh.first(3).map { |r| "#{r.name} got #{inches(@recent[r.id])}" }.to_sentence}." : "No #{name} resort has had measurable new snow in the last 48 hours."), faqs.find { |f| f[:question].start_with?("Which #{label} ski resort is getting") }[:answer] ].join(" ") }) %>
 <% picks = [] %>
 <% if @region.resorts.size >= 3 %>
   <% picks << [ "Biggest vertical", biggest_vert, "#{number_with_delimiter(biggest_vert.vertical_drop)} ft from base to summit" ] if biggest_vert %>
@@ -66,7 +69,7 @@
     60,500/mo and "utah ski conditions" 33,100/mo in Dec-Jan; the pages ranked ~21-26 for them). %>
 <% weekend_region = WeekendForecast.for_region_page(@region.slug) %>
 <% weekend = WeekendForecast.new(region: weekend_region) if report %>
-<% faqs.insert(1, { question: "What are #{name} ski conditions this week?", answer: [ "As of #{today}:", (open_now.any? ? "#{open_now.size} of #{n} #{name} resorts SnowWay tracks are open." : nil), (fresh.any? ? "Fresh snow in the last 48 hours at #{fresh.first(3).map { |r| "#{r.name} (#{inches(@recent[r.id])})" }.to_sentence}." : "No measurable new snow in the last 48 hours."), (lead_total > 0 ? "#{leader.name} leads the 7-day forecast with #{inches(lead_total)}." : "No new snow in the 7-day forecast."), (weekend&.top && weekend.regional? ? "This weekend (#{weekend.label}), #{weekend.top.name} leads with #{inches(weekend.total(weekend.top))} forecast Friday through Sunday." : nil) ].compact.join(" ") }) if report %>
+<% faqs.insert(1, { question: "What are #{name} ski conditions this week?", answer: [ "As of #{today}:", (open_now.any? ? "#{open_now.size} of #{n} #{name} resorts SnowWay tracks are open." : nil), closed_note, (fresh.any? ? "Fresh snow in the last 48 hours at #{fresh.first(3).map { |r| "#{r.name} (#{inches(@recent[r.id])})" }.to_sentence}." : "No measurable new snow in the last 48 hours."), (lead_total > 0 ? "#{leader.name} leads the 7-day forecast with #{inches(lead_total)}." : "No new snow in the 7-day forecast."), (weekend&.top && weekend.regional? ? "This weekend (#{weekend.label}), #{weekend.top.name} leads with #{inches(weekend.total(weekend.top))} forecast Friday through Sunday." : nil) ].compact.join(" ") }) if report %>
 <%# 2026-12-13: report pages add "snow forecast" (tahoe snow forecast 27,100 in Dec, colorado 18,100, utah 6,600).
     Google gives "[state] ski conditions" the same volume as "[state] ski report", so the title keeps "Ski Report" and the
     H1 keeps "conditions"; Tahoe leads with "Snow Report" ("tahoe snow report" 60,500 in Dec vs "ski report" 3,600). %>

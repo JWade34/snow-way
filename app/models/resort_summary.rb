@@ -179,6 +179,9 @@ class ResortSummary
   def status_sentence
     date = resort.opening_date or return
     day = date.strftime("%B %-d")
+    if resort.opening_status == "opened" && resort.weather_closure(as_of)
+      return "#{resort.name} is closed today, #{as_of.strftime("%B %-d")}, for the storm, per the resort's own site. It opened for the #{season_label} season on #{day}."
+    end
     case resort.opening_status
     when "opened" then "#{resort.name} is open for the #{season_label} season; it opened on #{day}."
     when "delayed" then date > as_of ? "#{resort.name}'s opening is delayed to #{day}." : "#{resort.name}'s opening is delayed, and no new date has been announced."
@@ -339,7 +342,9 @@ class ResortSummary
 
   def opening_answer
     date = resort.opening_date.strftime("%B %-d, %Y")
-    if resort.opening_status == "opened"
+    if resort.opening_status == "opened" && resort.weather_closure(as_of)
+      "Not today. #{resort.name} is closed #{as_of.strftime("%B %-d")} for the storm, per the resort's own site. It opened for the #{season_label} season on #{date}."
+    elsif resort.opening_status == "opened"
       "Yes. #{resort.name} opened for the #{season_label} season on #{date}."
     elsif resort.opening_status == "delayed"
       resort.opening_date > as_of ? "Not yet. #{resort.name} delayed its opening to #{date}. Opening dates depend on snow and can change." :
@@ -367,6 +372,7 @@ class ResortSummary
 
   def status_phrase
     date = resort.opening_date or return
+    return "closed today for the storm (opened #{short_date(date)})" if resort.opening_status == "opened" && resort.weather_closure(as_of)
     case resort.opening_status
     when "opened" then "open (opened #{short_date(date)})"
     when "delayed" then date > as_of ? "opening delayed to #{short_date(date)}" : "opening delayed, no new date yet"

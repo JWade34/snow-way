@@ -1,13 +1,16 @@
 <% today = Date.current %>
 <% checked = @checked_on ? Date.parse(@checked_on.to_s) : today %>
 <% snow = ->(r) { @totals.fetch(r.id, 0.0) } %>
-<% open = @resorts.select { |r| r.opening_status == "opened" }.sort_by { |r| -snow.(r) } %>
+<% open = @resorts.select { |r| r.open_today?(today) }.sort_by { |r| -snow.(r) } %>
+<%# Open for the season but closed today for weather, from each resort's own site (db/resort_facts.yml weather_closures). %>
+<% closed_today = @resorts.select { |r| r.opening_status == "opened" && r.weather_closure(today) }.sort_by(&:name) %>
 <% soon = @resorts.select { |r| r.opening_status != "opened" && r.opening_date > today && r.opening_date <= today + 10 }.sort_by(&:opening_date) %>
 <% delayed = @resorts.select { |r| r.opening_status == "delayed" && r.opening_date <= today }.sort_by(&:name) %>
 <% season = today.month >= 7 ? "#{today.year}-#{(today.year + 1) % 100}" : "#{today.year - 1}-#{today.year % 100}" %>
 <% by_region = open.group_by(&:state_province).sort_by { |_, rs| -rs.size } %>
 <% faqs = [] %>
 <% faqs << { question: "Which ski resorts are open right now?", answer: open.any? ? "As of #{checked.strftime("%B %-d, %Y")}, #{open.size} of the North American ski resorts SnowWay tracks are open for #{season}: #{open.map(&:name).sort.to_sentence}." : "As of #{checked.strftime("%B %-d, %Y")}, none of the resorts SnowWay tracks have confirmed they're open." } %>
+<% faqs[0][:answer] += " Closed today, #{today.strftime("%B %-d")}, for the storm: #{closed_today.map(&:name).to_sentence}." if closed_today.any? %>
 <% if (top = open.first) && snow.(top) > 0 %><% faqs << { question: "Which open ski resort is getting the most snow this week?", answer: "#{top.name} (#{top.state_province}), with #{inches(snow.(top))} in the 7-day forecast as of #{today.strftime("%B %-d")}#{(rest = open[1..2].select { |r| snow.(r) > 0 }).any? ? ", followed by #{rest.map { |r| "#{r.name} (#{inches(snow.(r))})" }.to_sentence}" : ""}." } %><% end %>
 <% if soon.any? %><% faqs << { question: "Which ski resorts open this week?", answer: "Scheduled in the next 10 days: #{soon.map { |r| "#{r.name} (#{r.opening_date.strftime("%b %-d")}#{", delayed from its first date" if r.opening_status == "delayed"})" }.to_sentence}. Dates can move with the snow." } %><% end %>
 <% if delayed.any? %><% faqs << { question: "Which ski resorts have delayed opening day?", answer: "As of #{checked.strftime("%B %-d")}, these resorts postponed opening and haven't announced a new date: #{delayed.map(&:name).to_sentence}." } %><% end %>
@@ -32,7 +35,7 @@
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Ski resorts open now</h1>
     <%= render "shared/byline", date: checked %>
     <section class="tldr mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
-      <p class="text-slate-200 leading-relaxed"><strong>SnowWay's short answer:</strong> <%= open.size %> North American ski resorts SnowWay tracks are open for <%= season %> as of <%= checked.strftime("%B %-d, %Y") %><%= by_region.any? ? ", led by #{by_region.first(3).map { |st, rs| "#{st} (#{rs.size})" }.to_sentence}" : "" %>.<% if (top = open.first) && snow.(top) > 0 %> Of the open resorts, <%= top.name %> has the most snow in the 7-day forecast (<%= inches(snow.(top)) %>).<% end %><% if delayed.any? %> <%= delayed.size %> resorts have delayed opening day.<% end %></p>
+      <p class="text-slate-200 leading-relaxed"><strong>SnowWay's short answer:</strong> <%= open.size %> North American ski resorts SnowWay tracks are open for <%= season %> as of <%= checked.strftime("%B %-d, %Y") %><%= by_region.any? ? ", led by #{by_region.first(3).map { |st, rs| "#{st} (#{rs.size})" }.to_sentence}" : "" %>.<% if (top = open.first) && snow.(top) > 0 %> Of the open resorts, <%= top.name %> has the most snow in the 7-day forecast (<%= inches(snow.(top)) %>).<% end %><% if delayed.any? %> <%= delayed.size %> resorts have delayed opening day.<% end %><% if closed_today.any? %> Closed today, <%= today.strftime("%B %-d") %>, for the storm, per each resort's own site: <%= safe_join(closed_today.map { |r| link_to(r.name, r.weather_closure(today)[:source], rel: "noopener nofollow", target: "_blank", class: "text-cyan-300 underline underline-offset-2") }, ", ") %>.<% end %></p>
       <p class="text-slate-400 text-xs mt-3">Statuses checked <%= checked.strftime("%B %-d, %Y") %> against each resort's own site, the pass sites and news reports; each row links its source. Snow forecasts refresh every 6 hours.</p>
     </section>
 
@@ -54,7 +57,7 @@
       </table>
     </div>
 
-    <% states = @resorts.group_by(&:state_province).map { |st, rs| [ st, rs.count { |r| r.opening_status == "opened" }, rs.size ] }.sort_by { |st, o, n| [ -o, -n, st ] } %>
+    <% states = @resorts.group_by(&:state_province).map { |st, rs| [ st, rs.count { |r| r.open_today?(today) }, rs.size ] }.sort_by { |st, o, n| [ -o, -n, st ] } %>
     <% if states.size > 1 %>
       <h2 id="by-state" class="text-xl font-bold mb-3 scroll-mt-20">Open ski resorts by state and province</h2>
       <div class="overflow-x-auto border border-slate-700 rounded-xl mb-10">

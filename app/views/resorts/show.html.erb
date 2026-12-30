@@ -125,7 +125,7 @@
           <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-4 text-center"><p class="text-2xl font-bold text-amber-300"><%= inches(@summary.last_7_days) %></p><p class="text-slate-400 text-sm">Past 7 days</p></div>
         <% end %>
         <% if (status = @resort.season_status) %>
-          <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-4 text-center"><p class="text-2xl font-bold <%= status[:label] == "Open" ? "text-emerald-300" : "" %>"><%= status[:label] %></p><p class="text-slate-400 text-sm"><%= status[:detail] %></p></div>
+          <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-4 text-center"><p class="text-2xl font-bold <%= status[:label] == "Open" ? "text-emerald-300" : (status[:label] == "Closed today" ? "text-amber-300" : "") %>"><%= status[:label] %></p><p class="text-slate-400 text-sm"><% if (closure = @resort.weather_closure) %><%= link_to status[:detail], closure[:source], target: "_blank", rel: "noopener nofollow", class: "underline underline-offset-2" %><% else %><%= status[:detail] %><% end %></p></div>
         <% end %>
         <% if (depth_station = @resort.snow_depth_station) %>
           <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-4 text-center"><p class="text-2xl font-bold text-cyan-300"><%= @resort.snow_depth_in %>"</p><p class="text-slate-400 text-sm">Snow on the ground, <%= depth_station["name"] %> station</p></div>

@@ -13,7 +13,10 @@
   <% answer = "#{near_answer} The closest is #{n.resort.name} in #{n.resort.state_province}, about #{dur.(n.minutes)} (#{n.miles} miles)." %>
   <%# Open status only where this page's own list was rechecked (db/resort_facts.yml hub_openings_checked_on). %>
   <% if (checked_open = Resort.hub_openings_checked_on(pl.slug)) && (open_near = near.map(&:resort).select { |r| r.opening_status == "opened" }).any? %>
-    <% open_answer = "Yes. As of #{checked_open.strftime("%B %-d, %Y")}, these ski resorts near #{pl.name} are open: #{open_near.map(&:name).to_sentence}." %>
+    <%# Closed today for weather, from each resort's own site (db/resort_facts.yml weather_closures). %>
+    <% closed_near, open_near = open_near.partition(&:weather_closure) %>
+    <% open_answer = [ (open_near.any? ? "Yes. As of #{checked_open.strftime("%B %-d, %Y")}, these ski resorts near #{pl.name} are open: #{open_near.map(&:name).to_sentence}." : nil),
+                       (closed_near.any? ? "Closed today, #{Date.current.strftime("%B %-d")}, for the storm, per each resort's own site: #{closed_near.map(&:name).to_sentence}." : nil) ].compact.join(" ") %>
     <% open_sources = open_near.map(&:opening_source).compact.uniq %>
   <% end %>
 <% end %>
