@@ -28,8 +28,8 @@ class IndexStatusJobTest < ActiveJob::TestCase
   end
 
   test "stops when Google's daily limit is reached" do
-    asked = run_with(->(_) { raise Google::Apis::RateLimitError.new("quota", status_code: 429) })
-    assert_equal 1, asked.size
+    asked = run_with(->(_) { raise Google::Apis::RateLimitError.new("quota", status_code: 429) }, limit: 30)
+    assert_equal IndexStatusJob::AT_ONCE, asked.size
     assert_equal 0, IndexStatus.count
   end
 end

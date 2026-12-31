@@ -4,28 +4,36 @@ class IndexStatusJob < ApplicationJob
   queue_as :default
   STATUS_KEY = "indexing:url_inspection"
   LIMIT = 1_500
-  MAX_FAILURES_IN_A_ROW = 5
+  AT_ONCE = 6
+  MAX_FAILED_ROUNDS = 3
 
   def perform(limit: LIMIT)
     return unless SearchConsole.configured?
-    console = SearchConsole.new
     checked = failures = 0
     error = nil
-    due_paths.first(limit).each do |path|
-      IndexStatus.upsert({ path: path, checked_at: Time.current, **console.inspect_path(path) }, unique_by: :path)
-      checked += 1
-      failures = 0
-    rescue Google::Apis::Error => e
-      error = "#{e.class}: #{e.message}".truncate(200)
-      failures += 1
-      # Over quota or no access: trying the next page won't help.
-      break if failures >= MAX_FAILURES_IN_A_ROW || [ 401, 403, 429 ].include?(e.status_code)
+    due_paths.first(limit).each_slice(AT_ONCE) do |paths|
+      # Google takes about 6 seconds an answer, so ask for a few at once. Only this thread touches the database.
+      answers = paths.map { |path| Thread.new { ask(path) } }.map(&:value)
+      rows, errors = answers.partition { |a| a.is_a?(Hash) }
+      IndexStatus.upsert_all(rows, unique_by: :path) if rows.any?
+      checked += rows.size
+      failures = rows.any? ? 0 : failures + 1
+      next if errors.empty?
+      error = "#{errors.last.class}: #{errors.last.message}".truncate(200)
+      # Over quota or no access: trying the next pages won't help.
+      break if failures >= MAX_FAILED_ROUNDS || errors.any? { |e| [ 401, 403, 429 ].include?(e.status_code) }
     end
     Rails.cache.write(STATUS_KEY, { at: Time.current, checked: checked, error: error }, expires_in: 30.days)
     Rails.logger.info("[index status] checked #{checked} pages#{", last error #{error}" if error}")
   end
 
   private
+
+  def ask(path)
+    { path: path, checked_at: Time.current, **SearchConsole.new.inspect_path(path) }
+  rescue Google::Apis::Error => e
+    e
+  end
 
   def due_paths
     last = IndexStatus.pluck(:path, :checked_at).to_h
