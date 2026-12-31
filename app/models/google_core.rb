@@ -6,4 +6,13 @@ module GoogleCore
   end
 
   def self.include?(path) = paths.include?(path)
+
+  # Every page in the full sitemap (/sitemap-all.xml), so this list can't drift from what we publish.
+  def self.all_paths
+    xml = ApplicationController.render(template: "sitemaps/index", formats: [ :xml ], layout: false, assigns: SitemapsController.data)
+    xml.scan(%r{<loc>https://snowway\.app([^<]*)</loc>}).map { |(path)| path.presence || "/" }.uniq
+  end
+
+  # The pages Google is asked to drop.
+  def self.hidden_paths = all_paths.reject { |path| include?(path) }
 end

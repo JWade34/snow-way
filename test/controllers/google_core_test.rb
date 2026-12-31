@@ -32,6 +32,20 @@ class GoogleCoreTest < ActionDispatch::IntegrationTest
     get "/sitemap-all.xml"
     all = response.body.scan(%r{<loc>https://snowway.app([^<]*)</loc>}).flatten
     assert_operator all.size, :>, core.size
+    assert_equal all.map { |p| p.presence || "/" }.uniq.sort, GoogleCore.all_paths.sort
   end
 
+  test "sitemap-removed.xml lists hidden pages until Google has re-read them" do
+    hidden = GoogleCore.hidden_paths
+    reread, unknown, old = hidden.first(3)
+    IndexStatus.create!(path: reread, last_crawled_at: Time.utc(2026, 12, 28), checked_at: Time.current)
+    IndexStatus.create!(path: unknown, coverage_state: IndexStatus::UNKNOWN, checked_at: Time.current)
+    IndexStatus.create!(path: old, verdict: "PASS", last_crawled_at: Time.utc(2026, 11, 20), checked_at: Time.current)
+    get "/sitemap-removed.xml"
+    assert_response :success
+    listed = response.body.scan(%r{<loc>https://snowway.app([^<]*)</loc>}).flatten
+    assert_equal hidden.size - 2, listed.size
+    assert_includes listed, old
+    assert listed.none? { |p| GoogleCore.include?(p) }
+  end
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_220000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_190000) do
   create_table "affiliate_clicks", force: :cascade do |t|
     t.string "page_path", null: false
     t.string "merchant", null: false
@@ -221,6 +221,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_220000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["public", "category"], name: "index_gear_items_on_public_and_category"
+  end
+
+  create_table "index_statuses", force: :cascade do |t|
+    t.string "path", null: false
+    t.string "verdict"
+    t.string "coverage_state"
+    t.string "indexing_state"
+    t.datetime "last_crawled_at"
+    t.datetime "checked_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["path"], name: "index_index_statuses_on_path", unique: true
   end
 
   create_table "live_activities", force: :cascade do |t|

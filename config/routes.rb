@@ -171,6 +171,7 @@ Rails.application.routes.draw do
   get "social/:kind.png" => "og_images#social", as: :social_card, constraints: { kind: /report|brand|calendar|tip|storm|regions|pass/ }
 
   get "sitemap.xml" => "sitemaps#index", defaults: { format: :xml }
+  get "sitemap-removed.xml" => "sitemaps#removed", defaults: { format: :xml }
   get "sitemap-all.xml" => "sitemaps#index", defaults: { format: :xml, all: true }
   post "webhooks/resend" => "webhooks/resend#create", as: :resend_webhook
   post "webhooks/stripe" => "webhooks/stripe#create", as: :stripe_webhook

@@ -47,6 +47,10 @@ production:
     class: TripReminderJob
     queue: default
     schedule: every day at 8am America/Denver
+  index_status:
+    class: IndexStatusJob
+    queue: default
+    schedule: every day at 3:30am America/Denver
   sitemap_submit:
     class: SitemapSubmitJob
     queue: default

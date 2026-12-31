@@ -22,16 +22,35 @@ class SearchConsole
   end
 
   SITEMAP = "#{BASE}/sitemap.xml".freeze
+  REMOVED_SITEMAP = "#{BASE}/sitemap-removed.xml".freeze
 
   # Resubmits the sitemap so Google rereads it (and its lastmod dates). Needs the full webmasters scope and the
   # service account as a Full user (not Restricted) on the property. Google has no API for "Request indexing".
-  def self.submit_sitemap
+  def self.submit_sitemap(url = SITEMAP)
+    writer.submit_sitemap(SITE, url)
+    true
+  end
+
+  def self.delete_sitemap(url)
+    writer.delete_sitemap(SITE, url)
+    true
+  end
+
+  def self.writer
     service = Google::Apis::SearchconsoleV1::SearchConsoleService.new
     service.authorization = Google::Auth::ServiceAccountCredentials.make_creds(
       json_key_io: StringIO.new(ENV.fetch("GSC_SERVICE_ACCOUNT_JSON")), scope: "https://www.googleapis.com/auth/webmasters"
     )
-    service.submit_sitemap(SITE, SITEMAP)
-    true
+    service
+  end
+  private_class_method :writer
+
+  # What Google holds for one page (URL Inspection API). Read only: it can't request indexing.
+  def inspect_path(path)
+    request = Google::Apis::SearchconsoleV1::InspectUrlIndexRequest.new(inspection_url: "#{BASE}#{path}", site_url: SITE)
+    status = @service.inspect_url_index(request).inspection_result&.index_status_result
+    { verdict: status&.verdict, coverage_state: status&.coverage_state, indexing_state: status&.indexing_state,
+      last_crawled_at: status&.last_crawl_time.presence && Time.zone.parse(status.last_crawl_time.to_s) }
   end
 
   # Rows for SearchStat.store!: page totals plus page + query rows for each day in range.
