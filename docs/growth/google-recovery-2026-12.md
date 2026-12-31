@@ -43,3 +43,55 @@
 ## What we don't know
 - No documented recovery from this kind of drop was found. The closest case (30,000 pages down to 5 indexed, same
   moves) had not reported a result. Treat everything here as a bet, and keep Bing and AI engines growing meanwhile.
+
+# Plan from 12/31 (Justin: "I don't want to wait and hope")
+
+## What Search Console shows (read 12/31)
+- 663 pages indexed, 875 "Crawled - currently not indexed", 17 discovered. No manual action.
+- **Google has mostly not seen the cleanup.** Only 36 pages are counted as noindex, though we hid 756 on 12/22. Of the
+  875 rejected pages, 39 were crawled 12/23 or later. Of the 663 indexed, only the homepage was. Crawling is about 70
+  requests a day, half of them HTML.
+- **The rewrite alone has not won pages back.** Those 39 are mostly rewritten core pages, and Google still passed.
+- bin/index-daily skipped pages that said "URL is on Google" even when Google's copy was from before 12/22. Fixed 12/31.
+- Brand: "snowway" is corrected to "sno way" (a snowplow maker). For "snowway ski forecast" our site sits below
+  justinmckelvey.com, the App Store and superdupr.com.
+
+## What is still weak on the site
+1. First-hand content: 1 of 31 core resort pages (Mammoth) has Justin's own notes. The rest are AI-researched summaries.
+2. Paid links: 24 on /resorts/mammoth-mountain. Every one of the 293 core pages has at least one.
+3. Core pages link to about 1,400 paths outside the core, many of them hidden from Google.
+4. 293 pages is still a lot for a site Google doubts.
+
+## Who we can reach at Google
+| Route | What it does | Use it? |
+|---|---|---|
+| Search Console "Submit Feedback" (developers.google.com/search/docs/ranking/submit-feedback) | Official. Engineers review in aggregate. No manual change for one site | Yes |
+| John Mueller on Bluesky | Google staff, public. Answered two sites like ours the week of 12/28 and offered to forward queries with poor results (seroundtable.com 42861, 42875) | Yes, best human route |
+| Search Central Help Community | Volunteers. Blunt, specific, public | Yes |
+| Indexing issue form (support.google.com/webmasters/contact/indexing_issue_form) | Bugs only, says it can't speed indexing and won't answer other issues | No, ours isn't a bug |
+| Reconsideration request | Manual actions only | Not available |
+| Office hours form | Google says not for one site's problem | No |
+
+## The work
+| When | What | Who |
+|---|---|---|
+| Now | Send the 3 messages below | J |
+| Now | Separate sitemap of the 756 hidden pages, dated 12/22, sent to Google only, so it sees the noindex sooner. Google says a sitemap is the way to ask for many recrawls; it doesn't promise speed. Remove it once they drop out | C, needs J's OK |
+| By 1/7 | Cut paid links on core pages to the few that help, starting with resort pages. Watch affiliate clicks | C, needs J's OK |
+| By 1/7 | First-hand notes and photos on 10 resorts Justin has ridden | J dictates, C publishes |
+| By 1/14 | One thing nobody else has: a forecast scorecard, what was forecast against what the snow stations measured, by resort. Also the best press pitch | C, needs J's OK |
+| By 1/14 | Cut Google's list from 293 to about 100 pages: our own data, first-hand notes, or real demand | C proposes, J OKs |
+| Every week | Press links to the scorecard and snow totals | J sends |
+
+Checks: Mondays, plus one week after the January core update ends. Watch noindexed count (36 now), pages crawled since 12/23,
+brand search, impressions. **Decide on 3/22:** if core pages are re-read and still rejected after the January update,
+revisit a small new site. Google may act on new sites made to keep breaking the same policies, so only with a real rebuild.
+
+## Text to send
+**Search Console feedback** (hashtag: copy it from the update's final entry on status.search.google.com)
+> snowway.app is a free ski snow-forecast site. Web impressions fell from about 10,000 a day in early December to near zero by Dec 13, across the whole site. No manual action. We published about 500 similar pages Dec 7 to 13, which was our mistake. On Dec 22 we cut the pages open to Google from 1,047 to 293 and rewrote the ones that read like templates. Pages crawled since then are still "Crawled - currently not indexed". Example query: "snowway" is corrected to "sno way", a snowplow maker, and our homepage doesn't lead for "snowway ski forecast".
+
+**Bluesky, to John Mueller**
+> Hi John. My ski forecast site snowway.app fell from ~10k impressions a day to near zero on Dec 12. My mistake: ~500 template pages in a week. On Dec 22 I noindexed ~750 pages and rewrote many of the rest. What still looks weak to you? I'd rather hear it straight.
+
+**Help community:** use the 12/24 draft with today's numbers: 663 indexed, 875 crawled not indexed, 17 discovered. Add: "Pages Google re-crawled after the cleanup are still not indexed."

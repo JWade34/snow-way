@@ -63,8 +63,8 @@ moves that number, and how soon.
 4. Do Claude's part now: outreach drafts in Gmail, cards and captions, tracker updates, focus.md for the workers.
 5. Write Justin's asks: at most 3, each doable in under 15 minutes, with everything ready (draft link, image, caption).
 6. Write the brief (format below) to `docs/marketing/briefs/YYYY-MM-DD.md`, put it at the top of `docs/JUSTIN_TODO.md`
-   under "Today" (replace yesterday's), and save it through the hub as a draft to jm@justinmckelvey.com titled
-   "SnowWay brief <day> <date>".
+   under "Today" (replace yesterday's). Do not email it or save it as a Gmail draft (Justin, 12/28: he doesn't need it).
+   Never draft an email to Justin himself.
 7. Commit only `docs/marketing/` and `docs/outreach/` changes, and `docs/JUSTIN_TODO.md`; push to main.
 
 ## Review run (Monday and Thursday)

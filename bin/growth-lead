@@ -21,7 +21,7 @@ git pull -q --rebase origin main 2>/dev/null || echo "$TODAY git pull failed, us
 PROMPT="You are SnowWay's growth lead. Today is $(date '+%A %B %-d, %Y'). Mode: $MODE.
 Read docs/marketing/growth-lead.md and follow it exactly for a $MODE run. Read docs/marketing/goals.yml,
 docs/marketing/week-2026-12-08.md (or the newest week file), focus.md, opportunities.md, outreach-tracker.md and the
-latest brief first. Never send, post or spend: Gmail drafts only. Never edit app code or pages. Commit and push only
+latest brief first. Never send, post or spend: Gmail drafts only, and only for outreach (never a draft to Justin, so no brief draft). Never edit app code or pages. Commit and push only
 docs/marketing/, docs/outreach/ and docs/JUSTIN_TODO.md. End with the brief text.
 ${GROWTH_LEAD_NOTE:-}"
 
@@ -29,5 +29,5 @@ TOOLS="Read,Write,Edit,Glob,Grep,Skill,WebSearch,WebFetch,Bash(git:*),Bash(curl:
 
 OUT="$(claude -p --allowedTools "$TOOLS" -- "$PROMPT" 2>&1)" || true
 { echo "== $TODAY $(date +%T) $MODE"; echo "$OUT"; } >> "$CONF/growth-lead.log"
-osascript -e "display notification \"Brief is in Gmail Drafts and docs/marketing/briefs/$TODAY.md\" with title \"SnowWay growth lead ($MODE)\"" 2>/dev/null || true
+osascript -e "display notification \"Brief is in docs/marketing/briefs/$TODAY.md\" with title \"SnowWay growth lead ($MODE)\"" 2>/dev/null || true
 echo "$OUT" | tail -40

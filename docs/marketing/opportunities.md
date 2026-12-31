@@ -1,3 +1,5 @@
+**Correction 12/31:** the ChatGPT ad was logged as live since 12/16, but Justin doesn't think it was turned on and no visit carries an ad tag. Treat every "ChatGPT ad" row below, and #38, as not launched.
+
 # Growth opportunities
 
 Every idea the growth lead finds, with its evidence. Status: proposed, approved, testing, kept, dropped.

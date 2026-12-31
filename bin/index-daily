@@ -42,7 +42,8 @@ URLS="$(grep -v '^\s*$' "$QUEUE" | head -n "$BATCH" | sed 's#^#https://snowway.a
 PROMPT="In Google Search Console (property sc-domain:snowway.app, https://search.google.com/search-console?resource_id=sc-domain%3Asnowway.app),
 request indexing for these URLs, in order. Use only the Claude in Chrome tools (mcp__claude-in-chrome__*), which drive
 Justin's own Chrome where Search Console is already signed in. Never use Playwright. Open your own new tab. For each URL: type it into the 'Inspect any URL' box at
-the top and press Enter, wait for the result. If it says 'URL is on Google', don't request it. Otherwise click
+the top and press Enter, wait for the result. If it says 'URL is on Google', open the Page indexing details and read
+'Last crawl'. Skip it only if that is on or after Dec 23, 2026 (Google's copy is the rewritten page). Otherwise click
 'Request indexing' and wait (up to a minute) for the 'Indexing requested' dialog, then dismiss it. If a 'Quota Exceeded'
 dialog appears, stop. Only use Search Console. Don't change any settings. Close your tab when done.
 
