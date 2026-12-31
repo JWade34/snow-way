@@ -199,6 +199,21 @@ class Resort < ApplicationRecord
     end
   end
 
+  # { slug => [ { from:, through:, note:, source: } ] } from db/resort_facts.yml forecast_checks: a dated outside
+  # forecast (for example the National Weather Service) shown next to ours when the two are far apart.
+  def self.forecast_checks
+    mtime = File.exist?(FACTS_FILE) ? File.mtime(FACTS_FILE) : nil
+    return @forecast_checks if @forecast_checks && @forecast_checks_mtime == mtime
+    facts = mtime ? YAML.load_file(FACTS_FILE, permitted_classes: [ Date ]) : {}
+    @forecast_checks_mtime = mtime
+    @forecast_checks = (facts["forecast_checks"] || {}).transform_values do |rows|
+      Array(rows).filter_map do |r|
+        next unless r["from"].is_a?(Date) && r["through"].is_a?(Date)
+        { from: r["from"], through: r["through"], note: r["note"], source: r["source"] }
+      end
+    end
+  end
+
   def self.pass_prices
     facts = File.exist?(FACTS_FILE) ? YAML.load_file(FACTS_FILE, permitted_classes: [ Date ]) : {}
     { checked_on: facts["checked_on"], passes: facts.fetch("passes", {}) || {} }
@@ -285,6 +300,11 @@ class Resort < ApplicationRecord
   # It expires by itself: an entry only ever covers its own date.
   def weather_closure(today = Date.current)
     Resort.weather_closures.fetch(slug, []).find { |c| c[:date] == today }
+  end
+
+  # A dated outside forecast check for today (db/resort_facts.yml forecast_checks), or nil. Expires after "through".
+  def forecast_check(today = Date.current)
+    Resort.forecast_checks.fetch(slug, []).find { |c| c[:from] <= today && today <= c[:through] }
   end
 
   # Open for the season and not closed for weather today. Use this for "is open" counts and lists.

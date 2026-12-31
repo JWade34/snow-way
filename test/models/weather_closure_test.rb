@@ -1,4 +1,5 @@
 require "test_helper"
+require "minitest/mock"
 
 class WeatherClosureTest < ActiveSupport::TestCase
   setup { Resort.sync_from_data_file! }
@@ -33,6 +34,29 @@ class WeatherClosureTest < ActiveSupport::TestCase
       assert r.open_today?(nxt)
       assert_equal "Open", r.season_status(nxt)[:label]
       assert_match "is open for the", ResortSummary.new(r, as_of: nxt).status_sentence
+    end
+  end
+
+  test "every forecast check is a known resort with a date range and a source" do
+    slugs = Resort.pluck(:slug)
+    Resort.forecast_checks.each do |slug, rows|
+      assert_includes slugs, slug
+      rows.each do |c|
+        assert c[:from] <= c[:through], slug
+        assert c[:source].to_s.start_with?("https://"), slug
+        assert c[:note].present?, slug
+      end
+    end
+  end
+
+  test "a forecast check shows only inside its dates" do
+    r = Resort.find_by(slug: "mountain-high")
+    row = { from: Date.new(2026, 12, 31), through: Date.new(2027, 1, 1), note: "Rain first.", source: "https://api.weather.gov/" }
+    Resort.stub(:forecast_checks, { "mountain-high" => [ row ] }) do
+      assert_nil r.forecast_check(Date.new(2026, 12, 30))
+      assert r.forecast_check(Date.new(2026, 12, 31))
+      assert r.forecast_check(Date.new(2027, 1, 1))
+      assert_nil r.forecast_check(Date.new(2027, 1, 2))
     end
   end
 end

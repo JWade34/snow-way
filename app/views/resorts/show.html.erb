@@ -98,6 +98,9 @@
     <section class="mb-10 bg-slate-800/40 border border-slate-700 rounded-xl p-5" aria-labelledby="outlook-heading">
       <h2 id="outlook-heading" class="text-sm font-bold text-cyan-400 uppercase tracking-widest mb-2"><%= @resort.name %> snow outlook</h2>
       <p class="snow-outlook text-slate-200 leading-relaxed"><%= @summary.answer %></p>
+      <% if (check = @resort.forecast_check) %>
+        <p class="text-slate-300 text-sm leading-relaxed mt-3 border-l-2 border-amber-400 pl-3"><strong class="text-amber-300">Second opinion, <%= check[:from].strftime("%b %-d") %>:</strong> <%= check[:note] %> <%= link_to "Weather service forecast", check[:source], target: "_blank", rel: "noopener nofollow", class: "underline underline-offset-2 hover:text-cyan-300" %></p>
+      <% end %>
       <% if @summary.updated_at %>
         <p class="text-slate-400 text-xs mt-3">
           Updated <time datetime="<%= @summary.updated_at.iso8601 %>"><%= @summary.updated_at.in_time_zone("America/Denver").strftime("%b %-d, %Y at %-l:%M %p MT") %></time>
