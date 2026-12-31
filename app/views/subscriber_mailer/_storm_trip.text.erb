@@ -1,0 +1,8 @@
+<%# locals: (trip:) -%>
+<% if trip.closure %><%= trip.resort.name %> is closed today for the storm. Check with the resort before you make plans.
+<% else %>MAKE THE TRIP: <%= trip.resort.name %>, <%= trip.dates %>. Book something you can cancel.
+Find a room: <%= raw trip.stay_url %>
+<% trip.links.each do |link| %><%= link.label %>: <%= raw link.url %>
+<% end %>SnowWay may earn a commission when you book or buy, at no extra cost to you.
+<% end %><% if (nws = nws_point_forecast_url(trip.resort)) %>Driving? Check warnings and roads first: <%= raw nws %>
+<% end %>

@@ -1,5 +1,5 @@
 class SubscriberMailer < ApplicationMailer
-  helper ApplicationHelper
+  helper ApplicationHelper, ResortsHelper
 
   # Sent on signup; includes the download link when a PDF was requested.
   def welcome(subscriber, magnet = nil)
@@ -36,8 +36,10 @@ class SubscriberMailer < ApplicationMailer
     @subscriber = subscriber
     @alerts = alerts
     resort, inches = alerts.first
+    @utm = "utm_source=email&utm_medium=powder_alert&utm_campaign=storm_trip"
+    @trip = StormTrip.new(resort, utm: @utm)
     unsubscribe_headers
-    mail to: subscriber.email, subject: "Powder alert: #{resort.name} forecast #{inches.round}\" in the next 3 days"
+    mail to: subscriber.email, subject: "❄️ Storm alert: #{resort.name} forecast #{inches.round}\" in the next 3 days"
   end
 
   # ranked: [[resort, inches_next_7_days], ...] North America's leaders; mine: the subscriber's own resorts.
@@ -46,6 +48,8 @@ class SubscriberMailer < ApplicationMailer
     @ranked = ranked
     @mine = mine
     @month = SkiMonth.current
+    # Their own mountain if it's getting a storm, else the week's leader.
+    @trip = StormTrip.pick(mine + ranked, utm: "utm_source=email&utm_medium=weekly_report&utm_campaign=storm_trip")
     resort, inches = ranked.first
     unsubscribe_headers
     subject = "Where it's snowing this week: #{resort.name} leads with #{inches.round}\""

@@ -1,10 +1,10 @@
 <% resort, inches = @alerts.first %>
-POWDER ALERT: <%= resort.name %> is forecast <%= inches.round(1) %>" in the next 3 days.
+STORM ALERT: <%= resort.name %> is forecast <%= inches.round(1) %>" in the next 3 days.
 Snow report: https://snowway.app/resorts/<%= resort.slug %>
-Places to stay for the storm: <%= Affiliate.stay_link(resort, utm: "utm_source=email&utm_medium=powder_alert&utm_campaign=storm_stay") %>
-<% if @alerts.size > 1 %>
+
+<%= render "subscriber_mailer/storm_trip", trip: @trip %><% if @alerts.size > 1 %>
 Also getting snow:
-<% @alerts.drop(1).each do |r, amount| %>- <%= r.name %> (<%= r.state_province %>): <%= amount.round(1) %>"
+<% @alerts.drop(1).each do |r, amount| %>- <%= r.name %> (<%= r.state_province %><%= ", closed today" if r.weather_closure %>): <%= amount.round(1) %>"
 <% end %><% end %>
 Unsubscribe: <%= @unsubscribe_url %>
 <%= ENV.fetch("MAIL_POSTAL_ADDRESS", "Fast City LLC, 6705 W Highway 290, Suite 607 PMB 1096, Austin, TX 78735-8407") %>

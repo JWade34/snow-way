@@ -1,0 +1,24 @@
+<%# locals: (trip:) -%>
+<%# Rooms first (one button), then flights, tickets and gear as plain links. Closed for weather today: no booking links. -%>
+<% name = trip.resort.name %>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px;background:#ecfeff;border:1px solid #a5f3fc;border-radius:12px;">
+  <tr><td style="padding:18px;">
+    <% if trip.closure %>
+      <p style="margin:0;"><strong style="color:#0f172a;"><%= name %> is closed today for the storm.</strong> Check with the resort before you make plans.</p>
+    <% else %>
+      <p style="margin:0 0 4px;font-size:17px;font-weight:bold;color:#0f172a;">Make the trip: <%= name %></p>
+      <p style="margin:0 0 14px;color:#334155;">Lined up with the storm, <%= trip.dates %>. Book something you can cancel.</p>
+      <p style="margin:0 0 6px;"><a href="<%= trip.stay_url %>" style="display:block;background:#06b6d4;color:#0f172a;font-weight:bold;text-decoration:none;text-align:center;padding:13px 20px;border-radius:8px;">Find a room</a></p>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+        <% trip.links.each_with_index do |link, i| %>
+          <tr><td style="padding:11px 0;<%= "border-top:1px solid #a5f3fc;" if i.positive? %>"><a href="<%= link.url %>" style="color:#0e7490;font-weight:bold;"><%= link.label %></a> <span style="color:#475569;font-size:14px;"><%= link.note %></span></td></tr>
+        <% end %>
+      </table>
+      <p style="margin:6px 0 0;color:#64748b;font-size:12px;">SnowWay may earn a commission when you book or buy, at no extra cost to you.</p>
+    <% end %>
+  </td></tr>
+</table>
+<% if (nws = nws_point_forecast_url(trip.resort)) %>
+  <% road = storm_road_map(trip.resort) %>
+  <p style="margin:0 0 20px;font-size:14px;color:#334155;"><strong>Driving?</strong> Check the <a href="<%= nws %>" style="color:#0e7490;">weather service warnings</a><% if road %> and <a href="<%= road[1] %>" style="color:#0e7490;"><%= road[0] %></a> for chains and closures<% end %> before you go.</p>
+<% end %>
