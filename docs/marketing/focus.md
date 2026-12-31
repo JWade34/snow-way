@@ -6,11 +6,21 @@ else, as long as it passes the normal rules (guard, sources, UX gate, tests). Up
 <!-- RECOVERY START (owned by bin/google-recovery; the growth lead leaves this block alone) -->
 ## RECOVERY: today's one Google move (do this before anything below, except a wrong fact on a live page)
 **Fri 1/1: build the forecast scorecard as a proposal branch.** Push `claude/proposal-2027-01-01-forecast-scorecard`, not main.
-One page showing what we forecast against what the snow stations measured, from ForecastSnapshot and SnowObservation
-(production has rows since 12/10; use fixtures or seeded rows locally). By resort, 1, 3 and 5 days ahead, average miss in inches, and
-whether we ran high or low. Show how many days are behind each number and hide resorts with fewer than 10. Say plainly where we
-were wrong. No affiliate links on it. Tests, UX gate, and phone and desktop screenshots in docs/proposals/2027-01-01/.
-Done when Justin can look at the screenshots and say yes.
+One page, /forecast-scorecard, showing what we forecast against what the snow stations measured, from ForecastSnapshot and SnowObservation
+(production has rows since 12/10; use fixtures or seeded rows locally). By resort, 1, 3 and 5 days ahead (`lead_days`), average miss in
+inches, and whether we ran high or low. Show how many days are behind each number and hide any number with fewer than 10. Say plainly
+where we were wrong. No affiliate links on it.
+Get these right, or the scores will be wrong:
+- **SNOTEL rows have no `new_snow_in`.** New snow on day D is depth on D+1 minus depth on D, never below 0. Skip the day if either reading is
+  missing. Snow settles, so this undercounts and makes us look like we ran high. Say so on the page.
+- **NOAA rows are a morning reading of the past 24 hours,** so most of that snow fell the day before. Line the days up before
+  scoring, state the rule on the page, and test it. Keep the two station types apart, not in one average.
+- **Dry days flatter us.** Leave out days when both the forecast and the station were under 1 inch, and show how many were left out.
+- **Height:** score `snowfall_inches`, not the summit number, and say the station may sit lower or higher than the lifts.
+Seeded numbers are not real scores: mark the screenshots "sample data" and quote none of them anywhere. If too few resorts pass the
+10-day rule, the page says "not enough days yet".
+Tests, UX gate, and phone and desktop screenshots in docs/proposals/2027-01-01/.
+Done when the branch is pushed, tests are green, and Justin can look at the screenshots and say yes.
 Rules: no new pages on main, one change a day, no batches. Full runbook: docs/growth/google-recovery-agent.md.
 <!-- RECOVERY END -->
 

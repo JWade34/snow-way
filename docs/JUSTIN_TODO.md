@@ -21,8 +21,9 @@ Also waiting:
 
 <!-- RECOVERY START (owned by bin/google-recovery) -->
 ## Google recovery (updated daily)
-- [ ] Say yes to the 3 messages to Google, or post them yourself (docs/growth/google-recovery-2026-12.md, "Text to send").
-- [ ] Talk through 2 resorts you've ridden: what you'd tell a friend about each. Claude writes them up.
+**12/31:** Google has re-read 55 of our 293 main pages since the cleanup. Only the homepage got in. Next up: the forecast scorecard, for you to review.
+- [ ] **Post the Bluesky note to John Mueller (3 min).** Text is ready in docs/growth/recovery-outreach.md, #1. Paste the link back to Claude so the daily run can read replies. The other two messages are there too, if you have time. Skip any you already sent.
+- [ ] **Talk through 2 resorts you've ridden (10 min):** what you'd tell a friend about each. Claude writes them up.
 <!-- RECOVERY END -->
 
 ## Do now (highest payoff first)
