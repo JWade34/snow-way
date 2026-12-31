@@ -329,3 +329,51 @@ councils. 15. #29 podcasts. 16. #47 ski buses. 17. #27 Ski Moms. 18. #28 Women W
 
 **12/30 decisions:** the inline affiliate box stays for good (17 clicks in 7 days vs 10, 40 in 28 days, loop.json), test closed. Next affiliate test gets picked
 at Thursday's review. The winter town signup box stays, no more checks (45 visitors, 0 signups since 12/9). #44 (storm scorecard) needs the Palisades station checked first.
+
+## Push scorecard (Thursday review 12/31, the goal deadline)
+
+**137 of 1,000. Missed.** From 97 on 12/8: email 39 to 49, crew members 18 to 49 (many are alone in a new crew), iPhone first downloads 40 to 39 after two restatements. Sources: loop.json 05:30 MT
+12/31 (App Store data through 12/23), PostHog 342148, jm Gmail. Weekly visitor numbers are daily visitors added up, 12/24 to 12/30 vs 12/17 to 12/23.
+
+| Push | Started | Result (the number that decides it) | Call |
+|---|---|---|---|
+| **ChatGPT** | ongoing | 314 vs 193 (+63%) | **Keep.** Biggest source. #37 still waiting |
+| **Bing and its partners** | 12/10 | 165 vs 107. 1,166 pages indexed. URL submit is out of monthly quota | **Keep.** #32 matters more now |
+| **All visitors** | ongoing | 1,102 vs 807 (+37%) | Traffic grows |
+| **Email signups** | ongoing | 5 in 7 days, about 1 per 220 visitors. 4 of 5 from resort or pass pages | **Change:** the weak spot. #52 |
+| Storm alert box on pass pages | 12/28 | 1 signup (Donner Pass, day 2) | Keep, judge 1/11 |
+| Google recovery (293 pages) | 12/22 | Search Console: 1 click in 7 days. PostHog: 21 visitors vs 4. They disagree | Hold, next read 1/5 |
+| Press, storm-tied | 12/13 | 1 story (GV Wire), none since. The 12/28 batch: 0 replies in 3 days. 7 more went out 12/30, 0 replies or bounces after one day. gvwire.com sent 0 visitors in 7 days (6 before) | **Keep to the 1/4 check.** If the 12/28 batch still has 0 replies, propose 2 or 3 a week, storm days only |
+| Email to the list | ongoing | In 14 days 26 of 46 people opened at least one email. 1 click recorded in 21 days | **Change:** people read, nobody acts. #48 |
+| Crews | 12/8 | loop.json: 5 new crews in 7 days, 0 joins from links | Hold. Judge 14 days after the 12/22 builds go live |
+| iPhone | 12/8 | 0 new first downloads in the data we have (stuck at 12/23) | Keep. #49 |
+| ChatGPT ad ($25 a day) | 12/16 | Still no visit with an ad tag | **Pause unless Justin sees clicks**, #38 |
+| Affiliate, inline box | 12/16 | 16 clicks in 7 days vs 6 | Kept. Stay pages fell to 0 (15 before) |
+| Quality backlinks, AI citations | 12/3, 12/6 | No new check since 12/27 | Next Monday |
+
+## Proposed 2026-12-31 (Thursday review)
+
+| # | Idea | How it works | Evidence | Expected result (math) | Cost | Status |
+|---|---|---|---|---|---|---|
+| 48 | **One forward ask in the 1/7 Thursday report** | Last line: "Know someone who'd want this? Forward it, they can sign up here", with a tagged link. Goes with #40 (MLK crew ask), which missed today's report. | 26 of 46 people opened at least one email in 14 days, 1 click recorded in 21 days (PostHog). No data on forwards. | Test. Probably 0 to 3 signups from 49 people. Measure signups with utm_campaign=forward by 1/14, then keep or drop. | Claude writes it. Justin: 1 min to OK | proposed |
+| 49 | **App Store: nominate Presidents' Day, skip MLK (replaces #31)** | Apple now asks for 3 weeks on one page and 2 on another. MLK weekend is 16 days away, so it's likely too late. Presidents' Day (Mon 2/15) is 6 weeks out. Text is ready below. | "minimum lead time of 3 weeks" (https://developer.apple.com/help/app-store-connect/manage-featuring-nominations/nominate-your-app-for-featuring/) and "minimum of two weeks notice" (https://developer.apple.com/app-store/getting-featured), both read through search results 12/31. | No data. 1 nomination, measure first downloads that week vs the week before. | Justin: 10 min in App Store Connect by 1/15 | proposed |
+| 50 | **Ski carpool groups on Meetup** | One message each to 5 organizers: a free crew page for each carpool day, with who's in, passes and the snow for that date. Start with SnowPals (Bay Area to Tahoe), Reno Tahoe Ski Snowboard, a Denver Epic and Ikon carpool group and the Las Vegas carpool group. | They run rides by pass and resort, which is what a crew does. Reno Tahoe says it partners with other clubs (https://www.meetup.com/Reno-Tahoe-Ski-Snowboard-Meetup-Group). Meetup counts about 104,000 members in 134 US ski and snowboard groups (https://www.meetup.com/topics/skiing-and-snow-boarding/us, undated). All read through search results 12/31. | Reply rate: no data. Test: 5 messages by 1/15, measure crews made by 1/31. Stop if 0 replies. | Claude drafts. Justin: 10 min, sent from his Meetup account | proposed |
+| 51 | **"Is it open today?" on storm days** | A dated status for resorts closed by weather, from each resort's own page, on the Tahoe, resort and pass pages. Starts as the URGENT fix in focus.md, then becomes the routine for every big storm. | At least 7 Sierra resorts closed 12/30 and 3 have confirmed they stay closed 12/31, while our Tahoe page says 10 of 10 open. Donner Pass got 53 visitors in 7 days, 47 from ChatGPT. Visits for closure questions: no data. | Mostly trust. Measure ChatGPT visitors to Sierra pages the week after the next storm vs this week. | Claude, 1 session. Justin: 0 min | proposed; the correction itself needs no approval |
+| 52 | **Send readers of pages that never convert to the Powder Calendar page** | On 4 pages (Epic Day Pass, Ikon resorts, Big Bear, pass price dates), add one line after the short answer: "Free: when it really snows at your resort", linking to /powder-calendar. | /powder-calendar: 8 signups from 22 visitors in 28 days. Those 4 pages: 0 signups from about 165 visitors (PostHog). People who reach the calendar page already want it, so expect a much lower rate. | About 165 visitors x 5% click x 36% = about 3 signups in 28 days, vs 0 now. The 5% is a guess, so it's a test: 28 days, keep if 2 or more. | Claude, 1 routine session. Justin: OK on any `guard: approval` page | proposed |
+
+**Text for #49, ready to paste.** Name: "Presidents' Day powder with friends". Description: "SnowWay ranks 330 North American ski resorts by the snow in the forecast. For Presidents' Day weekend, friends can start
+a crew, add everyone's ski passes, and see which resorts they can all ride and where the snow is falling. Powder alerts tell them when a storm is coming. The forecast and crews are free."
+
+## A January goal for Justin to pick (numbers from 12/31)
+Suggested measure: **email subscribers**, because it's the one count we can check and write to. One-person crews made the old number look bigger than it was.
+Traffic now is about 150 visitors a day, or about 4,650 in January if it holds. We start from 49.
+- **Current rate** (about 0.5 signups per 100 visitors): +23, so about **72** by 1/31.
+- **Double the rate** (1 per 100, what we measured on 12/8): +46, so about **95** by 1/31.
+- **Suggestion: 95 by 1/31.** It needs a better signup rate, not more traffic. Keep iPhone first downloads as the second number.
+
+## Open opportunities, ranked 12/31 (people per hour of Justin's time)
+1. #37 pruned pages back to ChatGPT and Bing (1 min). 2. #52 calendar line on 4 pages (0 min). 3. #38 ChatGPT ad check or pause (5 min). 4. #40 MLK crew ask plus #48 forward ask, both in the 1/7 report (2 min).
+5. #43 app email offer (next build). 6. #32 IndexNow (0 min, Bing quota is used up). 7. #51 storm status. 8. #49 Presidents' Day nomination (10 min, by 1/15). 9. #44 storm scorecard (1/4, needs the Palisades station and
+Mountain High checked first). 10. #50 Meetup carpools. 11. #39 reporter storm list. 12. #46 Unofficial Networks and SnowBrains. 13. #45 New England Weather Guy. 14. #34 rating prompt. 15. #33 Canada press.
+16. #26 ski councils. 17. #29 podcasts. 18. #47 ski buses. 19. #27 Ski Moms. 20. #28 Women Who Ski. 21. #30 SkiTalk. 22. #41 Open-Meteo. 23. #21 Qwoted. 24. #22 Featured. 25. #25 ChatGPT app.
+Closed: #31 (replaced by #49). **Next affiliate test:** none until the storm pages are right.

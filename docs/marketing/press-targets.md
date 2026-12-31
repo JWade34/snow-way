@@ -38,7 +38,7 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 2 | Democrat & Chronicle | Rochester | /ski-resorts-near-rochester | open. 12/14 lead: Victoria E. Freile writes D&C snow stories (no printed email); Madison Scott's email is only on a 2025 Yahoo repost, so not used |
 | 3 | The Baltimore Sun / The Baltimore Banner | Baltimore | /ski-resorts-near-baltimore | drafted 12/14 (Sara Ruberg, Banner) |
 | 4 | Wisconsin State Journal / Isthmus | Madison | /ski-resorts-near-madison | drafted 12/14 (Barry Adams, WSJ) |
-| 5 | Richmond Times-Dispatch / Axios Richmond | Richmond | /ski-resorts-near-richmond | open. WMRA (Randi B. Hagi) drafted 12/29 with this page after the Virginia storm. RTD and Axios Richmond still not reachable by our tools |
+| 5 | Richmond Times-Dispatch / Axios Richmond | Richmond | /ski-resorts-near-richmond | open. WMRA (Randi B. Hagi) sent 12/30 with this page after the Virginia storm. RTD and Axios Richmond still not reachable by our tools |
 | 6 | MLive (Grand Rapids, outdoors) | Grand Rapids | /ski-resorts-near-grand-rapids | open. 12/15: mlive.com blocks our tools; needs a browser look |
 | 7 | CPR News (weather, outdoors) | Colorado | /ski-resorts/colorado | open. 12/15: cpr.org returns 403 to our tools. Ski stories 12/1, 12/9, 12/11; bylines need a browser |
 | 8 | Axios Denver | Colorado | /ski-resorts/colorado | open. 12/15: axios.com 403. John Frank or Alayna Alvarez; 12/4 "new at Colorado ski resorts" story. Email is on their author pages (browser) |
@@ -50,7 +50,7 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 14 | Sacramento Bee (outdoors) | Tahoe | /ski-resorts-near/sacramento | sent 12/22 (Daniel Hunt, wrote the 12/21 Sierra storm story) |
 | 15 | The Mammoth Times / Sierra Wave | Mammoth | /resorts/mammoth-mountain | sent 12/22 to The Sheet (Paige Fisher, editor). Mammoth Times and Sierra Wave still open |
 | 15b | GV Wire (Fresno) | China Peak | /resorts/china-peak | **Won 12/22:** Anthony Haddad published with our numbers. Thank-you drafted 12/23. ABC30 and KMPH print no reporter emails (KMPH desk: NewsDesk@kmph.com) |
-| 16 | LA Times (outdoors, Big Bear) | Southern California | /ski-resorts-near/los-angeles | drafted 12/29 (Ron Lin; link is /resorts/mammoth-mountain) |
+| 16 | LA Times (outdoors, Big Bear) | Southern California | /ski-resorts-near/los-angeles | sent 12/30 (Ron Lin; link is /resorts/mammoth-mountain) |
 | 17 | Durango Herald | Colorado | /resorts/purgatory | open |
 | 18 | Aspen Daily News | Colorado | /resorts/aspen-snowmass | open |
 | 19 | KING 5 Seattle (weather) | Washington | /ski-resorts/washington | sent 12/17 (Adam Claibon) |
@@ -95,7 +95,7 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 58 | Berkshire Eagle (Clarence Fanto) | Massachusetts | /ski-resorts-near/albany | open. The 12/24 draft was not sent and is out of date (storm forecast collapsed 12/25). Wait for a real storm |
 | 59 | The Union, Grass Valley (Nathan Levinson) | Tahoe | /ski-resorts/lake-tahoe | sent 12/28, 2 versions at once. No touch before 1/4 unless they reply |
 | 60 | South Tahoe Now (Paula Peterson) | Tahoe | /ski-resorts/lake-tahoe | open. 12/24: she wrote the 12/23 storm story, but only a story form was found, no email |
-| 61 | KRNV News 4 Reno (Matt Monroe, chief meteorologist) | Tahoe | /ski-resorts/lake-tahoe | mmonroe@krnv.com blocked 12/28. Drafted 12/29 to mattmonroe@krnv.com (in the station bio text) |
+| 61 | KRNV News 4 Reno (Matt Monroe, chief meteorologist) | Tahoe | /ski-resorts/lake-tahoe | mmonroe@krnv.com blocked 12/28. Sent 12/30 to mattmonroe@krnv.com (in the station bio text) |
 | 62 | San Francisco Chronicle (Anthony Edwards, meteorologist) | Tahoe | /ski-resorts/lake-tahoe | sent 12/28, 3 versions at once. No touch before 1/4 unless they reply |
 | 63 | Union Democrat, Sonora (Guy McCarthy) | California | /resorts/bear-valley | sent 12/28, 3 versions at once. No touch before 1/4 unless they reply |
 | 64 | Daily Freeman, Kingston (news@) | New York | /ski-resorts-near/albany | sent 12/28, 2 versions at once. No touch before 1/4 unless they reply |
@@ -112,13 +112,17 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 75 | The Mountain Times (Killington) | Vermont | /new-england | open. 12/27: emails hidden by Cloudflare; needs a browser look |
 | 76 | Calaveras Enterprise (Bear Valley) | California | /resorts/bear-valley | open. 12/27: the two contact links tried were 404; needs a browser look |
 | 77 | Moonshine Ink (Truckee) | Tahoe | none | closed. Alex Hoeft has now had 3 emails (12/3, 12/4, 12/28) |
-| 78 | Mercury News / Bay Area News Group (Paul Rogers) | Tahoe | /lake-tahoe-snow-totals | drafted 12/29 |
+| 78 | Mercury News / Bay Area News Group (Paul Rogers) | Tahoe | /lake-tahoe-snow-totals | sent 12/30 |
 | 79 | WHSV Harrisonburg and 29News Charlottesville | Virginia | /ski-resorts-near-richmond | open. newsroom@whsv.com and newsdesk@29news.com are printed on their contact pages (12/29). Wait to hear from WMRA or for the next Virginia storm |
 | 80 | WSET Lynchburg (Thomas Battle) | Virginia | /ski-resorts-near-richmond | open. Wrote the 12/28 Virginia snow totals story; no email printed on it |
-| 81 | KTVU Oakland (Zak Sos) | Tahoe | /lake-tahoe-snow-totals | drafted 12/30. Also printed: mark.tamayo@foxtv.com (weather), newstips@fox.com. Don't use them this storm |
-| 82 | KUNR Reno (Maria Palma, Lake Tahoe) | Tahoe | /lake-tahoe-snow-totals | drafted 12/30. Desk: news@kunr.org |
-| 83 | KVPR Fresno (Cresencio Rodriguez-Delgado) | China Peak | /where-is-it-snowing | drafted 12/30. Desk: news@kvpr.org |
+| 81 | KTVU Oakland (Zak Sos) | Tahoe | /lake-tahoe-snow-totals | sent 12/30. Also printed: mark.tamayo@foxtv.com (weather), newstips@fox.com. Don't use them this storm |
+| 82 | KUNR Reno (Maria Palma, Lake Tahoe) | Tahoe | /lake-tahoe-snow-totals | sent 12/30. Desk: news@kunr.org |
+| 83 | KVPR Fresno (Cresencio Rodriguez-Delgado) | China Peak | /where-is-it-snowing | sent 12/30. Desk: news@kvpr.org |
 | 84 | CapRadio Sacramento (Greg Micek) | Tahoe | /lake-tahoe-snow-totals | open. 12/30: wrote the 12/29 storm story; email hidden on his page, newsroom is form only |
+| 85 | FOX5 Las Vegas (Brittany Defran) | Lee Canyon | /snow-totals | drafted 12/31 |
+| 86 | 8 News Now Las Vegas (Tedd Florendo, weather) | Lee Canyon | /snow-totals | drafted 12/31 |
+| 87 | The Nevada Globe (editor@) | Nevada | /snow-totals | drafted 12/31 |
+| 88 | Big Bear Grizzly and Mountain News (Lake Arrowhead) | Southern California | none yet | open. publisher@bigbeargrizzly.net and editor@mountain-news.com are printed on their sites. Hold until our Mountain High forecast is fixed |
 | 38 | Wenatchee World | Washington | /resorts/stevens-pass | sent 12/16 (Nathan Eshelman, ncwlife.com address) |
 
 ## B. Pitched in November, no reply: one Globe-proof follow-up each
@@ -162,3 +166,4 @@ Not sent as of 12/28: all of the 12/27 drafts. **Change from 12/28: 5 press draf
 **Correction, 12/29:** all 30 drafts from 12/26, 12/27 and 12/28 were sent on Mon 12/28 (jm Sent). See the 12/28 "What really went out" row in outreach-tracker.md.
 Drafted 12/29: Ron Lin (LA Times), Randi B. Hagi (WMRA), Paul Rogers (Mercury News), Matt Monroe (KRNV, second address). All new to us or never reached.
 Not sent as of 12/30: all four 12/29 drafts. Drafted 12/30 (storm, measured totals): Zak Sos (KTVU), Maria Palma (KUNR), Cresencio Rodriguez-Delgado (KVPR). While resorts are closed, link /lake-tahoe-snow-totals, not /ski-resorts/lake-tahoe (it says they are open).
+Sent 12/30 (jm, 8:55 to 9:00 AM MT): all four 12/29 drafts and all three 12/30 drafts. Drafted 12/31 (Nevada storm): Brittany Defran (FOX5 Las Vegas), Tedd Florendo (8 News Now), Nevada Globe editor@. They link /snow-totals because it's measured snow. **Don't pitch a Southern California forecast** until Mountain High is fixed (focus.md URGENT).

@@ -1,24 +1,23 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 
-## Today (from the growth lead, Wed 12/30)
+## Today (from the growth lead, Thu 12/31)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-30.md).
-Goal: 136 of 1,000, flat (App Store data through 12/23). The deadline is tomorrow and we won't reach it.
-**Traffic:** 164 visitors Tuesday (ChatGPT 46). **Storm:** 18" measured in 24 hours at Boreal and Sugar Bowl. At least 7 Sierra resorts are closed today.
-- [ ] **Get the closure fix live (2 min).** Our Tahoe page says 10 of 10 resorts are open, but at least 6 of them, plus Bear Valley, say they're closed today. Open Claude Code and say "do the URGENT item in focus.md".
-- [ ] **Press (4 min).** Delete Tuesday's drafts to LA Times, Mercury News and KRNV (old numbers). Then send 4: KTVU, KUNR, KVPR, and Tuesday's WMRA one.
-- [ ] **#40 and #37: yes or no (2 min).** #40 is the MLK crew ask in tomorrow's email, so it needs a yes today. #37 shows the pruned pages to ChatGPT and Bing again, still hidden from Google.
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-31.md).
+Goal: 137 of 1,000 (App Store data through 12/23). The deadline is today and we missed it.
+**Traffic:** 139 visitors Wednesday, last 7 days up 37%. **Signups:** 5 in 7 days, that's the weak spot.
+- [ ] **Before 7:30 AM MT: hold the Thursday email and fix two facts (2 min).** It will say Mountain High leads with 54", but the weather service expects heavy rain there first, then about 12 to 20". Our Tahoe page also says 10 of 10 resorts are open while at least 3 say they're closed. Open Claude Code and say "do the URGENT item in focus.md, and hold the Thursday email until Mountain High is fixed". If it already went out, just ask for the fix.
+- [ ] **Send 3 press drafts (3 min):** FOX5 Las Vegas, 8 News Now, Nevada Globe.
+- [ ] **Pick a January goal, and yes or no to #37 (3 min).** Suggested: 95 email subscribers by 1/31 (we have 49). #37 shows the pruned pages to ChatGPT and Bing again, still hidden from Google.
 
 Also waiting:
-- [ ] **Search Console > Indexing > Pages (5 min).** Tell Claude the indexed count by day since 12/8 and the top "why not indexed" reasons. Only you can see this.
+- [ ] **New ideas #48 to #52, plus #32 to #34 and #43 to #47: approve or skip (5 min)** in docs/marketing/opportunities.md.
+- [ ] **#40, MLK crew ask:** missed today's email. Say yes by Wed 1/6 and it goes in the 1/7 one.
 - [ ] **#38: check the ChatGPT ad (5 min).** $25 a day since 12/16 and no tagged visit in PostHog. Pause it if it shows no clicks.
-- [ ] **#31, App Store nomination for MLK (15 min, by about 1/1).** Say yes and Claude drafts the text.
-- [ ] **New ideas #43 to #47, plus #32, #33 and #34: approve or skip (5 min)** in docs/marketing/opportunities.md.
-- [ ] **Pick a January goal.** At 3 a day we'd be near 240 people on 1/31. Claude brings the numbers Thursday.
-- [x] **Perplexity API credit.** Working again (hub alert, 12/29). The next weekly AI citation check can measure it.
+- [ ] **#49, App Store nomination for Presidents' Day (10 min, by 1/15).** Replaces MLK, which is likely too late for Apple. Text is in opportunities.md.
+- [ ] **Search Console > Indexing > Pages (5 min).** Tell Claude the indexed count by day since 12/8 and the top "why not indexed" reasons. Only you can see this.
 
 ## Do now (highest payoff first)
 - [ ] **Dictate your resort notes (works now, 12/22).** "Clean it up" runs on the OpenAI key already on Railway, so there is nothing to set up. Go to /admin/resorts, tick every resort you've ridden, open one, tap the mic on your phone keyboard and ramble. Clean it up turns it into your take and tips using only what you said. Read it, fix anything off, tick Publish, Save. These first-hand notes are the strongest proof of quality we can show Google. Start with places Google already shows us for: Mammoth, Jackson Hole, Vail, Park City, Breckenridge, the Tahoe resorts.
