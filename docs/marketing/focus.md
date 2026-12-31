@@ -19,7 +19,7 @@ Snow Summit is closer: we say 25.6", the weather service about 13 to 21" after 4
 compare with the weather service's snow total before it can lead a page or an email. If the two are far apart, show both, or say "mostly rain below X ft".
 (3) Until then, add a dated line on /resorts/mountain-high with the weather service forecast and its link.
 
-**B. Our Sierra pages still say "open" while resorts are closed.** At 5:20 AM MT /ski-resorts/lake-tahoe said "10 of 10 Lake Tahoe resorts SnowWay tracks are open".
+**B. Our Sierra pages say "open" again.** The 12/30 fix (859ac18) worked, but its closures covered 12/30 only and expired overnight. Today needs new dated entries. At 5:20 AM MT /ski-resorts/lake-tahoe said "10 of 10 Lake Tahoe resorts SnowWay tracks are open".
 Read early 12/31, from each resort's own page:
 - Palisades Tahoe: "mountain operations will remain closed December 31. Limited operations may be possible at Alpine" (https://www.palisadestahoe.com/mountain-information/mountain-report)
 - Sierra-at-Tahoe: closed Thu 12/31, "planning to reopen on Friday, January 1, conditions permitting" (https://www.sierraattahoe.com/weather-snow-report/)
@@ -28,8 +28,8 @@ Read early 12/31, from each resort's own page:
 - Planned to open today, recheck: Dodge Ridge (https://www.dodgeridge.com/), China Peak (https://www.skichinapeak.com/get-the-latest)
 - Not known for 12/31: Heavenly, Kirkwood, Northstar, Homewood, Mt. Rose. All but Homewood and Northstar were closed 12/30. Our tools can't read their pages.
 Highway 88 is closed on both sides of Kirkwood (Caltrans text on the Sierra-at-Tahoe report, 12:45 AM PT). A blizzard warning runs to 4 AM Saturday on the northern Sierra.
-**Fix, same as 12/30:** (a) a dated "closed today for the storm" status with its source link that expires by itself. (b) The Tahoe count and every "are open" list use it.
-(c) Hide the rooms and flights links in the big storm box while a resort is closed for weather, keep the warning and Caltrans links. (d) Recheck 1/1 and 1/2.
+**Fix:** (a) add 12/31 entries to `weather_closures` in db/resort_facts.yml for Palisades, Sierra-at-Tahoe and Bear Valley, plus any others that confirm this morning. Pages, counts and the
+storm box already follow it. (b) Recheck 1/1 and 1/2, and add an entry for each day a resort stays closed.
 OnTheSnow listed closed resorts as open on 12/30, so use the resorts' own pages. Check `guard` first; a winner page still needs Justin's OK.
 
 ## 00. The 12/15 prune also took us out of ChatGPT (new 12/24, WAITS ON JUSTIN'S OK, proposal 37)

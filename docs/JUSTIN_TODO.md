@@ -8,7 +8,7 @@ Last updated: 2026-12-31
 The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-31.md).
 Goal: 137 of 1,000 (App Store data through 12/23). The deadline is today and we missed it.
 **Traffic:** 139 visitors Wednesday, last 7 days up 37%. **Signups:** 5 in 7 days, that's the weak spot.
-- [ ] **Before 7:30 AM MT: hold the Thursday email and fix two facts (2 min).** It will say Mountain High leads with 54", but the weather service expects heavy rain there first, then about 12 to 20". Our Tahoe page also says 10 of 10 resorts are open while at least 3 say they're closed. Open Claude Code and say "do the URGENT item in focus.md, and hold the Thursday email until Mountain High is fixed". If it already went out, just ask for the fix.
+- [ ] **Before 7:30 AM MT: hold the Thursday email and fix two facts (2 min).** It will say Mountain High leads with 54", but the weather service expects heavy rain there first, then about 12 to 20". Our Tahoe page also says 10 of 10 resorts are open again: yesterday's closure fix covered 12/30 only, and at least 3 are closed today. Open Claude Code and say "do the URGENT item in focus.md, and hold the Thursday email until Mountain High is fixed". If it already went out, just ask for the fix.
 - [ ] **Send 3 press drafts (3 min):** FOX5 Las Vegas, 8 News Now, Nevada Globe.
 - [ ] **Pick a January goal, and yes or no to #37 (3 min).** Suggested: 95 email subscribers by 1/31 (we have 49). #37 shows the pruned pages to ChatGPT and Bing again, still hidden from Google.
 
