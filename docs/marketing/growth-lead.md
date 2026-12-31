@@ -107,7 +107,8 @@ New ideas to approve (review days): 3, in opportunities.md
 
 ## Files
 - `docs/marketing/goals.yml`: the goal and the daily numbers.
-- `docs/marketing/focus.md`: this week's priorities for the Monday loop and the daily content routine.
+- `docs/marketing/focus.md`: this week's priorities for the Monday loop and the daily content routine. Leave the RECOVERY block at the top
+  alone: bin/google-recovery owns it (docs/growth/google-recovery-agent.md). Keep Google recovery work there, not in #0.
 - `docs/marketing/opportunities.md`: every idea, its evidence, status (proposed, approved, testing, kept, dropped).
 - `docs/marketing/outreach-tracker.md`: everyone contacted, when, reply, next follow-up.
 - `docs/marketing/briefs/`: one brief per day.

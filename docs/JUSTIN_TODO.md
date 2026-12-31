@@ -19,6 +19,12 @@ Also waiting:
 - [ ] **#49, App Store nomination for Presidents' Day (10 min, by 1/15).** Replaces MLK, which is likely too late for Apple. Text is in opportunities.md.
 - [ ] **Search Console > Indexing > Pages (5 min).** Tell Claude the indexed count by day since 12/8 and the top "why not indexed" reasons. Only you can see this.
 
+<!-- RECOVERY START (owned by bin/google-recovery) -->
+## Google recovery (updated daily)
+- [ ] Say yes to the 3 messages to Google, or post them yourself (docs/growth/google-recovery-2026-12.md, "Text to send").
+- [ ] Talk through 2 resorts you've ridden: what you'd tell a friend about each. Claude writes them up.
+<!-- RECOVERY END -->
+
 ## Do now (highest payoff first)
 - [ ] **Google recovery: send the 3 messages to Google (20 min).** Search Console feedback, a post to John Mueller on Bluesky, a help community post. Text is in docs/growth/google-recovery-2026-12.md, "Plan from 12/31". Skip any you already sent.
 - [ ] **Dictate your resort notes (works now, 12/22).** "Clean it up" runs on the OpenAI key already on Railway, so there is nothing to set up. Go to /admin/resorts, tick every resort you've ridden, open one, tap the mic on your phone keyboard and ramble. Clean it up turns it into your take and tips using only what you said. Read it, fix anything off, tick Publish, Save. These first-hand notes are the strongest proof of quality we can show Google. Start with places Google already shows us for: Mammoth, Jackson Hole, Vail, Park City, Breckenridge, the Tahoe resorts.

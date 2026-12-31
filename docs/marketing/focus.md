@@ -3,6 +3,17 @@
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
 else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10. Daily note 12/23 in #0, #7, #10 and #13. Thursday review 12/24 in #00, #0, #1, #7, #10 and #13. Daily note 12/25 in #0 and #10. Daily note 12/26 in #0 and #10. Daily note 12/27 in #0 and #10. Monday review 12/28 in #00, #0, #1 and #10. Daily note 12/29 in #0, #1, #10 and #13. Daily note 12/30 in URGENT, #0, #1 and #10. Thursday review 12/31 in URGENT, #0, #1, #7 and #10.
 
+<!-- RECOVERY START (owned by bin/google-recovery; the growth lead leaves this block alone) -->
+## RECOVERY: today's one Google move (do this before anything below, except a wrong fact on a live page)
+**Fri 1/1: build the forecast scorecard as a proposal branch.** Push `claude/proposal-2027-01-01-forecast-scorecard`, not main.
+One page showing what we forecast against what the snow stations measured, from ForecastSnapshot and SnowObservation
+(production has rows since 12/10; use fixtures or seeded rows locally). By resort, 1, 3 and 5 days ahead, average miss in inches, and
+whether we ran high or low. Show how many days are behind each number and hide resorts with fewer than 10. Say plainly where we
+were wrong. No affiliate links on it. Tests, UX gate, and phone and desktop screenshots in docs/proposals/2027-01-01/.
+Done when Justin can look at the screenshots and say yes.
+Rules: no new pages on main, one change a day, no batches. Full runbook: docs/growth/google-recovery-agent.md.
+<!-- RECOVERY END -->
+
 ## Why
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
 a change that turns visitors into email signups or app installs is worth more than a new page this month.
