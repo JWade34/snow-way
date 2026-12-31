@@ -9,7 +9,7 @@
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "Article", "headline" => "Best ski resorts for beginners", "url" => absolute_url(beginner_resorts_path), "author" => author_schema,
-          "publisher" => { "@id" => "https://snowway.app/#organization" }, "dateModified" => Date.current.iso8601,
+          "publisher" => { "@id" => "https://snowway.app/#organization" }, "dateModified" => ContentDate.for(request.path).iso8601,
           "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
         breadcrumb_schema([ [ "Best Ski Resorts for Beginners", nil ] ]),
         { "@type" => "ItemList", "numberOfItems" => items.size, "itemListElement" => items.each_with_index.map { |i, n| { "@type" => "ListItem", "position" => n + 1, "name" => name.(i), "url" => absolute_url(resort_path(@resorts[i["slug"]])) } } },
@@ -21,7 +21,7 @@
   <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
     <%= render "shared/breadcrumbs", crumbs: [ [ "Best Ski Resorts for Beginners", nil ] ] %>
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Best ski resorts for beginners</h1>
-    <%= render "shared/byline", date: Date.current %>
+    <%= render "shared/byline", date: ContentDate.for(request.path), forecast: true %>
     <section class="tldr mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed"><%= answer %></p>
     </section>

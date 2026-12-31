@@ -32,7 +32,7 @@
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "Article", "headline" => "Best ski resorts in #{b.name} (#{year})", "url" => absolute_url(b.path), "author" => author_schema,
-          "publisher" => { "@id" => "https://snowway.app/#organization" }, "dateModified" => Date.current.iso8601,
+          "publisher" => { "@id" => "https://snowway.app/#organization" }, "dateModified" => ContentDate.for(request.path).iso8601,
           "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
         breadcrumb_schema([ [ "Best Ski Resorts in #{b.name}", nil ] ]),
         { "@type" => "ItemList", "numberOfItems" => top.size, "itemListElement" => top.each_with_index.map { |(r, _, _), i| { "@type" => "ListItem", "position" => i + 1, "name" => r.name, "url" => absolute_url(resort_path(r)) } } },
@@ -44,7 +44,7 @@
   <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
     <%= render "shared/breadcrumbs", crumbs: [ [ "Best Ski Resorts in #{b.name}".sub("in the East Coast", "on the East Coast"), nil ] ] %>
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= "Best ski resorts in #{b.name}".sub("in the East Coast", "on the East Coast") %> (<%= year %>)</h1>
-    <%= render "shared/byline", date: Date.current %>
+    <%= render "shared/byline", date: ContentDate.for(request.path), forecast: true %>
     <section class="tldr mb-3 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed"><%= answer.sub("in the East Coast", "on the East Coast") %></p>
     </section>

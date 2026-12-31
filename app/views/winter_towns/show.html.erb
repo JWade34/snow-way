@@ -21,7 +21,7 @@
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "Article", "headline" => "#{t.title}", "url" => absolute_url(winter_town_path(t)),
           "author" => author_schema, "publisher" => { "@id" => "https://snowway.app/#organization" }, "isPartOf" => { "@id" => "https://snowway.app/#website" },
-          "dateModified" => Date.current.iso8601, "citation" => t.sources.map { |s| s["url"] },
+          "dateModified" => ContentDate.for(request.path).iso8601, "citation" => t.sources.map { |s| s["url"] },
           "about" => { "@type" => "Place", "name" => t.place },
           "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
         breadcrumb_schema([ [ r.name, resort_path(r) ], [ t.title, nil ] ]),
@@ -35,7 +35,7 @@
   <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
     <%= render "shared/breadcrumbs", crumbs: [ [ r.name, resort_path(r) ], [ "Things to do in winter", nil ] ] %>
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= t.title %></h1>
-    <%= render "shared/byline", date: Date.current %>
+    <%= render "shared/byline", date: ContentDate.for(request.path), forecast: true %>
     <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed"><%= answer %></p>
     </section>

@@ -28,7 +28,7 @@
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "Article", "headline" => "Best places to ski in #{m.name} #{m.year}", "url" => absolute_url(ski_month_path(m)),
           "author" => author_schema, "publisher" => { "@id" => "https://snowway.app/#organization" }, "isPartOf" => { "@id" => "https://snowway.app/#website" },
-          "dateModified" => Date.current.iso8601, "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
+          "dateModified" => ContentDate.for(request.path).iso8601, "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
         breadcrumb_schema([ [ "Best Places to Ski in #{m.name}", nil ] ]),
         { "@type" => "ItemList", "name" => "Best places to ski in #{m.name}", "numberOfItems" => top.size,
           "itemListElement" => top.each_with_index.map { |(r, _), i| { "@type" => "ListItem", "position" => i + 1, "name" => r.name, "url" => absolute_url(resort_path(r)) } } },
@@ -46,7 +46,7 @@
   <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
     <%= render "shared/breadcrumbs", crumbs: [ [ "Best Places to Ski in #{m.name}", nil ] ] %>
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Best places to ski in <%= m.name %> <%= m.year %> for powder</h1>
-    <%= render "shared/byline", date: Date.current %>
+    <%= render "shared/byline", date: ContentDate.for(request.path) %>
     <nav class="flex flex-wrap gap-2 mb-5 text-sm" aria-label="Other months">
       <% SkiMonth.all.each do |x| %>
         <%= link_to x.name, ski_month_path(x), class: "px-3 py-1 rounded-full border #{x.slug == m.slug ? "bg-cyan-500 text-slate-900 border-cyan-500 font-bold" : "border-slate-600 hover:border-cyan-400"}", "aria-current": (x.slug == m.slug ? "page" : nil) %>

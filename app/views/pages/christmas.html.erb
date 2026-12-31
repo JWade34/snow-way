@@ -19,7 +19,7 @@
 <% content_for(:head) do %>
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "Article", "headline" => "Best ski resorts for Christmas #{year}", "url" => absolute_url(christmas_skiing_path), "author" => author_schema,
-          "publisher" => { "@id" => "https://snowway.app/#organization" }, "dateModified" => Date.current.iso8601,
+          "publisher" => { "@id" => "https://snowway.app/#organization" }, "dateModified" => ContentDate.for(request.path).iso8601,
           "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
         breadcrumb_schema([ [ "Best Ski Resorts for Christmas", nil ] ]), faq_schema(faqs),
         ({ "@type" => "ItemList", "name" => "Ski resorts most likely to have 2 feet of snow on Christmas Day",
@@ -34,7 +34,7 @@
   <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
     <%= render "shared/breadcrumbs", crumbs: [ [ "Best Ski Resorts for Christmas", nil ] ] %>
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3">Best ski resorts for Christmas <%= year %></h1>
-    <%= render "shared/byline", date: Date.current %>
+    <%= render "shared/byline", date: ContentDate.for(request.path) %>
     <section class="tldr mb-8 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed"><strong>SnowWay's short answer:</strong> <%= faqs.first[:answer] %></p>
       <% if best %><p class="text-slate-300 leading-relaxed mt-3">For the deepest snow on Christmas Day itself, <%= best.resort.name %> leads: 2 feet or more on the ground in <%= best.deep %>% of the last <%= best.years %> Christmases.</p><% end %>

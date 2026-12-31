@@ -29,7 +29,7 @@
   <%= json_ld({ "@context" => "https://schema.org", "@graph" => [
         { "@type" => "Article", "headline" => "#{pg.title}: drive time, shuttles and winter driving", "url" => absolute_url(trip_route_path(pg)),
           "author" => author_schema, "publisher" => { "@id" => "https://snowway.app/#organization" }, "isPartOf" => { "@id" => "https://snowway.app/#website" },
-          "dateModified" => Date.current.iso8601, "citation" => pg.sources.map { |s| s["url"] },
+          "dateModified" => ContentDate.for(request.path).iso8601, "citation" => pg.sources.map { |s| s["url"] },
           "about" => pg.resorts.map { |x| { "@type" => "SkiResort", "name" => x.name, "url" => absolute_url(resort_path(x)) } },
           "speakable" => { "@type" => "SpeakableSpecification", "cssSelector" => [ "h1", ".tldr" ] } },
         breadcrumb_schema([ [ "Getting There", "/getting-there" ], [ pg.title, nil ] ]),
@@ -42,7 +42,7 @@
   <main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
     <%= render "shared/breadcrumbs", crumbs: [ [ "Getting There", trip_routes_path ], [ pg.title, nil ] ] %>
     <h1 class="text-3xl md:text-4xl font-extrabold mb-3"><%= pg.title %>: drive time, shuttles and winter driving</h1>
-    <%= render "shared/byline", date: Date.current %>
+    <%= render "shared/byline", date: ContentDate.for(request.path) %>
     <section class="tldr mb-6 bg-slate-800/40 border border-slate-700 rounded-xl p-5">
       <p class="text-slate-200 leading-relaxed"><%= answer %></p>
     </section>
