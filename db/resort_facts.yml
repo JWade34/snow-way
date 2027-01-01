@@ -23,6 +23,7 @@ hub_openings_checked_on:
 # expires by itself after it. Pages then show "closed today" instead of "open", drop it from open counts and lists,
 # and hide the room and flight links in the big storm box. Add only from the resort's own page, read that day.
 # 12/30 entries read 2026-12-30 (morning, Pacific) on each source page. 12/31 entries read 2026-12-31 about 5 AM PT.
+# 1/1 entries read 2027-01-01 about 5 AM PT.
 # forecast_checks: a dated outside forecast shown next to our own when the two are far apart (focus.md 12/31).
 # Each entry shows from its "from" date through its "through" date, then expires by itself.
 weather_closures:
@@ -39,6 +40,9 @@ weather_closures:
       source: https://www.sierraattahoe.com/weather-snow-report/
     - date: 2026-12-31
       note: "Sierra-At-Tahoe will be closed Thursday, December 31 for snow removal, hazard mitigation and mountain preparation needed to reopen. We are planning to reopen on Friday, January 1, conditions permitting."
+      source: https://www.sierraattahoe.com/weather-snow-report/
+    - date: 2027-01-01
+      note: "Sierra-At-Tahoe will be closed through Friday, January 1 for snow removal, hazard mitigation and mountain preparation needed to reopen. We are planning to reopen on Saturday, January 2, conditions permitting."
       source: https://www.sierraattahoe.com/weather-snow-report/
   sugar-bowl:
     - date: 2026-12-30
@@ -63,12 +67,20 @@ weather_closures:
     - date: 2026-12-31
       note: "Bear Valley To Remain Closed Thursday, Open New Year's Day."
       source: https://www.bearvalley.com/the-latest
+  mountain-high:
+    - date: 2027-01-01
+      note: "Temporarily closed. It's snowing. Reopening Sat, Jan 2nd, with more than a foot of fresh snow possible."
+      source: https://mthigh.com/site
 forecast_checks:
   mountain-high:
     - from: 2026-12-31
-      through: 2027-01-01
+      through: 2026-12-31
       note: "National Weather Service forecast for about 7,200 ft (issued 2:01 AM PT, Dec 31): rain first, 2 to 3 inches Thursday and more than 4 inches Thursday night, then 5 to 9 inches of snow on New Year's Day and 7 to 11 inches Friday night. That is about 12 to 20 inches of snow. Our model total above may count some of that rain as snow."
       source: https://api.weather.gov/gridpoints/LOX/177,56/forecast
+    - from: 2027-01-01
+      through: 2027-01-02
+      note: "National Weather Service forecast for about 6,900 ft (updated 2:52 AM PT, Jan 1): rain overnight, 1 to 2 inches, then rain turning to snow after 4 PM on New Year's Day with 5 to 9 inches, and 7 to 11 inches more Friday night. That is about 12 to 20 inches of snow, all of it falling from the afternoon of Jan 1. The resort is closed Jan 1 and plans to reopen Jan 2. Our model numbers above may count some of the rain as snow."
+      source: https://api.weather.gov/gridpoints/LOX/178,56/forecast
 passes:
   epic:
     adult_price_usd: 1245
