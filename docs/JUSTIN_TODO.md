@@ -1,22 +1,22 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2026-12-31
+Last updated: 2027-01-01
 
-## Today (from the growth lead, Thu 12/31)
+## Today (from the growth lead, Fri 1/1)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2026-12-31.md).
-Goal: 137 of 1,000 (App Store data through 12/23). The deadline is today and we missed it.
-**Traffic:** 139 visitors Wednesday, last 7 days up 37%. **Signups:** 5 in 7 days, that's the weak spot.
-- [ ] **Before 7:30 AM MT: hold the Thursday email and fix two facts (2 min).** It will say Mountain High leads with 54", but the weather service expects heavy rain there first, then about 12 to 20". Our Tahoe page also says 10 of 10 resorts are open again: yesterday's closure fix covered 12/30 only, and at least 3 are closed today. Open Claude Code and say "do the URGENT item in focus.md, and hold the Thursday email until Mountain High is fixed". If it already went out, just ask for the fix.
-- [ ] **Send 3 press drafts (3 min):** FOX5 Las Vegas, 8 News Now, Nevada Globe.
-- [ ] **Pick a January goal, and yes or no to #37 (3 min).** Suggested: 95 email subscribers by 1/31 (we have 49). #37 shows the pruned pages to ChatGPT and Bing again, still hidden from Google.
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2027-01-01.md).
+Count: 139 people, 51 of them email (App Store data through 12/23). The 1,000 goal closed 12/31 at 137.
+**Traffic:** 118 visitors Thursday, last 7 days up 31%. **Signups:** 6 new email subscribers in 7 days.
+- [ ] **Fix two closed resorts we call open (2 min).** Sierra-at-Tahoe and Mountain High are closed today, and our Tahoe page says 10 of 10 are open. Open Claude Code and say "do the URGENT item in focus.md".
+- [ ] **Send 3 press drafts this morning (3 min):** TownLift, Park Record, Salt Lake Tribune. They quote 4 AM snow readings, so they go stale.
+- [ ] **Pick a January goal, and yes or no to #37 (3 min).** Suggested: 95 email subscribers by 1/31 (we have 51). #37 shows the pruned pages to ChatGPT and Bing again, still hidden from Google.
 
 Also waiting:
 - [ ] **New ideas #48 to #52, plus #32 to #34 and #43 to #47: approve or skip (5 min)** in docs/marketing/opportunities.md.
-- [ ] **#40, MLK crew ask:** missed today's email. Say yes by Wed 1/6 and it goes in the 1/7 one.
+- [ ] **#40, MLK crew ask:** say yes by Wed 1/6 and it goes in the 1/7 email.
 - [ ] **ChatGPT ad: decide whether to launch it.** Justin doesn't think it was ever turned on (12/28), and no visit carries an ad tag.
-- [ ] **#49, App Store nomination for Presidents' Day (10 min, by 1/15).** Replaces MLK, which is likely too late for Apple. Text is in opportunities.md.
+- [ ] **#49, App Store nomination for Presidents' Day (10 min, by 1/15).** Text is in opportunities.md.
 - [ ] **Search Console > Indexing > Pages (5 min).** Tell Claude the indexed count by day since 12/8 and the top "why not indexed" reasons. Only you can see this.
 
 <!-- RECOVERY START (owned by bin/google-recovery) -->
