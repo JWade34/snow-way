@@ -17,6 +17,11 @@ Get these right, or the scores will be wrong:
   scoring, state the rule on the page, and test it. Keep the two station types apart, not in one average.
 - **Dry days flatter us.** Leave out days when both the forecast and the station were under 1 inch, and show how many were left out.
 - **Height:** score `snowfall_inches`, not the summit number, and say the station may sit lower or higher than the lifts.
+- **Don't copy the day rule in PassSnowTally.** It counts a SNOTEL gain on the later date. That is fine for a month total, but one day off here.
+- **Whose forecast:** our numbers come from Open-Meteo, as /about says. Say the page scores the forecast SnowWay shows, and name the source.
+**Lead with an all-resorts table** (added 1/1): one average miss per station type, at 1, 3 and 5 days ahead, with the count of resort-days
+behind it. Snapshots start 12/10, so a 5-day score has at most about 17 days per resort before dry days come out, and many
+resorts won't reach 10 yet. Say that nearby resorts share storms, so resort-days are not all separate tests. Resort rows go below it.
 Seeded numbers are not real scores: mark the screenshots "sample data" and quote none of them anywhere. If too few resorts pass the
 10-day rule, the page says "not enough days yet".
 Tests, UX gate, and phone and desktop screenshots in docs/proposals/2027-01-01/.

@@ -1,5 +1,27 @@
 # Google recovery log (newest first)
 
+## 2027-01-01 (numbers read 4:45 AM MT; all page checks are from 12/31)
+- **No new page numbers today.** The 3:30 AM MT check got 0 pages: "Rate limit exceeded". The 1/1 row in recovery-numbers.tsv is a copy
+  of 12/31, not a flat day. Latest known: 21 of 293 core pages indexed, 55 re-read, 1 of those accepted (the homepage), 54 refused.
+  Hidden: 115 of 736 still indexed, 5 re-read.
+- **Why it failed:** Google allows 2,000 checks a day per site (developers.google.com/webmaster-tools/limits). Likely cause, not confirmed: the
+  12/31 checks used up the allowance. The job also skips pages checked in the last 20 hours, so it would have
+  rechecked none of the pages on file this morning even without the limit. The 1/2 run should recheck them all. If it also gets 0, that is a real fault (queue 1c).
+- **Hidden-page list:** still no send recorded, and that is not a fault yet. This corrects the 12/31 note: these numbers are read at 4:45 AM MT and the
+  send runs at 5:15. /sitemap-removed.xml loads and is dated 12/22. If it is blank on 1/2, it is a fault.
+- **Clicks and impressions:** data still runs through 12/30, so nothing new: 1 click and 101 impressions in 7 days, against 0 and 106.
+- **Also seen:** linking sites fell from 83 (12/20) to 17 (12/27), while quality ones rose from 8 to 11. Cause not known. It could be spam links dropping
+  out or a change in the data provider's count. Compare with the next Sunday check. Bing's direct page submission has no monthly allowance left and sent 0 on 12/31.
+- **Scorecard:** not built yet. The content routine starts after this run, and /forecast-scorecard is a 404, as expected.
+- **Advice, new:** John Mueller (Google), LinkedIn, 1/1, about someone else's article: "Don't be afraid to use AI, but don't position it as not using AI",
+  and disclosing it "might make people feel less like they're getting taken for a ride"
+  (seroundtable.com/google-john-mueller-new-years-day-42883.html). This is about readers' trust, not ranking. Our /about page already says AI helps
+  draft many guides and resort write-ups, so no change needed.
+- **Updates:** Google's status page lists the January 2027 core update as announced 12/16, with no sign that it has started. The December
+  core and spam updates are finished (status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history). No new documented recovery found.
+- **Today's move:** queue #1, the forecast scorecard, as a proposal branch. Added to the brief: lead with an all-resorts table, because many
+  single resorts won't have 10 scored days yet; name Open-Meteo as the source; don't reuse PassSnowTally's day rule.
+
 ## 2026-12-31 (first daily run; numbers from 11:46 AM MT)
 - **Core pages:** 21 of 293 indexed. Google has re-read 55 since the cleanup: the homepage is indexed, the other 54 were refused.
   The other 20 indexed pages are copies from before the cleanup, so that number could still fall as Google re-reads them.

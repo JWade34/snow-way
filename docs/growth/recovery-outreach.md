@@ -9,9 +9,10 @@ daily run can read replies.
 | Search Central Help Community | not known to be posted | |
 | Search Console ranking feedback | not known to be sent | |
 
-No replies to read yet: no public link is on file.
+No replies to read yet: no public link is on file (checked 1/1).
+Mueller was answering questions on LinkedIn on 1/1 (seroundtable.com/google-john-mueller-new-years-day-42883.html).
 
-## Ready to post (numbers from 12/31)
+## Ready to post (numbers from 12/31, still the newest on 1/1)
 
 **1. Bluesky, to John Mueller (fits the 300-character limit)**
 > Hi John. My ski forecast site snowway.app fell from ~10k impressions a day to near zero on Dec 12. My mistake: ~500 template pages in a week. On Dec 22 I noindexed ~750 and rewrote many of the rest. Of 55 core pages re-read since, only the homepage is indexed. What looks weakest to you?

@@ -21,8 +21,8 @@ Also waiting:
 
 <!-- RECOVERY START (owned by bin/google-recovery) -->
 ## Google recovery (updated daily)
-**12/31:** Google has re-read 55 of our 293 main pages since the cleanup. Only the homepage got in. Next up: the forecast scorecard, for you to review.
-- [ ] **Post the Bluesky note to John Mueller (3 min).** Text is ready in docs/growth/recovery-outreach.md, #1. Paste the link back to Claude so the daily run can read replies. The other two messages are there too, if you have time. Skip any you already sent.
+**1/1:** No new Google numbers: last night's page check hit Google's rate limit. The latest is still 12/31: 55 of our 293 main pages re-read since the cleanup, and only the homepage got in. Today's move: the forecast scorecard, built on a branch for you to review.
+- [ ] **Post the Bluesky note to John Mueller (3 min).** Mueller is answering questions over the holiday, so today is a good day. Text is ready in docs/growth/recovery-outreach.md, #1. Paste the link back to Claude so the daily run can read replies. The other two messages are there too, if you have time. Skip any you already sent.
 - [ ] **Talk through 2 resorts you've ridden (10 min):** what you'd tell a friend about each. Claude writes them up.
 <!-- RECOVERY END -->
 
