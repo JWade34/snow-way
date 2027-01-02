@@ -25,6 +25,26 @@ class ResortSummaryTest < ActiveSupport::TestCase
     assert_includes answer, "Already fallen: 2.0\" of new snow in the last 48 hours"
   end
 
+  # 2027-01-02: Mountain High (no station) showed 24.8" "new snow in the last 24 hours" from the model, over a storm the
+  # resort reported as about 1". Without a station, modelled past snow is not shown as snow that fell.
+  test "a resort with no snow station gets no modelled new snow" do
+    breck = resorts(:breckenridge)
+    assert_not breck.snow_station?
+    assert resorts(:vail).snow_station?
+    (1..7).each { |d| breck.snow_forecasts.create!(forecast_date: Date.current - d, snowfall_inches: 24.8) }
+    summary = ResortSummary.new(breck.reload)
+    assert_not summary.past_snow?
+    assert_equal 0.0, summary.last_24h
+    assert_equal 0.0, summary.recent
+    assert_nil summary.last_7_days
+    assert_not_includes summary.answer, "Already fallen"
+    assert_not_includes summary.snow_report_today, "new snow in the last 24 hours"
+    assert_not_includes summary.snow_report_answer, "24.8"
+    assert_not Resort.recent_totals.key?(breck.id)
+    assert_equal 0.0, breck.recent_snowfall_48h
+    assert_in_delta 2.0, Resort.recent_totals[resorts(:vail).id]
+  end
+
   test "answer says whether the resort is open, delayed or scheduled" do
     resort = resorts(:vail)
     resort.update!(opening_date: Date.current - 5, opening_status: "opened")

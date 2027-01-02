@@ -150,7 +150,7 @@
               <th scope="row" class="px-3 py-2 text-left font-semibold"><%= link_to r.name, resort_path(r), class: "hover:text-cyan-300 underline underline-offset-2 hover:text-cyan-200" %></th>
               <td class="px-3 py-2 text-right font-bold"><%= link_to inches(@totals.fetch(r.id, 0.0)), weather_resort_path(r), class: "text-cyan-300 underline underline-offset-2 decoration-cyan-300/40 hover:text-cyan-200", title: "#{r.name} 7-day weather" %></td>
               <td class="px-3 py-2 text-right text-slate-200"><%= inches(@totals_14.fetch(r.id, 0.0)) %></td>
-              <td class="px-3 py-2 text-right text-amber-300"><%= inches(@recent.fetch(r.id, 0.0)) %></td>
+              <td class="px-3 py-2 text-right text-amber-300"><%= recent_cell(@recent, r) %></td>
               <td class="px-3 py-2 text-right text-slate-300 hidden sm:table-cell"><%= number_with_delimiter(r.elevation_summit) %> ft</td>
               <td class="px-3 py-2 text-right text-slate-300 hidden md:table-cell"><%= number_with_delimiter(r.vertical_drop) %> ft</td>
               <td class="px-3 py-2 text-slate-300 hidden sm:table-cell"><%= r.nearest_airport_code %></td>

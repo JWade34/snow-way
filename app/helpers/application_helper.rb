@@ -66,6 +66,11 @@ end
     "#{value.to_f.round(1)}\""
   end
 
+  # A "48h" table cell from Resort.recent_totals: a dash for resorts with no snow station, which get no number there.
+  def recent_cell(recent, resort)
+    recent.key?(resort.id) ? inches(recent[resort.id]) : "–"
+  end
+
   def updated_label(time)
     return unless time
     tag.time(time.in_time_zone("America/Denver").strftime("%b %-d, %Y at %-l:%M %p MT"), datetime: time.iso8601)

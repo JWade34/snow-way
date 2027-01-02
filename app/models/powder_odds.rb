@@ -68,6 +68,11 @@ module PowderOdds
     st if st.is_a?(Hash) && USABLE.include?(st["quality"]) && measured_data.dig("resorts", resort.slug)
   end
 
+  # Slugs of resorts with an approved SNOTEL station (the ones MeasuredSnow reads).
+  def station_slugs
+    stations.select { |slug, st| st.is_a?(Hash) && USABLE.include?(st["quality"]) && measured_data.dig("resorts", slug) }.keys
+  end
+
   # Measured odds in season order, or nil when the resort has no approved station.
   def measured(resort)
     station(resort) or return

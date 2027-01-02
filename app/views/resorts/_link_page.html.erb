@@ -12,7 +12,7 @@
 <% bits = [] %>
 <% bits << "#{r.name} #{status[:label] == "Open" ? "is open for the season" : status[:detail].downcase.sub("scheduled opening day", "is scheduled to open #{r.opening_date.strftime("%b %-d")}")}." if status %>
 <% bits << "Snow on the ground at the #{depth_station["name"]} station: #{r.snow_depth_in} inches (#{r.snow_depth_on.strftime("%b %-d")})." if depth_station %>
-<% bits << "New snow in the last 48 hours: #{inches(s.recent)}. Next 7 days: #{inches(s.total)}." if s.has_forecast? %>
+<% bits << "#{s.past_snow? ? "New snow in the last 48 hours: #{inches(s.recent)}. " : ""}Next 7 days: #{inches(s.total)}." if s.has_forecast? %>
 <% answer = (cams ? "#{r.name}'s live webcams are on the resort's official site (link below). " : "The official #{r.name} trail map is on the resort's website (link below). ") + bits.join(" ") %>
 <% faqs = [] %>
 <% if cams %>
@@ -48,7 +48,7 @@
       <section class="mb-8" aria-labelledby="now-heading">
         <h2 id="now-heading" class="text-xl font-bold mb-3"><%= r.name %> conditions today</h2>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-3 text-center"><p class="text-xl font-bold text-amber-300"><%= inches(s.recent) %></p><p class="text-slate-400 text-xs">New snow, 48h</p></div>
+          <% if s.past_snow? %><div class="bg-slate-800/50 border border-slate-700 rounded-xl p-3 text-center"><p class="text-xl font-bold text-amber-300"><%= inches(s.recent) %></p><p class="text-slate-400 text-xs">New snow, 48h</p></div><% end %>
           <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-3 text-center"><p class="text-xl font-bold text-cyan-300"><%= inches(s.total) %></p><p class="text-slate-400 text-xs">Next 7 days</p></div>
           <% if depth_station %><div class="bg-slate-800/50 border border-slate-700 rounded-xl p-3 text-center"><p class="text-xl font-bold"><%= r.snow_depth_in %>"</p><p class="text-slate-400 text-xs">On the ground (station)</p></div><% end %>
           <% if s.conditions? %><div class="bg-slate-800/50 border border-slate-700 rounded-xl p-3 text-center"><p class="text-xl font-bold"><%= r.current_temp_f %>°F</p><p class="text-slate-400 text-xs">Mid-mountain now</p></div><% end %>

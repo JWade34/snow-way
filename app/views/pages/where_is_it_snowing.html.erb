@@ -46,7 +46,7 @@
     <h2 class="text-xl font-bold mb-4">Most snow in the next 7 days</h2>
     <div class="mb-10">
       <%= render "shared/snow_table", resorts: @ranked.first(15), totals: @totals, caption: "Top 15 ski resorts by 7-day forecast snowfall",
-            extra: ->(r) { inches(@recent.fetch(r.id, 0.0)) }, extra_label: "Last 48h" %>
+            extra: ->(r) { recent_cell(@recent, r) }, extra_label: "Last 48h" %>
     </div>
 
     <%= render "shared/gear_strip", pick: GearPicks.warm, placement: "snowing_gear" %>
@@ -67,11 +67,12 @@
 
     <% if @fresh.any? %>
       <h2 class="text-xl font-bold mb-4">Fresh snow in the last 48 hours</h2>
-      <ul class="flex flex-wrap gap-2 mb-10">
+      <ul class="flex flex-wrap gap-2 mb-3">
         <% @fresh.first(12).each do |resort| %>
           <li><%= link_to resort_path(resort), class: "inline-flex gap-2 bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-2 text-sm hover:border-amber-400" do %><span class="font-semibold"><%= resort.name %></span><span class="text-amber-300 font-bold"><%= inches(@recent[resort.id]) %></span><% end %></li>
         <% end %>
       </ul>
+      <p class="text-slate-400 text-xs mb-10">Resorts with a snow station only. Where we have no station, the weather model can call rain snow, so we leave those resorts off this list.</p>
     <% end %>
 
     <%= render "shared/page_note" %>
@@ -87,7 +88,7 @@
     </p>
     <div class="mb-4">
       <%= render "shared/snow_table", resorts: @abroad.first(10), totals: @totals, caption: "International ski resorts by 7-day forecast snowfall",
-            extra: ->(r) { inches(@recent.fetch(r.id, 0.0)) }, extra_label: "Last 48h" %>
+            extra: ->(r) { recent_cell(@recent, r) }, extra_label: "Last 48h" %>
     </div>
     <p class="text-sm text-slate-400 mb-10">Browse <%= link_to "Japan", region_path("japan"), class: "text-cyan-300 underline underline-offset-2" %>, <%= link_to "the Alps", region_path("the-alps"), class: "text-cyan-300 underline underline-offset-2" %>, <%= link_to "South America", region_path("south-america"), class: "text-cyan-300 underline underline-offset-2" %>, or the <%= link_to "Southern Hemisphere", region_path("southern-hemisphere"), class: "text-cyan-300 underline underline-offset-2" %>.</p>
 

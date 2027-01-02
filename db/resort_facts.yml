@@ -78,7 +78,7 @@ forecast_checks:
       note: "National Weather Service forecast for about 7,200 ft (issued 2:01 AM PT, Dec 31): rain first, 2 to 3 inches Thursday and more than 4 inches Thursday night, then 5 to 9 inches of snow on New Year's Day and 7 to 11 inches Friday night. That is about 12 to 20 inches of snow. Our model total above may count some of that rain as snow."
       source: https://api.weather.gov/gridpoints/LOX/177,56/forecast
     - from: 2027-01-01
-      through: 2027-01-02
+      through: 2027-01-01
       note: "National Weather Service forecast for about 6,900 ft (updated 2:52 AM PT, Jan 1): rain overnight, 1 to 2 inches, then rain turning to snow after 4 PM on New Year's Day with 5 to 9 inches, and 7 to 11 inches more Friday night. That is about 12 to 20 inches of snow, all of it falling from the afternoon of Jan 1. The resort is closed Jan 1 and plans to reopen Jan 2. Our model numbers above may count some of the rain as snow."
       source: https://api.weather.gov/gridpoints/LOX/178,56/forecast
 passes:

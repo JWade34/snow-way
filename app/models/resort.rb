@@ -236,8 +236,11 @@ class Resort < ApplicationRecord
   # { resort_id => inches } over the last 48 hours (the two days before today).
   # Snow in the last 48 hours: the station's measured number where we have a fresh one (MeasuredSnow),
   # otherwise the weather model's estimate for the last two days.
+  # 2027-01-02: resorts with no snow station get no number at all. The model put 34.1" on Mountain High over a storm
+  # the resort reported as about 1", and ChatGPT sends most of that page's visitors. Modelled snow is a forecast, not
+  # snow that fell, so it is only shown as fallen where a station can check it.
   def self.recent_totals(as_of = Date.current)
-    model = SnowForecast.where(forecast_date: (as_of - 2)..(as_of - 1))
+    model = SnowForecast.where(forecast_date: (as_of - 2)..(as_of - 1), resort_id: snow_station_ids)
       .group(:resort_id).sum(:snowfall_inches)
       .transform_values { |v| v.to_f.round(1) }
     measured = where(measured_at: MeasuredSnow::FRESH.ago..).where.not(measured_48h_in: nil).pluck(:id, :measured_48h_in)
@@ -248,6 +251,17 @@ class Resort < ApplicationRecord
   def self.most_new_snow(limit = 5, min_inches: 2)
     north_america.where(measured_at: MeasuredSnow::FRESH.ago..).where(measured_24h_in: min_inches..)
       .order(measured_24h_in: :desc, name: :asc).limit(limit)
+  end
+
+  # Ids of resorts with an approved SNOTEL station (PowderOdds.station).
+  def self.snow_station_ids
+    where(slug: PowderOdds.station_slugs).pluck(:id)
+  end
+
+  # True when an approved SNOTEL station can check this resort's new snow. Without one, past snow from the model
+  # is not shown as snow that fell (see recent_totals).
+  def snow_station?
+    PowderOdds.station(self).present?
   end
 
   # A station reading from the last few hours (MeasuredSnow), so it can stand for "now".
@@ -493,6 +507,7 @@ class Resort < ApplicationRecord
 
   # Get total snowfall from past 48 hours (yesterday and day before)
   def recent_snowfall_48h
+    return 0.0 unless snow_station?
     snow_forecasts
       .where(forecast_date: 2.days.ago.to_date..Date.yesterday)
       .sum(:snowfall_inches)

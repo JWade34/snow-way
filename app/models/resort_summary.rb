@@ -62,8 +62,14 @@ class ResortSummary
     resort.measured_fresh? && !resort.measured_24h_in.nil?
   end
 
+  # Past snow from the model shows only where a station can check it (Resort.recent_totals, 2027-01-02).
+  def past_snow?
+    measured? || resort.snow_station?
+  end
+
   def recent
     return resort.measured_48h_in.to_f if measured? && resort.measured_48h_in
+    return 0.0 unless past_snow?
     @recent ||= resort.snow_forecasts
       .select { |f| ((as_of - 2)..(as_of - 1)).cover?(f.forecast_date) }
       .sum { |f| f.snowfall_inches.to_f }.round(1)
@@ -75,11 +81,13 @@ class ResortSummary
 
   def last_24h
     return resort.measured_24h_in.to_f if measured?
+    return 0.0 unless past_snow?
     past_days(1).sum { |f| f.snowfall_inches.to_f }.round(1)
   end
 
   # Only reported when every one of the last 7 days has a row.
   def last_7_days
+    return unless past_snow?
     rows = past_days(7)
     return unless rows.map(&:forecast_date).uniq.size == 7
     model = rows.sum { |f| f.snowfall_inches.to_f }.round(1)
@@ -217,7 +225,7 @@ class ResortSummary
     parts = []
     parts << status_phrase if status_phrase
     parts << depth_phrase if depth_phrase
-    parts << (last_24h > 0 ? "#{inches(last_24h)} of new snow in the last 24 hours#{measured_note}" : "no new snow in the last 24 hours#{measured_note}") if measured? || past_days(1).any?
+    parts << (last_24h > 0 ? "#{inches(last_24h)} of new snow in the last 24 hours#{measured_note}" : "no new snow in the last 24 hours#{measured_note}") if measured? || (past_snow? && past_days(1).any?)
     if total > 0
       peak = biggest_day
       parts << "#{inches(total)} forecast over the next 7 days#{peak ? ", most #{day_label(peak.forecast_date)} (#{inches(peak.snowfall_inches)})" : ""}"
@@ -250,7 +258,7 @@ class ResortSummary
 
   def snow_report_answer
     return [ snow_report_today, conditions_sentence, "For lifts and trails open, check the official #{resort.name} snow report." ].compact.join(" ") if snow_report_today
-    new_snow = last_24h > 0 ? "#{resort.name} got about #{inches(last_24h)} of new snow in the last 24 hours and #{inches(recent)} over 48 hours." : "#{resort.name} has had no measurable new snow in the last 24 hours#{recent > 0 ? " (#{inches(recent)} over 48 hours)" : ""}."
+    new_snow = !past_snow? ? "SnowWay has no snow station for #{resort.name}, so we don't report how much new snow fell." : last_24h > 0 ? "#{resort.name} got about #{inches(last_24h)} of new snow in the last 24 hours and #{inches(recent)} over 48 hours." : "#{resort.name} has had no measurable new snow in the last 24 hours#{recent > 0 ? " (#{inches(recent)} over 48 hours)" : ""}."
     today_part = today && today.snowfall_inches.to_f > 0 ? " #{inches(today.snowfall_inches)} is forecast today." : ""
     [ new_snow + today_part, conditions_sentence, "For base depth and lifts open, check the official #{resort.name} snow report." ].compact.join(" ")
   end
