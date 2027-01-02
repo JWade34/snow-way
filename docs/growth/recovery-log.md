@@ -1,5 +1,33 @@
 # Google recovery log (newest first)
 
+## 2027-01-02 (numbers read 4:45 AM MT; page checks from 3:30 to 3:49 AM MT today)
+- **The page check works again:** 1,049 pages checked, no error. So 1/1 was a one-day limit, not a fault. Queue 1c is closed.
+- **Core pages: 17 of 293 indexed, down from 21 on 12/31.** Re-read went from 55 to 59, refused from 54 to 58. The likely story is that
+  4 old copies were re-read and dropped, as the 12/31 entry warned. We don't keep each day's page list, so the 4 can't be named.
+  The homepage is still the only re-read page accepted. The other 16 indexed pages are copies from before the cleanup, so expect more drops.
+- **What the refused pages share:** still no pattern to copy. 22 of the 58 are resort "best time to ski" pages; the rest are a mix of types.
+  11 refused pages were last read on 1/1. Since only 4 pages are newly re-read, at least 7 of those 11 had been re-read before and were refused again.
+- **Never seen by Google:** still 17 core pages, including all 5 snow totals pages. Those run on measured station data, so Google
+  has not yet judged some of our most original pages. bin/index-daily orders its list by past clicks, which would put new pages near the end.
+  This run can't read that list. New queue item 1d.
+- **Hidden pages:** 119 of 756 still indexed. It was 115 of 736, but 20 more pages were checked this time, so this is not a clear rise. 5 re-read, no change.
+- **Hidden-page list:** sent 1/1 at 5:15 AM MT with no error, so that worry is closed. The live file has 547 pages, matching our count.
+  It has been out one day. Judge it around 1/8.
+- **Clicks and impressions (through 12/31):** 1 click and 88 impressions in 7 days, against 0 and 120. Too small to read anything into.
+- **Yesterday's move, the scorecard:** not confirmed built. /forecast-scorecard is a 404, which is right for a branch. There is no record
+  of the branch in our docs or git history here, but this Mac only pulls main, so a pushed branch could be missed. Yesterday's page commit
+  on main (b3951e5) fixed the resort closures, which the rules put first.
+- **Advice, new:**
+  - John Mueller (Google), Reddit r/SEO, reported 12/24, to the owner of a new 900-page affiliate site: if pages look like the output of a single AI prompt there is
+    "little reason for them to be indexed". The writer's summary, not a quote: Mueller suggested a small set of tools people would share, and
+    thinking of regular users before search (searchenginejournal.com/asked-about-backlinks-googles-mueller-points-to-page-value-tools/603001/).
+    That supports the scorecard and the snow totals pages over more write-ups.
+  - John Mueller, Bluesky, reported 12/31: "some pages go months between recrawls"
+    (seroundtable.com/google-ai-content-removal-42875.html). So 5 hidden pages re-read in 11 days is slow, but not a sign of a fault.
+- **Updates:** no sign that the January 2027 core update has started. The status page still shows only the 12/16 notice
+  (status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history). No new documented recovery found.
+- **Today's move:** queue #1 again, the forecast scorecard. The brief now says to look for yesterday's branch first and finish it if it exists.
+
 ## 2027-01-01 (numbers read 4:45 AM MT; all page checks are from 12/31)
 - **No new page numbers today.** The 3:30 AM MT check got 0 pages: "Rate limit exceeded". The 1/1 row in recovery-numbers.tsv is a copy
   of 12/31, not a flat day. Latest known: 21 of 293 core pages indexed, 55 re-read, 1 of those accepted (the homepage), 54 refused.

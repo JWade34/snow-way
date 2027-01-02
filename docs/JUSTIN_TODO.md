@@ -21,9 +21,9 @@ Also waiting:
 
 <!-- RECOVERY START (owned by bin/google-recovery) -->
 ## Google recovery (updated daily)
-**1/1:** No new Google numbers: last night's page check hit Google's rate limit. The latest is still 12/31: 55 of our 293 main pages re-read since the cleanup, and only the homepage got in. Today's move: the forecast scorecard, built on a branch for you to review.
-- [ ] **Post the Bluesky note to John Mueller (3 min).** Mueller is answering questions over the holiday, so today is a good day. Text is ready in docs/growth/recovery-outreach.md, #1. Paste the link back to Claude so the daily run can read replies. The other two messages are there too, if you have time. Skip any you already sent.
-- [ ] **Talk through 2 resorts you've ridden (10 min):** what you'd tell a friend about each. Claude writes them up.
+**1/2:** Google now shows 17 of our 293 main pages, down from 21 on 12/31. It has re-read 59 since the cleanup, and only the homepage got in. Today's move: the forecast scorecard again, on a branch for you to review. We can't confirm yesterday's build happened.
+- [ ] **Post the Bluesky note to John Mueller (3 min).** Text is ready with today's numbers in docs/growth/recovery-outreach.md, #1. Paste the link back to Claude so the daily run can read replies. The other two messages are there too, if you have time. Skip any you already sent.
+- [ ] **Get Google to read our snow totals pages (2 min).** Google has never seen them, and they use measured snow. Open Claude Code on your Mac and say "do item 1d in docs/growth/recovery-queue.md".
 <!-- RECOVERY END -->
 
 ## Do now (highest payoff first)

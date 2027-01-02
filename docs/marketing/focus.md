@@ -5,7 +5,9 @@ else, as long as it passes the normal rules (guard, sources, UX gate, tests). Up
 
 <!-- RECOVERY START (owned by bin/google-recovery; the growth lead leaves this block alone) -->
 ## RECOVERY: today's one Google move (do this before anything below, except a wrong fact on a live page)
-**Fri 1/1: build the forecast scorecard as a proposal branch.** Push `claude/proposal-2027-01-01-forecast-scorecard`, not main.
+**Sat 1/2: build or finish the forecast scorecard as a proposal branch.** Push `claude/proposal-2027-01-01-forecast-scorecard`, not main.
+**Look for that branch first** (`git fetch origin`, then `git branch -r`). If it exists, check it against this brief and finish what is missing. If
+not, build it under that same name. Either way, say in the routine's final report whether the branch was pushed.
 One page, /forecast-scorecard, showing what we forecast against what the snow stations measured, from ForecastSnapshot and SnowObservation
 (production has rows since 12/10; use fixtures or seeded rows locally). By resort, 1, 3 and 5 days ahead (`lead_days`), average miss in
 inches, and whether we ran high or low. Show how many days are behind each number and hide any number with fewer than 10. Say plainly
@@ -20,7 +22,7 @@ Get these right, or the scores will be wrong:
 - **Don't copy the day rule in PassSnowTally.** It counts a SNOTEL gain on the later date. That is fine for a month total, but one day off here.
 - **Whose forecast:** our numbers come from Open-Meteo, as /about says. Say the page scores the forecast SnowWay shows, and name the source.
 **Lead with an all-resorts table** (added 1/1): one average miss per station type, at 1, 3 and 5 days ahead, with the count of resort-days
-behind it. Snapshots start 12/10, so a 5-day score has at most about 17 days per resort before dry days come out, and many
+behind it. Snapshots start 12/10, so a 5-day score has at most about 18 days per resort before dry days come out, and many
 resorts won't reach 10 yet. Say that nearby resorts share storms, so resort-days are not all separate tests. Resort rows go below it.
 Seeded numbers are not real scores: mark the screenshots "sample data" and quote none of them anywhere. If too few resorts pass the
 10-day rule, the page says "not enough days yet".
