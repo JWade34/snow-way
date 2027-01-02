@@ -1,16 +1,16 @@
 # Justin's to-do list for Snow Way
 
 Claude keeps this file current. Newest items at the top of each section. Check things off as you go.
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
-## Today (from the growth lead, Fri 1/1)
+## Today (from the growth lead, Sat 1/2)
 
-The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2027-01-01.md).
-Count: 139 people, 51 of them email (App Store data through 12/23). The 1,000 goal closed 12/31 at 137.
-**Traffic:** 118 visitors Thursday, last 7 days up 31%. **Signups:** 6 new email subscribers in 7 days.
-- [ ] **Fix two closed resorts we call open (2 min).** Sierra-at-Tahoe and Mountain High are closed today, and our Tahoe page says 10 of 10 are open. Open Claude Code and say "do the URGENT item in focus.md".
-- [ ] **Send 3 press drafts this morning (3 min):** TownLift, Park Record, Salt Lake Tribune. They quote 4 AM snow readings, so they go stale.
-- [ ] **Pick a January goal, and yes or no to #37 (3 min).** Suggested: 95 email subscribers by 1/31 (we have 51). #37 shows the pruned pages to ChatGPT and Bing again, still hidden from Google.
+The growth lead agent writes this section every morning at 6:30 (brief: docs/marketing/briefs/2027-01-02.md).
+Count: 140 people, 52 of them email (App Store data through 12/23). The 1,000 goal closed 12/31 at 137.
+**Traffic:** 173 visitors on New Year's Day, last 7 days up 27%. **Signups:** 7 new email subscribers in 7 days.
+- [ ] **Fix the Mountain High snow number (2 min).** Our page says 34" of new snow in 48 hours. It's a model guess, there's no station there. The resort's site shows 1" in 7 days, which may be out of date. Open Claude Code and say "do the URGENT item in focus.md".
+- [ ] **Send today's press pitches, 4 in jm Drafts (4 min):** News 3 Las Vegas first (its numbers go stale today), then Courier-Herald, Skagit Valley Herald, Everett Herald.
+- [ ] **Pick a January goal, and yes or no to #37 (3 min).** Suggested: 95 email subscribers by 1/31 (we have 52). #37 shows the pruned pages to ChatGPT and Bing again, still hidden from Google.
 
 Also waiting:
 - [ ] **New ideas #48 to #52, plus #32 to #34 and #43 to #47: approve or skip (5 min)** in docs/marketing/opportunities.md.

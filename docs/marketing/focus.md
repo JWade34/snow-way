@@ -1,7 +1,7 @@
 # Focus for the page routines (set by the growth lead)
 
 The Monday loop, the daily content routine and the Thursday run read this first. Pick work from here before anything
-else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10. Daily note 12/23 in #0, #7, #10 and #13. Thursday review 12/24 in #00, #0, #1, #7, #10 and #13. Daily note 12/25 in #0 and #10. Daily note 12/26 in #0 and #10. Daily note 12/27 in #0 and #10. Monday review 12/28 in #00, #0, #1 and #10. Daily note 12/29 in #0, #1, #10 and #13. Daily note 12/30 in URGENT, #0, #1 and #10. Thursday review 12/31 in URGENT, #0, #1, #7 and #10. Daily note 1/1 in URGENT, #0, #1, #7 and #10.
+else, as long as it passes the normal rules (guard, sources, UX gate, tests). Updated 2026-12-14 (Monday review), daily notes 12/15 and 12/16, Thursday review 12/17 in #0, #1 and #7. Daily note 12/18 in #0 and #12. Daily note 12/19 in #0 and #10. Daily note 12/20 in #0 and #10. Monday review 12/21 in #0, #1, #7 and #10. Daily note 12/22 in #0, #7 and #10. Daily note 12/23 in #0, #7, #10 and #13. Thursday review 12/24 in #00, #0, #1, #7, #10 and #13. Daily note 12/25 in #0 and #10. Daily note 12/26 in #0 and #10. Daily note 12/27 in #0 and #10. Monday review 12/28 in #00, #0, #1 and #10. Daily note 12/29 in #0, #1, #10 and #13. Daily note 12/30 in URGENT, #0, #1 and #10. Thursday review 12/31 in URGENT, #0, #1, #7 and #10. Daily note 1/1 in URGENT, #0, #1, #7 and #10. Daily note 1/2 in URGENT, #0, #1, #7 and #10.
 
 <!-- RECOVERY START (owned by bin/google-recovery; the growth lead leaves this block alone) -->
 ## RECOVERY: today's one Google move (do this before anything below, except a wrong fact on a live page)
@@ -35,29 +35,33 @@ Rules: no new pages on main, one change a day, no batches. Full runbook: docs/gr
 Goal: 1,000 people we can reach by 12/31 (docs/marketing/goals.yml). We are at 121 (12/14; about 100 without the unverified 21-crew burst). Checkpoint 1 (200) missed. Signups beat traffic right now:
 a change that turns visitors into email signups or app installs is worth more than a new page this month.
 
-## URGENT 1/1: two resorts are closed today and we say they're open (do this first)
-The 12/31 fix (44b70ca) worked, but its closures covered 12/31 only and expired at midnight again. At 5:30 AM MT 1/1 /ski-resorts/lake-tahoe said "10 of 10 Lake Tahoe resorts SnowWay tracks are open".
-Read early 1/1, from each resort's own page:
-- **Sierra-at-Tahoe: closed today.** "Sierra-At-Tahoe will be closed through Jan. 1, 2027" and "planning to reopen on Saturday, January 2, conditions permitting" (https://www.sierraattahoe.com/weather-snow-report/)
-- **Mountain High: closed today.** "temporily closed", "reopening sat, Jan 2nd" (https://mthigh.com/site). Our page says "open (opened Nov 24)" and "9.9 inches of new snow in the last 24 hours". The resort reports 1" in 7 days. That 9.9" is not a station reading as far as we can tell, and much of it may be rain. Don't show modelled snow as fallen snow there.
-- Hoped to open today, not confirmed, recheck: Boreal (https://www.rideboreal.com/), Homewood (showed Closed, 0 of 7 lifts, at 4:31 AM, before opening time: https://www.skihomewood.com/snowreport/), Bear Valley with delays (https://www.bearvalley.com/the-latest), Sugar Bowl (https://www.sugarbowl.com/conditions), China Peak (https://www.skichinapeak.com/get-the-latest), Mt. Rose (https://skirose.com/snow-report/)
-- Our tools can't read a status for: Palisades (its banner says "Expanded terrain possible, but significant delays expected"), Mammoth, Dodge Ridge. Not checked: Heavenly, Kirkwood, Northstar.
-**Fix today:** (1) 1/1 entries in `weather_closures` (db/resort_facts.yml) for Sierra-at-Tahoe and Mountain High, plus any others that confirm. (2) The Mountain High `forecast_checks` note ends today. Refresh it: the weather service now has about 9" of snow at 6,900 ft, all of it today (https://api.weather.gov/gridpoints/LOX/178,56, read 5:35 AM MT).
-(3) /ski-resorts-near/los-angeles and /ski-resorts-near/las-vegas list Mountain High as open, and /ski-resorts-near/sacramento lists Sierra-at-Tahoe. Las Vegas and Boise still say "As of December 13".
-**Stop it coming back:** this is the second night in a row the closures expired and the page went back to "open". When a closure ends with no newer check, say "closed <date>, check the resort for today", not "open". That is a small change to proposal 51, and it needs no morning run.
+## URGENT 1/2: Mountain High shows about 3 feet of new snow that the resort doesn't report (do this first)
+**What the page says (read 5:40 AM MT 1/2):** /resorts/mountain-high says "24.8" of new snow in the last 24 hours" and "Already fallen: 34.1" of new snow in the last 48 hours". /where-is-it-snowing puts it
+#1 in "Fresh snow in the last 48 hours". Mountain High has no snow station, so both numbers come from the Open-Meteo model.
+**What the resort says:** new snow in 7 days 1", base 18 to 28" (https://mthigh.com/site, same time). That 1" may be from before Friday's snow, so don't copy it as the storm total. The weather service expected 12 to 20" in all.
+12 of this page's 15 visitors in the last 7 days came from ChatGPT (PostHog), so the wrong number can get repeated.
+**Fix today:** (1) Take modelled snow out of "new snow", "already fallen" and the "Fresh snow in the last 48 hours" list wherever there is no station. Show it only as "forecast called for", or leave it out. Snow Valley (26.6") and any other
+resort in that list with no station have the same problem. (2) The "Second opinion, Jan 1" note on Mountain High is over. Remove it.
+(3) Opening status, read before opening time 1/2, so recheck after 9 AM PT:
+- **Sierra-at-Tahoe:** "Sierra plans to reopen Saturday, January 2" (posted Fri 4:07 PM, https://www.sierraattahoe.com/weather-snow-report/). Our page already says open. A plan is not a confirmed opening.
+- **Mountain High:** its site lists 7 lifts, with West 9 AM to 10 PM (https://mthigh.com/site).
+- **Lee Canyon:** News 3 says all lifts closed for the rest of Friday (https://news3lv.com/news/local/fresh-snow-draws-new-years-day-crowds-to-lee-canyon-creates-travel-challenges). Avalanche work runs through Sunday.
+- **Open or planning to be, from their own sites:** Sugar Bowl (all 10 lifts planned), China Peak (all lifts planned), Homewood (one chair showed Delayed at 4:30 AM). Bear Valley had a power outage Friday and ran 2 lifts.
+- Not readable by our tools: Palisades, Mammoth, Dodge Ridge. Not checked: Heavenly, Kirkwood, Northstar.
+(4) /ski-resorts-near/las-vegas still says "As of December 13, 2026". Recheck it.
+**Still open from 1/1:** the closures were fixed 1/1 (b3951e5) but expired at midnight a third time, and the Tahoe page says "10 of 10 open" again. When a closure ends with no newer check, say "closed <date>, check the resort for today".
 
-**Forecast check, top resorts, 5:35 AM MT 1/1.** Our 7-day number vs the weather service grid, 1/1 to 1/7 (api.weather.gov). Heights differ by resort, so read it as a flag, not a score:
+**Forecast check, 5:35 AM MT 1/2.** Our 7-day number vs the weather service grid through Fri 1/8 (api.weather.gov). Heights differ, so read it as a flag, not a score:
 | Resort | SnowWay | Weather service | Grid height |
 |---|---|---|---|
-| Sugar Bowl (#1) | 57.7" | 36" | 7,067 ft |
-| Mt. Baker (#3) | 53.8" | 34" | 4,265 ft |
-| Bear Valley | 52.1" | 49" | 8,012 ft |
-| Soldier Mountain | 44.4" | 29" | 5,801 ft |
-| Sun Valley | 39.6" | 21" | 6,001 ft |
-| China Peak | 41.4" | 44" | 7,444 ft |
-| Mammoth | 38.4" | 40" | 9,872 ft |
-Sun Valley and Soldier grids sit about 700 to 1,450 ft below our mid-mountain height, which explains some of it. Mt. Baker is at the same height and still 20" apart.
-So the gap is real on some resorts and small on others. Build the second opinion for the top 10 into the page (12/31 URGENT, step 2, not done yet for anything but Mountain High).
+| Mt. Baker (#1) | 56.2" | 44" | 4,265 ft |
+| Crystal (#3) | 45.1" | 48" | 5,233 ft |
+| Sugar Bowl (#4) | 42.7" | 39" | 6,982 ft |
+| Palisades (#7) | 35.9" | 32" | 6,283 ft |
+| Stevens Pass (#10) | 31.5" | 39" | 4,879 ft |
+| Kirkwood (#11) | 30.0" | 61" | 8,268 ft |
+| White Pass (#12) | 29.4" | 33" | 4,623 ft |
+Most are close today. **Kirkwood is the one to look at: we show half of what the weather service does.** The second opinion for the top 10 resorts (12/31 URGENT, step 2) is still not built.
 
 ## 00. The 12/15 prune also took us out of ChatGPT (new 12/24, WAITS ON JUSTIN'S OK, proposal 37)
 **What happened:** the pages pruned 12/15 carry `<meta name="robots" content="noindex, follow">`, which applies to every
@@ -218,6 +222,10 @@ PostHog visitors 12/30: 139 (ChatGPT 38, Bing and partners 25, Google 2). Daily 
 RECOVERY block. Bing (as of 12/30): 1,195 pages in its index, 13,560 impressions and 189 clicks in 28 days. PostHog visitors 12/31: 118 (ChatGPT 25, Bing and partners 19, Google 5).
 Daily visitors added up, 12/25 to 12/31 vs 12/18 to 12/24: 1,093 vs 832 (+31%). ChatGPT 309 vs 205 (+51%), **but it has dropped four days in a row: 55, 51, 46, 38, 25.** It may be the holiday or the storm passing. Look again Monday.
 
+**1/2 update (growth lead):** No change in clicks. GSC (loop.json `focus_clicks.all`, through 1/1): last 7 days 1 click and 88 impressions vs 0 and 98, position 23.3. Next read Tue 1/5; page detail is in the RECOVERY block. Bing (as of 12/31): 1,207 pages in its
+index, 14,294 impressions and 198 clicks in 28 days. PostHog visitors 1/1: 173 (ChatGPT 42, Bing and partners 17, Google 0). Daily visitors added up, 12/26 to 1/1 vs 12/19 to 12/25: 1,113 vs 878 (+27%). ChatGPT 298 vs 239 (+25%), and its four-day drop
+ended: 25 on 12/31, 42 on 1/1.
+
 ## Carried into week 2 (12/15 to 12/21), in order, after #0
 1. **Powder calendar signup box high on the top ChatGPT landing pages.** The calendar box brought 6 of the last 10
    signups (PostHog). Pages, by ChatGPT visits in 28 days: /where-is-it-snowing (32),
@@ -259,6 +267,7 @@ Daily visitors added up, 12/25 to 12/31 vs 12/18 to 12/24: 1,093 vs 832 (+31%). 
    **Inline affiliate box (decided 12/30):** keep it for good. 17 clicks in 7 days vs 10, 40 in 28 days, more than any other box (loop.json).
    **1/1:** new signup from /resorts/badger-pass (12/31, 6:45 PM MT). 4 of the last 5 signups came from resort pages, the other from Donner Pass. **City hub box (added 12/25), first check:** 45 visitors and 0 signups in the 7 days
    after vs 14 and 0 in the 7 before (PostHog). Too few to judge. Keep it, look again 1/22.
+   **1/2:** new signup from /resorts/beech-mountain (1/1, 12:30 PM MT). It had 36 visitors in 7 days, 35 from ChatGPT, and 13 of them on New Year's Day. Of the last 6 signups, 5 came from resort pages and 1 from Donner Pass.
 2. **Signup box on the 5 pages with the most search clicks and zero signups:** /when-do-ski-pass-prices-go-up,
    /best-places-to-ski-in-december, /ikon-pass-resorts, /best-places-to-ski-in-february,
    /best-places-to-ski-in-january. Several are `blocked` (a change is being measured); do the ones that are not.
@@ -295,6 +304,7 @@ Daily visitors added up, 12/25 to 12/31 vs 12/18 to 12/24: 1,093 vs 832 (+31%). 
 
    **1/1:** Bing gave us a new month (3,000 left), but the 5:30 job still sent 0, "daily quota already used". So the old puzzle is back: something else uses the day's 100 first, or Bing's day resets later. Move the job to
    the evening for a week and see. Bing is our main search source, so this is worth one small change.
+   **1/2:** sent 0 again, same note. Monthly quota 3,000 to 2,900, so about 100 went out before the 5:30 job again. IndexNow forecasts did go out today.
 
 8. **21 crews in one hour (new 12/12, check before anything else counts on it).** PostHog: 21 `crew_created` on
    12/11 between 3 and 4pm CT, all from `snowway-server`, platform Website, 21 different ids, almost no app or page
@@ -345,6 +355,8 @@ Daily visitors added up, 12/25 to 12/31 vs 12/18 to 12/24: 1,093 vs 832 (+31%). 
    12/24). Two fixes: (a) /ski-resorts-near/albany and /ski-resorts-near/sacramento say "As of December 13, 2026, these
    ski resorts are open". That is 11 days old. Recheck and update, Berkshire opening dates too. (b) /new-england shows
    Vermont, New Hampshire and Maine only, so Berkshires and Connecticut readers have no table there.
+   **1/2:** the storm moves to Washington. 12:05 AM MT, 7 days: Mt. Baker 56.2" (16.4" on Thu 1/7), Mount Washington (BC) 50.9", Crystal 45.1" (12.2" on Tue 1/5), Sugar Bowl 42.7", Boreal 42.1", Stevens Pass 31.5". Tahoe gets one more big day Sunday.
+   Measured at stations by 4 AM MT, 48 hours: Palisades 31", Lee Canyon 22" (15" in 24h, the most in the West), Homewood 21", Boreal and Sugar Bowl 17", Kirkwood 16", Deer Valley and Park City 14". Press today points to /ski-resorts/washington, /resorts/mt-baker and /snow-totals.
    **1/1:** next storms, 12:06 AM MT, 7 days: Sugar Bowl 57.7", Boreal 54.6", Mt. Baker 53.8" (20.5" on Wed 1/6), Bear Valley 52.1", Soldier Mountain 44.4", Sun Valley 39.6". See the weather service table in URGENT before leading with any of these.
    Measured at stations by 4 AM MT, 24 hours: Palisades 27", Homewood 18", Boreal, Sugar Bowl, Deer Valley and Park City 15", Alta and Snowbird 14". Lee Canyon's station shows 7" in 48 hours. Press today points to /utah-snow-totals.
    **12/31:** the Sierra forecast has come down as the snow fell. 12:06 AM MT, 7 days: Mammoth 46.1", China Peak 42.4", Bear Valley 37.1", Sugar Bowl 35.2", Palisades 31.9". Mountain High (54.1")

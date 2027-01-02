@@ -123,10 +123,16 @@ Ranked by how much the link helps the pages we're pushing (12/13 clicks plan).
 | 86 | 8 News Now Las Vegas (Tedd Florendo, weather) | Lee Canyon | /snow-totals | sent 12/31 |
 | 87 | The Nevada Globe (editor@) | Nevada | /snow-totals | sent 12/31 |
 | 88 | Big Bear Grizzly and Mountain News (Lake Arrowhead) | Southern California | none yet | open. publisher@bigbeargrizzly.net and editor@mountain-news.com are printed on their sites. Hold until our Mountain High forecast is fixed |
-| 89 | TownLift, Park City (Adam Lenkowski, weather) | Utah | /utah-snow-totals | drafted 1/1 |
-| 90 | Park Record (Maggie Mattinson) and Salt Lake Tribune (Samantha Moilanen) | Utah | /utah-snow-totals | follow-ups drafted 1/1, last touch |
+| 89 | TownLift, Park City (Adam Lenkowski, weather) | Utah | /utah-snow-totals | sent 1/1 |
+| 90 | Park Record (Maggie Mattinson) and Salt Lake Tribune (Samantha Moilanen) | Utah | /utah-snow-totals | follow-ups sent 1/1, last touch |
 | 91 | Idaho Mountain Express, Ketchum (Briana Miller, sports) | Idaho | /resorts/sun-valley | open. sports@mtexpress.com is printed on their staff page. Hold: we say 39.6" and the weather service about 21", so wait for measured snow or a fixed forecast |
 | 92 | KIVI and KMVT Twin Falls (Joey Martin, covers Soldier, Pomerelle, Magic) | Idaho | /ski-resorts-near/boise | open. No email printed, only a form. The Boise page's open list is from 12/13, fix that first |
+| 93 | Courier-Herald, Enumclaw (Ray Miller-Still, editor; Crystal) | Washington | /ski-resorts/washington | drafted 1/2 |
+| 94 | KSNV News 3 Las Vegas (Sara Smith, via news@) | Lee Canyon | /snow-totals | drafted 1/2 |
+| 95 | Skagit Valley Herald (news@) | Washington | /resorts/mt-baker | drafted 1/2 |
+| 96 | The Daily Herald, Everett (newstips@; Stevens Pass) | Washington | /ski-resorts/washington | drafted 1/2 |
+| 97 | KTNV 13 Las Vegas (desk@ktnv.com) and Las Vegas Review-Journal | Lee Canyon | /snow-totals | open. 1/2: the KTNV desk address is on its contact page. reviewjournal.com returns 403 to our tools. Wait for the next Lee Canyon storm |
+| 98 | KNAU Flagstaff (knaunews@nau.edu) | Arizona | /snow-totals | open. 1/2: Arizona Snowbowl's station shows 8" in 24h. Pitch on a bigger storm |
 | 38 | Wenatchee World | Washington | /resorts/stevens-pass | sent 12/16 (Nathan Eshelman, ncwlife.com address) |
 
 ## B. Pitched in November, no reply: one Globe-proof follow-up each
@@ -172,3 +178,4 @@ Drafted 12/29: Ron Lin (LA Times), Randi B. Hagi (WMRA), Paul Rogers (Mercury Ne
 Not sent as of 12/30: all four 12/29 drafts. Drafted 12/30 (storm, measured totals): Zak Sos (KTVU), Maria Palma (KUNR), Cresencio Rodriguez-Delgado (KVPR). While resorts are closed, link /lake-tahoe-snow-totals, not /ski-resorts/lake-tahoe (it says they are open).
 Sent 12/30 (jm, 8:55 to 9:00 AM MT): all four 12/29 drafts and all three 12/30 drafts. Drafted 12/31 (Nevada storm): Brittany Defran (FOX5 Las Vegas), Tedd Florendo (8 News Now), Nevada Globe editor@. They link /snow-totals because it's measured snow. **Don't pitch a Southern California forecast** until Mountain High is fixed (focus.md URGENT).
 Sent 12/31 (jm, 9:17 AM MT): all three 12/31 drafts. Drafted 1/1 (Utah storm, measured): Adam Lenkowski (TownLift), Maggie Mattinson (Park Record, follow-up), Samantha Moilanen (Salt Lake Tribune, follow-up).
+Sent 1/1 (jm, 8:59 to 9:00 AM MT): all three 1/1 drafts. Drafted 1/2 (Washington storm and Lee Canyon totals): Ray Miller-Still (Courier-Herald), Sara Smith (KSNV, news@), Skagit Valley Herald news@, The Daily Herald newstips@.
