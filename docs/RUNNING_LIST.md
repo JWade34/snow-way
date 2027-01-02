@@ -1,6 +1,6 @@
 # SnowWay running list: everything we should do
 
-**Updated 2027-01-01.** One list for the season, in priority order. Claude updates it after every session.
+**Updated 2027-01-02.** One list for the season, in priority order. Claude updates it after every session.
 Owner: **J** = Justin, **C** = Claude. Step-by-step instructions for Justin's items stay in `docs/JUSTIN_TODO.md`.
 The why behind most items: `docs/marketing/2026-12-growth-plan.md`.
 
@@ -9,6 +9,7 @@ Goal this season: paying users (Founding members) and affiliate revenue, on top 
 **Focus from 12/8 (J): all effort on growth** (search and AI traffic, app installs, signups, crews spreading). Parked: Stripe web checkout for Plus (A5b; revisit at about 100+ Plus sales a month) and any desktop app (the website covers desktop).
 
 ## Now (this week)
+- **No modelled snow shown as fallen without a station (C, live 1/2, c0e6227).** focus.md URGENT 1/2 fixes (1) and (2). Resorts with no SNOTEL station lose the 24h/48h/7-day "new snow" numbers and drop out of the fresh-snow lists. Still open from that URGENT: (3) opening status recheck after 9 AM PT, (4) /ski-resorts-near/las-vegas date, the forecast scorecard proposal branch (not built today), and the app API still sends 0 for last_24h_in at no-station resorts (check the app shows it sensibly).
 - **Daily Google recovery run (C, set up 12/31, J approved).** bin/google-recovery, 5:45am Central: checks every page with Google, looks for new advice, picks one move a day for the content routine. Runbook: docs/growth/google-recovery-agent.md. Queue: docs/growth/recovery-queue.md. Remove /sitemap-removed.xml and its job step once the hidden pages are re-read.
 - **Google recovery plan 12/31 (J asked; C and J).** Google has re-read only a small part of the site since the 12/22 cleanup, and passed on most of what it did re-read. Next: 3 messages to Google (J), sitemap of hidden pages (C, needs OK), fewer paid links, Justin's notes on 10 resorts, a forecast scorecard, cut 293 to about 100. Full plan: docs/growth/google-recovery-2026-12.md.
 - **Real article dates, About "How we make this", storm email trip box (C, live 12/31, 6dac97c and 15bcb51).** Articles show when their writing last changed. Storm alerts and the Thursday report get a "Make the trip" box; first Thursday with it is 1/7.
